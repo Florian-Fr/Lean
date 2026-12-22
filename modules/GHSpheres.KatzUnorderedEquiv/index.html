@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHSpheres.KatzUnorderedEquiv · TopComb</title>
+<meta name="description" content="Lean module GHSpheres.KatzUnorderedEquiv of the formalization of Gromov–Hausdorff and Vietoris–Rips (arXiv:2301.00246). Unordered tetrahedra and the rotation orbit. For Remark 5.7 of arXiv:2301.00246, unordered weighted tetrahedra are described by a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/GHSpheres.KatzUnorderedEquiv/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GHSpheres.KatzUnorderedEquiv">
+<meta property="og:description" content="Lean module GHSpheres.KatzUnorderedEquiv of the formalization of Gromov–Hausdorff and Vietoris–Rips (arXiv:2301.00246). Unordered tetrahedra and the rotation orbit. For Remark 5.7 of arXiv:2301.00246, unordered weighted tetrahedra are described by a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/GHSpheres.KatzUnorderedEquiv/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GHSpheres.KatzUnorderedEquiv">
+<meta name="twitter:description" content="Lean module GHSpheres.KatzUnorderedEquiv of the formalization of Gromov–Hausdorff and Vietoris–Rips (arXiv:2301.00246). Unordered tetrahedra and the rotation orbit. For Remark 5.7 of arXiv:2301.00246, unordered weighted tetrahedra are described by a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/GHSpheres/">GHSpheres</a><span aria-hidden="true">/</span><span class="here" aria-current="page">KatzUnorderedEquiv</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2301.00246 &nbsp; / &nbsp; Module</span>
+<h1>Unordered tetrahedra and the rotation orbit</h1>
+
+<p>For Remark 5.7 of arXiv:2301.00246, unordered weighted tetrahedra are described by a set of four unit vectors and a positive overall scale. This scale factor is contractible. Thus the rotation orbit computes the homotopy type of the space of unordered spherical tetrahedra.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import GHSpheres.KatzUnorderedEquiv</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2301.00246/GHSpheres/KatzUnorderedEquiv.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-32022f558c026cf4">
+<h3><a href="#d-32022f558c026cf4">GHSpheres.Katz.unorderedScale</a></h3>
+<p>The scale survives the quotient by relabeling as an independent positive coordinate.</p><pre class="source" tabindex="0"><code>def unorderedScale : weightedOrbit q ≃ₜ (Unordered q × Scale) := by
+  unfold weightedOrbit
+  rw [kernel_classify hcut]
+  exact (quotient_classify hcut).homeomorph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2301.00246/GHSpheres/KatzUnorderedEquiv.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2301.00246/Audit.lean#L2708">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-da16c4d29826e634">
+<h3><a href="#d-da16c4d29826e634">GHSpheres.Katz.unorderedEquiv</a></h3>
+<p>In the interval of Remark 5.7 the unordered spherical tetrahedra have the homotopy type of the rotation group modulo the tetrahedral rotations.</p><pre class="source" tabindex="0"><code>def unorderedEquiv (hq : 1 / 3 &lt; q) (hcut : q &lt; cutoff) :
+    Unordered q ≃ₕ Gram.rotationOrbit := by
+  have : ContractibleSpace Scale := (convex_Ioi (0 : ℝ)).contractibleSpace ⟨1, zero_lt_one⟩
+  let e := (ContractibleSpace.hequiv Unit Scale).some
+  exact (Homeomorph.prodUnique (Unordered q) Unit).symm.toHomotopyEquiv.trans
+    (((ContinuousMap.HomotopyEquiv.refl _).prodCongr e).trans
+      ((unorderedScale hcut).symm.toHomotopyEquiv.trans (weightedOrbitEquiv hq)))</code></pre>
+<div class="actions">
+<a href="../../results/2301.00246/d-da16c4d29826e634/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2301.00246/GHSpheres/KatzUnorderedEquiv.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2301.00246/Audit.lean#L2715">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2301.00246/">Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/2301.00246/">Gromov–Hausdorff distances, Borsuk–Ulam theorems, and Vietoris–Rips complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/GHSpheres.KatzModel/">GHSpheres.KatzModel</a><a class="ref" href="../../modules/GHSpheres.KatzQuotient/">GHSpheres.KatzQuotient</a><a class="ref" href="../../modules/GHSpheres.KatzUnordered/">GHSpheres.KatzUnordered</a><span class="ref muted">Mathlib.Analysis.Convex.Contractible</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/GHSpheres.KatzClassification/">GHSpheres.KatzClassification</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.StackTest · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.StackTest of the formalization of Convex neural codes (arXiv:1803.11516). Polynomial tests on suffixes at several cursors. Each cursor uses a stack for the current suffix, one for temporary storage and one for the prefix …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.StackTest/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.StackTest">
+<meta property="og:description" content="Lean module NeuralCodes.StackTest of the formalization of Convex neural codes (arXiv:1803.11516). Polynomial tests on suffixes at several cursors. Each cursor uses a stack for the current suffix, one for temporary storage and one for the prefix …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.StackTest/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.StackTest">
+<meta name="twitter:description" content="Lean module NeuralCodes.StackTest of the formalization of Convex neural codes (arXiv:1803.11516). Polynomial tests on suffixes at several cursors. Each cursor uses a stack for the current suffix, one for temporary storage and one for the prefix …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StackTest</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Polynomial tests on suffixes at several cursors</h1>
+
+<p>Each cursor uses a stack for the current suffix, one for temporary storage and one for the prefix consumed while quantifying. A test returns all the stacks unchanged.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.StackTest</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/StackTest.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-7d61839aaf5f4c43">
+<h3><a href="#d-7d61839aaf5f4c43">NeuralCodes.Stack.Keys</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Keys (I : Type) := I × Option Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/StackTest.lean#L17">Source · L17 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25e5a8e37858ee0e">
+<h3><a href="#d-25e5a8e37858ee0e">NeuralCodes.Stack.Key</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Key := Keys Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/StackTest.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2ce8cb0a4a04671">
+<h3><a href="#d-f2ce8cb0a4a04671">NeuralCodes.Stack.buf</a></h3>
+<pre class="source" tabindex="0"><code>def buf (x u : I → List A) : Keys I → List A := fun k =&gt;
+  match k.2 with
+  | none =&gt; x k.1
+  | some false =&gt; []
+  | some true =&gt; u k.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/StackTest.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cb2d8da61ec3b3b">
+<h3><a href="#d-7cb2d8da61ec3b3b">NeuralCodes.Stack.Tests</a></h3>
+<p>A tester may rely on the prefix stacks in <code>R</code> being empty.</p><pre class="source" tabindex="0"><code>def Tests (R : I → Prop) (Q : (I → List A) → Prop) : Prop :=
+  ∃ (S : Type) (_ : Fintype S) (P : Program A (Keys I) S) (p : Polynomial ℕ),
+    ∀ (x u : I → List A) (m : ℕ), (∀ i, R i → u i = []) → (∀ i, (x i).length ≤ m) →
+      ∃ n b, n ≤ p.eval m ∧ (b = true ↔ Q x) ∧ P.Run P.start (buf x u) n b (buf x u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/StackTest.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fea0f6a169d5ef44">
+<h3><a href="#d-fea0f6a169d5ef44">NeuralCodes.Stack.scan</a></h3>
+<p>Read two words in parallel, padding the shorter one with empty symbols.</p><pre class="source" tabindex="0"><code>def scan (δ : S → Option A → Option A → S) : S → List A → List A → S
+  | s, [], [] =&gt; s
+  | s, a :: l, [] =&gt; scan δ (δ s (some a) none) l []
+  | s, [], b :: r =&gt; scan δ (δ s none (some b)) [] r
+  | s, a :: l, b :: r =&gt; scan δ (δ s (some a) (some b)) l r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/StackTest.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.StackProgram/">NeuralCodes.StackProgram</a><span class="ref muted">Mathlib.Data.List.Infix</span></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.CursorMove/">NeuralCodes.CursorMove</a><a class="ref" href="../../modules/NeuralCodes.Drive/">NeuralCodes.Drive</a><a class="ref" href="../../modules/NeuralCodes.StackLift/">NeuralCodes.StackLift</a><a class="ref" href="../../modules/NeuralCodes.StackQuantifier/">NeuralCodes.StackQuantifier</a><a class="ref" href="../../modules/NeuralCodes.StackScan/">NeuralCodes.StackScan</a><a class="ref" href="../../modules/NeuralCodes.Writer/">NeuralCodes.Writer</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

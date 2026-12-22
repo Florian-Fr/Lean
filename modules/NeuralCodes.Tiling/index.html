@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Tiling · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.Tiling of the formalization of Convex neural codes (arXiv:1803.11516). Square computation tableaux. The two axes index time and stack depth.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.Tiling/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.Tiling">
+<meta property="og:description" content="Lean module NeuralCodes.Tiling of the formalization of Convex neural codes (arXiv:1803.11516). Square computation tableaux. The two axes index time and stack depth.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.Tiling/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.Tiling">
+<meta name="twitter:description" content="Lean module NeuralCodes.Tiling of the formalization of Convex neural codes (arXiv:1803.11516). Square computation tableaux. The two axes index time and stack depth.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Tiling</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Square computation tableaux</h1>
+
+<p>The two axes index time and stack depth. A site condition can inspect the boundary and the bit of the input word at the indicated depth. Horizontal and vertical conditions apply to neighboring cells in the order of increasing depth and time, respectively.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Tiling</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tiling.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-e672ae4422e34054">
+<h3><a href="#d-e672ae4422e34054">NeuralCodes.Cook.System</a></h3>
+<p>Local constraints on a square of tiles.</p><pre class="source" tabindex="0"><code>structure System (T : Type) where
+  site : Bool → Bool → Bool → Bool → Option Bool → T → Prop
+  horiz : T → T → Prop
+  vert : T → T → Prop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tiling.lean#L18">Source · L18 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b1dc04671ee957c">
+<h3><a href="#d-9b1dc04671ee957c">NeuralCodes.Cook.Tiles</a></h3>
+<p>The square with coordinates from zero through <code>h</code> has a valid tiling.</p><pre class="source" tabindex="0"><code>def Tiles {T : Type} (R : System T) (w : List Bool) (h : ℕ) : Prop :=
+  ∃ c : Fin (h + 1) → Fin (h + 1) → T,
+    (∀ i j, R.site (decide (i.val = 0)) (decide (i.val = h)) (decide (j.val = 0))
+      (decide (j.val = h)) w[j.val]? (c i j)) ∧
+    (∀ i (j : Fin h), R.horiz (c i j.castSucc) (c i j.succ)) ∧
+    (∀ (i : Fin h) j, R.vert (c i.castSucc j) (c i.succ j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tiling.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf9334dfe0cb2124">
+<h3><a href="#d-bf9334dfe0cb2124">NeuralCodes.Cook.Clause</a></h3>
+<p>A clause with three signed literals over a variable type.</p><pre class="source" tabindex="0"><code>abbrev Clause (V : Type) := Fin 3 → V × Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tiling.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4a720c2c252fe88">
+<h3><a href="#d-c4a720c2c252fe88">NeuralCodes.Cook.Holds</a></h3>
+<p>Some literal in the clause is true.</p><pre class="source" tabindex="0"><code>def Holds {V : Type} (x : V → Bool) (c : Clause V) : Prop :=
+  ∃ i, x (c i).1 = (c i).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tiling.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.StackModel/">NeuralCodes.StackModel</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Tableau/">NeuralCodes.Tableau</a><a class="ref" href="../../modules/NeuralCodes.TileCNF/">NeuralCodes.TileCNF</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

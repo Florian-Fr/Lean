@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.GreatCertificate · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.GreatCertificate of the formalization of Convex neural codes (arXiv:1803.11516). Certificates for local greatness. For Definition 5.11 and Theorem 5.18, a certificate lists one block of free pairs for each occurrence of a missing face.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.GreatCertificate/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.GreatCertificate">
+<meta property="og:description" content="Lean module NeuralCodes.GreatCertificate of the formalization of Convex neural codes (arXiv:1803.11516). Certificates for local greatness. For Definition 5.11 and Theorem 5.18, a certificate lists one block of free pairs for each occurrence of a missing face.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.GreatCertificate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.GreatCertificate">
+<meta name="twitter:description" content="Lean module NeuralCodes.GreatCertificate of the formalization of Convex neural codes (arXiv:1803.11516). Certificates for local greatness. For Definition 5.11 and Theorem 5.18, a certificate lists one block of free pairs for each occurrence of a missing face.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GreatCertificate</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Certificates for local greatness</h1>
+
+<p>For Definition 5.11 and Theorem 5.18, a certificate lists one block of free pairs for each occurrence of a missing face. Each pair gives the positions of two faces in the list of faces of the corresponding link. The verifier checks the indices against that list and checks that there are exactly as many blocks as required.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.GreatCertificate</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6495dd9762d248d3">
+<h3><a href="#d-6495dd9762d248d3">NeuralCodes.GreatCert.Block</a></h3>
+<p>One block of pairs of zero-based indices.</p><pre class="source" tabindex="0"><code>abbrev Block := List (ℕ × ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6741faf9040fa41e">
+<h3><a href="#d-6741faf9040fa41e">NeuralCodes.GreatCert.Witness</a></h3>
+<p>Each missing face has a block, in the order of <code>missingFaces</code>.</p><pre class="source" tabindex="0"><code>abbrev Witness := List Block</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90221e2fbef3806b">
+<h3><a href="#d-90221e2fbef3806b">NeuralCodes.GreatCert.checkBlock</a></h3>
+<p>Check bounds before forming a typed sequence of pairs of indices.</p><pre class="source" tabindex="0"><code>def checkBlock (L : List (Finset ℕ)) (b : Block) : Bool × ℕ :=
+  if h : ∀ p ∈ b, p.1 &lt; L.length ∧ p.2 &lt; L.length then
+    CollapseCert.verify L (b.pmap (fun p hp =&gt; (⟨p.1, hp.1⟩, ⟨p.2, hp.2⟩)) h)
+  else (false, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e785e86c796d431">
+<h3><a href="#d-1e785e86c796d431">NeuralCodes.GreatCert.anyWord</a></h3>
+<p>Test a face comparison against each codeword and count the comparisons.</p><pre class="source" tabindex="0"><code>def anyWord (p : List ℕ → Bool) : Rows → Bool × ℕ
+  | [] =&gt; (false, 0)
+  | c :: C =&gt;
+    let r := anyWord p C
+    (p c || r.1, r.2 + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9beef77981f91e21">
+<h3><a href="#d-9beef77981f91e21">NeuralCodes.GreatCert.selectRows</a></h3>
+<p>Filter candidates while accumulating the costs of the tests.</p><pre class="source" tabindex="0"><code>def selectRows (p : List ℕ → Bool × ℕ) : Rows → Rows × ℕ
+  | [] =&gt; ([], 0)
+  | t :: F =&gt;
+    let r := selectRows p F
+    let a := p t
+    (if a.1 then t :: r.1 else r.1, a.2 + r.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-161fffd1a4ae5b00">
+<h3><a href="#d-161fffd1a4ae5b00">NeuralCodes.GreatCert.gaps</a></h3>
+<p>Compute the missing faces by comparing each nonempty face with every word.</p><pre class="source" tabindex="0"><code>def gaps (C F : Rows) : Rows × ℕ :=
+  selectRows (fun t =&gt;
+    let r := anyWord (fun c =&gt; decide (c.toFinset = t.toFinset)) C
+    (!r.1, r.2)) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-436386240068c1cc">
+<h3><a href="#d-436386240068c1cc">NeuralCodes.GreatCert.linkTable</a></h3>
+<p>For a missing face <code>s</code>, test each nonempty face for disjointness from <code>s</code> and its union with <code>s</code> for containment in a word.</p><pre class="source" tabindex="0"><code>def linkTable (C F : Rows) (s : List ℕ) : Rows × ℕ :=
+  selectRows (fun t =&gt;
+    let r := anyWord (fun c =&gt; decide ((t ++ s).toFinset ⊆ c.toFinset)) C
+    (decide (Disjoint t.toFinset s.toFinset) &amp;&amp; r.1, r.2 + 1)) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eba112c4379d6c05">
+<h3><a href="#d-eba112c4379d6c05">NeuralCodes.GreatCert.checkLinks</a></h3>
+<p>Verify blocks against missing faces, rejecting either kind of length mismatch.</p><pre class="source" tabindex="0"><code>def checkLinks (C F : Rows) : Rows → Witness → Bool × ℕ
+  | [], [] =&gt; (true, 0)
+  | s :: T, b :: W =&gt;
+    let r := linkTable C F s
+    let a := checkBlock (r.1.map List.toFinset) b
+    let z := checkLinks C F T W
+    (a.1 &amp;&amp; z.1, r.2 + a.2 + z.2)
+  | _, _ =&gt; (false, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65e65c225c825f1d">
+<h3><a href="#d-65e65c225c825f1d">NeuralCodes.GreatCert.verify</a></h3>
+<p>Verify the witness and count face comparisons, including the construction of the links.</p><pre class="source" tabindex="0"><code>def verify (C : Rows) (W : Witness) : Bool × ℕ :=
+  let F := codeFaces C
+  let r := gaps C F
+  let z := checkLinks C F r.1 W
+  (z.1, r.2 + z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36912c1ae486c08a">
+<h3><a href="#d-36912c1ae486c08a">NeuralCodes.GreatCert.greatLists_iff_certificate</a></h3>
+<p>Every missing face, including one with an empty link, is tested.</p><pre class="source" tabindex="0"><code>theorem greatLists_iff_certificate (C : Rows) :
+    greatLists C ↔ ∃ W, (verify C W).1 = true</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-36912c1ae486c08a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1527">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b79db448621d4bc">
+<h3><a href="#d-0b79db448621d4bc">NeuralCodes.GreatCert.verify_size_le</a></h3>
+<p>Bound the number of blocks, the number of index entries plus block delimiters, and each individual index of every accepted witness.</p><pre class="source" tabindex="0"><code>theorem verify_size_le {C : Rows} {k : ℕ} {W : Witness} (hk : ∀ c ∈ C, c.length ≤ k)
+    (h : (verify C W).1 = true) :
+    W.length ≤ C.length * (2 ^ k - 1) ∧
+    2 * W.flatten.length + W.length ≤ (C.length * (2 ^ k - 1)) ^ 2 ∧
+    ∀ p ∈ W.flatten, p.1 &lt; C.length * (2 ^ k - 1) ∧ p.2 &lt; C.length * (2 ^ k - 1)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-0b79db448621d4bc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1541">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-58cf5c885f5dde75">
+<h3><a href="#d-58cf5c885f5dde75">NeuralCodes.GreatCert.testBound</a></h3>
+<p>Cost bound with <code>n</code> codewords and at most <code>B</code> face rows. The first summand covers the missing-face filter. Each link contributes its membership tests and its collapse verifier.</p><pre class="source" tabindex="0"><code>def testBound (n B : ℕ) := B * n + B * (B * (n + 1) + (3 * B + 2) * (B + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e0f8d3f86dea3ff">
+<h3><a href="#d-4e0f8d3f86dea3ff">NeuralCodes.GreatCert.verify_tests_le</a></h3>
+<p>The face-comparison bound is cubic in the number of input words for fixed <code>k</code>. It holds also when the certificate has out-of-range indices or the wrong number of blocks.</p><pre class="source" tabindex="0"><code>theorem verify_tests_le {C : Rows} {k : ℕ} (hk : ∀ c ∈ C, c.length ≤ k) (W : Witness) :
+    (verify C W).2 ≤ testBound C.length (C.length * (2 ^ k - 1))</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-4e0f8d3f86dea3ff/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L246">Source · L246 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1548">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cadc697c8040adf6">
+<h3><a href="#d-cadc697c8040adf6">NeuralCodes.GreatCert.locallyGreat_iff_certificate</a></h3>
+<p>Theorem 5.18, bounded certificates for local greatness. On lists presenting a code with words of length at most <code>k</code>, a certificate uses quadratically many indices and delimiters and can be checked with cubically many face comparisons for fixed <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem locallyGreat_iff_certificate {n k : ℕ} {C : Code n} {L : Rows} (e : Fin n ↪ ℕ)
+    (h : wordSet L = C.image (Finset.image e)) (hk : ∀ c ∈ L, c.length ≤ k) :
+    C.LocallyGreat ↔ ∃ W, (verify L W).1 = true ∧
+      2 * W.flatten.length + W.length ≤ (L.length * (2 ^ k - 1)) ^ 2 ∧
+      (verify L W).2 ≤ testBound L.length (L.length * (2 ^ k - 1))</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-cadc697c8040adf6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GreatCertificate.lean#L256">Source · L256 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1534">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.CollapseCertificate/">NeuralCodes.CollapseCertificate</a><a class="ref" href="../../modules/NeuralCodes.ListModel/">NeuralCodes.ListModel</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

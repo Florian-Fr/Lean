@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.SmallTables · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.SmallTables of the formalization of Convex neural codes (arXiv:1803.11516). Sizes of the two incidence tables. Every binary language with a polynomial time verifier admits a polynomial time transformation to formulas whose …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.SmallTables/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.SmallTables">
+<meta property="og:description" content="Lean module NeuralCodes.SmallTables of the formalization of Convex neural codes (arXiv:1803.11516). Sizes of the two incidence tables. Every binary language with a polynomial time verifier admits a polynomial time transformation to formulas whose …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.SmallTables/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.SmallTables">
+<meta name="twitter:description" content="Lean module NeuralCodes.SmallTables of the formalization of Convex neural codes (arXiv:1803.11516). Sizes of the two incidence tables. Every binary language with a polynomial time verifier admits a polynomial time transformation to formulas whose …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SmallTables</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Sizes of the two incidence tables</h1>
+
+<p>Every binary language with a polynomial time verifier admits a polynomial time transformation to formulas whose associated face and code tables both have polynomial length. The machine bound here is for the transformation to formulas.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.SmallTables</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/SmallTables.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-04690bb83894e609">
+<h3><a href="#d-04690bb83894e609">NeuralCodes.Cook.output_length</a></h3>
+<p>A bound on the output length of a polynomial time machine.</p><pre class="source" tabindex="0"><code>theorem output_length {A B : Type} {f : List A → List B}
+    (M : Turing.TM2ComputableInPolyTime id id f) :
+    ∃ p : Polynomial ℕ, ∀ w, (f w).length ≤ p.eval w.length</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-04690bb83894e609/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/SmallTables.lean#L20">Source · L20 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4442">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-68d32c78c1df9454">
+<h3><a href="#d-68d32c78c1df9454">NeuralCodes.Cook.tableBound</a></h3>
+<p>The common length bound for both tables, after substitution of a polynomial bound on the encoded formula length.</p><pre class="source" tabindex="0"><code>noncomputable def tableBound (p : Polynomial ℕ) : Polynomial ℕ :=
+  let m := p + C 1
+  let n := p + C 2
+  let faces := m * C 64 + (C 50 * m + C 30 * n + C 19) * C 24
+  let vertices := C 70 * m + C 40 * n + C 26
+  C 4 * (faces * (vertices + C 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/SmallTables.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2a903e97f459ce4">
+<h3><a href="#d-a2a903e97f459ce4">NeuralCodes.Cook.tableBound_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem tableBound_le (p : Polynomial ℕ) (a b : ℕ) (h : a ≤ p.eval b) :
+    4 * SAT.outputBound a ≤ (tableBound p).eval b</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-a2a903e97f459ce4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/SmallTables.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4449">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1412289a7858b4fd">
+<h3><a href="#d-1412289a7858b4fd">NeuralCodes.Cook.VerifierNP.small_tables</a></h3>
+<p>A common polynomial bounds the length of the tables for both problems on all inputs. Their dimensions and sparsities are bounded independently of the verifier.</p><pre class="source" tabindex="0"><code>theorem VerifierNP.small_tables {L : List Bool → Prop} (h : VerifierNP L) :
+    ∃ (f : List Bool → List Bool) (M : Turing.TM2ComputableInPolyTime id id f)
+      (p : Polynomial ℕ), (∀ k, Finite (M.tm.Γ k)) ∧ ∀ w,
+        (SAT.threeSAT (f w) ↔ L w) ∧
+        tableAnswer (fun _ C =&gt; PaperCollapsible C.complex)
+          (fun n C =&gt; faceTable n C ∧ C.IsSparse 4) (SAT.toCollapse (f w)) (L w) ∧
+        tableAnswer (fun _ C =&gt; C.LocallyGreat)
+          (fun _ C =&gt; C.IsSparse 5) (SAT.toGreat (f w)) (L w) ∧
+        (SAT.toCollapse (f w)).length ≤ p.eval w.length ∧
+        (SAT.toGreat (f w)).length ≤ p.eval w.length</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-1412289a7858b4fd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/SmallTables.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4456">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Hardness/">NeuralCodes.Hardness</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

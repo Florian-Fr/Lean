@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GCW.RealizationSequence · TopComb</title>
+<meta name="description" content="Lean module TopComb.GCW.RealizationSequence of TopComb. The exact sequence on equivariant homotopy classes. The quotient of maps on the n-skeleton by homotopy on the lower skeleton is canonically equivalent to the range of restriction on equivariant …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GCW.RealizationSequence/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GCW.RealizationSequence">
+<meta property="og:description" content="Lean module TopComb.GCW.RealizationSequence of TopComb. The exact sequence on equivariant homotopy classes. The quotient of maps on the n-skeleton by homotopy on the lower skeleton is canonically equivalent to the range of restriction on equivariant …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GCW.RealizationSequence/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GCW.RealizationSequence">
+<meta name="twitter:description" content="Lean module TopComb.GCW.RealizationSequence of TopComb. The exact sequence on equivariant homotopy classes. The quotient of maps on the n-skeleton by homotopy on the lower skeleton is canonically equivalent to the range of restriction on equivariant …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RealizationSequence</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The exact sequence on equivariant homotopy classes</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The quotient of maps on the n-skeleton by homotopy on the lower skeleton is canonically equivalent to the range of restriction on equivariant homotopy classes. This gives the obstruction sequence with that range as its middle term.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GCW.RealizationSequence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b52f647083a2f6ea">
+<h3><a href="#d-b52f647083a2f6ea">TopComb.RelGCWComplex.skeletalSetoid</a></h3>
+<p>Equivariant homotopy of maps on the n-skeleton, with the homotopy free to move on the base.</p><pre class="source" tabindex="0"><code>def skeletalSetoid (n : ℕ) : Setoid (SkeletonGMap K (Y := Y) n) where
+  r a b := ∃ F : a.toFun.Homotopy b.toFun, a.IsEquivariant b F
+  iseqv := {
+    refl := fun a ↦ ⟨.refl _, fun γ _ x ↦ a.map_smul γ x⟩
+    symm := fun ⟨F, hF⟩ ↦ ⟨F.symm, fun γ t x ↦ hF γ (unitInterval.symm t) x⟩
+    trans := by
+      rintro a b c ⟨F, hF⟩ ⟨H, hH⟩
+      refine ⟨F.trans H, ?_⟩
+      intro γ t x
+      rw [ContinuousMap.Homotopy.trans_apply, ContinuousMap.Homotopy.trans_apply]
+      split_ifs
+      exacts [hF γ _ x, hH γ _ x] }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L910">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2a9e50c4407fd23">
+<h3><a href="#d-e2a9e50c4407fd23">TopComb.RelGCWComplex.SkeletalClasses</a></h3>
+<p>Equivariant homotopy classes of maps from the n-skeleton to Y.</p><pre class="source" tabindex="0"><code>abbrev SkeletalClasses (n : ℕ) := Quotient (K.skeletalSetoid Y n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L42">Source · L42 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L918">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2e6b38d98e4bf80b">
+<h3><a href="#d-2e6b38d98e4bf80b">TopComb.RelGCWComplex.skeletalRestriction</a></h3>
+<p>Restriction from the next skeleton on equivariant homotopy classes.</p><pre class="source" tabindex="0"><code>def skeletalRestriction (n : ℕ) : K.SkeletalClasses Y (n + 1) → K.SkeletalClasses Y n :=
+  Quotient.lift (fun a ↦ Quotient.mk (K.skeletalSetoid Y n) a.restrictSucc)
+    (fun _ _ ⟨F, hF⟩ ↦ Quotient.sound (show ∃ _, _ from
+      ⟨(SkeletonGMap.restrictHomotopy F hF).homotopy,
+        (SkeletonGMap.restrictHomotopy F hF).map_smul⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L926">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f5d30932914731e">
+<h3><a href="#d-2f5d30932914731e">TopComb.RelGCWComplex.toRestrictionRange</a></h3>
+<p>View a class in the middle term as a point of the range of restriction.</p><pre class="source" tabindex="0"><code>def toRestrictionRange (n : ℕ) :
+    K.RestrictionImage Y (n + 1) → range (K.skeletalRestriction Y n) :=
+  Quotient.lift
+    (fun a ↦ ⟨Quotient.mk (K.skeletalSetoid Y n) a.restrictSucc,
+      Quotient.mk (K.skeletalSetoid Y (n + 1)) a, rfl⟩)
+    (fun _ _ ⟨k⟩ ↦ Subtype.ext (Quotient.sound (show ∃ _, _ from ⟨k.homotopy, k.map_smul⟩)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L934">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a75a7811349170a5">
+<h3><a href="#d-a75a7811349170a5">TopComb.RelGCWComplex.toRestrictionRange_bijective</a></h3>
+<pre class="source" tabindex="0"><code>theorem toRestrictionRange_bijective (n : ℕ) : Function.Bijective (K.toRestrictionRange Y n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L942">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6748d7bd165b9b89">
+<h3><a href="#d-6748d7bd165b9b89">TopComb.RelGCWComplex.restrictionRangeEquiv</a></h3>
+<p>Identify the middle term of the obstruction sequence with the literal range of the restriction map on homotopy classes.</p><pre class="source" tabindex="0"><code>def restrictionRangeEquiv (n : ℕ) :
+    K.RestrictionImage Y (n + 1) ≃ range (K.skeletalRestriction Y n) :=
+  Equiv.ofBijective _ (K.toRestrictionRange_bijective Y n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L950">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-58da9f6c2c8c024a">
+<h3><a href="#d-58da9f6c2c8c024a">TopComb.RelGCWComplex.restrictionToRange</a></h3>
+<p>Restrict twice, retaining the factorization through the intermediate skeleton.</p><pre class="source" tabindex="0"><code>def restrictionToRange (n : ℕ) :
+    K.SkeletalClasses Y (n + 2) → range (K.skeletalRestriction Y n) :=
+  fun q ↦ ⟨K.skeletalRestriction Y n (K.skeletalRestriction Y (n + 1) q), _, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L958">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9ce39141090cb5cd">
+<h3><a href="#d-9ce39141090cb5cd">TopComb.RelGCWComplex.obstructionOnRange</a></h3>
+<p>The homological obstruction on the range of restriction.</p><pre class="source" tabindex="0"><code>def obstructionOnRange (n : ℕ) :
+    range (K.skeletalRestriction Y n) →
+      K.cellularCohomology ℤ (homologyRep G ℤ Y (n + 1)) (n + 2) :=
+  fun q ↦ K.obstructionOnImage ℤ Y (n + 1) ((K.restrictionRangeEquiv Y n).symm q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L966">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a48009145e7360e2">
+<h3><a href="#d-a48009145e7360e2">TopComb.RelGCWComplex.obstructionOnRange_restriction</a></h3>
+<p>The value of the obstruction on the restriction of an equivariant map.</p><pre class="source" tabindex="0"><code>theorem obstructionOnRange_restriction {n : ℕ} (a : SkeletonGMap K (Y := Y) (n + 1)) :
+    K.obstructionOnRange Y n
+      ⟨Quotient.mk _ a.restrictSucc, Quotient.mk _ a, rfl⟩ = K.obstructionClass ℤ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L974">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-43edeb255c0a6dbd">
+<h3><a href="#d-43edeb255c0a6dbd">TopComb.RelGCWComplex.obstructionOnRange_exact</a></h3>
+<p>II(3.10) as a statement about the image of restriction on homotopy classes.</p><pre class="source" tabindex="0"><code>theorem obstructionOnRange_exact [Nonempty Y] {m : ℕ}
+    (hY : ∀ k &lt; m + 2, ∀ y : Y, Subsingleton (HomotopyGroup (Fin k) Y y))
+    (hn : ∀ j, K.isotropy (m + 2) j = ⊥) (hs : ∀ j, K.isotropy (m + 3) j = ⊥)
+    (q : range (K.skeletalRestriction Y (m + 1))) :
+    K.obstructionOnRange Y (m + 1) q = 0 ↔ q ∈ range (K.restrictionToRange Y (m + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/GCW/RealizationSequence.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ObstructionRealization.lean#L982">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GCW.RealizationRelative/">TopComb.GCW.RealizationRelative</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GCW.FundamentalCellular/">TopComb.GCW.FundamentalCellular</a><a class="ref" href="../../modules/TomDieck.ChapterII.Section3Realization/">TomDieck.ChapterII.Section3Realization</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

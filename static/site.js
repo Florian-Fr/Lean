@@ -1,6 +1,12 @@
 "use strict";
 const normalize = value => value.normalize("NFKD").toLowerCase().replace(/\p{M}/gu, "")
-  .replace(/\bz\s*\/\s*2z?\b/g, "z2").replace(/[_/–—‑−-]+/g, " ").replace(/\s+/g, " ").trim();
+  .replace(/\bz\s*\/\s*2z?\b/g, "z2").replace(/[_/–—‑−-]+/g, " ")
+  .replace(/\b([ivx]+)\s*\((\d+\.\d+)\)/g, " $1.$2 ")
+  .replace(/\s+/g, " ").trim();
+
+// A substring match for II(2.4) would also include III(2.4).
+const hasTerm = (text, term) => /^[ivx]+\.\d+\.\d+$/.test(term)
+  ? text.split(" ").includes(term) : text.includes(term);
 
 const query = document.querySelector("#q");
 if (query) {
@@ -31,15 +37,23 @@ for (const button of document.querySelectorAll(".copy")) {
   });
 }
 
+// A link from the table of methods lands on the list of modules for that package.
+function showProofModules() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches("details.proof-modules")) target.open = true;
+}
+showProofModules();
+window.addEventListener("hashchange", showProofModules);
+
 const filter = document.querySelector("[data-filter]");
 if (filter) {
   const items = Array.from(document.querySelectorAll("[data-item]"));
-  const text = items.map(item => normalize(item.textContent));
+  const text = items.map(item => normalize(item.textContent + " " + (item.dataset.terms || "")));
   const update = () => {
     const terms = normalize(filter.value).split(" ");
     let count = 0;
     items.forEach((item, i) => {
-      item.hidden = !terms.every(t => text[i].includes(t));
+      item.hidden = !terms.every(t => hasTerm(text[i], t));
       if (!item.hidden) count++;
     });
     for (const group of document.querySelectorAll("[data-group]")) {

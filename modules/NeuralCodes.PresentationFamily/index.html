@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.PresentationFamily · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.PresentationFamily of the formalization of Convex neural codes (arXiv:1803.11516). A computable family of presentations and identities. For any recursively enumerable predicate, the groups in this family are trivial precisely …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.PresentationFamily/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.PresentationFamily">
+<meta property="og:description" content="Lean module NeuralCodes.PresentationFamily of the formalization of Convex neural codes (arXiv:1803.11516). A computable family of presentations and identities. For any recursively enumerable predicate, the groups in this family are trivial precisely …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.PresentationFamily/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.PresentationFamily">
+<meta name="twitter:description" content="Lean module NeuralCodes.PresentationFamily of the formalization of Convex neural codes (arXiv:1803.11516). A computable family of presentations and identities. For any recursively enumerable predicate, the groups in this family are trivial precisely …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PresentationFamily</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>A computable family of presentations and identities</h1>
+
+<p>For any recursively enumerable predicate, the groups in this family are trivial precisely on positive instances. One relation per generator accounts for the whole abelianization of the free group. For each further relation there is an identity with the corresponding unit vector of signed multiplicities. These are algebraic data for the construction of acyclic complexes in the contractibility problem.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.PresentationFamily</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PresentationFamily.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9ea665cb3008e384">
+<h3><a href="#d-9ea665cb3008e384">NeuralCodes.Rabin.SplitsCentral</a></h3>
+<p>Every surjection onto the group with central kernel has a section.</p><pre class="source" tabindex="0"><code>def SplitsCentral (P : Type) [Group P] : Prop :=
+  ∀ {G : Type} [Group G] (f : G →* P), Function.Surjective f → f.ker ≤ Subgroup.center G →
+    ∃ g : P →* G, f.comp g = MonoidHom.id _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PresentationFamily.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a4020c312356891">
+<h3><a href="#d-5a4020c312356891">NeuralCodes.Rabin.Family</a></h3>
+<p>Indexed presentations with effective identities. The finite interval labels the relators singled out by the identities, and the other labels are the generators.</p><pre class="source" tabindex="0"><code>structure Family {X : Type} [Primcodable X] (p : X → Prop)
+    (I : Type) [Fintype I] [DecidableEq I] [Primcodable I] (k : ℕ) where
+  rel : X → Fin k ⊕ I → List (I × Bool)
+  ids : X → Fin k → List (Factor I (Fin k ⊕ I))
+  rel_prim : Primrec₂ rel
+  ids_comp : Computable₂ ids
+  unit : ∀ x j, UnitIdentity (rel x) j (ids x j)
+  exactness : ∀ x (G : Type) [CommGroup G], ExactCochains (FreeGroup.mk ∘ rel x) G
+  perfect : ∀ x, Group.IsPerfect (Presented (rel x))
+  splitting : ∀ x, SplitsCentral (Presented (rel x))
+  trivial : ∀ x, Subsingleton (Presented (rel x)) ↔ p x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PresentationFamily.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f1438be180aa0b2">
+<h3><a href="#d-5f1438be180aa0b2">NeuralCodes.Rabin.presentation_family</a></h3>
+<p>The sizes of the index sets are independent of both the input and the predicate.</p><pre class="source" tabindex="0"><code>theorem presentation_family :
+    ∃ (I : Type) (_ : Fintype I) (_ : DecidableEq I) (_ : Primcodable I) (k : ℕ),
+      ∀ {X : Type} [Primcodable X] {p : X → Prop}, REPred p → Nonempty (Family p I k)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-5f1438be180aa0b2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PresentationFamily.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L6425">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.CentralSplit/">NeuralCodes.CentralSplit</a><a class="ref" href="../../modules/NeuralCodes.IdentityFamily/">NeuralCodes.IdentityFamily</a><a class="ref" href="../../modules/NeuralCodes.PresentationCochains/">NeuralCodes.PresentationCochains</a><a class="ref" href="../../modules/NeuralCodes.HaltingComplete/">NeuralCodes.HaltingComplete</a><span class="ref muted">Mathlib.Data.Fintype.EquivFin</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.NumberPresentation/">NeuralCodes.NumberPresentation</a><a class="ref" href="../../modules/NeuralCodes.PresentationReduction/">NeuralCodes.PresentationReduction</a><a class="ref" href="../../modules/NeuralCodes.SplitKernel/">NeuralCodes.SplitKernel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

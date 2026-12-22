@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.RouteBuilder · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.RouteBuilder of the formalization of Convex neural codes (arXiv:1803.11516). Constructing the walks of the gates. Starting with the triangle containing the ports, insert a return trip along each protected wire once its …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.RouteBuilder/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.RouteBuilder">
+<meta property="og:description" content="Lean module NeuralCodes.RouteBuilder of the formalization of Convex neural codes (arXiv:1803.11516). Constructing the walks of the gates. Starting with the triangle containing the ports, insert a return trip along each protected wire once its …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.RouteBuilder/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.RouteBuilder">
+<meta name="twitter:description" content="Lean module NeuralCodes.RouteBuilder of the formalization of Convex neural codes (arXiv:1803.11516). Constructing the walks of the gates. Starting with the triangle containing the ports, insert a return trip along each protected wire once its …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RouteBuilder</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Constructing the walks of the gates</h1>
+
+<p>Starting with the triangle containing the ports, insert a return trip along each protected wire once its starting vertex occurs in the walk. Three scans suffice. The first visits both poles via the axis. The second reaches the starting points of the bases and stems. The third incorporates every remaining protected wire.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.RouteBuilder</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4961f346475bae8e">
+<h3><a href="#d-4961f346475bae8e">NeuralCodes.SAT.Builder.extend</a></h3>
+<p>Insert a return trip to <code>y</code> at the first occurrence of <code>x</code>.</p><pre class="source" tabindex="0"><code>def extend {V : Type*} [DecidableEq V] (x y a : V) (l : List V) : List V :=
+  if x = a then y :: a :: l else
+    match l with
+    | [] =&gt; []
+    | b :: m =&gt; b :: extend x y b m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-152de3ad212aabff">
+<h3><a href="#d-152de3ad212aabff">NeuralCodes.SAT.Builder.wires</a></h3>
+<p>List the wires by kind and by variable or clause.</p><pre class="source" tabindex="0"><code>def wires (m n : ℕ) : List (Wire m n) :=
+  [.axis, .stop, .tail] ++
+  (List.finRange m).flatMap (fun i =&gt; [.leg i false, .leg i true, .base i,
+    .sig i false, .sig i true, .path i false, .path i true, .stem i false, .stem i true]) ++
+  (List.finRange n).flatMap (fun j =&gt; [.input j true false, .input j true true,
+    .input j false false, .input j false true])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-225aa5012bb8462e">
+<h3><a href="#d-225aa5012bb8462e">NeuralCodes.SAT.Builder.ends</a></h3>
+<p>Order the endpoints with the axis starting at the chosen pole.</p><pre class="source" tabindex="0"><code>def ends (b : Bool) : Wire m n → Vertex m n × Vertex m n
+  | .axis =&gt; (pole b, pole (!b))
+  | .leg i a =&gt; (pole a, foot i a)
+  | .base i =&gt; (foot i true, foot i false)
+  | .sig i a =&gt; (pole a, tip i a)
+  | .path i a =&gt; (pole a, aux i a)
+  | .stem i a =&gt; (aux i a, tip i a)
+  | .input j f a =&gt; (pole a, node j f)
+  | .stop =&gt; (pole true, last)
+  | .tail =&gt; (pole false, last)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6aeadae0e2d585be">
+<h3><a href="#d-6aeadae0e2d585be">NeuralCodes.SAT.Builder.State</a></h3>
+<p>Current walk after the starting pole and wires with a return trip in it.</p><pre class="source" tabindex="0"><code>structure State (m n : ℕ) where
+  path : List (Vertex m n)
+  done : Finset (Wire m n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78ee1f56ee8de742">
+<h3><a href="#d-78ee1f56ee8de742">NeuralCodes.SAT.Builder.eligible</a></h3>
+<p>A wire of this gate that requires a return trip.</p><pre class="source" tabindex="0"><code>def eligible (w : Wire m n) : Prop := Uses φ g w ∧ ¬Port g w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0d621bda670299e">
+<h3><a href="#d-e0d621bda670299e">NeuralCodes.SAT.Builder.step</a></h3>
+<p>Insert a return trip along a reachable wire at most once.</p><pre class="source" tabindex="0"><code>def step (s : State m n) (w : Wire m n) : State m n :=
+  if eligible φ g w ∧ w ∉ s.done ∧ (ends b w).1 ∈ pole b :: s.path then
+    ⟨extend (ends b w).1 (ends b w).2 (pole b) s.path, insert w s.done⟩
+  else s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-035407cb807a8525">
+<h3><a href="#d-035407cb807a8525">NeuralCodes.SAT.Builder.pass</a></h3>
+<p>Scan the wires in enumeration order.</p><pre class="source" tabindex="0"><code>def pass (s : State m n) : State m n :=
+  (wires m n).foldl (step φ g b) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3765c51db1774445">
+<h3><a href="#d-3765c51db1774445">NeuralCodes.SAT.Builder.valid</a></h3>
+<p>A closed walk with multiplicities given by its triangle and recorded return trips.</p><pre class="source" tabindex="0"><code>def valid (T : Finset (Finset (Vertex m n))) (s : State m n) : Prop :=
+  endAt (pole b) s.path = pole b ∧ s.path.length = 3 + 2 * s.done.card ∧
+  (∀ w ∈ s.done, eligible φ g w) ∧
+  ∀ e, (steps (pole b) s.path).count e =
+    (if e ∈ T then 1 else 0) + if e ∈ s.done.image edge then 2 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65f0c80fde2dcc3c">
+<h3><a href="#d-65f0c80fde2dcc3c">NeuralCodes.SAT.Builder.build</a></h3>
+<p>Three scans starting from the triangle of a gate.</p><pre class="source" tabindex="0"><code>def build (s t : Vertex m n) : State m n :=
+  let p := pass φ g b
+  p (p (p ⟨[s, t, pole b], ∅⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a74e5b8c69bdfdb8">
+<h3><a href="#d-a74e5b8c69bdfdb8">NeuralCodes.SAT.Builder.build_spec</a></h3>
+<p>The scans visit every eligible wire and preserve the multiplicity formula.</p><pre class="source" tabindex="0"><code>theorem build_spec {s t : Vertex m n}
+    (hrs : pole b ≠ s) (hst : s ≠ t) (htr : t ≠ pole b) :
+    valid φ g b {{pole b, s}, {s, t}, {t, pole b}} (build φ g b s t) ∧
+      ∀ w, eligible φ g w → w ∈ (build φ g b s t).done</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50f06aef1c41b081">
+<h3><a href="#d-50f06aef1c41b081">NeuralCodes.SAT.Builder.fromTriangle</a></h3>
+<p>Package the walk, its correctness, and the length bound for a chosen triangle.</p><pre class="source" tabindex="0"><code>def fromTriangle (s t : Vertex m n)
+    (hrs : pole b ≠ s) (hst : s ≠ t) (htr : t ≠ pole b)
+    (hP : ∀ w, Port g w → edge w ∈ ({{pole b, s}, {s, t}, {t, pole b}} :
+      Finset (Finset (Vertex m n))))
+    (h₁ : ∃ w, Uses φ g w ∧ edge w = {pole b, s})
+    (h₂ : ∃ w, Uses φ g w ∧ edge w = {s, t})
+    (h₃ : ∃ w, Uses φ g w ∧ edge w = {t, pole b}) :
+    {q : Route φ g // q.len ≤ 3 + 2 * ({w | Uses φ g w} : Set (Wire m n)).ncard}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b38c323a0d1ba7bb">
+<h3><a href="#d-b38c323a0d1ba7bb">NeuralCodes.SAT.Builder.plan</a></h3>
+<p>Choose the triangle corresponding to the kind of gate and compute the route.</p><pre class="source" tabindex="0"><code>def plan :
+    {q : Route φ g // q.len ≤ 3 + 2 * ({w | Uses φ g w} : Set (Wire m n)).ncard}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c8f427e9525a369">
+<h3><a href="#d-9c8f427e9525a369">NeuralCodes.SAT.makeRoute</a></h3>
+<p>Construct the boundary walk of a gate by three scans of the wires.</p><pre class="source" tabindex="0"><code>def makeRoute (φ : Formula m n) (g : Gate m n) : Route φ g :=
+  (Builder.plan φ g).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L340">Source · L340 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c74aae921fb7f9ce">
+<h3><a href="#d-c74aae921fb7f9ce">NeuralCodes.SAT.makeRoute_bound</a></h3>
+<p>Each wire used by a gate contributes at most two steps beyond the initial triangle.</p><pre class="source" tabindex="0"><code>theorem makeRoute_bound (φ : Formula m n) (g : Gate m n) :
+    (makeRoute φ g).len ≤ 3 + 2 * ({w | Uses φ g w} : Set (Wire m n)).ncard</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-c74aae921fb7f9ce/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RouteBuilder.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L3033">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.GateWalk/">NeuralCodes.GateWalk</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Gates/">NeuralCodes.Gates</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

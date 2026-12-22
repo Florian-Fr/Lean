@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.CategoryModules.EIExternal · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.CategoryModules.EIExternal of TopComb. External tensor products and their singular parts. T. tom Dieck, *Transformation Groups*, I(11.30)–(11.32).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIExternal/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.CategoryModules.EIExternal">
+<meta property="og:description" content="Lean module TopComb.Algebra.CategoryModules.EIExternal of TopComb. External tensor products and their singular parts. T. tom Dieck, *Transformation Groups*, I(11.30)–(11.32).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIExternal/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.CategoryModules.EIExternal">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.CategoryModules.EIExternal of TopComb. External tensor products and their singular parts. T. tom Dieck, *Transformation Groups*, I(11.30)–(11.32).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EIExternal</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>External tensor products and their singular parts</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>T. tom Dieck, *Transformation Groups*, I(11.30)–(11.32). The external tensor product of right modules over two categories is a right module over the product category. A morphism of the latter fails to be invertible exactly when one of its two components fails to be invertible.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.CategoryModules.EIExternal</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1b254a22353fcbd1">
+<h3><a href="#d-1b254a22353fcbd1">TopComb.EIExternal.tensor</a></h3>
+<p>The external tensor product of two right modules over small categories.</p><pre class="source" tabindex="0"><code>abbrev tensor : (Γ × Λ)ᵒᵖ ⥤ ModuleCat.{u} R where
+  obj z := ModuleCat.of R (M.obj (op z.unop.1) ⊗[R] N.obj (op z.unop.2))
+  map f := ModuleCat.ofHom (TensorProduct.map (M.map f.unop.1.op).hom (N.map f.unop.2.op).hom)
+  map_id z := by
+    apply ModuleCat.hom_ext
+    change TensorProduct.map (M.map (𝟙 _)).hom (N.map (𝟙 _)).hom = _
+    rw [M.map_id, N.map_id]
+    exact TensorProduct.map_id
+  map_comp f g := by
+    apply ModuleCat.hom_ext
+    change TensorProduct.map (M.map (f.unop.1.op ≫ g.unop.1.op)).hom
+      (N.map (f.unop.2.op ≫ g.unop.2.op)).hom = _
+    rw [M.map_comp, N.map_comp]
+    exact TensorProduct.map_comp _ _ _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2143f4f34d0e05cf">
+<h3><a href="#d-2143f4f34d0e05cf">TopComb.EIExternal.tensor_map_tmul</a></h3>
+<pre class="source" tabindex="0"><code>theorem tensor_map_tmul {x x&#39; : Γ} {y y&#39; : Λ} (f : x ⟶ x&#39;) (g : y ⟶ y&#39;)
+    (m : M.obj (op x&#39;)) (n : N.obj (op y&#39;)) :
+    (tensor M N).map (CategoryTheory.Prod.mkHom f g).op (m ⊗ₜ[R] n) =
+      M.map f.op m ⊗ₜ[R] N.map g.op n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-27d43ca67bb26979">
+<h3><a href="#d-27d43ca67bb26979">TopComb.EIExternal.map</a></h3>
+<p>The tensor product of natural transformations of right modules.</p><pre class="source" tabindex="0"><code>def map {M M&#39; : Γᵒᵖ ⥤ ModuleCat.{u} R} {N N&#39; : Λᵒᵖ ⥤ ModuleCat.{u} R}
+    (α : M ⟶ M&#39;) (β : N ⟶ N&#39;) : tensor M N ⟶ tensor M&#39; N&#39; where
+  app z := ModuleCat.ofHom
+    (TensorProduct.map (α.app (op z.unop.1)).hom (β.app (op z.unop.2)).hom)
+  naturality := by
+    intro z z&#39; f
+    apply ModuleCat.hom_ext
+    refine TensorProduct.ext&#39; fun m n =&gt; ?_
+    exact congrArg₂ (fun a b =&gt; a ⊗ₜ[R] b)
+      (ConcreteCategory.congr_hom (α.naturality f.unop.1.op) m)
+      (ConcreteCategory.congr_hom (β.naturality f.unop.2.op) n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-09bc2692e824d3c8">
+<h3><a href="#d-09bc2692e824d3c8">TopComb.EIExternal.pointFactors</a></h3>
+<p>Identify the category of endomorphisms of a pair with the product of the two point categories, by taking components of the arrows.</p><pre class="source" tabindex="0"><code>def pointFactors : PointCat (x,y) ⥤ PointCat x × PointCat y where
+  obj _ := (pointObj x, pointObj y)
+  map f := CategoryTheory.Prod.mkHom (InducedCategory.homMk f.hom.1)
+    (InducedCategory.homMk f.hom.2)
+  map_id _ := rfl
+  map_comp _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-028963c142234143">
+<h3><a href="#d-028963c142234143">TopComb.EIExternal.pointTensor</a></h3>
+<p>The external tensor product of coefficient modules at a pair of objects.</p><pre class="source" tabindex="0"><code>def pointTensor (A : (PointCat x)ᵒᵖ ⥤ ModuleCat.{u} R)
+    (B : (PointCat y)ᵒᵖ ⥤ ModuleCat.{u} R) : (PointCat (x,y))ᵒᵖ ⥤ ModuleCat.{u} R :=
+  (pointFactors x y).op ⋙ tensor A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4d3fd74fc3a965eb">
+<h3><a href="#d-4d3fd74fc3a965eb">TopComb.EIExternal.generators</a></h3>
+<p>Generators of the singular part on the product. The two arrows may both be non-isomorphisms.</p><pre class="source" tabindex="0"><code>def generators : Set (M.obj (op x) ⊗[R] N.obj (op y)) :=
+  {t | ∃ (a : Γ) (b : Λ) (f : x ⟶ a) (g : y ⟶ b), (¬ IsIso f ∨ ¬ IsIso g) ∧
+    ∃ m n, M.map f.op m ⊗ₜ[R] N.map g.op n = t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0ac23ae02673c044">
+<h3><a href="#d-0ac23ae02673c044">TopComb.EIExternal.singularPart_eq_span</a></h3>
+<p>I(11.32). It suffices to take pure tensors in the images of the maps <code>M(f) ⊗ N(g)</code> for pairs with at least one non-isomorphism.</p><pre class="source" tabindex="0"><code>theorem singularPart_eq_span :
+    singularPart (tensor M N) (x,y) = Submodule.span R (generators M N x y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cce4cb1be622103d">
+<h3><a href="#d-cce4cb1be622103d">TopComb.EIExternal.singular_left</a></h3>
+<p>A pure tensor singular in the left factor is singular in the product.</p><pre class="source" tabindex="0"><code>theorem singular_left (m : M.obj (op x)) (hm : m ∈ singularPart M x) (n : N.obj (op y)) :
+    m ⊗ₜ[R] n ∈ singularPart (tensor M N) (x,y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ad97a8179df4bdc8">
+<h3><a href="#d-ad97a8179df4bdc8">TopComb.EIExternal.singular_right</a></h3>
+<p>A pure tensor singular in the right factor is singular in the product.</p><pre class="source" tabindex="0"><code>theorem singular_right (m : M.obj (op x)) (n : N.obj (op y)) (hn : n ∈ singularPart N y) :
+    m ⊗ₜ[R] n ∈ singularPart (tensor M N) (x,y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIExternal.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIExternal.lean#L85">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EISplitting/">TopComb.Algebra.CategoryModules.EISplitting</a><span class="ref muted">Mathlib.CategoryTheory.Products.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.TensorProduct.Quotient</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIExternalExact/">TopComb.Algebra.CategoryModules.EIExternalExact</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIExternalGenerators/">TopComb.Algebra.CategoryModules.EIExternalGenerators</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.RabinBasis · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.RabinBasis of the formalization of Convex neural codes (arXiv:1803.11516). The gluing words as a basis after abelianization. In an abelian group the conjugations disappear and the commutators are trivial.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.RabinBasis/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.RabinBasis">
+<meta property="og:description" content="Lean module NeuralCodes.RabinBasis of the formalization of Convex neural codes (arXiv:1803.11516). The gluing words as a basis after abelianization. In an abelian group the conjugations disappear and the commutators are trivial.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.RabinBasis/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.RabinBasis">
+<meta name="twitter:description" content="Lean module NeuralCodes.RabinBasis of the formalization of Convex neural codes (arXiv:1803.11516). The gluing words as a basis after abelianization. In an abelian group the conjugations disappear and the commutators are trivial.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RabinBasis</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>The gluing words as a basis after abelianization</h1>
+
+<p>In an abelian group the conjugations disappear and the commutators are trivial. The two families of relations then determine the two sides separately. Each side recovers its extra letters directly and its original letters by removing a common factor.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.RabinBasis</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RabinBasis.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-550dc94437abc0a4">
+<h3><a href="#d-550dc94437abc0a4">NeuralCodes.Rabin.recover</a></h3>
+<p>Recover the generator values from prescribed values of the gluing words.</p><pre class="source" tabindex="0"><code>def recover (u : L A → G) (l : L A) : G :=
+  let y := fun a =&gt; if l.1 then (u (l.1, a))⁻¹ else u (l.1, a)
+  match l.2 with
+  | none =&gt; y none
+  | some none =&gt; y (some none)
+  | some (some i) =&gt; y (some (some i)) * (y (some none))⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RabinBasis.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6741b996fb0f57b">
+<h3><a href="#d-e6741b996fb0f57b">NeuralCodes.Rabin.basisEquiv</a></h3>
+<p>Extension along the gluing words and its explicit inverse for an abelian target.</p><pre class="source" tabindex="0"><code>def basisEquiv (d : L A → ℕ) (w : FreeGroup A) : (L A → G) ≃ (L A → G) where
+  toFun v l := FreeGroup.lift v (joinRel d w l)
+  invFun := recover
+  left_inv v := by
+    funext l
+    rcases l with ⟨(_ | _), (_ | (_ | i))⟩ &lt;;&gt; simp [recover, evaluate, weight]
+  right_inv u := by
+    funext l
+    rcases l with ⟨(_ | _), (_ | (_ | i))⟩ &lt;;&gt; simp [evaluate, weight, recover]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RabinBasis.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f135e77e2148f09">
+<h3><a href="#d-6f135e77e2148f09">NeuralCodes.Rabin.basis</a></h3>
+<p>Every assignment of values to the gluing words in an abelian group extends to a unique assignment to the presentation generators.</p><pre class="source" tabindex="0"><code>theorem basis (d : L A → ℕ) (w : FreeGroup A) :
+    Function.Bijective (fun v : L A → G =&gt; fun l : L A =&gt; FreeGroup.lift v (joinRel d w l))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/RabinBasis.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L6474">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.RabinMaps/">NeuralCodes.RabinMaps</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.CentralAdjust/">NeuralCodes.CentralAdjust</a><a class="ref" href="../../modules/NeuralCodes.PresentationCochains/">NeuralCodes.PresentationCochains</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

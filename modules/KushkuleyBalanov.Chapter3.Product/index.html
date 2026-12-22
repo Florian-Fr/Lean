@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KushkuleyBalanov.Chapter3.Product · TopComb</title>
+<meta name="description" content="Lean module KushkuleyBalanov.Chapter3.Product of the formalization of Degree theory for equivariant maps. Chapter 3, §3.3. A defining function for the nonfree locus on a sphere. For a finite group of linear isometries, take the product of the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.Product/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KushkuleyBalanov.Chapter3.Product">
+<meta property="og:description" content="Lean module KushkuleyBalanov.Chapter3.Product of the formalization of Degree theory for equivariant maps. Chapter 3, §3.3. A defining function for the nonfree locus on a sphere. For a finite group of linear isometries, take the product of the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.Product/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KushkuleyBalanov.Chapter3.Product">
+<meta name="twitter:description" content="Lean module KushkuleyBalanov.Chapter3.Product of the formalization of Degree theory for equivariant maps. Chapter 3, §3.3. A defining function for the nonfree locus on a sphere. For a finite group of linear isometries, take the product of the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/KushkuleyBalanov/">KushkuleyBalanov</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Product</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Degree theory for equivariant maps &nbsp; / &nbsp; Module</span>
+<h1>Chapter 3, §3.3. A defining function for the nonfree locus on a sphere</h1>
+
+<p>For a finite group of linear isometries, take the product of the squared displacements by the nonidentity elements. Conjugation permutes the factors. The product vanishes precisely where the stabilizer is nontrivial. The linear product estimate gives a tangent vector of positive derivative at each point on a sufficiently small positive level of the sphere restriction. Applying the construction to the image group gives the nonprincipal locus even when the action has a kernel.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import KushkuleyBalanov.Chapter3.Product</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-189642b576ccecb3">
+<h3><a href="#d-189642b576ccecb3">KushkuleyBalanov.displacementIndices</a></h3>
+<p>The factors are indexed by nonidentity elements.</p><pre class="source" tabindex="0"><code>def displacementIndices (G : Type*) [Group G] [Finite G] : Finset G :=
+  letI := Fintype.ofFinite G
+  Finset.univ.erase 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ca3d88ac53334b3">
+<h3><a href="#d-7ca3d88ac53334b3">KushkuleyBalanov.mem_displacementIndices</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_displacementIndices (g : G) :
+    g ∈ displacementIndices G ↔ g ≠ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L668">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa79ffb372454aff">
+<h3><a href="#d-fa79ffb372454aff">KushkuleyBalanov.displacement</a></h3>
+<p>Displacement by a group element as a continuous linear operator.</p><pre class="source" tabindex="0"><code>def displacement (g : G) : E →L[ℝ] E :=
+  (ρ g).toContinuousLinearEquiv.toContinuousLinearMap - ContinuousLinearMap.id ℝ E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a848bb650bef60f2">
+<h3><a href="#d-a848bb650bef60f2">KushkuleyBalanov.displacement_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem displacement_apply (g : G) (x : E) :
+    displacement ρ g x = ρ g x - x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L675">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-007e97613958519a">
+<h3><a href="#d-007e97613958519a">KushkuleyBalanov.displacementProduct</a></h3>
+<p>Product of squared displacements for a finite orthogonal action.</p><pre class="source" tabindex="0"><code>def displacementProduct : E → ℝ :=
+  normSqProduct (displacement ρ) (displacementIndices G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3caea3c7edc2f701">
+<h3><a href="#d-3caea3c7edc2f701">KushkuleyBalanov.displacementProduct_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem displacementProduct_apply (x : E) :
+    displacementProduct ρ x = ∏ g ∈ displacementIndices G, ‖ρ g x - x‖ ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L682">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2fc6db135bcfd2da">
+<h3><a href="#d-2fc6db135bcfd2da">KushkuleyBalanov.displacementProduct_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem displacementProduct_eq_zero_iff (x : E) :
+    displacementProduct ρ x = 0 ↔ ∃ g : G, g ≠ 1 ∧ ρ g x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L687">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d8adc6725ab0324">
+<h3><a href="#d-7d8adc6725ab0324">KushkuleyBalanov.displacementProduct_invariant</a></h3>
+<p>The displacement of a translate by a conjugate is the translate of the original displacement. Hence conjugation permutes the factors in the product.</p><pre class="source" tabindex="0"><code>theorem displacementProduct_invariant (h : G) (x : E) :
+    displacementProduct ρ (ρ h x) = displacementProduct ρ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L692">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec79da73c984a893">
+<h3><a href="#d-ec79da73c984a893">KushkuleyBalanov.lemma_3_7_orthogonal</a></h3>
+<p>Lemma 3.7 in part (p. 59), a product estimate for orthogonal actions. At a nonfree unit vector <code>z</code>, all nearby free points have positive directional derivative along <code>⟪x,z⟫ x - z</code>. This vector is tangent when <code>x</code> is a unit vector. The estimate concerns the product of squared displacements, not the book's function, and takes the place of items (iii) and (iv).</p><pre class="source" tabindex="0"><code>theorem lemma_3_7_orthogonal {z : E} (hz : ‖z‖ = 1)
+    (hfix : ∃ g : G, g ≠ 1 ∧ ρ g z = z) :
+    ∀ᶠ x in 𝓝 z, (∀ g : G, ρ g x = x → g = 1) →
+      0 &lt; fderiv ℝ (displacementProduct ρ) x (⟪x, z⟫ • x - z)</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-ec79da73c984a893/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L697">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ac6e9f3d5c4ce38">
+<h3><a href="#d-8ac6e9f3d5c4ce38">KushkuleyBalanov.orthogonalSphereMap</a></h3>
+<p>The action of <code>g</code> restricted to the unit sphere.</p><pre class="source" tabindex="0"><code>def orthogonalSphereMap (g : G) (x : sphere (0 : E) 1) : sphere (0 : E) 1 :=
+  ⟨ρ g x, by simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74c5ef555a481caa">
+<h3><a href="#d-74c5ef555a481caa">KushkuleyBalanov.orthogonalSphereMulAction</a></h3>
+<p>The sphere action induced by the orthogonal representation.</p><pre class="source" tabindex="0"><code>abbrev orthogonalSphereMulAction : MulAction G (sphere (0 : E) 1) where
+  smul := orthogonalSphereMap ρ
+  one_smul x := Subtype.ext (by change ρ 1 x = (x : E); rw [map_one]; rfl)
+  mul_smul g h x := Subtype.ext (by
+    change ρ (g * h) x = ρ g (ρ h x)
+    rw [map_mul]
+    rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33ebd90b15938076">
+<h3><a href="#d-33ebd90b15938076">KushkuleyBalanov.isPrincipalOrbit_orthogonalSphere_iff</a></h3>
+<p>The principal points are exactly the points whose stabilizer acts trivially on the representation. A finite union of proper fixed subspaces cannot cover the ambient real vector space.</p><pre class="source" tabindex="0"><code>theorem isPrincipalOrbit_orthogonalSphere_iff (x : sphere (0 : E) 1) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L706">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e4d4dbac4be19887">
+<h3><a href="#d-e4d4dbac4be19887">KushkuleyBalanov.contMDiff_orthogonalSphereMap</a></h3>
+<p>Each group element acts smoothly on the sphere.</p><pre class="source" tabindex="0"><code>theorem contMDiff_orthogonalSphereMap (g : G) :
+    ContMDiff (𝓡 n) (𝓡 n) ∞ (orthogonalSphereMap ρ g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L711">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e81fe59c5ba8e2d">
+<h3><a href="#d-1e81fe59c5ba8e2d">KushkuleyBalanov.lemma_3_6_orthogonal_sphere</a></h3>
+<p>Lemma 3.6 (pp. 58–60) on representation spheres for finite groups. The smooth invariant function is defined on the entire sphere. Its zero set is the nonfree locus, and its manifold differential is nonzero on every sufficiently small positive level.</p><pre class="source" tabindex="0"><code>theorem lemma_3_6_orthogonal_sphere :
+    ∃ (f : sphere (0 : E) 1 → ℝ) (c : ℝ), 0 &lt; c ∧ ContMDiff (𝓡 n) 𝓘(ℝ) ∞ f ∧
+      (∀ g x, f (orthogonalSphereMap ρ g x) = f x) ∧ (∀ x, 0 ≤ f x) ∧
+      (∀ x, f x = 0 ↔ ∃ g : G, g ≠ 1 ∧ orthogonalSphereMap ρ g x = x) ∧
+      ∀ x, 0 &lt; f x → f x ≤ c → mfderiv (𝓡 n) 𝓘(ℝ) f x ≠ 0</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-1e81fe59c5ba8e2d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L716">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3d1df42d4b28fd2e">
+<h3><a href="#d-3d1df42d4b28fd2e">KushkuleyBalanov.lemma_3_6_orthogonal_principal</a></h3>
+<p>Lemma 3.6 for finite orthogonal actions on spheres, including actions with a kernel. Passing to the image group counts each nonidentity isometry once.</p><pre class="source" tabindex="0"><code>theorem lemma_3_6_orthogonal_principal :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-3d1df42d4b28fd2e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/Product.lean#L204">Source · L204 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter3.lean#L721">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.NormSqProduct/">TopComb.TransformationGroups.NormSqProduct</a><span class="ref muted">Mathlib.Geometry.Manifold.Instances.Sphere</span><a class="ref" href="../../modules/TopComb.TransformationGroups.PrincipalOrbit/">TopComb.TransformationGroups.PrincipalOrbit</a><span class="ref muted">Mathlib.Algebra.Module.Submodule.Union</span><span class="ref muted">Mathlib.Analysis.Normed.Module.Normalize</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.SphereTube/">KushkuleyBalanov.Chapter3.SphereTube</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.StratumProduct/">KushkuleyBalanov.Chapter3.StratumProduct</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

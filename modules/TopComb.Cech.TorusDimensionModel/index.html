@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cech.TorusDimensionModel · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cech.TorusDimensionModel of TopComb. A real representation realizing the connected fixed dimensions. Use a trivial real summand and one complex rotation plane for each copy of a weight.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cech.TorusDimensionModel/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cech.TorusDimensionModel">
+<meta property="og:description" content="Lean module TopComb.Cech.TorusDimensionModel of TopComb. A real representation realizing the connected fixed dimensions. Use a trivial real summand and one complex rotation plane for each copy of a weight.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cech.TorusDimensionModel/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cech.TorusDimensionModel">
+<meta name="twitter:description" content="Lean module TopComb.Cech.TorusDimensionModel of TopComb. A real representation realizing the connected fixed dimensions. Use a trivial real summand and one complex rotation plane for each copy of a weight.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TorusDimensionModel</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A real representation realizing the connected fixed dimensions</h1>
+<div class="chips"><a href="../../topics/smith-theory/" class="method">Smith theory and Čech cohomology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Use a trivial real summand and one complex rotation plane for each copy of a weight. Fixed vectors have precisely the coordinates on which all the corresponding characters are trivial. For connected subgroups this calculates the shifted dimension of the original fixed space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cech.TorusDimensionModel</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-10adaeb26eaf6cfc">
+<h3><a href="#d-10adaeb26eaf6cfc">TopComb.Cech.TorusDimension.Model</a></h3>
+<p>A trivial real summand and the specified multiplicities of rotation planes.</p><pre class="source" tabindex="0"><code>abbrev Model := (Fin r → ℝ) × ((H : m.support) → Fin (m H) → ℂ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L27">Source · L27 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L237">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c4a9c977da3a54d8">
+<h3><a href="#d-c4a9c977da3a54d8">TopComb.Cech.TorusDimension.diagonal</a></h3>
+<p>Simultaneous scalar multiplication on the summands of the model.</p><pre class="source" tabindex="0"><code>def diagonal : (ℝ × (m.support → ℂ)) →ₗ[ℝ] (Model r m →L[ℝ] Model r m) where
+  toFun a := LinearMap.toContinuousLinearMap {
+    toFun := fun x =&gt; (a.1 • x.1, fun H i =&gt; a.2 H * x.2 H i)
+    map_add&#39; := fun _ _ =&gt; Prod.ext (smul_add _ _ _) (funext fun _ =&gt; funext fun _ =&gt;
+      mul_add _ _ _)
+    map_smul&#39; := fun b x =&gt; Prod.ext (smul_comm _ _ _) (funext fun H =&gt; funext fun i =&gt;
+      mul_smul_comm b (a.2 H) (x.2 H i)) }
+  map_add&#39; := fun _ _ =&gt; ContinuousLinearMap.ext fun _ =&gt; Prod.ext (add_smul _ _ _)
+    (funext fun _ =&gt; funext fun _ =&gt; add_mul _ _ _)
+  map_smul&#39; := fun b a =&gt; ContinuousLinearMap.ext fun x =&gt; Prod.ext (smul_assoc _ _ _)
+    (funext fun H =&gt; funext fun i =&gt; smul_mul_assoc b (a.2 H) (x.2 H i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L245">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-38873159db2abb74">
+<h3><a href="#d-38873159db2abb74">TopComb.Cech.TorusDimension.modelAction</a></h3>
+<p>The real representation with weight <code>weight H</code> on the block labelled <code>H</code>.</p><pre class="source" tabindex="0"><code>def modelAction : ContRepresentation ℝ (Fin k → Circle) (Model r m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L253">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-15be8dfd8f22bead">
+<h3><a href="#d-15be8dfd8f22bead">TopComb.Cech.TorusDimension.modelAction_continuous</a></h3>
+<pre class="source" tabindex="0"><code>theorem modelAction_continuous : Continuous (modelAction r m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L261">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e40eb6ce584dce8">
+<h3><a href="#d-8e40eb6ce584dce8">TopComb.Cech.TorusDimension.finrank_model</a></h3>
+<p>The real dimension of the model is the shifted sphere dimension.</p><pre class="source" tabindex="0"><code>theorem finrank_model :
+    Module.finrank ℝ (Model r m) = r + ∑ H ∈ m.support, 2 * m H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L269">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2d5dfe6081c2534d">
+<h3><a href="#d-2d5dfe6081c2534d">TopComb.Cech.TorusDimension.model_fixed_iff</a></h3>
+<p>A nontrivial rotation leaves no nonzero vector fixed on its block.</p><pre class="source" tabindex="0"><code>theorem model_fixed_iff (x : Model r m) :
+    x ∈ ((modelAction r m).restrict A.subtype).invariants ↔
+      ∀ H : m.support, ¬ A ≤ H.val.val → ∀ i, x.2 H i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L277">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-39f00bdb461d6911">
+<h3><a href="#d-39f00bdb461d6911">TopComb.Cech.TorusDimension.modelFixedEquiv</a></h3>
+<p>Restriction to the blocks whose weights vanish on the subgroup is an isomorphism from the fixed space. Its inverse extends the coordinates by zero.</p><pre class="source" tabindex="0"><code>def modelFixedEquiv :
+    ((modelAction r m).restrict A.subtype).invariants ≃ₗ[ℝ]
+      ((Fin r → ℝ) × ((H : {H : m.support // A ≤ H.val.val}) → Fin (m H.val) → ℂ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L285">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-568e4cbbaa23656a">
+<h3><a href="#d-568e4cbbaa23656a">TopComb.Cech.TorusDimension.finrank_model_fixed</a></h3>
+<p>The model has the specified dimensions at all subgroup fixed spaces.</p><pre class="source" tabindex="0"><code>theorem finrank_model_fixed :
+    Module.finrank ℝ ((modelAction r m).restrict A.subtype).invariants =
+      r + ∑ H ∈ m.support with A ≤ H.val, 2 * m H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L293">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-942887e2938c2fe1">
+<h3><a href="#d-942887e2938c2fe1">TopComb.Cech.TorusDimension.realization</a></h3>
+<p>Realization of the shifted fixed dimensions on connected subgroups by one continuous real representation.</p><pre class="source" tabindex="0"><code>theorem realization (hX : TorusFinitistic k X)
+    (hfin : (Set.range fun x : X =&gt; stabilizer (Fin k → Circle) x).Finite)
+    (hS : IsRatCohomologySphere X n) :
+    ∃ (t : ℕ) (b : Subtorus k →₀ ℕ) (π : ContRepresentation ℝ (Fin k → Circle) (Model t b)),
+      Continuous π ∧ Module.finrank ℝ (Model t b) = n + 1 ∧
+      ∀ H : Subgroup (Fin k → Circle), IsConnected (H : Set (Fin k → Circle)) →
+        ShiftedSphere (fixedPoints H X) (Module.finrank ℝ (π.restrict H.subtype).invariants)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cech/TorusDimensionModel.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TorusDimension.lean#L301">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.TorusDimensionConnected/">TopComb.Cech.TorusDimensionConnected</a><span class="ref muted">Mathlib.RepresentationTheory.Continuous.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cech.TorusDimensionCompact/">TopComb.Cech.TorusDimensionCompact</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

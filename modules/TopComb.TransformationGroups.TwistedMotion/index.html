@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.TwistedMotion · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.TwistedMotion of TopComb. Equivariant motion in a twisted bundle. A translation function defined near the fibre relation allows a point of a fibre to move to a nearby fibre.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.TwistedMotion/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.TwistedMotion">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.TwistedMotion of TopComb. Equivariant motion in a twisted bundle. A translation function defined near the fibre relation allows a point of a fibre to move to a nearby fibre.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.TwistedMotion/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.TwistedMotion">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.TwistedMotion of TopComb. Equivariant motion in a twisted bundle. A translation function defined near the fibre relation allows a point of a fibre to move to a nearby fibre.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TwistedMotion</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant motion in a twisted bundle</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A translation function defined near the fibre relation allows a point of a fibre to move to a nearby fibre. Iterating this operation along a homotopy with a continuous invariant mesh gives an equivariant map to the final fibre. The number of steps need only be locally bounded.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.TwistedMotion</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/TwistedMotion.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-e014dc4ecb1fa63e">
+<h3><a href="#d-e014dc4ecb1fa63e">TopComb.TwistedMotion</a></h3>
+<p>A continuous way to send a point of one fibre to any nearby fibre, equivariantly for both group actions. Only values over the open neighborhood <code>dom</code> are used.</p><pre class="source" tabindex="0"><code>structure TwistedMotion (Γ G : Type*) [Group Γ] [Group G] [MulAction G X]
+    [MulAction Γ X] [MulAction Γ B] (p : X → B) where
+  dom : Set (B × B)
+  isOpen : IsOpen dom
+  diag : ∀ b, (b,b) ∈ dom
+  move : B × X → X
+  cont : ContinuousOn move {z | (z.1, p z.2) ∈ dom}
+  proj : ∀ b x, p (move (b,x)) = b
+  stay : ∀ x, move (p x, x) = x
+  fiber : ∀ g b x, (b, p x) ∈ dom → move (b, (g : G) • x) = g • move (b,x)
+  base : ∀ γ b x, (b, p x) ∈ dom → move ((γ : Γ) • b, γ • x) = γ • move (b,x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/TwistedMotion.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8da5b6eae3eb3aa9">
+<h3><a href="#d-8da5b6eae3eb3aa9">TopComb.IsTwistedBundle.motion_of_translation</a></h3>
+<p>The value of the translation at a point of the target fibre and the starting point, acting on the former, is independent of the choice in the target fibre.</p><pre class="source" tabindex="0"><code>theorem motion_of_translation (h : IsTwistedBundle α p)
+    (U : Set (X × X)) (τ : X × X → G) (ho : IsOpen U)
+    (hd : ∀ x y, p x = p y → (x,y) ∈ U) (hc : ContinuousOn τ U)
+    (he : ∀ x y, p x = p y → τ (x,y) • x = y)
+    (hm : ∀ (g g&#39; : G) (γ : Γ) x y, (x,y) ∈ U →
+      (g • (γ • x), g&#39; • (γ • y)) ∈ U ∧
+        τ (g • (γ • x), g&#39; • (γ • y)) = g&#39; * α γ (τ (x,y)) * g⁻¹) :
+    Nonempty (TwistedMotion Γ G p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/TwistedMotion.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TwistedMotion.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-69492c8f66e46d22">
+<h3><a href="#d-69492c8f66e46d22">TopComb.TwistedMotion.follow</a></h3>
+<p>Follow a sequence of nearby fibres that is locally constant from some index on. The times at which different paths stabilize may differ.</p><pre class="source" tabindex="0"><code>theorem follow (u : ℕ → Z → B) (hu : ∀ n, Continuous (u n))
+    (hn : ∀ n z, (u (n + 1) z, u n z) ∈ m.dom)
+    (hg : ∀ (g : G) n z, u n (g • z) = u n z)
+    (hγ : ∀ (γ : Γ) n z, u n (γ • z) = γ • u n z)
+    (v : Z → B) (hv : ∀ z, ∃ N, ∀ᶠ w in 𝓝 z, ∀ n ≥ N, u n w = v w)
+    (f : C(Z, X)) (hp : ∀ z, p (f z) = u 0 z)
+    (hf : ∀ (g : G) z, f (g • z) = g • f z) (hf&#39; : ∀ (γ : Γ) z, f (γ • z) = γ • f z) :
+    ∃ F : C(Z, X), (∀ z, p (F z) = v z) ∧ (∀ (g : G) z, F (g • z) = g • F z) ∧
+      (∀ (γ : Γ) z, F (γ • z) = γ • F z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/TwistedMotion.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TwistedMotion.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-77364a34e401154d">
+<h3><a href="#d-77364a34e401154d">TopComb.TwistedMotion.liftEnd</a></h3>
+<p>Lift the end of an equivariant homotopy starting at a variable time. The starting family is indexed by <code>Z</code>, with parameter map <code>b : Z → Y</code> and time <code>a : Z → I</code>.</p><pre class="source" tabindex="0"><code>theorem liftEnd [CompactSpace Γ] [TopologicalSpace.MetrizableSpace B] [ContinuousSMul Γ Y]
+    (H : C(Y × I, B)) (hH : ∀ (γ : Γ) y t, H (γ • y, t) = γ • H (y, t))
+    (b : C(Z, Y)) (a : C(Z, I)) (f : C(Z, X))
+    (hb : ∀ (g : G) z, b (g • z) = b z) (hb&#39; : ∀ (γ : Γ) z, b (γ • z) = γ • b z)
+    (ha : ∀ (g : G) z, a (g • z) = a z) (ha&#39; : ∀ (γ : Γ) z, a (γ • z) = a z)
+    (hp : ∀ z, p (f z) = H (b z, a z))
+    (hf : ∀ (g : G) z, f (g • z) = g • f z) (hf&#39; : ∀ (γ : Γ) z, f (γ • z) = γ • f z) :
+    ∃ F : C(Z, X), (∀ z, p (F z) = H (b z, 1)) ∧ (∀ (g : G) z, F (g • z) = g • F z) ∧
+      (∀ (γ : Γ) z, F (γ • z) = γ • F z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/TwistedMotion.lean#L177">Source · L177 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TwistedMotion.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c0451ada17fdecd8">
+<h3><a href="#d-c0451ada17fdecd8">TopComb.IsTwistedBundle.exists_motion</a></h3>
+<p>A twisted bundle for compact Lie groups admits local motion when the total space is Hausdorff and its square is normal.</p><pre class="source" tabindex="0"><code>theorem exists_motion [T2Space X] [NormalSpace (X × X)]
+    (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ)
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) : Nonempty (TwistedMotion Γ G p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/TwistedMotion.lean#L243">Source · L243 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TwistedMotion.lean#L37">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.TwistedTransport/">TopComb.TransformationGroups.TwistedTransport</a><a class="ref" href="../../modules/TopComb.TransformationGroups.IntervalMesh/">TopComb.TransformationGroups.IntervalMesh</a><a class="ref" href="../../modules/TopComb.TransformationGroups.TwistedTranslation/">TopComb.TransformationGroups.TwistedTranslation</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.TwistedNumerableTransport/">TopComb.TransformationGroups.TwistedNumerableTransport</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

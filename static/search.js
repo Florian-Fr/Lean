@@ -65,7 +65,7 @@
       return item.cites.some(ref => ref.endsWith(" " + q)) ? 100 : 0;
     }
     if (item.name === q) return 106;
-    if (!words.every(w => item.match.includes(w))) return 0;
+    if (!words.every(w => hasTerm(item.match, w))) return 0;
     // Topics and papers first when the query names them, then lemma names.
     if (item.type === "Topic" && words.every(w => item.name.includes(w))) return 97;
     if (item.type === "Paper" && words.every(w => item.name.includes(w))) return 96;
@@ -123,7 +123,7 @@
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
     // Citation mappings all live in the small index. Leave their links in place
     // while the user tabs through them, even on a slow connection.
-    if (!citation && !["Paper", "Topic", "Literature"].includes(kind) && (q || kind)) loadMoreIndexes();
+    if (!citation && !["Paper", "Topic", "Literature", "Family"].includes(kind) && (q || kind)) loadMoreIndexes();
     results = [];
     for (const item of index) {
       const score = rank(item, q, words, citation);

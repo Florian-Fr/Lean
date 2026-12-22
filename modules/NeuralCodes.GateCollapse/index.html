@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.GateCollapse · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.GateCollapse of the formalization of Convex neural codes (arXiv:1803.11516). Collapse of one formula gate. The route assigns a unique step of the boundary walk to each port.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.GateCollapse/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.GateCollapse">
+<meta property="og:description" content="Lean module NeuralCodes.GateCollapse of the formalization of Convex neural codes (arXiv:1803.11516). Collapse of one formula gate. The route assigns a unique step of the boundary walk to each port.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.GateCollapse/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.GateCollapse">
+<meta name="twitter:description" content="Lean module NeuralCodes.GateCollapse of the formalization of Convex neural codes (arXiv:1803.11516). Collapse of one formula gate. The route assigns a unique step of the boundary walk to each port.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GateCollapse</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Collapse of one formula gate</h1>
+
+<p>The route assigns a unique step of the boundary walk to each port. The edges of all other steps span exactly the subcomplex on the other wires incident to the gate.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.GateCollapse</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GateCollapse.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-dcf1954d7fc9f240">
+<h3><a href="#d-dcf1954d7fc9f240">NeuralCodes.SAT.remnant</a></h3>
+<p>The graph left on opening a gate at the wire <code>w</code>.</p><pre class="source" tabindex="0"><code>def remnant (φ : Formula m n) (g : Gate m n) (w : Wire m n) :=
+  ⨆ v, ⨆ _ : Uses φ g v ∧ v ≠ w, simplex (edge v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GateCollapse.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbb339c485aaf514">
+<h3><a href="#d-bbb339c485aaf514">NeuralCodes.SAT.Routed.gDisk_collapse</a></h3>
+<p>Any port of a gate permits a collapse onto the other incident wires.</p><pre class="source" tabindex="0"><code>theorem gDisk_collapse (φ : Formula m n) (g : Gate m n) {w : Wire m n} (h : Port g w) :
+    CollapsesTo (gDisk r φ g) (remnant φ g w)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-bbb339c485aaf514/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GateCollapse.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4818">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-33d465dc185bda06">
+<h3><a href="#d-33d465dc185bda06">NeuralCodes.SAT.Routed.gDisk_fixed</a></h3>
+<p>All public faces of a gate other than the opening edge remain in its graph.</p><pre class="source" tabindex="0"><code>theorem gDisk_fixed {φ : Formula m n} {g : Gate m n} {w : Wire m n}
+    {σ : Finset (Vertex m n)} (h : Port g w) (hs : σ ∈ gDisk r φ g)
+    (hp : ∀ k, Vertex.inside g k ∉ σ) (hne : σ ≠ edge w) : σ ∈ remnant φ g w</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-33d465dc185bda06/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GateCollapse.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4825">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c1c714384872703a">
+<h3><a href="#d-c1c714384872703a">NeuralCodes.SAT.gDisk_collapse</a></h3>
+<pre class="source" tabindex="0"><code>theorem gDisk_collapse (φ : Formula m n) (g : Gate m n) {w : Wire m n} (h : Port g w) :
+    CollapsesTo (gDisk φ g) (remnant φ g w)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-c1c714384872703a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GateCollapse.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L3061">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-48e7f25239cc9797">
+<h3><a href="#d-48e7f25239cc9797">NeuralCodes.SAT.gDisk_fixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem gDisk_fixed {φ : Formula m n} {g : Gate m n} {w : Wire m n}
+    {σ : Finset (Vertex m n)} (h : Port g w) (hs : σ ∈ gDisk φ g)
+    (hp : ∀ k, Vertex.inside g k ∉ σ) (hne : σ ≠ edge w) : σ ∈ remnant φ g w</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-48e7f25239cc9797/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/GateCollapse.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L3068">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.DiskCollapse/">NeuralCodes.DiskCollapse</a><a class="ref" href="../../modules/NeuralCodes.Gates/">NeuralCodes.Gates</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Completeness/">NeuralCodes.Completeness</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

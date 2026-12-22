@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Column · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.Column of the formalization of Convex neural codes (arXiv:1803.11516). Columns for variables and gates. Two position indices and one finite label suffice to name a vertex.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.Column/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.Column">
+<meta property="og:description" content="Lean module NeuralCodes.Column of the formalization of Convex neural codes (arXiv:1803.11516). Columns for variables and gates. Two position indices and one finite label suffice to name a vertex.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.Column/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.Column">
+<meta name="twitter:description" content="Lean module NeuralCodes.Column of the formalization of Convex neural codes (arXiv:1803.11516). Columns for variables and gates. Two position indices and one finite label suffice to name a vertex.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Column</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Columns for variables and gates</h1>
+
+<p>Two position indices and one finite label suffice to name a vertex. One position selects the variable or clause of a gate. The other selects a block of its boundary.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Column</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-71c8f064fb59f3db">
+<h3><a href="#d-71c8f064fb59f3db">NeuralCodes.Cook.Kind</a></h3>
+<p>Kind of a gate, omitting its index.</p><pre class="source" tabindex="0"><code>inductive Kind
+  | lit (b : Bool)
+  | disj (f : Bool)
+  | stop
+  deriving Fintype, DecidableEq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e0b732feb3106ab">
+<h3><a href="#d-2e0b732feb3106ab">NeuralCodes.Cook.Ink</a></h3>
+<p>The first digit of a column.</p><pre class="source" tabindex="0"><code>inductive Ink
+  | pole (b : Bool)
+  | foot (b : Bool)
+  | tip (b : Bool)
+  | aux (b : Bool)
+  | node (b : Bool)
+  | last
+  | center (g : Kind)
+  | body (g : Kind) (r : Fin 8)
+  | tail (g : Kind) (r : Fin 9)
+  deriving Fintype, DecidableEq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce43bc353c82efa8">
+<h3><a href="#d-ce43bc353c82efa8">NeuralCodes.Cook.width</a></h3>
+<pre class="source" tabindex="0"><code>abbrev width := Fintype.card Ink</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d7b7df44e148fe7">
+<h3><a href="#d-3d7b7df44e148fe7">NeuralCodes.Cook.gate</a></h3>
+<pre class="source" tabindex="0"><code>def gate (g : Kind) (i : Fin s) : Gate s s :=
+  match g with
+  | .lit b =&gt; .lit i b
+  | .disj f =&gt; .orGate i f
+  | .stop =&gt; .finish</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-105f49b9a8e781f9">
+<h3><a href="#d-105f49b9a8e781f9">NeuralCodes.Cook.kind</a></h3>
+<pre class="source" tabindex="0"><code>def kind : Gate s s → Kind
+  | .lit _ b =&gt; .lit b
+  | .orGate _ f =&gt; .disj f
+  | .finish =&gt; .stop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fc59c288e0be6c8">
+<h3><a href="#d-0fc59c288e0be6c8">NeuralCodes.Cook.number</a></h3>
+<pre class="source" tabindex="0"><code>def number : Gate s s → ℕ
+  | .lit i _ | .orGate i _ =&gt; i.val
+  | .finish =&gt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b96a100c0b085c4f">
+<h3><a href="#d-b96a100c0b085c4f">NeuralCodes.Cook.loc</a></h3>
+<p>A mixed radix numeral with two digits in base <code>s</code>.</p><pre class="source" tabindex="0"><code>noncomputable def loc (s : ℕ) (a : Ink) (i j : ℕ) : ℕ :=
+  ((Fintype.equivFin Ink a).val * s + i) * s + j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d3f8193c2c29359">
+<h3><a href="#d-8d3f8193c2c29359">NeuralCodes.Cook.column</a></h3>
+<p>The center is followed by the eight-step blocks and the final nine steps.</p><pre class="source" tabindex="0"><code>noncomputable def column : Vertex s s → ℕ
+  | .pole b =&gt; loc s (.pole b) 0 0
+  | .foot i b =&gt; loc s (.foot b) i.val 0
+  | .tip i b =&gt; loc s (.tip b) i.val 0
+  | .aux i b =&gt; loc s (.aux b) i.val 0
+  | .node j b =&gt; loc s (.node b) j.val 0
+  | .last =&gt; loc s .last 0 0
+  | .inside g 0 =&gt; loc s (.center (kind g)) (number g) 0
+  | .inside g (k + 1) =&gt;
+    if k &lt; 8 * s then
+      loc s (.body (kind g) ⟨k % 8, by omega⟩) (number g) (k / 8)
+    else
+      loc s (.tail (kind g) ⟨(k - 8 * s) % 9, by omega⟩) (number g) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Column.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Network/">NeuralCodes.Network</a><a class="ref" href="../../modules/NeuralCodes.Digits/">NeuralCodes.Digits</a><span class="ref muted">Mathlib.Data.Fintype.EquivFin</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.ColumnBounds/">NeuralCodes.ColumnBounds</a><a class="ref" href="../../modules/NeuralCodes.ColumnTest/">NeuralCodes.ColumnTest</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

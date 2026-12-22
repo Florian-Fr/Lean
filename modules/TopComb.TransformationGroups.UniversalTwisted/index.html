@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.UniversalTwisted · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.UniversalTwisted of TopComb. Forgetting the acting group in a universal bundle. Tom Dieck, *Transformation Groups*, I(8.15.1).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.UniversalTwisted/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.UniversalTwisted">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.UniversalTwisted of TopComb. Forgetting the acting group in a universal bundle. Tom Dieck, *Transformation Groups*, I(8.15.1).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.UniversalTwisted/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.UniversalTwisted">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.UniversalTwisted of TopComb. Forgetting the acting group in a universal bundle. Tom Dieck, *Transformation Groups*, I(8.15.1).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">UniversalTwisted</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Forgetting the acting group in a universal bundle</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Tom Dieck, *Transformation Groups*, I(8.15.1). For the trivial action on the structure group, the graph of the constant cocycle over the one-point orbit defines a map <code>EG → E(Γ,G)</code> with pointwise fixed image. In the other direction we first map the individual graph models to <code>EG</code>, using compactness of their base orbits, then substitute these maps into the join. Uniqueness up to equivariant homotopy passes to the bases.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.UniversalTwisted</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-0598f7f6a5149dcd">
+<h3><a href="#d-0598f7f6a5149dcd">TopComb.MilnorJoin.onOrbits</a></h3>
+<p>The map on orbit spaces induced by an equivariant map.</p><pre class="source" tabindex="0"><code>def onOrbits (F : C(X, Y)) (he : ∀ (g : G) x, F (g • x) = g • F x) :
+    C(orbitRel.Quotient G X, orbitRel.Quotient G Y) where
+  toFun := Quotient.map F (by rintro x y ⟨g, rfl⟩; exact ⟨g, (he g y).symm⟩)
+  continuous_toFun := isQuotientMap_quotient_mk&#39;.continuous_iff.mpr
+    (continuous_quotient_mk&#39;.comp F.continuous)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L29">Source · L29 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b4716d8f77e08ec">
+<h3><a href="#d-3b4716d8f77e08ec">TopComb.MilnorJoin.homotopy_onOrbits</a></h3>
+<p>An equivariant homotopy descends through orbit projections.</p><pre class="source" tabindex="0"><code>theorem homotopy_onOrbits [ContinuousConstSMul G X]
+    {F₀ F₁ : C(X, Y)} {f₀ f₁ : C(orbitRel.Quotient G X, orbitRel.Quotient G Y)}
+    (h₀ : ∀ x, f₀ (Quotient.mk _ x) = Quotient.mk _ (F₀ x))
+    (h₁ : ∀ x, f₁ (Quotient.mk _ x) = Quotient.mk _ (F₁ x))
+    (H : F₀.HomotopicWith F₁ (fun p =&gt; ∀ (g : G) x, p (g • x) = g • p x)) :
+    f₀.Homotopic f₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-df8fdcebaa8cbbd9">
+<h3><a href="#d-df8fdcebaa8cbbd9">TopComb.MilnorJoin.orbitEquiv</a></h3>
+<p>Any pair of equivariant maps in opposite directions between joins induces a pair of mutually inverse homotopy equivalences on orbit spaces.</p><pre class="source" tabindex="0"><code>def orbitEquiv [ContinuousConstSMul G (MilnorJoin X)] [ContinuousConstSMul G (MilnorJoin Y)]
+    (F : C(MilnorJoin X, MilnorJoin Y)) (H : C(MilnorJoin Y, MilnorJoin X))
+    (hF : ∀ (g : G) x, F (g • x) = g • F x) (hH : ∀ (g : G) y, H (g • y) = g • H y) :
+    ContinuousMap.HomotopyEquiv (orbitRel.Quotient G (MilnorJoin X))
+      (orbitRel.Quotient G (MilnorJoin Y)) where
+  toFun := onOrbits F hF
+  invFun := onOrbits H hH
+  left_inv := homotopy_onOrbits (F₀ := H.comp F) (F₁ := ContinuousMap.id _)
+    (fun _ =&gt; rfl) (fun _ =&gt; rfl)
+    (equivariant_homotopy (fun g x =&gt; by simp [hH, hF]) (fun _ _ =&gt; rfl))
+  right_inv := homotopy_onOrbits (F₀ := F.comp H) (F₁ := ContinuousMap.id _)
+    (fun _ =&gt; rfl) (fun _ =&gt; rfl)
+    (equivariant_homotopy (fun g x =&gt; by simp [hH, hF]) (fun _ _ =&gt; rfl))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L157">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b3ff24a6023a9d0">
+<h3><a href="#d-7b3ff24a6023a9d0">TopComb.TwistedBundle.forget_map</a></h3>
+<p>On forgetting <code>Γ</code>, the universal twisted bundle admits a map to <code>EG</code>.</p><pre class="source" tabindex="0"><code>theorem forget_map [CompactSpace Γ] (α : Γ →* MulAut G) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4530e4f874d5e486">
+<h3><a href="#d-4530e4f874d5e486">TopComb.TwistedBundle.exists_fixed_map</a></h3>
+<p>The inclusion of the model over the single fixed orbit gives the map <code>EG → E(Γ,G)</code> used in I(8.15.1).</p><pre class="source" tabindex="0"><code>theorem exists_fixed_map (Γ G : Type*) [Group Γ] [Group G] [TopologicalSpace Γ]
+    [TopologicalSpace G] [IsTopologicalGroup Γ] [IsTopologicalGroup G] [T2Space G] :
+    let α : Γ →* MulAut G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dc195cced5380f54">
+<h3><a href="#d-dc195cced5380f54">TopComb.TwistedBundle.comparison_equiv</a></h3>
+<p>Tom Dieck I(8.15.1), first assertion. The map <code>j</code> covered by any <code>G</code>-map <code>EG → E(Γ,G)</code> is an ordinary homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem comparison_equiv [CompactSpace Γ] {α : Γ →* MulAut G}
+    (hα : Continuous fun z : Γ × G =&gt; α z.1 z.2)
+    (F : C(MilnorJoin G, JoinTotal α))
+    (he : letI := leftAction α (JoinTotal α)
+          ∀ (g : G) x, F (g • x) = g • F x) :
+    ∃ j : ContinuousMap.HomotopyEquiv (MilnorJoin.Base G) (JoinBase α),
+      ∀ x, j (MilnorJoin.proj G x) = joinProj α (F x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-89e5d538fc34194b">
+<h3><a href="#d-89e5d538fc34194b">TopComb.TwistedBundle.exists_comparison</a></h3>
+<p>The comparison is covered by a <code>Γ</code>-fixed map of total spaces and has fixed image. This conclusion uses compactness only for the acting group.</p><pre class="source" tabindex="0"><code>theorem exists_comparison (Γ G : Type*) [Group Γ] [Group G] [TopologicalSpace Γ]
+    [TopologicalSpace G] [IsTopologicalGroup Γ] [IsTopologicalGroup G]
+    [CompactSpace Γ] [T2Space G] :
+    let α : Γ →* MulAut G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/UniversalTwisted.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/UniversalTwisted.lean#L189">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.UniversalTwistedJoin/">TopComb.TransformationGroups.UniversalTwistedJoin</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.UniversalTwistedBorel/">TopComb.TransformationGroups.UniversalTwistedBorel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

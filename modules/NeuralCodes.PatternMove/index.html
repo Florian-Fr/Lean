@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.PatternMove · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.PatternMove of the formalization of Convex neural codes (arXiv:1803.11516). Permutations realizing affine transition rules. For a positive step size every point has a unique orbit and an integer position along that orbit.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.PatternMove/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.PatternMove">
+<meta property="og:description" content="Lean module NeuralCodes.PatternMove of the formalization of Convex neural codes (arXiv:1803.11516). Permutations realizing affine transition rules. For a positive step size every point has a unique orbit and an integer position along that orbit.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.PatternMove/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.PatternMove">
+<meta name="twitter:description" content="Lean module NeuralCodes.PatternMove of the formalization of Convex neural codes (arXiv:1803.11516). Permutations realizing affine transition rules. For a positive step size every point has a unique orbit and an integer position along that orbit.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PatternMove</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Permutations realizing affine transition rules</h1>
+
+<p>For a positive step size every point has a unique orbit and an integer position along that orbit. Transport the orbit by a matching of profiles, preserving the integer position. This carries an advance by the source step to an advance by the destination step.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.PatternMove</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PatternMove.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8eee1c75c6c67c9a">
+<h3><a href="#d-8eee1c75c6c67c9a">NeuralCodes.Counter.Point</a></h3>
+<p>A marked position in a world of bit patterns.</p><pre class="source" tabindex="0"><code>abbrev Point (Q : Type) := World Q × ℤ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PatternMove.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cf01d07f8ea6a42">
+<h3><a href="#d-1cf01d07f8ea6a42">NeuralCodes.Counter.translate</a></h3>
+<p>Translate the marked position without changing the patterns.</p><pre class="source" tabindex="0"><code>def translate (d : ℤ) (x : Point Q) : Point Q := (x.1, x.2 + d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PatternMove.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7bc8632b505bff9">
+<h3><a href="#d-f7bc8632b505bff9">NeuralCodes.Counter.move</a></h3>
+<p>A rule respecting the marked world acts by a permutation fixing its origin, intertwining the translations and identifying the corresponding bits.</p><pre class="source" tabindex="0"><code>theorem move (r : Rule Q) (w : World Q)
+    (h : ∀ x : ℤ, w.2 r.src (r.m * x + r.r) = w.2 r.dst (r.n * x + r.s)) :
+    ∃ e : Equiv.Perm (Point Q), e (w, 0) = (w, 0) ∧
+      (∀ x, e (translate r.m x) = translate r.n (e x)) ∧
+      ∀ x, x.1.2 r.src (x.2 + r.r) = (e x).1.2 r.dst ((e x).2 + r.s)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-f7bc8632b505bff9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/PatternMove.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L6411">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.PatternMatch/">NeuralCodes.PatternMatch</a><a class="ref" href="../../modules/NeuralCodes.Rule/">NeuralCodes.Rule</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.PatternAction/">NeuralCodes.PatternAction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

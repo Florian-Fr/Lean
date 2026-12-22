@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroMeanRoots.IntegrableCubature · TopComb</title>
+<meta name="description" content="Lean module ZeroMeanRoots.IntegrableCubature of the formalization of Zero-mean maps (arXiv:2503.19729). Positive cubature on a set of full measure. For a finite positive measure, integrability of the specified moments suffices to give a formula with …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/ZeroMeanRoots.IntegrableCubature/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZeroMeanRoots.IntegrableCubature">
+<meta property="og:description" content="Lean module ZeroMeanRoots.IntegrableCubature of the formalization of Zero-mean maps (arXiv:2503.19729). Positive cubature on a set of full measure. For a finite positive measure, integrability of the specified moments suffices to give a formula with …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/ZeroMeanRoots.IntegrableCubature/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ZeroMeanRoots.IntegrableCubature">
+<meta name="twitter:description" content="Lean module ZeroMeanRoots.IntegrableCubature of the formalization of Zero-mean maps (arXiv:2503.19729). Positive cubature on a set of full measure. For a finite positive measure, integrability of the specified moments suffices to give a formula with …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ZeroMeanRoots/">ZeroMeanRoots</a><span aria-hidden="true">/</span><span class="here" aria-current="page">IntegrableCubature</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 2503.19729 &nbsp; / &nbsp; Module</span>
+<h1>Positive cubature on a set of full measure</h1>
+
+<p>For a finite positive measure, integrability of the specified moments suffices to give a formula with nodes in any prescribed set of full measure. See C. Bayer and J. Teichmann, *The proof of Tchakaloff's theorem*, Corollary 2 and Theorem 2, arXiv:math/0502473.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ZeroMeanRoots.IntegrableCubature</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/ZeroMeanRoots/IntegrableCubature.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-135891969c6356c3">
+<h3><a href="#d-135891969c6356c3">ZeroMeanRoots.integrable_cubature</a></h3>
+<p>The finite-measure vector assertion. The empty sum is permitted for a zero moment vector. A nonzero moment vector forces at least one node.</p><pre class="source" tabindex="0"><code>theorem integrable_cubature [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {f : X → E} (hi : Integrable f μ)
+    {A : Set X} (hA : ∀ᵐ x ∂μ, x ∈ A) :
+    ∃ (s : Finset X) (w : X → ℝ), ↑s ⊆ A ∧ s.card ≤ finrank ℝ E ∧
+      (∀ x ∈ s, 0 &lt; w x) ∧ ∫ x, f x ∂μ = ∑ x ∈ s, w x • f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/ZeroMeanRoots/IntegrableCubature.lean#L29">Source · L29 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/Audit.lean#L510">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c281c7e6ada6bba2">
+<h3><a href="#d-c281c7e6ada6bba2">ZeroMeanRoots.cubature_of_monomials</a></h3>
+<p>A cubature formula for any finite choice of integrable monomials containing the constant one. The node bound is the dimension of the polynomial space spanned by those monomials.</p><pre class="source" tabindex="0"><code>theorem cubature_of_monomials (μ : Measure Vd) [IsFiniteMeasure μ]
+    {A : Set Vd} (hA : ∀ᵐ x ∂μ, x ∈ A) {T : Set (Fin d →₀ ℕ)}
+    (ht : T.Finite) (hz : 0 ∈ T)
+    (hi : ∀ a ∈ T, Integrable (fun x : Vd =&gt; ∏ i ∈ a.support, x i ^ a i) μ) :
+    ∃ (s : Finset Vd) (w : Vd → ℝ), ↑s ⊆ A ∧
+      s.card ≤ finrank ℝ (restrictSupport ℝ T) ∧ (∀ x ∈ s, 0 &lt; w x) ∧
+      (∑ x ∈ s, w x) = μ.real univ ∧
+      ∀ p : MvPolynomial (Fin d) ℝ, (∀ a ∈ p.support, a ∈ T) →
+        ∫ x, eval x.ofLp p ∂μ = ∑ x ∈ s, w x * eval x.ofLp p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/ZeroMeanRoots/IntegrableCubature.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/Audit.lean#L518">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9ff0bbccb49c2ef">
+<h3><a href="#d-d9ff0bbccb49c2ef">ZeroMeanRoots.degreeIndices</a></h3>
+<p>Exponents of monomials of weighted degree at most <code>m</code>.</p><pre class="source" tabindex="0"><code>def degreeIndices (k : Fin d → ℕ) (m : ℕ) : Set (Fin d →₀ ℕ) :=
+  {a | a.sum (fun i e =&gt; k i * e) ≤ m}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/ZeroMeanRoots/IntegrableCubature.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-490be0adc01cde6d">
+<h3><a href="#d-490be0adc01cde6d">ZeroMeanRoots.bayer_teichmann_theorem_2</a></h3>
+<p>Theorem 2 of Bayer and Teichmann for arbitrary positive integer degrees. A nonzero measure gives a nonempty set of nodes in the specified carrier.</p><pre class="source" tabindex="0"><code>theorem bayer_teichmann_theorem_2 (μ : Measure Vd) [IsFiniteMeasure μ] [NeZero μ]
+    {A : Set Vd} (hA : ∀ᵐ x ∂μ, x ∈ A) {k : Fin d → ℕ} (hk : ∀ i, 1 ≤ k i)
+    (m : ℕ) (hi : ∀ a ∈ degreeIndices k m,
+      Integrable (fun x : Vd =&gt; ∏ i ∈ a.support, x i ^ a i) μ) :
+    ∃ (s : Finset Vd) (w : Vd → ℝ), ↑s ⊆ A ∧ s.Nonempty ∧
+      s.card ≤ finrank ℝ (restrictSupport ℝ (degreeIndices k m)) ∧
+      (∀ x ∈ s, 0 &lt; w x) ∧ (∑ x ∈ s, w x) = μ.real univ ∧
+      ∀ p : MvPolynomial (Fin d) ℝ, (∀ a ∈ p.support, a ∈ degreeIndices k m) →
+        ∫ x, eval x.ofLp p ∂μ = ∑ x ∈ s, w x * eval x.ofLp p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/ZeroMeanRoots/IntegrableCubature.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/Audit.lean#L526">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78a96532c86d2c81">
+<h3><a href="#d-78a96532c86d2c81">ZeroMeanRoots.integrable_polynomial_cubature</a></h3>
+<p>Ordinary total degree, including degree zero and the zero measure.</p><pre class="source" tabindex="0"><code>theorem integrable_polynomial_cubature (μ : Measure Vd) [IsFiniteMeasure μ]
+    {A : Set Vd} (hA : ∀ᵐ x ∂μ, x ∈ A) (m : ℕ)
+    (hi : ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree ≤ m →
+      Integrable (fun x : Vd =&gt; eval x.ofLp p) μ) :
+    ∃ (s : Finset Vd) (w : Vd → ℝ), ↑s ⊆ A ∧
+      s.card ≤ (d + m).choose m ∧ (∀ x ∈ s, 0 &lt; w x) ∧ (∑ x ∈ s, w x) = μ.real univ ∧
+      ∀ p : MvPolynomial (Fin d) ℝ, p.totalDegree ≤ m →
+        ∫ x, eval x.ofLp p ∂μ = ∑ x ∈ s, w x * eval x.ofLp p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/ZeroMeanRoots/IntegrableCubature.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/2503.19729/Audit.lean#L534">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/2503.19729/">Roots of real-valued zero mean maps: Compositions of linear functionals and equivariant maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Convex.Expectation/">TopComb.Convex.Expectation</a><a class="ref" href="../../modules/ZeroMeanRoots.FiniteSubsampling/">ZeroMeanRoots.FiniteSubsampling</a><a class="ref" href="../../modules/ZeroMeanRoots.PositiveCubature/">ZeroMeanRoots.PositiveCubature</a><span class="ref muted">Mathlib.MeasureTheory.SpecificCodomains.Pi</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/ZeroMeanRoots.SupportCubature/">ZeroMeanRoots.SupportCubature</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

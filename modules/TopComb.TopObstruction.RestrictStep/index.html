@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TopObstruction.RestrictStep · TopComb</title>
+<meta name="description" content="Lean module TopComb.TopObstruction.RestrictStep of TopComb. The obstruction cocycle of a map on a skeleton. Restricting a map on the (m − 1)-skeleton to the boundary of each m-simplex gives a cochain of boundary classes.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.RestrictStep/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TopObstruction.RestrictStep">
+<meta property="og:description" content="Lean module TopComb.TopObstruction.RestrictStep of TopComb. The obstruction cocycle of a map on a skeleton. Restricting a map on the (m − 1)-skeleton to the boundary of each m-simplex gives a cochain of boundary classes.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.RestrictStep/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TopObstruction.RestrictStep">
+<meta name="twitter:description" content="Lean module TopComb.TopObstruction.RestrictStep of TopComb. The obstruction cocycle of a map on a skeleton. Restricting a map on the (m − 1)-skeleton to the boundary of each m-simplex gives a cochain of boundary classes.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RestrictStep</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The obstruction cocycle of a map on a skeleton</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Equivariant obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 1 paper · 0 books ↓</a></p><p>Restricting a map on the <code>(m − 1)</code>-skeleton to the boundary of each <code>m</code>-simplex gives a cochain of boundary classes. The alternating relation on the <code>(m − 1)</code>-skeleton of an <code>(m + 1)</code>-simplex makes this a cocycle. For an equivariant map and an action on the target by maps homotopic to the identity, the cocycle is invariant. Vanishing of the corresponding cohomology of the quotient therefore supplies an invariant primitive, used to modify the given map in Theorem 6.3 of arXiv:1502.02975.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TopObstruction.RestrictStep</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/RestrictStep.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-2f120dac04075864">
+<h3><a href="#d-2f120dac04075864">TopComb.TopObstruction.restrictFace</a></h3>
+<p>Pull a map on the <code>(m − 1)</code>-skeleton back to the corresponding skeleton of an ordered face.</p><pre class="source" tabindex="0"><code>def restrictFace {m : ℕ} {f : (ι → ℝ) → Y}
+    (hf : ContinuousOn f (Realization (AKS.skel (faceSet K) m)))
+    {k : ℕ} {x : Fin k → ι} (hx : FaceTuple (faceSet K) x) : C(Layer m k, Y) :=
+  ⟨fun p =&gt; f (embed x p.1), hf.comp_continuous ((continuous_embed x).comp continuous_subtype_val)
+    fun p =&gt; embed_mem_skel K hx p.1 p.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/RestrictStep.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4adf9be2d97d4d28">
+<h3><a href="#d-4adf9be2d97d4d28">TopComb.TopObstruction.restrictFace_comp</a></h3>
+<p>Restricting to a subface amounts to relabelling barycentric coordinates.</p><pre class="source" tabindex="0"><code>theorem restrictFace_comp {m : ℕ} {f : (ι → ℝ) → Y}
+    (hf : ContinuousOn f (Realization (AKS.skel (faceSet K) m)))
+    {k l : ℕ} {x : Fin k → ι} (hx : FaceTuple (faceSet K) x)
+    (a : Fin l → Fin k) (ha : FaceTuple (faceSet K) (x ∘ a)) :
+    restrictFace K hf ha = (restrictFace K hf hx).comp (Layer.push m a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/RestrictStep.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TopObstructionRestrictStep.lean#L19">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab1c5054090ff2cc">
+<h3><a href="#d-ab1c5054090ff2cc">TopComb.TopObstruction.exists_correction</a></h3>
+<p>An invariant primitive of the obstruction cocycle in Theorem 6.3 of arXiv:1502.02975. For an equivariant map on the <code>(n + 2)</code>-skeleton, the values of a homotopy invariant boundary class satisfying the alternating relation are the coboundary of an invariant cochain if degree <code>n + 3</code> cohomology vanishes on the quotient.</p><pre class="source" tabindex="0"><code>theorem exists_correction (hfree : ∀ (g : G) (v : ι), g • v = v → g = 1)
+    (hact : ∀ g : G, (g • ContinuousMap.id Y).Homotopic (ContinuousMap.id Y)) {n : ℕ}
+    (hcoh : ∀ (A : Type) [AddCommGroup A],
+      Subsingleton (Smith.relCohomology (K.quotient G) ⊥ ℤ (ModuleCat.of ℤ A) (n + 3)))
+    {f : (ι → ℝ) → Y} (hf : ContinuousOn f (Realization (AKS.skel (faceSet K) (n + 3))))
+    (he : ∀ g : G, ∀ p ∈ Realization (AKS.skel (faceSet K) (n + 3)), f (AKS.pAct g p) = g • f p)
+    {A : Type} [AddCommGroup A] (c : C(Rim (n + 3), Y) → A)
+    (hh : ∀ f g, f.Homotopic g → c f = c g)
+    (hc : ∀ F : C(Layer (n + 3) (n + 5), Y), ∑ i : Fin (n + 5),
+      (-1 : ℤ) ^ i.val • c (F.comp (Layer.push (n + 3) i.succAbove)) = 0) :
+    ∃ e : (Fin (n + 3) → ι) → A, (∀ (g : G) x, e (fun i =&gt; g • x i) = e x) ∧
+      ∀ x : Fin (n + 4) → ι, ∀ hx : FaceTuple (faceSet K) x, StrictMono (orbitQuotMk G ∘ x) →
+        ∑ j : Fin (n + 4), (-1 : ℤ) ^ j.val • e (x ∘ j.succAbove) = c (restrictFace K hf hx)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/RestrictStep.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/TopObstructionRestrictStep.lean#L26">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Papers (1)</h3>
+<a href="../../papers/1502.02975/">Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.Glue/">TopComb.TopObstruction.Glue</a><a class="ref" href="../../modules/TopComb.TopObstruction.Layer/">TopComb.TopObstruction.Layer</a><a class="ref" href="../../modules/TopComb.TopObstruction.AllCoefficients/">TopComb.TopObstruction.AllCoefficients</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.HigherStep/">TopComb.TopObstruction.HigherStep</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

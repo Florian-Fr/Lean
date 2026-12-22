@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Wires · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.Wires of the formalization of Convex neural codes (arXiv:1803.11516). Incidence of formula gates. An input of a disjunction is covered by its own gate and by exactly one other gate.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.Wires/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.Wires">
+<meta property="og:description" content="Lean module NeuralCodes.Wires of the formalization of Convex neural codes (arXiv:1803.11516). Incidence of formula gates. An input of a disjunction is covered by its own gate and by exactly one other gate.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.Wires/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.Wires">
+<meta name="twitter:description" content="Lean module NeuralCodes.Wires of the formalization of Convex neural codes (arXiv:1803.11516). Incidence of formula gates. An input of a disjunction is covered by its own gate and by exactly one other gate.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Wires</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Incidence of formula gates</h1>
+
+<p>An input of a disjunction is covered by its own gate and by exactly one other gate. Both disjunctions are binary. The second uses the first disjunction as its left input.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Wires</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b4fbbb1548e1d352">
+<h3><a href="#d-b4fbbb1548e1d352">NeuralCodes.SAT.reader</a></h3>
+<p>The gate reading a literal.</p><pre class="source" tabindex="0"><code>def reader (l : Fin m × Bool) : Gate m n := .lit l.1 l.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1c7f15fc9fa4d72">
+<h3><a href="#d-e1c7f15fc9fa4d72">NeuralCodes.SAT.source</a></h3>
+<p>The other gate covering a binary input.</p><pre class="source" tabindex="0"><code>def source (φ : Formula m n) (j : Fin n) (first b : Bool) : Gate m n :=
+  if first then reader (φ j (if b then 0 else 1))
+  else if b then .orGate j true else reader (φ j 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87706ffcf28e96bf">
+<h3><a href="#d-87706ffcf28e96bf">NeuralCodes.SAT.Port</a></h3>
+<p>Edges that may initiate a collapse of the gate.</p><pre class="source" tabindex="0"><code>def Port (g : Gate m n) : Wire m n → Prop
+  | .sig i b =&gt; g = .lit i b
+  | .input j f _ =&gt; g = .orGate j f
+  | .stop =&gt; g = .finish
+  | _ =&gt; False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f826d587b4d064f8">
+<h3><a href="#d-f826d587b4d064f8">NeuralCodes.SAT.Uses</a></h3>
+<p>Boundary edges of a gate, including those traversed more than once.</p><pre class="source" tabindex="0"><code>def Uses (φ : Formula m n) (g : Gate m n) : Wire m n → Prop
+  | .axis =&gt; True
+  | .leg _ _ | .base _ | .tail =&gt; g = .finish
+  | .sig i b | .path i b | .stem i b =&gt; g = .lit i b
+  | .input j f b =&gt; g = .orGate j f ∨ g = source φ j f b
+  | .stop =&gt; g = .finish ∨ ∃ j, g = .orGate j false</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6b756a997a970f7">
+<h3><a href="#d-f6b756a997a970f7">NeuralCodes.SAT.Port.uses</a></h3>
+<pre class="source" tabindex="0"><code>theorem Port.uses {g : Gate m n} {w : Wire m n} (h : Port g w) (φ : Formula m n) :
+    Uses φ g w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30132a80f33de77d">
+<h3><a href="#d-30132a80f33de77d">NeuralCodes.SAT.early</a></h3>
+<p>The left input of the second disjunction is true.</p><pre class="source" tabindex="0"><code>def early (φ : Formula m n) (x : Fin m → Bool) (j : Fin n) : Bool :=
+  decide (x (φ j 0).1 = (φ j 0).2 ∨ x (φ j 1).1 = (φ j 1).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1d9472e7c1e40c4">
+<h3><a href="#d-f1d9472e7c1e40c4">NeuralCodes.SAT.pick</a></h3>
+<p>A chosen port at each binary gate.</p><pre class="source" tabindex="0"><code>def pick (φ : Formula m n) (x : Fin m → Bool) (j : Fin n) (f : Bool) : Bool :=
+  if f then decide (x (φ j 0).1 = (φ j 0).2) else early φ x j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34c3437c5534be66">
+<h3><a href="#d-34c3437c5534be66">NeuralCodes.SAT.cut</a></h3>
+<p>The gate is removed along this edge.</p><pre class="source" tabindex="0"><code>def cut (φ : Formula m n) (x : Fin m → Bool) : Gate m n → Wire m n
+  | .lit i b =&gt; .sig i b
+  | .orGate j f =&gt; .input j f (pick φ x j f)
+  | .finish =&gt; .stop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c8a4a414fe3398e">
+<h3><a href="#d-3c8a4a414fe3398e">NeuralCodes.SAT.cut_port</a></h3>
+<pre class="source" tabindex="0"><code>theorem cut_port (φ : Formula m n) (x : Fin m → Bool) (g : Gate m n) :
+    Port g (cut φ x g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b06bba465b5ce999">
+<h3><a href="#d-b06bba465b5ce999">NeuralCodes.SAT.Keep</a></h3>
+<p>The final graph retains just one edge incident to each binary gate vertex.</p><pre class="source" tabindex="0"><code>def Keep (φ : Formula m n) (x : Fin m → Bool) : Wire m n → Prop
+  | .base _ | .sig _ _ | .stop =&gt; False
+  | .input j f b =&gt; b ≠ pick φ x j f
+  | _ =&gt; True</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c89196be94511a7d">
+<h3><a href="#d-c89196be94511a7d">NeuralCodes.SAT.edge_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge_card (w : Wire m n) : (edge w).card = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38f359c8f2178e1d">
+<h3><a href="#d-38f359c8f2178e1d">NeuralCodes.SAT.edge_public</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge_public (w : Wire m n) (g : Gate m n) (k : ℕ) : inside g k ∉ edge w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-121b25f7442a85a4">
+<h3><a href="#d-121b25f7442a85a4">NeuralCodes.SAT.edge_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge_injective : Function.Injective (edge (m := m) (n := n))</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-121b25f7442a85a4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Wires.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L3019">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Network/">NeuralCodes.Network</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.GateWalk/">NeuralCodes.GateWalk</a><a class="ref" href="../../modules/NeuralCodes.Residue/">NeuralCodes.Residue</a><a class="ref" href="../../modules/NeuralCodes.Timing/">NeuralCodes.Timing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

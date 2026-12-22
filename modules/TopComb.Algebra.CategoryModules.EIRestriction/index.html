@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.CategoryModules.EIRestriction · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.CategoryModules.EIRestriction of TopComb. Admissible restriction and the irreducible basis. T. tom Dieck, *Transformation Groups*, I.11.C, (11.38)–(11.39).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIRestriction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.CategoryModules.EIRestriction">
+<meta property="og:description" content="Lean module TopComb.Algebra.CategoryModules.EIRestriction of TopComb. Admissible restriction and the irreducible basis. T. tom Dieck, *Transformation Groups*, I.11.C, (11.38)–(11.39).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIRestriction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.CategoryModules.EIRestriction">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.CategoryModules.EIRestriction of TopComb. Admissible restriction and the irreducible basis. T. tom Dieck, *Transformation Groups*, I.11.C, (11.38)–(11.39).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EIRestriction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Admissible restriction and the irreducible basis</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>T. tom Dieck, *Transformation Groups*, I.11.C, (11.38)–(11.39). We use the set-level freeness condition on the irreducible arrows. It makes their orbit representatives a basis over the automorphism group. Restriction of a representable then has a finite basis given by these representatives, with one index for each orbit.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.CategoryModules.EIRestriction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-51437038175e1c25">
+<h3><a href="#d-51437038175e1c25">TopComb.irrIndices</a></h3>
+<p>The indices of the irreducible summands over a family of objects.</p><pre class="source" tabindex="0"><code>abbrev irrIndices (F : Γ ⥤ Λ) (y : Λ) (v : ι → Γ) :=
+  Σ i, Quotient (irreducibleOrbit F (v i) y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-10138c2737991f78">
+<h3><a href="#d-10138c2737991f78">TopComb.KAdmissible</a></h3>
+<p>(11.38) Finiteness of irreducible orbits, freeness of their source action, and existence and uniqueness of irreducible factorization up to a change of intermediate object.</p><pre class="source" tabindex="0"><code>structure KAdmissible (F : Γ ⥤ Λ) : Prop where
+  finite (y : Λ) {ι : Type u} (v : ι → Γ) (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) :
+    Finite (irrIndices F y v)
+  free {x : Γ} {y : Λ} (a : irreducibleArrows F x y) (g h : x ⟶ x) :
+    F.map g ≫ a.val = F.map h ≫ a.val → g = h
+  factor {z : Γ} {y : Λ} (f : F.obj z ⟶ y) :
+    ∃ (x : Γ) (a : irreducibleArrows F x y) (g : z ⟶ x), F.map g ≫ a.val = f
+  unique {z x x&#39; : Γ} {y : Λ} (a : irreducibleArrows F x y)
+    (b : irreducibleArrows F x&#39; y) (g : z ⟶ x) (h : z ⟶ x&#39;) :
+    F.map g ≫ a.val = F.map h ≫ b.val →
+    ∃ e : x ≅ x&#39;, F.map e.hom ≫ b.val = a.val ∧ g ≫ e.hom = h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba2d5736b1601b71">
+<h3><a href="#d-ba2d5736b1601b71">TopComb.restrictionBasisMap</a></h3>
+<p>Evaluation of a formal basis element by precomposition.</p><pre class="source" tabindex="0"><code>def restrictionBasisMap (F : Γ ⥤ Λ) (y : Λ) (v : ι → Γ) (a : ∀ i, F.obj (v i) ⟶ y)
+    (z : Γ) (p : Σ i, z ⟶ v i) : F.obj z ⟶ y :=
+  F.map p.2 ≫ a p.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-45676ef03dfdd99b">
+<h3><a href="#d-45676ef03dfdd99b">TopComb.HasRestrictionBasis</a></h3>
+<p>A restricted representable is free with a finite basis of actual arrows.</p><pre class="source" tabindex="0"><code>def HasRestrictionBasis (F : Γ ⥤ Λ) (y : Λ) : Prop :=
+  ∃ (ι : Type u) (v : ι → Γ) (a : ∀ i, F.obj (v i) ⟶ y), Finite ι ∧
+    ∀ z : Γ, Function.Bijective (restrictionBasisMap F y v a z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-24e7830bc6b3f831">
+<h3><a href="#d-24e7830bc6b3f831">TopComb.irrTransport</a></h3>
+<p>Transport of an irreducible arrow along an isomorphism of its source.</p><pre class="source" tabindex="0"><code>def irrTransport {x z : Γ} (a : irreducibleArrows F x y) (e : z ≅ x) :
+    irreducibleArrows F z y :=
+  ⟨F.map e.hom ≫ a.val, fun w f g h =&gt; by
+    have := a.property w (e.inv ≫ f) g (by rw [F.map_comp, Category.assoc, h]; simp)
+    have : IsIso (e.hom ≫ e.inv ≫ f) := inferInstance
+    simpa using this⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4527bb72ef2dad58">
+<h3><a href="#d-4527bb72ef2dad58">TopComb.KAdmissible.finite_orbits</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_orbits (x : Γ) (y : Λ) : Finite (Quotient (irreducibleOrbit F x y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59e365205bc73d14">
+<h3><a href="#d-59e365205bc73d14">TopComb.KAdmissible.orbit_bijective</a></h3>
+<p>Every irreducible arrow has a unique expression using an orbit representative.</p><pre class="source" tabindex="0"><code>theorem orbit_bijective [IsEICategory Γ] (x : Γ) (y : Λ) :
+    Function.Bijective (fun p : Quotient (irreducibleOrbit F x y) × (x ⟶ x) =&gt;
+      irrPre F x y p.2 p.1.out)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L60">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-455a7130ca03723e">
+<h3><a href="#d-455a7130ca03723e">TopComb.KAdmissible.basis_bijective</a></h3>
+<p>The canonical restricted basis, with multiplicities given by the orbit indices.</p><pre class="source" tabindex="0"><code>theorem basis_bijective (y : Λ) (v : ι → Γ) (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j)
+    (sv : ∀ x : Γ, ∃ i, Nonempty (v i ≅ x)) (z : Γ) :
+    Function.Bijective (restrictionBasisMap F y (fun i : irrIndices F y v =&gt; v i.1)
+      (fun i =&gt; i.2.out.val) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L68">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-67c659ed8f1d2533">
+<h3><a href="#d-67c659ed8f1d2533">TopComb.KAdmissible.hasRestrictionBasis</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasRestrictionBasis (y : Λ) : HasRestrictionBasis F y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L76">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-24229950a162464f">
+<h3><a href="#d-24229950a162464f">TopComb.restrictionBasis_irreducible</a></h3>
+<p>In an EI-category a basis arrow of a restricted representable is irreducible.</p><pre class="source" tabindex="0"><code>theorem restrictionBasis_irreducible [IsEICategory Γ] (i : ι) :
+    a i ∈ irreducibleArrows F (v i) y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L84">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-81888750c1859878">
+<h3><a href="#d-81888750c1859878">TopComb.restrictionBasis_irr_cases</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictionBasis_irr_cases {x : Γ} (u : irreducibleArrows F x y) :
+    ∃ (i : ι) (e : x ≅ v i), F.map e.hom ≫ a i = u.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L92">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e7e9c1254acaad99">
+<h3><a href="#d-e7e9c1254acaad99">TopComb.restrictionBasis_free</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictionBasis_free {x : Γ} (u : irreducibleArrows F x y) (g k : x ⟶ x)
+    (h₁ : F.map g ≫ u.val = F.map k ≫ u.val) : g = k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-553b7b942980082d">
+<h3><a href="#d-553b7b942980082d">TopComb.restrictionBasis_unique</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictionBasis_unique {z x x&#39; : Γ} (u : irreducibleArrows F x y)
+    (w : irreducibleArrows F x&#39; y) (g : z ⟶ x) (k : z ⟶ x&#39;)
+    (hg : F.map g ≫ u.val = F.map k ≫ w.val) :
+    ∃ e : x ≅ x&#39;, F.map e.hom ≫ w.val = u.val ∧ g ≫ e.hom = k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6539b8f86a11a9da">
+<h3><a href="#d-6539b8f86a11a9da">TopComb.restrictionBasis_finite</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictionBasis_finite [Finite ι] {κ : Type u} (p : κ → Γ)
+    (hp : ∀ i j, Nonempty (p i ≅ p j) → i = j) : Finite (irrIndices F y p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L178">Source · L178 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe554921ef22b39f">
+<h3><a href="#d-fe554921ef22b39f">TopComb.kAdmissible_iff_restrictionBasis</a></h3>
+<p>The set-level criterion for (11.39).</p><pre class="source" tabindex="0"><code>theorem kAdmissible_iff_restrictionBasis [IsEICategory Γ] :
+    KAdmissible F ↔ ∀ y, HasRestrictionBasis F y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestriction.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L124">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIKIrreducible/">TopComb.Algebra.CategoryModules.EIKIrreducible</a><span class="ref muted">Mathlib.CategoryTheory.Skeletal</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIRestrictionModules/">TopComb.Algebra.CategoryModules.EIRestrictionModules</a><a class="ref" href="../../modules/TopComb.TransformationGroups.DiscreteFundamental/">TopComb.TransformationGroups.DiscreteFundamental</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

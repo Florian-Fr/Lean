@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.CollapseCertificate · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.CollapseCertificate of the formalization of Convex neural codes (arXiv:1803.11516). Short certificates for collapsibility. For the certificate direction of Lemma 5.17, the input lists all nonempty faces.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.CollapseCertificate/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.CollapseCertificate">
+<meta property="og:description" content="Lean module NeuralCodes.CollapseCertificate of the formalization of Convex neural codes (arXiv:1803.11516). Short certificates for collapsibility. For the certificate direction of Lemma 5.17, the input lists all nonempty faces.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.CollapseCertificate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.CollapseCertificate">
+<meta name="twitter:description" content="Lean module NeuralCodes.CollapseCertificate of the formalization of Convex neural codes (arXiv:1803.11516). Short certificates for collapsibility. For the certificate direction of Lemma 5.17, the input lists all nonempty faces.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CollapseCertificate</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Short certificates for collapsibility</h1>
+
+<p>For the certificate direction of Lemma 5.17, the input lists all nonempty faces. A certificate names the two faces of each free pair by their indices in the original list. The verifier scans the surviving rows once per pair. It allows repeated rows, and it checks the final vertex without looking for a further move.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.CollapseCertificate</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8628414995f9b3a5">
+<h3><a href="#d-8628414995f9b3a5">NeuralCodes.CollapseCert.Steps</a></h3>
+<p>Each index refers to the original input list.</p><pre class="source" tabindex="0"><code>abbrev Steps (L : List (Finset ι)) := List (Fin L.length × Fin L.length)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-076a0c0ca31476c5">
+<h3><a href="#d-076a0c0ca31476c5">NeuralCodes.CollapseCert.Scan</a></h3>
+<p>The flags record the presence of each proposed face and the absence of any other coface of the lower one. The remaining rows omit all cofaces of the lower face.</p><pre class="source" tabindex="0"><code>structure Scan (ι : Type*) where
+  lower : Bool
+  upper : Bool
+  valid : Bool
+  rest : List (Finset ι)
+  tests : ℕ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbc70687f30a7377">
+<h3><a href="#d-fbc70687f30a7377">NeuralCodes.CollapseCert.scan</a></h3>
+<p>Test both equalities and the subset condition at each row.</p><pre class="source" tabindex="0"><code>def scan (σ τ : Finset ι) : List (Finset ι) → Scan ι
+  | [] =&gt; ⟨false, false, true, [], 0⟩
+  | ω :: F =&gt;
+    let r := scan σ τ F
+    let a := decide (ω = σ)
+    let b := decide (ω = τ)
+    let c := decide (σ ⊆ ω)
+    ⟨a || r.lower, b || r.upper, (!c || a || b) &amp;&amp; r.valid,
+      if c then r.rest else ω :: r.rest, r.tests + 3⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23512bd4e4e51183">
+<h3><a href="#d-23512bd4e4e51183">NeuralCodes.CollapseCert.free</a></h3>
+<p>Combine the scan with the two tests for strict inclusion.</p><pre class="source" tabindex="0"><code>def free (σ τ : Finset ι) (r : Scan ι) : Bool :=
+  let sub := decide (σ ⊆ τ)
+  let diff := decide (σ ≠ τ)
+  sub &amp;&amp; diff &amp;&amp; r.lower &amp;&amp; r.upper &amp;&amp; r.valid</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba9e6777d40b8e7d">
+<h3><a href="#d-ba9e6777d40b8e7d">NeuralCodes.CollapseCert.same</a></h3>
+<p>Compare each row with a specified row.</p><pre class="source" tabindex="0"><code>def same (σ : Finset ι) : List (Finset ι) → Bool × ℕ
+  | [] =&gt; (true, 0)
+  | ω :: F =&gt;
+    let r := same σ F
+    (decide (ω = σ) &amp;&amp; r.1, r.2 + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9486665ed552467f">
+<h3><a href="#d-9486665ed552467f">NeuralCodes.CollapseCert.finish</a></h3>
+<p>Check that all surviving rows represent one and the same vertex.</p><pre class="source" tabindex="0"><code>def finish : List (Finset ι) → Bool × ℕ
+  | [] =&gt; (false, 0)
+  | σ :: F =&gt;
+    let r := same σ F
+    (decide (σ.card = 1) &amp;&amp; r.1, r.2 + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f8aa01bc4813db4">
+<h3><a href="#d-3f8aa01bc4813db4">NeuralCodes.CollapseCert.run</a></h3>
+<p>The first list contains the original rows, the second the surviving rows.</p><pre class="source" tabindex="0"><code>def run (L : List (Finset ι)) : List (Finset ι) → Steps L → Bool × ℕ
+  | F, [] =&gt; finish F
+  | F, (i, j) :: s =&gt;
+    let σ := L.get i
+    let τ := L.get j
+    let r := scan σ τ F
+    if free σ τ r then
+      let next := run L r.rest s
+      (next.1, r.tests + 2 + next.2)
+    else (false, r.tests + 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85c4363e000f7573">
+<h3><a href="#d-85c4363e000f7573">NeuralCodes.CollapseCert.verify</a></h3>
+<p>Check a sequence of free pairs. The first component records acceptance and the second counts face comparisons.</p><pre class="source" tabindex="0"><code>def verify (L : List (Finset ι)) (s : Steps L) : Bool × ℕ := run L L s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2775873cf85a4553">
+<h3><a href="#d-2775873cf85a4553">NeuralCodes.CollapseCert.verify_tests_le</a></h3>
+<p>The face-comparison bound applies to every certificate, including those rejected by the verifier.</p><pre class="source" tabindex="0"><code>theorem verify_tests_le (L : List (Finset ι)) (s : Steps L) :
+    (verify L s).2 ≤ (3 * L.length + 2) * (L.length + 1)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-2775873cf85a4553/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dcf212272e675a00">
+<h3><a href="#d-dcf212272e675a00">NeuralCodes.CollapseCert.verify_sound</a></h3>
+<p>An accepted certificate removes two distinct faces at each step and ends with exactly one vertex. Its indices are bounded by construction.</p><pre class="source" tabindex="0"><code>theorem verify_sound {s : Steps L} (hL : ∀ ω, ω ∈ K ↔ ω ∈ L) (h : (verify L s).1 = true) :
+    Collapsible K ∧ 2 * s.length + 1 = L.toFinset.card ∧ 2 * s.length + 1 ≤ L.length</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-dcf212272e675a00/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L249">Source · L249 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1142">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b7d39656248c66d9">
+<h3><a href="#d-b7d39656248c66d9">NeuralCodes.CollapseCert.collapsible_iff_certificate</a></h3>
+<p>Every collapse to a point admits a certificate using indices in the given face list.</p><pre class="source" tabindex="0"><code>theorem collapsible_iff_certificate (hL : ∀ ω, ω ∈ K ↔ ω ∈ L) :
+    Collapsible K ↔ ∃ s : Steps L, (verify L s).1 = true</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-b7d39656248c66d9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L255">Source · L255 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe1263c8682d96c5">
+<h3><a href="#d-fe1263c8682d96c5">NeuralCodes.CollapseCert.paperCollapsible_iff_certificate</a></h3>
+<p>Lemma 5.17, certificates. On an explicit face list, collapsibility in Definition 5.1 admits a certificate of bounded length with quadratic verification cost in face comparisons.</p><pre class="source" tabindex="0"><code>theorem paperCollapsible_iff_certificate [Finite ι] (hL : ∀ ω, ω ∈ K ↔ ω ∈ L) :
+    PaperCollapsible K ↔ ∃ s : Steps L, (verify L s).1 = true ∧
+      2 * s.length + 1 = L.toFinset.card ∧ 2 * s.length + 1 ≤ L.length ∧
+      (verify L s).2 ≤ (3 * L.length + 2) * (L.length + 1)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-fe1263c8682d96c5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CollapseCertificate.lean#L261">Source · L261 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1156">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Decide/">NeuralCodes.Decide</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.GreatCertificate/">NeuralCodes.GreatCertificate</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

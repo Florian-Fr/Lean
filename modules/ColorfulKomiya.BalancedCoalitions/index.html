@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorfulKomiya.BalancedCoalitions · TopComb</title>
+<meta name="description" content="Lean module ColorfulKomiya.BalancedCoalitions of the formalization of Colorful coverings (arXiv:1710.07722). Closed KKMS covers of a simplex. Shapley&#39;s KKMS theorem in *On balanced games without side payments* (1973) gives a balanced family of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/ColorfulKomiya.BalancedCoalitions/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ColorfulKomiya.BalancedCoalitions">
+<meta property="og:description" content="Lean module ColorfulKomiya.BalancedCoalitions of the formalization of Colorful coverings (arXiv:1710.07722). Closed KKMS covers of a simplex. Shapley&#39;s KKMS theorem in *On balanced games without side payments* (1973) gives a balanced family of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/ColorfulKomiya.BalancedCoalitions/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ColorfulKomiya.BalancedCoalitions">
+<meta name="twitter:description" content="Lean module ColorfulKomiya.BalancedCoalitions of the formalization of Colorful coverings (arXiv:1710.07722). Closed KKMS covers of a simplex. Shapley&#39;s KKMS theorem in *On balanced games without side payments* (1973) gives a balanced family of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ColorfulKomiya/">ColorfulKomiya</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BalancedCoalitions</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1710.07722 &nbsp; / &nbsp; Module</span>
+<h1>Closed KKMS covers of a simplex</h1>
+
+<p>Shapley's KKMS theorem in *On balanced games without side payments* (1973) gives a balanced family of coalitions whose closed sets intersect. The colorful version of Shih and Lee is recalled in Section 3 of arXiv:1710.07722.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ColorfulKomiya.BalancedCoalitions</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f5a0038d52e311f9">
+<h3><a href="#d-f5a0038d52e311f9">ColorfulKomiya.IsKKMSCover</a></h3>
+<p>The KKMS covering condition. The face spanned by a nonempty set of players <code>S</code> is covered by the sets indexed by nonempty subsets of <code>S</code>.</p><pre class="source" tabindex="0"><code>def IsKKMSCover (A : Finset (Fin (k + 1)) → Set (SE k)) : Prop :=
+  ∀ S, S.Nonempty → ∀ x ∈ faceOf S, ∃ T, T.Nonempty ∧ T ⊆ S ∧ x ∈ A T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5d19ecac9a7d3d6">
+<h3><a href="#d-e5d19ecac9a7d3d6">ColorfulKomiya.colorful_closed_kkms</a></h3>
+<p>The colorful KKMS theorem of Shih and Lee, as stated in Section 3 of arXiv:1710.07722, for closed sets. The selected coalitions have a common point in their sets. Their barycenters span the simplex barycenter convexly.</p><pre class="source" tabindex="0"><code>theorem colorful_closed_kkms
+    (A : Fin (k + 1) → Finset (Fin (k + 1)) → Set (SE k))
+    (hc : ∀ i T, T.Nonempty → IsClosed (A i T)) (hcov : ∀ i, IsKKMSCover (A i)) :
+    ∃ (x : SE k) (T : Fin (k + 1) → Finset (Fin (k + 1))) (lam : Fin (k + 1) → ℝ),
+      x ∈ simplexP k ∧ (∀ i, (T i).Nonempty ∧ x ∈ A i (T i)) ∧
+      (∀ i, 0 ≤ lam i) ∧ ∑ i, lam i = 1 ∧
+      ∑ i, lam i • faceBarycenter (T i) = fun _ =&gt; 1 / (k + 1 : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/Audit.lean#L271">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aebdeed18f0f52f1">
+<h3><a href="#d-aebdeed18f0f52f1">ColorfulKomiya.closed_kkms</a></h3>
+<p>Shapley's KKMS theorem for closed sets, in terms of coalition weights. Positive weight implies that the coalition is nonempty and its set contains <code>x</code>. The sum of the weights through each player is one.</p><pre class="source" tabindex="0"><code>theorem closed_kkms (A : Finset (Fin (k + 1)) → Set (SE k))
+    (hc : ∀ T, T.Nonempty → IsClosed (A T)) (hcov : IsKKMSCover A) :
+    ∃ (x : SE k) (w : Finset (Fin (k + 1)) → ℝ),
+      x ∈ simplexP k ∧ (∀ T, 0 ≤ w T) ∧
+      (∀ T, 0 &lt; w T → T.Nonempty ∧ x ∈ A T) ∧
+      (∀ j : Fin (k + 1), ∑ T : Finset (Fin (k + 1)) with j ∈ T, w T = 1) ∧
+      (Finset.univ.filter fun T =&gt; 0 &lt; w T).card ≤ k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/Audit.lean#L279">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3543c65eb48bb60a">
+<h3><a href="#d-3543c65eb48bb60a">ColorfulKomiya.closed_kkms_balanced_subfamily</a></h3>
+<p>Shapley's KKMS theorem for closed sets, with the balanced subfamily <code>C</code> of size at most <code>k + 1</code> and strictly positive weights on <code>C</code>. The size bound is an addition proved here by passing to a minimal balanced subfamily.</p><pre class="source" tabindex="0"><code>theorem closed_kkms_balanced_subfamily (A : Finset (Fin (k + 1)) → Set (SE k))
+    (hc : ∀ T, T.Nonempty → IsClosed (A T)) (hcov : IsKKMSCover A) :
+    ∃ (C : Finset (Finset (Fin (k + 1)))) (w : Finset (Fin (k + 1)) → ℝ) (x : SE k),
+      C.Nonempty ∧ C.card ≤ k + 1 ∧ x ∈ simplexP k ∧
+      (∀ T ∈ C, T.Nonempty ∧ 0 &lt; w T ∧ x ∈ A T) ∧
+      ∀ j : Fin (k + 1), ∑ T ∈ C with j ∈ T, w T = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1710.07722/Audit.lean#L287">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1710.07722/">Colorful coverings of polytopes and piercing numbers of colorful d-intervals</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ColorfulKomiya.SimplexFaces/">ColorfulKomiya.SimplexFaces</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/ColorfulKomiya.DualCoalitions/">ColorfulKomiya.DualCoalitions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

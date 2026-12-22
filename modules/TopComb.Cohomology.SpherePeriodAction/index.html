@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.SpherePeriodAction · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cohomology.SpherePeriodAction of TopComb. Free actions on oriented integral homology spheres. For a free action the cellular chains are free over the group ring.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.SpherePeriodAction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cohomology.SpherePeriodAction">
+<meta property="og:description" content="Lean module TopComb.Cohomology.SpherePeriodAction of TopComb. Free actions on oriented integral homology spheres. For a free action the cellular chains are free over the group ring.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.SpherePeriodAction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cohomology.SpherePeriodAction">
+<meta name="twitter:description" content="Lean module TopComb.Cohomology.SpherePeriodAction of TopComb. Free actions on oriented integral homology spheres. For a free action the cellular chains are free over the group ring.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SpherePeriodAction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Free actions on oriented integral homology spheres</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a free action the cellular chains are free over the group ring. The ordinary integral orientation identifies the top homology with <code>ℤ</code> and invariance of the orientation makes this equivariant.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.SpherePeriodAction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-fbb69b8b9a7db80d">
+<h3><a href="#d-fbb69b8b9a7db80d">TopComb.SpherePeriod.augmentation</a></h3>
+<p>The augmentation is equivariant on zeroth homology.</p><pre class="source" tabindex="0"><code>def augmentation (G X : Type) [Group G] [TopologicalSpace X] [MulAction G X]
+    [ContinuousConstSMul G X] [PathConnectedSpace X] :
+    homologyRep G ℤ X 0 ≅ 𝟙_ (Rep ℤ G) := by
+  have : PathConnectedSpace (TopCat.of X) := inferInstanceAs (PathConnectedSpace X)
+  let e := asIso ((TopCat.of X).singularHomology₀ε A)
+  refine repIso e (fun g =&gt; ?_)
+  change _ = (TopCat.of X).singularHomology₀ε A ≫ 𝟙 _
+  rw [Category.comp_id]
+  exact TauCeti.singularHomologyMap_singularHomology₀ε A (smulTop G X g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L389">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f271da229f64c64f">
+<h3><a href="#d-f271da229f64c64f">TopComb.SpherePeriod.orientation</a></h3>
+<p>A generator of the integral homology of the sphere which is fixed by the action.</p><pre class="source" tabindex="0"><code>def orientation {n : ℕ} (e : (homologyRep G ℤ X n).V ≃ₗ[ℤ] ℤ)
+    (ho : ∀ (g : G) x, (homologyRep G ℤ X n).ρ g x = x) :
+    homologyRep G ℤ X n ≅ Z :=
+  Rep.mkIso (ρ := (homologyRep G ℤ X n).ρ) (σ := (Z).ρ)
+    (Representation.Equiv.mk e fun g =&gt; LinearMap.ext fun x =&gt; congrArg e (ho g x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L397">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-032214b61a02328e">
+<h3><a href="#d-032214b61a02328e">TopComb.SpherePeriod.Sphere</a></h3>
+<p>An oriented integral homology sphere, specified in singular homology.</p><pre class="source" tabindex="0"><code>structure Sphere (G X : Type) [Group G] [TopologicalSpace X] [MulAction G X]
+    [ContinuousConstSMul G X] (n : ℕ) where
+  positive : 0 &lt; n
+  connected : PathConnectedSpace X
+  generator : (homologyRep G ℤ X n).V ≃ₗ[ℤ] ℤ
+  preserves : ∀ (g : G) x, (homologyRep G ℤ X n).ρ g x = x
+  vanish : ∀ i, i ≠ 0 → i ≠ n → IsZero (homologyRep G ℤ X i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L405">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f9d337aec8879eb8">
+<h3><a href="#d-f9d337aec8879eb8">TopComb.SpherePeriod.projective_chains</a></h3>
+<p>Cellular chains of a free action are projective over the integral group ring.</p><pre class="source" tabindex="0"><code>theorem projective_chains (i : ℕ) : Projective ((K.cellularChains ℤ).X i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L413">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-615a55e87c386156">
+<h3><a href="#d-615a55e87c386156">TopComb.SpherePeriod.bounded_chains</a></h3>
+<pre class="source" tabindex="0"><code>theorem bounded_chains : ∃ m : ℕ, ∀ i &gt; m, IsZero ((K.cellularChains ℤ).X i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L421">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e38610a05f792643">
+<h3><a href="#d-e38610a05f792643">TopComb.SpherePeriod.resolution</a></h3>
+<p>The spherical projective complex attached to the action.</p><pre class="source" tabindex="0"><code>def resolution : Oriented (K.cellularChains ℤ) n where
+  positive := h.positive
+  bounded := bounded_chains K hbounded
+  projective := projective_chains K hfree
+  free i := Module.Free.of_basis (K.cellularBasis ℤ i)
+  augmentation := letI := h.connected
+                  equivariantComparison K 0 ≪≫ augmentation G X
+  orientation := equivariantComparison K n ≪≫ orientation h.generator h.preserves
+  vanish i hi hj := (h.vanish i hi hj).of_iso (equivariantComparison K i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L429">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-348d15ed098fe4c3">
+<h3><a href="#d-348d15ed098fe4c3">TopComb.SpherePeriod.euler</a></h3>
+<p>The transgressed integral Euler class in the degree one higher than the sphere.</p><pre class="source" tabindex="0"><code>def euler : tateCohomology (𝟙_ (Rep ℤ G)) ((n : ℤ) + 1) :=
+  (resolution K hfree hbounded h).euler</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L437">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8520b9868611c098">
+<h3><a href="#d-8520b9868611c098">TopComb.SpherePeriod.periodicity</a></h3>
+<p>tom Dieck III (4.44). For an oriented free finite-dimensional action on an integral homology sphere, cup product by its Euler class gives periodicity for every integral coefficient representation in all Tate degrees.</p><pre class="source" tabindex="0"><code>theorem periodicity : IsPeriod (euler K hfree hbounded h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/SpherePeriodAction.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/SpherePeriod.lean#L445">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.SpherePeriodCellular/">TopComb.Cohomology.SpherePeriodCellular</a><a class="ref" href="../../modules/TopComb.GCW.FreeExtension/">TopComb.GCW.FreeExtension</a><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Reduced</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.SpherePeriodIntegral/">TopComb.Cohomology.SpherePeriodIntegral</a><a class="ref" href="../../modules/TopComb.Cohomology.SpherePeriodOrientation/">TopComb.Cohomology.SpherePeriodOrientation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

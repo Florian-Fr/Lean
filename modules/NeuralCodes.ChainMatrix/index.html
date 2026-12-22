@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.ChainMatrix · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.ChainMatrix of the formalization of Convex neural codes (arXiv:1803.11516). Finite tables of maps on integral chains. A table specifies the images of basis elements by signed lists of faces.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.ChainMatrix/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.ChainMatrix">
+<meta property="og:description" content="Lean module NeuralCodes.ChainMatrix of the formalization of Convex neural codes (arXiv:1803.11516). Finite tables of maps on integral chains. A table specifies the images of basis elements by signed lists of faces.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.ChainMatrix/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.ChainMatrix">
+<meta name="twitter:description" content="Lean module NeuralCodes.ChainMatrix of the formalization of Convex neural codes (arXiv:1803.11516). Finite tables of maps on integral chains. A table specifies the images of basis elements by signed lists of faces.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ChainMatrix</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Finite tables of maps on integral chains</h1>
+
+<p>A table specifies the images of basis elements by signed lists of faces. The lookup compares the underlying sets, so vertex order and repetitions have no effect on the resulting linear map.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.ChainMatrix</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-52f063a7f51c606f">
+<h3><a href="#d-52f063a7f51c606f">NeuralCodes.Cells.Table</a></h3>
+<p>Each entry stores a basis face and its image as a signed list.</p><pre class="source" tabindex="0"><code>abbrev Table := List (List ℕ × Terms)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f04097b6c760d007">
+<h3><a href="#d-f04097b6c760d007">NeuralCodes.Cells.column</a></h3>
+<p>Compare faces as sets, choosing the first matching entry and defaulting to zero.</p><pre class="source" tabindex="0"><code>def column (t : Table) (s : Finset ℕ) : Terms :=
+  t.foldr (fun e v =&gt; if e.1.toFinset = s then e.2 else v) []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebb1477aeb6efb39">
+<h3><a href="#d-ebb1477aeb6efb39">NeuralCodes.Cells.opposite</a></h3>
+<p>Reverse every sign in a list of terms.</p><pre class="source" tabindex="0"><code>def opposite (l : Terms) : Terms := l.map fun p =&gt; (p.1, !p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5709bd408bd1f4b5">
+<h3><a href="#d-5709bd408bd1f4b5">NeuralCodes.Cells.applyTable</a></h3>
+<p>Apply a table by substituting the signed image of each term.</p><pre class="source" tabindex="0"><code>def applyTable (t : Table) (l : Terms) : Terms :=
+  l.flatMap fun p =&gt;
+    let v := column t p.1.toFinset
+    bif p.2 then v else opposite v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb78a289356b5248">
+<h3><a href="#d-eb78a289356b5248">NeuralCodes.Cells.linear</a></h3>
+<p>The linear map with the given columns, extended by zero.</p><pre class="source" tabindex="0"><code>noncomputable def linear (t : Table) : (Finset ℕ →₀ ℤ) →ₗ[ℤ] (Finset ℕ →₀ ℤ) :=
+  Finsupp.linearCombination ℤ fun s =&gt; value (column t s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7084676cc5cbb5a8">
+<h3><a href="#d-7084676cc5cbb5a8">NeuralCodes.Cells.column_prim</a></h3>
+<pre class="source" tabindex="0"><code>theorem column_prim : Primrec₂ (fun t (s : List ℕ) =&gt; column t s.toFinset)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-7084676cc5cbb5a8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7567">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba69ef993224e8fe">
+<h3><a href="#d-ba69ef993224e8fe">NeuralCodes.Cells.opposite_prim</a></h3>
+<pre class="source" tabindex="0"><code>theorem opposite_prim : Primrec opposite</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-ba69ef993224e8fe/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7574">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54f589813b64c014">
+<h3><a href="#d-54f589813b64c014">NeuralCodes.Cells.applyTable_prim</a></h3>
+<pre class="source" tabindex="0"><code>theorem applyTable_prim : Primrec₂ applyTable</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-54f589813b64c014/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7581">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dc45fb472dd01fcd">
+<h3><a href="#d-dc45fb472dd01fcd">NeuralCodes.Cells.value_opposite</a></h3>
+<pre class="source" tabindex="0"><code>theorem value_opposite (l : Terms) : value (opposite l) = -value l</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-dc45fb472dd01fcd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7588">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-56faaf22dada899f">
+<h3><a href="#d-56faaf22dada899f">NeuralCodes.Cells.value_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem value_apply (t : Table) (l : Terms) :
+    value (applyTable t l) = linear t (value l)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-56faaf22dada899f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7595">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bfb1f6352377de22">
+<h3><a href="#d-bfb1f6352377de22">NeuralCodes.Cells.linear_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem linear_single (t : Table) (s : Finset ℕ) :
+    linear t (Finsupp.single s 1) = value (column t s)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-bfb1f6352377de22/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7602">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-04b76dedb969f16e">
+<h3><a href="#d-04b76dedb969f16e">NeuralCodes.Cells.linear_exists</a></h3>
+<p>A finite table can match any linear map on a prescribed finite set of basis faces.</p><pre class="source" tabindex="0"><code>theorem linear_exists (S : Finset (Finset ℕ))
+    (f : (Finset ℕ →₀ ℤ) →ₗ[ℤ] (Finset ℕ →₀ ℤ)) :
+    ∃ t, ∀ s ∈ S, linear t (Finsupp.single s 1) = f (Finsupp.single s 1)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-04b76dedb969f16e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ChainMatrix.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L7609">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.ChainLists/">NeuralCodes.ChainLists</a><span class="ref muted">Mathlib.LinearAlgebra.Finsupp.LinearCombination</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.ChainTest/">NeuralCodes.ChainTest</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

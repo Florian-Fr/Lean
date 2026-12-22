@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.UniformWalk · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.UniformWalk of the formalization of Convex neural codes (arXiv:1803.11516). Fixed blocks for boundary walks. For one clause position per variable, a gate walk has eight steps per position and nine terminal steps.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.UniformWalk/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.UniformWalk">
+<meta property="og:description" content="Lean module NeuralCodes.UniformWalk of the formalization of Convex neural codes (arXiv:1803.11516). Fixed blocks for boundary walks. For one clause position per variable, a gate walk has eight steps per position and nine terminal steps.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.UniformWalk/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.UniformWalk">
+<meta name="twitter:description" content="Lean module NeuralCodes.UniformWalk of the formalization of Convex neural codes (arXiv:1803.11516). Fixed blocks for boundary walks. For one clause position per variable, a gate walk has eight steps per position and nine terminal steps.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">UniformWalk</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Fixed blocks for boundary walks</h1>
+
+<p>For one clause position per variable, a gate walk has eight steps per position and nine terminal steps. Every block starts at the same pole. An excursion from a pole along the axis and back replaces each unused literal occurrence.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.UniformWalk</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c44c74358f89b2cd">
+<h3><a href="#d-c44c74358f89b2cd">NeuralCodes.SAT.blockVertex</a></h3>
+<p>The block indexed by one position of a formula.</p><pre class="source" tabindex="0"><code>def blockVertex (φ : Formula s s) (g : Gate s s) (j : Fin s) : Fin 8 → Vertex s s :=
+  match g with
+  | .lit i b =&gt;
+    ![pole true, if φ j 0 = (i, b) then node j true else pole false,
+      pole true, pole false, if φ j 1 = (i, b) then node j true else pole true,
+      pole false, if φ j 2 = (i, b) then node j false else pole true, pole false]
+  | .orGate _ _ =&gt;
+    ![pole true, pole false, pole true, pole false, pole true, pole false, pole true, pole false]
+  | .finish =&gt;
+    ![pole true, foot j true, foot j false, foot j true, pole true, pole false, foot j false,
+      pole false]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f24ee11766a5cf7">
+<h3><a href="#d-1f24ee11766a5cf7">NeuralCodes.SAT.endVertex</a></h3>
+<p>A terminal block that traverses the port edges exactly once.</p><pre class="source" tabindex="0"><code>def endVertex (g : Gate s s) : Fin 9 → Vertex s s :=
+  match g with
+  | .lit i true =&gt;
+    ![pole true, pole false, pole true, aux i true, tip i true, aux i true, pole true,
+      aux i true, tip i true]
+  | .lit i false =&gt;
+    ![pole true, pole false, aux i false, tip i false, aux i false, pole false, aux i false,
+      tip i false, pole false]
+  | .orGate j f =&gt;
+    ![pole true, pole false, pole true, if f then node j false else last,
+      pole true, pole false, pole true, pole false, node j f]
+  | .finish =&gt;
+    ![pole true, pole false, pole true, pole false, last, pole false, pole true, pole false, last]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93b258b6db0e857c">
+<h3><a href="#d-93b258b6db0e857c">NeuralCodes.SAT.Slot</a></h3>
+<p>Positions in the eight-step blocks and the terminal block.</p><pre class="source" tabindex="0"><code>abbrev Slot (s : ℕ) := (Fin s × Fin 8) ⊕ Fin 9</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3318d26973580887">
+<h3><a href="#d-3318d26973580887">NeuralCodes.SAT.slotEdge</a></h3>
+<p>The unordered edge traversed at a position, following each block cyclically.</p><pre class="source" tabindex="0"><code>def slotEdge (φ : Formula s s) (g : Gate s s) : Slot s → Finset (Vertex s s)
+  | .inl (j, r) =&gt; {blockVertex φ g j r, blockVertex φ g j (r + 1)}
+  | .inr r =&gt; {endVertex g r, endVertex g (r + 1)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cff65f7c551e3310">
+<h3><a href="#d-cff65f7c551e3310">NeuralCodes.SAT.slotIndex</a></h3>
+<p>Write positions in the order of the blocks, with the terminal block last.</p><pre class="source" tabindex="0"><code>def slotIndex : Slot s ≃ Fin (8 * s + 9) :=
+  (Equiv.sumCongr (finProdFinEquiv.trans (finCongr (Nat.mul_comm s 8)))
+    (Equiv.refl (Fin 9))).trans finSumFinEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-badbeb02e8f5c735">
+<h3><a href="#d-badbeb02e8f5c735">NeuralCodes.SAT.slotIndex_block</a></h3>
+<pre class="source" tabindex="0"><code>theorem slotIndex_block (j : Fin s) (r : Fin 8) :
+    (slotIndex (.inl (j, r))).val = 8 * j.val + r.val</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-badbeb02e8f5c735/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4923">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-641585ae9fb9f4ba">
+<h3><a href="#d-641585ae9fb9f4ba">NeuralCodes.SAT.slotIndex_end</a></h3>
+<pre class="source" tabindex="0"><code>theorem slotIndex_end (r : Fin 9) :
+    (slotIndex (s := s) (.inr r)).val = 8 * s + r.val</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-641585ae9fb9f4ba/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4930">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d08f08aeb4bd724">
+<h3><a href="#d-6d08f08aeb4bd724">NeuralCodes.SAT.after</a></h3>
+<p>Traverse the blocks in order and return from the terminal block to the first one.</p><pre class="source" tabindex="0"><code>def after [NeZero s] : Slot s → Slot s
+  | .inl (j, r) =&gt;
+    if r.val + 1 &lt; 8 then .inl (j, r + 1)
+    else if hj : j.val + 1 &lt; s then .inl (⟨j.val + 1, hj⟩, 0) else .inr 0
+  | .inr r =&gt; if r.val + 1 &lt; 9 then .inr (r + 1) else .inl (0, 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-104d7acc8fc36f28">
+<h3><a href="#d-104d7acc8fc36f28">NeuralCodes.SAT.slotIndex_after</a></h3>
+<pre class="source" tabindex="0"><code>theorem slotIndex_after [NeZero s] (t : Slot s) :
+    slotIndex (after t) = slotIndex t + 1</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-104d7acc8fc36f28/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4937">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6681717138723e9c">
+<h3><a href="#d-6681717138723e9c">NeuralCodes.SAT.slotVertex</a></h3>
+<p>The boundary vertex at a position.</p><pre class="source" tabindex="0"><code>def slotVertex (φ : Formula s s) (g : Gate s s) : Slot s → Vertex s s
+  | .inl (j, r) =&gt; blockVertex φ g j r
+  | .inr r =&gt; endVertex g r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83e30b03d0805ca2">
+<h3><a href="#d-83e30b03d0805ca2">NeuralCodes.SAT.uniformWalk</a></h3>
+<p>The walk obtained by concatenating the blocks in order.</p><pre class="source" tabindex="0"><code>def uniformWalk (φ : Formula s s) (g : Gate s s) : Fin (8 * s + 9) → Vertex s s :=
+  slotVertex φ g ∘ slotIndex.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbc9901340efa310">
+<h3><a href="#d-cbc9901340efa310">NeuralCodes.SAT.uniformWalk_slot</a></h3>
+<pre class="source" tabindex="0"><code>theorem uniformWalk_slot (φ : Formula s s) (g : Gate s s) (t : Slot s) :
+    uniformWalk φ g (slotIndex t) = slotVertex φ g t</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-cbc9901340efa310/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4944">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb9105dc7d9effce">
+<h3><a href="#d-eb9105dc7d9effce">NeuralCodes.SAT.blockVertex_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockVertex_zero (φ : Formula s s) (g : Gate s s) (j : Fin s) :
+    blockVertex φ g j 0 = pole true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4951">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7774ca727d42c375">
+<h3><a href="#d-7774ca727d42c375">NeuralCodes.SAT.endVertex_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem endVertex_zero (g : Gate s s) : endVertex g 0 = pole true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4958">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b4f0cbf0af394d1f">
+<h3><a href="#d-b4f0cbf0af394d1f">NeuralCodes.SAT.uniformWalk_edge</a></h3>
+<p>Joining at the common pole preserves the edges of each cyclic block.</p><pre class="source" tabindex="0"><code>theorem uniformWalk_edge [NeZero s] (φ : Formula s s) (g : Gate s s) (t : Slot s) :
+    ({uniformWalk φ g (slotIndex t), uniformWalk φ g (slotIndex t + 1)} : Finset _) =
+      slotEdge φ g t</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-b4f0cbf0af394d1f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/UniformWalk.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4965">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.GateWalk/">NeuralCodes.GateWalk</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.SeenRing/">NeuralCodes.SeenRing</a><a class="ref" href="../../modules/NeuralCodes.SeenWalk/">NeuralCodes.SeenWalk</a><a class="ref" href="../../modules/NeuralCodes.WalkCounts/">NeuralCodes.WalkCounts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

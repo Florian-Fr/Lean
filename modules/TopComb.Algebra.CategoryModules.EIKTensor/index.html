@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.CategoryModules.EIKTensor · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.CategoryModules.EIKTensor of TopComb. Splitting a tensor product and restriction of a point extension. For (11.37), the splitting quotient can be taken in the bimodule factor of a category tensor.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIKTensor/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.CategoryModules.EIKTensor">
+<meta property="og:description" content="Lean module TopComb.Algebra.CategoryModules.EIKTensor of TopComb. Splitting a tensor product and restriction of a point extension. For (11.37), the splitting quotient can be taken in the bimodule factor of a category tensor.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIKTensor/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.CategoryModules.EIKTensor">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.CategoryModules.EIKTensor of TopComb. Splitting a tensor product and restriction of a point extension. For (11.37), the splitting quotient can be taken in the bimodule factor of a category tensor.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EIKTensor</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Splitting a tensor product and restriction of a point extension</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For (11.37), the splitting quotient can be taken in the bimodule factor of a category tensor. This follows directly from the balanced universal property, without flatness assumptions.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.CategoryModules.EIKTensor</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-17055d366fc5d51e">
+<h3><a href="#d-17055d366fc5d51e">TopComb.CatTensor.bimoduleMapRight</a></h3>
+<p>Tensoring with a map on the bimodule factor.</p><pre class="source" tabindex="0"><code>def bimoduleMapRight (f : B ⟶ D) : bimodule A B ⟶ bimodule A D where
+  app y := ModuleCat.ofHom (mapRight (Functor.whiskerRight f ((evaluation _ _).obj y)))
+  naturality y z g := by
+    apply ModuleCat.hom_ext
+    refine bimodule_ext fun i a b =&gt; ?_
+    change mapRight _ ((bimodule A B).map g (bimoduleMk A B y i a b)) =
+      (bimodule A D).map g (mapRight _ (bimoduleMk A B y i a b))
+    rw [bimodule_map_mk]
+    unfold bimoduleMk
+    erw [mapRight_mk, mapRight_mk]
+    refine Eq.trans ?_ (bimodule_map_mk A D g i a _).symm
+    exact congrArg (bimoduleMk A D z i a) (ConcreteCategory.congr_hom ((f.app i).naturality g) b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1052">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ca15f65213d3d68">
+<h3><a href="#d-1ca15f65213d3d68">TopComb.CatTensor.bimoduleMapRight_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem bimoduleMapRight_mk (f : B ⟶ D) (y : Λᵒᵖ) (i : Γ)
+    (a : A.obj (op i)) (b : (B.obj i).obj y) :
+    (bimoduleMapRight A f).app y (bimoduleMk A B y i a b) =
+      bimoduleMk A D y i a ((f.app i).app y b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1060">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-75ef34756e42c405">
+<h3><a href="#d-75ef34756e42c405">TopComb.CatTensor.bimoduleIsoRight</a></h3>
+<p>Tensoring with an isomorphism on the bimodule factor.</p><pre class="source" tabindex="0"><code>def bimoduleIsoRight (e : B ≅ D) : bimodule A B ≅ bimodule A D where
+  hom := bimoduleMapRight A e.hom
+  inv := bimoduleMapRight A e.inv
+  hom_inv_id := fromBimodule_ext fun y i a b =&gt; by
+    rw [NatTrans.comp_app, ConcreteCategory.comp_apply, bimoduleMapRight_mk,
+      bimoduleMapRight_mk]
+    exact congrArg (bimoduleMk A B y i a)
+      (ConcreteCategory.congr_hom (NatTrans.congr_app (e.hom_inv_id_app i) y) b)
+  inv_hom_id := fromBimodule_ext fun y i a b =&gt; by
+    rw [NatTrans.comp_app, ConcreteCategory.comp_apply, bimoduleMapRight_mk,
+      bimoduleMapRight_mk]
+    exact congrArg (bimoduleMk A D y i a)
+      (ConcreteCategory.congr_hom (NatTrans.congr_app (e.inv_hom_id_app i) y) b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1068">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-961d0c761fd9d827">
+<h3><a href="#d-961d0c761fd9d827">TopComb.CatTensor.splitMap</a></h3>
+<p>Apply the splitting quotient to every right factor of the tensor.</p><pre class="source" tabindex="0"><code>def splitMap :
+    (restrictionFunctor R (pointInclusion x)).obj (bimodule A B) ⟶
+      bimodule A (B ⋙ splitting R x) :=
+  bimoduleMapRight A (Functor.whiskerLeft B (splittingProjection R x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1076">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-680de3e3392edf63">
+<h3><a href="#d-680de3e3392edf63">TopComb.CatTensor.splitMap_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem splitMap_mk (z : (PointCat x)ᵒᵖ) (i : Γ) (a : A.obj (op i))
+    (b : (B.obj i).obj (op x)) :
+    (splitMap A B x).app z (bimoduleMk A B (op x) i a b) =
+      bimoduleMk A (B ⋙ splitting R x) z i a (Submodule.Quotient.mk b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1084">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c572f7a4f8ace245">
+<h3><a href="#d-c572f7a4f8ace245">TopComb.CatTensor.splitMap_zero</a></h3>
+<p>This projection kills the singular part of the tensor product.</p><pre class="source" tabindex="0"><code>theorem splitMap_zero (z : (PointCat x)ᵒᵖ) (y : Λ) (f : x ⟶ y) (hf : ¬ IsIso f) :
+    (bimodule A B).map f.op ≫ (splitMap A B x).app z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1092">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b25441ae5478e318">
+<h3><a href="#d-b25441ae5478e318">TopComb.CatTensor.splitProjection</a></h3>
+<p>The induced map on the splitting quotient.</p><pre class="source" tabindex="0"><code>def splitProjection : (splitting R x).obj (bimodule A B) ⟶ bimodule A (B ⋙ splitting R x) :=
+  splittingDesc (splitMap A B x) (splitMap_zero A B x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-85173828543619f4">
+<h3><a href="#d-85173828543619f4">TopComb.CatTensor.splitProjection_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem splitProjection_mk (z : (PointCat x)ᵒᵖ) (i : Γ) (a : A.obj (op i))
+    (b : (B.obj i).obj (op x)) :
+    (splitProjection A B x).app z (Submodule.Quotient.mk (bimoduleMk A B (op x) i a b)) =
+      bimoduleMk A (B ⋙ splitting R x) z i a (Submodule.Quotient.mk b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12d419cfefb6ce89">
+<h3><a href="#d-12d419cfefb6ce89">TopComb.CatTensor.splitMk</a></h3>
+<p>Inserting a fixed left factor descends to the splitting quotient on the right.</p><pre class="source" tabindex="0"><code>def splitMk (i : Γ) (a : A.obj (op i)) :
+    ((B.obj i).obj (op x) ⧸ singularPart (B.obj i) x) →ₗ[R]
+      ((bimodule A B).obj (op x) ⧸ singularPart (bimodule A B) x) :=
+  (singularPart (B.obj i) x).mapQ (singularPart (bimodule A B) x)
+    (bimoduleMk A B (op x) i a)
+    (singularPart_le_comap_app (curryApp A B _ (𝟙 (bimodule A B)) i a) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-72d670081fe2d303">
+<h3><a href="#d-72d670081fe2d303">TopComb.CatTensor.splitBalanced</a></h3>
+<p>The inverse balanced family sends <code>a ⊗ [b]</code> to <code>[a ⊗ b]</code>.</p><pre class="source" tabindex="0"><code>def splitBalanced (z : (PointCat x)ᵒᵖ) :
+    Balanced A ((B ⋙ splitting R x) ⋙ (evaluation _ _).obj z)
+      ((bimodule A B).obj (op x) ⧸ singularPart (bimodule A B) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4885039712dc5d00">
+<h3><a href="#d-4885039712dc5d00">TopComb.CatTensor.splitInverse</a></h3>
+<p>The inverse map at every object of the point category.</p><pre class="source" tabindex="0"><code>def splitInverse (z : (PointCat x)ᵒᵖ) :
+    (bimodule A (B ⋙ splitting R x)).obj z →ₗ[R]
+      ((bimodule A B).obj (op x) ⧸ singularPart (bimodule A B) x) :=
+  lift (splitBalanced A B x z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1132">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1261f336a5a7fbf0">
+<h3><a href="#d-1261f336a5a7fbf0">TopComb.CatTensor.splitInverse_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem splitInverse_mk (z : (PointCat x)ᵒᵖ) (i : Γ) (a : A.obj (op i))
+    (b : (B.obj i).obj (op x)) :
+    splitInverse A B x z (bimoduleMk A (B ⋙ splitting R x) z i a (Submodule.Quotient.mk b)) =
+      Submodule.Quotient.mk (bimoduleMk A B (op x) i a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1140">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7eb52d11e98b7642">
+<h3><a href="#d-7eb52d11e98b7642">TopComb.CatTensor.splitProjection_isIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem splitProjection_isIso : IsIso (splitProjection A B x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a5f758d7088acea2">
+<h3><a href="#d-a5f758d7088acea2">TopComb.CatTensor.splitIso</a></h3>
+<p>The splitting quotient commutes with tensoring on the left.</p><pre class="source" tabindex="0"><code>def splitIso :
+    (splitting R x).obj (bimodule A B) ≅ bimodule A (B ⋙ splitting R x) := by
+  have := splitProjection_isIso A B x
+  exact asIso (splitProjection A B x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0cbc3dd6aa4937fe">
+<h3><a href="#d-0cbc3dd6aa4937fe">TopComb.splittingRestrictionExtensionIso</a></h3>
+<p>(11.37) Splitting the restriction of the extension at <code>y</code> tensors its coefficient module with the bimodule of irreducible arrows from <code>F x</code> to <code>y</code>.</p><pre class="source" tabindex="0"><code>def splittingRestrictionExtensionIso (y : Λ) (A : (PointCat y)ᵒᵖ ⥤ ModuleCat.{u} R) :
+    (splitting R x).obj ((restrictionFunctor R F).obj
+      ((inductionFunctor R (pointInclusion y)).obj A)) ≅
+      CatTensor.bimodule A (irreducibleBimodule R F x y) :=
+  CatTensor.splitIso A (indBimodule R (pointInclusion y) ⋙ restrictionFunctor R F) x ≪≫
+    CatTensor.bimoduleIsoRight A (splittingRestrictionYonedaIso R F x y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1164">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b770db5e35ff050d">
+<h3><a href="#d-b770db5e35ff050d">TopComb.splitting_restriction</a></h3>
+<p>(11.37) The splitting of the restriction of a projective of finite type is the sum of the tensor contributions of its individual point splittings.</p><pre class="source" tabindex="0"><code>theorem splitting_restriction {M : Λᵒᵖ ⥤ ModuleCat.{u} R}
+    (hM : IsFiniteTypeCategoryModule M) (hP : Projective M) {ι : Type u} (v : ι → Λ)
+    (unique : ∀ i j, Nonempty (v i ≅ v j) → i = j)
+    (covers : ∀ z : Λ, ∃ i, Nonempty (v i ≅ z)) :
+    Nonempty ((splitting R x).obj ((restrictionFunctor R F).obj M) ≅
+      ∐ (fun i =&gt; CatTensor.bimodule ((splitting R (v i)).obj M)
+        (irreducibleBimodule R F x (v i))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIKTensor.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIKTheory.lean#L1172">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIKIrreducible/">TopComb.Algebra.CategoryModules.EIKIrreducible</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EISplittingTheorem/">TopComb.Algebra.CategoryModules.EISplittingTheorem</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIRestrictionKTheory/">TopComb.Algebra.CategoryModules.EIRestrictionKTheory</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section11KTheory/">TomDieck.ChapterI.Section11KTheory</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

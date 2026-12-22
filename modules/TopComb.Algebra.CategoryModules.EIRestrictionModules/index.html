@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.CategoryModules.EIRestrictionModules · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.CategoryModules.EIRestrictionModules of TopComb. Linearization of the restricted basis. The canonical factorization map on actual arrows induces the direct sum isomorphism of (11.39).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIRestrictionModules/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.CategoryModules.EIRestrictionModules">
+<meta property="og:description" content="Lean module TopComb.Algebra.CategoryModules.EIRestrictionModules of TopComb. Linearization of the restricted basis. The canonical factorization map on actual arrows induces the direct sum isomorphism of (11.39).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.EIRestrictionModules/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.CategoryModules.EIRestrictionModules">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.CategoryModules.EIRestrictionModules of TopComb. Linearization of the restricted basis. The canonical factorization map on actual arrows induces the direct sum isomorphism of (11.39).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EIRestrictionModules</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Linearization of the restricted basis</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The canonical factorization map on actual arrows induces the direct sum isomorphism of (11.39). Over a nontrivial ring its being an isomorphism also detects the set-level factorization criterion. Restriction preserves free modules, finite generation and projectivity.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.CategoryModules.EIRestrictionModules</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bf85b19a8c682f28">
+<h3><a href="#d-bf85b19a8c682f28">TopComb.familyModule</a></h3>
+<p>The free module on a family of objects, in the explicit finitely supported model.</p><pre class="source" tabindex="0"><code>abbrev familyModule : Γᵒᵖ ⥤ ModuleCat.{u} R where
+  obj z := ModuleCat.of R ((Σ i, z.unop ⟶ v i) →₀ R)
+  map g := ModuleCat.ofHom (Finsupp.lmapDomain R R fun i =&gt; ⟨i.1, g.unop ≫ i.2⟩)
+  map_id _ := by
+    apply ModuleCat.hom_ext
+    refine Finsupp.lhom_ext&#39; fun i =&gt; LinearMap.ext_ring ?_
+    simp
+  map_comp _ _ := by
+    apply ModuleCat.hom_ext
+    refine Finsupp.lhom_ext&#39; fun i =&gt; LinearMap.ext_ring ?_
+    simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L132">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-079c671aac95c42f">
+<h3><a href="#d-079c671aac95c42f">TopComb.familyInclusion</a></h3>
+<p>The inclusion of a single basis summand.</p><pre class="source" tabindex="0"><code>def familyInclusion (i : ι) : freeYoneda R (v i) ⟶ familyModule R v where
+  app z := ModuleCat.ofHom (Finsupp.lmapDomain R R (fun g : z.unop ⟶ v i =&gt;
+    (⟨i, g⟩ : Σ j, z.unop ⟶ v j)))
+  naturality _ _ _ := by
+    apply ModuleCat.hom_ext
+    refine Finsupp.lhom_ext&#39; fun g =&gt; LinearMap.ext_ring ?_
+    simp [familyModule, freeYoneda]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L140">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65ace0a9f185702f">
+<h3><a href="#d-65ace0a9f185702f">TopComb.familyDesc</a></h3>
+<p>Descent from the direct sum model.</p><pre class="source" tabindex="0"><code>def familyDesc {N : Γᵒᵖ ⥤ ModuleCat.{u} R} (f : ∀ i, freeYoneda R (v i) ⟶ N) :
+    familyModule R v ⟶ N where
+  app z := ModuleCat.ofHom (Finsupp.lift (N.obj z) R _ fun p =&gt;
+    (f p.1).app z (Finsupp.single p.2 1))
+  naturality z w g := by
+    apply ModuleCat.hom_ext
+    refine Finsupp.lhom_ext&#39; fun p =&gt; LinearMap.ext_ring ?_
+    have h := ConcreteCategory.congr_hom ((f p.1).naturality g) (Finsupp.single p.2 1)
+    simpa [familyModule, freeYoneda] using h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ba370887a39d1a7">
+<h3><a href="#d-7ba370887a39d1a7">TopComb.familyInclusion_desc</a></h3>
+<pre class="source" tabindex="0"><code>theorem familyInclusion_desc {N : Γᵒᵖ ⥤ ModuleCat.{u} R}
+    (f : ∀ i, freeYoneda R (v i) ⟶ N) (i : ι) :
+    familyInclusion R v i ≫ familyDesc v f = f i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a4c5ff93a19a830d">
+<h3><a href="#d-a4c5ff93a19a830d">TopComb.family_hom_ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem family_hom_ext {N : Γᵒᵖ ⥤ ModuleCat.{u} R} {f g : familyModule R v ⟶ N}
+    (h : ∀ i, familyInclusion R v i ≫ f = familyInclusion R v i ≫ g) : f = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L164">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa5cea345b03372b">
+<h3><a href="#d-aa5cea345b03372b">TopComb.familySumIso</a></h3>
+<p>The explicit free module is the coproduct of the representables.</p><pre class="source" tabindex="0"><code>def familySumIso : familyModule R v ≅ ∐ (fun i =&gt; freeYoneda R (v i)) where
+  hom := familyDesc v (Sigma.ι _)
+  inv := Sigma.desc (familyInclusion R v)
+  hom_inv_id := family_hom_ext v fun i =&gt; by simp
+  inv_hom_id := Sigma.hom_ext _ _ fun i =&gt; by simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L172">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb656b23442ef0aa">
+<h3><a href="#d-eb656b23442ef0aa">TopComb.restrictionEvaluation</a></h3>
+<p>The linearized evaluation map of an arrow family into a restricted representable.</p><pre class="source" tabindex="0"><code>def restrictionEvaluation (a : ∀ i, F.obj (v i) ⟶ y) :
+    familyModule R v ⟶ (restrictionFunctor R F).obj (freeYoneda R y) where
+  app z := ModuleCat.ofHom (Finsupp.lmapDomain R R (restrictionBasisMap F y v a z.unop))
+  naturality _ _ _ := by
+    apply ModuleCat.hom_ext
+    refine Finsupp.lhom_ext&#39; fun p =&gt; LinearMap.ext_ring ?_
+    simp [familyModule, restrictionFunctor, freeYoneda, restrictionBasisMap]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L180">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f2c3355413f4530">
+<h3><a href="#d-5f2c3355413f4530">TopComb.restrictionEvaluation_isIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictionEvaluation_isIso (a : ∀ i, F.obj (v i) ⟶ y)
+    (h : ∀ z, Function.Bijective (restrictionBasisMap F y v a z)) :
+    IsIso (restrictionEvaluation R v F y a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6be52d6e986e2a93">
+<h3><a href="#d-6be52d6e986e2a93">TopComb.restrictionEvaluation_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictionEvaluation_iff [Nontrivial R] (a : ∀ i, F.obj (v i) ⟶ y) :
+    IsIso (restrictionEvaluation R v F y a) ↔
+      ∀ z, Function.Bijective (restrictionBasisMap F y v a z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L196">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2bda6a8752636cb1">
+<h3><a href="#d-2bda6a8752636cb1">TopComb.kAdmissible_iff_evaluation</a></h3>
+<p>(11.39)(i) The based version of the restriction criterion. A restricted representable has a finite basis of arrows precisely when its evaluation map is an isomorphism for some finite family of arrows.</p><pre class="source" tabindex="0"><code>theorem kAdmissible_iff_evaluation [Nontrivial R] [IsEICategory Γ] :
+    KAdmissible F ↔ ∀ y : Λ, ∃ (ι : Type u) (v : ι → Γ) (a : ∀ i, F.obj (v i) ⟶ y),
+      Finite ι ∧ IsIso (restrictionEvaluation R v F y a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L204">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-239d23792bb921c1">
+<h3><a href="#d-239d23792bb921c1">TopComb.KAdmissible.restrictionIso</a></h3>
+<p>(11.39)(ii) The copies at each object are indexed by the irreducible orbits.</p><pre class="source" tabindex="0"><code>def KAdmissible.restrictionIso (h : KAdmissible F) (y : Λ) (v : ι → Γ)
+    (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) (sv : ∀ x : Γ, ∃ i, Nonempty (v i ≅ x)) :
+    (restrictionFunctor R F).obj (freeYoneda R y) ≅
+      ∐ (fun i : irrIndices F y v =&gt; freeYoneda R (v i.1)) := by
+  have he := restrictionEvaluation_isIso R _ F y _ (h.basis_bijective y v hv sv)
+  exact (asIso (restrictionEvaluation R (fun i : irrIndices F y v =&gt; v i.1) F y
+    (fun i =&gt; i.2.out.val))).symm ≪≫ familySumIso R _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L212">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-995a8c79831efe88">
+<h3><a href="#d-995a8c79831efe88">TopComb.KAdmissible.restricted_summand</a></h3>
+<pre class="source" tabindex="0"><code>theorem restricted_summand (hY : IsFreeSummandIn Set.univ Y) :
+    ∃ (κ : Type u) (G : κ → Γᵒᵖ ⥤ ModuleCat.{u} R), Finite κ ∧
+      (∀ j, IsFreeSummandIn Set.univ (G j)) ∧
+      Nonempty ((restrictionFunctor R F).obj Y ≅ ∐ G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L177">Source · L177 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L220">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-74a24fa769691fea">
+<h3><a href="#d-74a24fa769691fea">TopComb.KAdmissible.restriction_free</a></h3>
+<pre class="source" tabindex="0"><code>theorem restriction_free (hY : IsFreeCategoryModule Y) :
+    IsFreeCategoryModule ((restrictionFunctor R F).obj Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f5e748e86f3ec835">
+<h3><a href="#d-f5e748e86f3ec835">TopComb.KAdmissible.restriction_finitelyGenerated</a></h3>
+<pre class="source" tabindex="0"><code>theorem restriction_finitelyGenerated (hY : IsFinitelyGeneratedCategoryModule Y) :
+    IsFinitelyGeneratedCategoryModule ((restrictionFunctor R F).obj Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L236">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dc752c94d5ad1fe6">
+<h3><a href="#d-dc752c94d5ad1fe6">TopComb.KAdmissible.restriction_projective</a></h3>
+<pre class="source" tabindex="0"><code>theorem restriction_projective (hY : Projective Y) :
+    Projective ((restrictionFunctor R F).obj Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/EIRestrictionModules.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/EIRestriction.lean#L244">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIRestriction/">TopComb.Algebra.CategoryModules.EIRestriction</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIKOne/">TopComb.Algebra.CategoryModules.EIKOne</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIKZero/">TopComb.Algebra.CategoryModules.EIKZero</a><span class="ref muted">Mathlib.Data.Fintype.Sigma</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIRestrictionCover/">TopComb.Algebra.CategoryModules.EIRestrictionCover</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.EIRestrictionWhitehead/">TopComb.Algebra.CategoryModules.EIRestrictionWhitehead</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

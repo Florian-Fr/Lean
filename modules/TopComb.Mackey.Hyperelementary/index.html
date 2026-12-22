@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.Hyperelementary · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.Hyperelementary of TopComb. Induction theorems: hyperelementary induction. T. tom Dieck, *Transformation Groups*, de Gruyter 1987, IV (9.9)–(9.12), for a finite group G, with Green functors on finite G-sets (Action …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.Hyperelementary/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.Hyperelementary">
+<meta property="og:description" content="Lean module TopComb.Mackey.Hyperelementary of TopComb. Induction theorems: hyperelementary induction. T. tom Dieck, *Transformation Groups*, de Gruyter 1987, IV (9.9)–(9.12), for a finite group G, with Green functors on finite G-sets (Action …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.Hyperelementary/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.Hyperelementary">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.Hyperelementary of TopComb. Induction theorems: hyperelementary induction. T. tom Dieck, *Transformation Groups*, de Gruyter 1987, IV (9.9)–(9.12), for a finite group G, with Green functors on finite G-sets (Action …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Hyperelementary</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Induction theorems: hyperelementary induction</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>T. tom Dieck, *Transformation Groups*, de Gruyter 1987, IV (9.9)–(9.12), for a finite group <code>G</code>, with Green functors on finite <code>G</code>-sets (<code>Action FintypeCat G</code>) and <code>G/G</code> a terminal object <code>P</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.Hyperelementary</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-eb832b6573b55944">
+<h3><a href="#d-eb832b6573b55944">TopComb.GreenFunctor.ring</a></h3>
+<p>The ring <code>U(S)</code> of a Green functor: the product is the pairing, the unit <code>U.one S</code>.</p><pre class="source" tabindex="0"><code>abbrev ring (S : Action FintypeCat.{w} G) : Ring (U.obj S) :=
+  { U.addCommGroup S with
+    mul := fun x y =&gt; U.pairing.mul S x y
+    one := U.one S
+    mul_assoc := U.mul_assoc S
+    one_mul := U.one_mul S
+    mul_one := U.mul_one S
+    left_distrib := fun x y z =&gt; map_add (U.pairing.mul S x) y z
+    right_distrib := fun x y z =&gt; by
+      change U.pairing.mul S (x + y) z = U.pairing.mul S x z + U.pairing.mul S y z
+      rw [map_add, AddMonoidHom.add_apply]
+    zero_mul := fun x =&gt; by
+      change U.pairing.mul S 0 x = 0
+      rw [map_zero, AddMonoidHom.zero_apply]
+    mul_zero := fun x =&gt; map_zero (U.pairing.mul S x) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18d266be41547aa4">
+<h3><a href="#d-18d266be41547aa4">TopComb.GreenFunctor.ring_mul</a></h3>
+<pre class="source" tabindex="0"><code>lemma ring_mul (S : Action FintypeCat.{w} G) (x y : U.obj S) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41b0adb9d08b7cc9">
+<h3><a href="#d-41b0adb9d08b7cc9">TopComb.GreenFunctor.ring_one</a></h3>
+<pre class="source" tabindex="0"><code>lemma ring_one (S : Action FintypeCat.{w} G) : letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c4b5340820dac7e">
+<h3><a href="#d-0c4b5340820dac7e">TopComb.uniqueOfIsTerminal</a></h3>
+<p>A terminal finite <code>G</code>-set is a point.</p><pre class="source" tabindex="0"><code>abbrev uniqueOfIsTerminal {P : Action FintypeCat.{u} G} (hP : IsTerminal P) : Unique P.V := by
+  classical
+  refine @Unique.mk&#39; _ ⟨toHom (hP.from (finObj G PUnit.{u + 1})) PUnit.unit⟩ ⟨fun x y =&gt; ?_⟩
+  let fst : finObj G (P.V × P.V) ⟶ P := homOf ⟨Prod.fst, fun _ _ =&gt; rfl⟩
+  let snd : finObj G (P.V × P.V) ⟶ P := homOf ⟨Prod.snd, fun _ _ =&gt; rfl⟩
+  have h := congrArg (fun f =&gt; toHom f ((x, y) : P.V × P.V)) (hP.hom_ext fst snd)
+  exact h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/Mackey.lean#L390">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d2718a4c8fefa4e">
+<h3><a href="#d-6d2718a4c8fefa4e">TopComb.MackeyFunctor.subgroupInductionMap</a></h3>
+<p>Induction <code>⊕_{K ∈ S} M(G/K) → M(G/G)</code>, <code>(y_K) ↦ Σ p(K)_* y_K</code>, from a finite set <code>S</code> of subgroups.</p><pre class="source" tabindex="0"><code>def subgroupInductionMap (S : Finset (Subgroup G)) :
+    (∀ K : Subgroup G, M.obj (quotObj G K)) →+ M.obj P :=
+  ∑ K ∈ S, (M.push (hP.from (quotObj G K))).comp
+    (Pi.evalAddMonoidHom (fun K : Subgroup G =&gt; M.obj (quotObj G K)) K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94f6ed75758b8a71">
+<h3><a href="#d-94f6ed75758b8a71">TopComb.MackeyFunctor.subgroupInductionMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>lemma subgroupInductionMap_apply (S : Finset (Subgroup G))
+    (y : ∀ K : Subgroup G, M.obj (quotObj G K)) :
+    M.subgroupInductionMap hP S y = ∑ K ∈ S, M.push (hP.from (quotObj G K)) (y K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58319ae4255f0bd3">
+<h3><a href="#d-58319ae4255f0bd3">TopComb.MackeyFunctor.push_mem_range_subgroupInductionMap</a></h3>
+<pre class="source" tabindex="0"><code>lemma push_mem_range_subgroupInductionMap {S : Finset (Subgroup G)} {K : Subgroup G} (hK : K ∈ S)
+    (z : M.obj (quotObj G K)) :
+    M.push (hP.from (quotObj G K)) z ∈ (M.subgroupInductionMap hP S).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-810b86e2b67cff27">
+<h3><a href="#d-810b86e2b67cff27">TopComb.MackeyFunctor.range_subgroupInductionMap_mono</a></h3>
+<pre class="source" tabindex="0"><code>lemma range_subgroupInductionMap_mono {S S&#39; : Finset (Subgroup G)} (h : S ⊆ S&#39;) :
+    (M.subgroupInductionMap hP S).range ≤ (M.subgroupInductionMap hP S&#39;).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25650aef57413ba2">
+<h3><a href="#d-25650aef57413ba2">TopComb.GreenFunctor.mul_mem_range_subgroupInductionMap</a></h3>
+<p>The image of induction is a right ideal: <code>p_*(y) · w = p_*(y · p^* w)</code>.</p><pre class="source" tabindex="0"><code>theorem mul_mem_range_subgroupInductionMap {S : Finset (Subgroup G)} {m : U.obj P}
+    (hm : m ∈ (U.subgroupInductionMap hP S).range) (w : U.obj P) :
+    U.pairing.mul P m w ∈ (U.subgroupInductionMap hP S).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0113fe461b431d56">
+<h3><a href="#d-0113fe461b431d56">TopComb.BurnsideOver.exists_intCast_eq_add_sum_push</a></h3>
+<p>tom Dieck IV (9.9) for finite <code>G</code>, the universal Green functor <code>U(S) = A(G; S)</code>, with <code>U(G/G) = A(G; P) ≅ A(G)</code>: under the hypothesis of (9.8) there are an integer <code>n</code> prime to <code>p</code>, <code>x ∈ A(G; P)</code> with <code>π_H^* x = 0</code> for <code>H ∈ N</code> and <code>y_K ∈ A(G; G/K)</code> with <code>n = x + Σ_{K ∈ M} π_{K*} y_K</code>; hence <code>Ke(N) + Im(M(p)) = U(G/G)_(p)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_intCast_eq_add_sum_push {p : ℕ} [Fact p.Prime] (N M : Finset (Subgroup G))
+    (hM : ∀ H ∈ N, ∀ L ≤ H, ∀ D : Subgroup G, ¬ p ∣ Nat.card D.WeylGroup →
+      BurnsideRing.primeIdeal D p = BurnsideRing.primeIdeal L p →
+        ∃ K ∈ M, ∃ g : G, MulAut.conj g • D ≤ K) :
+    ∃ n : ℤ, ¬ (p : ℤ) ∣ n ∧ ∃ x : BurnsideOver G P,
+      (∀ H ∈ N, pull (toPoint P (G ⧸ H)) x = 0) ∧
+      ∃ y : ∀ K : Subgroup G, BurnsideOver G (G ⧸ K),
+        (n : BurnsideOver G P) = x + ∑ K ∈ M, push (toPoint P (G ⧸ K)) (y K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/Mackey.lean#L398">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-934d79b8dc6b73b8">
+<h3><a href="#d-934d79b8dc6b73b8">TopComb.GreenFunctor.exists_zsmul_eq_sum_push</a></h3>
+<p>tom Dieck IV (9.10) for finite <code>G</code>: let <code>N</code>, <code>M</code> and the prime <code>p</code> be as in (9.8). If every torsion element of <code>U(G/G)</code> is nilpotent and the restriction <code>U(G/G) ⊗ ℚ → Π_{H ∈ N} U(G/H) ⊗ ℚ</code> is injective (an element whose restrictions are torsion is torsion), then the induction map <code>⊕_{K ∈ M} U(G/K) → U(G/G)</code> is onto after localizing at <code>(p)</code>: every <code>u</code> has a multiple <code>n • u</code>, <code>p ∤ n</code>, in its image.</p><pre class="source" tabindex="0"><code>theorem exists_zsmul_eq_sum_push {p : ℕ} [hp : Fact p.Prime] (N M : Finset (Subgroup G))
+    (hM : ∀ H ∈ N, ∀ L ≤ H, ∀ D : Subgroup G, ¬ p ∣ Nat.card D.WeylGroup →
+      BurnsideRing.primeIdeal D p = BurnsideRing.primeIdeal L p →
+        ∃ K ∈ M, ∃ g : G, MulAut.conj g • D ≤ K)
+    (hnil : letI := U.ring P; ∀ x : U.obj P, IsOfFinAddOrder x → IsNilpotent x)
+    (hrat : ∀ x : U.obj P, (∀ H ∈ N, IsOfFinAddOrder (U.pull (hP.from (quotObj G H)) x)) →
+      IsOfFinAddOrder x)
+    (u : U.obj P) :
+    ∃ n : ℤ, ¬ (p : ℤ) ∣ n ∧ ∃ y : ∀ K : Subgroup G, U.obj (quotObj G K),
+      n • u = ∑ K ∈ M, U.push (hP.from (quotObj G K)) (y K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L183">Source · L183 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/Mackey.lean#L406">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54a8fa1599513eab">
+<h3><a href="#d-54a8fa1599513eab">TopComb.IsPHyperelementary</a></h3>
+<p><code>K</code> is <code>p</code>-hyperelementary (tom Dieck p. 284, for finite <code>G</code>): it has a normal cyclic subgroup <code>S</code> of order prime to <code>p</code> such that <code>K/S</code> is a <code>p</code>-group (every element of <code>K</code> has a <code>p</code>-power power in <code>S</code>).</p><pre class="source" tabindex="0"><code>def IsPHyperelementary (p : ℕ) (K : Subgroup G) : Prop :=
+  ∃ S : Subgroup G, S ≤ K ∧ K ≤ Subgroup.normalizer (S : Set G) ∧ IsCyclic S ∧
+    ¬ p ∣ Nat.card S ∧ ∀ x ∈ K, ∃ n : ℕ, x ^ p ^ n ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35b5e822cf37628e">
+<h3><a href="#d-35b5e822cf37628e">TopComb.IsHyperelementary</a></h3>
+<p><code>K</code> is hyperelementary if it is <code>p</code>-hyperelementary for some prime <code>p</code>.</p><pre class="source" tabindex="0"><code>def IsHyperelementary (K : Subgroup G) : Prop :=
+  ∃ p : ℕ, p.Prime ∧ IsPHyperelementary p K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L243">Source · L243 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-167be00f6ae51919">
+<h3><a href="#d-167be00f6ae51919">TopComb.not_dvd_card_pResidual</a></h3>
+<p>A cyclic subgroup generated by elements of order prime to <code>p</code> has order prime to <code>p</code>.</p><pre class="source" tabindex="0"><code>lemma not_dvd_card_pResidual {p : ℕ} [hp : Fact p.Prime] {D : Subgroup G}
+    [hS : IsCyclic (pResidual p D)] : ¬ p ∣ Nat.card (pResidual p D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-672f24d52bd2395b">
+<h3><a href="#d-672f24d52bd2395b">TopComb.isPHyperelementary_of_primeIdeal_eq</a></h3>
+<p>tom Dieck IV (9.11) for finite <code>G</code>: let <code>L</code> be a subgroup of a cyclic subgroup <code>C</code> and <code>D</code> a defining group of <code>q(L, p)</code> (<code>q(D, p) = q(L, p)</code>, <code>p ∤ |WD|</code>). Then <code>D</code> is <code>p</code>-hyperelementary, with <code>S = O^p(D)</code>. So the <code>p</code>-hyperelementary subgroups are a suitable set <code>M(p)</code> for the set <code>N</code> of cyclic subgroups in (9.8)–(9.10).</p><pre class="source" tabindex="0"><code>theorem isPHyperelementary_of_primeIdeal_eq {p : ℕ} [hp : Fact p.Prime] {C L D : Subgroup G}
+    [IsCyclic C] (hLC : L ≤ C) (hD : ¬ p ∣ Nat.card D.WeylGroup)
+    (h : BurnsideRing.primeIdeal D p = BurnsideRing.primeIdeal L p) :
+    IsPHyperelementary p D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L292">Source · L292 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/Mackey.lean#L414">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3098b0711383ec42">
+<h3><a href="#d-3098b0711383ec42">TopComb.GreenFunctor.hyperelementary_induction</a></h3>
+<p>The Hyperelementary Induction Theorem (tom Dieck IV (9.12)) for finite <code>G</code>: if <code>U(G/G)</code> is torsion free and the restriction <code>U(G/G) → Π U(G/C)</code> to the cyclic subgroups <code>C = ⟨g⟩</code> is injective, then induction from the hyperelementary subgroups <code>⊕ U(G/K) → U(G/G)</code> is onto.</p><pre class="source" tabindex="0"><code>theorem hyperelementary_induction (htf : ∀ x : U.obj P, IsOfFinAddOrder x → x = 0)
+    (hinj : ∀ x : U.obj P,
+      (∀ g : G, U.pull (hP.from (quotObj G (Subgroup.zpowers g))) x = 0) → x = 0)
+    (u : U.obj P) :
+    ∃ M : Finset (Subgroup G), (∀ K ∈ M, IsHyperelementary K) ∧
+      ∃ y : ∀ K : Subgroup G, U.obj (quotObj G K),
+        u = ∑ K ∈ M, U.push (hP.from (quotObj G K)) (y K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Hyperelementary.lean#L322">Source · L322 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/Mackey.lean#L422">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.InductionSets/">TopComb.Mackey.InductionSets</a><a class="ref" href="../../modules/TopComb.Mackey.BurnsideGreen/">TopComb.Mackey.BurnsideGreen</a><a class="ref" href="../../modules/TopComb.BurnsideRing.OverQuotient/">TopComb.BurnsideRing.OverQuotient</a><a class="ref" href="../../modules/TopComb.BurnsideRing.Localization/">TopComb.BurnsideRing.Localization</a><span class="ref muted">Mathlib.Algebra.Ring.GeomSum</span><span class="ref muted">Mathlib.RingTheory.Int.Basic</span><span class="ref muted">Mathlib.RingTheory.PrincipalIdealDomain</span><span class="ref muted">Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRing.CartanSubgroups/">TopComb.BurnsideRing.CartanSubgroups</a><a class="ref" href="../../modules/TopComb.Mackey.Localization/">TopComb.Mackey.Localization</a><a class="ref" href="../../modules/TomDieck.ChapterIV.Section9/">TomDieck.ChapterIV.Section9</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

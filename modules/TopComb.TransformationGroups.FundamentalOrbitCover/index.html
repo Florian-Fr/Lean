@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.FundamentalOrbitCover · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.FundamentalOrbitCover of TopComb. The universal covering functor. T. tom Dieck, *Transformation Groups*, I.(10.13).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.FundamentalOrbitCover/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.FundamentalOrbitCover">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.FundamentalOrbitCover of TopComb. The universal covering functor. T. tom Dieck, *Transformation Groups*, I.(10.13).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.FundamentalOrbitCover/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.FundamentalOrbitCover">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.FundamentalOrbitCover of TopComb. The universal covering functor. T. tom Dieck, *Transformation Groups*, I.(10.13).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FundamentalOrbitCover</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The universal covering functor</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>T. tom Dieck, *Transformation Groups*, I.(10.13). The space over an equivariant point is the space of endpoint-relative path classes starting there. The action of a fundamental morphism first pulls back along the orbit map, then prepends the path defining the morphism. The topology is the quotient of the compact-open based-path topology.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.FundamentalOrbitCover</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c67d8d08a1e6dc10">
+<h3><a href="#d-c67d8d08a1e6dc10">TopComb.FundamentalOrbit.coverPush</a></h3>
+<p>Postcompose the paths defining a universal cover with a continuous map.</p><pre class="source" tabindex="0"><code>def coverPush (a : A) (f : C(A, B)) : C(UniversalCover a, UniversalCover (f a)) where
+  toFun u := ⟨f u.proj, u.path.map f⟩
+  continuous_toFun := by
+    apply (UniversalCover.isQuotientMap_ofBasedPath a).continuous_iff.mpr
+    have hc : Continuous (fun u : BasedPath a =&gt;
+        BasedPath.ofPath (u.toPath.map f.continuous)) := by
+      apply Continuous.subtype_mk
+      apply ContinuousMap.continuous_of_continuous_uncurry
+      exact f.continuous.comp (continuous_eval.comp (continuous_subtype_val.prodMap continuous_id))
+    apply ((UniversalCover.continuous_ofBasedPath _).comp hc).congr
+    intro u
+    rw [Function.comp_apply, Function.comp_apply, UniversalCover.ofBasedPath_def (x₀ := a)]
+    exact UniversalCover.ofBasedPath_ofPath (u.toPath.map f.continuous)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L486">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1d6abc0ae2e108c7">
+<h3><a href="#d-1d6abc0ae2e108c7">TopComb.FundamentalOrbit.prepend</a></h3>
+<p>Prepend a homotopy class to a based path class.</p><pre class="source" tabindex="0"><code>def prepend {a b : A} (p : Path.Homotopic.Quotient a b) :
+    C(UniversalCover b, UniversalCover a) where
+  toFun u := ⟨u.proj, p.trans u.path⟩
+  continuous_toFun := by
+    obtain ⟨q, rfl⟩ := Path.Homotopic.Quotient.mk_surjective p
+    exact UniversalCover.continuous_prepend q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L494">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e6b101acb5d5000">
+<h3><a href="#d-8e6b101acb5d5000">TopComb.FundamentalOrbit.Cover</a></h3>
+<p>Endpoint and path class in the equivariant mapping space.</p><pre class="source" tabindex="0"><code>abbrev Cover (x : FundamentalOrbit G X) := UniversalCover x.point.map</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L502">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a20f2c6943af3679">
+<h3><a href="#d-a20f2c6943af3679">TopComb.FundamentalOrbit.coverMap</a></h3>
+<p>Pullback of the universal cover along a fundamental morphism.</p><pre class="source" tabindex="0"><code>def coverMap (f : x ⟶ y) : C(y.Cover, x.Cover) :=
+  (prepend (data f).path).comp (coverPush y.point.map (eqPre (data f).base))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L510">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1140c86750e3558e">
+<h3><a href="#d-1140c86750e3558e">TopComb.FundamentalOrbit.coverMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coverMap_apply (f : x ⟶ y) (u : y.Cover) :
+    coverMap f u = ⟨u.proj.comp (data f).base,
+      (data f).path.trans (u.path.map (eqPre (data f).base))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L518">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2aa162243fbac18">
+<h3><a href="#d-e2aa162243fbac18">TopComb.FundamentalOrbit.coverMap_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem coverMap_id (u : x.Cover) : coverMap (𝟙 x) u = u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L526">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e75d7090ee20eddb">
+<h3><a href="#d-e75d7090ee20eddb">TopComb.FundamentalOrbit.coverMap_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem coverMap_comp (f : x ⟶ y) (g : y ⟶ z) (u : z.Cover) :
+    coverMap (f ≫ g) u = coverMap f (coverMap g u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L534">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e1143588bf8b3f2e">
+<h3><a href="#d-e1143588bf8b3f2e">TopComb.FundamentalOrbit.universalCover</a></h3>
+<p>I.(10.13) The universal covering functor of a <code>G</code>-space.</p><pre class="source" tabindex="0"><code>def universalCover : (FundamentalOrbit G X)ᵒᵖ ⥤ TopCat.{u} where
+  obj x := TopCat.of x.unop.Cover
+  map f := TopCat.ofHom (coverMap f.unop)
+  map_id _ := TopCat.hom_ext (ContinuousMap.ext coverMap_id)
+  map_comp f g := TopCat.hom_ext (ContinuousMap.ext (coverMap_comp g.unop f.unop))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L542">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f59a13efb8953e2">
+<h3><a href="#d-4f59a13efb8953e2">TopComb.FundamentalOrbit.spaces</a></h3>
+<p>The spaces of equivariant points with pullback by orbit maps.</p><pre class="source" tabindex="0"><code>def spaces : (FundamentalOrbit G X)ᵒᵖ ⥤ TopCat.{u} where
+  obj x := TopCat.of x.unop.Space
+  map f := TopCat.ofHom (eqPre (data f.unop).base)
+  map_id _ := TopCat.hom_ext (ContinuousMap.ext fun _ =&gt; rfl)
+  map_comp _ _ := TopCat.hom_ext (ContinuousMap.ext fun _ =&gt; rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L550">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-03b31194b0db6d65">
+<h3><a href="#d-03b31194b0db6d65">TopComb.FundamentalOrbit.projection</a></h3>
+<p>The endpoint maps constitute a natural transformation of contravariant functors.</p><pre class="source" tabindex="0"><code>def projection : universalCover G X ⟶ spaces G X where
+  app x := TopCat.ofHom ⟨UniversalCover.proj, UniversalCover.continuous_proj x.unop.point.map⟩
+  naturality _ _ _ := TopCat.hom_ext (ContinuousMap.ext fun _ =&gt; rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L558">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b4b14f33a3ec08c5">
+<h3><a href="#d-b4b14f33a3ec08c5">TopComb.FundamentalOrbit.projection_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem projection_range :
+    Set.range ((projection G X).app (op x)) = pathComponent x.point.map</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L566">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e695e0d3e133ca1">
+<h3><a href="#d-5e695e0d3e133ca1">TopComb.FundamentalOrbit.projection_covering</a></h3>
+<pre class="source" tabindex="0"><code>theorem projection_covering [LocallyPathConnectedSpace x.Space]
+    [SemilocallySimplyConnectedSpace x.Space] :
+    IsCoveringMap ((projection G X).app (op x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L574">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ac3baca13eb57f9">
+<h3><a href="#d-1ac3baca13eb57f9">TopComb.FundamentalOrbit.cover_simply_connected</a></h3>
+<pre class="source" tabindex="0"><code>theorem cover_simply_connected [LocallyPathConnectedSpace x.Space]
+    [SemilocallySimplyConnectedSpace x.Space] :
+    SimplyConnectedSpace x.Cover</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/FundamentalOrbitCover.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/FundamentalOrbit.lean#L582">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.FundamentalOrbitExact/">TopComb.TransformationGroups.FundamentalOrbitExact</a><span class="ref muted">TauCeti.AlgebraicTopology.UniversalCover.Covering</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.FundamentalOrbitPullback/">TopComb.TransformationGroups.FundamentalOrbitPullback</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

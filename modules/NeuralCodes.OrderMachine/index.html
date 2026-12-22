@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.OrderMachine · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.OrderMachine of the formalization of Convex neural codes (arXiv:1803.11516). A polynomial time machine for the certificates of Lemma 5.17. The two cursors range independently over row starts.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.OrderMachine/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.OrderMachine">
+<meta property="og:description" content="Lean module NeuralCodes.OrderMachine of the formalization of Convex neural codes (arXiv:1803.11516). A polynomial time machine for the certificates of Lemma 5.17. The two cursors range independently over row starts.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.OrderMachine/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.OrderMachine">
+<meta name="twitter:description" content="Lean module NeuralCodes.OrderMachine of the formalization of Convex neural codes (arXiv:1803.11516). A polynomial time machine for the certificates of Lemma 5.17. The two cursors range independently over row starts.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrderMachine</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>A polynomial time machine for the certificates of Lemma 5.17</h1>
+
+<p>The two cursors range independently over row starts. The first three tests verify membership in both directions and the existence of a surviving vertex. The fourth compares each earlier pair with every later pair. All the finite scans and both suffix loops are compiled to a stack machine, including restoration of the cursors and disposal of the working stacks.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.OrderMachine</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-31ce00df5c250255">
+<h3><a href="#d-31ce00df5c250255">NeuralCodes.OrderCert.answer</a></h3>
+<p>The one-symbol output convention for the verifier.</p><pre class="source" tabindex="0"><code>def answer (b : Bool) : Letter := some (some (b, b))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26356cdf711957cf">
+<h3><a href="#d-26356cdf711957cf">NeuralCodes.OrderCert.polynomial_verifier</a></h3>
+<p>Lemma 5.17, polynomial time verification on the combined input and proof tape, including words with malformed rows. Every work alphabet is finite.</p><pre class="source" tabindex="0"><code>theorem polynomial_verifier :
+    ∃ (f : Word → Bool) (T : Turing.TM2ComputableInPolyTime id id (fun w =&gt; [answer (f w)])),
+      (∀ k, Finite (T.tm.Γ k)) ∧ ∀ w, f w = true ↔ accepts w</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-26356cdf711957cf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L2149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9a7bb7e46a63d4ca">
+<h3><a href="#d-9a7bb7e46a63d4ca">NeuralCodes.OrderCert.acceptsTable</a></h3>
+<p>The verifier also checks row widths and downward closure. The third cursor selects the column to be erased when checking all single-vertex deletions.</p><pre class="source" tabindex="0"><code>def acceptsTable (w : Word) : Prop := shape w ∧ closedRows w ∧ accepts w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7806776e3228500f">
+<h3><a href="#d-7806776e3228500f">NeuralCodes.OrderCert.test_table</a></h3>
+<p>A three-cursor test for syntax, downward closure and the ordered free-pair list.</p><pre class="source" tabindex="0"><code>theorem test_table :
+    ∃ P : (Option Bool → Word) → Prop, Tests (fun _ =&gt; True) P ∧
+      ∀ w, P (fun _ =&gt; w) ↔ acceptsTable w</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-7806776e3228500f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4902">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3304ee9bd4a0e5af">
+<h3><a href="#d-3304ee9bd4a0e5af">NeuralCodes.OrderCert.polynomial_table_verifier</a></h3>
+<p>Polynomial time verification with syntax checking on arbitrary input strings.</p><pre class="source" tabindex="0"><code>theorem polynomial_table_verifier :
+    ∃ (f : Word → Bool) (T : Turing.TM2ComputableInPolyTime id id (fun w =&gt; [answer (f w)])),
+      (∀ k, Finite (T.tm.Γ k)) ∧ ∀ w, f w = true ↔ acceptsTable w</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-3304ee9bd4a0e5af/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L2156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8e7fd14f8caaca5">
+<h3><a href="#d-c8e7fd14f8caaca5">NeuralCodes.TableNP</a></h3>
+<p>NP for decision problems on valid incidence tables. The input and certificate use fixed finite alphabets. The verifier runs in polynomial time on all words, with finite work alphabets, and reports one answer symbol. The certificate bound depends only on the input length.</p><pre class="source" tabindex="0"><code>def TableNP (Q : Tape → Prop → Prop) : Prop :=
+  ∃ (p : Polynomial ℕ) (f : Word → Bool)
+    (T : Turing.TM2ComputableInPolyTime id id (fun w =&gt; [answer (f w)])),
+    (∀ k, Finite (T.tm.Γ k)) ∧ ∀ w a, Q w a →
+      (a ↔ ∃ c : ProofTape, c.length ≤ p.eval w.length ∧ f (pack w c) = true)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45205a387b517a8c">
+<h3><a href="#d-45205a387b517a8c">NeuralCodes.length_pack</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_pack (w : Tape) (c : ProofTape) :
+    (pack w c).length = w.length + c.length + 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L2163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b2f4f6fbe219695">
+<h3><a href="#d-7b2f4f6fbe219695">NeuralCodes.lemma_5_17_inNP</a></h3>
+<p>Lemma 5.17, NP membership on incidence tables of nonvoid simplicial complexes. The free-pair list can be supplied in at most one certificate symbol per input symbol.</p><pre class="source" tabindex="0"><code>theorem lemma_5_17_inNP : TableNP collapseProblem</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-7b2f4f6fbe219695/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/OrderMachine.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L2170">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.OrderCheck/">NeuralCodes.OrderCheck</a><a class="ref" href="../../modules/NeuralCodes.OrderAtoms/">NeuralCodes.OrderAtoms</a><a class="ref" href="../../modules/NeuralCodes.StackLogic/">NeuralCodes.StackLogic</a><a class="ref" href="../../modules/NeuralCodes.StackLift/">NeuralCodes.StackLift</a><a class="ref" href="../../modules/NeuralCodes.EraseScan/">NeuralCodes.EraseScan</a><a class="ref" href="../../modules/NeuralCodes.PolynomialReduction/">NeuralCodes.PolynomialReduction</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.CollapseNP/">NeuralCodes.CollapseNP</a><a class="ref" href="../../modules/NeuralCodes.LinkCertificate/">NeuralCodes.LinkCertificate</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

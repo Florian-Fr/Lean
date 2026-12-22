@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.DrivenScan · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.DrivenScan of the formalization of Convex neural codes (arXiv:1803.11516). Scanning several suffixes at independent speeds. The main cursor moves once per step.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.DrivenScan/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.DrivenScan">
+<meta property="og:description" content="Lean module NeuralCodes.DrivenScan of the formalization of Convex neural codes (arXiv:1803.11516). Scanning several suffixes at independent speeds. The main cursor moves once per step.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.DrivenScan/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.DrivenScan">
+<meta name="twitter:description" content="Lean module NeuralCodes.DrivenScan of the formalization of Convex neural codes (arXiv:1803.11516). Scanning several suffixes at independent speeds. The main cursor moves once per step.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DrivenScan</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Scanning several suffixes at independent speeds</h1>
+
+<p>The main cursor moves once per step. The finite controller chooses the other cursors that move on each step, using all the current heads. Each cursor records the prefix it has consumed in a private stack. A parallel transfer restores the input to each cursor.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.DrivenScan</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/DrivenScan.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-339d27e5deda3c8c">
+<h3><a href="#d-339d27e5deda3c8c">NeuralCodes.Stack.tests_drive_invariant</a></h3>
+<p>A test with a driving cursor and independently advancing auxiliary cursors. The controller may inspect the other heads when the main cursor runs out. The scan and restoration together take at most twice the maximum length plus two steps.</p><pre class="source" tabindex="0"><code>theorem tests_drive_invariant [Fintype S] [Fintype I] [DecidableEq I]
+    (δ : S → A → (I → Option A) → S × (I → Bool)) (s : S)
+    (P : S → List A → (I → List A) → Prop) (acc : S → (I → Option A) → Prop)
+    (base : ∀ a ys, P a [] ys ↔ acc a (fun i =&gt; (ys i).head?))
+    (step : ∀ a b l ys, P a (b :: l) ys ↔ let t := δ a b (fun i =&gt; (ys i).head?)
+      P t.1 l (fun i =&gt; if t.2 i then (ys i).tail else ys i)) :
+    Tests (fun _ =&gt; False)
+      (fun x : Option I → List A =&gt; P s (x none) (fun i =&gt; x (some i)))</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-339d27e5deda3c8c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/DrivenScan.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L3875">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fffc5e2e0ddaec13">
+<h3><a href="#d-fffc5e2e0ddaec13">NeuralCodes.Stack.tests_drive</a></h3>
+<p>A finite controller may also accept using just its final state.</p><pre class="source" tabindex="0"><code>theorem tests_drive [Fintype S] [Fintype I] [DecidableEq I]
+    (δ : S → A → (I → Option A) → S × (I → Bool)) (s : S) (acc : S → Prop) :
+    Tests (fun _ =&gt; False)
+      (fun x : Option I → List A =&gt; acc (drive δ s (x none) (fun i =&gt; x (some i))))</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-fffc5e2e0ddaec13/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/DrivenScan.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L3882">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Drive/">NeuralCodes.Drive</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Occurrence/">NeuralCodes.Occurrence</a><a class="ref" href="../../modules/NeuralCodes.SatLiteral/">NeuralCodes.SatLiteral</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

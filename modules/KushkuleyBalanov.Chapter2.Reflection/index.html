@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KushkuleyBalanov.Chapter2.Reflection · TopComb</title>
+<meta name="description" content="Lean module KushkuleyBalanov.Chapter2.Reflection of the formalization of Degree theory for equivariant maps. Chapter 2, §2.3. Reflection of the circle. For conjugation on the complex unit circle, the identity and the constant map at 1 are equivariant.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter2.Reflection/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KushkuleyBalanov.Chapter2.Reflection">
+<meta property="og:description" content="Lean module KushkuleyBalanov.Chapter2.Reflection of the formalization of Degree theory for equivariant maps. Chapter 2, §2.3. Reflection of the circle. For conjugation on the complex unit circle, the identity and the constant map at 1 are equivariant.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter2.Reflection/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KushkuleyBalanov.Chapter2.Reflection">
+<meta name="twitter:description" content="Lean module KushkuleyBalanov.Chapter2.Reflection of the formalization of Degree theory for equivariant maps. Chapter 2, §2.3. Reflection of the circle. For conjugation on the complex unit circle, the identity and the constant map at 1 are equivariant.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/KushkuleyBalanov/">KushkuleyBalanov</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Reflection</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Degree theory for equivariant maps &nbsp; / &nbsp; Module</span>
+<h1>Chapter 2, §2.3. Reflection of the circle</h1>
+
+<p>For conjugation on the complex unit circle, the identity and the constant map at <code>1</code> are equivariant. Their degrees differ by one, and the two restrictions to the fixed set cannot be joined by an equivariant homotopy (Example 2.1, p. 39).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import KushkuleyBalanov.Chapter2.Reflection</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8286fa32856da481">
+<h3><a href="#d-8286fa32856da481">KushkuleyBalanov.ReflectionGroup</a></h3>
+<p>The order two group in the circle example.</p><pre class="source" tabindex="0"><code>abbrev ReflectionGroup := Multiplicative (ZMod 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1949739c2388b3e5">
+<h3><a href="#d-1949739c2388b3e5">KushkuleyBalanov.reflectionAction</a></h3>
+<p>Inversion on the complex unit circle is reflection in the real axis.</p><pre class="source" tabindex="0"><code>def reflectionAction : ReflectionGroup →* Equiv.Perm Circle where
+  toFun g := if g = 1 then Equiv.refl Circle else Equiv.inv Circle
+  map_one&#39; := by simp; rfl
+  map_mul&#39; := by
+    intro g h
+    by_cases hg : g = 1
+    · subst g
+      simp [show Equiv.refl Circle = 1 by rfl]
+    by_cases hh : h = 1
+    · subst h
+      simp [show Equiv.refl Circle = 1 by rfl]
+    have hgh : g * h = 1 :=
+      (by decide : ∀ a b : ReflectionGroup, a ≠ 1 → b ≠ 1 → a * b = 1) g h hg hh
+    ext x
+    simp [hg, hh, hgh]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e46210618d94f799">
+<h3><a href="#d-e46210618d94f799">KushkuleyBalanov.reflectionAction_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem reflectionAction_apply {g : ReflectionGroup} (hg : g ≠ 1) (x : Circle) :
+    reflectionAction g x = x⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L346">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3556e2924149db5d">
+<h3><a href="#d-3556e2924149db5d">KushkuleyBalanov.continuous_reflectionAction</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_reflectionAction (g : ReflectionGroup) : Continuous (reflectionAction g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L351">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2e560141988942f5">
+<h3><a href="#d-2e560141988942f5">KushkuleyBalanov.reflectionFixed</a></h3>
+<p>The exceptional set consists of the points with nontrivial stabilizer.</p><pre class="source" tabindex="0"><code>def reflectionFixed : Set Circle := {x | ∃ g ≠ (1 : ReflectionGroup), reflectionAction g x = x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ef3db8856c94646">
+<h3><a href="#d-1ef3db8856c94646">KushkuleyBalanov.reflectionFixed_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem reflectionFixed_eq : reflectionFixed = {1, -1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L358">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-834a6400277cfce5">
+<h3><a href="#d-834a6400277cfce5">KushkuleyBalanov.reflectionAction_fixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem reflectionAction_fixed (g : ReflectionGroup) (x : reflectionFixed) :
+    reflectionAction g x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L363">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a50ab359593f75ad">
+<h3><a href="#d-a50ab359593f75ad">KushkuleyBalanov.nonempty_circle_orientation</a></h3>
+<p>The homological orientation parameter in Example 2.1 exists.</p><pre class="source" tabindex="0"><code>theorem nonempty_circle_orientation :
+    Nonempty (HomologicalOrientation Circle (EuclideanSpace ℝ (Fin 1)) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L368">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2bbd84faea1f3e5">
+<h3><a href="#d-d2bbd84faea1f3e5">KushkuleyBalanov.example_2_1</a></h3>
+<p>Example 2.1. For the reflection action, two equivariant maps have degrees <code>1</code> and <code>0</code>. There is no equivariant homotopy on the exceptional set. Here equivariance requires that the homotopy take values in the fixed set, since its domain is fixed.</p><pre class="source" tabindex="0"><code>theorem example_2_1 (o : HomologicalOrientation Circle (EuclideanSpace ℝ (Fin 1)) 1) :
+    ∃ φ ψ : C(Circle, Circle),
+      (∀ g x, φ (reflectionAction g x) = reflectionAction g (φ x)) ∧
+      (∀ g x, ψ (reflectionAction g x) = reflectionAction g (ψ x)) ∧
+      o.degree o (by simp) φ = 1 ∧ o.degree o (by simp) ψ = 0 ∧
+      ¬ ∃ H : C(reflectionFixed × I, Circle),
+        (∀ x : reflectionFixed, H (x, 0) = φ x) ∧ (∀ x : reflectionFixed, H (x, 1) = ψ x) ∧
+          ∀ g p, reflectionAction g (H p) = H p</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-d2bbd84faea1f3e5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L373">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-38534104dd04e4d4">
+<h3><a href="#d-38534104dd04e4d4">KushkuleyBalanov.example_2_1_not_congruent</a></h3>
+<p>The congruence modulo the group order fails without the homotopy on the fixed set.</p><pre class="source" tabindex="0"><code>theorem example_2_1_not_congruent :
+    ∃ (o : HomologicalOrientation Circle (EuclideanSpace ℝ (Fin 1)) 1)
+      (φ ψ : C(Circle, Circle)),
+      (∀ g x, φ (reflectionAction g x) = reflectionAction g (φ x)) ∧
+      (∀ g x, ψ (reflectionAction g x) = reflectionAction g (ψ x)) ∧
+      ¬ (Fintype.card ReflectionGroup : ℤ) ∣ o.degree o (by simp) φ - o.degree o (by simp) ψ</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-38534104dd04e4d4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter2/Reflection.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/degree-theory-equivariant-maps/AuditChapter2.lean#L378">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.EquivHopf.ManifoldOrientation/">TopComb.Index.EquivHopf.ManifoldOrientation</a><span class="ref muted">Mathlib.Geometry.Manifold.Instances.Sphere</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.Circle</span><span class="ref muted">Mathlib.Data.ZMod.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Complex.FiniteDimensional</span><span class="ref muted">Mathlib.Topology.Connected.TotallyDisconnected</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter2.Torus/">KushkuleyBalanov.Chapter2.Torus</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter2.Translation/">KushkuleyBalanov.Chapter2.Translation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

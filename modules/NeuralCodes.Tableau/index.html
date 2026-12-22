@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Tableau · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.Tableau of the formalization of Convex neural codes (arXiv:1803.11516). Computation histories as square tilings. Each row describes one configuration of a nondeterministic synchronous machine.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.Tableau/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.Tableau">
+<meta property="og:description" content="Lean module NeuralCodes.Tableau of the formalization of Convex neural codes (arXiv:1803.11516). Computation histories as square tilings. Each row describes one configuration of a nondeterministic synchronous machine.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.Tableau/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.Tableau">
+<meta name="twitter:description" content="Lean module NeuralCodes.Tableau of the formalization of Convex neural codes (arXiv:1803.11516). Computation histories as square tilings. Each row describes one configuration of a nondeterministic synchronous machine.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Tableau</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Computation histories as square tilings</h1>
+
+<p>Each row describes one configuration of a nondeterministic synchronous machine. Each column records one depth on every stack. Horizontal constraints propagate the finite control, choice and top symbols and identify adjacent stack cells. Vertical constraints then check the update of each cell separately.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Tableau</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0514a3ca194ac080">
+<h3><a href="#d-0514a3ca194ac080">NeuralCodes.Cook.NMachine</a></h3>
+<p>A finite-stack machine with a choice of transition at each step. The alphabet is <code>A</code>, the stacks are indexed by <code>K</code>, the states by <code>S</code> and the choices by <code>D</code>.</p><pre class="source" tabindex="0"><code>structure NMachine (A K S D : Type) where
+  input : K
+  symbol : Bool → A
+  start : S
+  accept : S → Prop
+  step : S → D → (K → Option A) → S × (K → Stack.Op A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c552e6610c375ee">
+<h3><a href="#d-3c552e6610c375ee">NeuralCodes.Cook.NMachine.tick</a></h3>
+<p>Read the stack tops in parallel and perform one operation per stack.</p><pre class="source" tabindex="0"><code>def NMachine.tick (M : NMachine A K S D) (d : D) (c : S × (K → List A)) :
+    S × (K → List A) :=
+  let u := M.step c.1 d (fun k =&gt; (c.2 k).head?)
+  (u.1, fun k =&gt; (u.2 k).act (c.2 k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-134a94353c27ca64">
+<h3><a href="#d-134a94353c27ca64">NeuralCodes.Cook.NMachine.run</a></h3>
+<p>The configuration after a specified number of choices. Initially only the input stack can be nonempty.</p><pre class="source" tabindex="0"><code>def NMachine.run [DecidableEq K] (M : NMachine A K S D) (w : List Bool) (d : ℕ → D) :
+    ℕ → S × (K → List A)
+  | 0 =&gt; (M.start, Stack.single M.input (w.map M.symbol))
+  | t + 1 =&gt; M.tick (d t) (M.run w d t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea666eeaae983db9">
+<h3><a href="#d-ea666eeaae983db9">NeuralCodes.Cook.NMachine.Accepts</a></h3>
+<p>Acceptance after exactly <code>h</code> steps for some sequence of choices.</p><pre class="source" tabindex="0"><code>def NMachine.Accepts [DecidableEq K] (M : NMachine A K S D) (w : List Bool) (h : ℕ) : Prop :=
+  ∃ d : ℕ → D, M.accept (M.run w d h).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77f1f85c722eaaf7">
+<h3><a href="#d-77f1f85c722eaaf7">NeuralCodes.Cook.TableauTile</a></h3>
+<p>A tile records control information and three consecutive depths. At depth zero there is no preceding depth, denoted by <code>left = none</code>.</p><pre class="source" tabindex="0"><code>structure TableauTile (A K S D : Type) where
+  state : S
+  choice : D
+  top : K → Option A
+  left : Option (K → Option A)
+  cell : K → Option A
+  right : K → Option A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ea9b59006fb9ba6">
+<h3><a href="#d-9ea9b59006fb9ba6">NeuralCodes.Cook.TableauTile.read</a></h3>
+<p>The cell read from a stack after one update.</p><pre class="source" tabindex="0"><code>def TableauTile.read (a : TableauTile A K S D) (k : K) : Stack.Op A → Option A
+  | .stay =&gt; a.cell k
+  | .pop =&gt; a.right k
+  | .push x =&gt;
+    match a.left with
+    | none =&gt; some x
+    | some l =&gt; l k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbadf62eb5f0ffe4">
+<h3><a href="#d-bbadf62eb5f0ffe4">NeuralCodes.Cook.tableau</a></h3>
+<p>Local constraints for the history of a machine. In the initial row, the input bit at depth <code>j</code> is read from the site data. The final row must have an accepting state.</p><pre class="source" tabindex="0"><code>def tableau [DecidableEq K] (M : NMachine A K S D) : System (TableauTile A K S D) where
+  site first last head _ b a :=
+    (first = true → a.state = M.start ∧
+      ∀ k, a.cell k = if k = M.input then b.map M.symbol else none) ∧
+    (last = true → M.accept a.state) ∧
+    (head = true → a.left = none ∧ a.top = a.cell)
+  horiz a b :=
+    b.state = a.state ∧ b.choice = a.choice ∧ b.top = a.top ∧
+    b.left = some a.cell ∧ a.right = b.cell
+  vert a b :=
+    let u := M.step a.state a.choice a.top
+    b.state = u.1 ∧ ∀ k, b.cell k = a.read k (u.2 k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41b4f19690d54d70">
+<h3><a href="#d-41b4f19690d54d70">NeuralCodes.Cook.tiles_of_accepts</a></h3>
+<p>A run fills a square by reading three depths of the stacks at each step.</p><pre class="source" tabindex="0"><code>theorem tiles_of_accepts (ha : M.Accepts w h) : Tiles (tableau M) w h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4085">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-664a4d7e1470bc5b">
+<h3><a href="#d-664a4d7e1470bc5b">NeuralCodes.Cook.accepts_of_tiles</a></h3>
+<p>In a tiling, read one choice per row. At time <code>t</code> only the symbols at depths <code>j</code> with <code>t + j ≤ h</code> are needed to recover the run and check acceptance.</p><pre class="source" tabindex="0"><code>theorem accepts_of_tiles (ha : Tiles (tableau M) w h) : M.Accepts w h</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-664a4d7e1470bc5b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4092">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d67e23f4c641d21f">
+<h3><a href="#d-d67e23f4c641d21f">NeuralCodes.Cook.tableau_iff</a></h3>
+<p>A square with <code>h+1</code> rows and columns tiles exactly when a length-<code>h</code> computation accepts the input.</p><pre class="source" tabindex="0"><code>theorem tableau_iff : Tiles (tableau M) w h ↔ M.Accepts w h</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-d67e23f4c641d21f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Tableau.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L4099">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.Tiling/">NeuralCodes.Tiling</a><span class="ref muted">Mathlib.Data.Fintype.Pi</span><span class="ref muted">Mathlib.Data.Fintype.Prod</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.PolynomialClock/">NeuralCodes.PolynomialClock</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

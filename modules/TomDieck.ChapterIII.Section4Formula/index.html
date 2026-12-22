@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterIII.Section4Formula · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterIII.Section4Formula of the formalization of Transformation groups (tom Dieck). Chapter III, Section 4. Linear forms, localization and Borel&#39;s formula. We use Čech cohomology for the fixed sphere dimensions and the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section4Formula/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterIII.Section4Formula">
+<meta property="og:description" content="Lean module TomDieck.ChapterIII.Section4Formula of the formalization of Transformation groups (tom Dieck). Chapter III, Section 4. Linear forms, localization and Borel&#39;s formula. We use Čech cohomology for the fixed sphere dimensions and the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section4Formula/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterIII.Section4Formula">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterIII.Section4Formula of the formalization of Transformation groups (tom Dieck). Chapter III, Section 4. Linear forms, localization and Borel&#39;s formula. We use Čech cohomology for the fixed sphere dimensions and the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section4Formula</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter III, Section 4. Linear forms, localization and Borel's formula</h1>
+
+<p>We use Čech cohomology for the fixed sphere dimensions and the geometric torus formula. The finite-prime character products and localization use singular cohomology. The algebraic argument applies to the polynomial and polynomial–exterior models. Its application to a general finite-prime action requires a polynomial projection on cohomology and the principal Euler ideal hypotheses stated below.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIII.Section4Formula</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-950f9fb4e5d0a021">
+<h3><a href="#d-950f9fb4e5d0a021">TomDieck.definition_III_4_35_dimension</a></h3>
+<p>Definition (4.35) (p. 205). The dimension <code>n(H)</code> of the mod-<code>p</code> Čech fixed sphere, including dimension <code>-1</code> for the empty set.</p><pre class="source" tabindex="0"><code>abbrev definition_III_4_35_dimension (p : ℕ) (X : Type) [TopologicalSpace X] [MulAction G X]
+    (H : Subgroup G) : ℤ := fixedDimension p X H</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-950f9fb4e5d0a021/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-23cfbcac53049307">
+<h3><a href="#d-23cfbcac53049307">TomDieck.fixed_dimensions_III_4_35</a></h3>
+<p>Standing assumptions (4.35) in the Čech setting. Smith theory gives a fixed sphere or the empty set for every subgroup. The dimension is decreasing.</p><pre class="source" tabindex="0"><code>theorem fixed_dimensions_III_4_35 [Finite G] [T2Space X] [ParacompactSpace X]
+    [ContinuousConstSMul G X] (hG : IsPGroup p G) (hX : Cech.Finitistic X)
+    {n : ℕ} (hS : Cech.IsModCohomologySphere p X n) :
+    Antitone (definition_III_4_35_dimension (G := G) p X) ∧
+    ∀ H : Subgroup G,
+      (IsEmpty (fixedPoints H X) ∧ definition_III_4_35_dimension p X H = -1 ∧ (p ≠ 2 → Odd n)) ∨
+      ∃ d ≤ n, Cech.IsModCohomologySphere p (fixedPoints H X) d ∧
+        definition_III_4_35_dimension p X H = d ∧ (p ≠ 2 → Even (n - d))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-23cfbcac53049307/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2e01ff98aa482cb1">
+<h3><a href="#d-2e01ff98aa482cb1">TomDieck.linear_III_4_35</a></h3>
+<p>The defining linear form <code>s_H</code> for an index-<code>p</code> subgroup has zero set <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem linear_III_4_35 (H : Hyperplane p G) (g : G) :
+    MvPolynomial.eval (Multiplicative.toAdd (b g)) ((hyperplaneForms b).s H) = 0 ↔ g ∈ H.val</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-2e01ff98aa482cb1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-628d1ef013366c51">
+<h3><a href="#d-628d1ef013366c51">TomDieck.denominators_III_4_36</a></h3>
+<p>Denominators in (4.36). The same character expression, evaluated in the polynomial ring and in singular cohomology, passes the same localization test.</p><pre class="source" tabindex="0"><code>theorem denominators_III_4_36 {z : MvPolynomial σ (ZMod p)} {a : BorelClass G (ZMod p)}
+    (h : CharacterProduct b z a) (H : Hyperplane p G) :
+    (z ∈ (hyperplaneForms b).global ↔ a ∈ denominators p ⊤) ∧
+    (z ∈ (hyperplaneForms b).away H ↔ a ∈ denominators p H.val)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-628d1ef013366c51/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-248a1e83c1af102e">
+<h3><a href="#d-248a1e83c1af102e">TomDieck.display_III_4_37</a></h3>
+<p>Display (4.37) (p. 206) in the polynomial–exterior model. The polynomial part is the projection onto exterior degree zero.</p><pre class="source" tabindex="0"><code>theorem display_III_4_37 {M : Type*} [AddCommGroup M] [Module (MvPolynomial σ K) M]
+    [Module.Finite (MvPolynomial σ K) M] (e : ExteriorAlgebra (MvPolynomial σ K) M) :
+    ∃ (z : MvPolynomial σ K) (a : ExteriorAlgebra (MvPolynomial σ K) M),
+      e = algebraMap (MvPolynomial σ K) _ z + a ∧ IsNilpotent a</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-248a1e83c1af102e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-61a35232a927f245">
+<h3><a href="#d-61a35232a927f245">TomDieck.lemma_III_4_38</a></h3>
+<p>Lemma (4.38) (p. 206), starting with vanishing of the localized Euler quotient. The factorization has finite support, also for tori.</p><pre class="source" tabindex="0"><code>theorem lemma_III_4_38 (e : E)
+    (h : Subsingleton (LocalizedModule L.global (Cokernel (MvPolynomial σ K) e))) :
+    π.part e ∈ L.global ∧ ∃! m : ι →₀ ℕ, Associated (π.part e) (L.product m)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-61a35232a927f245/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-62e7646b0df6c9f8">
+<h3><a href="#d-62e7646b0df6c9f8">TomDieck.lemma_III_4_39</a></h3>
+<p>Lemma (4.39) (p. 206) for the Euler quotient as a module over the polynomial ring, also when the exterior part is noncommutative.</p><pre class="source" tabindex="0"><code>theorem lemma_III_4_39 (i : ι) (e : E) :
+    Subsingleton (LocalizedModule (L.away i) (Cokernel (MvPolynomial σ K) e)) ↔
+      π.part e ∈ L.away i</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-62e7646b0df6c9f8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31a32023ed08d784">
+<h3><a href="#d-31a32023ed08d784">TomDieck.theorem_III_4_40_algebra</a></h3>
+<p>Theorem (4.40) (p. 206), the algebraic step from localized Euler quotients to multiplicities, support and the dimension formula.</p><pre class="source" tabindex="0"><code>theorem theorem_III_4_40_algebra {e : E} {u : ι → E} (c : Comparison L e u)
+    {w n r : ℤ} {d : ι → ℤ} (hw : 0 &lt; w) (hn : n - r = w * (π.part e).totalDegree)
+    (hd : ∀ i, d i - r = w * (π.part (u i)).totalDegree) :
+    ∃ m : ι →₀ ℕ, Associated (π.part e) (L.product m) ∧
+      (∀ i, d i - r = w * m i) ∧
+      (∀ i, r &lt; d i ↔ ∃ j ∈ m.support, Ideal.span {L.s i} = Ideal.span {L.s j}) ∧
+      n - r = ∑ i ∈ m.support, (d i - r)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-31a32023ed08d784/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9d7fcc3d4ec77963">
+<h3><a href="#d-9d7fcc3d4ec77963">TomDieck.theorem_III_4_40_gysin</a></h3>
+<p>Theorem (4.40), no stationary points. Given the polynomial projection and Gysin kernels on <code>X</code> and its hyperplane fixed spaces, localization gives the factorization and the sum of the Euler degrees <code>n+1 = ∑ (n(H)+1)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_III_4_40_gysin (hfree : fixedPoints G X = ∅) (he : GysinKernel X e)
+    (htaut : ∀ H : Hyperplane p G, IsBorelTaut F (fixed H.val X))
+    (hu : ∀ H, GysinKernel (fixed H.val X) (u H)) :
+    DimensionFormula π e u</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-9d7fcc3d4ec77963/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9652c34e15301e71">
+<h3><a href="#d-9652c34e15301e71">TomDieck.theorem_III_4_40_restriction</a></h3>
+<p>Theorem (4.40), a fixed class <code>z</code> in degree <code>r</code>. The Euler input is that the ideals of multiples of <code>z</code> extending over <code>X</code> and <code>X^H</code> are principal. The comparison uses actual singular Borel localization.</p><pre class="source" tabindex="0"><code>theorem theorem_III_4_40_restriction {r : ℕ} (z : borelCohomology G Z F (ZMod p) F r)
+    (ht : IsBorelTaut F Z) (htH : ∀ H : Hyperplane p G, IsBorelTaut F (fixed H.val X))
+    (htG : ∀ H : Hyperplane p G, IsBorelTaut F (fixedSetSubMulAction G (fixed H.val X)))
+    (he : EulerImage (Volovikov.subMulActionIncl Z) z e)
+    (hu : ∀ H, EulerImage (fixedInclusion X H.val) z (u H)) :
+    DimensionFormula π e u</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-9652c34e15301e71/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-156a8010cc728112">
+<h3><a href="#d-156a8010cc728112">TomDieck.theorem_III_4_40_sum</a></h3>
+<p>The numerical statement of (4.40)(ii) for integer dimensions, once the Euler degrees have been identified with the dimension drops.</p><pre class="source" tabindex="0"><code>theorem theorem_III_4_40_sum [Fintype (Hyperplane p G)] (h : DimensionFormula π e u)
+    {n r : ℤ} {d : Hyperplane p G → ℤ} (hn : n - r = e.1) (hd : ∀ H, d H - r = (u H).1) :
+    n - r = ∑ H, (d H - r)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-156a8010cc728112/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50458eb005c41034">
+<h3><a href="#d-50458eb005c41034">TomDieck.theorem_III_4_40_torus</a></h3>
+<p>Theorem (4.40) for tori without stationary points in rational Čech cohomology. The polynomial records fixed dimensions via its character factors.</p><pre class="source" tabindex="0"><code>theorem theorem_III_4_40_torus [ParacompactSpace X] (hX : Cech.TorusFinitistic k X) :
+    ∃ m : Subtorus k →₀ ℕ, (∀ H, ShiftedSphere (fixedPoints H.val X) (2 * m H)) ∧
+      (∀ H, (fixedPoints H.val X).Nonempty ↔ (torusForms k).s H ∣ (torusForms k).product m) ∧
+      n + 1 = ∑ H ∈ m.support, 2 * m H ∧
+      n + 1 = 2 * ((torusForms k).product m).totalDegree</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-50458eb005c41034/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91f7026b1984154b">
+<h3><a href="#d-91f7026b1984154b">TomDieck.theorem_III_4_40_subtori</a></h3>
+<p>For compact spheres the same multiplicities compute the shifted dimensions for images of all continuous torus homomorphisms.</p><pre class="source" tabindex="0"><code>theorem theorem_III_4_40_subtori [CompactSpace X] :
+    ∃ m : Subtorus k →₀ ℕ, n + 1 = ∑ H ∈ m.support, 2 * m H ∧
+      ∀ (l : ℕ) (ρ : (Fin l → Circle) →* (Fin k → Circle)), Continuous ρ →
+        ShiftedSphere (fixedPoints ρ.range X)
+          (∑ H ∈ m.support with ρ.range ≤ H.val, 2 * m H)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-91f7026b1984154b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/TomDieck/ChapterIII/Section4Formula.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/books/transformation-groups/AuditChapterIIISection4Formula.lean#L109">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.BorelFormulaDimension/">TopComb.Cohomology.BorelFormulaDimension</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelFormulaRestriction/">TopComb.Cohomology.BorelFormulaRestriction</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelFormulaSubtori/">TopComb.Cohomology.BorelFormulaSubtori</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.CounterCmd · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.CounterCmd of the formalization of Convex neural codes (arXiv:1803.11516). Counter programs for the word problem. A loop tests its counter and, when it is positive, decrements it before executing the body.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.CounterCmd/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.CounterCmd">
+<meta property="og:description" content="Lean module NeuralCodes.CounterCmd of the formalization of Convex neural codes (arXiv:1803.11516). Counter programs for the word problem. A loop tests its counter and, when it is positive, decrements it before executing the body.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.CounterCmd/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.CounterCmd">
+<meta name="twitter:description" content="Lean module NeuralCodes.CounterCmd of the formalization of Convex neural codes (arXiv:1803.11516). Counter programs for the word problem. A loop tests its counter and, when it is positive, decrements it before executing the body.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CounterCmd</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Counter programs for the word problem</h1>
+
+<p>A loop tests its counter and, when it is positive, decrements it before executing the body. A program mentions only finitely many of the available registers.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.CounterCmd</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CounterCmd.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b77d682856e97567">
+<h3><a href="#d-b77d682856e97567">NeuralCodes.Counter.Store</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Store := ℕ → ℕ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CounterCmd.lean#L18">Source · L18 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0aa1f5d336e387f1">
+<h3><a href="#d-0aa1f5d336e387f1">NeuralCodes.Counter.input</a></h3>
+<pre class="source" tabindex="0"><code>def input (n : ℕ) : Store := update (fun _ =&gt; 0) 0 n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CounterCmd.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b71981cb8ae0e909">
+<h3><a href="#d-b71981cb8ae0e909">NeuralCodes.Counter.Cmd</a></h3>
+<pre class="source" tabindex="0"><code>inductive Cmd
+  | skip
+  | inc (i : ℕ)
+  | seq (a b : Cmd)
+  | loop (i : ℕ) (body : Cmd)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CounterCmd.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1eecc3dc5b8d7b4">
+<h3><a href="#d-b1eecc3dc5b8d7b4">NeuralCodes.Counter.Exec</a></h3>
+<p>Terminating executions of counter programs.</p><pre class="source" tabindex="0"><code>inductive Exec : Cmd → Store → Store → Prop
+  | skip (s : Store) : Exec .skip s s
+  | inc (i : ℕ) (s : Store) : Exec (.inc i) s (update s i (s i + 1))
+  | seq {a b : Cmd} {s t u : Store} : Exec a s t → Exec b t u → Exec (.seq a b) s u
+  | zero {i : ℕ} {b : Cmd} {s : Store} : s i = 0 → Exec (.loop i b) s s
+  | step {i : ℕ} {b : Cmd} {s t u : Store} : 0 &lt; s i →
+      Exec b (update s i (s i - 1)) t → Exec (.loop i b) t u → Exec (.loop i b) s u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CounterCmd.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6589a047368d54f8">
+<h3><a href="#d-6589a047368d54f8">NeuralCodes.Counter.Exec.unique</a></h3>
+<pre class="source" tabindex="0"><code>theorem Exec.unique {c : Cmd} {s t u : Store} (h : Exec c s t) (h&#39; : Exec c s u) : t = u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/CounterCmd.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L6159">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Computability.Primrec.List</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.CounterCopy/">NeuralCodes.CounterCopy</a><a class="ref" href="../../modules/NeuralCodes.CounterMachine/">NeuralCodes.CounterMachine</a><a class="ref" href="../../modules/NeuralCodes.CounterPrimes/">NeuralCodes.CounterPrimes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

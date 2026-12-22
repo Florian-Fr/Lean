@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.BorelLocalization · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cohomology.BorelLocalization of TopComb. The localization theorem in Borel cohomology. Let G be a discrete group and S a multiplicative set of homogeneous classes s ∈ Hᵈ(BG; k), acting on Borel cohomology H*_G(X; M) by s y = …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.BorelLocalization/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cohomology.BorelLocalization">
+<meta property="og:description" content="Lean module TopComb.Cohomology.BorelLocalization of TopComb. The localization theorem in Borel cohomology. Let G be a discrete group and S a multiplicative set of homogeneous classes s ∈ Hᵈ(BG; k), acting on Borel cohomology H*_G(X; M) by s y = …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.BorelLocalization/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cohomology.BorelLocalization">
+<meta name="twitter:description" content="Lean module TopComb.Cohomology.BorelLocalization of TopComb. The localization theorem in Borel cohomology. Let G be a discrete group and S a multiplicative set of homogeneous classes s ∈ Hᵈ(BG; k), acting on Borel cohomology H*_G(X; M) by s y = …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BorelLocalization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The localization theorem in Borel cohomology</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a discrete group and <code>S</code> a multiplicative set of homogeneous classes <code>s ∈ Hᵈ(BG; k)</code>, acting on Borel cohomology <code>H*_G(X; M)</code> by <code>s y = p_X^*(s) ⌣ y</code> (<code>borelCupAction</code>). This file proves the localization theorem of T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), III.(3.6), p. 192, with its ingredients:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.BorelLocalization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9c5927476886dcd9">
+<h3><a href="#d-9c5927476886dcd9">TopComb.exists_singularCohomologyπ_eq_singularCup</a></h3>
+<p>Relative cup products of open sets, for two classes of arbitrary degrees: if <code>c</code> restricts to zero on the open set <code>U</code> and <code>x</code> on the open set <code>V</code>, then <code>c ⌣ x</code> comes from <code>H*(Y, U ∪ V)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_singularCohomologyπ_eq_singularCup {Y : TopCat.{0}} {U V : Set Y} (hU : IsOpen U)
+    (hV : IsOpen V) {p q n : ℕ} (h : p + q = n)
+    (c : Y.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (x : Y.singularCohomology (ModuleCat.of k k) k M q)
+    (hc : TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal U)) p c = 0)
+    (hx : TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal V)) q x = 0) :
+    ∃ z, (TopPair.ofSubset (U ∪ V)).singularCohomologyπ (ModuleCat.of k k) k M n z =
+      Y.singularCup k (R := ModuleCat.of k k) (M := ModuleCat.of k k) (λ_ (ModuleCat.of k k)).inv
+      (λ_ M).hom p q n h c x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L20">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66ffb8d3f3d95252">
+<h3><a href="#d-66ffb8d3f3d95252">TopComb.singularCup_eq_zero_of_union</a></h3>
+<p>If <code>c</code> vanishes on the open set <code>U</code>, <code>x</code> on the open set <code>V</code>, and <code>U ∪ V = Y</code>, then <code>c ⌣ x = 0</code> (tom Dieck, III.(3.4), for two classes of arbitrary degrees).</p><pre class="source" tabindex="0"><code>theorem singularCup_eq_zero_of_union {Y : TopCat.{0}} {U V : Set Y} (hU : IsOpen U)
+    (hV : IsOpen V) (hUV : U ∪ V = univ) {p q n : ℕ} (h : p + q = n)
+    (c : Y.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (x : Y.singularCohomology (ModuleCat.of k k) k M q)
+    (hc : TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal U)) p c = 0)
+    (hx : TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal V)) q x = 0) :
+    Y.singularCup k (R := ModuleCat.of k k) (M := ModuleCat.of k k) (λ_ (ModuleCat.of k k)).inv
+      (λ_ M).hom p q n h c x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c2a390049a2e27b">
+<h3><a href="#d-5c2a390049a2e27b">TopComb.singularCohomologyMap_comp_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem singularCohomologyMap_comp_apply {X&#39; : Type} [TopologicalSpace X&#39;] (g : C(X&#39;, Z))
+    (f : C(Z, Y)) {n : ℕ} (x : (TopCat.of Y).singularCohomology (ModuleCat.of k k) k M n) :
+    TopCat.singularCohomologyMap (TopCat.ofHom (f.comp g)) n x =
+      TopCat.singularCohomologyMap (TopCat.ofHom g) n
+        (TopCat.singularCohomologyMap (TopCat.ofHom f) n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3967d0e6c75bd26">
+<h3><a href="#d-f3967d0e6c75bd26">TopComb.rangeMap</a></h3>
+<p>The homeomorphism of <code>Z</code> onto the image of an open embedding, as a continuous map.</p><pre class="source" tabindex="0"><code>abbrev rangeMap : C(Z, range f) :=
+  ⟨hf.toIsEmbedding.toHomeomorph, hf.toIsEmbedding.toHomeomorph.continuous⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-402c4b201d17156f">
+<h3><a href="#d-402c4b201d17156f">TopComb.rangeInv</a></h3>
+<p>The inverse of <code>rangeMap</code>.</p><pre class="source" tabindex="0"><code>abbrev rangeInv : C(range f, Z) :=
+  ⟨hf.toIsEmbedding.toHomeomorph.symm, hf.toIsEmbedding.toHomeomorph.symm.continuous⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-981c3650000d304f">
+<h3><a href="#d-981c3650000d304f">TopComb.subtypeVal_comp_rangeMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem subtypeVal_comp_rangeMap : (ContinuousMap.subtypeVal (range f)).comp (rangeMap hf) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-223ed31c3fb0ad41">
+<h3><a href="#d-223ed31c3fb0ad41">TopComb.comp_rangeInv</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_rangeInv : f.comp (rangeInv hf) = ContinuousMap.subtypeVal (range f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1baf99f97e97afa">
+<h3><a href="#d-b1baf99f97e97afa">TopComb.rangeInv_comp_rangeMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem rangeInv_comp_rangeMap : (rangeInv hf).comp (rangeMap hf) = ContinuousMap.id Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3dd0e6858d86ddc">
+<h3><a href="#d-f3dd0e6858d86ddc">TopComb.singularCohomologyMap_subtypeVal_range_eq_zero</a></h3>
+<p>A class whose pullback along an open embedding vanishes restricts to zero on its image.</p><pre class="source" tabindex="0"><code>theorem singularCohomologyMap_subtypeVal_range_eq_zero {n : ℕ}
+    (x : (TopCat.of Y).singularCohomology (ModuleCat.of k k) k M n)
+    (hx : TopCat.singularCohomologyMap (TopCat.ofHom f) n x = 0) :
+    TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal (range f))) n x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-617f0ad0d21b18f2">
+<h3><a href="#d-617f0ad0d21b18f2">TopComb.exists_singularCohomologyMap_eq_of_inter</a></h3>
+<p>Extension of a class by Mayer–Vietoris. Let <code>Y = U ∪ W</code> be an open cover, <code>a</code> a class of <code>U</code> vanishing on <code>U ∩ W</code>. Then <code>a</code> extends to <code>Y</code>.</p><pre class="source" tabindex="0"><code>theorem exists_singularCohomologyMap_eq_of_inter {U W : Set Y} (hU : IsOpen U) (hW : IsOpen W)
+    (hUW : U ∪ W = univ) {n : ℕ} (a : (TopCat.of U).singularCohomology (ModuleCat.of k k) k M n)
+    (ha : TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.inclusion
+      (inter_subset_left (s := U) (t := W)))) n a = 0) :
+    ∃ x : (TopCat.of Y).singularCohomology (ModuleCat.of k k) k M n,
+      TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal U)) n x = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b31700c023f87f4">
+<h3><a href="#d-0b31700c023f87f4">TopComb.exists_singularCohomologyMap_eq_singularCup</a></h3>
+<p>Extension of a product. Let <code>f : Z → Y</code> be an open embedding and <code>W ⊆ Y</code> open with <code>f(Z) ∪ W = Y</code>. If <code>c ∈ Hᵖ(Y; k)</code> restricts to zero on <code>W</code>, then for every <code>z ∈ H^q(Z; M)</code> the class <code>f^*c ⌣ z</code> is the pullback of a class of <code>Y</code>.</p><pre class="source" tabindex="0"><code>theorem exists_singularCohomologyMap_eq_singularCup {W : Set Y} (hW : IsOpen W)
+    (hcov : range f ∪ W = univ) {p q n : ℕ} (h : p + q = n)
+    (c : (TopCat.of Y).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (hc : TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal W)) p c = 0)
+    (z : (TopCat.of Z).singularCohomology (ModuleCat.of k k) k M q) :
+    ∃ x : (TopCat.of Y).singularCohomology (ModuleCat.of k k) k M n,
+      TopCat.singularCohomologyMap (TopCat.ofHom f) n x =
+        (TopCat.of Z).singularCup k (R := ModuleCat.of k k) (M := ModuleCat.of k k)
+          (λ_ (ModuleCat.of k k)).inv (λ_ M).hom p q n h
+          (TopCat.singularCohomologyMap (TopCat.ofHom f) p c) z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f8b120d46645525">
+<h3><a href="#d-5f8b120d46645525">TopComb.subMulActionInclOfLE</a></h3>
+<p>The inclusion <code>A → V</code> of invariant subsets <code>A ⊆ V</code>, as an equivariant map.</p><pre class="source" tabindex="0"><code>def subMulActionInclOfLE {A V : SubMulAction G X} (h : A ≤ V) : EquivariantMap G A V where
+  toFun a := ⟨a, h a.2⟩
+  continuous_toFun := by fun_prop
+  map_smul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e76bb18d4a3de5f5">
+<h3><a href="#d-e76bb18d4a3de5f5">TopComb.subMulActionCompl</a></h3>
+<p>The complement of an invariant subset.</p><pre class="source" tabindex="0"><code>def subMulActionCompl (A : SubMulAction G X) : SubMulAction G X where
+  carrier := (A : Set X)ᶜ
+  smul_mem&#39; g x hx hgx := hx (by simpa using A.smul_mem g⁻¹ hgx)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdae40ba1135d6d2">
+<h3><a href="#d-cdae40ba1135d6d2">TopComb.mem_subMulActionCompl</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_subMulActionCompl {A : SubMulAction G X} {x : X} :
+    x ∈ subMulActionCompl A ↔ x ∉ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08376b5949f40fc2">
+<h3><a href="#d-08376b5949f40fc2">TopComb.BorelClass</a></h3>
+<p>A homogeneous class of <code>H*(BG; k)</code>: a degree <code>d</code> and a class in <code>Hᵈ(BG; k)</code>.</p><pre class="source" tabindex="0"><code>abbrev BorelClass : Type :=
+  Σ d : ℕ, (TopCat.of (classifyingSpace G)).singularCohomology (ModuleCat.of k k) k
+    (ModuleCat.of k k) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f9b6e063f5dd44a">
+<h3><a href="#d-3f9b6e063f5dd44a">TopComb.IsMultiplicative</a></h3>
+<p>A set <code>S</code> of homogeneous classes of <code>H*(BG; k)</code> is multiplicative if it contains <code>1</code> and is closed under cup products.</p><pre class="source" tabindex="0"><code>structure IsMultiplicative (S : Set (BorelClass G k)) : Prop where
+  one_mem : ⟨0, (TopCat.of (classifyingSpace G)).singularCohomologyZeroOne⟩ ∈ S
+  mul_mem : ∀ a ∈ S, ∀ b ∈ S, ∀ (n : ℕ) (h : a.1 + b.1 = n),
+    (⟨n, (TopCat.of (classifyingSpace G)).singularCup k (R := ModuleCat.of k k)
+      (M := ModuleCat.of k k) (λ_ (ModuleCat.of k k)).inv (λ_ (ModuleCat.of k k)).hom a.1 b.1 n h
+      a.2 b.2⟩ : BorelClass G k) ∈ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c672eb86e9347ca4">
+<h3><a href="#d-c672eb86e9347ca4">TopComb.BorelClass.Powers</a></h3>
+<p>The multiplicative set generated by a class <code>t</code>, <code>S = {1, t, t², …}</code>: the classes obtained from <code>1</code> and <code>t</code> by cup products.</p><pre class="source" tabindex="0"><code>inductive BorelClass.Powers (t : BorelClass G k) : BorelClass G k → Prop
+  | one : BorelClass.Powers t ⟨0, (TopCat.of (classifyingSpace G)).singularCohomologyZeroOne⟩
+  | self : BorelClass.Powers t t
+  | mul (a b : BorelClass G k) (n : ℕ) (h : a.1 + b.1 = n) :
+      BorelClass.Powers t a → BorelClass.Powers t b →
+      BorelClass.Powers t ⟨n, (TopCat.of (classifyingSpace G)).singularCup k (R := ModuleCat.of k k)
+        (M := ModuleCat.of k k) (λ_ (ModuleCat.of k k)).inv (λ_ (ModuleCat.of k k)).hom a.1 b.1 n h
+        a.2 b.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c19adfbd4094d014">
+<h3><a href="#d-c19adfbd4094d014">TopComb.BorelClass.isMultiplicative_powers</a></h3>
+<p>The powers of a class form a multiplicative set.</p><pre class="source" tabindex="0"><code>theorem BorelClass.isMultiplicative_powers (t : BorelClass G k) :
+    IsMultiplicative {a | BorelClass.Powers t a}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L251">Source · L251 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L60">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cd757078e1d0e076">
+<h3><a href="#d-cd757078e1d0e076">TopComb.BorelClass.VanishesOn</a></h3>
+<p>The pullback of a homogeneous class to <code>H*_G(X; k)</code> along <code>p_X : X_G → BG</code> vanishes.</p><pre class="source" tabindex="0"><code>def BorelClass.VanishesOn (s : BorelClass G k) (X : Type) [TopologicalSpace X] [MulAction G X] :
+    Prop :=
+  TopCat.singularCohomologyMap (TopCat.ofHom (borelBaseProj G X)) s.1 s.2 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L258">Source · L258 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a70cc68ebcec744f">
+<h3><a href="#d-a70cc68ebcec744f">TopComb.DiscreteOrbit</a></h3>
+<p>The orbit <code>G/H</code> with the discrete topology (the quotient topology of a discrete group).</p><pre class="source" tabindex="0"><code>def DiscreteOrbit (H : Subgroup G) : Type :=
+  G ⧸ H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65b6a355ba24d4c9">
+<h3><a href="#d-65b6a355ba24d4c9">TopComb.borelFamily</a></h3>
+<p>The family <code>𝔉(S)</code> (tom Dieck, p. 190): the subgroups <code>H</code> such that some <code>s ∈ S</code> lies in the kernel of <code>H*(BG) → H*_G(G/H)</code>.</p><pre class="source" tabindex="0"><code>def borelFamily (S : Set (BorelClass G k)) : Set (Subgroup G) :=
+  {H | ∃ s ∈ S, s.VanishesOn (DiscreteOrbit H)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b3f4f9550ec59d8">
+<h3><a href="#d-2b3f4f9550ec59d8">TopComb.IsFiniteSType</a></h3>
+<p>A space of finite <code>S</code>-type (tom Dieck, (3.2), for a finite cover): <code>X</code> is covered by finitely many open invariant sets <code>U j</code> with equivariant maps <code>U j → G/H j</code>, <code>H j ∈ 𝔉(S)</code> (<code>G/H</code> discrete).</p><pre class="source" tabindex="0"><code>def IsFiniteSType (S : Set (BorelClass G k)) (X : Type) [TopologicalSpace X] [MulAction G X] :
+    Prop :=
+  ∃ (r : ℕ) (U : Fin r → SubMulAction G X) (H : Fin r → Subgroup G),
+    (∀ j, IsOpen (U j : Set X)) ∧ (∀ x : X, ∃ j, x ∈ U j) ∧ (∀ j, H j ∈ borelFamily k S) ∧
+      ∀ j, Nonempty (EquivariantMap G (U j) (DiscreteOrbit (H j)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-91cffe5d8d425fb2">
+<h3><a href="#d-91cffe5d8d425fb2">TopComb.BorelClass.vanishesOn_mul</a></h3>
+<p>A product of classes vanishes on <code>X</code> as soon as one of the factors does.</p><pre class="source" tabindex="0"><code>theorem BorelClass.vanishesOn_mul {X : Type} [TopologicalSpace X] [MulAction G X]
+    (a b : BorelClass G k) (n : ℕ) (h : a.1 + b.1 = n) (hab : a.VanishesOn X ∨ b.VanishesOn X) :
+    BorelClass.VanishesOn (⟨n, (TopCat.of (classifyingSpace G)).singularCup k
+      (R := ModuleCat.of k k) (M := ModuleCat.of k k) (λ_ (ModuleCat.of k k)).inv
+      (λ_ (ModuleCat.of k k)).hom a.1 b.1 n h a.2 b.2⟩ : BorelClass G k) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L296">Source · L296 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L68">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a59ff9bdf384c6d9">
+<h3><a href="#d-a59ff9bdf384c6d9">TopComb.exists_mem_forall_vanishesOn</a></h3>
+<p>For finitely many spaces <code>X j</code>, if each has a class of <code>S</code> vanishing on it, then a single class of <code>S</code> vanishes on all of them.</p><pre class="source" tabindex="0"><code>theorem exists_mem_forall_vanishesOn (hS : IsMultiplicative S) {r : ℕ} (X : Fin r → Type)
+    [∀ j, TopologicalSpace (X j)] [∀ j, MulAction G (X j)]
+    (h : ∀ j, ∃ s ∈ S, s.VanishesOn (X j)) : ∃ s ∈ S, ∀ j, s.VanishesOn (X j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L309">Source · L309 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L76">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8ce3588a03f1bc9">
+<h3><a href="#d-c8ce3588a03f1bc9">TopComb.cupProd_mem</a></h3>
+<p>The <code>m</code>-th power <code>s^m</code> of a class of a multiplicative set lies in the set.</p><pre class="source" tabindex="0"><code>theorem cupProd_mem (hS : IsMultiplicative S) (s : BorelClass G k) (hs : s ∈ S) :
+    ∀ m : ℕ, (⟨s.1 * m, Volovikov.cupProd (TopCat.of (classifyingSpace G)) s.1 m
+      (fun _ =&gt; s.2)⟩ : BorelClass G k) ∈ S
+  | 0 =&gt; hS.one_mem
+  | m + 1 =&gt; hS.mul_mem s hs _ (cupProd_mem hS s hs m) _ (by ring)
+
+variable {X : Type} [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L323">Source · L323 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L84">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-545c4be3cb82291c">
+<h3><a href="#d-545c4be3cb82291c">TopComb.vanishesOn_cupProd</a></h3>
+<p>If <code>s</code> vanishes on each member of a finite open invariant cover of <code>X</code>, then <code>s^m</code> vanishes on <code>X</code>, <code>m</code> the number of members.</p><pre class="source" tabindex="0"><code>theorem vanishesOn_cupProd {m : ℕ} (s : BorelClass G k) (U : Fin m → SubMulAction G X)
+    (hUo : ∀ j, IsOpen (U j : Set X)) (hcover : ∀ x : X, ∃ j, x ∈ U j)
+    (hs : ∀ j, s.VanishesOn (U j)) :
+    BorelClass.VanishesOn (⟨s.1 * m, Volovikov.cupProd (TopCat.of (classifyingSpace G)) s.1 m
+      (fun _ =&gt; s.2)⟩ : BorelClass G k) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L333">Source · L333 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L92">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f2c76e5600b2ba3e">
+<h3><a href="#d-f2c76e5600b2ba3e">TopComb.BorelClass.VanishesOn.of_equivariantMap</a></h3>
+<p>A class vanishing on <code>Y</code> vanishes on every <code>G</code>-space with an equivariant map to <code>Y</code>.</p><pre class="source" tabindex="0"><code>theorem BorelClass.VanishesOn.of_equivariantMap {X Y : Type} [TopologicalSpace X]
+    [TopologicalSpace Y] [MulAction G X] [MulAction G Y] {s : BorelClass G k}
+    (hs : s.VanishesOn Y) (f : EquivariantMap G X Y) : s.VanishesOn X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a4f6ddfafd75b7ef">
+<h3><a href="#d-a4f6ddfafd75b7ef">TopComb.exists_mem_vanishesOn</a></h3>
+<p>III.(3.3), the vanishing class: on a space of finite <code>S</code>-type some <code>s ∈ S</code> vanishes in <code>H*_G(X; k)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_mem_vanishesOn (hS : IsMultiplicative S) (hX : IsFiniteSType k S X) :
+    ∃ s ∈ S, s.VanishesOn X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L357">Source · L357 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60f318ee236259ec">
+<h3><a href="#d-60f318ee236259ec">TopComb.exists_mem_borelCupAction_eq_zero</a></h3>
+<p>III.(3.3): on a space of finite <code>S</code>-type, <code>H*_G(X; M)</code> is <code>S</code>-torsion: some <code>s ∈ S</code> annihilates every class.</p><pre class="source" tabindex="0"><code>theorem exists_mem_borelCupAction_eq_zero (hS : IsMultiplicative S) (hX : IsFiniteSType k S X)
+    (M : ModuleCat.{0} k) :
+    ∃ s ∈ S, ∀ q (y : borelCohomology G X (ModuleCat.of k k) k M q),
+      borelCupAction k M s.1 q (s.1 + q) rfl s.2 y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L367">Source · L367 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2a36fb1af846ee98">
+<h3><a href="#d-2a36fb1af846ee98">TopComb.IsBorelLocalIso</a></h3>
+<p><code>S</code>-local isomorphisms. A <code>G</code>-map <code>f : Y → Z</code> induces a bijection <code>S⁻¹H*_G(Z; M) → S⁻¹H*_G(Y; M)</code> (<code>S</code> multiplicative), stated elementwise: the kernel of <code>f^* : H*_G(Z; M) → H*_G(Y; M)</code> is <code>S</code>-torsion, and for every class <code>y</code> of <code>Y</code> some <code>s y</code>, <code>s ∈ S</code>, lies in the image of <code>f^*</code>.</p><pre class="source" tabindex="0"><code>def IsBorelLocalIso (S : Set (BorelClass G k)) {Y Z : Type} [TopologicalSpace Y]
+    [TopologicalSpace Z] [MulAction G Y] [MulAction G Z] (f : EquivariantMap G Y Z) : Prop :=
+  (∀ n (x : borelCohomology G Z (ModuleCat.of k k) k M n), borelCohomologyMap f n x = 0 →
+    ∃ s ∈ S, borelCupAction k M s.1 n (s.1 + n) rfl s.2 x = 0) ∧
+  ∀ n (y : borelCohomology G Y (ModuleCat.of k k) k M n), ∃ s ∈ S,
+    ∃ x : borelCohomology G Z (ModuleCat.of k k) k M (s.1 + n),
+      borelCohomologyMap f (s.1 + n) x = borelCupAction k M s.1 n (s.1 + n) rfl s.2 y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L392">Source · L392 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58f90c526e920326">
+<h3><a href="#d-58f90c526e920326">TopComb.IsBorelTaut</a></h3>
+<p>Tautness (tom Dieck, (3.5), in the absolute form): an invariant subset <code>A ⊆ X</code> is taut with respect to <code>H*_G(-; M)</code> if the canonical map <code>colim_V H*_G(V; M) → H*_G(A; M)</code>, over the open invariant neighbourhoods <code>V</code> of <code>A</code>, is bijective. Elementwise: every class of <code>A</code> extends to some <code>V</code>, and a class of <code>V</code> vanishing on <code>A</code> vanishes on some smaller <code>V'</code>.</p><pre class="source" tabindex="0"><code>def IsBorelTaut (A : SubMulAction G X) : Prop :=
+  (∀ n (y : borelCohomology G A (ModuleCat.of k k) k M n), ∃ (V : SubMulAction G X) (hAV : A ≤ V),
+    IsOpen (V : Set X) ∧ ∃ x : borelCohomology G V (ModuleCat.of k k) k M n,
+      borelCohomologyMap (subMulActionInclOfLE hAV) n x = y) ∧
+  ∀ (V : SubMulAction G X) (hAV : A ≤ V), IsOpen (V : Set X) →
+    ∀ n (x : borelCohomology G V (ModuleCat.of k k) k M n),
+      borelCohomologyMap (subMulActionInclOfLE hAV) n x = 0 →
+      ∃ (V&#39; : SubMulAction G X) (_ : A ≤ V&#39;) (hV&#39;V : V&#39; ≤ V), IsOpen (V&#39; : Set X) ∧
+        borelCohomologyMap (subMulActionInclOfLE hV&#39;V) n x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c8de58bebd5c7f0">
+<h3><a href="#d-8c8de58bebd5c7f0">TopComb.subMulActionIncl_comp_inclOfLE</a></h3>
+<pre class="source" tabindex="0"><code>theorem subMulActionIncl_comp_inclOfLE {A V : SubMulAction G X} (h : A ≤ V) :
+    (Volovikov.subMulActionIncl V).comp (subMulActionInclOfLE h) =
+      Volovikov.subMulActionIncl A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba9daff6c290ed1e">
+<h3><a href="#d-ba9daff6c290ed1e">TopComb.inclOfLE_comp_inclOfLE</a></h3>
+<pre class="source" tabindex="0"><code>theorem inclOfLE_comp_inclOfLE {A V W : SubMulAction G X} (h : A ≤ V) (h&#39; : V ≤ W) :
+    (subMulActionInclOfLE h&#39;).comp (subMulActionInclOfLE h) = subMulActionInclOfLE (h.trans h&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L421">Source · L421 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08ac5ff5d751e42d">
+<h3><a href="#d-08ac5ff5d751e42d">TopComb.borel_restrict_range_eq_zero</a></h3>
+<p>A class of <code>X_G</code> whose pullback to <code>V_G</code>, <code>V</code> open and invariant, vanishes restricts to zero on the open set <code>V_G ⊆ X_G</code>.</p><pre class="source" tabindex="0"><code>theorem borel_restrict_range_eq_zero {V : SubMulAction G X} (hV : IsOpen (V : Set X)) {n : ℕ}
+    (x : borelCohomology G X (ModuleCat.of k k) k M n)
+    (hx : borelCohomologyMap (Volovikov.subMulActionIncl V) n x = 0) :
+    TopCat.singularCohomologyMap (TopCat.ofHom (ContinuousMap.subtypeVal
+      (range (borelMap (Volovikov.subMulActionIncl V))))) n x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cdf535c008a96ddf">
+<h3><a href="#d-cdf535c008a96ddf">TopComb.borelLocalization_of_openCover</a></h3>
+<p>A neighborhood form of localization. For each neighborhood of the taut subset it suffices to kill a denominator on an open set covering the rest of the space. In particular, no single denominator for the entire complement is required.</p><pre class="source" tabindex="0"><code>theorem borelLocalization_of_openCover {S : Set (BorelClass G k)} {A : SubMulAction G X}
+    (htaut : IsBorelTaut M A)
+    (hcover : ∀ V : SubMulAction G X, A ≤ V → IsOpen (V : Set X) →
+      ∃ U : SubMulAction G X, IsOpen (U : Set X) ∧ (∀ x, x ∈ V ∨ x ∈ U) ∧
+        ∃ s ∈ S, s.VanishesOn U) :
+    IsBorelLocalIso M S (Volovikov.subMulActionIncl A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L438">Source · L438 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/ElementaryLocalization.lean#L814">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1b39a3957fbc2021">
+<h3><a href="#d-1b39a3957fbc2021">TopComb.borelLocalization</a></h3>
+<p>The localization theorem, tom Dieck, III.(3.6): let <code>S</code> be multiplicative, <code>A ⊆ X</code> a closed invariant subset which is taut with respect to <code>H*_G(-; M)</code>, and <code>X ∖ A</code> of finite <code>S</code>-type. Then the inclusion <code>A → X</code> induces an isomorphism <code>S⁻¹H*_G(X; M) ≅ S⁻¹H*_G(A; M)</code>.</p><pre class="source" tabindex="0"><code>theorem borelLocalization {S : Set (BorelClass G k)} (hS : IsMultiplicative S)
+    {A : SubMulAction G X} (hA : IsClosed (A : Set X)) (htaut : IsBorelTaut M A)
+    (hXA : IsFiniteSType k S (subMulActionCompl A)) :
+    IsBorelLocalIso M S (Volovikov.subMulActionIncl A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Cohomology/BorelLocalization.lean#L496">Source · L496 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BorelLocalization.lean#L132">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.MayerVietoris.Basic</span><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.Cup.Relative</span><a class="ref" href="../../modules/TopComb.Cohomology.LerayHirschCover/">TopComb.Cohomology.LerayHirschCover</a><a class="ref" href="../../modules/TopComb.Volovikov.Borel/">TopComb.Volovikov.Borel</a></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.BorelCofibration/">TopComb.Cohomology.BorelCofibration</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelLocalizationCyclic/">TopComb.Cohomology.BorelLocalizationCyclic</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelNumerable/">TopComb.Cohomology.BorelNumerable</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelOrbitSlice/">TopComb.Cohomology.BorelOrbitSlice</a><a class="ref" href="../../modules/TopComb.Cohomology.PairLocalization/">TopComb.Cohomology.PairLocalization</a><a class="ref" href="../../modules/TomDieck.ChapterIII.Section3/">TomDieck.ChapterIII.Section3</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

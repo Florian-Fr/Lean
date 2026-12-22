@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.ConeComposition · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.ConeComposition of the formalization of Convex neural codes (arXiv:1803.11516). Postcomposition by the cone reductions. A machine computing a reduction to the list of faces can feed its result directly to the machine of the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.ConeComposition/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.ConeComposition">
+<meta property="og:description" content="Lean module NeuralCodes.ConeComposition of the formalization of Convex neural codes (arXiv:1803.11516). Postcomposition by the cone reductions. A machine computing a reduction to the list of faces can feed its result directly to the machine of the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.ConeComposition/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.ConeComposition">
+<meta name="twitter:description" content="Lean module NeuralCodes.ConeComposition of the formalization of Convex neural codes (arXiv:1803.11516). Postcomposition by the cone reductions. A machine computing a reduction to the list of faces can feed its result directly to the machine of the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ConeComposition</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Postcomposition by the cone reductions</h1>
+
+<p>A machine computing a reduction to the list of faces can feed its result directly to the machine of the cone reductions in Theorems 4.3 and 5.18. Its output stack serves as the input and output stack of the cone machine. The latter has two auxiliary stacks of its own. The polynomial time bound uses the maximum number of pushes in one instruction of the first machine, which bounds the growth of the output stack in one step.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.ConeComposition</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-20c6de56e3afb735">
+<h3><a href="#d-20c6de56e3afb735">NeuralCodes.ConeComposition.Phase</a></h3>
+<p>How one phase of a composite machine uses the stacks and registers.</p><pre class="source" tabindex="0"><code>structure Phase (A : FinTM2) {K : Type} (Γ : K → Type) (Λ σ : Type) where
+  slot : A.K → K
+  inj : Function.Injective slot
+  alphabet : ∀ k, A.Γ k ≃ Γ (slot k)
+  label : A.Λ → Λ
+  stop : Option Λ
+  store : A.σ → σ
+  read : σ → A.σ
+  read_store : ∀ x, read (store x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccef5c9161303ce2">
+<h3><a href="#d-ccef5c9161303ce2">NeuralCodes.ConeComposition.Phase.translate</a></h3>
+<p>Translate a statement by replacing each access to a stack or register, and substituting a jump for <code>halt</code> if the next phase has an entry label.</p><pre class="source" tabindex="0"><code>def translate : A.Stmt → Stmt Γ Λ σ
+  | push k f q =&gt; push (P.slot k) (fun v =&gt; P.alphabet k (f (P.read v))) (translate q)
+  | peek k f q =&gt; peek (P.slot k) (fun v x =&gt;
+      P.store (f (P.read v) (x.map (P.alphabet k).symm))) (translate q)
+  | pop k f q =&gt; pop (P.slot k) (fun v x =&gt;
+      P.store (f (P.read v) (x.map (P.alphabet k).symm))) (translate q)
+  | load f q =&gt; load (fun v =&gt; P.store (f (P.read v))) (translate q)
+  | branch f p q =&gt; branch (fun v =&gt; f (P.read v)) (translate p) (translate q)
+  | goto f =&gt; goto (fun v =&gt; P.label (f (P.read v)))
+  | halt =&gt; match P.stop with | none =&gt; halt | some l =&gt; goto (fun _ =&gt; l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a27b8e150ed604a4">
+<h3><a href="#d-a27b8e150ed604a4">NeuralCodes.ConeComposition.Phase.liftStacks</a></h3>
+<pre class="source" tabindex="0"><code>def liftStacks (S : ∀ k, List (A.Γ k)) (j : K) : List (Γ j) := by
+  classical
+  exact if h : ∃ k, P.slot k = j then h.choose_spec ▸ (S h.choose).map (P.alphabet h.choose)
+    else []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4d06cfda107ca0d">
+<h3><a href="#d-c4d06cfda107ca0d">NeuralCodes.ConeComposition.Phase.at_slot</a></h3>
+<pre class="source" tabindex="0"><code>theorem at_slot (S : ∀ k, List (A.Γ k)) (k : A.K) :
+    P.liftStacks S (P.slot k) = (S k).map (P.alphabet k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-548b05fb50f776b5">
+<h3><a href="#d-548b05fb50f776b5">NeuralCodes.ConeComposition.Phase.outside</a></h3>
+<pre class="source" tabindex="0"><code>theorem outside (S : ∀ k, List (A.Γ k)) {j : K} (h : ¬∃ k, P.slot k = j) :
+    P.liftStacks S j = []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f187f1077dcd1a2a">
+<h3><a href="#d-f187f1077dcd1a2a">NeuralCodes.ConeComposition.Phase.liftCfg</a></h3>
+<pre class="source" tabindex="0"><code>def liftCfg (c : A.Cfg) : Cfg Γ Λ σ where
+  l := match c.l with
+    | none =&gt; P.stop
+    | some l =&gt; some (P.label l)
+  var := P.store c.var
+  stk := P.liftStacks c.stk</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58fb80358657d68b">
+<h3><a href="#d-58fb80358657d68b">NeuralCodes.ConeComposition.Phase.stacks_update</a></h3>
+<pre class="source" tabindex="0"><code>theorem stacks_update (S : ∀ k, List (A.Γ k)) (k : A.K) (w : List (A.Γ k)) :
+    P.liftStacks (Function.update S k w) =
+      Function.update (P.liftStacks S) (P.slot k) (w.map (P.alphabet k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-392db5934aac7d3a">
+<h3><a href="#d-392db5934aac7d3a">NeuralCodes.ConeComposition.Phase.stepAux_translate</a></h3>
+<pre class="source" tabindex="0"><code>theorem stepAux_translate (q : A.Stmt) (v : A.σ) (S : ∀ k, List (A.Γ k)) :
+    stepAux (P.translate q) (P.store v) (P.liftStacks S) = P.liftCfg (stepAux q v S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79a546beb071e284">
+<h3><a href="#d-79a546beb071e284">NeuralCodes.ConeComposition.Phase.run</a></h3>
+<pre class="source" tabindex="0"><code>theorem run (M : Λ → Stmt Γ Λ σ) (hm : ∀ l, M (P.label l) = P.translate (A.m l))
+    (n : ℕ) (c d : A.Cfg) (h : (flip bind A.step)^[n] (some c) = some d) :
+    (flip bind (step M))^[n] (some (P.liftCfg c)) = some (P.liftCfg d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0564d56dfdc71f45">
+<h3><a href="#d-0564d56dfdc71f45">NeuralCodes.ConeComposition.pushes</a></h3>
+<pre class="source" tabindex="0"><code>def pushes {K : Type} {Γ : K → Type} {Λ σ : Type} : Stmt Γ Λ σ → ℕ
+  | push _ _ q =&gt; pushes q + 1
+  | peek _ _ q | pop _ _ q | load _ q =&gt; pushes q
+  | branch _ p q =&gt; max (pushes p) (pushes q)
+  | goto _ | halt =&gt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b9c14d05462cae4">
+<h3><a href="#d-2b9c14d05462cae4">NeuralCodes.ConeComposition.capacity</a></h3>
+<p>An upper bound for the growth of any one stack during one step.</p><pre class="source" tabindex="0"><code>def capacity (A : FinTM2) : ℕ :=
+  letI := A.ΛFin
+  Finset.univ.sup fun l =&gt; pushes (A.m l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5aadca6b492808c">
+<h3><a href="#d-e5aadca6b492808c">NeuralCodes.ConeComposition.output_bound</a></h3>
+<pre class="source" tabindex="0"><code>theorem output_bound (n : ℕ) (x : List (A.Γ A.k₀)) (y : List (A.Γ A.k₁))
+    (h : (flip bind A.step)^[n] (some (initList A x)) = some (haltList A y)) :
+    y.length ≤ x.length + capacity A * n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e86827b2692b3a24">
+<h3><a href="#d-e86827b2692b3a24">NeuralCodes.ConeComposition.Reg</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Reg := A.σ × Option (Option Bool)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6cf53d0d3018c84">
+<h3><a href="#d-e6cf53d0d3018c84">NeuralCodes.ConeComposition.Label</a></h3>
+<pre class="source" tabindex="0"><code>abbrev Label := A.Λ ⊕ Option Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b37be082ec364583">
+<h3><a href="#d-b37be082ec364583">NeuralCodes.ConeComposition.Alphabet</a></h3>
+<pre class="source" tabindex="0"><code>def Alphabet : A.K ⊕ Bool → Type
+  | .inl k =&gt; A.Γ k
+  | .inr _ =&gt; Option Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e99ec17cfa0a48e8">
+<h3><a href="#d-e99ec17cfa0a48e8">NeuralCodes.ConeComposition.initial</a></h3>
+<pre class="source" tabindex="0"><code>def initial : Phase A (Alphabet A) (Label A) (Reg A) where
+  slot := Sum.inl
+  inj := Sum.inl_injective
+  alphabet _ := Equiv.refl _
+  label := Sum.inl
+  stop := some (.inr none)
+  store x := (x, none)
+  read := Prod.fst
+  read_store _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77aae346de3b73ff">
+<h3><a href="#d-77aae346de3b73ff">NeuralCodes.ConeComposition.coneSlot</a></h3>
+<pre class="source" tabindex="0"><code>def coneSlot : Option Bool → A.K ⊕ Bool
+  | none =&gt; .inl A.k₁
+  | some b =&gt; .inr b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be5caf61369183a9">
+<h3><a href="#d-be5caf61369183a9">NeuralCodes.ConeComposition.finalPhase</a></h3>
+<pre class="source" tabindex="0"><code>def finalPhase : Phase coneMachine (Alphabet A) (Label A) (Reg A) where
+  slot := coneSlot A
+  inj := by
+    rintro (_ | b) (_ | c) h &lt;;&gt; simp_all [coneSlot] &lt;;&gt; rfl
+  alphabet
+    | none =&gt; e.symm
+    | some _ =&gt; Equiv.refl _
+  label := Sum.inr
+  stop := none
+  store x := (A.initialState, x)
+  read := Prod.snd
+  read_store _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67ead398184a532f">
+<h3><a href="#d-67ead398184a532f">NeuralCodes.ConeComposition.compositeProgram</a></h3>
+<pre class="source" tabindex="0"><code>def compositeProgram : Label A → Stmt (Alphabet A) (Label A) (Reg A)
+  | .inl l =&gt; (initial A).translate (A.m l)
+  | .inr l =&gt; (finalPhase A e).translate (coneMachine.m l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8a1c529be609e2a">
+<h3><a href="#d-d8a1c529be609e2a">NeuralCodes.ConeComposition.composite</a></h3>
+<pre class="source" tabindex="0"><code>def composite : FinTM2 :=
+  letI := A.kFin
+  letI := A.ΛFin
+  letI := A.σFin
+  { K := A.K ⊕ Bool
+    k₀ := .inl A.k₀
+    k₁ := .inl A.k₁
+    Γ := Alphabet A
+    Λ := Label A
+    main := .inl A.main
+    σ := Reg A
+    initialState := (A.initialState, none)
+    Γk₀Fin := A.Γk₀Fin
+    m := compositeProgram A e }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0ff460fcad8fa80">
+<h3><a href="#d-b0ff460fcad8fa80">NeuralCodes.ConeComposition.single</a></h3>
+<pre class="source" tabindex="0"><code>def single {K : Type} [DecidableEq K] (Γ : K → Type) (k : K) (w : List (Γ k))
+    (j : K) : List (Γ j) :=
+  if h : j = k then by rw [h]; exact w else []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83434dee0c21bb8d">
+<h3><a href="#d-83434dee0c21bb8d">NeuralCodes.ConeComposition.lift_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem lift_single {B : FinTM2} {K : Type} [DecidableEq K] {Γ : K → Type}
+    {Λ σ : Type} (P : Phase B Γ Λ σ) (k : B.K) (w : List (B.Γ k)) :
+    P.liftStacks (single B.Γ k w) = single Γ (P.slot k) (w.map (P.alphabet k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9883aa746634c009">
+<h3><a href="#d-9883aa746634c009">NeuralCodes.ConeComposition.run_composite</a></h3>
+<pre class="source" tabindex="0"><code>theorem run_composite (x : List (A.Γ A.k₀)) (w : List (Option Bool)) (n : ℕ)
+    (h : (flip bind A.step)^[n] (some (initList A x)) =
+      some (haltList A (w.map e.invFun))) :
+    (flip bind (composite A e).step)^[3 * w.length + 3 + n]
+      (some (initList (composite A e) x)) =
+      some (haltList (composite A e) ((coneTape w).map e.invFun))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L337">Source · L337 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49d394a1b0436631">
+<h3><a href="#d-49d394a1b0436631">NeuralCodes.ConeComposition.timeBound</a></h3>
+<p>The time bound as a function of the time polynomial of the first phase.</p><pre class="source" tabindex="0"><code>def timeBound (p : Polynomial ℕ) : Polynomial ℕ :=
+  Polynomial.C 3 * (Polynomial.X + Polynomial.C (capacity A) * p) + Polynomial.C 3 + p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L350">Source · L350 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-441ab116af418010">
+<h3><a href="#d-441ab116af418010">NeuralCodes.ConeComposition.execute</a></h3>
+<pre class="source" tabindex="0"><code>def execute (x : List (A.Γ A.k₀)) (w : List (Option Bool)) (p : Polynomial ℕ)
+    (h : TM2OutputsInTime A x (some (w.map e.invFun)) (p.eval x.length)) :
+    TM2OutputsInTime (composite A e) x (some ((coneTape w).map e.invFun))
+      ((timeBound A p).eval x.length) where
+  steps := 3 * w.length + 3 + h.steps
+  evals_in_steps := run_composite A e x w h.steps h.evals_in_steps
+  steps_le_m := by
+    have hw := output_bound h.steps x (w.map e.invFun) h.evals_in_steps
+    rw [List.length_map] at hw
+    have hs := h.steps_le_m
+    have hle := Nat.mul_le_mul_left (capacity A) hs
+    simp only [timeBound, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_X,
+      Polynomial.eval_C]
+    omega</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da5b62b7116c61b0">
+<h3><a href="#d-da5b62b7116c61b0">NeuralCodes.postCone</a></h3>
+<p>Postcomposing a polynomial time algorithm with the cone tape transformation of Theorems 4.3 and 5.18 of arXiv:1803.11516 takes polynomial time.</p><pre class="source" tabindex="0"><code>noncomputable def postCone (M : TM2ComputableInPolyTime ea id f) :
+    TM2ComputableInPolyTime ea id (fun x =&gt; coneTape (f x)) where
+  tm := composite M.tm M.outputAlphabet
+  inputAlphabet := M.inputAlphabet
+  outputAlphabet := M.outputAlphabet
+  time := timeBound M.tm M.time
+  outputsFun x := by
+    have h := M.outputsFun x
+    have hs : ((ea x).map M.inputAlphabet.invFun).length = (ea x).length :=
+      List.length_map _
+    have t := execute M.tm M.outputAlphabet ((ea x).map M.inputAlphabet.invFun) (f x) M.time
+    rw [hs] at t
+    exact t h</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-da5b62b7116c61b0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L378">Source · L378 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1576">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-17ea13016beac1ab">
+<h3><a href="#d-17ea13016beac1ab">NeuralCodes.postCone_finite</a></h3>
+<p>Postcomposition in the cone reductions preserves finiteness of every stack alphabet.</p><pre class="source" tabindex="0"><code>theorem postCone_finite (M : TM2ComputableInPolyTime ea id f)
+    (h : ∀ k, Finite (M.tm.Γ k)) : ∀ k, Finite ((postCone M).tm.Γ k)</code></pre>
+<div class="actions">
+<a href="../../results/1803.11516/d-17ea13016beac1ab/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/ConeComposition.lean#L393">Source · L393 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/Audit.lean#L1583">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.ConeMachine/">NeuralCodes.ConeMachine</a><span class="ref muted">Mathlib.Data.Fintype.Sum</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.InputBridge/">NeuralCodes.InputBridge</a><a class="ref" href="../../modules/NeuralCodes.PolynomialReduction/">NeuralCodes.PolynomialReduction</a><a class="ref" href="../../modules/NeuralCodes.TM2Composition/">NeuralCodes.TM2Composition</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

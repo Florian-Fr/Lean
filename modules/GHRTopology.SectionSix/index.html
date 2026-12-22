@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GHRTopology.SectionSix · TopComb</title>
+<meta name="description" content="Lean module GHRTopology.SectionSix of the formalization of GHR mass partitions (arXiv:1502.02975). Section 6. Equivariant maps from cohomological dimension. In Theorem 6.3 the obstruction on the boundary of a simplex takes values in a homotopy group …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/GHRTopology.SectionSix/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GHRTopology.SectionSix">
+<meta property="og:description" content="Lean module GHRTopology.SectionSix of the formalization of GHR mass partitions (arXiv:1502.02975). Section 6. Equivariant maps from cohomological dimension. In Theorem 6.3 the obstruction on the boundary of a simplex takes values in a homotopy group …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/GHRTopology.SectionSix/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="GHRTopology.SectionSix">
+<meta name="twitter:description" content="Lean module GHRTopology.SectionSix of the formalization of GHR mass partitions (arXiv:1502.02975). Section 6. Equivariant maps from cohomological dimension. In Theorem 6.3 the obstruction on the boundary of a simplex takes values in a homotopy group …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/GHRTopology/">GHRTopology</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SectionSix</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1502.02975 &nbsp; / &nbsp; Module</span>
+<h1>Section 6. Equivariant maps from cohomological dimension</h1>
+
+<p>In Theorem 6.3 the obstruction on the boundary of a simplex takes values in a homotopy group of the sphere. Positive determinants imply that the action on these groups is trivial. Lemma 6.4 and the change of coefficients give the vanishing of the obstruction groups in every degree at least <code>dim W</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import GHRTopology.SectionSix</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/GHRTopology/SectionSix.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8d9941166190dcf5">
+<h3><a href="#d-8d9941166190dcf5">GHRTopology.theorem_6_3_general</a></h3>
+<p>Theorem 6.3 of arXiv:1502.02975. Let a finite group <code>G</code> act freely and regularly on a finite simplicial complex <code>X = |K|</code>, and orthogonally on <code>W</code>. Suppose <code>2 ≤ cohdim X &lt; dim W</code>. When <code>dim X ≥ dim W</code>, suppose every element acts with positive determinant on <code>W</code>, so it acts trivially on the homotopy groups of <code>S(W)</code>. Then there is a <code>G</code>-equivariant map <code>X → S(W)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_3_general {G : Type*} [Group G] [Fintype G] {ι : Type} [LinearOrder ι] [Fintype ι]
+    [MulAction G ι] (K : AbstractSimplicialComplex ι) [IsRegularAction K G]
+    (hfree : ∀ (g : G) (v : ι), g • v = v → g = 1)
+    {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
+    (ρ : G →* (W ≃ₗᵢ[ℝ] W))
+    (hi : (∃ i, 2 ≤ i ∧ Nontrivial (cohomInt K i)) ∧
+      ∀ i, Module.finrank ℝ W ≤ i → Subsingleton (cohomInt K i))
+    (hii : (∃ s ∈ K, Module.finrank ℝ W + 1 ≤ s.card) →
+      ∀ g, 0 &lt; LinearMap.det ((ρ g).toLinearEquiv : W →ₗ[ℝ] W)) :
+    ∃ f : (ι → ℝ) → W, ContinuousOn f (Realization (TopObstruction.faceSet K)) ∧
+      Set.MapsTo f (Realization (TopObstruction.faceSet K)) (Metric.sphere 0 1) ∧
+      ∀ (g : G), ∀ p ∈ Realization (TopObstruction.faceSet K),
+        f (AKS.pAct g p) = ρ g (f p)</code></pre>
+<div class="actions">
+<a href="../../results/1502.02975/d-8d9941166190dcf5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/GHRTopology/SectionSix.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/Audit.lean#L313">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-03764b5a415d5c58">
+<h3><a href="#d-03764b5a415d5c58">GHRTopology.claim_cohdim</a></h3>
+<p>Claim in Section 6 of arXiv:1502.02975. For <code>d ≥ k ≥ 3</code>, the greatest degree of nonzero integral singular cohomology of <code>Z_{d,k}</code> is <code>(d − 1)k + 1</code>.</p><pre class="source" tabindex="0"><code>theorem claim_cohdim {d k : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k) :
+    IsGreatest {i : ℕ | Nontrivial ((TopCat.of (MassPartition.freeOpens d k)).singularCohomology
+      (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ (ModuleCat.of ℤ ℤ) i)} ((d - 1) * k + 1)</code></pre>
+<div class="actions">
+<a href="../../results/1502.02975/d-03764b5a415d5c58/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/GHRTopology/SectionSix.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/Audit.lean#L318">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-75ceafe1bbb04ef6">
+<h3><a href="#d-75ceafe1bbb04ef6">GHRTopology.theorem_6_1</a></h3>
+<p>Theorem 6.1 of arXiv:1502.02975. Let <code>d ≥ k ≥ 3</code> and <code>(2^k − 1) j + 2 ≥ max {dk, dk + 4 − k}</code>. Then there is a <code>W_k</code>-equivariant map <code>Z_{d,k} → S(U_k^{⊕j})</code> continuous on <code>Z_{d,k}</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_6_1 {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k)
+    (hj : max (d * k) (d * k + 4 - k) ≤ (2 ^ k - 1) * j + 2) :
+    ∃ f : (Fin k → TopComb.Examples.Sphere d) → TopComb.SphereDegree.testSpace j k,
+      ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+      ∀ g, ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+        f (TopComb.MassPartition.wkAct g x) = TopComb.MassPartition.wkTest j k g (f x)</code></pre>
+<div class="actions">
+<a href="../../results/1502.02975/d-75ceafe1bbb04ef6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/GHRTopology/SectionSix.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1502.02975/Audit.lean#L326">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1502.02975/">Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1502.02975/">Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/GHRTopology.EquivariantMaps/">GHRTopology.EquivariantMaps</a><a class="ref" href="../../modules/TopComb.MassPartition.FreeCohomology/">TopComb.MassPartition.FreeCohomology</a><a class="ref" href="../../modules/TopComb.MassPartition.FreeMapsHigher/">TopComb.MassPartition.FreeMapsHigher</a><a class="ref" href="../../modules/TopComb.MassPartition.FreeNonvanishing/">TopComb.MassPartition.FreeNonvanishing</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Digits · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.Digits of the formalization of Convex neural codes (arXiv:1803.11516). Polynomial ranges represented by cursors. The first digit has a fixed finite range.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.Digits/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.Digits">
+<meta property="og:description" content="Lean module NeuralCodes.Digits of the formalization of Convex neural codes (arXiv:1803.11516). Polynomial ranges represented by cursors. The first digit has a fixed finite range.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.Digits/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.Digits">
+<meta name="twitter:description" content="Lean module NeuralCodes.Digits of the formalization of Convex neural codes (arXiv:1803.11516). Polynomial ranges represented by cursors. The first digit has a fixed finite range.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Digits</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>Polynomial ranges represented by cursors</h1>
+
+<p>The first digit has a fixed finite range. Every subsequent digit is a cursor into the word, with the empty suffix included. This gives a polynomial number of indices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Digits</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Digits.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5c77150f4349e156">
+<h3><a href="#d-5c77150f4349e156">NeuralCodes.Cook.span</a></h3>
+<p>The number of indices with <code>d</code> cursor digits and <code>c</code> possible leading digits.</p><pre class="source" tabindex="0"><code>def span (c d : ℕ) (w : List Bool) : ℕ := c * (w.length + 1) ^ d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Digits.lean#L21">Source · L21 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a012c17a41b97154">
+<h3><a href="#d-a012c17a41b97154">NeuralCodes.Cook.Index</a></h3>
+<p>An index expressed by a leading constant followed by cursor positions.</p><pre class="source" tabindex="0"><code>def Index (C : Ctx X) (c : ℕ) : ℕ → (X → ℕ) → Prop
+  | 0, i =&gt; ∃ a : ℕ, a &lt; c ∧ ∀ x, i x = a
+  | d + 1, i =&gt; ∃ (u : X → ℕ) (v : (x : X) → Pos (C.word x)),
+    Index C c d u ∧ At C v ∧ ∀ x, i x = u x * ((C.word x).length + 1) + (v x).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Digits.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e639de8e2369904">
+<h3><a href="#d-7e639de8e2369904">NeuralCodes.Cook.Ext</a></h3>
+<p>A projection to an enclosing context with all its cursors preserved.</p><pre class="source" tabindex="0"><code>structure Ext (C : Ctx X) (D : Ctx Y) (ρ : Y → X) : Prop where
+  word : ∀ y, D.word y = C.word (ρ y)
+  le : C.used ≤ D.used
+  track : ∀ i, i &lt; C.used → ∀ y, D.track i y = C.track i (ρ y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Digits.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/NeuralCodes.CursorAtoms/">NeuralCodes.CursorAtoms</a><a class="ref" href="../../modules/NeuralCodes.CursorLogic/">NeuralCodes.CursorLogic</a><a class="ref" href="../../modules/NeuralCodes.CursorLoop/">NeuralCodes.CursorLoop</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Column/">NeuralCodes.Column</a><a class="ref" href="../../modules/NeuralCodes.DigitLoop/">NeuralCodes.DigitLoop</a><a class="ref" href="../../modules/NeuralCodes.DigitTests/">NeuralCodes.DigitTests</a><a class="ref" href="../../modules/NeuralCodes.ExistsTest/">NeuralCodes.ExistsTest</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

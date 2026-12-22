@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NeuralCodes.Network · TopComb</title>
+<meta name="description" content="Lean module NeuralCodes.Network of the formalization of Convex neural codes (arXiv:1803.11516). The public graph of a three-literal formula. A variable has two possible signals.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/NeuralCodes.Network/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="NeuralCodes.Network">
+<meta property="og:description" content="Lean module NeuralCodes.Network of the formalization of Convex neural codes (arXiv:1803.11516). The public graph of a three-literal formula. A variable has two possible signals.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/NeuralCodes.Network/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="NeuralCodes.Network">
+<meta name="twitter:description" content="Lean module NeuralCodes.Network of the formalization of Convex neural codes (arXiv:1803.11516). The public graph of a three-literal formula. A variable has two possible signals.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/NeuralCodes/">NeuralCodes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Network</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1803.11516 &nbsp; / &nbsp; Module</span>
+<h1>The public graph of a three-literal formula</h1>
+
+<p>A variable has two possible signals. Two binary disjunctions evaluate a clause. One further gate waits for every clause. Interior vertices are indexed separately for each gate.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import NeuralCodes.Network</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-7c9d762cef5cb898">
+<h3><a href="#d-7c9d762cef5cb898">NeuralCodes.SAT.Formula</a></h3>
+<p>A three-literal formula. The sign of a literal is the value making it true.</p><pre class="source" tabindex="0"><code>abbrev Formula (m n : ℕ) := Fin n → Fin 3 → Fin m × Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca34b8d8d8716492">
+<h3><a href="#d-ca34b8d8d8716492">NeuralCodes.SAT.Satisfiable</a></h3>
+<p>Truth of a formula under some assignment.</p><pre class="source" tabindex="0"><code>def Satisfiable (φ : Formula m n) : Prop :=
+  ∃ x : Fin m → Bool, ∀ j, ∃ k, x (φ j k).1 = (φ j k).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb9205c0fcd6e840">
+<h3><a href="#d-cb9205c0fcd6e840">NeuralCodes.SAT.Gate</a></h3>
+<p>The two gates of a clause are indexed by true (first) and false (second).</p><pre class="source" tabindex="0"><code>inductive Gate (m n : ℕ)
+  | lit (i : Fin m) (b : Bool)
+  | orGate (j : Fin n) (first : Bool)
+  | finish
+  deriving DecidableEq, Fintype</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cebda23b7d291bde">
+<h3><a href="#d-cebda23b7d291bde">NeuralCodes.SAT.Vertex</a></h3>
+<p>The endpoints shared by the components, and private vertices of the disks.</p><pre class="source" tabindex="0"><code>inductive Vertex (m n : ℕ)
+  | pole (b : Bool)
+  | foot (i : Fin m) (b : Bool)
+  | tip (i : Fin m) (b : Bool)
+  | aux (i : Fin m) (b : Bool)
+  | node (j : Fin n) (first : Bool)
+  | last
+  | inside (g : Gate m n) (k : ℕ)
+  deriving DecidableEq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf9b64c462694e8b">
+<h3><a href="#d-bf9b64c462694e8b">NeuralCodes.SAT.Wire</a></h3>
+<p>Names for the edges of the public graph.</p><pre class="source" tabindex="0"><code>inductive Wire (m n : ℕ)
+  | axis
+  | leg (i : Fin m) (b : Bool)
+  | base (i : Fin m)
+  | sig (i : Fin m) (b : Bool)
+  | path (i : Fin m) (b : Bool)
+  | stem (i : Fin m) (b : Bool)
+  | input (j : Fin n) (first b : Bool)
+  | stop
+  | tail
+  deriving DecidableEq, Fintype</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d64c2e1158118c5a">
+<h3><a href="#d-d64c2e1158118c5a">NeuralCodes.SAT.edge</a></h3>
+<p>The two endpoints of a wire.</p><pre class="source" tabindex="0"><code>def edge : Wire m n → Finset (Vertex m n)
+  | .axis =&gt; {pole true, pole false}
+  | .leg i b =&gt; {pole b, foot i b}
+  | .base i =&gt; {foot i true, foot i false}
+  | .sig i b =&gt; {pole b, tip i b}
+  | .path i b =&gt; {pole b, aux i b}
+  | .stem i b =&gt; {aux i b, tip i b}
+  | .input j f b =&gt; {pole b, node j f}
+  | .stop =&gt; {pole true, last}
+  | .tail =&gt; {pole false, last}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1803.11516/NeuralCodes/Network.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1803.11516/">Neural codes, decidability, and a new local obstruction to convexity</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Collapse.Sequence</span><span class="ref muted">Mathlib.Data.Fintype.Sum</span><span class="ref muted">Mathlib.Tactic.DeriveFintype</span></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/NeuralCodes.Column/">NeuralCodes.Column</a><a class="ref" href="../../modules/NeuralCodes.Label/">NeuralCodes.Label</a><a class="ref" href="../../modules/NeuralCodes.SwitchMap/">NeuralCodes.SwitchMap</a><a class="ref" href="../../modules/NeuralCodes.Triples/">NeuralCodes.Triples</a><a class="ref" href="../../modules/NeuralCodes.UnaryBlocks/">NeuralCodes.UnaryBlocks</a><a class="ref" href="../../modules/NeuralCodes.Wires/">NeuralCodes.Wires</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

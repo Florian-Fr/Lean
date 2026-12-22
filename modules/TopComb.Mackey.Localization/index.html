@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.Localization · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.Localization of TopComb. Burnside scalars and localization of Mackey functors. For a finite group and a Mackey functor on finite G-sets, pull back the Burnside ring of the point to act on every value.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.Localization/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.Localization">
+<meta property="og:description" content="Lean module TopComb.Mackey.Localization of TopComb. Burnside scalars and localization of Mackey functors. For a finite group and a Mackey functor on finite G-sets, pull back the Burnside ring of the point to act on every value.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.Localization/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.Localization">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.Localization of TopComb. Burnside scalars and localization of Mackey functors. For a finite group and a Mackey functor on finite G-sets, pull back the Burnside ring of the point to act on every value.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Localization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Burnside scalars and localization of Mackey functors</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a finite group and a Mackey functor on finite G-sets, pull back the Burnside ring of the point to act on every value. We verify the restriction and transfer identities of tom Dieck, *Transformation Groups*, IV (10.1), (10.2), (10.5). In particular they hold after localization at the integers prime to p.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.Localization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-abc147fb34cb8291">
+<h3><a href="#d-abc147fb34cb8291">TopComb.MackeyFunctor.point</a></h3>
+<p>The point in the category of finite G-sets.</p><pre class="source" tabindex="0"><code>abbrev point (G : Type u) [Group G] [Finite G] := ⊤_ (Action FintypeCat.{u} G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1617789eda11bb59">
+<h3><a href="#d-1617789eda11bb59">TopComb.MackeyFunctor.scalarsAt</a></h3>
+<p>The ring of the point acts through its pullback to the base.</p><pre class="source" tabindex="0"><code>def scalarsAt (S : Action FintypeCat.{u} G) : BurnsideRing G →+* BurnsideOver G S.V := by
+  letI := uniqueOfIsTerminal (terminalIsTerminal : IsTerminal (point G))
+  let φ := toHom (terminal.from S)
+  exact
+    { (BurnsideOver.pull φ).comp (pointEquiv (G := G) (point G).V).symm.toAddMonoidHom with
+      map_one&#39; := by
+        change BurnsideOver.pull φ ((pointEquiv (G := G) (point G).V).symm 1) = 1
+        rw [map_one, pull_one]
+      map_mul&#39; := fun a b =&gt; by
+        change BurnsideOver.pull φ ((pointEquiv (G := G) (point G).V).symm (a * b)) = _
+        rw [map_mul, pull_mul]
+        rfl }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-835a52b0dd2036ff">
+<h3><a href="#d-835a52b0dd2036ff">TopComb.MackeyFunctor.pull_scalarsAt</a></h3>
+<pre class="source" tabindex="0"><code>lemma pull_scalarsAt (f : S ⟶ T) (a : BurnsideRing G) :
+    BurnsideOver.pull (toHom f) (scalarsAt T a) = scalarsAt S a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b81f77a7c5b16c75">
+<h3><a href="#d-b81f77a7c5b16c75">TopComb.MackeyFunctor.scalarsAt_point_classOf</a></h3>
+<pre class="source" tabindex="0"><code>lemma scalarsAt_point_classOf (T : Action FintypeCat.{u} G) :
+    scalarsAt (point G) (classOf T.V) = classOver T.V (toHom (terminal.from T))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f6d71c6eb017689">
+<h3><a href="#d-4f6d71c6eb017689">TopComb.MackeyFunctor.pull_smul</a></h3>
+<p>IV (10.1), the action on the source of a finite G-map is via restriction.</p><pre class="source" tabindex="0"><code>theorem pull_smul (f : S ⟶ T) (a : BurnsideRing G) (x : M.obj T) :
+    M.pull f (a • x) = a • M.pull f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-829b94db7e64e4f7">
+<h3><a href="#d-829b94db7e64e4f7">TopComb.MackeyFunctor.push_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem push_smul (f : S ⟶ T) (a : BurnsideRing G) (x : M.obj S) :
+    M.push f (a • x) = a • M.push f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af4f70af1d090662">
+<h3><a href="#d-af4f70af1d090662">TopComb.MackeyFunctor.scalarsAt_quotObj</a></h3>
+<p>The scalar obtained at G/H corresponds to restriction along the subgroup inclusion.</p><pre class="source" tabindex="0"><code>theorem scalarsAt_quotObj (H : Subgroup G) (a : BurnsideRing G) :
+    scalarsAt (quotObj G H) a = (quotientEquiv H).symm (res H.subtype a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-574b5467af60751d">
+<h3><a href="#d-574b5467af60751d">TopComb.MackeyFunctor.pull_quotObj_smul</a></h3>
+<p>IV (10.1) with the A(H)-action written through the fibre equivalence.</p><pre class="source" tabindex="0"><code>theorem pull_quotObj_smul (H : Subgroup G) (a : BurnsideRing G) (x : M.obj (point G)) :
+    M.pull (terminal.from (quotObj G H)) (a • x) =
+      M.burnsideAct (quotObj G H) ((quotientEquiv H).symm (res H.subtype a))
+        (M.pull (terminal.from (quotObj G H)) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b8693983ae0cec5">
+<h3><a href="#d-7b8693983ae0cec5">TopComb.MackeyFunctor.push_pull_point</a></h3>
+<p>IV (10.2), restriction followed by induction acts by the orbit class.</p><pre class="source" tabindex="0"><code>theorem push_pull_point (T : Action FintypeCat.{u} G) (x : M.obj (point G)) :
+    M.push (terminal.from T) (M.pull (terminal.from T) x) = classOf (G := G) T.V • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-120a59974d686209">
+<h3><a href="#d-120a59974d686209">TopComb.MackeyFunctor.push_pull_fst</a></h3>
+<p>IV (10.5), the analogous formula for the projection of a product with any G-set.</p><pre class="source" tabindex="0"><code>theorem push_pull_fst (T : Action FintypeCat.{u} G) (x : M.obj S) :
+    let f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L55">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c43de42e8985aef1">
+<h3><a href="#d-c43de42e8985aef1">TopComb.MackeyFunctor.pullLinear</a></h3>
+<p>Restriction linear over the Burnside ring of the point.</p><pre class="source" tabindex="0"><code>def pullLinear (f : S ⟶ T) : M.obj T →ₗ[BurnsideRing G] M.obj S :=
+  { M.pull f with map_smul&#39; := M.pull_smul f }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7afc5f648ddcb624">
+<h3><a href="#d-7afc5f648ddcb624">TopComb.MackeyFunctor.pushLinear</a></h3>
+<p>Transfer linear over the Burnside ring of the point.</p><pre class="source" tabindex="0"><code>def pushLinear (f : S ⟶ T) : M.obj S →ₗ[BurnsideRing G] M.obj T :=
+  { M.push f with map_smul&#39; := M.push_smul f }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44e8f6596c741a59">
+<h3><a href="#d-44e8f6596c741a59">TopComb.MackeyFunctor.locValue</a></h3>
+<p>Invert the scalars in D on the value at S.</p><pre class="source" tabindex="0"><code>abbrev locValue (S : Action FintypeCat.{u} G) := LocalizedModule D (M.obj S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26012bacee94ff8f">
+<h3><a href="#d-26012bacee94ff8f">TopComb.MackeyFunctor.locPull</a></h3>
+<p>Restriction after localization.</p><pre class="source" tabindex="0"><code>def locPull (f : S ⟶ T) : M.locValue D T →ₗ[Localization D] M.locValue D S :=
+  LocalizedModule.map D (M.pullLinear f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a414e5454afce9d">
+<h3><a href="#d-9a414e5454afce9d">TopComb.MackeyFunctor.locPush</a></h3>
+<p>Transfer after localization.</p><pre class="source" tabindex="0"><code>def locPush (f : S ⟶ T) : M.locValue D S →ₗ[Localization D] M.locValue D T :=
+  LocalizedModule.map D (M.pushLinear f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67131db750859312">
+<h3><a href="#d-67131db750859312">TopComb.MackeyFunctor.locPush_locPull_point</a></h3>
+<pre class="source" tabindex="0"><code>theorem locPush_locPull_point (T : Action FintypeCat.{u} G) (x : M.locValue D (point G)) :
+    M.locPush D (terminal.from T) (M.locPull D (terminal.from T) x) =
+      algebraMap (BurnsideRing G) (Localization D) (classOf T.V) • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e73ae528fab08c21">
+<h3><a href="#d-e73ae528fab08c21">TopComb.MackeyFunctor.locPush_locPull_fst</a></h3>
+<pre class="source" tabindex="0"><code>theorem locPush_locPull_fst (T : Action FintypeCat.{u} G) (x : M.locValue D S) :
+    let f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-46c4ef2dda9f2067">
+<h3><a href="#d-46c4ef2dda9f2067">TopComb.MackeyFunctor.locMackey</a></h3>
+<pre class="source" tabindex="0"><code>theorem locMackey {U V : Action FintypeCat.{u} G} {F : U ⟶ S} {J : U ⟶ T} {h : S ⟶ V}
+    {f : T ⟶ V} (c : IsPullback F J h f) (x : M.locValue D T) :
+    M.locPush D F (M.locPull D J x) = M.locPull D h (M.locPush D f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L71">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aaa8ff44223869f3">
+<h3><a href="#d-aaa8ff44223869f3">TopComb.MackeyFunctor.left</a></h3>
+<p>The two projections used to define stable elements.</p><pre class="source" tabindex="0"><code>abbrev left (T : Action FintypeCat.{u} G) :=
+  pullback.fst (terminal.from T) (terminal.from T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c6403ca75d7ec09">
+<h3><a href="#d-2c6403ca75d7ec09">TopComb.MackeyFunctor.right</a></h3>
+<pre class="source" tabindex="0"><code>abbrev right (T : Action FintypeCat.{u} G) :=
+  pullback.snd (terminal.from T) (terminal.from T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1685f1599439006">
+<h3><a href="#d-e1685f1599439006">TopComb.MackeyFunctor.stableValues</a></h3>
+<p>Stable elements, the equalizer in degree zero in the augmented complex IV (10.4).</p><pre class="source" tabindex="0"><code>def stableValues (T : Action FintypeCat.{u} G) : Submodule (Localization D) (M.locValue D T) :=
+  LinearMap.ker (M.locPull D (left T) - M.locPull D (right T))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9f16046bf28ec3d">
+<h3><a href="#d-d9f16046bf28ec3d">TopComb.MackeyFunctor.mem_stableValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_stableValues {y : M.locValue D T} :
+    y ∈ M.stableValues D T ↔ M.locPull D (left T) y = M.locPull D (right T) y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bbf09670a6f7aec">
+<h3><a href="#d-2bbf09670a6f7aec">TopComb.MackeyFunctor.locPull_mem_stableValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem locPull_mem_stableValues (T : Action FintypeCat.{u} G) (x : M.locValue D (point G)) :
+    M.locPull D (terminal.from T) x ∈ M.stableValues D T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L204">Source · L204 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L79">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe3d4740481369cb">
+<h3><a href="#d-fe3d4740481369cb">TopComb.MackeyFunctor.locPull_locPush_of_stable</a></h3>
+<p>On stable elements, restriction after transfer is also multiplication by [T].</p><pre class="source" tabindex="0"><code>theorem locPull_locPush_of_stable {y : M.locValue D T} (hy : y ∈ M.stableValues D T) :
+    M.locPull D (terminal.from T) (M.locPush D (terminal.from T) y) =
+      algebraMap (BurnsideRing G) (Localization D) (classOf T.V) • y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0a381b457b0dba1c">
+<h3><a href="#d-0a381b457b0dba1c">TopComb.MackeyFunctor.stableValuesEquiv</a></h3>
+<p>IV (10.7). Inverting [T] identifies the value at the point with the stable elements at T by restriction. In particular take T = G/H and localize at any prime avoiding [G/H].</p><pre class="source" tabindex="0"><code>def stableValuesEquiv (T : Action FintypeCat.{u} G) (hT : classOf (G := G) T.V ∈ D) :
+    M.locValue D (point G) ≃ₗ[Localization D] M.stableValues D T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L95">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-241bbedccf5fad7e">
+<h3><a href="#d-241bbedccf5fad7e">TopComb.MackeyFunctor.stableValuesEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>lemma stableValuesEquiv_apply (T : Action FintypeCat.{u} G) (hT : classOf (G := G) T.V ∈ D)
+    (x : M.locValue D (point G)) :
+    (M.stableValuesEquiv D T hT x : M.locValue D T) = M.locPull D (terminal.from T) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Mackey/Localization.lean#L244">Source · L244 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/MackeyLocalization.lean#L103">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.Hyperelementary/">TopComb.Mackey.Hyperelementary</a><a class="ref" href="../../modules/TopComb.BurnsideRing.BlockIdempotents/">TopComb.BurnsideRing.BlockIdempotents</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Mackey.Amitsur/">TopComb.Mackey.Amitsur</a><a class="ref" href="../../modules/TopComb.Mackey.StableSplitting/">TopComb.Mackey.StableSplitting</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

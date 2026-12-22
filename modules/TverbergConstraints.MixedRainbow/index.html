@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TverbergConstraints.MixedRainbow · TopComb</title>
+<meta name="description" content="Lean module TverbergConstraints.MixedRainbow of the formalization of Tverberg plus constraints (arXiv:1401.0690). Rainbow convex hulls for mixed color classes. Section 4.1 of Vrećica and Živaljević, *Chessboard complexes indomitable*, arXiv:0911.3512.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TverbergConstraints.MixedRainbow/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TverbergConstraints.MixedRainbow">
+<meta property="og:description" content="Lean module TverbergConstraints.MixedRainbow of the formalization of Tverberg plus constraints (arXiv:1401.0690). Rainbow convex hulls for mixed color classes. Section 4.1 of Vrećica and Živaljević, *Chessboard complexes indomitable*, arXiv:0911.3512.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TverbergConstraints.MixedRainbow/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TverbergConstraints.MixedRainbow">
+<meta name="twitter:description" content="Lean module TverbergConstraints.MixedRainbow of the formalization of Tverberg plus constraints (arXiv:1401.0690). Rainbow convex hulls for mixed color classes. Section 4.1 of Vrećica and Živaljević, *Chessboard complexes indomitable*, arXiv:0911.3512.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TverbergConstraints/">TverbergConstraints</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MixedRainbow</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1401.0690 &nbsp; / &nbsp; Module</span>
+<h1>Rainbow convex hulls for mixed color classes</h1>
+
+<p>Section 4.1 of Vrećica and Živaljević, *Chessboard complexes indomitable*, arXiv:0911.3512. Theorem 9.2 of arXiv:1401.0690 gives Proposition 5 by applying it to the barycentric extension of the point configuration. Labels distinguish vertices even when two locations coincide. The dimension inequality (14) uses integer subtraction throughout.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TverbergConstraints.MixedRainbow</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d8ceb339988d12b3">
+<h3><a href="#d-d8ceb339988d12b3">TverbergConstraints.simplex_labeling</a></h3>
+<p>Enumerate a finite set of labels as the vertices of a simplex.</p><pre class="source" tabindex="0"><code>theorem simplex_labeling {S : Finset α} (hS : S.card = N + 1) :
+    ∃ e : Fin (N + 1) ↪ α, univ.map e = S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L256">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a405de6f7de87fd9">
+<h3><a href="#d-a405de6f7de87fd9">TverbergConstraints.affine_rainbow_hulls</a></h3>
+<p>A continuous rainbow partition theorem on a simplex gives intersecting convex hulls on any configuration of its labeled vertices.</p><pre class="source" tabindex="0"><code>theorem affine_rainbow_hulls (S : Finset α) (p : α → E d) (col : α → κ)
+    (e : Fin (N + 1) ↪ α) (he : univ.map e = S)
+    (htv : ∀ f : (Fin (N + 1) → ℝ) → Fin d → ℝ, ContinuousOn f (Simplex N) →
+      ∃ σ : Fin r → Finset (Fin (N + 1)), IsTvPartition f σ ∧
+        ∀ i, Set.InjOn (col ∘ e) (σ i : Set (Fin (N + 1)))) :
+    ∃ A : Fin r → Finset α, (∀ i, A i ⊆ S) ∧ (∀ i, (A i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧ (∀ i, Set.InjOn col (A i : Set α)) ∧
+      (⋂ i, convexHull ℝ (p &#39;&#39; (A i : Set α))).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L264">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dbaf3a4f222bc5a4">
+<h3><a href="#d-dbaf3a4f222bc5a4">TverbergConstraints.mixed_counts</a></h3>
+<p>With <code>ℓ</code> classes of size <code>r - 1</code>, inequality (14) of arXiv:0911.3512 is the mass condition of Theorem 9.2 of arXiv:1401.0690.</p><pre class="source" tabindex="0"><code>theorem mixed_counts (hr : 2 ≤ r) :
+    ((r : ℤ) - 1) * ((d : ℤ) - ℓ + 1) + 1 ≤ (r : ℤ) * k ↔
+      ((r : ℤ) - 1) * ((d : ℤ) - k + 1) - k &lt; (ℓ * (r - 1) : ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L272">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-757ae80cbf3af03e">
+<h3><a href="#d-757ae80cbf3af03e">TverbergConstraints.mixed_rainbow_hulls</a></h3>
+<p>Proposition 5 of arXiv:0911.3512, allowing extra vertices in the large classes. Each of the <code>r</code> disjoint sets contains at most one label of each color. Inequality (14) over the integers also admits <code>ℓ &gt; d + 1</code>; that case is an extension proved through Theorem 9.2 of arXiv:1401.0690.</p><pre class="source" tabindex="0"><code>theorem mixed_rainbow_hulls (hr : Nat.Prime r) (S : Finset α) (p : α → E d)
+    (col : α → Fin (ℓ + k))
+    (hsmall : ∀ t : Fin ℓ, (S.filter fun v =&gt; col v = Fin.castAdd k t).card = r - 1)
+    (hlarge : ∀ t : Fin k, 2 * r - 1 ≤ (S.filter fun v =&gt; col v = Fin.natAdd ℓ t).card)
+    (hbound : ((r : ℤ) - 1) * ((d : ℤ) - ℓ + 1) + 1 ≤ (r : ℤ) * k) :
+    ∃ A : Fin r → Finset α, (∀ i, A i ⊆ S) ∧ (∀ i, (A i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧ (∀ i, Set.InjOn col (A i : Set α)) ∧
+      (⋂ i, convexHull ℝ (p &#39;&#39; (A i : Set α))).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L280">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-52f4fd50a7e29d25">
+<h3><a href="#d-52f4fd50a7e29d25">TverbergConstraints.mixed_rainbow_subsets</a></h3>
+<p>The point-set form of Proposition 5 of arXiv:0911.3512. Distinct labels are distinct points and the color classes have the prescribed cardinalities.</p><pre class="source" tabindex="0"><code>theorem mixed_rainbow_subsets (hr : Nat.Prime r) (S : Finset (E d))
+    (col : E d → Fin (ℓ + k))
+    (hsmall : ∀ t : Fin ℓ, (S.filter fun v =&gt; col v = Fin.castAdd k t).card = r - 1)
+    (hlarge : ∀ t : Fin k, (S.filter fun v =&gt; col v = Fin.natAdd ℓ t).card = 2 * r - 1)
+    (hbound : ((r : ℤ) - 1) * ((d : ℤ) - ℓ + 1) + 1 ≤ (r : ℤ) * k) :
+    ∃ A : Fin r → Finset (E d), (∀ i, A i ⊆ S) ∧ (∀ i, (A i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧ (∀ i, Set.InjOn col (A i : Set (E d))) ∧
+      (⋂ i, convexHull ℝ (A i : Set (E d))).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L288">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-83d6bb07ddb7cd67">
+<h3><a href="#d-83d6bb07ddb7cd67">TverbergConstraints.one_large_color</a></h3>
+<p>Theorem 6 of arXiv:0911.3512 for prime <code>r</code>. One large color and <code>d</code> small colors give equality in (14). The multiplicity <code>r</code> is prime as in Proposition 5; the printed statement of Theorem 6 leaves primality to the surrounding text.</p><pre class="source" tabindex="0"><code>theorem one_large_color (hr : Nat.Prime r) (S : Finset α) (p : α → E d)
+    (col : α → Fin (d + 1))
+    (hsmall : ∀ t : Fin d, (S.filter fun v =&gt; col v = t.castSucc).card = r - 1)
+    (hlarge : (S.filter fun v =&gt; col v = Fin.last d).card = 2 * r - 1) :
+    ∃ A : Fin r → Finset α, (∀ i, A i ⊆ S) ∧ (∀ i, (A i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧ (∀ i, Set.InjOn col (A i : Set α)) ∧
+      (⋂ i, convexHull ℝ (p &#39;&#39; (A i : Set α))).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L296">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-860a89048dd8a902">
+<h3><a href="#d-860a89048dd8a902">TverbergConstraints.colored_radon</a></h3>
+<p>Corollary 7 of arXiv:0911.3512, the colored Radon theorem. The last color occurs three times and the other <code>d</code> colors once each.</p><pre class="source" tabindex="0"><code>theorem colored_radon (S : Finset α) (p : α → E d) (col : α → Fin (d + 1))
+    (hsmall : ∀ t : Fin d, (S.filter fun v =&gt; col v = t.castSucc).card = 1)
+    (hlarge : (S.filter fun v =&gt; col v = Fin.last d).card = 3) :
+    ∃ A : Fin 2 → Finset α, (∀ i, A i ⊆ S) ∧ (∀ i, (A i).Nonempty) ∧
+      (∀ i j, i ≠ j → Disjoint (A i) (A j)) ∧ (∀ i, Set.InjOn col (A i : Set α)) ∧
+      (⋂ i, convexHull ℝ (p &#39;&#39; (A i : Set α))).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/TverbergConstraints/MixedRainbow.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/papers/1401.0690/Audit.lean#L304">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1401.0690/">Tverberg plus constraints</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TverbergConstraints.Section9Mixed/">TverbergConstraints.Section9Mixed</a><span class="ref muted">Mathlib.Analysis.Convex.Combination</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TverbergConstraints.LabeledBMZ/">TverbergConstraints.LabeledBMZ</a><a class="ref" href="../../modules/TverbergConstraints.TypeBRainbow/">TverbergConstraints.TypeBRainbow</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

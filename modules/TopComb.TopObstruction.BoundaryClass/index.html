@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TopObstruction.BoundaryClass · TopComb</title>
+<meta name="description" content="Lean module TopComb.TopObstruction.BoundaryClass of TopComb. Obstruction classes on simplex boundaries. For a simply connected space Y, maps from the boundary of a (q + 1)-simplex to Y, with q ≥ 2, represent elements of π_q(Y).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.BoundaryClass/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TopObstruction.BoundaryClass">
+<meta property="og:description" content="Lean module TopComb.TopObstruction.BoundaryClass of TopComb. Obstruction classes on simplex boundaries. For a simply connected space Y, maps from the boundary of a (q + 1)-simplex to Y, with q ≥ 2, represent elements of π_q(Y).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TopObstruction.BoundaryClass/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TopObstruction.BoundaryClass">
+<meta name="twitter:description" content="Lean module TopComb.TopObstruction.BoundaryClass of TopComb. Obstruction classes on simplex boundaries. For a simply connected space Y, maps from the boundary of a (q + 1)-simplex to Y, with q ≥ 2, represent elements of π_q(Y).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BoundaryClass</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Obstruction classes on simplex boundaries</h1>
+<div class="chips"><a href="../../topics/obstruction-theory/" class="method">Equivariant obstruction theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 1 paper · 0 books ↓</a></p><p>For a simply connected space <code>Y</code>, maps from the boundary of a <code>(q + 1)</code>-simplex to <code>Y</code>, with <code>q ≥ 2</code>, represent elements of <code>π_q(Y)</code>. When the maps are restrictions of a single map on the <code>q</code>-skeleton of a <code>(q + 2)</code>-simplex, the alternating sum of their classes vanishes. We use the Hurewicz isomorphism on this skeleton and on the boundaries, all <code>(q − 1)</code>-connected. The homotopy groups of <code>Y</code> below degree <code>q</code> need only vanish through degree one.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TopObstruction.BoundaryClass</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-cba4b50c99570a5e">
+<h3><a href="#d-cba4b50c99570a5e">TopComb.TopObstruction.layerHomeomorph</a></h3>
+<p>The realization of the skeleton, written in barycentric coordinates.</p><pre class="source" tabindex="0"><code>def layerHomeomorph (m k : ℕ) [NeZero k] :
+    ((⊤ : AbstractSimplicialComplex (Fin k)).skeleton m).Realization ≃ₜ Layer (m + 1) k :=
+  let K : AbstractSimplicialComplex (Fin k) := ⊤
+  (isClosedEmbedding_realizationMap (K.skeleton_le m)).isEmbedding.toHomeomorph.trans
+    (realizationTopHomeomorphStdSimplex.subtype fun x =&gt; by
+      change x ∈ Set.range (realizationMap (K.skeleton_le m)) ↔
+        (realizationTopHomeomorphStdSimplex x).weights.support.card ≤ m + 1
+      have he : (realizationTopHomeomorphStdSimplex x).weights = x.1 :=
+        Finsupp.ext (realizationTopHomeomorphStdSimplex_apply x)
+      rw [range_realizationMap_skeleton, he]
+      rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba695f8b5307d012">
+<h3><a href="#d-ba695f8b5307d012">TopComb.TopObstruction.layerHomeomorph_weights</a></h3>
+<pre class="source" tabindex="0"><code>theorem layerHomeomorph_weights (m k : ℕ) [NeZero k]
+    (p : ((⊤ : AbstractSimplicialComplex (Fin k)).skeleton m).Realization) :
+    (layerHomeomorph m k p).1.weights = p.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3421fd1249d73bd6">
+<h3><a href="#d-3421fd1249d73bd6">TopComb.TopObstruction.layerHomeomorph_coface</a></h3>
+<pre class="source" tabindex="0"><code>theorem layerHomeomorph_coface {n : ℕ} (i : Fin (n + 5)) (p : obBoundary n) :
+    layerHomeomorph (n + 2) (n + 5) (obCoface i p) =
+      Layer.push (n + 3) i.succAbove (layerHomeomorph (n + 2) (n + 4) p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BoundaryClass.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-119da42d6893e71e">
+<h3><a href="#d-119da42d6893e71e">TopComb.TopObstruction.isConnBelow_simplex_skeleton</a></h3>
+<p>The <code>m</code>-skeleton of a nonempty simplex is <code>(m − 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_simplex_skeleton (m k : ℕ) [NeZero k] :
+    IsConnBelow m ((⊤ : AbstractSimplicialComplex (Fin k)).skeleton m).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BoundaryClass.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-06057cad2d09d72c">
+<h3><a href="#d-06057cad2d09d72c">TopComb.TopObstruction.nonempty_obBoundary_homeomorph_sphere</a></h3>
+<p>The codimension-one skeleton of a simplex is its boundary sphere.</p><pre class="source" tabindex="0"><code>theorem nonempty_obBoundary_homeomorph_sphere (n : ℕ) :
+    Nonempty (obBoundary n ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 3))) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BoundaryClass.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-408fc55426618a74">
+<h3><a href="#d-408fc55426618a74">TopComb.TopObstruction.exists_boundaryClass</a></h3>
+<p>Boundary classes and their cocycle relation, for Theorem 6.3 of arXiv:1502.02975. Every element of <code>π_{n+2}(Y,y)</code> is represented by a map of a simplex boundary. The class is invariant under free homotopy and detects null-homotopy. The alternating sum of the classes of all facet restrictions vanishes.</p><pre class="source" tabindex="0"><code>theorem exists_boundaryClass {Y : Type} [TopologicalSpace Y] [SimplyConnectedSpace Y]
+    (y : Y) (n : ℕ) :
+    ∃ c : C(Rim (n + 3), Y) → Additive (HomotopyGroup (Fin (n + 2)) Y y),
+      Function.Surjective c ∧ (∀ f, c f = 0 ↔ f.Nullhomotopic) ∧
+      (∀ f g, f.Homotopic g → c f = c g) ∧
+      ∀ F : C(Layer (n + 3) (n + 5), Y), ∑ i : Fin (n + 5), (-1 : ℤ) ^ i.val •
+        c (F.comp (Layer.push (n + 3) i.succAbove)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TopObstruction/BoundaryClass.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/BoundaryClass.lean#L43">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Papers (1)</h3>
+<a href="../../papers/1502.02975/">Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.BoundaryCycle/">TopComb.TopObstruction.BoundaryCycle</a><a class="ref" href="../../modules/TopComb.TopObstruction.Hurewicz/">TopComb.TopObstruction.Hurewicz</a><a class="ref" href="../../modules/TopComb.TopObstruction.Layer/">TopComb.TopObstruction.Layer</a><a class="ref" href="../../modules/TopComb.Connectivity.Skeleton/">TopComb.Connectivity.Skeleton</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Simplex.BoundarySphere</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TopObstruction.HigherStep/">TopComb.TopObstruction.HigherStep</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

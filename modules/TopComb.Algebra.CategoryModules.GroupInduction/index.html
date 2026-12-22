@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.CategoryModules.GroupInduction · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.CategoryModules.GroupInduction of TopComb. Induction over groups as one-object categories. For a group homomorphism φ : G →* H, induction of right modules over the one-object categories of G and H agrees with induction of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.GroupInduction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.CategoryModules.GroupInduction">
+<meta property="og:description" content="Lean module TopComb.Algebra.CategoryModules.GroupInduction of TopComb. Induction over groups as one-object categories. For a group homomorphism φ : G →* H, induction of right modules over the one-object categories of G and H agrees with induction of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModules.GroupInduction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.CategoryModules.GroupInduction">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.CategoryModules.GroupInduction of TopComb. Induction over groups as one-object categories. For a group homomorphism φ : G →* H, induction of right modules over the one-object categories of G and H agrees with induction of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GroupInduction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Induction over groups as one-object categories</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a group homomorphism <code>φ : G →* H</code>, induction of right modules over the one-object categories of <code>G</code> and <code>H</code> agrees with induction of representations (T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, Example I(11.10), p. 80). We convert a right action to a left action by inversion. The comparison is natural in the module by uniqueness of left adjoints.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.CategoryModules.GroupInduction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5d1726704ad18b87">
+<h3><a href="#d-5d1726704ad18b87">TopComb.rightModuleRep</a></h3>
+<p>Right modules over the category of a group, as representations via <code>g • m = m g⁻¹</code>.</p><pre class="source" tabindex="0"><code>def rightModuleRep : ((AsSmall.{0} (SingleObj G))ᵒᵖ ⥤ ModuleCat.{u} R) ≌ Rep.{u} R G :=
+  (((Groupoid.invEquivalence (SingleObj G)).trans (AsSmall.equiv.op)).symm.congrLeft
+    (E := ModuleCat.{u} R)).trans
+    ((Action.functorCategoryEquivalence (ModuleCat.{u} R) G).symm.trans
+      (Rep.repIsoAction R G).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-867b9b8c53b85ca7">
+<h3><a href="#d-867b9b8c53b85ca7">TopComb.groupCategoryMap</a></h3>
+<p>The functor of one-object categories associated to a group homomorphism. We use <code>AsSmall</code> to place the objects in the same universe as the morphisms.</p><pre class="source" tabindex="0"><code>abbrev groupCategoryMap : AsSmall.{0} (SingleObj G) ⥤ AsSmall.{0} (SingleObj H) :=
+  AsSmall.down ⋙ φ.toFunctor ⋙ AsSmall.up</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c3a30522aa8030cb">
+<h3><a href="#d-c3a30522aa8030cb">TopComb.groupRestrictionIso</a></h3>
+<p>Restricting a representation then converting to a right module gives the same right module as converting first and restricting along the functor associated to <code>φ</code>.</p><pre class="source" tabindex="0"><code>def groupRestrictionIso :
+    Rep.resFunctor φ ⋙ (rightModuleRep R G).inverse ≅
+      (rightModuleRep R H).inverse ⋙ restrictionFunctor R (groupCategoryMap φ) :=
+  NatIso.ofComponents (fun A =&gt;
+    NatIso.ofComponents (fun _ =&gt; Iso.refl _) (by
+      intro x y f
+      apply ModuleCat.hom_ext
+      refine LinearMap.ext fun m =&gt; ?_
+      change A.ρ (φ (f.unop.down : G)⁻¹) m = A.ρ ((φ f.unop.down)⁻¹) m
+      rw [map_inv])) (by
+        intro A B f
+        ext x m
+        rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-77ddb1f3e374406a">
+<h3><a href="#d-77ddb1f3e374406a">TopComb.groupInductionIso</a></h3>
+<p>Induction for groups (tom Dieck, *Transformation Groups*, I(11.10)). The categorical induction <code>M ⊗_G R H</code> corresponds naturally to group induction along <code>φ</code>.</p><pre class="source" tabindex="0"><code>def groupInductionIso :
+    inductionFunctor R (groupCategoryMap φ) ⋙ (rightModuleRep R H).functor ≅
+      (rightModuleRep R G).functor ⋙ Rep.indFunctor R φ :=
+  ((indAdjunction (groupCategoryMap φ)).comp (rightModuleRep R H).toAdjunction).leftAdjointUniq
+    (((rightModuleRep R G).toAdjunction.comp (Rep.indResAdjunction R φ)).ofNatIsoRight
+      (groupRestrictionIso R φ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66be64cbb21dfaab">
+<h3><a href="#d-66be64cbb21dfaab">TopComb.groupPoint</a></h3>
+<p>The single object in the one-object category associated to a group.</p><pre class="source" tabindex="0"><code>abbrev groupPoint (G : Type u) [Group G] : AsSmall.{0} (SingleObj G) :=
+  AsSmall.up.obj (SingleObj.star G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c2ae5f8a1b2247e">
+<h3><a href="#d-5c2ae5f8a1b2247e">TopComb.groupInductionTensor</a></h3>
+<p>The tensor <code>m ⊗ h</code> in the categorical induction of a group module.</p><pre class="source" tabindex="0"><code>def groupInductionTensor (m : M.obj (op (groupPoint G))) (h : H) :
+    ((inductionFunctor R (groupCategoryMap φ)).obj M).obj (op (groupPoint H)) :=
+  CatTensor.bimoduleMk M (indBimodule R (groupCategoryMap φ)) (op (groupPoint H))
+    (groupPoint G) m (Finsupp.single ⟨h⟩ 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5b265825fe900708">
+<h3><a href="#d-5b265825fe900708">TopComb.rightModuleRep_apply</a></h3>
+<p>The associated left action acts by the inverse on the right.</p><pre class="source" tabindex="0"><code>theorem rightModuleRep_apply (g : G) (m : M.obj (op (groupPoint G))) :
+    ((rightModuleRep R G).functor.obj M).ρ g m =
+      M.map (show groupPoint G ⟶ groupPoint G from ⟨g⁻¹⟩).op m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c5afb57277356899">
+<h3><a href="#d-c5afb57277356899">TopComb.groupInductionTensor_balanced</a></h3>
+<p>The group ring relation <code>(m g) ⊗ h = m ⊗ (φ(g) h)</code> on the group basis.</p><pre class="source" tabindex="0"><code>theorem groupInductionTensor_balanced (g : G) (m : M.obj (op (groupPoint G))) (h : H) :
+    groupInductionTensor φ M (M.map (show groupPoint G ⟶ groupPoint G from ⟨g⟩).op m) h =
+      groupInductionTensor φ M m (φ g * h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-610f8833c8ffe546">
+<h3><a href="#d-610f8833c8ffe546">TopComb.groupInductionTensor_mul</a></h3>
+<p>The right <code>H</code>-action on the categorical tensor is right multiplication on the last factor.</p><pre class="source" tabindex="0"><code>theorem groupInductionTensor_mul (m : M.obj (op (groupPoint G))) (h k : H) :
+    ((inductionFunctor R (groupCategoryMap φ)).obj M).map
+      (show groupPoint H ⟶ groupPoint H from ⟨k⟩).op (groupInductionTensor φ M m h) =
+        groupInductionTensor φ M m (h * k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-626b21d625deaa7b">
+<h3><a href="#d-626b21d625deaa7b">TopComb.groupInductionIso_tensor</a></h3>
+<p>The comparison sends <code>m ⊗ h</code> to the class of <code>h ⊗ m</code> in Mathlib's coinvariants model.</p><pre class="source" tabindex="0"><code>theorem groupInductionIso_tensor (m : M.obj (op (groupPoint G))) (h : H) :
+    ((groupInductionIso R φ).hom.app M).hom (groupInductionTensor φ M m h) =
+      Representation.IndV.mk φ ((rightModuleRep R G).functor.obj M).ρ h m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/Algebra/CategoryModules/GroupInduction.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/GroupInduction.lean#L86">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModules.Induction/">TopComb.Algebra.CategoryModules.Induction</a><span class="ref muted">Mathlib.RepresentationTheory.Induced</span><span class="ref muted">Mathlib.CategoryTheory.Action.Basic</span><span class="ref muted">Mathlib.CategoryTheory.SingleObj</span><span class="ref muted">Mathlib.CategoryTheory.Category.ULift</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterI.Section11/">TomDieck.ChapterI.Section11</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

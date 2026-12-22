@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.AbelianBundlePullback · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.AbelianBundlePullback of TopComb. Naturality of the Borel homomorphism. Pullback acts by substitution in the coordinates.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.AbelianBundlePullback/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.AbelianBundlePullback">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.AbelianBundlePullback of TopComb. Naturality of the Borel homomorphism. Pullback acts by substitution in the coordinates.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.AbelianBundlePullback/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.AbelianBundlePullback">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.AbelianBundlePullback of TopComb. Naturality of the Borel homomorphism. Pullback acts by substitution in the coordinates.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">AbelianBundlePullback</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Naturality of the Borel homomorphism</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Pullback acts by substitution in the coordinates. A bundle map covering an equivariant map presents the source as the pullback of the target. Applying this fact to a map of diagonal quotients proves naturality of I (8.20).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.AbelianBundlePullback</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-2ea215964c32aa22">
+<h3><a href="#d-2ea215964c32aa22">TopComb.AbelianBundle.pullData</a></h3>
+<p>Pullback in local coordinates.</p><pre class="source" tabindex="0"><code>def pullData (f : EquivariantMap G X Y) : Data G Y A →* Data G X A where
+  toFun d := ⟨(fun z =&gt; d.act (z.1, f z.2), fun x z =&gt; d.frame (f x) (f z)), by
+    refine ⟨fun g h x =&gt; ?_, fun x =&gt; ?_, fun p =&gt; ?_⟩
+    · change d.act (g * h, f x) = d.act (g, f (h • x)) * d.act (h, f x)
+      rw [d.law, f.map_smul]
+    · filter_upwards [f.continuous.continuousAt.eventually (d.overlap (f x))] with z hz
+      exact hz.comp (f := f) f.continuous.continuousAt
+    · have hc : ContinuousAt (fun z : G × X =&gt; (z.1, f z.2)) p :=
+        (continuous_fst.prodMk (f.continuous.comp continuous_snd)).continuousAt
+      refine ((d.action _).comp hc).congr (Eventually.of_forall fun z =&gt; ?_)
+      change d.frame (p.1 • f p.2) (z.1 • f z.2) * d.act (z.1, f z.2) / d.frame (f p.2) (f z.2) =
+        d.frame (f (p.1 • p.2)) (f (z.1 • z.2)) * d.act (z.1, f z.2) / d.frame (f p.2) (f z.2)
+      rw [f.map_smul, f.map_smul]⟩
+  map_one&#39; := rfl
+  map_mul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7ed75559d2d5454">
+<h3><a href="#d-a7ed75559d2d5454">TopComb.AbelianBundle.pull_gauge</a></h3>
+<pre class="source" tabindex="0"><code>theorem pull_gauge (f : EquivariantMap G X Y) :
+    gauge G Y A ≤ (gauge G X A).comap (pullData A f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64e0d95648e795e3">
+<h3><a href="#d-64e0d95648e795e3">TopComb.AbelianBundle.pull</a></h3>
+<p>The homomorphism induced by an equivariant map on the base.</p><pre class="source" tabindex="0"><code>def pull (f : EquivariantMap G X Y) : Classes G Y A →* Classes G X A :=
+  QuotientGroup.map _ _ (pullData A f) (pull_gauge A f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/AbelianBundle.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2000e2fd71004882">
+<h3><a href="#d-2000e2fd71004882">TopComb.AbelianBundle.pull_classOf</a></h3>
+<pre class="source" tabindex="0"><code>theorem pull_classOf (f : EquivariantMap G X Y) (d : Data G Y A) :
+    pull A f (classOf d) = classOf (pullData A f d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bed149d152138d7">
+<h3><a href="#d-7bed149d152138d7">TopComb.AbelianBundle.pullOrdinary</a></h3>
+<p>The ordinary pullback, with the trivial group on both base spaces.</p><pre class="source" tabindex="0"><code>def pullOrdinary (f : C(X, Y)) :
+    Classes Unit Y A →* Classes Unit X A :=
+  pull A (⟨f, fun _ _ =&gt; rfl⟩ : EquivariantMap Unit X Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-650e3e5cc388b3eb">
+<h3><a href="#d-650e3e5cc388b3eb">TopComb.AbelianBundle.bundleClass_eq_pull</a></h3>
+<p>Any bundle map over <code>f</code> identifies the class of the source with the pullback.</p><pre class="source" tabindex="0"><code>theorem bundleClass_eq_pull (h : IsTwistedBundle (1 : G →* MulAut A) p)
+    (k : IsTwistedBundle (1 : G →* MulAut A) q)
+    (f : EquivariantMap G X Y) (L : C(E, F)) (hp : ∀ z, q (L z) = f (p z))
+    (ha : ∀ (a : A) z, L (a • z) = a • L z)
+    (hg : ∀ (g : G) z, L (g • z) = g • L z) :
+    bundleClass h = pull A f (bundleClass k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/AbelianBundle.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-abb299cf56e5cdb7">
+<h3><a href="#d-abb299cf56e5cdb7">TopComb.AbelianBundle.bundleClass_pullback</a></h3>
+<p>Coordinate pullback agrees with the induced bundle.</p><pre class="source" tabindex="0"><code>theorem bundleClass_pullback (k : IsTwistedBundle (1 : G →* MulAut A) q)
+    (f : EquivariantMap G X Y) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/AbelianBundle.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec67306f7563a1d2">
+<h3><a href="#d-ec67306f7563a1d2">TopComb.AbelianBundle.alpha_natural</a></h3>
+<p>Naturality of the change of base. The Borel image of the pullback along <code>f</code> is the ordinary pullback along <code>EG ×_G f</code> of the Borel image.</p><pre class="source" tabindex="0"><code>theorem alpha_natural (f : EquivariantMap G X Y) (c : Classes G Y A) :
+    alpha G X A (pull A f c) =
+      pullOrdinary A (BorelComparison.map f) (alpha G Y A c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/TopComb/TransformationGroups/AbelianBundlePullback.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/lib/Audit/AbelianBundle.lean#L189">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.AbelianBundleGeometric/">TopComb.TransformationGroups.AbelianBundleGeometric</a><a class="ref" href="../../modules/TopComb.TransformationGroups.BorelComparisonClasses/">TopComb.TransformationGroups.BorelComparisonClasses</a><a class="ref" href="../../modules/TopComb.TransformationGroups.TwistedTransport/">TopComb.TransformationGroups.TwistedTransport</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.AbelianBundleClassifying/">TopComb.TransformationGroups.AbelianBundleClassifying</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/2925053c1cdb0ab9f35ea3b3446ddd143da28275">2925053</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/2925053c1cdb0ab9f35ea3b3446ddd143da28275/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
