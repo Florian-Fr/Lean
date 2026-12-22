@@ -8,9 +8,11 @@ public import GHRTopology.RamosExample
 public import GHRTopology.RamosLemma
 public import GHRTopology.RamosTestMap
 public import GHRTopology.Scheme
+public import GHRTopology.SectionSix
 public import GHRTopology.StandardDegree
 public import GHRTopology.TwoPowPlusOne
 public import GHRTopology.TwoTwo
+public import GHRTopology.DiscreteOctants
 
 /-!
 # Topology of the Grünbaum–Hadwiger–Ramos hyperplane mass partition problem

@@ -1,12 +1,14 @@
 module
 
 public import TopComb.TransformationGroups.PrincipalBundleMaps
+public import TopComb.TransformationGroups.TwistedRealBundles
+public import TopComb.TransformationGroups.TwistedBundleNumerable
 
 /-!
-# Chapter I, Section 8: bundles (the point-set part)
+# Chapter I, Section 8: principal bundles and twisted bundles
 
-Statements (8.1)–(8.6) of Section 8 of Chapter I of T. tom Dieck, *Transformation Groups*
-(pp. 54–56). The book writes the action of the structure group on a principal bundle from the
+Statements (8.1)–(8.10) of Section 8 of Chapter I of T. tom Dieck, *Transformation Groups*
+(pp. 54–58). The book writes the action of the structure group on a principal bundle from the
 right; here it acts from the left (a right action `e g` is the left action `g⁻¹ e`). A
 `G`-principal bundle `p : E → B` ((8.1), (8.2)) is `TopComb.HasEquivariantCharts G p`: `p` is
 continuous and every point of `B` lies in the domain `U` of a chart `G × U ≅ p⁻¹(U)` over `U` with
@@ -16,6 +18,15 @@ homeomorphism `E/G ≅ B` of p. 55 (`TopComb.HasEquivariantCharts.orbitHomeomorp
 The set `C(E) = {(x, g x)}` of p. 55 is `TopComb.translationDomain G E` and the translation function
 `τ_E : C(E) → G`, `(x, g x) ↦ g`, is `TopComb.translationFunction`. The induced bundle of (8.5) is
 `TopComb.InducedBundle p f = {(c, x) | f c = p x}` with projection `TopComb.InducedBundle.proj`.
+
+For a continuous action by automorphisms `α : Γ →* MulAut G`, `TopComb.IsTwistedBundle α p` is a
+`(Γ, α, G)`-bundle. Mathlib writes the semidirect product in the order `G ⋊[α] Γ`. With the
+left action convention, a stabilizer is the graph `{(t(λ)⁻¹, λ)}` for a continuous crossed map
+`t` (`TopComb.TwistedCocycle`). On p. 58 local triviality is
+`TopComb.IsTwistedBundle.IsLocallyTrivial`, using bundle maps to local objects over invariant
+open sets. The countable version of numerability uses a locally finite invariant partition
+of unity and maps to the disjoint union of the local objects
+(`TopComb.IsTwistedBundle.IsNumerable`).
 -/
 
 @[expose] public section
@@ -66,5 +77,77 @@ theorem proposition_I_8_6 {X B Y C : Type*} [TopologicalSpace X] [TopologicalSpa
     ∃ Φ : EquivariantMap G Y (InducedBundle p f), (∀ y, InducedBundle.proj (Φ y) = q y ∧
       InducedBundle.toTotal (Φ y) = F y) ∧ IsHomeomorph Φ :=
   hp.isHomeomorph_toInducedBundle hq hf F hF
+
+open TopComb.TwistedBundle
+
+section Twisted
+
+variable {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
+  {α : Γ →* MulAut G}
+
+/-- **Definition I.(8.7)** (pp. 56–57). On a twisted bundle the semidirect product is a
+topological group acting continuously by `(g,γ) x = g • (γ • x)`. The projection intertwines
+this action with the action through `Γ`. -/
+theorem definition_I_8_7 {X B : Type*} [TopologicalSpace X] [TopologicalSpace B]
+    [MulAction G X] [MulAction Γ X] [MulAction Γ B] {p : X → B} (h : IsTwistedBundle α p) :
+    letI := h.action
+    IsTopologicalGroup (G ⋊[α] Γ) ∧ ContinuousSMul (G ⋊[α] Γ) X ∧
+      ∀ (a : G ⋊[α] Γ) (x : X), a • x = a.left • (a.right • x) ∧ p (a • x) = a.right • p x :=
+  ⟨TwistedBundle.isTopologicalGroup h.continuous_aut, h.continuousSMul_action,
+    fun a x => ⟨rfl, h.proj_action a x⟩⟩
+
+/-- **Example I.(8.8)** (p. 57). A unitary principal bundle with involutions is twisted for
+complex conjugation precisely when the associated bundle admits the Real structure
+`[v,x] ↦ [conj(v),τ x]` over the base involution. -/
+theorem example_I_8_8 {n : ℕ} {X B : Type*} [TopologicalSpace X] [TopologicalSpace B]
+    [MulAction (Matrix.unitaryGroup (Fin n) ℂ) X]
+    [MulAction (Multiplicative (ZMod 2)) X] [MulAction (Multiplicative (ZMod 2)) B]
+    [ContinuousSMul (Multiplicative (ZMod 2)) X] [ContinuousSMul (Multiplicative (ZMod 2)) B]
+    {p : X → B} (hp : HasEquivariantCharts (Matrix.unitaryGroup (Fin n) ℂ) p) :
+    letI := unitaryAction n
+    let τ := Multiplicative.ofAdd (1 : ZMod 2)
+    let A := TauCeti.BalancedProduct (Matrix.unitaryGroup (Fin n) ℂ) (Fin n → ℂ) X
+    let q := balancedProj (Matrix.unitaryGroup (Fin n) ℂ) (Fin n → ℂ) p
+    IsTwistedBundle (conjAction n) p ↔
+      ∃ F : C(A, A), Function.Involutive F ∧ (∀ z, q (F z) = τ • q z) ∧
+        ∀ (v : Fin n → ℂ) (x : X),
+          F (TauCeti.BalancedProduct.mk (Matrix.unitaryGroup (Fin n) ℂ) v x) =
+            TauCeti.BalancedProduct.mk (Matrix.unitaryGroup (Fin n) ℂ) (star v) (τ • x) :=
+  isTwistedBundle_iff_realAssociated hp
+
+/-- **Local objects** (p. 57). The stabilizer of a point over the identity coset is the
+graph of a crossed map. Sending the identity coset to the chosen point identifies the graph
+model with the given bundle by an equivariant homeomorphism over the orbit. -/
+theorem localObject_graph {Λ : Subgroup Γ} {X : Type*} [TopologicalSpace X] [MulAction G X]
+    [MulAction Γ X] {p : X → Γ ⧸ Λ} (h : IsTwistedBundle α p) {x : X}
+    (hx : p x = ((1 : Γ) : Γ ⧸ Λ)) :
+    letI := h.action
+    ∃ t : TwistedCocycle α Λ, stabilizer (G ⋊[α] Γ) x = t.graph ∧
+      ∃ e : ((G ⋊[α] Γ) ⧸ t.graph) ≃ₜ X,
+        (∀ a : G ⋊[α] Γ, e (a : (G ⋊[α] Γ) ⧸ t.graph) = a • x) ∧
+        (∀ z, p (e z) = t.proj z) ∧ (∀ (a : G ⋊[α] Γ) z, e (a • z) = a • e z) :=
+  h.exists_graphHomeomorph hx
+
+omit [IsTopologicalGroup Γ] in
+/-- **Lemma I.(8.9)** (p. 57). For `Γ` compact Lie, `Λ` closed and `t : Λ → G` a continuous
+crossed map with closed graph, the projection from the graph quotient to `Γ/Λ` is a locally
+trivial principal `G`-bundle and defines a local object. -/
+theorem lemma_I_8_9 [CompactSpace Γ] (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ)
+    (hα : Continuous fun z : Γ × G => α z.1 z.2)
+    {Λ : Subgroup Γ} (hΛ : IsClosed (Λ : Set Γ)) (t : TwistedCocycle α Λ)
+    (ht : IsClosed (t.graph : Set (G ⋊[α] Γ))) : t.IsLocalObject :=
+  t.isLocalObject_of_isClosed_graph hΓ hα hΛ ht
+
+/-- **Proposition I.(8.10)** (p. 58). For compact Lie `Γ` and `G` and completely regular
+Hausdorff total space, the twisted bundle is locally trivial as a `(Γ,α,G)`-bundle. -/
+theorem proposition_I_8_10 [CompactSpace Γ] [CompactSpace G]
+    (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ)
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {X B : Type*} [TopologicalSpace X] [TopologicalSpace B] [CompletelyRegularSpace X] [T2Space X]
+    [MulAction G X] [MulAction Γ X] [MulAction Γ B] {p : X → B} (h : IsTwistedBundle α p) :
+    h.IsLocallyTrivial :=
+  h.isLocallyTrivial hΓ hG
+
+end Twisted
 
 end TomDieck

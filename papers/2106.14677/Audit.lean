@@ -553,6 +553,24 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ProjectiveCodes.remark_4_2_hexacosichoron_circles
 
+#check ProjectiveCodes.remark_4_2_abf_bound
+/-- info: 'ProjectiveCodes.remark_4_2_abf_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_4_2_abf_bound
+
+#check ProjectiveCodes.remark_4_2_abf_margin
+/-- info: 'ProjectiveCodes.remark_4_2_abf_margin' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_4_2_abf_margin
+
+#check ProjectiveCodes.remark_4_2_improves
+/-- info: 'ProjectiveCodes.remark_4_2_improves' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms ProjectiveCodes.remark_4_2_improves
+
 #check ProjectiveCodes.lemma_2_2_optimal
 /-- info: 'ProjectiveCodes.lemma_2_2_optimal' depends on axioms:
 [propext, Classical.choice, Quot.sound] -/

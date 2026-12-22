@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 2,586 modules, about 669,000 lines, plus 199 vendored PaperLib modules;
+* 3,275 modules, about 789,000 lines, plus 199 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * no `sorry`, no `axiom`: every result depends only on `propext`, `Classical.choice` and
   `Quot.sound` (the files `Audit/*.lean` check the main results; `scripts/verify.sh` replays every
@@ -1688,7 +1688,7 @@ of `ℝ^d`, Theorems 6.5.1 and 6.7.1, Lemma 6.7.2 and Theorem 6.7.3),
   evaluation is divisible by `r²`, while the reference count has exactly one factor `r`.
   `not_exists_cyclicMap_bmz` excludes the cyclic equivariant sphere map for prime `r`.
   These modules are checked in `Audit/CyclicObstruction.lean`.
-* `TopObstruction/` (15 modules, about 4,900 lines): the top-dimensional obstruction theory for maps
+* The first 15 modules of `TopObstruction/` give the top-dimensional obstruction theory for maps
   from a free simplicial `G`-complex with faces of at most `dim V + 1` vertices to `V ∖ 0`,
   following the proof of Özaydin's existence theorem in Theorem 3.3 of arXiv:1605.05141 (A.
   Skopenkov; the proof in §3.2 with R. Karasev). Cochains are integer functions on ordered faces.
@@ -1715,6 +1715,17 @@ of `ℝ^d`, Theorems 6.5.1 and 6.7.1, Lemma 6.7.2 and Theorem 6.7.3),
   map `|K| → V ∖ 0` when moreover `G` acts on `V` with positive determinants, the case
   `dim X ≤ dim W` of Theorem 6.3 of arXiv:1502.02975), checked in
   `Audit/TopObstructionCohomological.lean`.
+* `TopObstruction/Higher.lean` proves `exists_equivariant_ne_zero_of_subsingleton_ge`
+  for Theorem 6.3 of arXiv:1502.02975. For a representation of dimension `w ≥ 3`, vanishing of
+  integral cohomology of the orbit complex in degrees `≥ w` suffices in every dimension,
+  assuming positive determinants when the complex has dimension at least `w`.
+  `Smith/AllCoefficients.lean` splits the chain boundaries in that range. This gives vanishing
+  for arbitrary abelian coefficients, including the homotopy groups of the target sphere.
+  `TopObstruction/BoundaryClass.lean` uses Hurewicz on simplex boundaries and skeleta to obtain
+  the alternating relation on the classes of the facets. `Difference.lean` deduces the change
+  of the obstruction under a modification of the map. `RestrictStep.lean` finds an invariant
+  primitive on ordered faces, and `HigherStep.lean` uses it to extend over one more skeleton.
+  The checks include `Audit/TopObstructionHigherStep.lean` and `Audit/TopObstructionHigher.lean`.
 
 The files `Audit/*.lean` list these and the other main results, each with a check of its axioms: one
 file per area (`Prescribable`, `Equivariant`, `Convex` (also for the stretched moment curve, the
@@ -1797,7 +1808,7 @@ results of J. Matoušek, *Using the Borsuk–Ulam Theorem*, `TransformationGroup
 *Introduction to
 Compact Transformation Groups*, `TransformationGroupsTomDieck` for those of T. tom Dieck,
 *Transformation Groups*, and `Garland`,
-`RandomGraph`, `RandomGraphSpectral`, `BiluLinial`, `NerveConnectivity`, `JoinChains`,
+`RandomGraph`, `RandomGraphSpectral`, `BiluLinial`, `NerveConnectivity`, `NerveSignedPartition`, `JoinChains`,
 `FlagVanishing` and `RationalHurewicz` for the part from arXiv:2210.11316, `BjornerNerve` for
 Björner's connectivity nerve lemma, `Hausmann` for contractibility from compact subsets and
 Hausmann's theorem (arXiv:1602.04131), `Discontinuity` for the part from arXiv:2511.07636,
@@ -3953,6 +3964,17 @@ retraction; `spineRetr_spineIncl`), so its top homology vanishes for `d ≥ 2`, 
 `papers/1502.02975` (Theorem 6.1 for `dk ≤ (2^k − 1) j + 1`, Corollary 6.2).
 `Audit/MassPartitionSpineHomology.lean` checks these results and guards their axioms.
 
+`MassPartition/FreeMapsHigher.lean` gives a continuous equivariant map into the test sphere for
+`3 ≤ k ≤ d + 1` and `(d − 1)k + 1 < (2^k − 1)j` (`exists_wkMap_of_cohdim_lt`, Theorem 6.1 of
+arXiv:1502.02975). The homology of `Z_{d,k}` vanishes in degrees above `(d − 1)k + 1` by
+duality and the connectivity of neighbourhoods of the signed diagonals
+(`Cohomology/OpenComplement.lean`, `MassPartition/DiagonalNeighborhood.lean`,
+`MassPartition/FreeVanishing.lean`). The cohomological dimension claim uses finite CW type and
+universal coefficients for the upper bound (`MassPartition/FreeCohomology.lean`). For the
+lower bound `MassPartition/FreeNonvanishing.lean` exhibits the manifold of unit tangent tuples
+(`MassPartition/TangentTuples.lean`) as a retract. The checks include `Audit/FreeMapsHigher.lean`,
+`Audit/FreeCohomology.lean` and `Audit/FreeNonvanishing.lean`.
+
 `MassPartition/Bisector.lean` treats bisecting hyperplanes of a mass in a given direction: the
 hyperplane `⟪y, u⟫ = a` bisects `μ` if its two closed half-spaces have the same mass
 (`IsBisector`, `halfDiff μ u a = 0`). For a mass and `u ≠ 0` a bisector exists
@@ -4140,6 +4162,7 @@ convenient.
 | Connectivity fiber lemma for finite posets (after Björner, Theorem 1); joins of order complexes; the boundary of a simplex on `J` is `(|J| - 3)`-connected | `Nerve.isConnBelow_orderComplex_of_fibers`, `Nerve.isConnBelow_orderComplex_union_of_lt`, `Nerve.isConnBelow_simplexBoundary` | `Nerve/Connectivity.lean` |
 | Equivariant collapse onto a codimension-one subcomplex: a finite group acting on a complex with faces of at most `n + 1` vertices, freely on the top faces; if every top face has a free facet or a thin common facet (in no third top face) with a top face of smaller measure, a continuous equivariant retraction onto an invariant subcomplex with faces of at most `n` vertices; the form for full flags in the order complex `Δ(S)` (exchange of consecutive entries, change of the last entry) | `Collapse.exists_retraction`, `Collapse.exists_retraction_flags` | `Nerve/Collapse.lean` |
 | Product theorem for order complexes: for a finite poset `P` and a finite nonempty `κ`, a point of `|Δ(P^κ)|` is determined by its marginals, and every family of points of `|Δ(P)|` is the family of marginals of a point of `|Δ(P^κ)|` | `ProductChains.eq_of_marg_eq`, `ProductChains.exists_marg_eq`, `ProductChains.marg_mem` | `Nerve/ProductChains.lean` |
+| Signed partitions of `Fin k` without zero block (the intersection poset of the subspaces `x_s = ± x_r` of `(S^d)^k`, the type `B` partition lattice without zero block): the order complex of those other than equality is `(k − 3)`-connected (nerve-lemma half of the claim `cohdim Z_{d,k} = (d − 1)k + 1` of arXiv:1502.02975, Section 6) | `Nerve.SignedPartition.isConnBelow_orderComplex` | `Nerve/SignedPartition.lean` |
 | Meshulam's theorem: if every `m` vertices of a graph have a common neighbour, its clique complex is `(⌊m/2⌋ - 1)`-connected | `isConnBelow_cliqueCx_meshulam` | `Connectivity/CliqueConn.lean` |
 | Kahle's Lemma 4.2, symmetric form (arXiv:2210.11316, Lemma 12): common neighbours of admissible sets of size `≤ 2k + 1` and path-connected common links of admissible sets of size `2k` give a `k`-connected clique complex | `isConnBelow_cliqueCx_of_commonNbhd` | `Connectivity/CliqueConn.lean` |
 | Induced subcomplexes of the boundary of a cross-polytope on `W` are `(⌊|W|/2⌋ - 2)`-connected (arXiv:2210.11316, Claim 14) | `isConnBelow_cliqueCx_of_adj_iff` | `Connectivity/CliqueConn.lean` |
@@ -4218,6 +4241,22 @@ convenient.
   with link the join `Δ(f⁻¹(Q_{≤y})) ∗ Δ(Q_{>y})`, which is highly connected, so
   `GlueReverse.lean` applies. For the nerve lemma, `f` is the map `σ ↦ {i | σ ∈ U i}` of
   `Nerve/NerveLemma.lean`, and `Q_{>τ}` is the face poset of the boundary of the simplex `τ`.
+* `Nerve/SignedPartition.lean` (namespace `TopComb.Nerve`): signed partitions of `Fin k`
+  (flip-invariant equivalence relations on `Fin k × Bool` relating no `(s, false)`, `(s, true)`);
+  the poset of those other than equality is `(k − 3)`-connected, by induction on `k` with the
+  connectivity fiber lemma for the restriction to `Fin (k − 1)`: fibers over `y ≠ ⊥` are
+  contractible by the zigzag `π ≤ merge y π ≥ merge y ⊥`, the fiber over `⊥` is nonempty.
+  Checked in `Audit/NerveSignedPartition.lean`.
+* `MassPartition/DiagonalNerve.lean` (namespace `TopComb.MassPartition`): the cover of the
+  subcomplex `L` of `Y_{d,k}^{>1}` in the triangulation `tri d k` by the full subcomplexes
+  `eqCx i` of the equations `x_s = ± x_r` (`Eqn k`); a face of its nerve generates a signed
+  partition (`gen`, the least one containing its equations; it exists since the equations hold
+  at a vertex), every signed partition other than equality holds at a vertex (`yVertex`), and
+  the nerve is `(k − 3)`-connected (`isConnBelow_diagNerve`, by the fiber lemma for `gen`, whose
+  fibers have a largest element); the intersections are homeomorphic to products of spheres
+  (`isConnBelow_inter`; `forall_holds_iff`: an equation holds along the support of `z` iff it
+  holds at `triHomeo z`), and `L` is `(k − 3)`-connected for `2 ≤ k ≤ d + 2`
+  (`isConnBelow_poly_lcx`, Björner's nerve lemma). Checked in `Audit/NerveSignedPartition.lean`.
 * `Nerve/Collapse.lean` (namespace `TopComb.Collapse`): elementary collapses as maps of
   barycentric coordinates (`p ↦ p − m·1_σ + |σ| m e_a`, `m = max(0, min_σ p)`, continuous on all of
   `ℝ^U`), whole orbits at once (`opush`), and the collapse of all top faces, each time through a
@@ -4506,8 +4545,9 @@ Dold's theorem, the topological Tverberg theorem and Lovász's bound,
 The library results behind Chapter III of T. tom Dieck, *Transformation Groups* (de Gruyter
 Studies in Mathematics 8, 1987), stated in the book's form by the package
 `books/transformation-groups`; the Lean names here carry no book numbers. Namespace `TopComb`.
-Checked in `Audit/BorelCohomologyBasics.lean`, `Audit/BorelCohomologyPairsRings.lean`,
-`Audit/PGroupTrivialFiltration.lean` and `Audit/BorelThomGysin.lean` (fourteen modules).
+The audits include `Audit/BorelCohomologyBasics.lean`, `Audit/BorelCohomologyPairsRings.lean`,
+`Audit/PGroupTrivialFiltration.lean`, `Audit/BorelThomGysin.lean`, `Audit/BorelLocalization.lean`,
+`Audit/MappingTorus.lean` and `Audit/BorelCyclicDegrees.lean`.
 
 * `Cohomology/BorelBasics.lean`: for the Borel construction `X_G = EG ×_G X` of a discrete group
   (vendored PaperLib), the change-of-group maps `X_H → X_G` and their composition
@@ -4545,6 +4585,13 @@ Checked in `Audit/BorelCohomologyBasics.lean`, `Audit/BorelCohomologyPairsRings.
   unity (`RotationCircle`); for a locally compact Hausdorff `ℤ/m`-space `X`, the orbit map of
   `X × S¹` is a quotient covering map and `H*_G(X × S¹; k) ≅ H*((X × S¹)/G; k)`
   (`RotationCircle.bijective_borelCohomology_prod`).
+* `Cohomology/MappingTorus.lean` uses two open strips and Mayer–Vietoris to bound the
+  cohomological dimension of a mapping torus by that of its fibre plus one
+  (`MappingTorus.Presentation.isZero_succ`).
+* `Cohomology/RotationQuotient.lean` (III(4.6)) presents `(X × S¹)/(ℤ/m)` as a mapping torus.
+  If `Hⁱ(X)` vanishes for `i > n`, the quotient's cohomology vanishes for `i > n + 1`
+  (`RotationCircle.vanishing_orbit`). For the full circle action the quotient is homeomorphic
+  to `X` (`diagonalOrbitHomeomorph`).
 * `Cohomology/LocalizationColimit.lean`: localization commutes with direct limits: for a directed
   system of modules `Gᵢ`, `lim S⁻¹Gᵢ → S⁻¹(lim Gᵢ)` is bijective
   (`bijective_localizedModuleDirectLimitMap`).
@@ -4571,6 +4618,266 @@ Checked in `Audit/BorelCohomologyBasics.lean`, `Audit/BorelCohomologyPairsRings.
   `Hᵖ_G(X) → Hᵖ⁺ʳ_G(X) → Hᵖ⁺ʳ_G(V₀ × X) → Hᵖ⁺¹_G(X)` at its three terms
   (`exact_borelEulerCup_borelGysinRestrict`, `exact_borelGysinRestrict_borelGysinMap`,
   `exact_borelGysinMap_borelEulerCup`).
+* `Cohomology/LerayHirschCover.lean`: the Leray–Hirsch map `(a_{p,q,i}) ↦ ∑ π^*a_{p,q,i} ⌣ c p i`
+  of a family of relative classes in different degrees (`pairLerayHirsch`); the Mayer–Vietoris
+  step for it, by the five lemma on the two Mayer–Vietoris sequences
+  (`bijective_pairLerayHirsch_union`, `bijective_lerayHirschRestrict_union`), the induction over
+  finite unions (`bijective_lerayHirschRestrict_biUnion`), and over a field **the Leray–Hirsch
+  theorem over an arbitrary base** from bijectivity over the open subsets of the members of an open
+  cover (`bijective_pairLerayHirsch_of_isOpenCover_field`).
+* `Cohomology/LerayHirschProduct.lean`: the absolute Leray–Hirsch map (`absLerayHirsch`), the
+  product case from TauCeti's `lerayHirschProdOfClasses_bijective`
+  (`bijective_absLerayHirsch_prod`), and the Leray–Hirsch theorem for a map that is a product over
+  the members of an open cover, field coefficients (`bijective_absLerayHirsch_of_localProduct`).
+* `Cohomology/BorelLerayHirsch.lean`: `X_G → BG` is a product over the sheets of `EG → BG`
+  (`borelChartHomeomorph`, `borelChartBaseHomeomorph`); the Leray–Hirsch theorem for `X_G → BG`
+  with field coefficients (`bijective_borelLerayHirsch`) and in the tensor form
+  `⨁_{p + q = n} Hᵖ(BG; k) ⊗ H^q(X; k) ≅ Hⁿ_G(X; k)` for a cohomology extension of the fibre
+  (`bijective_borelLerayHirschTensor`).
+* `Cohomology/BorelInduction.lean`: Cartan–Borel for a contractible free space
+  (`isWeakHomotopyEquivalence_quotientProj`); `EG` with the action restricted to a subgroup `K` is a
+  model of `EK` in cohomology with field coefficients (`bijective_borelSubgroupModelMap`, through
+  `EG ×_K (EK × X)` and `balancedProductSwap`); the canonical homeomorphism
+  `EG ×_K X ≅ EG ×_G (G ×_K X)` (`borelInductionHomeomorph`) and **induction**
+  `H*_G(G ×_K X; k) ≅ H*_K(X; k)` (`bijective_borelInduction`), a module map over
+  `H*(BG) → H*(BK)` (`borelInduction_borelCupAction`).
+* `Cohomology/BorelLocalization.lean`: for two classes vanishing on the members of an open cover
+  `{U, V}`, the cup product vanishes, in arbitrary degrees and coefficients
+  (`singularCup_eq_zero_of_union`); a class `f^*c ⌣ z` over an open embedding `f` extends when `c`
+  vanishes on an open set covering the rest (`exists_singularCohomologyMap_eq_singularCup`,
+  Mayer–Vietoris); multiplicative sets of homogeneous classes of `H*(BG; k)` (`BorelClass`,
+  `IsMultiplicative`, the powers of a class `BorelClass.Powers`), the family `𝔉(S)`
+  (`borelFamily`), spaces of finite `S`-type for finite covers (`IsFiniteSType`), the `S`-torsion
+  of their Borel cohomology (`exists_mem_vanishesOn`, `exists_mem_borelCupAction_eq_zero`),
+  tautness in absolute form (`IsBorelTaut`) and **the localization theorem**
+  `S⁻¹H*_G(X) ≅ S⁻¹H*_G(A)`, stated elementwise (`borelLocalization`, `IsBorelLocalIso`).
+* [`BorelNumerable.lean`](TopComb/Cohomology/BorelNumerable.lean) proves finite `S`-type from bounded-order numerable covers
+  using Ostrand's disjoint families. [`BorelOrbitSlice.lean`](TopComb/Cohomology/BorelOrbitSlice.lean) and [`BorelFinitistic.lean`](TopComb/Cohomology/BorelFinitistic.lean)
+  give localization for finitistic paracompact Hausdorff spaces and finite group
+  actions. For a closed taut subset it suffices to impose the orbit condition
+  on its complement (`borelLocalization_of_finitistic`). The proof uses the
+  neighbourhood form `borelLocalization_of_openCover` in `BorelLocalization.lean`.
+* [`BorelCofibration.lean`](TopComb/Cohomology/BorelCofibration.lean) derives Borel tautness from homotopy extension. In
+  [`GCW/BorelCellCover.lean`](TopComb/GCW/BorelCellCover.lean) and [`GCW/BorelCellLocalization.lean`](TopComb/GCW/BorelCellLocalization.lean) the open cell coordinates
+  and retractions to skeleta prove III(3.8) for relative complexes of bounded
+  dimension with discrete acting group and finitely many target orbits.
+  [`BorelEulerObstruction.lean`](TopComb/Cohomology/BorelEulerObstruction.lean) proves the complex representation case of III(3.10).
+* [`ElementaryCharacters.lean`](TopComb/Cohomology/ElementaryCharacters.lean) identifies the character denominators for a subgroup
+  `H` of a finite elementary abelian group. [`ElementaryFixed.lean`](TopComb/Cohomology/ElementaryFixed.lean) proves subgroup
+  localization and detects fixed points by injectivity on cohomology. The
+  comparison theorem of [`PairLocalization.lean`](TopComb/Cohomology/PairLocalization.lean) and [`PairComparison.lean`](TopComb/Cohomology/PairComparison.lean) uses the
+  relative cup product and the signed boundary formula. [`BorelExcision.lean`](TopComb/Cohomology/BorelExcision.lean) proves
+  III(3.7), and [`ElementaryRelative.lean`](TopComb/Cohomology/ElementaryRelative.lean) and [`GCW/BorelFixedCells.lean`](TopComb/GCW/BorelFixedCells.lean) give III(4.36)
+  for pairs, including bounded-dimensional equivariant CW complexes.
+  See [`Audit/BorelCofibration.lean`](Audit/BorelCofibration.lean) and [`Audit/ElementaryLocalization.lean`](Audit/ElementaryLocalization.lean).
+* [`CircleBorel.lean`](TopComb/Cohomology/CircleBorel.lean) and [`CircleBorelModel.lean`](TopComb/Cohomology/CircleBorelModel.lean) prove the parity bound in III(4.18)
+  for the diagonal Milnor circle construction. The associated complex line
+  gives the bound by induction in the Thom sequence. [`CircleBorelInvariants.lean`](TopComb/Cohomology/CircleBorelInvariants.lean)
+  identifies the invariant and ordinary upper bounds. See [`Audit/CircleBorel.lean`](Audit/CircleBorel.lean).
+* [`CircleRelativeLinear.lean`](TopComb/Cohomology/CircleRelativeLinear.lean)
+  and [`CircleRelativeLadder.lean`](TopComb/Cohomology/CircleRelativeLadder.lean)
+  bound kernels and cokernels in two long exact sequences. Applying this to
+  the [Thom pairs](TopComb/Cohomology/CircleRelativeThom.lean) of a
+  [principal circle bundle and its restriction](TopComb/Cohomology/CircleRelativePrincipal.lean)
+  proves III(4.18) for [Borel pairs](TopComb/Cohomology/CircleRelativeBorel.lean),
+  including the [invariant term](TopComb/Cohomology/CircleRelativeInvariants.lean).
+  [`CircleRelativeSplitting.lean`](TopComb/Cohomology/CircleRelativeSplitting.lean)
+  and [`CircleRelativeSplitThom.lean`](TopComb/Cohomology/CircleRelativeSplitThom.lean)
+  transport compatible splittings to relative groups. This gives III(4.19) for
+  [trivial circle actions](TopComb/Cohomology/CircleRelativeTrivial.lean) and
+  [fixed pairs](TopComb/Cohomology/CircleRelativeFixed.lean).
+  See [`Audit/CircleRelative.lean`](Audit/CircleRelative.lean).
+* `Cohomology/BorelLocalizationCyclic.lean`: for `ℤ/p`, `𝔽_p` coefficients and `S` the powers
+  of a nonzero `t ∈ H²(Bℤ/p; 𝔽_p)`, `𝔉(S)` is the trivial subgroup (`borelFamily_powers_zmod`),
+  so the localization theorem applies to the fixed point set
+  (`borelLocalization_fixedPoints_zmod`).
+* `Cohomology/BorelCyclicDegrees.lean` (III(4.7)) uses cochains on the cyclic cover
+  `EG × X → X_G` for `G = ℤ/p`. If `Hⁱ(X; 𝔽_p)` vanishes above degree `n`, multiplication by
+  any nonzero `t ∈ H²(BG; 𝔽_p)` on `Hʳ_G(X; 𝔽_p)` is surjective for `r ≥ n` and bijective
+  for `r > n` (`BorelCyclicDegrees.high_degree`).
+* `Cohomology/BorelCyclicLocalization.lean` (III(4.8)–(4.9)) realizes localization in degree `r`
+  as the direct limit under multiplication by `t`. The same bounds apply to localization
+  (`high_degree_localization`) and, for Hausdorff `X` with `X^G` taut and its complement of
+  finite `S`-type, to restriction to `X^G` (`high_degree_fixed`).
+* `Cohomology/BorelSpecialization.lean` defines the multiplicative evaluation on total
+  cohomology of `Bℤ/p` and its extension to the localization. For singular cohomology over
+  `𝔽_p`, `BorelSpecializationBaseChange.lean` gives the balancing relations and the
+  restriction isomorphism after specialization. `BorelSpecializationFixed.lean` identifies
+  the result with total cohomology of the fixed set. `BorelCyclicDimension.lean` gives
+  the dimension bound, equivalences for equality and Leray–Hirsch isomorphisms.
+  See `Audit/BorelSpecialization.lean` for III(4.10)–(4.17) and (4.20).
+* `Cohomology/BorelGradedLerayHirsch.lean`, `BorelGradedNaturality.lean`,
+  `BorelGradedSpecialization.lean`, `BorelInvariantCollapse.lean`,
+  `BorelInvariantDifferentials.lean`, `BorelInvariantDimension.lean`,
+  `BorelInvariantPageCohomology.lean`, and `BorelInvariantPages.lean` give graded naturality of
+  specialization, both inequalities through invariant cohomology and a collapse criterion via
+  the pages of the periodic cyclic double complex in III(4.15)–(4.17) and (4.20). See
+  `Audit/BorelInvariants.lean`.
+* `Cohomology/BorelEulerReduced.lean`, `BorelEulerSphere.lean`, `BorelEulerClass.lean` and
+  `BorelEulerCone.lean` construct Thom and Euler classes for prime-order cyclic actions on
+  mod `p` cohomology spheres, both in reduced Borel cohomology and on the fibrewise cone pair.
+  The formula `deg(f^G) e(Y) = deg(f) e(X)` relates the two degrees even for a fixed
+  zero-sphere. `BorelEulerTransgression.lean`, `BorelEulerUniversal.lean`, `BorelEulerFree.lean`
+  and `BorelEulerCompact.lean` treat the empty fixed sphere by transgression in the periodic
+  cyclic resolution and prove nonvanishing of the degree for targets of finite `S`-type,
+  including compact Hausdorff targets without fixed points. See `Audit/BorelEuler.lean`
+  for III(4.24)–(4.29).
+* `Cech/CyclicSquare.lean` gives the Euler characteristic congruence modulo `p²` for
+  the order `p` subgroup of a cyclic group of order `p²` and the parity assertion of
+  III(4.31). `Cech/SemifreePGroup.lean` proves that the fixed set of a semifree action
+  of `ℤ/p × ℤ/p` on a finitistic mod `p` Čech cohomology sphere has the same cohomology
+  dimension as the sphere (III(4.41)).
+* [`Cohomology/QuaternionCenter.lean`](TopComb/Cohomology/QuaternionCenter.lean)
+  reduces the dimension calculation for quaternion two-groups to a subgroup of order eight.
+  [`QuaternionOperators.lean`](TopComb/Cohomology/QuaternionOperators.lean),
+  [`QuaternionCocycles.lean`](TopComb/Cohomology/QuaternionCocycles.lean),
+  [`QuaternionRelative.lean`](TopComb/Cohomology/QuaternionRelative.lean),
+  [`QuaternionStaircase.lean`](TopComb/Cohomology/QuaternionStaircase.lean) and
+  [`QuaternionCentral.lean`](TopComb/Cohomology/QuaternionCentral.lean) compare the
+  four-periodic cochain operators with those of the central involution and lift relative
+  cocycles to the Borel construction.
+* [`QuaternionSphereAction.lean`](TopComb/Cohomology/QuaternionSphereAction.lean),
+  [`QuaternionFinitistic.lean`](TopComb/Cohomology/QuaternionFinitistic.lean) and
+  [`QuaternionLocalization.lean`](TopComb/Cohomology/QuaternionLocalization.lean)
+  prove `4 ∣ n − r` for a finitistic mod-two cohomology sphere of dimension `n` with
+  Borel-taut central fixed sphere of dimension `r`, and `4 ∣ n + 1` for an empty fixed set
+  (`quaternion_gap`, `quaternion_empty`).
+  [`QuaternionPairs.lean`](TopComb/Cohomology/QuaternionPairs.lean) extends localization
+  at a degree-four class to closed invariant pairs with Borel-taut central fixed sets.
+* [`QuaternionSpecialization.lean`](TopComb/Cohomology/QuaternionSpecialization.lean),
+  [`QuaternionEvaluation.lean`](TopComb/Cohomology/QuaternionEvaluation.lean) and
+  [`QuaternionGrading.lean`](TopComb/Cohomology/QuaternionGrading.lean) identify the
+  specialization with cohomology of the central fixed space, graded modulo four, given
+  degreewise finite-dimensional cohomology and a cohomology extension of the fibre
+  (`gradedFixedEquiv`).
+  [`QuaternionCoefficients.lean`](TopComb/Cohomology/QuaternionCoefficients.lean)
+  constructs the evaluation from rank one in degree zero, four-periodicity and nilpotence
+  outside degrees divisible by four. See [`Audit/QuaternionAction.lean`](Audit/QuaternionAction.lean)
+  for III(4.32)–(4.34).
+* [`Cohomology/BorelFormulaDimension.lean`](TopComb/Cohomology/BorelFormulaDimension.lean)
+  defines the mod `p` Čech fixed sphere dimension, with value `−1` for the empty set.
+  [`BorelFormulaFactors.lean`](TopComb/Cohomology/BorelFormulaFactors.lean),
+  [`BorelFormulaHyperplanes.lean`](TopComb/Cohomology/BorelFormulaHyperplanes.lean) and
+  [`BorelFormulaCharacters.lean`](TopComb/Cohomology/BorelFormulaCharacters.lean)
+  identify the same localization denominators in products of linear forms and cup
+  products of character classes for elementary abelian groups.
+* [`BorelFormulaExterior.lean`](TopComb/Cohomology/BorelFormulaExterior.lean) and
+  [`BorelFormulaLocal.lean`](TopComb/Cohomology/BorelFormulaLocal.lean) recover Euler
+  multiplicities from localized quotients in the polynomial–exterior algebra
+  (`Comparison.formula`). [`BorelFormulaGysin.lean`](TopComb/Cohomology/BorelFormulaGysin.lean)
+  and [`BorelFormulaRestriction.lean`](TopComb/Cohomology/BorelFormulaRestriction.lean)
+  deduce the degree sum by singular Borel localization for finitistic spaces with taut
+  fixed sets, a graded polynomial projection and principal Euler ideals. Matching Euler
+  degrees with dimension drops gives `n − r = ∑ H, (n(H) − r)` (`DimensionFormula.integer`).
+* [`BorelFormulaTorus.lean`](TopComb/Cohomology/BorelFormulaTorus.lean) encodes the
+  codimension-one fixed dimensions of a rational Čech sphere by a product of weight forms
+  for torus actions with finitistic subtorus orbit spaces, finitely many isotropy groups
+  and no stationary points. For compact spaces
+  [`BorelFormulaSubtori.lean`](TopComb/Cohomology/BorelFormulaSubtori.lean) recovers
+  every subtorus fixed dimension from the same multiplicities (`torus_formula_subtori`).
+  See [`Audit/BorelFormula.lean`](Audit/BorelFormula.lean) for III(4.35)–(4.40).
+* [`TorusDimensionOrbit.lean`](TopComb/Cech/TorusDimensionOrbit.lean) computes
+  the rational Čech ranks of a circle orbit pair relative to a nonempty
+  stationary sphere. [`TorusDimensionUnion.lean`](TopComb/Cech/TorusDimensionUnion.lean)
+  and [`TorusDimensionPieces.lean`](TopComb/Cech/TorusDimensionPieces.lean)
+  split the fixed part of that pair. In [`TorusDimensionFormula.lean`](TopComb/Cech/TorusDimensionFormula.lean)
+  the fixed-set rank theorem gives Borel's formula for the nonempty stationary
+  case of tom Dieck III(4.40).
+* [`TorusDimensionWeights.lean`](TopComb/Cech/TorusDimensionWeights.lean),
+  [`TorusDimensionSubtori.lean`](TopComb/Cech/TorusDimensionSubtori.lean) and
+  [`TorusDimensionConnected.lean`](TopComb/Cech/TorusDimensionConnected.lean)
+  give unique multiplicities computing the shifted dimensions for all
+  connected subgroups, allowing empty fixed spaces. [`TorusDimensionInteger.lean`](TopComb/Cech/TorusDimensionInteger.lean)
+  gives the integer formula with dimension `−1` on the empty set.
+  [`TorusDimensionCompact.lean`](TopComb/Cech/TorusDimensionCompact.lean)
+  treats compact Hausdorff spheres with finitely many isotropy groups
+  for any compact connected abelian Lie group.
+* [`TorusDimensionModel.lean`](TopComb/Cech/TorusDimensionModel.lean)
+  constructs a continuous real representation realizing the shifted fixed
+  dimensions on connected subgroups. [`TorusDimensionFactors.lean`](TopComb/Cech/TorusDimensionFactors.lean)
+  transports this representation to an abstract torus and detects dimension
+  rises in any irreducible factorization of the weight polynomial.
+  See [`Audit/TorusDimension.lean`](Audit/TorusDimension.lean).
+* [`SemifreeSphere.lean`](TopComb/TransformationGroups/SemifreeSphere.lean) constructs the product of a sphere and a star of intervals
+  indexed by a finite group. [`SemifreeSphereDimension.lean`](TopComb/TransformationGroups/SemifreeSphereDimension.lean) and [`SemifreeSphereCohomology.lean`](TopComb/TransformationGroups/SemifreeSphereCohomology.lean)
+  give compactness, the covering-dimension bound, and the degree-one example in
+  III(4.42). See [`Audit/SemifreeSphere.lean`](Audit/SemifreeSphere.lean).
+* `GroupTheory/CyclicAbelianPGroup.lean` classifies finite `p`-groups with cyclic abelian
+  subgroups, constructing an isomorphism to `QuaternionGroup (2 ^ (k + 1))` in the
+  noncyclic case (III(4.43)). `Cech/FreePGroup.lean` applies this to free actions on
+  mod `p` cohomology spheres. `Audit/CyclicAbelianPGroup.lean` checks these statements
+  together with III(4.31) and (4.41).
+* [`Cohomology/SpherePeriodCup.lean`](TopComb/Cohomology/SpherePeriodCup.lean) and
+  [`SpherePeriodComplex.lean`](TopComb/Cohomology/SpherePeriodComplex.lean) construct the
+  Euler class of an oriented spherical complex of projective integral representations
+  of a finite group `G`.
+  Right cup product by this class is bijective in every Tate degree for all coefficients
+  (`Oriented.euler_period`). [`SpherePeriodOrder.lean`](TopComb/Cohomology/SpherePeriodOrder.lean)
+  gives its exact order `|G|` and periodicity in positive group cohomology.
+* [`SpherePeriodForget.lean`](TopComb/Cohomology/SpherePeriodForget.lean) and
+  [`SpherePeriodCellular.lean`](TopComb/Cohomology/SpherePeriodCellular.lean) identify
+  cellular and singular homology as representations.
+  [`SpherePeriodAction.lean`](TopComb/Cohomology/SpherePeriodAction.lean) gives period `n + 1`
+  for a finite-dimensional free `G`-CW complex with the integral homology of an
+  `n`-sphere, `n > 0`, and invariant orientation (`SpherePeriod.periodicity`).
+  [`SpherePeriodLift.lean`](TopComb/Cohomology/SpherePeriodLift.lean) and
+  [`SpherePeriodIntegral.lean`](TopComb/Cohomology/SpherePeriodIntegral.lean) reduce the
+  integral cohomology sphere case to this one for finitely generated homology.
+* [`SpherePeriodTrace.lean`](TopComb/Cohomology/SpherePeriodTrace.lean) and
+  [`SpherePeriodOrientation.lean`](TopComb/Cohomology/SpherePeriodOrientation.lean)
+  compute the degree `(−1)^(n+1)` of each nonidentity element for finite complexes.
+  [`SpherePeriod.lean`](TopComb/Cohomology/SpherePeriod.lean) gives additive periodicity
+  in positive degrees of `H*(BG; ℤ)` and the generator in degree `n + 1`
+  (`baseEuler_generator`). See [`Audit/SpherePeriod.lean`](Audit/SpherePeriod.lean) for III(4.44).
+* [`ElementaryDimension.lean`](TopComb/GroupTheory/ElementaryDimension.lean) proves the hyperplane formula of III(4.40) on all
+  Borel–Smith tables for elementary abelian groups and computes it on the
+  fixed subspaces of real representations (`linearSphere_formula`).
+* `GroupTheory/AbelianDimensions.lean`, `AbelianSmith.lean`, `BorelSmith.lean`,
+  `BorelSmithRank.lean`, `CyclicIndicator.lean`, `CyclicMobius.lean`,
+  `DimensionRestriction.lean`, `ElementaryQuotient.lean`, `RealDimensions.lean`,
+  `RealParity.lean`, and `RepresentationDimensions.lean` compute ranks of Borel–Smith functions
+  and real dimension functions for finite groups. They prove cyclic detection, the Borel–Smith
+  conditions for virtual representations, integral realization for abelian groups and
+  realization after a common multiple for nilpotent groups in III §5. See
+  `Audit/BorelSmith.lean`.
+* `GroupTheory/AdamsOperations.lean`, `AdamsGalois.lean`, `AdamsBasis.lean` and
+  `AdamsSimple.lean` construct Adams operations on the representation ring of a finite group
+  over a field of characteristic zero. Operations of exponent prime to the group order
+  permute irreducibles and preserve fixed dimensions. `AdamsNorm.lean`, `AdamsKernel.lean`
+  and `AdamsOrbits.lean` identify the kernel of the dimension function with the subgroup
+  generated by Adams differences and give an integral basis of the image indexed by
+  irreducible orbits. `AdamsDetection.lean` tests virtual and actual realizability orbit by
+  orbit. `AdamsComplexRank.lean` transfers the common multiple for nilpotent groups to complex
+  representations. See `Audit/AdamsDimensions.lean` for III(5.8)–(5.10).
+* `GroupTheory/NormalPlaneQuaternion.lean` proves that the abelian subgroups of
+  generalized quaternion groups are cyclic. `NormalPlane.lean`, `NormalPlaneOdd.lean`,
+  `NormalPlaneTwo.lean`, `NormalPlaneIndex.lean`, `NormalPlanePresentations.lean` and
+  `NormalPlaneClassification.lean` classify the finite `p`-groups without a normal
+  elementary abelian subgroup of rank two. `NormalPlaneCyclic.lean`, `NormalPlaneExceptional.lean`,
+  `NormalPlaneBounds.lean` and `NormalPlaneDegree.lean` determine faithful irreducible degrees
+  and fixed dimensions. See `Audit/NormalPlane.lean` for III(4.43), (5.11) and (5.17).
+* `GroupTheory/CyclicExpansion.lean` proves existence, uniqueness and divisibility of the
+  coefficients of an abelian Borel–Smith function in the basis of subgroup indicators.
+  `EffectiveDimensions.lean` constructs the additive monoid of dimension tables of actual
+  representations. `ComplexDimensions.lean` compares real and complex fixed dimensions.
+* `GroupTheory/PlaneLines.lean`, `PlaneInduction.lean`, `PlaneCentralizer.lean`,
+  `PlaneFixed.lean`, `PlaneDecomposition.lean` and `PlaneSeparation.lean` treat the induction
+  and direct sum in III(5.12). For III(5.17) they also give a common cyclotomic substitution
+  between faithful irreducible characters in the noncyclic cases of III(5.11).
+* `GroupTheory/DimensionTest.lean`, `TestCondition.lean`, `DeflatedSimple.lean`,
+  `DeflatedTest.lean`, `DeflatedSmith.lean`, `FixedTest.lean`, `PlaneTest.lean` and
+  `EffectiveTest.lean` detect dimension tables by differences across sections of order `p`
+  and lift the detecting pairs through quotients and normalizers. `CyclicTest.lean`,
+  `CyclicTwoTest.lean`, `DihedralTestEigen.lean`, `DihedralTestGroup.lean`,
+  `DihedralTestDegree.lean`, `DihedralTest.lean` and `ExceptionalTest.lean` supply
+  the cases without a normal plane. `PGroupDimensions.lean` gives integral realization and
+  characterizes actual real and complex dimensions for all finite `p`-groups.
+* `GroupTheory/NilpotentSplit.lean`, `NilpotentSlices.lean`, `NilpotentTensor.lean`,
+  `NilpotentTransport.lean`, `NilpotentExpansion.lean` and `NilpotentProduct.lean`
+  separate an odd Sylow factor and realize the coefficients of its irreducible dimension
+  tables on the complement. `NilpotentDimensions.lean` proves integral realization for
+  every finite nilpotent group, including complex realization of even-valued tables.
+  See `Audit/NilpotentDimensions.lean` for III(5.4), (5.12)–(5.14) and (5.17).
 * `GroupTheory/NoncyclicPGroupQuotient.lean`: a non-cyclic finite `p`-group has a quotient
   isomorphic to `ℤ/p × ℤ/p` (`exists_quotient_mulEquiv_zmod_prod_of_not_isCyclic`), via two
   distinct subgroups of index `p` whose intersection has index `p²` (`index_inf_eq_sq_of_ne`).
@@ -5171,7 +5478,12 @@ vendored embedding theorems), `Audit/Mostow.lean`, `Audit/CoveringAction.lean`,
 The library results behind Chapter I, Sections 1–8, 10 and 11, of T. tom Dieck, *Transformation
 Groups* (de Gruyter Studies in Mathematics 8, 1987) that are not already in the Bredon part above.
 The book package `books/transformation-groups` states them in the book's form, by its numbering.
-Namespace `TopComb`; audit `Audit/TransformationGroupsTomDieck.lean`.
+The results are in `TopComb`. The audits include `Audit/TransformationGroupsTomDieck.lean`,
+`Audit/MultiplicativePushforward.lean`, `Audit/GroupInduction.lean`, `Audit/TwistedBundles.lean`,
+`Audit/NumerableRefinement.lean`, `Audit/TwistedTranslation.lean`, `Audit/IntervalMesh.lean`,
+`Audit/TwistedJoin.lean`, `Audit/TwistedJoinMetric.lean`, `Audit/TwistedClassifyingMetric.lean`,
+`Audit/TwistedTransport.lean`, `Audit/TwistedMotion.lean`, `Audit/TwistedNumerableTransport.lean`
+and `Audit/TwistedClassification.lean`.
 
 * `TransformationGroups/ProperActions.lean`: proper actions in the book's form, through the map
   `θ(g, x) = (x, g x)` (`actionGraphMap`, `properSMul_iff_isProperMap_actionGraphMap`); orbit maps
@@ -5202,6 +5514,102 @@ Namespace `TopComb`; audit `Audit/TransformationGroupsTomDieck.lean`.
   (`isHomeomorph_of_continuous_translationFunction`);
   induced bundles are principal and bundle maps are induced (`InducedBundle`,
   `HasEquivariantCharts.inducedBundle`, `HasEquivariantCharts.isHomeomorph_toInducedBundle`).
+* `TransformationGroups/TwistedBundles.lean` (I(8.7), (8.9)) defines twisted principal bundles
+  (`IsTwistedBundle`) using the product topology on `G ⋊[α] Γ`. The action of `(g, γ)` is
+  `x ↦ g • (γ • x)`. The stabilizer over the identity coset of `Γ/Λ` is the graph of a twisted
+  cocycle with the `G` coordinate inverted (`stabilizer_eq_graph`). The graph models give bundles
+  over `Γ/Λ` when the quotient has local sections (`TwistedCocycle.isTwistedBundle`).
+* `TransformationGroups/TwistedRealBundles.lean` (I(8.8)) treats complex conjugation on `U(n)`.
+  The twisting law is equivalent to the induced involution `[v, x] ↦ [v̄, τ x]` on the associated
+  bundle (`TwistedBundle.isTwistedBundle_iff_realAssociated`).
+* `TransformationGroups/TwistedBundleLocal.lean` (I(8.9)–(8.10)) describes local objects over one
+  orbit. For compact Lie groups `Γ` and `G` and a completely regular Hausdorff total space, the
+  slice theorem gives local triviality (`IsTwistedBundle.isLocallyTrivial`).
+* `TransformationGroups/TwistedBundleNumerable.lean` defines numerability by an invariant partition
+  of unity and maps to the disjoint union of local models (`TwistedBundle.LocalFamily`). The rank
+  partition reduces an arbitrary index set to a countable one (`isNumerable_of_partition`).
+  Numerable bundles are locally trivial (`IsTwistedBundle.IsNumerable.isLocallyTrivial`).
+* `TransformationGroups/TwistedJoin.lean` constructs the countable `MilnorJoin` with continuous
+  weights and labels continuous where their weights are positive.
+* `TransformationGroups/TwistedJoinBundle.lean` uses the join of local models for the numerable
+  twisted bundle of I(8.11)–(8.12) (`TwistedBundle.joinNumerable`). Every numerable twisted
+  bundle admits an equivariant map to this join (`TwistedBundle.exists_join_map`).
+* `TransformationGroups/TwistedJoinHomotopy.lean` shifts the coordinates of equivariant maps to
+  the join to disjoint sets of indices. Interpolation then proves uniqueness up to equivariant
+  homotopy (`MilnorJoin.equivariant_homotopy`, I(6.14)).
+* `TransformationGroups/TwistedTransport.lean` (I(8.13), (8.15)) gives the actions on pullbacks
+  and shows that transport along a cylinder identifies the endpoint pullbacks
+  (`pullbacksIso_of_transport`). For discrete structure groups, covering homotopy lifting supplies
+  transport without a numerability hypothesis (`hasTransport_of_discrete`).
+* `TransformationGroups/TwistedTransportFinite.lean` treats the local moves for finite acting
+  groups. Gluing over the orbit space yields transport for locally trivial bundles and identifies
+  pullbacks along equivariantly homotopic maps when the parameter space is `T₁` with paracompact
+  Hausdorff orbit space (`hasTransport_of_finite`, `pullbacksIso_of_finite`).
+* `TransformationGroups/NumerableRefinement.lean` proves Dold's subdivision lemma (I(8.14)).
+  A numerable cover of `B × I` gives a numerable cover of `B` with a uniform subdivision of `I`
+  over each member. Refinement preserves invariance and countability
+  (`exists_invariant_numerable_tube_refinement`, `exists_countable_tube_refinement`).
+* `TransformationGroups/TwistedTranslation.lean` extends the translation function equivariantly
+  from pairs of points in one fibre to an invariant neighbourhood (`exists_translation_extension`)
+  for compact Lie groups, Hausdorff total space `X` and normal `X × X`.
+* `TransformationGroups/IntervalMesh.lean` uses minima over compact orbits to choose continuous
+  invariant step sizes for transport over an interval (`exists_invariant_mesh`).
+* `TransformationGroups/TwistedMotion.lean` converts a translation extension into motion between
+  nearby fibres. Iterating the motion gives equivariant transport along sequences that stabilize
+  locally (`TwistedMotion.follow`). A continuous step size on the path space of a metrizable
+  base gives endpoint lifting over arbitrary parameter spaces (`TwistedMotion.liftEnd`).
+* `TransformationGroups/TwistedJoinMetric.lean` proves metrizability of the countable join
+  for any metrizable label space (`MilnorJoin.metrizableSpace`).
+* `TransformationGroups/TwistedClassifyingMetric.lean` applies this to the local objects
+  for compact Lie groups. Both the total space and base of the universal bundle are
+  metrizable (`joinTotal_metrizableSpace`, `joinBase_metrizableSpace`).
+* `TransformationGroups/TwistedNumerableTransport.lean` proves transport over a cylinder
+  and invariance under equivariant homotopy for numerable bundles for compact Lie groups
+  (`hasTransport_of_numerable`, `pullbacksIso_of_numerable`).
+* `TransformationGroups/TwistedClassification.lean` identifies every numerable twisted
+  bundle with a pullback of the join (`exists_iso_join_pullback`). For compact Lie groups
+  the pullbacks are isomorphic exactly when the classifying maps are equivariantly
+  homotopic (`pullbacksIso_iff`).
+* `TransformationGroups/DoldDeformation.lean` glues local deformations over a numerable
+  principal bundle. `DoldCylinder.lean` contracts the mapping path space of a homotopy
+  equivalence over its target. `DoldFamily.lean` constructs equivariant families of inverses,
+  `DoldAssociated.lean` descends them and their homotopies to associated bundles, and
+  `DoldPrincipal.lean` supplies the partition of unity and paracompact versions of I(8.16).
+  The checks are in `Audit/DoldAssociated.lean`.
+* `TransformationGroups/UniversalTwistedMilnor.lean` and `UniversalTwistedJoin.lean` give
+  maps to Milnor’s bundle and substitution into joins. `UniversalTwisted.lean` and
+  `UniversalTwistedBorel.lean` compare the ordinary and equivariant classifying spaces and
+  their Borel constructions for the trivial twist. `UniversalTwistedLift.lean` and
+  `UniversalTwistedEquivalence.lean` give equivariant lifts of homotopies and the three
+  equivalences in I(8.18). `UniversalTwistedQuotient.lean` gives the quotient bundle and
+  the comparison square of I(8.17). See `Audit/UniversalTwisted.lean`.
+* `TransformationGroups/BorelComparison.lean`, `BorelComparisonChange.lean`,
+  `BorelComparisonClasses.lean`, `BorelComparisonFiber.lean`,
+  `BorelComparisonFiberClasses.lean`, `BorelComparisonNatural.lean`,
+  `BorelComparisonNaturality.lean`, `BorelComparisonOver.lean`,
+  `BorelComparisonRepresentable.lean`, `BorelComparisonRestricted.lean`, and
+  `BorelComparisonYoneda.lean` prove I(8.19) by evaluation on the identity, restriction to
+  numerable principal spaces and comparison over the classifying space. See
+  `Audit/BorelComparison.lean`.
+* `TransformationGroups/AbelianBundleAlpha.lean`, `AbelianBundleBorel.lean`,
+  `AbelianBundleClasses.lean`, `AbelianBundleClassifying.lean`, `AbelianBundleComparison.lean`,
+  `AbelianBundleGeometric.lean`, `AbelianBundleGroup.lean`, `AbelianBundleIso.lean`,
+  `AbelianBundleNumerable.lean`, `AbelianBundleOrdinary.lean`, `AbelianBundlePoints.lean`,
+  `AbelianBundlePullback.lean`, and `AbelianBundleTotal.lean` construct the abelian group of
+  bundle classes, its geometric Borel homomorphism and the comparison on homotopy classes for
+  compact Lie groups in I(8.20). See `Audit/AbelianBundle.lean`.
+* `TransformationGroups/Lashof.lean` proves the **Lashof–May–Segal isomorphism** I(8.21)
+  on all bundle classes over a `G`-complex, more generally over any paracompact Hausdorff
+  base, for compact Hausdorff `G` and compact abelian Lie `A`. `LashofLog.lean`,
+  `LashofAverage.lean`, `LashofGauge.lean`, `LashofInjective.lean`, `LashofCorrection.lean`
+  and `LashofImage.lean` use based logarithms and Haar averaging to prove injectivity and
+  characterize the image by pullback to `EG × X`. `LashofNumerable.lean`,
+  `LashofUnderlying.lean` and `LashofComparison.lean` give the isomorphisms on numerable
+  bundles and on homotopy classes for compact Lie groups over arbitrary bases.
+  `LashofCompact.lean`, `LashofSeparation.lean`, `LashofLayers.lean`, `LashofNormal.lean`,
+  `LashofComplex.lean` and `LashofParacompact.lean` establish the paracompactness of
+  `G`-complexes and their Borel constructions and remove the numerability assumption.
+  See `Audit/Lashof.lean`.
 * `TransformationGroups/AdmissiblePairs.lean`: `I(X, Y) = {(x, y) | G_x ⊆ G_y}`, the map
   `q : I(X, Y)/G → X/G` and admissible pairs (`isotropyPairs`, `IsAdmissible`); equivariant maps and
   equivariant homotopies as sections and homotopies of sections
@@ -5241,10 +5649,18 @@ Namespace `TopComb`; audit `Audit/TransformationGroupsTomDieck.lean`.
 * `TransformationGroups/Coinduction.lean`: coinduction `m_H^G X` (`Coinduced`,
   `Coinduced.continuousSMul`) and its adjunction with restriction (`Coinduced.equiv`); pull-backs
   of `G`-spaces and `p^* f_* = F_* P^*` (`fiberProduct`, `pullbackPushforwardHomeomorph`).
+* `TransformationGroups/MultiplicativePushforward.lean` (I(4.13)) takes the product of the fibres
+  of `X → A` over each fibre of `f : A → B` for discrete `G`-sets. Reindexing by the pullback
+  square gives the equivariant homeomorphism `p^* f₍ₘ₎ X ≅ F₍ₘ₎ P^* X`, natural in `X`
+  (`MultiplicativePushforward.baseChange`, `baseChange_natural`).
 * `Algebra/CategoryModules/Induction.lean`: free modules on `Γ`-sets and `R Hom(?, y)`, their
   universal properties and projectivity (`freeModule`, `freeModuleHomEquiv`, `freeYonedaHomEquiv`,
   `projective_freeModule`); restriction and induction along functors and the adjunction
   `Ind_F ⊣ Res_F` (`restrictionFunctor`, `inductionFunctor`, `indAdjunction`, `indCompIso`).
+* `Algebra/CategoryModules/GroupInduction.lean` (I(11.10)) identifies induction along a group
+  homomorphism `G → H` viewed as a functor of one-object categories with induction of
+  representations. Inversion converts right modules to left representations (`rightModuleRep`).
+  The natural isomorphism `groupInductionIso` is explicit on tensors (`groupInductionIso_tensor`).
 * `TransformationGroups/SmashProduct.lean`: pointed `G`-maps, pointed `G`-homotopy and the sets
   `[X, Y]^G_0` (`PointedEquivariantMap`, `PointedEquivariantHomotopyClasses`); the descent of
   equivariant maps and homotopies along `X → X/A` (`Collapse` of `GCW/Quotient.lean`) when they
@@ -5258,6 +5674,10 @@ Namespace `TopComb`; audit `Audit/TransformationGroupsTomDieck.lean`.
   `fixedSphereHomeomorph`); a `G`-space embedding equivariantly in an orthogonal representation of
   a compact Lie group is separable metrizable, finite-dimensional, with finitely many orbit types
   (`necessary_of_isEmbedding_orthogonal`).
+* `TransformationGroups/SphereHomogeneous.lean`: tom Dieck I(2.13), `Sⁿ ≅ O(n + 1)/O(n)`: `O(n + 1)`
+  acts transitively on the unit sphere (`orbit_single_zero_eq_sphere`), the equivariant
+  homeomorphism `sphereHomeomorphQuotient`, and the isotropy group of `e₀` is `O(n)`
+  (`stabilizerSphereMulEquiv`).
 * `TransformationGroups/NumerableFamilies.lean`: Dold's lemma, a locally finite (and invariant)
   partition of unity with smaller supports from any partition of unity (`doldPartition`,
   `doldPartition_ne_zero`, `doldPartition_smul`); `𝔉`-numerable `G`-spaces and their pull-backs
@@ -5267,6 +5687,94 @@ Namespace `TopComb`; audit `Audit/TransformationGroupsTomDieck.lean`.
   (`singularPart`, `splitting`); `S_x R Hom(?, y)` is zero for `y ≇ x` and `R[x]` for `y ≅ x`
   (`splitting_freeYoneda_isZero`, `splittingFreeYonedaIso`); induction of free modules
   (`inductionFreeYonedaIso`) and `S_y E_x = 0` for `x ≇ y` (`splitting_extension_subsingleton`).
+* `Algebra/CategoryModules/EISplitting.lean` gives `S_x E_x ≅ id` naturally.
+  `EISplittingFree.lean` deals with free presentations and finite type.
+  `EISplittingCokernel.lean` removes an isomorphism class of maximal objects from a
+  generating set. `EISplittingTheorem.lean` decomposes finite-type projective modules
+  into the summands `E_x S_x M`, including a finite version. The checks for I(11.16)–(11.22)
+  are in `Audit/EISplitting.lean`.
+* `Algebra/CategoryModules/EIKFunctor.lean`, `EIKInduction.lean`, `EIKIrreducible.lean`,
+  `EIKOne.lean`, `EIKQuotient.lean`, `EIKSplitting.lean`, `EIKTensor.lean`, `EIKTheory.lean`,
+  and `EIKZero.lean` give presentations, splittings and induction for seven K-groups of
+  EI-categories. The two K₀ comparisons use `TauCeti.SplitK0`. The restriction formulas use
+  bimodules of irreducible arrows. See `Audit/EIKTheory.lean`.
+* `Algebra/CategoryModules/EIExternal.lean`, `EIExternalGenerators.lean`,
+  `EIExternalExtension.lean` and `EIExternalNatural.lean` compare extension and splitting
+  with external tensor products of modules over EI-categories, naturally in both modules.
+  `EIExternalExact.lean` and `EIExternalSequence.lean` identify the singular part at a pair
+  of objects and give the right-exact sequence of coefficient modules without flatness
+  assumptions. See `Audit/EIExternal.lean` for I(11.30)–(11.32).
+* `Algebra/CategoryModules/EIRestriction.lean` and `EIRestrictionModules.lean` decompose
+  restricted representables along admissible functors using orbits of irreducible arrows.
+  `EIRestrictionCover.lean`, `EIRestrictionConverse.lean` and `EIRestrictionFinite.lean`
+  detect admissibility by preservation of finite free modules over the integers or, for
+  finite source automorphism groups, over any nontrivial commutative ring (I(11.38)–(11.39)).
+  `EIRestrictionOrbits.lean`, `EIRestrictionWhitehead.lean` and `EIRestrictionKTheory.lean`
+  prove the signed permutation relation in Whitehead groups
+  and compute the restriction matrix on the seven K-groups by tensoring with the
+  irreducible-arrow bimodules of I(11.42)–(11.43). See `Audit/EIRestriction.lean`.
+* [`Algebra/CategoryModules/EIRestrictionResidual.lean`](TopComb/Algebra/CategoryModules/EIRestrictionResidual.lean)
+  extends I(11.39)(i) over any nonzero commutative ring `R`. For an EI source,
+  admissibility is equivalent to restriction preserving finite free modules if finite
+  quotients detect each automorphism of prime order invertible in `R`
+  (`kAdmissible_iff_detectable_prime_order`). This includes residually finite and
+  virtually torsion-free source automorphism groups.
+  See [`Audit/EIRestrictionResidual.lean`](Audit/EIRestrictionResidual.lean).
+* [`EIPermutation.lean`](TopComb/Algebra/CategoryModules/EIPermutation.lean) and [`EIPermutationModules.lean`](TopComb/Algebra/CategoryModules/EIPermutationModules.lean) express equivariant changes of basis
+  on permutation modules by finitely supported columns. [`EIPermutationBasis.lean`](TopComb/Algebra/CategoryModules/EIPermutationBasis.lean)
+  bounds stabilizers, and [`EIPermutationCount.lean`](TopComb/Algebra/CategoryModules/EIPermutationCount.lean) proves the trace identity with
+  stabilizer weights. [`EIPermutationLift.lean`](TopComb/Algebra/CategoryModules/EIPermutationLift.lean) lifts the finitely many coefficients to
+  an integral polynomial ring and squares the two inverse errors at each iteration.
+  Krull intersection gives an integer trace equality, even for coefficients of
+  positive characteristic. [`EIRestrictionFixed.lean`](TopComb/Algebra/CategoryModules/EIRestrictionFixed.lean) applies this argument to prove
+  I(11.39)(i) over any fixed nonzero commutative ring, with no finiteness
+  restriction on the automorphism groups (`kAdmissible_iff_fixed_ring`).
+  [`EIAdmissibleOver.lean`](TopComb/Algebra/CategoryModules/EIAdmissibleOver.lean) identifies the orbit and irreducible module conditions in
+  I(11.38). See [`Audit/EIPermutationCount.lean`](Audit/EIPermutationCount.lean), [`Audit/EIPermutationLift.lean`](Audit/EIPermutationLift.lean) and
+  [`Audit/EIRestrictionFixed.lean`](Audit/EIRestrictionFixed.lean).
+* [`TransformationGroups/DiscreteFundamental.lean`](TopComb/TransformationGroups/DiscreteFundamental.lean)
+  constructs the discrete equivariant fundamental category `DiscreteFundamental` of I(10.9)
+  from orbit maps and path classes in equivariant mapping spaces.
+  [`DiscreteSubgroup.lean`](TopComb/TransformationGroups/DiscreteSubgroup.lean),
+  [`DiscreteOrbitLift.lean`](TopComb/TransformationGroups/DiscreteOrbitLift.lean),
+  [`DiscreteChange.lean`](TopComb/TransformationGroups/DiscreteChange.lean) and
+  [`DiscreteChangeFunctor.lean`](TopComb/TransformationGroups/DiscreteChangeFunctor.lean)
+  lift paths of orbit maps and identify the subgroup category in ambient homogeneous
+  coordinates (`DiscreteSubgroup.induced`).
+* [`DiscreteAdmissible.lean`](TopComb/TransformationGroups/DiscreteAdmissible.lean),
+  [`DiscreteIndex.lean`](TopComb/TransformationGroups/DiscreteIndex.lean) and
+  [`DiscreteInduction.lean`](TopComb/TransformationGroups/DiscreteInduction.lean)
+  prove admissibility of change of groups for a closed finite-index subgroup of a
+  compact group. The index counts restricted orbits with the prescribed stabilizer
+  and path component in the fixed space (`changeGroup_admissible`, `changeGroup_index`).
+  [`DiscreteManifold.lean`](TopComb/TransformationGroups/DiscreteManifold.lean) gives the
+  equal-dimensional case by invariance of domain (`manifoldChange_admissible`).
+  See [`Audit/DiscreteAdmissible.lean`](Audit/DiscreteAdmissible.lean) for I(11.40).
+* [`TransformationGroups/FundamentalOrbit.lean`](TopComb/TransformationGroups/FundamentalOrbit.lean)
+  defines the equivariant fundamental category of a compact group and its projections.
+  [`FundamentalOrbitUnderlying.lean`](TopComb/TransformationGroups/FundamentalOrbitUnderlying.lean)
+  recovers the underlying fundamental groupoid for the trivial group.
+  [`FundamentalOrbitExact.lean`](TopComb/TransformationGroups/FundamentalOrbitExact.lean),
+  [`FundamentalOrbitComponents.lean`](TopComb/TransformationGroups/FundamentalOrbitComponents.lean)
+  and [`FundamentalOrbitDiscrete.lean`](TopComb/TransformationGroups/FundamentalOrbitDiscrete.lean)
+  give the automorphism sequences I(10.8) and I(10.10).
+  [`FundamentalOrbitCover.lean`](TopComb/TransformationGroups/FundamentalOrbitCover.lean)
+  constructs the contravariant universal covering functor I(10.13).
+  [`FundamentalOrbitPullback.lean`](TopComb/TransformationGroups/FundamentalOrbitPullback.lean),
+  [`FundamentalOrbitTopology.lean`](TopComb/TransformationGroups/FundamentalOrbitTopology.lean)
+  and [`FundamentalOrbitGroup.lean`](TopComb/TransformationGroups/FundamentalOrbitGroup.lean)
+  give the topology of the extension and prove continuity of the group operations.
+* [`FundamentalOrbitLift.lean`](TopComb/TransformationGroups/FundamentalOrbitLift.lean)
+  lifts loops and homotopy squares in a principal orbit quotient.
+  [`FundamentalOrbitBorel.lean`](TopComb/TransformationGroups/FundamentalOrbitBorel.lean)
+  and [`FundamentalOrbitComparison.lean`](TopComb/TransformationGroups/FundamentalOrbitComparison.lean)
+  identify discrete automorphisms with the fundamental group of the Borel space
+  (`FundamentalOrbit.borelEquiv`).
+  [`FundamentalOrbitFibration.lean`](TopComb/TransformationGroups/FundamentalOrbitFibration.lean)
+  proves the Hurewicz fibration property in Milnor's join model.
+  [`FundamentalOrbitSequence.lean`](TopComb/TransformationGroups/FundamentalOrbitSequence.lean)
+  compares the maps on fundamental groups from fibre inclusion and projection in I(10.12).
+  See [`Audit/FundamentalOrbit.lean`](Audit/FundamentalOrbit.lean).
 
 ## Manifolds with boundary and one-manifolds
 
@@ -7036,6 +7544,255 @@ of such sets.
 
 The audit is `Audit/OrbitTypeFiniteness.lean`.
 
+## Weyl's theorem and compact groups acting on tori (G. E. Bredon, Theorems 0.6.10 and IV.9.3)
+
+Theorem 0.6.10 (p. 30) and the conclusion of Theorem IV.9.3 that `G` is a torus (p. 216). For a
+covering homomorphism `p : E → G` onto a compact connected group, `ker p` is central, discrete and
+finitely generated, and additive maps `ker p → ℝ` extend to continuous homomorphisms `E → ℝ` by Haar
+averaging over `G`. If `G` has no nontrivial continuous homomorphism to the circle, `ker p` is
+finite and `E` is compact. A compact connected Lie group with finite centre has none, as its Lie
+algebra has trivial centre and every Lie algebra map to an abelian Lie algebra vanishes; with
+TauCeti's universal covering group this gives Theorem 0.6.10, in the forms "finite centre" and
+"`T₀ = {1}`", which are equivalent. The same averaging gives a compact subgroup of `E` that contains
+all commutators and meets `ker p` in a finite group; for a compact connected Lie group acting
+effectively on `Tᵏ`, the universal covering group acts on `ℝᵏ`, and Corollary III.9.7 makes the
+image of that subgroup trivial, so `G` is commutative, and a torus by Theorem 0.5.4.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| the kernel of a covering homomorphism is finitely generated | `SemisimpleCover.fg_ker` | `CompactLie/SemisimpleCoverKernel.lean` |
+| Haar-averaged extension of `ker p → ℝ` | `SemisimpleCover.exists_continuous_additive_extension` | `CompactLie/SemisimpleCoverAveraging.lean` |
+| finite kernel without characters; a compact subgroup containing the commutators | `SemisimpleCover.finite_ker_of_forall_eq_one`, `SemisimpleCover.exists_isCompact_subgroup` | `CompactLie/SemisimpleCover.lean` |
+| no characters for finite centre; Theorem 0.6.10 (finite centre); `π₁(G)` finite | `SemisimpleCover.eq_one_of_finite_center`, `SemisimpleCover.compactSpace_universalCover_of_finite_center`, `SemisimpleCover.finite_fundamentalGroup_of_finite_center` | `CompactLie/SemisimpleCoverLie.lean` |
+| finite centre if and only if `T₀ = {1}`; Theorem 0.6.10 | `SemisimpleCover.finite_center_iff`, `SemisimpleCover.compactSpace_universalCover_of_connectedComponentIn_center` | `CompactLie/SemisimpleCenter.lean` |
+| Theorem IV.9.3: groups acting effectively on `Tᵏ` are commutative, and tori | `Torus.mul_comm_of_faithfulSMul`, `Torus.exists_continuousMulEquiv_pi_circle_of_faithfulSMul` | `TransformationGroups/ToralGroupActions.lean` |
+
+The audit is `Audit/SemisimpleCover.lean`.
+
+## Toral actions on tori are products (G. E. Bredon, Theorem IV.9.5)
+
+Theorem IV.9.5 (p. 216): an effective action of a compact connected commutative Lie group `G` on
+`Tᵏ` is a product, `Tᵏ ≅ G × Tᵏ/G` equivariantly over the orbit space. The action lifts to an action
+`Φ` of `ℝʳ` on `ℝᵏ` commuting with `ℤᵏ`, in which `ℤʳ` acts by translations `L : ℤʳ → ℤᵏ`. A Smith
+step (a homeomorphism of prime period of `ℝᵏ` has a fixed point, by Theorem III.7.11) and the
+freeness of the action (Theorem IV.9.3) show that `L(n) ∈ p ℤᵏ` implies `n ∈ p ℤʳ`, so `L` has a
+left inverse. Averaging a lift over `Tʳ` with Haar measure gives an equivariant map `Tᵏ → G`, and an
+equivariant map from a compact Hausdorff `G`-space to the compact group `G` splits the space as
+`G × X/G`. There are no classifying spaces or obstruction theory.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| a homomorphism `ℤʳ → ℤᵏ` with `L n ∈ p ℤᵏ ⇒ n ∈ p ℤʳ` has a left inverse | `Torus.exists_comp_eq_id_of_prime_dvd` | `TransformationGroups/ToralProductLattice.lean` |
+| homeomorphisms of prime period of `ℝᵏ` have fixed points | `Torus.exists_apply_eq_of_pow_eq_one` | `TransformationGroups/ToralProduct.lean` |
+| the lifted action of `ℝʳ` on `ℝᵏ`; the Smith step on its translations | `Torus.exists_isLiftedAction`, `Torus.IsLiftedAction.eq_one_of_apply_zero_eq_smul` | `TransformationGroups/ToralProduct.lean` |
+| the averaged lift; an equivariant map `Tᵏ → G` | `Torus.IsLiftedAction.exists_average`, `Torus.exists_equivariant_map` | `TransformationGroups/ToralProduct.lean` |
+| an equivariant map to `G` gives `X ≅ G × X/G` | `Torus.exists_homeomorph_prod_of_equivariant` | `TransformationGroups/ToralProduct.lean` |
+| Theorem IV.9.5 | `Torus.exists_homeomorph_prod_orbitRel_quotient` | `TransformationGroups/ToralProduct.lean` |
+
+The audit is `Audit/ToralProduct.lean`.
+
+## Free involutions on spheres (G. E. Bredon, Theorems III.8.3 and III.8.4)
+
+Theorems III.8.3 and III.8.4 (pp. 150–152), the remark after Corollary III.7.15 on `S^∞` (p. 148)
+and the remark after Proposition IV.3.9 over `ℤ` (p. 185). Unit spheres of real inner product spaces
+are mod `p` Čech cohomology spheres. A free involution `τ` of `Sⁿ`, `n ≥ 1`, and a map `f` with
+`τ f ≠ f τ` pointwise give `f^* = 0` on `Ȟⁿ(Sⁿ; ℤ₂)`. The route is the book's: on `Sⁿ × Sⁿ − Δ` the
+involution `(x, y) ↦ (τ y, τ x)` has a fixed set that is a deformation retract along chords, so the
+Smith groups vanish, and `(f, τ f τ)` is equivariant. Consequently, in a group acting freely on `Sⁿ`
+the elements of order `2` are central. The finitely supported unit sphere `S^∞ ⊆ ℓ²(ℕ)` is
+contractible and Čech acyclic, and by Theorem III.7.11 not finitistic. For a nonorientable
+`k`-manifold `U ⊆ A ∩ M_(K)` open in `A`, the group `Ȟᵏ(A⁺, ∞; ℤ)` has `2`-torsion.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| unit spheres are mod `p` Čech cohomology spheres | `Cech.isModCohomologySphere_sphere` | `Cech/UnitSpheres.lean` |
+| Theorem III.8.4 | `Cech.cohomologyMap_eq_zero_of_free_involution` | `Cech/FreeInvolutionSpheres.lean` |
+| Theorem III.8.3 | `Cech.mul_comm_of_free_sphere` | `Cech/FreeInvolutionSpheres.lean` |
+| contractible spaces are Čech acyclic; `S^∞` is not finitistic | `Cech.isAcyclic_of_contractibleSpace`, `Cech.not_finitistic_infiniteSphere` | `Cech/InfiniteSphere.lean` |
+| `2`-torsion in top degree for nonorientable cells | `Cech.exists_two_torsion_of_not_isOrientable` | `Cech/OrientationIntegral.lean` |
+| the remark after Proposition IV.3.9 over `ℤ` | `exists_two_torsion_cohomology_of_subset` | `TransformationGroups/FixedStratumIntegral.lean` |
+
+The audit is `Audit/FreeInvolutionSpheres.lean`.
+
+## The collaring theorem (G. E. Bredon, Section V.1)
+
+Lemmas V.1.1–V.1.3 and Theorems V.1.4 and V.1.5 (pp. 225–229). A structured space is a space with a
+function `s : X → S`; for orbit spaces `s` is the orbit structure. Collars of open sets `U` of a
+closed `B ⊆ X` are maps `B × [0, 1) → X` that are open embeddings on `U × [0, 1)` with `h(b, 0) = b`
+(`Collaring.IsCollarOn`); they convert to and from TauCeti's `IsCollar`. Tame collars have vertical
+segments that stay near `B`, and they are normal in Bredon's sense. Spindle neighbourhoods `S_μ` and
+the maps `φ_μ` modify one collar to agree with another near an overlap, and two tame collars glue. A
+partition of unity subordinate to local collars gives Milnor's countable decomposition into
+disjoint, locally finite layers, and an induction over `ℕ` glues them into a collar of `B`. For a
+compact Lie group acting locally smoothly on a metrizable manifold with boundary, the orbit space of
+the boundary is collared in `M/G`, preserving the orbit structure, and the covering homotopy theorem
+II.7.1 lifts the collar to an equivariant collar of `∂M`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| open `F_σ` sets are cozero sets | `Collaring.exists_cozero_of_iUnion` | `TransformationGroups/CollaringLemmas.lean` |
+| Lemma V.1.1 | `Collaring.exists_homeomorph_eq_id_near` | `TransformationGroups/CollaringLemmas.lean` |
+| Lemma V.1.2 | `Collaring.exists_collar_eq_near` | `TransformationGroups/CollaringLemmas.lean` |
+| Lemma V.1.3 for tame collars | `Collaring.exists_collar_union`, `Collaring.exists_glue` | `TransformationGroups/CollaringLemmas.lean` |
+| normalization of collars (p. 227) | `Collaring.exists_isTameOn_scale`, `Collaring.IsCollarOn.isNormalOn` | `TransformationGroups/CollaringCollar.lean` |
+| Theorem V.1.4 | `Collaring.exists_isCollar_of_locally`, `Collaring.exists_isCollarOn_univ` | `TransformationGroups/CollaringTheorem.lean` |
+| local smoothness at boundary points | `IsLinearBoundarySlice`, `IsLocallySmoothWithBoundary` | `TransformationGroups/CollaringBoundary.lean` |
+| local collars of `∂M/G` in `M/G` | `Collaring.exists_local_collar_orbitSpace` | `TransformationGroups/CollaringBoundary.lean` |
+| Theorem V.1.5 | `Collaring.exists_equivariant_collar` | `TransformationGroups/CollaringEquivariant.lean` |
+
+The audit is `Audit/Collaring.lean`.
+
+## The complementary dimension theorem (G. E. Bredon, Section V.2)
+
+Theorem V.2.1(a) and (b) (pp. 230–231) in integral Čech cohomology. A compact `n`-manifold, `n ≥ 2`,
+that is an integral Čech cohomology sphere is acyclic after removing a point, by a radial
+deformation onto the complement of a ball. At a fixed point an equivariant chart `V^G × W` shows
+that `G` is transitive on the unit sphere of `W` and `G/H ≅ S(W)`; Theorem IV.7.2 on `M − {x₀}`
+gives part (a). Part (b) splits into the cases where a maximal torus `T` of `G` lies in `H` or not;
+in the first, `M^T` is an `(n − d)`-sphere by Theorem III.10.2 and Theorem IV.5.3, `N(T)` acts on it
+through a sign `N(T) → ℤ₂`, and Theorem IV.2.6 applies.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| `M − {x}` is acyclic | `Cech.isAcyclic_compl_singleton` | `Cech/PuncturedManifold.lean` |
+| the chart at a fixed point | `exists_homeomorph_sphere_of_transitive`, `forall_exists_orthogonalOp_eq_of_chart` | `TransformationGroups/ComplementaryDimensionLocal.lean` |
+| Theorem V.2.1(a) | `complementaryDimension_principal`, `complementaryDimension_orbit` | `TransformationGroups/ComplementaryDimension.lean, TransformationGroups/ComplementaryDimensionSphere.lean` |
+| Theorem III.10.2 for a torus subgroup | `exists_isIntCohomologySphere_fixedPoints_torus` | `TransformationGroups/ComplementaryDimensionTorus.lean` |
+| local smoothness for finite quotient groups | `IsLocallySmooth.of_surjective` | `TransformationGroups/ComplementaryDimensionTorus.lean` |
+| Theorem V.2.1(b) | `complementaryDimension_sphere` | `TransformationGroups/ComplementaryDimensionSphere.lean` |
+
+The audit is `Audit/ComplementaryDimension.lean`.
+
+## Reductions of the structure group (G. E. Bredon, Sections V.3 and V.4)
+
+Theorems V.3.1 and V.3.2 and Proposition V.4.3 (pp. 233–246). `IsReduction S p_X p_Y f` is an
+`S`-reduction of a principal `T`-bundle `Y → B`: a principal `S`-bundle `X → B` with an
+`S`-equivariant map over `B`. The book's right actions are read as left actions through inverses, so
+`S\T` is `T⧸S`. Reductions correspond to cross sections of `(T⧸S) ×_T Y` (Theorem V.3.1), and for
+`T = N(H)/H` to `G`-maps of the associated `G/H`-bundles (Theorem V.3.2). T- and S-equivalences of
+associated bundles are characterized by induced maps. Equivariant maps `G/H → G/K` up to equivalence
+correspond to orbits of `N(H) × N(K)` on `(G/K)^H` and to simultaneous conjugacy classes of pairs
+(Proposition V.4.3).
+
+| Result | Lean | File |
+| --- | --- | --- |
+| principal bundles from local sections | `hasEquivariantCharts_of_localSection` | `TransformationGroups/StructureReduction.lean` |
+| Theorem V.3.1 | `exists_isReduction_reductionSection_eq`, `reductionSection_eq_iff` | `TransformationGroups/StructureReduction.lean` |
+| the remark after Theorem V.3.1, first half | `exists_homotopy_reductionSection` | `TransformationGroups/StructureReduction.lean` |
+| `S\Y ≅ (S\T) ×_T Y`; local sections of `T → T⧸S` for compact Lie `S` | `orbitBalancedHomeomorph`, `exists_localSection_coset_of_lieGroup_subgroup` | `TransformationGroups/StructureReduction.lean` |
+| T- and S-equivalences | `isGroupEquivalence_top_iff`, `isGroupEquivalence_iff_exists_equivariantMap`, `exists_inverse_isGroupEquivalence` | `TransformationGroups/StructureReductionEquivalence.lean` |
+| Theorem V.3.2 | `bijective_reductionExtension` | `TransformationGroups/StructureReductionHomogeneous.lean` |
+| Proposition V.4.3 | `areEquivalentMaps_iff`, `equivalenceClassesEquiv`, `areEquivalentMaps_iff_exists_conj`, `exists_stabilizer_conj_eq`, `forall_areEquivalentMaps_iff`, `forall_areEquivalentMaps_of_isPreconnected` | `TransformationGroups/StructureReductionCosetMaps.lean` |
+| the remark after Proposition V.4.3 | `forall_areEquivalentMaps_of_sphere` | `TransformationGroups/StructureReductionCosetMaps.lean` |
+
+The audit is `Audit/StructureReduction.lean`.
+
+## The Straightening Lemma (G. E. Bredon, Section V.4)
+
+Lemma V.4.1 and the statement on `S(π)` (pp. 238–242). For a compact group `G` and closed subgroups
+`H ⊆ K`, `straighteningGroup` is the group `Homeo_I^G(M_π)` of equivariant self-homeomorphisms over
+`I` of the mapping cylinder of `π : G/H → G/K`. It carries the topology induced from the
+compact-open topology of `C(M_π, M_π)`; for compact Hausdorff `X`, the group `X ≃ₜ X` with this
+topology is a topological group. `N(H) ∩ N(K)` acts by right translations with kernel `H`, and
+`[N(H) ∩ N(K)]/H` embeds as a closed subgroup. A cross-section model identifies `Homeo_I^G(M_π)`
+with a space of sections `I → M_π`. For a compact Lie group `G`, a deformation of `G/H` near
+`[N(H) ∩ N(K)]/H`, built from an orthogonal neighbourhood retract of `G/H` and an orbit retraction,
+and three deformations of sections prove Lemma V.4.1. Transport along `M_π' ≅ M_π` gives `S(π)` for
+a general equivariant `π`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| `X ≃ₜ X` is a topological group for compact Hausdorff `X` | `isTopologicalGroup_homeomorph` | `TransformationGroups/EquivariantHomeomorphGroup.lean` |
+| the cross-section model of `Homeo_I^G(M_π)` | `sectionHomeomorph` | `TransformationGroups/StraighteningCylinder.lean` |
+| the deformation of `G/H` near `[N(H) ∩ N(K)]/H` | `exists_straighteningDeformation` | `TransformationGroups/StraighteningDeformation.lean` |
+| `[N(H) ∩ N(K)]/H → Homeo_I^G(M_π)` is a closed embedding | `isClosedEmbedding_straighteningQuotient` | `TransformationGroups/StraighteningLemma.lean` |
+| Lemma V.4.1 | `exists_strongDeformationRetraction_straighteningGroup` | `TransformationGroups/StraighteningLemma.lean` |
+| `S(π)` is a strong deformation retract | `exists_strongDeformationRetraction_straighteningSubgroup` | `TransformationGroups/StraighteningGeneral.lean` |
+
+The audit is `Audit/Straightening.lean`.
+
+## Numerable bundles and homotopies of reductions (G. E. Bredon, Section V.3)
+
+Theorem V.3.3 and the second half of the remark after Theorem V.3.1 (pp. 235–237). A principal
+bundle with equivariant charts over a paracompact Hausdorff base is numerable (tom Dieck I (8.9)),
+so homotopies of the base lift equivariantly, and associated bundles with contractible fibre have
+sections that are unique up to vertical homotopy (I (8.16)). This gives the converse half of the
+remark after Theorem V.3.1, Theorem V.3.3(a) for a contractible `T⧸S`, and Theorem V.3.3(b) for a
+homotopy equivalence `S ⊆ T`, through Theorem II.2.7 with a parameter and Dold's equivariant
+homotopy inverses. `T⧸S` is contractible when `S ⊆ T` is a homotopy equivalence and `T⧸S` is
+paracompact, and principal bundles over `B × I` are products.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| principal bundles over paracompact bases are numerable | `Dold.isNumerablePrincipal_of_paracompact` | `TransformationGroups/NumerableCharts.lean` |
+| equivariant covering homotopy | `Dold.exists_equivariantLift_of_paracompact` | `TransformationGroups/NumerableCharts.lean` |
+| sections with contractible fibre: existence, uniqueness up to homotopy | `Dold.exists_section_of_contractible`, `Dold.exists_sectionHomotopy_of_contractible` | `TransformationGroups/NumerableCharts.lean` |
+| the remark after Theorem V.3.1, second half | `exists_equivariantHomotopy_of_sectionHomotopy` | `TransformationGroups/ReductionHomotopy.lean` |
+| Theorem V.3.3(a) | `exists_reduction_of_contractible`, `exists_homotopy_areEquivalentReductions` | `TransformationGroups/ReductionHomotopy.lean` |
+| Theorem II.2.7 with a parameter | `familyHomotopy`, `isGroupEquivalence_familyHomotopyAt` | `TransformationGroups/ReductionHomotopyEquivalence.lean` |
+| Theorem V.3.3(b) | `exists_homotopy_isGroupEquivalence` | `TransformationGroups/ReductionHomotopyEquivalence.lean` |
+| contractible `T⧸S` | `contractibleSpace_of_homotopyEquiv` | `TransformationGroups/ReductionHomotopyCosets.lean` |
+| principal bundles over `B × I` are products | `exists_homeomorph_bottom_prod` | `TransformationGroups/ReductionHomotopyProduct.lean` |
+
+The audit is `Audit/ReductionHomotopy.lean`.
+
+## The bundle of mapping cylinders and the Tube Theorem (G. E. Bredon, Sections V.4 and V.5)
+
+Theorem V.4.2 and the spaces `W(ρ, σ, ψ)` of Section V.5 (pp. 242–247). The straightening
+deformation commutes with right multiplication by `S(π)`, so `Homeo_I^G(M_π)⧸S(π)` is contractible
+and has cross sections. A bundle with structure group `T ⊆ Homeo(F)` has a principal `T`-bundle of
+frames `Y` with `W ≅ F ×_T Y`. A `G`-space over `I × B` with cross sections of isotropy `K` over
+`0 × B` and `H` elsewhere is a bundle with fibre `M_π` and group `Homeo_I^G(M_π)`; the subgroup `H`
+is determined up to `N(K)`, and over a connected base one `H` serves everywhere. The cross sections
+exist over a hereditarily paracompact `I × B`, by slices and the covering homotopy theorem. Theorem
+V.3.3 reduces the frame bundle to `S(π)`: `W ≅ M_π ×_S X` for a principal `S`-bundle `X`, unique up
+to equivalence, and `M_{π ×_S X} ≅ M_π ×_S X` for every `S`-space `X`. Gluing the mapping cylinder
+of an equivariant map `ψ` over `B` to `E(ρ)` along a collar gives a `G`-space `W(ρ, σ, ψ)` over `X`,
+whose equivalence class depends only on the equivariant homotopy class of `ψ`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| the straightening deformation commutes with `N(H) ∩ N(K)` | `exists_straighteningDeformation_equivariant` | `TransformationGroups/StraighteningDeformation.lean` |
+| `Homeo_I^G(M_π)/S(π)` is contractible (p. 242) | `contractibleSpace_straighteningGroup_quotient`, `contractibleSpace_straighteningSubgroup_quotient` | `TransformationGroups/StraighteningQuotient.lean` |
+| cross sections of `T → T/S` | `exists_section_straighteningGroup_quotient`, `exists_localSection_straighteningGroup_quotient` | `TransformationGroups/StraighteningQuotient.lean` |
+| the principal bundle of a bundle with group `T` | `hasEquivariantCharts_frameBundle`, `frameEquiv`, `hasEquivariantCharts_frameBundle_homeomorphSubgroup` | `TransformationGroups/FrameBundle.lean` |
+| `W` is an `M_π`-bundle with group `Homeo_I^G(M_π)`, `W ≅ M_π ×_T Y` (p. 243) | `isStructureBundle_cylinderCharts_of_hasCylinderSections`, `exists_cylinderFrame` | `TransformationGroups/CylinderBundle.lean` |
+| the choice of `H` up to `N(K)`, uniform over a connected `B` (p. 243) | `exists_mem_normalizer_map_conj_eq`, `hasCylinderSections_of_preconnectedSpace` | `TransformationGroups/CylinderBundleSubgroup.lean` |
+| the cross sections of p. 243 | `exists_hasCylinderSections` | `TransformationGroups/TubeTheoremSections.lean` |
+| Theorem V.4.2 | `exists_tubeReduction`, `exists_tubeReduction_unique`, `exists_tubeTheorem` | `TransformationGroups/TubeTheoremAssembly.lean` |
+| Theorem V.4.2, second part | `balancedCylinderHomeomorph`, `exists_straighteningCylinder` | `TransformationGroups/TubeTheoremCylinder.lean, TransformationGroups/TubeTheoremStraightening.lean` |
+| `W(ρ, σ, ψ)` is a `G`-space over `X` | `glueSpaceOver` | `TransformationGroups/SpaceOverGluingCollar.lean` |
+| homotopy invariance of `W(ρ, σ, ψ)` | `glueSpaceOver_equivalent_of_homotopy` | `TransformationGroups/SpaceOverGluingHomotopy.lean` |
+
+The audits are `Audit/CylinderBundle.lean` and `Audit/TubeTheorem.lean`.
+
+## Brieskorn varieties and orthogonal spaces (G. E. Bredon, Sections V.9–V.11)
+
+Lemma V.9.1, Theorem V.9.4, Corollary V.9.5, Proposition V.10.1 and Theorem V.11.3 (pp. 273–290).
+The `O(n)`-orbit space of `ℂⁿ` is `{(r, μ) ∈ ℝ × ℂ : |μ| ≤ r}`, through `(∑ |z_j|², ∑ z_j²)`. The
+Brieskorn variety `Σ(a) = {∑ z_j^{a_j} = 0, ‖z‖ = 1}` carries the actions of `ℤ_{a_k}` on one
+coordinate and of `S¹` with weights `∏_{j≠i} a_j`; the orbit space `Σ(a)/ℤ_{a_k}` is a round sphere,
+so a transfer argument shows that `a_k` kills the middle Čech cohomology when `a_k` is coprime to
+the other exponents, and with two such exponents `Σ(a)` is an integral Čech cohomology sphere.
+`G`-spaces over a space with an orbit structure correspond, up to equivalence, to `G`-spaces over
+the complement of the fixed part. For a compact finitistic `O(n)`-space with isotropy types `O(n)`,
+`O(n − 1)` and `O(n − 2)`, the fixed set of a mod `2` cohomology sphere is empty or a mod `2`
+cohomology sphere, and for even `n` the integral form holds under a finite-type hypothesis; the
+proof applies Smith theory to the cyclic subgroups generated by `−1` and by a rotation of prime
+order.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| round spheres and `(ℝᵐ)⁺` are integral Čech cohomology spheres | `Cech.isIntCohomologySphere_sphere`, `Cech.isIntCohomologySphere_onePoint` | `TransformationGroups/BrieskornRoundSphere.lean` |
+| the coprime transfer criterion for integral cohomology spheres | `Cech.isIntCohomologySphere_of_coprime` | `TransformationGroups/BrieskornTransfer.lean` |
+| Lemma V.9.1 | `orthogonalOrbitHomeomorph`, `orthogonalOrbitHomeomorph_mk` | `TransformationGroups/BrieskornOrthogonal.lean` |
+| `Σ(a)/ℤ_{a_k}` is a sphere; Theorem V.9.4; Corollary V.9.5 | `Brieskorn.orbitHomeomorph`, `Brieskorn.smul_eq_zero`, `Brieskorn.isIntCohomologySphere` | `TransformationGroups/BrieskornVariety.lean` |
+| Proposition V.10.1 | `SpaceOver.equivalent_iff_delete`, `SpaceOver.exists_delete_equivalent` | `TransformationGroups/OrthogonalSpaceOver.lean` |
+| Theorem V.11.3 | `fixed_isModCohomologySphere_two`, `fixed_isIntCohomologySphere` | `TransformationGroups/OrthogonalSpaceFixed.lean` |
+
+The audit is `Audit/Brieskorn.lean`.
+
+
 ## The Burnside ring of a finite group (T. tom Dieck, *Transformation Groups*, I(2.18), IV)
 
 General results for T. tom Dieck, *Transformation Groups* (de Gruyter 1987), I(2.18) and Chapter IV
@@ -7101,6 +7858,116 @@ numbering). Namespace `TopComb.BurnsideRing` (`TopComb` for `GSet.lean`, `Double
   points over `x`, `markOver_classOver`), which detect elements for finite `G` (`ext_markOver`);
   push-forward `push f`, pullback `pull f` and the fibre product over `X`, a commutative ring for
   finite `G` and `X` (`markOver_push`, `markOver_pull`, `markOver_mul`, `classOver_mul`).
+* `BurnsideRing/CyclicCongruences.lean`: IV (5.3), (5.4): the number of `g` with `⟨g⟩` conjugate
+  to `H` is `|H*| |G : NH|` (`card_zpowers_isConjugate`, with `card_conjugates`), and the
+  congruences `Σ_(H) |H*| |G/NH| φ_H(x) ≡ 0 mod |G|` (`card_dvd_sum_generators_mark`) and their
+  Weyl group form (`weylCard_dvd_sum_generators_mark`).
+* `BurnsideRing/QuotientNormal.lean`: IV (2.18): the orbit set `X/L` of a normal subgroup as a
+  `G/L`-set (`OrbitsNormal`) and the additive map `A(G) → A(G/L)`, `[X] ↦ [X/L]`
+  (`quotientNormalHom_classOf`).
+* `BurnsideRing/MultiplicativeInduction.lean`: IV (2.16): `|Hom_Γ(Y, X)| = Π_{ω} |X^{Γ_y}|`
+  (`card_mulActionHom`); `Hom_K(G, X)` (`MulInd`) and its fixed points; the multiplicative
+  induction `mulInd K : A(K) → A(G)` on all of `A(K)`, through marks and Dress's congruences
+  (`exists_ghostHom_eq_mulIndMark`), with `[X] ↦ [Hom_K(G, X)]`, products and `1` preserved.
+* `BurnsideRing/OverQuotient.lean` (namespace `TopComb.BurnsideOver`): the ring isomorphisms
+  `A(G; G/H) ≅ A(H)`, `[f : Y → G/H] ↦ [f⁻¹(eH)]` (`quotientEquiv`, inverse
+  `[X] ↦ [G ×_H X → G/H]`), and `A(G; P) ≅ A(G)` for a one-point `G`-set `P` (`pointEquiv`) of
+  IV (8.10); push-forward along `G/H → P` is induction and pullback is restriction
+  (`pointEquiv_push`, `quotientEquiv_pull`).
+
+* `BurnsideRing/NormalFixedPoints.lean`: IV (10.11): the fixed points `S^N` of a normal subgroup as
+  a `K/N`-set (`NormalFixed`), the ring homomorphism `A(K) → A(K/N)`, `[S] ↦ [S^N]`
+  (`normalFixedHom`), onto (`normalFixedHom_surjective`, through inflation), with kernel the ideal
+  `A(K; F)` of the subgroups not containing `N` (`ker_normalFixedHom`); the ideal `A(G; F)`
+  generated by the `[G/L]`, `L ∈ F` (`familyIdeal`).
+* `BurnsideRing/FamilyIdeals.lean`: IV (10.9), (10.11)–(10.13): for `q(L, p) ≠ q(K, p)` some
+  `s ∉ q(K, p)`, `t ∉ q(L, p)` have `s t = 0` (`exists_mul_eq_zero_of_primeIdeal_ne`), hence
+  `(A(G)_{q(L, p)})_{q(K, p)} ≠ 0` iff `q(L, p) = q(K, p)`
+  (`nontrivial_localizedModule_localization_iff`); the families `F_H`, `F₀H`
+  (`subconjFamily`, `primeFamily`), the quotients `A(G; F₁, F₂)` (`FamilyQuotient`) and the
+  integers prime to `p` (`pSubmonoid`); `A(H)/A(H; F'_H) ≅ A(H/H_p)` for `p ∤ |WH|`
+  (`exists_familyQuotient_ringEquiv`); localized at `q(H, p)`, `A(G; F_H) → A(G)` and
+  `A(G; F_H) → A(G; F_H, F'_H)` are bijective (`bijective_map_familyIdeal_subtype`,
+  `bijective_map_familyQuotient_mkQ`, through the general `bijective_isLocalizedModule_map`);
+  `u ∉ q(H, p)` acts on `A(G; F_H, F'_H)` triangularly with `p`-prime diagonal
+  (`exists_mul_sub_mem`), so its `(p)`-localization is its `q(H, p)`-localization
+  (`isLocalizedModule_familyQuotient`).
+* `BurnsideRing/LocalSplitting.lean`: IV (10.10): if distinct maximal ideals `m ≠ m'` of `R` have
+  `(R_m)_{m'} = 0`, then `M → Π_{m ∈ J} M_m` is bijective for every finite `J` containing the `m`
+  with `M_m ≠ 0` (`bijective_toPiLocalized`, checked at each maximal ideal); the prime ideals of
+  `A(G)` meeting no integer prime to `p` (`eq_primeIdeal_or_eq_ker`) and the hypothesis for
+  `A(G)_(p)` (`exists_mul_eq_zero_of_isMaximal`), hence (10.10)
+  (`bijective_toPiLocalized_burnside`).
+* `BurnsideRing/BlockIdempotents.lean` (IV(10.14)) constructs `e(H)` in `A(G)_(p)` for
+  `p ∤ |WH|`. Its mark at `K` equals one if `q(K,p) = q(H,p)` and zero otherwise
+  (`blockIdempotent`). Multiplication by `e(H)` identifies the localized family quotient
+  with the ideal it generates (`familyQuotientBlockEquiv`).
+* `BurnsideRing/StableElements.lean` (IV(10.15)) identifies stability under conjugation and
+  restriction with equality of marks on subgroups whose inverse images in `H` are conjugate
+  in `G` (`mem_stableSubring_iff`). Restriction followed by `H_p`-fixed points gives the ring
+  isomorphism from `A(G)_(p)` to the product of stable subrings of `A(H/H_p)_(p)` over
+  conjugacy classes with `p ∤ |WH|` (`stableProductEquiv`). The block idempotents are
+  orthogonal and sum to one (`blockIdempotent_mul_eq_zero`, `sum_blockIdempotent`).
+* `BurnsideRing/ModuleBlocks.lean` isolates the summand of a `p`-local module at
+  `q(H,p)`. `FamilyModules.lean` identifies it with the relative module for the two
+  families at `H`. `FamilyLocalization.lean` gives the localization criterion for a
+  general family pair.
+* `Mackey/Localization.lean` treats restriction, transfer and localized Burnside scalars.
+  `Amitsur.lean` proves exactness of both localized augmented complexes in every degree.
+  `StableSplitting.lean` and `StableNaturality.lean` give the stable restriction, its
+  weighted transfer section and the product decomposition. `Audit/MackeyLocalization.lean`
+  checks IV(10.1)–(10.7), (10.16) and (10.17) in this algebraic model.
+* `BurnsideRing/CartanBundleMaps.lean`, `CartanBundleSupport.lean`, `CartanBundles.lean`,
+  `CartanCharacters.lean`, `CartanFiniteness.lean`, `CartanSplitting.lean`,
+  `CartanSubgroups.lean`, and `CartanTori.lean` prove finiteness of Cartan classes for compact
+  Lie groups and develop permutation characters, support of representation rings and splitting
+  of equivariant K₀ of discrete sets for finite groups in IV(2.7), (2.8) and (10.18)–(10.21).
+  See `Audit/Cartan.lean`.
+* [`BurnsideRing/CartanContinuousMatrix.lean`](TopComb/BurnsideRing/CartanContinuousMatrix.lean)
+  and [`CartanContinuousBundle.lean`](TopComb/BurnsideRing/CartanContinuousBundle.lean)
+  present complex equivariant bundles as retracts of products `X × V` with continuous
+  matrix entries. [`CartanContinuousAverage.lean`](TopComb/BurnsideRing/CartanContinuousAverage.lean)
+  turns an underlying presentation with continuous action matrices into an equivariant
+  one by averaging over a finite group (`Averaging.Presentation.equivariant`).
+* [`CartanContinuousSum.lean`](TopComb/BurnsideRing/CartanContinuousSum.lean),
+  [`CartanContinuousTensor.lean`](TopComb/BurnsideRing/CartanContinuousTensor.lean) and
+  [`CartanContinuousCategory.lean`](TopComb/BurnsideRing/CartanContinuousCategory.lean)
+  give direct sums and symmetric tensor products. In the split Grothendieck ring `ContinuousK`,
+  [`CartanContinuousRetract.lean`](TopComb/BurnsideRing/CartanContinuousRetract.lean)
+  writes every class as a bundle minus a product bundle.
+  [`CartanContinuousDiscrete.lean`](TopComb/BurnsideRing/CartanContinuousDiscrete.lean)
+  recovers `DiscreteK` on finite discrete spaces (`continuousKDiscreteEquiv`).
+* [`CartanContinuousK.lean`](TopComb/BurnsideRing/CartanContinuousK.lean) and
+  [`CartanContinuousMaps.lean`](TopComb/BurnsideRing/CartanContinuousMaps.lean) split
+  `p`-local equivariant K⁰ of compact Hausdorff spaces for finite groups into factors
+  indexed by `p`-regular Cartan classes, naturally under pullback (`continuousKCartanEquiv`).
+  [`CartanContinuousInverse.lean`](TopComb/BurnsideRing/CartanContinuousInverse.lean),
+  [`CartanContinuousComparison.lean`](TopComb/BurnsideRing/CartanContinuousComparison.lean)
+  and [`CartanContinuousHomotopy.lean`](TopComb/BurnsideRing/CartanContinuousHomotopy.lean)
+  compare nearby idempotents to prove homotopy invariance for compact sources
+  (`pullContinuousK_homotopy`). See [`Audit/CartanContinuous.lean`](Audit/CartanContinuous.lean)
+  for IV(10.21).
+* [`BurnsideRing/BundleRetractAtlas.lean`](TopComb/BurnsideRing/BundleRetractAtlas.lean)
+  constructs a finite presentation from local complex bundle charts, using square
+  roots of a partition of unity on a compact Hausdorff space.
+  [`BundleRetractMaps.lean`](TopComb/BurnsideRing/BundleRetractMaps.lean) and
+  [`BundleRetract.lean`](TopComb/BurnsideRing/BundleRetract.lean) compare continuity
+  in charts with the ambient matrix test and produce the equivariant retract for
+  finite groups (`BundleAtlas.equivariant`).
+  [`BundleRetractVector.lean`](TopComb/BurnsideRing/BundleRetractVector.lean)
+  takes Mathlib vector bundles with continuous action to these charts and proves
+  that the total-space embedding has a continuous equivariant left inverse.
+* [`BundleRetractCharts.lean`](TopComb/BurnsideRing/BundleRetractCharts.lean) and
+  [`BundleRetractEquivalence.lean`](TopComb/BurnsideRing/BundleRetractEquivalence.lean)
+  recover local trivializations by comparing nearby projections and prove the
+  equivalence of categories (`AtlasBundle.equivalence`).
+  [`BundleRetractK.lean`](TopComb/BurnsideRing/BundleRetractK.lean) identifies the
+  split Grothendieck rings (`atlasKEquiv`) and proves IV(10.21) for local bundles
+  (`atlasKCartanEquiv`). [`BundleRetractPull.lean`](TopComb/BurnsideRing/BundleRetractPull.lean)
+  proves naturality and homotopy invariance by pulling back charts.
+  See [`Audit/BundleRetract.lean`](Audit/BundleRetract.lean).
+
+`Audit/BurnsideIdempotents.lean` checks the idempotents and the stable element decomposition.
 
 ## Chapter II of T. tom Dieck, *Transformation Groups*: Mackey functors, (6.1), (8.6)
 
@@ -7138,6 +8005,18 @@ General results for T. tom Dieck, *Transformation Groups* (de Gruyter 1987), Cha
   module over it (`MackeyFunctor.burnsideModule`); for a Green functor `U` the maps
   `h_S[f : X → S] = f_*(1)` (`GreenFunctor.unitMap`), ring homomorphisms natural for push-forwards
   and pullbacks.
+* `Mackey/InductionSets.lean`: IV (9.1), (9.2), (9.6): the induction and restriction maps of an
+  induction system `(G/H_j)_j` (`MackeyFunctor.systemInduction`, `systemRestriction`, projective
+  and injective systems); the induction map `⊕_{(H) ∈ E} M(G/H) → M(G/G)`
+  of a finite set of conjugacy classes (`MackeyFunctor.inductionMap`), induction sets and their
+  order (`InductionLE`); push-forward from a `G`-set with bounded isotropy
+  (`range_push_le_range_inductionMap`); common refinements of induction sets of a Green functor
+  and the defect set (`GreenFunctor.existsUnique_defectSet`).
+* `Mackey/Hyperelementary.lean`: IV (9.9)–(9.12): the ring `U(S)` of a Green functor
+  (`GreenFunctor.ring`); (9.9) for `A(G; −)` (`BurnsideOver.exists_intCast_eq_add_sum_push`);
+  (9.10) (`GreenFunctor.exists_zsmul_eq_sum_push`); `p`-hyperelementary subgroups and (9.11)
+  (`isPHyperelementary_of_primeIdeal_eq`); the Hyperelementary Induction Theorem
+  (`GreenFunctor.hyperelementary_induction`).
 * `LinAlg/EquivariantIsomorphismHomotopy.lean`: II (6.1), two equivariant isomorphisms of
   finite-dimensional complex representations of any monoid are homotopic through equivariant
   isomorphisms (`exists_equivariant_linearEquiv_homotopy`), by a path in `ℂ` avoiding the roots
@@ -7150,6 +8029,24 @@ General results for T. tom Dieck, *Transformation Groups* (de Gruyter 1987), Cha
 
 The audits are `Audit/Mackey.lean`, `Audit/EquivariantIsomorphismHomotopy.lean` and
 `Audit/NeighborhoodRetractEmbedding.lean`.
+
+## Functorial additive invariants (T. tom Dieck, *Transformation Groups*, IV (1.28)–(1.33))
+
+Lück's functorial additive invariants (the book package `books/transformation-groups` states
+them by the book's numbering). Namespace `TopComb`. Checked in `Audit/AdditiveInvariant.lean`.
+
+* `AdditiveInvariant/Basic.lean`: small categories with an additive structure (`AdditiveStructure`:
+  homotopy, homotopy equivalences, distinguished pushout squares, an empty object); functorial
+  additive invariants and additive invariants, universality; the invariant `B(P)` of a terminal
+  object (`isUniversal_toAdditiveInvariant`, (1.30)); the Grothendieck construction
+  (`AdditiveStructure.universal`, `isUniversal_universal`, (1.31)); invariants pulled back along
+  structure-preserving functors and the restriction formula (`exists_unique_restriction`); the
+  natural pairing `U₁(Y₁) ⊗ U₂(Y₂) → U(Y₁ × Y₂)` of a bifunctor (`exists_unique_pairing`, (1.32),
+  (1.33)).
+* `AdditiveInvariant/GSpaces.lean`: `G`-spaces for a topological group `G` (`GSpaceCat`),
+  `G`-homotopy, `G`-homotopy equivalences, `G`-cofibrations; admissible full subcategories of
+  (1.28) (`GSpaceCat.Admissible`) and their additive structure (1.29); a one-point object is
+  terminal.
 
 ## Hausdorff and Gromov–Hausdorff distances (arXiv:2309.16648)
 
@@ -7385,6 +8282,22 @@ mixed-character zero theorem `ramos_mixed` then gives two pairs of disjoint-supp
 four images satisfy the parallelogram equation. Antipodal differences in a sphere factor turn a
 coupled embedding into an equivariant family of embeddings (`coindexGE_emb_of_coupled`, for
 compact Hausdorff sources) or of almost-embeddings.
+
+[`Manifold/Multijet/`](TopComb/Manifold/Multijet/) (namespace `TopComb.Multijet`) treats
+finite tuples of distinct moving points on a smooth manifold. The graph of the tuple of
+evaluations is generically transverse to a smooth map into the product
+(`generic_graphTransverse`). The test is open for a compact test manifold. The statements
+hold for the weak and strong Whitney topologies, and `ResidualGδ` gives an exact countable
+intersection of open dense sets. The Baire theorems `baireSpace_smoothMaps_weak` and
+`baireSpace_smoothMaps_strong` give density on σ-compact sources with Banach target.
+
+For any surjective linear map on the tuples, `generic_testMap` gives regular zeros after
+subtracting a smooth reference map. Compactly supported bumps realize translations locally,
+so Sard's theorem applies on each piece of a countable compact cover. Joint continuity of
+the first derivatives in charts gives openness of the tests on these pieces.
+`isEmbeddedOfDimension_regular_zero` gives the dimension of the resulting submanifold,
+and `range_mfderiv_regular_zero` identifies its tangent image with the differential's
+kernel. [`Audit/Multijet.lean`](Audit/Multijet.lean) checks these results.
 
 `Manifold/ProductCharts.lean` (namespace `TopComb`) serves Proposition 3.9 of the paper on
 products of smooth manifolds. For maps on `M × N`, with `M` and `N` modelled on normed spaces
@@ -7803,6 +8716,22 @@ them import the vendored random-graph closure.
   `G(n, n^{-α})` contains an induced copy of `H` with no outside vertex adjacent to all of `X₁` or
   to all of `X₂` (Chebyshev for the copies, Markov for the vertices adjacent to all of one set).
   It gives the copies of two linked cones over cross-polytope boundaries in `papers/2210.11316`.
+* `Janson.lean`: the weights of `G(V, p)` (`bwt`, log-modular: `bwt_mul_bwt`), the Harris
+  inequality for two nonnegative decreasing functions on an increasing event (`harris_indicator`,
+  from Mathlib's FKG inequality), the factorization `E[1[A ⊆ E(G)] h] = p^{|A|} E[h]` for `h`
+  reading only the pairs outside `A` (`sum_indicator_mul_eq_of_sdiff`), and **Janson's
+  inequality** for the number `X = evCount A s` of increasing events "all pairs of `A_i` are
+  edges": `P(X ≤ μ − t) ≤ exp(−λ t + λ² Δ̄ / 2)` for `λ ≥ 0` (`real_evCount_le_sub_le`) and
+  `P(X ≤ μ / 2) ≤ exp(−μ² / (8 D))` for `Δ̄ ≤ D` (`real_evCount_le_half_le`), with
+  `μ = evMean` and `Δ̄ = jansonDelta` (the Laplace-transform proof; the key estimate is
+  `janson_key`).
+* `MomentTail.lean`: high moments of such counts. If the extension sums
+  `∑_i p^{|A_i ∖ pairsIn W|}` are at most `B` for every set `W` of at most `K` vertices, then
+  `E[X^r] ≤ B^r` for `(r − 1) h ≤ K` (`integral_evCount_pow_le`); in `G(n, n^{-α})`, extension
+  sums `O(n^Φ)` give `X ≤ n^{Φ + δ}` with overwhelming probability (`wop_evCount_le`), and the
+  number of `k`-cliques is at most `n^{max(k − α C(k, 2), 0) + δ}` with overwhelming probability
+  (`wop_cliqueCount_le`); `WOP.finset_forall` combines finitely many such properties. They give
+  Theorem 28 of `papers/2210.11316` with overwhelming probability.
 
 `Audit/RandomGraph.lean` checks these results and guards their axioms.
 
@@ -8082,19 +9011,173 @@ Grünbaum–Hadwiger–Ramos hyperplane mass partition problem*
 results and guard their axioms; `Audit/StandardDegree.lean` checks those of
 `OrientationCalculus.lean`, `BallSphereCharts.lean` and of
 `MassPartition/MomentCurve/Standard.lean` and `StandardDegree.lean`; `Audit/EquivHopf.lean`
-checks those of `Index/EquivHopf/` and `MassPartition/WkDegree.lean`.
+checks the product-of-spheres comparison and `MassPartition/WkDegree.lean`.
+
+## Equivariant degree comparison on manifolds (Kushkuley and Balanov, Chapters 1–2)
+
+The following modules in `Index/EquivHopf/` use `TauCeti.HomologicalOrientation`.
+The namespace is `TopComb.EquivHopf`.
+
+* `Relative.lean` identifies degree on a compact collared pair with degree on its boundary.
+  `Products.lean` uses the ordered product orientation. `CircleDegree.lean` identifies
+  homological degree with winding number and computes the degree of signed power maps.
+* `Additivity.lean` sums local degrees over open pieces disjoint on the fibre.
+  `OrbitIndex.lean` treats the orientation character and finite orbits with stabilizers.
+  `OrbitPieces.lean` counts a compact fibre partitioned into translates of compact pieces.
+  When the total degree is nonzero, a translate has the same degree as its representative.
+* `ManifoldEmbedding.lean` records all translates of a Whitney embedding in an orthogonal
+  direct sum. `ManifoldRetraction.lean` gives the smooth equivariant nearest-point
+  retraction on a uniform tube and identifies it with the normal tube.
+* `ManifoldApprox.lean`, `ManifoldOpen.lean` and `ManifoldPerturb.lean` give equivariant
+  smoothing and local perturbations at free points. `ManifoldLocalDegree.lean` proves
+  divisibility of the local degree by the group order when a small sublevel is compact and
+  free. `ManifoldOrientation.lean` constructs the orientation of the open cylinder.
+* `ManifoldExtension.lean` and `ManifoldCutoff.lean` extend the prescribed homotopy and
+  isolate its zeros while preserving its unit values. `ManifoldComparison.lean` proves
+  `card_dvd_degree_sub_manifold` for a finite group acting smoothly on a closed connected
+  oriented manifold of positive dimension, with an orthogonal representation sphere as
+  target. The maps need only be continuous.
+
+In `Dimension/`, `FiniteOrbit.lean` treats quotients by finite groups and
+`RelativeExtension.lean` treats extension into compact Euclidean neighbourhood retracts.
+In `TransformationGroups/`, `FiniteOrbitSlice.lean`, `PartitionTrivialization.lean` and
+`DenseSection.lean` give slices at finite orbits, trivializations over open partitions and
+sections on dense open sets. `LargeFiniteSubgroups.lean` constructs finite subgroups of
+unbounded order in an infinite compact Lie group. `RationalDual.lean` gives a compact
+Hausdorff group which is not totally disconnected and has no nontrivial finite subgroup.
+`PadicAction.lean` constructs an injective homomorphism from the additive p-adic integers
+into the homeomorphism group of a positive-dimensional sphere.
+
+`Audit/KushkuleyBalanovDegree.lean` and `Audit/KushkuleyBalanovTopology.lean` check
+these results and guard their axioms.
+
+## Dimension and sections (Kushkuley and Balanov, Sections 1.1–1.2)
+
+* In `Dimension/`, `SeparableFrontier.lean` finds open neighbourhoods of a closed
+  set with lower-dimensional frontier inside a prescribed open neighbourhood in a
+  separable metrizable space. `InductiveEquality.lean` proves `ind = Ind = dim` and
+  characterizes `dim X < n` by a cover by `n` zero-dimensional subspaces.
+* In `TransformationGroups/`, `SectionFrontier.lean` joins local sections over disjoint
+  open subsets of the base. When the closures cover and the omitted subset has smaller
+  dimension, `SectionDimension.lean` gives the dimension of the section and its closure.
+* `TransformationGroups/FreeOrbitDimension.lean` identifies the dimension of the
+  preimage of any subset under a free compact Lie orbit projection with the dimension
+  of its product with the group. It gives upper bounds and cases of additivity.
+  `PrincipalPreimage.lean` combines estimates over orbit types for locally smooth actions.
+* `Dimension/CechSeparation.lean` detects failure of zero-dimensionality by relative
+  Čech cohomology in degree one. `Morita.lean` iterates suspension to obtain the
+  Euclidean product formula when relative cohomology detects covering dimension.
+  This includes every metrizable space of dimension at most one.
+* `Dimension/StratifiedFrontier.lean` constructs one frontier meeting countably many
+  locally closed strata in dimension below their respective bounds.
+  `TransformationGroups/CountableStrata.lean` supplies countability of the orbit types
+  of a compact Lie action on a second-countable Tychonoff space.
+
+## Fixed-set comparison and local degree (Kushkuley and Balanov, Chapter 3)
+
+* `TransformationGroups/DenseChains.lean` proves stabilization of fixed sets along dense
+  increasing chains for actions with finitely many stabilizers. For chains of finite
+  p-groups it proves uniform divisibility of nontrivial orbit sizes by powers of p
+  under the connectedness and finiteness hypotheses.
+* `TransformationGroups/NormSqProduct.lean` bounds the directional derivative of a
+  product of squared norms of linear maps. It gives a range of regular positive levels
+  on the unit sphere near the union of the kernels.
+* `Index/EquivHopf/TriadCap.lean` constructs the cap product of an excisive triad by
+  passing from the sum of the two relative chain subcomplexes to chains on their
+  union. The projection formula is natural under maps of triads.
+* In `Index/EquivHopf/`, `LocalProduct.lean` pairs products of local classes with
+  cycles using excision and sphere charts. `NormalSupport.lean` proves injectivity
+  of extension of supports into the zero section of a product in positive degrees
+  at most the normal rank, and detection on normal fibres at the rank.
+* `TriadPairing.lean` and `SupportedCap.lean` give the Kronecker pairing with
+  two relative factors and naturality of capping with supports. `CupOrientation.lean`,
+  `OrientationGlue.lean` and `OrderedProduct.lean` construct the ordered product
+  orientation from the local cup pairing. `CapNormalization.lean` computes the sign.
+  `ProductCap.lean`, `ProductCapSupport.lean` and `RetractCap.lean` project the
+  cap and restrict supports. `TubeClass.lean` extends a normal class by excision.
+  `NormalChart.lean` tests the class on one fibre. `BundleChart.lean`,
+  `BundleThom.lean` and `BundleRetraction.lean` supply the charts, Thom class
+  and contraction for vector bundles. `IntBundleThom.lean` identifies the
+  integral coefficient conventions of the Thom and cap constructions.
+* In `TransformationGroups/`, `RegularSphereProduct.lean` restricts the product
+  estimate to isometrically embedded subspheres and gives smooth frontiers.
+  `SphereTube.lean` constructs radial arcs, smooth coordinates and a collar of the
+  punctured tube about a linear subsphere. `ArrangementTube.lean` gives
+  equivariant deformations for finite unions of subspheres, using projections
+  to intersections. `ArrangementDimension.lean` bounds the Hausdorff dimension
+  of every time slice by decomposing the formula into differentiable pieces.
+* `Dimension/Hausdorff.lean` bounds covering dimension in terms of Hausdorff
+  dimension in finite-dimensional real normed spaces. `Dimension/RegularImage.lean`
+  bounds the Hausdorff dimension of differentiable images of regular traces.
+* In `Index/EquivHopf/`, `ManifoldFamily.lean` builds equivariant perturbations supported
+  in an invariant open set. `ManifoldOpen.lean` treats smooth families with independent
+  parameter and target dimensions. `ManifoldTransverse.lean` gives simultaneous
+  transversality to finitely many kernels on a compact free set by lifting residual
+  sets of regular values. `ManifoldAvoid.lean` glues small perturbations to prescribed
+  values disjoint from an invariant closed cone.
+* `Dimension/RegularLevel.lean` bounds the covering dimension of subsets of regular
+  fibres by the difference of the model dimensions, including countable families of
+  levels and the empty case.
+
+## Extension and topological comparison (Kushkuley and Balanov, Sections 1.3 and 2.1)
+
+The extension problem starts with an equivariant map on a closed invariant subset. The
+orbit types outside that subset determine the fixed sets in which to solve the ordinary
+extension problems.
+
+* `Dimension/FiniteSections.lean` gives continuous choices on `n + 1` closed sets from
+  local continuous choices on a paracompact Hausdorff base of dimension at most `n`.
+  `TransformationGroups/StratumSections.lean` supplies representatives in the fixed
+  subspace. `OrbitTypeInduction.lean` adjoins one relative stratum at a time.
+  `SaturationGlue.lean` and `RelativeOrbitExtension.lean` extend across a closed section
+  and all its translates. The latter treats global and neighbourhood extension by specifying
+  where a neighbourhood must be covered.
+* In `TransformationGroups/`, `GENRExtension.lean` gives equivariant retractions for
+  the Weyl action on a fixed set. `HomotopyDimension.lean` controls the quotient dimension
+  on a cylinder. `HomotopyExpansion.lean` and `CylinderData.lean` handle the prescribed
+  homotopy and its endpoints. `SphereAction.lean` and `TrivialFixed.lean` describe
+  induced sphere actions and fixed sets for the trivial subgroup.
+* In `Dimension/`, `SmallFrontier.lean`, `CompactFrontier.lean` and
+  `DisjointRefinement.lean` bound the dimension of frontiers and disjoint refinements
+  in locally Euclidean spaces. `Sphere.lean` treats connectivity and retraction for
+  spheres. `FreeTarget.lean` gives a dimension obstruction for maps to free spaces.
+* `Dimension/ZeroMesh.lean` uses a partition of unity with signed coefficients to
+  approximate a real function with control of the zero set at one scale.
+  `SimultaneousFrontier.lean` uses Baire category and Tietze extension to impose
+  all scales on countably many closed subspaces of a compact metrizable space.
+  `TransformationGroups/MixedCover.lean` applies this result to translated fixed sets
+  to construct finite slice covers with a separate frontier bound for each subgroup.
+* `Dimension/EmptyInterior.lean` bounds the dimension of a closed nowhere dense set
+  in a manifold by translating it off the rational grid in each chart.
+  `TransformationGroups/FinitePrincipal.lean` and `FiniteManifold.lean` identify the
+  principal stabilizer with the kernel and bound the dimension of the nonprincipal
+  locus. `FiniteSubgroupModulus.lean` gives the least common multiple of the orders
+  of finite subgroups of an abstract group, including the unbounded case.
+* In `TransformationGroups/`, `InvariantFrontier.lean` and `FreeCover.lean` give
+  invariant neighbourhoods and covers by translates of small sets. `FreePieces.lean` and
+  `MixedPieces.lean` partition a compact invariant set missing their frontiers.
+  `OrbitDivisor.lean` relates free subgroups and orbit sizes. `TorusPrimeSubgroups.lean`
+  finds large prime-order subgroups avoiding finitely many proper closed subgroups of a
+  torus. `CircleTranslation.lean` gives the compactified translation example.
+* In `Index/EquivHopf/`, `RadialAction.lean` extends sphere homeomorphisms along rays.
+  `ConeExtension.lean` extends an equivariant sphere map on a neighbourhood into the
+  closed ball. `CylinderDegree.lean` and `SphereJoin.lean` compute the degree of a join.
+  `ManifoldBall.lean` gives a smooth regular perturbation near the zeros of an equivariant
+  extension preserving prescribed nonzero data.
+
+The audits are `Audit/KushkuleyBalanovTopology.lean` and `Audit/KushkuleyBalanovDegree.lean`.
 
 ## Equivariant CW complexes (T. tom Dieck, *Transformation Groups*, Sections II.1–II.3)
 
-`GCW/` (26 modules, about 7,800 lines): relative `G`-CW complexes for a topological group `G`
-(locally compact where adjunction spaces are formed), the foundation of the formalization of
-tom Dieck's book (`books/transformation-groups`). The design is described in the docstring of
-`GCW/Basic.lean`: a relative `G`-complex `RelGCWComplex G C D` is a pair of subsets of an ambient
-`G`-space with skeleta `skeletonLT n = X_{n-1}` as data and, for each `n`, the proposition that
-`X_n` is obtained from `X_{n-1}` by attaching equivariant cells `G/H × Dⁿ` (`IsGCellAttachment`); a
-presentation (`GCellAttachment`) gives closed isotropy groups `H_j` and maps `φ_j : Dⁿ → X^{H_j}`
-adjoint to the characteristic maps, with the disk modelled by the cube `[-1, 1]ⁿ` (`CubeDisk`) as
-in Mathlib's `Topology.RelCWComplex`; closedness refers to the ambient space.
+`GCW/` develops relative `G`-CW complexes for a topological group `G`, assumed locally compact
+where adjunction spaces are formed. The definition in `GCW/Basic.lean` underlies the formalization
+of tom Dieck's book (`books/transformation-groups`). A relative `G`-complex `RelGCWComplex G C D`
+is a pair of subsets of an ambient `G`-space with skeleta `skeletonLT n = X_{n-1}` as data. For
+each `n`, `IsGCellAttachment` asserts that `X_n` is obtained from `X_{n-1}` by attaching equivariant
+cells `G/H × Dⁿ`. A presentation (`GCellAttachment`) gives closed isotropy groups `H_j`
+and maps `φ_j : Dⁿ → X^{H_j}` adjoint to the characteristic maps. The disk is modelled by
+the cube `[-1, 1]ⁿ` (`CubeDisk`) as in Mathlib's `Topology.RelCWComplex`. Closedness refers to
+the ambient space.
 
 * `Adjunction.lean`: adjunction spaces `Y ∪_f X` (`AdjunctionSpace`), the closed embedding of `Y`
   and the open embedding of `X ∖ A` (II(1.1)), the action of `G` (continuous for locally compact
@@ -8147,16 +9230,160 @@ in Mathlib's `Topology.RelCWComplex`; closedness refers to the ambient space.
   `cellularCochains`, `cellularCohomology`), cochains as functions on cells
   (`cellularCochainsEquiv`), vanishing without cells, and functoriality for cellular `G`-maps
   (II(3.5), `cellularChainsMap`, `cellularCohomologyMap`).
+* [`GCW/OrbitSpaceCW.lean`](TopComb/GCW/OrbitSpaceCW.lean) gives a relative CW
+  structure on the full orbit pair when the orbit space is Hausdorff
+  (`RelGCWComplex.orbitCW`, Exercise II.1.17.2).
+  [`BorelCofibration.lean`](TopComb/GCW/BorelCofibration.lean)
+  proves equivariant homotopy extension for the base of a relative `G`-complex
+  (`RelGCWComplex.isGCofibration`, Exercise II.1.17.3).
+  See [`Audit/GCWCofibration.lean`](Audit/GCWCofibration.lean).
+* [`OrbitComplex.lean`](TopComb/GCW/OrbitComplex.lean) constructs the `G/N`-complex on
+  `N`-orbits for an open normal subgroup `N`.
+  [`OrbitDisk.lean`](TopComb/GCW/OrbitDisk.lean),
+  [`OrbitChart.lean`](TopComb/GCW/OrbitChart.lean),
+  [`OrbitExcision.lean`](TopComb/GCW/OrbitExcision.lean) and
+  [`OrbitAttachment.lean`](TopComb/GCW/OrbitAttachment.lean) compute the relative homology
+  of successive skeleta by excision and suspension.
+  [`OrbitLabels.lean`](TopComb/GCW/OrbitLabels.lean) and
+  [`OrbitPair.lean`](TopComb/GCW/OrbitPair.lean) identify projection on each relative
+  homology group with passage to orbits on the disk labels.
+* [`OrbitChains.lean`](TopComb/GCW/OrbitChains.lean),
+  [`OrbitComparison.lean`](TopComb/GCW/OrbitComparison.lean) and
+  [`OrbitCohomology.lean`](TopComb/GCW/OrbitCohomology.lean) show that for an open
+  path-connected normal subgroup `N` with Hausdorff `X/N`, projection induces
+  isomorphisms on cellular chains and equivariant cohomology (`componentChainsIso`,
+  `componentCohomologyIso`). This applies to `G/G₀` for compact locally path-connected
+  groups acting on Hausdorff spaces.
+  [`OrbitFunctor.lean`](TopComb/GCW/OrbitFunctor.lean) gives functoriality for cellular maps.
+  [`OrbitGenerators.lean`](TopComb/GCW/OrbitGenerators.lean),
+  [`OrbitBasis.lean`](TopComb/GCW/OrbitBasis.lean) and
+  [`OrbitFree.lean`](TopComb/GCW/OrbitFree.lean) give a basis indexed by components of
+  the cell orbits. For free cells the chains are free over `R[G/N]` and cochains are
+  functions on the equivariant cells (`componentCochainsEquiv`).
+  See [`Audit/ComponentQuotient.lean`](Audit/ComponentQuotient.lean) for II(3.1)–(3.5).
 * `Obstruction.lean`: the obstruction cochain `h_* ∂` of a `G`-map on a skeleton with values in
   `Hₙ(Y; R)` (II(3.11), `RelGCWComplex.obstructionCochain`), its cellular description, its
   vanishing for extendable maps, naturality in `Y`, and the cocycle property (II(3.12),
   `obstructionCochain_isCocycle`).
+* `ObstructionExtension.lean`: naturality of the obstruction cochain in cellular `G`-maps
+  (`obstructionCochain_precomp`); for `n ≥ 2`, an `(n − 1)`-connected target and free
+  `(n + 1)`-cells, a `G`-map on `Xₙ` extends over `Xₙ₊₁` exactly when its obstruction cochain
+  vanishes (II(3.11), `obstructionCochain_eq_zero_iff_exists_extend`), by TauCeti's null-homotopy
+  criterion for spheres in highly connected spaces.
+* `Suspension.lean`: for a discrete group, the suspension of cellular chains
+  `Cₙ(X, A) → Cₙ₊₁(X*, A*)` into the cylinder (`RelGCWComplex.cellularSuspension`, the suspension
+  of pairs of `Homology/RelativeSuspension.lean` followed by the inclusion of
+  `(I × Xₙ, ∂I × Xₙ ∪ I × Xₙ₋₁)` into the skeletal pair of the cylinder), which anticommutes with
+  the cellular differentials (II(3.8), `cellularSuspension_d`).
+* `SuspensionIso.lean` (II(3.9)) proves that the inclusion after suspension is an excision
+  isomorphism by stretching the two ends into open collars. For discrete `G`, the resulting
+  equivariant chain isomorphism with sign `(−1)ⁿ` induces the shift
+  `Hⁿ_G(X, A; M) ≅ Hⁿ⁺¹_G(X*, A*; M)` in cellular cohomology
+  (`signedCellularSuspensionIso`, `cellularCohomologySuspensionIso`).
 
-The audit is `Audit/GCW.lean`.
+* `RelSubcomplex.lean`: the relative complex `(C, E)` of a subcomplex `E ⊇ D`, with skeleta
+  `E ∪ X_{n-1}` (`IsSubcomplex.rel`, `GCellAttachment.relUnion`), and for a cellular action of a
+  discrete group on a CW complex and an invariant Mathlib subcomplex `E`, the relative `G`-complex
+  `(C, E)` (`IsCellularAction.toRelGCWComplex`).
+* `FreeExtension.lean`: for a complex that is free off its base and a space with `π_k = 0` for
+  `k < m`, every `G`-map on the base extends to the `m`-skeleton
+  (`exists_extend_skeletonLT_of_free`), and to the whole complex if it has dimension at most `m`
+  (`exists_extend_of_free`).
+* `ObstructionDifference.lean`: the difference cochain of two `G`-maps on `Xₙ` that agree on
+  `Xₙ₋₁` (`differenceCochain`) and the coboundary formula `c(g₀) − c(g₁) = δ d(g₀, g₁)`
+  (`obstructionCochain_sub_eq`); homotopy invariance of the obstruction cochain; for free
+  complexes and `(n − 1)`-connected targets, `G`-homotopies on `Xₙ₋₁`, homotopy extension, the
+  independence of the obstruction class of the map on `Xₙ`
+  (`obstructionCochain_sub_isCoboundary_of_free`), its vanishing when the restriction to `Xₙ₋₁`
+  extends over `Xₙ₊₁`, and the absence of an extension for a nonzero class
+  (`not_exists_extend_of_not_isCoboundary`), after tom Dieck II(3.13)–(3.15).
+* `DifferenceTransport.lean` and `DifferenceHomotopy.lean` give the difference cochain for
+  a prescribed homotopy on the lower skeleton, its coboundary, and the formulas for reversal
+  and concatenation. `DifferenceSuspension.lean` identifies it with the negative pullback
+  of the cylinder obstruction. `DifferenceClass.lean` descends the obstruction to the
+  restriction image and proves exactness for zero cellular boundary. `DifferencePrimary.lean`
+  gives extensions and primary obstruction classes for free relative complexes.
+  These results of II(3.10), (3.13)–(3.15) are checked in `Audit/EquivariantDifference.lean`.
+* `GCW/RealizationCells.lean`, `RealizationClass.lean`, `RealizationClassification.lean`,
+  `RealizationCylinder.lean`, `RealizationDisk.lean`, `RealizationExact.lean`,
+  `RealizationHurewicz.lean`, `RealizationImage.lean`, `RealizationNaturality.lean`,
+  `RealizationRelative.lean`, `RealizationRestriction.lean`, and `RealizationSequence.lean`
+  realize arbitrary difference cochains on free cells, prove exactness without a boundary
+  assumption and classify relative homotopy classes by the difference class in II(3.10), (3.13),
+  (3.16) and (3.17). See `Audit/ObstructionRealization.lean`.
+* `GCW/FundamentalClass.lean` characterizes the fundamental class by its Kronecker
+  evaluation, the inverse Hurewicz isomorphism.
+  `FundamentalKronecker.lean`, `FundamentalComparison.lean`, `FundamentalCellular.lean`,
+  `FundamentalRestriction.lean`, `FundamentalWhole.lean` and `FundamentalBijection.lean`
+  compare cellular and singular cohomology on the skeleta and the whole complex, giving an
+  isomorphism in the ordinary case. `FundamentalPrimary.lean`, `FundamentalIdentification.lean`,
+  `FundamentalDifference.lean`, `FundamentalGamma.lean`, `FundamentalPullback.lean` and
+  `FundamentalSigned.lean` express the primary obstruction and the homotopy difference by
+  pullbacks of the fundamental class, with both suspension sign conventions.
+  For `n ≥ 2`, `FundamentalDegree.lean` proves Hopf's degree criterion for maps from CW
+  complexes of dimension at most `n` to `(n − 1)`-connected targets with infinite cyclic `πₙ`.
+  See `Audit/ObstructionFundamental.lean` for II(3.18)–(3.20).
+
+The audits are `Audit/GCW.lean`, `Audit/CellularSuspension.lean` and
+`Audit/GCWObstructionClass.lean`.
+
+## The suspension of pairs (T. tom Dieck, *Transformation Groups*, II(3.6)–(3.8))
+
+`Homology/RelativeSuspension.lean` (1 module, about 1,050 lines): the product with the canonical
+class `z ∈ H₁(I, ∂I)` in singular homology, `σ_z : Hₚ(Y, Q) → Hₚ₊₁(I × Y, ∂I × Y ∪ I × Q)`
+(`RelativeSuspension.suspension`), for a space `Y`, any subset `Q` and coefficients in an abelian
+category with coproducts, built from the prism operator of the homotopy `(t, y) ↦ (t, y)` (TauCeti's
+relative homotopy invariance) without a cross product of pairs: the boundary formula
+`∂(z × c) = i₁ c - i₀ c - z × ∂c` on chains (`chain_formula`, `liftCycles_suspension_δ`) and on
+absolute classes (`singularHomologyπ_suspension_δ`), the boundary of triples
+`(I × Y, ∂I × Y ∪ I × Q, ∂I × Y ∪ I × S)` (`suspension_comp_outerTriple_δ`, II(3.7)), naturality
+(`suspension_naturality`), and the suspension isomorphism for every pair (`isIso_suspension`, by
+the triple `(I × Y, ∂I × Y ∪ I × Q, 0 × Y ∪ I × Q)`, excision of `[0, 1/2) × Y` and a deformation).
+Relative classes are handled by generalized elements (`singularHomology_hom_ext`). The audit is
+`Audit/RelativeSuspension.lean`.
+
+## External products of pairs (T. tom Dieck, *Transformation Groups*, II(3.6)–(3.7))
+
+* [`CrossPairs.lean`](TopComb/Homology/CrossPairs.lean),
+  [`CrossTriple.lean`](TopComb/Homology/CrossTriple.lean) and
+  [`CrossHomology.lean`](TopComb/Homology/CrossHomology.lean) construct
+  `RelativeProduct.cross` by descending the singular shuffle to two relative
+  chain complexes. Multiplication by a degree-`p` class commutes with the
+  connecting map of a triple up to the sign `(−1)ᵖ` and inclusion
+  (`cross_boundary`). The first pair and the second triple are arbitrary.
+* [`CrossTensor.lean`](TopComb/Homology/CrossTensor.lean),
+  [`CrossChains.lean`](TopComb/Homology/CrossChains.lean) and
+  [`CrossLifts.lean`](TopComb/Homology/CrossLifts.lean) give the signed
+  boundary formula on chains and lifted relative classes. The boundary
+  lands in the homology of `A × Y ∪ X × B` (`cross_lifts_boundary`).
+  [`CrossRepresentatives.lean`](TopComb/Homology/CrossRepresentatives.lean),
+  [`CrossFaces.lean`](TopComb/Homology/CrossFaces.lean) and
+  [`CrossLeibniz.lean`](TopComb/Homology/CrossLeibniz.lean) separate the
+  two face products modulo `A × B` in all bidegrees of positive total
+  degree (`cross_leibniz`).
+* [`CrossNaturality.lean`](TopComb/Homology/CrossNaturality.lean) proves
+  naturality in maps of both pairs. [`CrossAbsolute.lean`](TopComb/Homology/CrossAbsolute.lean)
+  and [`CrossOneFace.lean`](TopComb/Homology/CrossOneFace.lean) compute the
+  absolute boundary when either class lifts from its ambient space.
+  See [`Audit/CellularProducts.lean`](Audit/CellularProducts.lean).
+* [`CrossPrismVertex.lean`](TopComb/Homology/CrossPrismVertex.lean)
+  computes multiplication by a vertex after the left unitor.
+  [`CrossPrismInterval.lean`](TopComb/Homology/CrossPrismInterval.lean)
+  constructs the oriented interval class from the identity path and
+  identifies the coefficient and pair maps.
+  [`CrossPrismBoundary.lean`](TopComb/Homology/CrossPrismBoundary.lean)
+  computes the boundary modulo the bottom and sides of the cylinder.
+  [`CrossPrismComparison.lean`](TopComb/Homology/CrossPrismComparison.lean)
+  proves that multiplication by this class agrees with the prism map on
+  relative homology (`PrismProduct.intervalProduct_eq_suspension`).
+  [`CrossPrismCellular.lean`](TopComb/Homology/CrossPrismCellular.lean)
+  identifies the map in II(3.8) on cellular chains for discrete groups and
+  proves its anticommutation with the differentials.
+  See [`Audit/ProductSuspension.lean`](Audit/ProductSuspension.lean).
 
 ## Equivariant homotopy and degree theory (T. tom Dieck, *Transformation Groups*, II §§4–6)
 
-`EquivariantHomotopy/` (4 modules, about 600 lines), for the formalization of tom Dieck's book
+Four modules of `EquivariantHomotopy/` for the formalization of tom Dieck's book
 (`books/transformation-groups`):
 
 * `NormMap.lean`: the norm `N f = Σ_w w f w⁻¹` from additive to `W`-equivariant maps of
@@ -8175,6 +9402,65 @@ The audit is `Audit/GCW.lean`.
   `exists_coinducedPointedHomotopyEquiv`).
 
 The audit is `Audit/EquivariantHomotopy.lean`.
+
+## Exterior characters and degree congruences (T. tom Dieck, *Transformation Groups*, II §5)
+
+* [`GroupTheory/ExteriorTrace.lean`](TopComb/GroupTheory/ExteriorTrace.lean)
+  identifies traces of exterior powers with sums of principal minors over a
+  commutative ring. [`ExteriorPolynomial.lean`](TopComb/GroupTheory/ExteriorPolynomial.lean)
+  gives the signed exterior polynomial and the character formula
+  `χ(λ₋₁ V)(g) = det(1 − ρ(g))` (`ExteriorCharacters.character_lambda`).
+* [`ExteriorContinuous.lean`](TopComb/GroupTheory/ExteriorContinuous.lean)
+  proves continuity of exterior powers and injectivity of the character map
+  for compact groups over `ℝ` or `ℂ`. [`ExteriorMultiplicative.lean`](TopComb/GroupTheory/ExteriorMultiplicative.lean)
+  proves `λ₋₁(V ⊕ W) = λ₋₁(V) λ₋₁(W)` in the continuous representation ring.
+  [`ExteriorVirtual.lean`](TopComb/GroupTheory/ExteriorVirtual.lean) and
+  [`ExteriorRestriction.lean`](TopComb/GroupTheory/ExteriorRestriction.lean)
+  extend exterior operations to virtual classes and prove their addition and
+  restriction identities (`operation_add`, `res_operation`).
+* [`ExteriorMoving.lean`](TopComb/GroupTheory/ExteriorMoving.lean) and
+  [`ExteriorCyclic.lean`](TopComb/GroupTheory/ExteriorCyclic.lean) split off the
+  fixed subspace for the closed cyclic subgroup generated by `g`. The exterior
+  character of the complement is nonzero at `g` (`value_ne_zero`).
+  [`ExteriorRational.lean`](TopComb/GroupTheory/ExteriorRational.lean) and
+  [`ExteriorCharacters.lean`](TopComb/GroupTheory/ExteriorCharacters.lean) prove
+  rationality of the sums of character quotients over generators of finite
+  cyclic groups (`generator_quotient_rat`, `number_rat`).
+* [`ExteriorDivisibility.lean`](TopComb/GroupTheory/ExteriorDivisibility.lean)
+  and [`ExteriorIntegral.lean`](TopComb/GroupTheory/ExteriorIntegral.lean)
+  use Adams orbits to prove divisibility of exterior classes for cyclic
+  groups and integrality of `n(V − W, C)` for equal fixed dimensions on
+  every subgroup of `C` (`number_int`).
+  [`ExteriorCongruence.lean`](TopComb/GroupTheory/ExteriorCongruence.lean)
+  and [`ExteriorInvolution.lean`](TopComb/GroupTheory/ExteriorInvolution.lean)
+  derive the degree congruence and the order-two example from the restriction
+  identity `DegreeEquation`. See [`Audit/ExteriorCharacters.lean`](Audit/ExteriorCharacters.lean).
+
+## Torus and homotopy representations (T. tom Dieck, *Transformation Groups*, II §§5, 10 and III §5)
+
+* [`TorusWeights.lean`](TopComb/EquivariantHomotopy/TorusWeights.lean) decomposes the trace of a real representation of a compact abelian
+  group into circle characters by simultaneous unitary diagonalization.
+  [`WeightFixed.lean`](TopComb/EquivariantHomotopy/WeightFixed.lean) counts the weights trivial on each closed subgroup by Haar integration.
+  [`UpperCounts.lean`](TopComb/EquivariantHomotopy/UpperCounts.lean) recovers multiplicities in finite families from their counts on
+  principal upper sets of any partially ordered set.
+* [`TorusKernels.lean`](TopComb/EquivariantHomotopy/TorusKernels.lean) proves that circle characters with the same kernel agree up to
+  inversion for compact connected groups. [`TorusRigidity.lean`](TopComb/EquivariantHomotopy/TorusRigidity.lean) recovers the real character
+  and the continuous linear isomorphism from fixed dimensions.
+  [`ContinuousDimensions.lean`](TopComb/EquivariantHomotopy/ContinuousDimensions.lean) gives the additive dimension homomorphism on the real
+  representation ring and proves injectivity for compact connected abelian groups.
+  For a torus, [`TorusFinite.lean`](TopComb/EquivariantHomotopy/TorusFinite.lean) reduces the comparison to finite subgroups using
+  density of torsion in each closed subgroup.
+* [`HomotopySpheres.lean`](TopComb/EquivariantHomotopy/HomotopySpheres.lean) proves uniqueness of the index of a homotopy sphere, including
+  the empty space and the zero-sphere. [`HomotopyRepresentation.lean`](TopComb/EquivariantHomotopy/HomotopyRepresentation.lean) defines the
+  versions on pp. 168 and 171. [`FixedHomotopy.lean`](TopComb/EquivariantHomotopy/FixedHomotopy.lean) restricts equivariant homotopy
+  equivalences to the fixed spaces and proves invariance of their dimensions.
+* [`LinearDimensions.lean`](TopComb/EquivariantHomotopy/LinearDimensions.lean) describes the largest overgroup of a subgroup preserving the
+  fixed dimension on a linear sphere. [`SphereIsotropy.lean`](TopComb/EquivariantHomotopy/SphereIsotropy.lean) realizes it as a stabilizer
+  for nonzero fixed subspaces with finitely many stabilizers, and realizes intersections.
+  [`TorusSpheres.lean`](TopComb/EquivariantHomotopy/TorusSpheres.lean) turns equivariant homotopy equivalence of linear torus spheres into
+  linear isomorphism and equivariant homeomorphism.
+
+See [`Audit/TorusRigidity.lean`](Audit/TorusRigidity.lean).
 
 ## Moduli of discontinuity and equivariant sphere maps (arXiv:2511.07636)
 
@@ -8777,3 +10063,53 @@ The audits are `Audit/PoincareDuality.lean`, `Audit/CapDualityConvexChart.lean`,
 `Audit/RelativeChainRestriction.lean`, `Audit/SingularComplementPairComparison.lean`,
 `Audit/SingularComplementRepresentative.lean`, `Audit/CentralExtensionCohomology.lean`,
 `Audit/DeterminantCocycle.lean` and `Audit/CATZero.lean`.
+
+## Results from the literature
+
+The declarations below are checked in [`Audit/Literature.lean`](Audit/Literature.lean).
+
+| Module | Result |
+| --- | --- |
+| [`Adams/MatrixPencil.lean`](TopComb/Adams/MatrixPencil.lean) | Real parameter spaces of nonsingular complex matrices. The odd sphere obstruction bounds the dimension by 2v + 3 for size a > 0 with v = v₂(a), and by 2v + 2 for even dimension. |
+| [`Adams/ComplexCliffordPencil.lean`](TopComb/Adams/ComplexCliffordPencil.lean) | A block construction gives 2v₂(a) + 2 real parameters at every positive size a. Sharp for even parameter dimension and for odd matrix size. |
+| [`Adams/ComplexHopf.lean`](TopComb/Adams/ComplexHopf.lean) | The Hopf obstruction proves the full pencil dimension criterion when 4 does not divide a (`hasComplexPencil_iff_of_four_not_dvd`). |
+| [`Adams/ProjectiveRestriction.lean`](TopComb/Adams/ProjectiveRestriction.lean) | Odd sphere maps pull back the complexified tautological class. Its reduced class on ℝP^(2k) has order 2^(k−1) or 2^k for k ≥ 1. A failure of divisibility would give a specific nonzero class killed by restriction. |
+| [`Adams/ProjectiveCell.lean`](TopComb/Adams/ProjectiveCell.lean) | The hyperplane restriction kernel in complex K-theory produces a nonzero rank-zero class on the corresponding sphere. For an odd matrix family on an even sphere this reduces the divisibility obstruction to vanishing of reduced complex K on an odd sphere. |
+| [`Cohomology/Grassmann/MaximalPower.lean`](TopComb/Cohomology/Grassmann/MaximalPower.lean) | The top power of the mod-two orientation class on a proper positive-rank real Grassmannian is nonzero exactly for m = 1, or m = 2 and N − 1 a power of two, where m is the smaller of rank and corank. |
+| [`Cohomology/Grassmann/CategoricalCover.lean`](TopComb/Cohomology/Grassmann/CategoricalCover.lean) | The orientation height bounds cup length and normalized Lusternik–Schnirelmann category from below. In the maximal cases every categorical open cover has at least dim + 1 sets. |
+| [`Convex/HellyBounded.lean`](TopComb/Convex/HellyBounded.lean) | Rademacher–Schoenberg. Helly for closed convex families with one bounded finite intersection, and polynomial transversals of vertical segments. |
+| [`Convex/MinimaxDeterminant.lean`](TopComb/Convex/MinimaxDeterminant.lean) | The determinant formula for the best uniform approximation of data at n + 1 ordered points by polynomials of degree less than n. |
+| [`Convex/UniformApproximation.lean`](TopComb/Convex/UniformApproximation.lean) | Rademacher–Schoenberg, Theorem 4. A bounded function on a nondegenerate closed interval admits a best polynomial approximation. Its error is the supremum of the determinant ratios over the increasing tuples. |
+| [`Convex/StrictKirchberger.lean`](TopComb/Convex/StrictKirchberger.lean) | Kirchberger's strict separation criterion for two nonempty finite labeled families, tested on at most d + 2 points. |
+| [`FairDivision/ConsensusHalving.lean`](TopComb/FairDivision/ConsensusHalving.lean) | Simmons–Su existence theorem with an explicit continuity hypothesis. At most n cuts bisect n valuations for a measurable height with null level sets. Includes the absolutely continuous finite measure case. |
+| [`FairDivision/Multilabeled.lean`](TopComb/FairDivision/Multilabeled.lean) | Meunier–Su, Theorem 2.1. A single simplex realizes the prescribed multiplicities by labeling or by label, in two separate assertions. |
+| [`Index/OrbitCoincidence.lean`](TopComb/Index/OrbitCoincidence.lean) | Cohen–Connett, Theorem 1, for cyclic groups of prime order, and its extension to every nontrivial finite group, which is proved here. Connectivity forces a pair of equal values along an orbit of a nontrivial finite group. |
+| [`Index/SeparatedRanks.lean`](TopComb/Index/SeparatedRanks.lean) | A group label that is equivariant and locally constant on each invariant rank gives one open slice per rank and hence a genus bound. |
+| [`MetricThickening/PowerDiameter.lean`](TopComb/MetricThickening/PowerDiameter.lean) | Finite real p ≥ 1. Two independent samples define the p-diameter of a finite probability law. Couplings control pushforward and interpolation, including collisions of atoms. |
+| [`Nerve/CoverMorphism.lean`](TopComb/Nerve/CoverMorphism.lean) | A functorial consequence of Bauer–Kerber–Roll–Rolle (arXiv:2203.03571), Theorem 5.9(1a, 2a). Maps of good open covers induce homotopy equivalences on nerves exactly when the underlying maps are homotopy equivalences. Refinement choices give homotopic maps. |
+| [`Nerve/FacetNerve.lean`](TopComb/Nerve/FacetNerve.lean) | Barmak–Minian, Proposition 3.4. A finite simplicial complex strongly collapses to a copy of the double nerve of its facets. |
+| [`Nerve/StrongCore.lean`](TopComb/Nerve/StrongCore.lean) | Barmak–Minian, Lemma 3.6, Proposition 3.7 and Theorem 3.8. Iterating the facet nerve finds a strong core. An iterate is a point exactly in the strongly collapsible case. |
+| [`BurnsideRing/Connected.lean`](TopComb/BurnsideRing/Connected.lean) | A finite group is solvable exactly when the prime spectrum of its integral Burnside ring is connected (`isSolvable_iff_connected_spectrum`), the characterization of solvability after Dress (1969). |
+| [`BurnsideRing/RationalIdempotents.lean`](TopComb/BurnsideRing/RationalIdempotents.lean) | In the setting of Solomon (1967): the rational Burnside algebra is semisimple. Its primitive idempotents are the rational mark coordinates indexed by orbit type (`rational_primitive_iff`). They are orthogonal and sum to one. |
+| [`BurnsideRing/MarkExpansion.lean`](TopComb/BurnsideRing/MarkExpansion.lean) | The expansion of a rational coordinate idempotent in transitive sets uses the Möbius function of the subgroup lattice and the order of the normalizer (`rational_mark_expansion`). |
+| [`Cech/PeriodicHomeomorphism.lean`](TopComb/Cech/PeriodicHomeomorphism.lean) | Newman's theorem in the form of Bredon III.9.5–7. The fixed set of a nonidentity periodic homeomorphism is nowhere dense. Some orbit exceeds a uniform positive diameter bound. In Euclidean space orbit diameters are unbounded. |
+| [`Cohomology/DeRham/Periods.lean`](TopComb/Cohomology/DeRham/Periods.lean) | Integration identifies de Rham cohomology with the dual of real smooth singular homology (`periods_equiv`). Arbitrary periods on basis cycles specify a unique class. A closed form is exact precisely when all its periods vanish. |
+| [`Cohomology/Grassmann/HeightBounds.lean`](TopComb/Cohomology/Grassmann/HeightBounds.lean) | Heights as in Stong (1982), §1; the determinant-line pullback is proved here. The orientation class is pulled back from the determinant line. Its height is expressed in the rank and corank, with the dyadic bounds and the criterion for the last nonzero power. |
+| [`Dimension/FreeSphereMaps.lean`](TopComb/Dimension/FreeSphereMaps.lean) | The Borsuk–Ulam theorem as stated in Singh (arXiv:1008.1134), where it is unnumbered; the proof here is Dold's. A map of spheres equivariant for free cyclic actions of prime order forces the source dimension to be at most the target dimension. |
+| [`Manifold/CompactCircle.lean`](TopComb/Manifold/CompactCircle.lean) | After Frolík (1962). A compact connected Hausdorff space locally homeomorphic to the real line is a circle. A finite chart cover provides second countability. |
+| [`Manifold/StrongWhitney/CompactWhitney.lean`](TopComb/Manifold/StrongWhitney/CompactWhitney.lean) | Compact smooth Whitney bounds. A closed embedding in dimension `2p + 1` and, for positive p, a proper self-transverse immersion in dimension `2p` with fibers of size at most two. A σ-compact smooth manifold admits a smooth proper height. |
+| [`MassPartition/DihedralPowers.lean`](TopComb/MassPartition/DihedralPowers.lean) | Živaljević (arXiv:1111.1608), Theorems 2.1 and 2.3. Exact dimension `6·2^k + 2` for `4·2^k + 1` masses and two hyperplanes, and nonexistence of an equivariant map to the reduced orthant sphere. The proof is a dihedral degree argument; the `ℤ/4`-valued obstruction of the paper is not formalized. |
+| [`MassPartition/ThirdBisector.lean`](TopComb/MassPartition/ThirdBisector.lean) | Vrećica–Živaljević (arXiv:1508.01552), Theorem 2. Three hyperplanes in dimension five equipartition two masses and one bisects a third (`equipart_two_bisect_third`). The degree argument in [`Index/Hyperoctahedral/ExistsZero.lean`](TopComb/Index/Hyperoctahedral/ExistsZero.lean) places the zero on the slice. |
+| [`Riemannian/Jung/PlanarJung.lean`](TopComb/Riemannian/Jung/PlanarJung.lean) | Planar Jung inequality, sharp example and equality classification for positive diameter by a diametral equilateral triangle in the closure, or in the set itself for compact sets. |
+| [`Convex/Expectation.lean`](TopComb/Convex/Expectation.lean) | In a finite-dimensional real space the mean of an integrable vector belongs to any convex set carrying it almost everywhere, even if the set is not closed (`average_mem_convex`). |
+| [`FairDivision/WeakKKM.lean`](TopComb/FairDivision/WeakKKM.lean) | Soberón ([Theorems 4.1 and 1.3](https://arxiv.org/abs/2110.03600)). For `k ≤ r ≤ n` and `r`-hungry guests, one partition into `k` intervals works after any `⌈(r − k)/k⌉` guests are excluded (`fair_partition_after_deletions`). |
+| [`Kneser/ColorfulParts.lean`](TopComb/Kneser/ColorfulParts.lean) | Meunier ([Theorem 1](https://arxiv.org/abs/1306.1112)). For prime `p`, a properly colored Kneser hypergraph contains a complete `p`-partite subhypergraph of order `cdₚ`, with part sizes differing by at most one and no repeated color within a part (`colorful_parts`). |
+| [`MassPartition/OrthantMarginal.lean`](TopComb/MassPartition/OrthantMarginal.lean) | Every cutting hyperplane in a common equipartition bisects each mass (`IsEquipartitionK.isBisector`). |
+| [`MassPartition/DimensionDrop.lean`](TopComb/MassPartition/DimensionDrop.lean) | Matschke ([Lemma 2.2](https://arxiv.org/abs/1001.0193)). For positive `j,k`, one has `Δ(j,k) + 1 ≤ Δ(j+1,k)` (`massDelta_add_one_le_succ`). The radial lift preserves the sign of every affine cut through the corresponding central cut. |
+| [`MassPartition/Atomic.lean`](TopComb/MassPartition/Atomic.lean) | An equipartition theorem for masses gives open-orthant upper bounds for arbitrary probability measures and for finite labeled configurations (`EquipartPropK.exists_affineOrthant_le`, `MassEquipartPropK.discrete`). |
+| [`MetricThickening/LipschitzBarycenter.lean`](TopComb/MetricThickening/LipschitzBarycenter.lean) | For finite probability measures on an arbitrary subset of a real normed space, the barycenter is 1-Lipschitz for the Wasserstein distance of order one (`FiniteProbability.lipschitzWith_barycenter`). |
+| [`MetricThickening/Reach.lean`](TopComb/MetricThickening/Reach.lean) | A Euclidean set with unique nearest points in its open `τ`-neighborhood is closed when `τ > 0`. Its nearest-point projection is continuous there (`HasReachAtLeast.continuousOn_proj`). |
+| [`MetricThickening/ReachNormal.lean`](TopComb/MetricThickening/ReachNormal.lean) | The supporting ball inequality along normal rays below the reach (`HasReachAtLeast.normal_inequality`). |
+| [`MetricThickening/ReachVariance.lean`](TopComb/MetricThickening/ReachVariance.lean) | Squared distance estimates for a convex combination and its nearest point on the set, for strict and closed Rips scales (`MetricThickening.dist_reach_le`, `MetricThickening.dist_reach_lt`). |
+| [`Nerve/Dowker.lean`](TopComb/Nerve/Dowker.lean) | Dowker duality for arbitrary vertex sets. The two simplicial complexes of a relation, whose faces have a common neighbor on the opposite side, have homotopy equivalent realizations (`Nerve.nonempty_homotopyEquiv_dowker`). |
+| [`MetricThickening/ReachBall.lean`](TopComb/MetricThickening/ReachBall.lean) | The second moment at a ball center bounds the squared distance to the projected mean below the reach. In this range the closure of an intrinsic open ball of positive radius is the corresponding closed ball. |

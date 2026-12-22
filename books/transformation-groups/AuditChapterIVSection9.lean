@@ -45,3 +45,59 @@ info: 'TomDieck.definition_IV_9_4' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.definition_IV_9_4
+
+#check @TomDieck.proposition_IV_9_6
+/--
+info: 'TomDieck.proposition_IV_9_6' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.proposition_IV_9_6
+
+#check @TomDieck.corollary_IV_9_9
+/--
+info: 'TomDieck.corollary_IV_9_9' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.corollary_IV_9_9
+
+#check @TomDieck.theorem_IV_9_10
+/--
+info: 'TomDieck.theorem_IV_9_10' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.theorem_IV_9_10
+
+#check @TomDieck.proposition_IV_9_11
+/--
+info: 'TomDieck.proposition_IV_9_11' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.proposition_IV_9_11
+
+#check @TomDieck.theorem_IV_9_12
+/--
+info: 'TomDieck.theorem_IV_9_12' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.theorem_IV_9_12
+
+#check @TomDieck.definition_IV_9_1
+/--
+info: 'TomDieck.definition_IV_9_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.definition_IV_9_1
+
+#check @TomDieck.definition_IV_9_2
+/--
+info: 'TomDieck.definition_IV_9_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.definition_IV_9_2

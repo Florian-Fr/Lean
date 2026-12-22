@@ -304,6 +304,76 @@ each. -/
 #guard_msgs (whitespace := lax) in
 #print axioms HyperplaneEOT.section_2_6_obstruction_not_coboundary
 
+#check HyperplaneEOT.section_2_6_relative_complex
+/-- info: 'HyperplaneEOT.section_2_6_relative_complex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_relative_complex
+
+#check HyperplaneEOT.section_2_6_connected
+/-- info: 'HyperplaneEOT.section_2_6_connected' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_connected
+
+#check HyperplaneEOT.section_2_6_simple
+/-- info: 'HyperplaneEOT.section_2_6_simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_simple
+
+#check HyperplaneEOT.section_2_6_exists_of_le
+/-- info: 'HyperplaneEOT.section_2_6_exists_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_exists_of_le
+
+#check HyperplaneEOT.section_2_6_exists_of_le_joinMap
+/-- info: 'HyperplaneEOT.section_2_6_exists_of_le_joinMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_exists_of_le_joinMap
+
+#check HyperplaneEOT.section_2_6_exists_of_le_masses
+/-- info: 'HyperplaneEOT.section_2_6_exists_of_le_masses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_exists_of_le_masses
+
+#check HyperplaneEOT.section_2_6_extends_skeleton
+/-- info: 'HyperplaneEOT.section_2_6_extends_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_extends_skeleton
+
+#check HyperplaneEOT.section_2_6_cocycle
+/-- info: 'HyperplaneEOT.section_2_6_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_cocycle
+
+#check HyperplaneEOT.section_2_6_obstruction_cell
+/-- info: 'HyperplaneEOT.section_2_6_obstruction_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_obstruction_cell
+
+#check HyperplaneEOT.section_2_6_extends_iff
+/-- info: 'HyperplaneEOT.section_2_6_extends_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_extends_iff
+
+#check HyperplaneEOT.section_2_6_homotopic_skeleton
+/-- info: 'HyperplaneEOT.section_2_6_homotopic_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_homotopic_skeleton
+
+#check HyperplaneEOT.section_2_6_class_independent
+/-- info: 'HyperplaneEOT.section_2_6_class_independent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_class_independent
+
+#check HyperplaneEOT.section_2_6_class_zero_of_extends
+/-- info: 'HyperplaneEOT.section_2_6_class_zero_of_extends' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_class_zero_of_extends
+
+#check HyperplaneEOT.section_2_6_no_map
+/-- info: 'HyperplaneEOT.section_2_6_no_map' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms HyperplaneEOT.section_2_6_no_map
+
 #check HyperplaneEOT.lemma_3_13
 /-- info: 'HyperplaneEOT.lemma_3_13' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -8,8 +8,10 @@ This package formalizes every numbered result, with Remark 3.4 for the groups wh
 a prime power, together with the unnumbered consequences: Kříž's inequality before Theorem 1.3,
 the Erdős–Ginzburg–Ziv theorem for primes after Theorems 1.1, 1.3 and 1.5, before Corollary 1.6
 and by the second proof in Section 5, the zero-sum matchings after Theorem 1.3, the homeomorphism
-`|Δ_{2,3}| ≅ S¹` of Example 5.2 and the extension to `(ℤ/p)^k` at the end of Section 5; Theorem
-1.4 is proved for every `n`. The rest is listed under "Not formalized".
+`|Δ_{2,3}| ≅ S¹` of Example 5.2, the identification of chessboard complexes with deleted joins
+after Definition 5.1, the deduction of the Erdős–Ginzburg–Ziv theorem from the surjectivity in
+Theorem 5.6 and the extension to `(ℤ/p)^k` at the end of Section 5; Theorem 1.4 is proved for
+every `n`. The rest is listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -43,12 +45,15 @@ machine-readable form.
 | Remark 3.5, example | `remark_3_5` | [`Remark35.lean`](ZeroSumRamsey/Remark35.lean) |
 | Remark 3.6, `R(G, 2) ≤ R(G, ℤ/k) ≤ R(G, k)` | `remark_3_6`, `mem_ramseySet_iff`, `ramseySet_nonempty`, `exists_not_zeroSum_of_colorable_two`, `exists_zeroSum_of_not_colorable` | [`Remark36.lean`](ZeroSumRamsey/Remark36.lean) |
 | Lemma 4.1 | `lemma_4_1` | [`Defect.lean`](ZeroSumRamsey/Defect.lean) |
+| After Definition 5.1, `Δ_{m,n} ≅ [m]^{*n}_Δ` | `remark_5_1`, `remark_5_1_homeomorph` | [`DeletedJoin.lean`](ZeroSumRamsey/DeletedJoin.lean) |
 | Example 5.2, faces and `6`-cycle | `example_5_2`, `example_5_2_cycle` | [`Chessboard.lean`](ZeroSumRamsey/Chessboard.lean) |
 | Example 5.2, `\|Δ_{2,3}\| ≅ S¹` | `example_5_2_circle` | [`Example52.lean`](ZeroSumRamsey/Example52.lean), [`BierBistellar.lean`](../../lib/TopComb/Simplicial/BierBistellar.lean) |
+| Example 5.2, `Δ_{2,3} ≅ [2]^{*3}_Δ ≅ [3]^{*2}_Δ` | `example_5_2_deletedJoin`, `chessboard_swap` | [`DeletedJoin.lean`](ZeroSumRamsey/DeletedJoin.lean) |
 | Lemma 5.3 | `lemma_5_3` | [`Lemma53.lean`](ZeroSumRamsey/Lemma53.lean) |
 | Theorem 5.4, partial transversals | `theorem_5_4` | [`Hall.lean`](ZeroSumRamsey/Hall.lean) |
 | Lemma 5.5 | `lemma_5_5` | [`Barycenter.lean`](ZeroSumRamsey/Barycenter.lean) |
 | Section 5, second proof of EGZ for primes | `egz_of_chessboard`, `exists_bijective_add_of_chessboard` | [`Barycenter.lean`](ZeroSumRamsey/Barycenter.lean) |
+| Before Theorem 5.6, the surjectivity implies EGZ for `n`, and conversely | `egz_of_forall_surjOn`, `forall_surjOn_iff_egz` | [`DeletedJoin.lean`](ZeroSumRamsey/DeletedJoin.lean) |
 | Theorem 5.6 | `theorem_5_6`, `theorem_5_6_prime` | [`Simplicial.lean`](ZeroSumRamsey/Simplicial.lean) |
 | End of Section 5, elementary abelian groups | `lemma_5_5_elementary`, `theorem_1_5_elementary`, `corollary_1_6_elementary`, `exists_eq_barycenter_of_elementary`, `exists_shiftCombination_eq_barycenter`, `exists_isBalanced_of_elementary` | [`Barycenter.lean`](ZeroSumRamsey/Barycenter.lean) |
 
@@ -60,13 +65,9 @@ theorem); the statement of Remark 3.5 that the condition of Theorem 1.1 coincide
 criterion, beyond the implication `remark_3_5_three_le` (informal); the sentences of Remark 3.6
 that the first inequality is often strict, that the asymptotics are open, and on the topological
 lower bounds (informal); the comparison with Kříž's chain complex at the start of Section 4
-(informal); the remark after Definition 5.1 that `Δ_{m,n} ≅ [m]^{*n}_Δ` (the proofs use the
-library's chessboard complexes and deleted joins directly); the remarks before Lemma 5.3 on
-chessboard complexes as orientable pseudomanifolds and degree theory (background for the printed
-proof of Lemma 5.3, for which the formal proof uses another argument); the remark before Theorem
-5.6 that the surjectivity of the equivariant simplicial maps `Δ_{n,2n−1} → Δ_{n−1}` would imply the
-Erdős–Ginzburg–Ziv theorem for `n` (informal; for primes this is the second proof,
-`egz_of_chessboard`).
+(informal); the remarks before Lemma 5.3 on chessboard complexes as orientable pseudomanifolds
+and degree theory, and the degree `(p − 1)!` in the printed proof of Lemma 5.3 (cited background
+for the printed proof, for which the formal proof uses another argument).
 
 ## Definitions
 
@@ -75,6 +76,7 @@ Erdős–Ginzburg–Ziv theorem for `n` (informal; for primes this is the second
 | Zero-sum hyperedge of a `G`-coloring | `IsZeroSum` | [`Defs.lean`](ZeroSumRamsey/Defs.lean) |
 | Box complex `B(H)` | `boxCx` | [`Defs.lean`](ZeroSumRamsey/Defs.lean) |
 | Action of `G` by left multiplication | `TopComb.partShift` | [`CompleteBox.lean`](../../lib/TopComb/Kneser/CompleteBox.lean) |
+| Deleted join `[m]^{*n}_Δ` of the complex of `m` points (after Definition 5.1) | `pointsDeletedJoin`, `TopComb.PFoldDeletedJoin.IsDeletedFace` | [`DeletedJoin.lean`](ZeroSumRamsey/DeletedJoin.lean), [`PFoldDeletedJoin.lean`](../../lib/TopComb/Index/PFoldDeletedJoin.lean) |
 | Deleted join `(Δ_{m−1})^{*n}_Δ` | `TopComb.groupDeletedJoin` | [`CompleteBox.lean`](../../lib/TopComb/Kneser/CompleteBox.lean) |
 | `ℂ^⊥[G]` and its representation | `cPerp`, `cPerpRep` | [`Defs.lean`](ZeroSumRamsey/Defs.lean) |
 | `S^{2p−3}` with the action of the roots of unity | `rootRep` | [`Defs.lean`](ZeroSumRamsey/Defs.lean) |
@@ -175,6 +177,14 @@ realization. A simplicial map `Δ_{n,2n−1} → Δ_{n−1}` is a vertex map
 is `{k : ZMod p | k.val < p − 1}`; a permutation `b_1, …, b_n` of `ℤ/n` in Theorem 1.4 is a
 bijection `Fin n ≃ ZMod n`, and `n ≥ 1` is the instance `[NeZero n]`.
 
+**Deleted joins of points.** For a simplicial complex `K` on `V`, a face of the deleted join
+`K^{*n}_Δ` of Section 2.1, with copies indexed by a type `C`, is a set `σ` of vertices `⟨v, c⟩`
+(the vertex `v` in the copy `c`) whose slices `σ_c = {v | ⟨v, c⟩ ∈ σ}` are empty or faces of `K`
+and pairwise disjoint (`TopComb.PFoldDeletedJoin.IsDeletedFace`, the empty face included). For
+`[m]`, the complex of the points of `R` (`⊥`, whose faces are the singletons), this is
+`pointsDeletedJoin R C`; `remark_5_1` identifies it with `chessboard R C` through
+`⟨r, c⟩ ↦ (r, c)`, the copies being the columns.
+
 **Balanced collections.** `IsBalanced F` for an indexed family `F : ι → Finset α` asks for
 weights `m i ∈ [0, 1]` with `∑_{i | v ∈ F i} m i = 1` for every `v ∈ α`; here the ground set `α`
 is `ℤ/p` (or `(ℤ/p)^k`), and a set occurring twice in the family counts twice. The shifted set
@@ -233,6 +243,11 @@ described under "Box complex". This reading is confirmed by the author.
 for the empty vertex set, `B(H)` is empty and `χ(H) = 0`, while `(d + 1)/(p − 1) > 0`. This reading
 is confirmed by the author.
 
+**Example 5.2, `[3]^{*2}`.** The example reads `Δ_{2,3} ≅ [2]^{*3}_Δ ≅ [3]^{*2}`; the full join
+`[3]^{*2}` is the complete bipartite graph `K_{3,3}`, which has nine edges, so
+`example_5_2_deletedJoin` reads the last term as the deleted join `[3]^{*2}_Δ` (rows as the two
+copies), as does `example_5_2_circle`.
+
 **Remark 3.6.** `remark_3_6` assumes that `G` has at least one edge (`k ≥ 1`), so that `ℤ/k` is a
 finite cyclic group. This reading is confirmed by the author.
 
@@ -246,6 +261,10 @@ finite cyclic group. This reading is confirmed by the author.
 | Lemma 5.3 also for `p = 2` | `lemma_5_3` | [`Lemma53.lean`](ZeroSumRamsey/Lemma53.lean) |
 | Theorem 5.6 also for `n = 1` | `theorem_5_6` | [`Simplicial.lean`](ZeroSumRamsey/Simplicial.lean) |
 | M. Hall's theorem for every finite abelian group | `TopComb.HallZeroSum.sum_eq_zero_iff_exists_equiv_sub`, `TopComb.HallZeroSum.exists_equiv_bijective_add` | [`HallZeroSum.lean`](../../lib/TopComb/Combinatorics/HallZeroSum.lean) |
+| Erdős–Ginzburg–Ziv theorem (1961) for integers, and its form for every finite abelian group | `egz_integer`, `egz_commGroup` | [`EGZ.lean`](ZeroSumRamsey/EGZ.lean) |
+| Zero-sum stars for even `m` and zero-sum matchings of every uniformity, in the setting of Bialostocki–Dierker (1992) | `even_star_zero`, `disjoint_matching_zero` | [`StarsAndMatchings.lean`](ZeroSumRamsey/StarsAndMatchings.lean) |
+| Olson's theorem (1976) on ordered products, for a prescribed finite set of at least `2n − 1` positions | `ordered_product_on` | [`OrderedProduct.lean`](ZeroSumRamsey/OrderedProduct.lean) |
+| Caro ([1991](https://doi.org/10.1002/jgt.3190150505)). For positive `r,k,t` with `k` dividing `t`, the exact threshold for a zero-sum matching of `t` edges of size `r` modulo `k` is `rt + k − 1`. As a consequence of this matching bound, a prescribed core of size `c < r` gives the sufficient bound `c + (r − c)t + k − 1` for a sunflower; Caro's Δ-system theorem itself is not formalized. | `matching_zero_iff`, `sunflower_zero_prescribed_core` | [`DeltaSystems.lean`](ZeroSumRamsey/DeltaSystems.lean) |
 
 ## Dependencies
 
@@ -306,7 +325,8 @@ is the output of a run. The library statements used here are checked in
 [`Equivariant.lean`](../../lib/Audit/Equivariant.lean),
 [`ZeroSum.lean`](../../lib/Audit/ZeroSum.lean),
 [`TopObstruction.lean`](../../lib/Audit/TopObstruction.lean),
-[`Convex.lean`](../../lib/Audit/Convex.lean) and
+[`Convex.lean`](../../lib/Audit/Convex.lean),
+[`GroupIndex.lean`](../../lib/Audit/GroupIndex.lean) and
 [`BierBistellar.lean`](../../lib/Audit/BierBistellar.lean).
 
 ## Layout
@@ -328,9 +348,14 @@ ZeroSumRamsey/Lemma53.lean      Lemma 5.3
 ZeroSumRamsey/Hall.lean         Theorem 5.4, Theorem 1.4 (for primes also with the paper's proof)
 ZeroSumRamsey/Barycenter.lean   Lemma 5.5, Theorem 1.5, Corollary 1.6, EGZ from them and chessboards
 ZeroSumRamsey/Simplicial.lean   Theorem 5.6
+ZeroSumRamsey/DeletedJoin.lean  chessboard complexes as deleted joins, EGZ from Theorem 5.6
 ZeroSumRamsey/Constraints.lean  Theorem 1.7
 Audit.lean                      statements and axiom checks
 scripts/verify.sh               verification of this package
+ZeroSumRamsey/EGZ.lean                          Integer and abelian zero-sum subsequences
+ZeroSumRamsey/StarsAndMatchings.lean            Zero-sum stars and matchings
+ZeroSumRamsey/OrderedProduct.lean               Ordered products on eligible positions
+ZeroSumRamsey/DeltaSystems.lean                 Matchings and prescribed cores
 ```
 
 ## License and authorship

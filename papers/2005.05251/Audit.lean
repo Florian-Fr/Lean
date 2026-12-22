@@ -529,3 +529,11 @@ info: 'BeyondPrimePowers.corollary_1_2' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms BeyondPrimePowers.corollary_1_2
+
+#check BeyondPrimePowers.planar_triples
+/--
+info: 'BeyondPrimePowers.planar_triples' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms BeyondPrimePowers.planar_triples

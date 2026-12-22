@@ -3,13 +3,16 @@ module
 import TopComb.Mackey.OrbitFunctions
 import TopComb.Mackey.Green
 import TopComb.Mackey.BurnsideGreen
+import TopComb.Mackey.InductionSets
+import TopComb.Mackey.Hyperelementary
 
 /-!
 # Axiom audit for Mackey functors on finite `G`-sets
 
 `Mackey/`: Mackey functors on the category of finite `G`-sets and the Mackey functor of functions
 on orbits (T. tom Dieck, *Transformation Groups*, II (9.2), (9.3), (9.8)), Green functors and
-induction theory (IV (8.9), (9.5), (9.7)), the Burnside category `Ω(G)`, and the action of spans on
+induction theory (IV (8.9), (9.5)–(9.7), (9.9)–(9.12): induction sets, the defect set,
+hyperelementary induction), the Burnside category `Ω(G)`, and the action of spans on
 Mackey functors and the universal Green functor (IV (8.1)–(8.13)). Every guarded axiom list is
 contained in `[propext, Classical.choice, Quot.sound]`.
 -/
@@ -329,3 +332,91 @@ info: 'TopComb.GreenFunctor.pull_unitMap' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.GreenFunctor.pull_unitMap
+
+#check @TopComb.MackeyFunctor.range_inductionMap_mono
+/--
+info: 'TopComb.MackeyFunctor.range_inductionMap_mono' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MackeyFunctor.range_inductionMap_mono
+
+#check @TopComb.MackeyFunctor.range_push_le_range_inductionMap
+/--
+info: 'TopComb.MackeyFunctor.range_push_le_range_inductionMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MackeyFunctor.range_push_le_range_inductionMap
+
+#check @TopComb.GreenFunctor.mul_mem_range_inductionMap
+/--
+info: 'TopComb.GreenFunctor.mul_mem_range_inductionMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GreenFunctor.mul_mem_range_inductionMap
+
+#check @TopComb.GreenFunctor.isInductionSet_refine
+/--
+info: 'TopComb.GreenFunctor.isInductionSet_refine' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GreenFunctor.isInductionSet_refine
+
+#check @TopComb.GreenFunctor.exists_isInductionSet_forall_le
+/--
+info: 'TopComb.GreenFunctor.exists_isInductionSet_forall_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GreenFunctor.exists_isInductionSet_forall_le
+
+#check @TopComb.GreenFunctor.existsUnique_defectSet
+/--
+info: 'TopComb.GreenFunctor.existsUnique_defectSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GreenFunctor.existsUnique_defectSet
+
+#check @TopComb.uniqueOfIsTerminal
+/--
+info: 'TopComb.uniqueOfIsTerminal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.uniqueOfIsTerminal
+
+#check @TopComb.BurnsideOver.exists_intCast_eq_add_sum_push
+/--
+info: 'TopComb.BurnsideOver.exists_intCast_eq_add_sum_push' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.exists_intCast_eq_add_sum_push
+
+#check @TopComb.GreenFunctor.exists_zsmul_eq_sum_push
+/--
+info: 'TopComb.GreenFunctor.exists_zsmul_eq_sum_push' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GreenFunctor.exists_zsmul_eq_sum_push
+
+#check @TopComb.isPHyperelementary_of_primeIdeal_eq
+/--
+info: 'TopComb.isPHyperelementary_of_primeIdeal_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.isPHyperelementary_of_primeIdeal_eq
+
+#check @TopComb.GreenFunctor.hyperelementary_induction
+/--
+info: 'TopComb.GreenFunctor.hyperelementary_induction' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GreenFunctor.hyperelementary_induction

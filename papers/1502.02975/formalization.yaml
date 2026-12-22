@@ -22,8 +22,7 @@ sources:
     id: "arXiv:1502.02975"
     type: "article"
     location: >-
-      v2, Sections 2–5 and 7, and Lemma 6.4, Theorem 6.3 (case dim X <= dim W), Theorem 6.1
-      (case dk <= (2^k - 1) j + 1) and Corollary 6.2 of Section 6.
+      v2, Sections 2–7.
     relationship: "formalizes"
     author_endorsement: "participated"
 
@@ -43,11 +42,9 @@ classification:
 
 status:
   scope: >-
-    Results of Sections 2–5 and 7, including Theorem 5.3 (Kushkuley–Balanov) for products of
-    spheres and linear actions and Corollary 5.4; from Section 6, Lemma 6.4, Theorem 6.3 in the
-    case dim X <= dim W, Theorem 6.1 in the case dk <= (2^k - 1) j + 1 (all of it for k = 3) and
-    Corollary 6.2. Theorem 6.1 for dk = (2^k - 1) j + 2, the claim on cohdim Z_{d,k}, Theorem 6.3
-    for dim X > dim W and the discussion of Section 8 are not formalized.
+    Results of Sections 2–7, including Theorem 5.3 (Kushkuley–Balanov) for products of
+    spheres and linear actions, Corollary 5.4, all numbered results of Section 6 and the claim
+    on the cohomological dimension of Z_{d,k}. Section 8 is a discussion of other papers.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -75,6 +72,15 @@ status:
     - {declaration: GHRTopology.lemma_5_7, file: GHRTopology/TwoPowPlusOne.lean, sorry_count: 0}
     - declaration: GHRTopology.lemma_6_4
       file: GHRTopology/EquivariantMaps.lean
+      sorry_count: 0
+    - declaration: GHRTopology.theorem_6_1
+      file: GHRTopology/SectionSix.lean
+      sorry_count: 0
+    - declaration: GHRTopology.claim_cohdim
+      file: GHRTopology/SectionSix.lean
+      sorry_count: 0
+    - declaration: GHRTopology.theorem_6_3_general
+      file: GHRTopology/SectionSix.lean
       sorry_count: 0
     - declaration: GHRTopology.theorem_6_3
       file: GHRTopology/EquivariantMaps.lean
@@ -105,7 +111,7 @@ status:
 automation:
   methods:
     - method: "agent"
-      framework: "Claude Code"
+      framework: "OpenAI Codex, Claude Code"
       tool_setup: >-
         Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
         axiom audit and a kernel replay.
@@ -140,9 +146,10 @@ fidelity:
     singular set given by the normalized straight-line homotopy; Corollary 5.4 reads "cannot be
     equiparted by k linear hyperplanes" as the absence of an equipartition by hyperplanes through
     the origin. In Section 6, compact G-CW complexes are finite simplicial complexes with a regular
-    simplicial action, orbit spaces are orbit complexes and cohomology is simplicial cohomology;
-    Theorem 6.3 is stated for dim X <= dim W, with hypothesis (ii) read as positive determinants;
-    these readings are confirmed by the author.
+    simplicial action. Their quotients are orbit complexes and their cohomology is integral
+    simplicial cohomology. Theorem 6.3 uses positive determinants when dim X >= dim W to
+    express triviality of the action on the indicated homotopy groups. The claim about Z_{d,k}
+    uses integral singular cohomology on the open configuration space.
 
 alignment:
   namespace: "GHRTopology"
@@ -356,15 +363,29 @@ alignment:
       note: >-
         A W_4-map Z_{4,4} -> S(U_4), continuous on Z_{4,4}; the case d = k = 4, j = 1 of
         theorem_6_1_of_le_succ (dk = 16 = dim U_4 + 1).
-    - source: >-
-        Theorem 6.1 for dk = (2^k - 1) j + 2, the claim on the cohomological dimension of Z_{d,k},
-        Theorem 6.3 for dim X > dim W
-      status: "not-formalized"
+    - source: "Theorem 6.1"
+      lean: "theorem_6_1"
+      module: "GHRTopology/SectionSix.lean"
+      status: "proved"
       note: >-
-        Theorem 6.3 for dim X > dim W needs obstructions with coefficients pi_{dim W}(S(W)) and
-        pi_{dim W + 1}(S(W)); Theorem 6.1 for dk = (2^k - 1) j + 2 (k >= 4) needs it. The claim
-        needs Poincaré–Lefschetz duality for the complement of Y_{d,k}^{>1} in (S^d)^k in all
-        degrees and a nerve lemma for the type-B intersection poset.
+        For d >= k >= 3 with max {dk, dk + 4 - k} <= (2^k - 1) j + 2, the map is continuous
+        on Z_{d,k} and W_k-equivariant for wkTest.
+    - source: "Claim in Section 6 on the cohomological dimension of Z_{d,k}"
+      lean: "claim_cohdim"
+      module: "GHRTopology/SectionSix.lean"
+      status: "proved"
+      note: >-
+        For d >= k >= 3, the greatest degree of nonzero integral singular cohomology
+        of the free configuration space is (d - 1) k + 1.
+    - source: "Theorem 6.3"
+      lean: "theorem_6_3_general"
+      module: "GHRTopology/SectionSix.lean"
+      status: "proved"
+      note: >-
+        For a finite free regular simplicial complex of arbitrary dimension.
+        Hypothesis (ii) is expressed by positive determinants when dim X >= dim W.
+        The sign determines the action on the first homotopy group in the specified range.
+        Orientation-preserving transformations act by maps homotopic to the identity.
     - source: "Section 7, the configuration space and the test map of Ramos"
       lean: "ramosTestMap"
       module: "GHRTopology/RamosTestMap.lean"

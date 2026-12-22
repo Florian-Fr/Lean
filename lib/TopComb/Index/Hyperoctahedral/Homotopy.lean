@@ -128,14 +128,13 @@ theorem joinHom_eq_zero_iff {φ F : (Fin k → Examples.Sphere d) → WkTarget j
       (1 - t) • φ (ptOfK z) + t • F (ptOfK z) = 0 := by
   rw [joinHom_eq_joinMapK, joinMapK_eq_zero_iff hk]
 
-/-- **No zeros on the non-free part.** For `j ≥ 1`, a strictly shielded `W_k`-map `φ` and a
-shielded `W_k`-map `F` without zeros, the homotopy has no zeros on the non-free part of
-`(ℝ^{d+1})^k` for `t ∈ [0, 1]`. -/
-theorem joinHom_ne_zero_of_mem_joinNonFree (hj : 0 < j) (hk : k ≠ 0)
+/-- On the non-free part the strict shield excludes zeros before time one. At time
+one it suffices to exclude a zero of the endpoint at the given configuration. -/
+theorem joinHom_ne_zero_of_nonfree_of_endpoint (hj : 0 < j) (hk : k ≠ 0)
     {φ F : (Fin k → Examples.Sphere d) → WkTarget j k} (hφ : IsWkMapOn univ φ)
     (hF : IsWkMapOn univ F) (hφs : IsStrictShieldedK φ) (hFs : IsShieldedK F)
-    (hF0 : ∀ x, F x ≠ 0) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {z : Amb d k}
-    (hz : z ∈ joinNonFree d k) : joinHom φ F (t, z) ≠ 0 := by
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {z : Amb d k}
+    (hz : z ∈ joinNonFree d k) (hF0 : joinMapK F z ≠ 0) : joinHom φ F (t, z) ≠ 0 := by
   intro h0
   obtain ⟨h1, h2⟩ := (joinHom_eq_zero_iff hk).1 h0
   have hkpos : (0 : ℝ) < (k : ℝ)⁻¹ := inv_pos.2 (by exact_mod_cast Nat.pos_of_ne_zero hk)
@@ -155,7 +154,7 @@ theorem joinHom_ne_zero_of_mem_joinNonFree (hj : 0 < j) (hk : k ≠ 0)
       rw [w0] at this
       nlinarith [ht.1]
     · subst ht1
-      exact hF0 _ (by simpa using h2)
+      exact hF0 ((joinMapK_eq_zero_iff hk).2 ⟨h1, by simpa using h2⟩)
   · rcases ht.2.lt_or_eq with ht1 | ht1
     · have := congrArg (fun v : WkTarget j k => walsh (v ⟨0, hj⟩) {r, s}) h2
       simp only [Pi.add_apply, Pi.smul_apply, walsh_add, walsh_smul, Pi.zero_apply] at this
@@ -165,7 +164,18 @@ theorem joinHom_ne_zero_of_mem_joinNonFree (hj : 0 < j) (hk : k ≠ 0)
       rw [w0] at this
       nlinarith [ht.1]
     · subst ht1
-      exact hF0 _ (by simpa using h2)
+      exact hF0 ((joinMapK_eq_zero_iff hk).2 ⟨h1, by simpa using h2⟩)
+
+/-- **No zeros on the non-free part.** For `j ≥ 1`, a strictly shielded `W_k`-map `φ` and a
+shielded `W_k`-map `F` without zeros, the homotopy has no zeros on the non-free part of
+`(ℝ^{d+1})^k` for `t ∈ [0, 1]`. -/
+theorem joinHom_ne_zero_of_mem_joinNonFree (hj : 0 < j) (hk : k ≠ 0)
+    {φ F : (Fin k → Examples.Sphere d) → WkTarget j k} (hφ : IsWkMapOn univ φ)
+    (hF : IsWkMapOn univ F) (hφs : IsStrictShieldedK φ) (hFs : IsShieldedK F)
+    (hF0 : ∀ x, F x ≠ 0) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {z : Amb d k}
+    (hz : z ∈ joinNonFree d k) : joinHom φ F (t, z) ≠ 0 := by
+  exact joinHom_ne_zero_of_nonfree_of_endpoint hj hk hφ hF hφs hFs ht hz
+    (fun h => hF0 _ ((joinMapK_eq_zero_iff hk).1 h).2)
 
 /-! ### The target `ℝ^k × U_k^{⊕j}` -/
 

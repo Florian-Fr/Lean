@@ -3,7 +3,8 @@ version: "v0.4"
 project:
   name: "Coupled embeddability in Lean"
   description: >-
-    Generic smooth coupled embeddings, coupled almost-embeddings, nonsingular bilinear constructions,
+    Generic smooth coupled embeddings, multijet transversality for the four corners of a
+    rectangle, coupled almost-embeddings, nonsingular bilinear constructions,
     embedding-space coindex, finite-complex obstructions from nonface colorings,
     and coupled embedding dimensions for projective planes.
   authors:
@@ -20,7 +21,8 @@ sources:
     type: "article"
     location: >-
       v1, Remark 1.5; Theorems 1.7 and 1.9; Lemmas 2.1-2.3 and 2.9; Corollaries 2.4, 2.6, 2.7 and 2.11;
-      Propositions 2.5 and 2.13; Remark 2.10; Example 3.4; Definitions 3.7 and 3.8 and
+      Propositions 2.5 and 2.13; Remark 2.10. Section 3 covers Theorem 3.1, Remark 3.2,
+      Example 3.4, Definitions 3.7 and 3.8 and
       Proposition 3.9 in local coordinates and on products of smooth manifolds; Lemmas 4.2, 4.3
       and 4.6;
       Corollaries 4.4 and 4.8; Proposition 4.5; Theorem 4.7; Corollary 4.9 for finite complexes,
@@ -35,7 +37,8 @@ related_formalizations:
       maps, crosspolytope configurations, the Hopf and Ramos zero theorems, nonsingular bilinear
       maps, the stretched moment curve, sphere configurations in manifold charts,
       projective-plane embeddings and the continuous maps from the six- and nine-vertex complexes
-      to RP^2 and CP^2.
+      to RP^2 and CP^2. TopComb.Multijet gives generic transversality for ordered evaluations,
+      the Baire property of the Whitney topologies and the regular zero set dimension.
   - id: "https://github.com/leanprover-community/mathlib4"
     relationship: "builds-on"
   - id: "https://github.com/TauCetiProject/TauCeti"
@@ -54,8 +57,9 @@ status:
     R^(2p+2q-2), and Theorem 1.9 for finite complexes,
     universal and for the named complexes; the bilinear,
     biskew and configuration-space results of Section 2, including Corollary 2.11 for nonempty
-    charted spaces of positive dimensions; Example 3.4; Proposition 3.9 in local coordinates and
-    on products of smooth manifolds;
+    charted spaces of positive dimensions. Theorem 3.1 proves multijet transversality and
+    Remark 3.2 gives the dimension of the failure locus. The scope includes Example 3.4 and
+    Proposition 3.9 in local coordinates and on products of smooth manifolds, as well as
     the nonface-coloring and coindex obstructions of Section 4; the exact dimensions of
     Corollary 4.9 for finite complexes and for the manifolds RP^2 and CP^2 paired with a
     sphere.
@@ -143,6 +147,24 @@ status:
       sorry_count: 0
     - declaration: "CoupledEmbeddability.proposition_2_13"
       file: "CoupledEmbeddability/Basic.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.theorem_3_1"
+      file: "CoupledEmbeddability/Multijet.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.theorem_3_1_dense"
+      file: "CoupledEmbeddability/Multijet.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.theorem_3_1_weak"
+      file: "CoupledEmbeddability/Multijet.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.generic_rectangleDifference"
+      file: "CoupledEmbeddability/FailureLocus.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.remark_3_2"
+      file: "CoupledEmbeddability/FailureLocus.lean"
+      sorry_count: 0
+    - declaration: "CoupledEmbeddability.theorem_1_7_a_strong"
+      file: "CoupledEmbeddability/FailureLocus.lean"
       sorry_count: 0
     - declaration: "CoupledEmbeddability.example_3_4"
       file: "CoupledEmbeddability/ProjectiveManifolds.lean"
@@ -273,7 +295,12 @@ fidelity:
     convention is confirmed by the author. Remark 2.10 is stated as injectivity of the slice
     differences. Corollary 2.11 assumes nonempty manifolds of positive dimensions, as the paper
     implicitly does, written as charted spaces modelled on R^(p+1) and R^(q+1); the spheres are S^p
-    and S^q; this convention is confirmed by the author. Proposition 3.9 reads coupled
+    and S^q; this convention is confirmed by the author. Theorem 3.1 uses finite-dimensional
+    Hausdorff second countable smooth manifolds without boundary. W is a subset of the open
+    jet space with smoothly embedded inclusion into the ambient product. The topology is
+    TauCeti's strong Whitney topology. The failure locus in Remark 3.2 uses the parallelogram
+    equation and may be empty. These readings of Theorem 3.1 and Remark 3.2 are confirmed by
+    the author. Proposition 3.9 reads coupled
     nonsingularity as the second formulation of the printed definition, the second derivative
     nonzero on all pairs (u,0), (0,v), which the proof uses, rather than the condition on the
     partial derivatives in some local coordinates; the local statements are for maps that are twice
@@ -292,8 +319,9 @@ review:
   notes: >-
     The statements and definitions are compared with arXiv:2107.09816v1. Audit.lean checks the
     paper declarations, lib/Audit/Coupled.lean checks the shared coupled-embedding declarations,
-    lib/Audit/ProductCharts.lean checks the shared product-chart lemmas,
-    and scripts/verify.sh runs the build, guarded axiom checks and kernel replays.
+    lib/Audit/ProductCharts.lean checks the shared product-chart lemmas, and
+    lib/Audit/Multijet.lean checks the transversality and regular level results.
+    scripts/verify.sh runs the build, guarded axiom checks and kernel replays.
 alignment:
   namespace: "CoupledEmbeddability"
   statements:
@@ -406,6 +434,22 @@ alignment:
       lean: "proposition_2_13"
       module: "CoupledEmbeddability/Basic.lean"
       status: "proved"
+    - source: "Theorem 3.1"
+      lean: "theorem_3_1"
+      module: "CoupledEmbeddability/Multijet.lean"
+      status: "proved"
+      note: >-
+        Transversality of the four-value section is a countable intersection of open dense
+        sets in the strong Whitney topology and is open for compact W. theorem_3_1_dense
+        gives density and theorem_3_1_weak gives the weak Whitney version.
+    - source: "Remark 3.2"
+      lean: "remark_3_2"
+      module: "CoupledEmbeddability/FailureLocus.lean"
+      status: "proved"
+      note: >-
+        For d <= 2(p+q), the failure locus of every map in a dense residual set is a
+        possibly empty embedded submanifold of dimension 2(p+q) - d. In the complementary
+        range theorem_1_7_a_strong gives generic avoidance even on noncompact sources.
     - source: "Example 3.4"
       lean: "example_3_4"
       module: "CoupledEmbeddability/ProjectiveManifolds.lean"
@@ -578,12 +622,6 @@ alignment:
       status: "not-formalized"
       note: >-
         Cites a nonsingular biskew map of Gitler and Lam.
-    - source: "Theorem 3.1 and Remark 3.2"
-      lean: ""
-      module: ""
-      status: "not-formalized"
-      note: >-
-        A multijet transversality theorem for smooth maps and its application.
     - source: "Problem 3.3"
       lean: ""
       module: ""

@@ -138,6 +138,7 @@ equivalence (`isWeakHomotopyEquivalence_toThickening`). This version is confirme
 | finitely supported laws on a separable space | `separableSpace_finiteProbability` | [`Separable.lean`](VietorisThickening/Separable.lean) |
 | the barycentric map is a weak homotopy equivalence (Questions 7.1, 7.2) | `isWeakHomotopyEquivalence_toThickening` | [`WeakEquivalence.lean`](VietorisThickening/WeakEquivalence.lean) |
 | Theorem 1 for every cover by bounded open sets | `homotopyGroupsIso_of_eq_vietorisComplex` | [`WeakEquivalence.lean`](VietorisThickening/WeakEquivalence.lean) |
+| Virk ([Theorem 3.9](https://arxiv.org/abs/1906.04028)). If the nonempty finite sets contained in a member of the cover are exactly the sets of diameter less than `r`, the nerve is homotopy equivalent to the strict Rips complex. The closed inequalities give the closed Rips version. The support variants discard empty members. | `virk_theorem_3_9_lt_support`, `virk_theorem_3_9_le_support` | [`RipsNerve.lean`](VietorisThickening/RipsNerve.lean) |
 
 ## Dependencies
 
@@ -191,6 +192,7 @@ VietorisThickening/LocallyContractible.lean   Theorem 2
 VietorisThickening/WeakEquivalence.lean       Lemma 5.1, Theorem 1
 Audit.lean                                    statements and axiom checks
 scripts/verify.sh                             verification of this package
+VietorisThickening/RipsNerve.lean               Rips complexes as nerves
 ```
 
 ## License and authorship

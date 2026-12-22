@@ -277,6 +277,12 @@ which `trigRep S p` has no nonzero fixed vector. `remark_5_3_thickening` is the 
 | Theorem 5.2 for every `d ≤ p^n − 2` | `theorem_5_2_le` | [`Theorem52.lean`](ZeroMeanRoots/Theorem52.lean) |
 | Theorem 5.2 on any finite-dimensional representation | `exists_closedBall_forall_eq_zero` | [`Theorem52.lean`](ZeroMeanRoots/Theorem52.lean) |
 | Closed balls of `(S¹)^n` are preconnected | `isPreconnected_closedBall_torus` | [`TorusGrid.lean`](ZeroMeanRoots/TorusGrid.lean) |
+| Tchakaloff-type positive cubature with the dimension of restricted polynomials as node bound | `polynomial_cubature`, `polynomial_cubature_on_support`, `polynomial_cubature_of_relation` | [`PositiveCubature.lean`](ZeroMeanRoots/PositiveCubature.lean) |
+| Carathéodory (1911), positive quadrature and uniqueness on the boundary of the normalized moment body | `trig_quadrature`, `mem_frontier_trigMomentBody_iff`, `boundary_exists_unique` | [`TrigMoments.lean`](ZeroMeanRoots/TrigMoments.lean) |
+| Piazzon–Sommariva–Vianello ([Theorem 1](https://arxiv.org/abs/1611.02065)). The node bound is the dimension of the restricted test space. A nonzero moment vector gives a nonempty formula. For a zero moment vector the empty formula can be necessary, as the two-node example shows. | `finite_subsampling`, `finite_subsampling_nonempty`, `finite_subsampling_of_one_mem`, `zero_moment_subsampling_example` | [`FiniteSubsampling.lean`](ZeroMeanRoots/FiniteSubsampling.lean) |
+| Bayer–Teichmann ([Theorem 2](https://arxiv.org/abs/math/0502473)). For a nonzero finite measure, positive integer degrees and integrable monomials up to the cutoff, the nodes lie in any specified set of full measure. The number of nodes is at most the dimension of the polynomial space. | `integrable_cubature`, `bayer_teichmann_theorem_2`, `integrable_polynomial_cubature` | [`IntegrableCubature.lean`](ZeroMeanRoots/IntegrableCubature.lean) |
+| Putinar (1997), Theorem 2, in part. Integrability through degree `2d` gives a positive formula in the support through degree `2d − 1`. The node bound has not been compared with the printed one. | `putinar_theorem_2` | [`SupportCubature.lean`](ZeroMeanRoots/SupportCubature.lean) |
+| Kozma–Oravecz ([Theorem 1](https://arxiv.org/abs/math/0601021)). For a real-valued trigonometric polynomial with finite symmetric spectrum omitting zero, every closed ball of radius `D(S)/2` contains a zero. | `kozma_oravecz_theorem_1`, `spectral_zero_lift` | [`SpectralBall.lean`](ZeroMeanRoots/SpectralBall.lean) |
 
 `theorem_1_2_of_prime` is Theorem 1.2 without the hypotheses `p ≥ 3` and `0 ∉ S`:
 `2|S| ≤ p^n − 2` follows from `|S| ≤ p^n/2 − 1` for every prime, and `0 ∉ S` follows from the
@@ -358,6 +364,12 @@ ZeroMeanRoots/Chebyshev.lean           Babenko's theorem for Chebyshev spaces
 ZeroMeanRoots/CyclicAction.lean        cyclic configurations, facets, Lemma 4.1
 Audit.lean                             statements and axiom checks
 scripts/verify.sh                      verification of this package
+ZeroMeanRoots/PositiveCubature.lean             Positive cubature on compact carriers
+ZeroMeanRoots/TrigMoments.lean                  The trigonometric moment body
+ZeroMeanRoots/FiniteSubsampling.lean            Subsampling and the zero moment vector
+ZeroMeanRoots/IntegrableCubature.lean           Cubature for integrable monomials
+ZeroMeanRoots/SupportCubature.lean              Odd-degree cubature in the support
+ZeroMeanRoots/SpectralBall.lean                 Zeros in balls on the flat torus
 ```
 
 ## License and authorship

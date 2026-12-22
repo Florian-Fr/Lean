@@ -6,6 +6,7 @@ public import CompactTransformationGroups.Chapter0Section2
 public import CompactTransformationGroups.Chapter0Section4
 public import CompactTransformationGroups.Chapter0Section5
 public import CompactTransformationGroups.Chapter0Section6
+public import CompactTransformationGroups.Chapter0Section6Weyl
 public import CompactTransformationGroups.ChapterI
 public import CompactTransformationGroups.ChapterISection9
 public import CompactTransformationGroups.ChapterII
@@ -43,6 +44,7 @@ public import CompactTransformationGroups.ChapterIII.SmithGysin
 public import CompactTransformationGroups.ChapterIII.SmithGysinApplications
 public import CompactTransformationGroups.ChapterIII.BorelFormula
 public import CompactTransformationGroups.ChapterIII.Section8
+public import CompactTransformationGroups.ChapterIII.FreeInvolutions
 public import CompactTransformationGroups.ChapterIII.Exercises
 public import CompactTransformationGroups.ChapterIII.TopologicalForms
 public import CompactTransformationGroups.ChapterIV.LocallySmooth
@@ -51,6 +53,7 @@ public import CompactTransformationGroups.ChapterIV.FixedPointSets
 public import CompactTransformationGroups.ChapterIV.PrincipalOrbits
 public import CompactTransformationGroups.ChapterIV.Strata
 public import CompactTransformationGroups.ChapterIV.OrientationOrbits
+public import CompactTransformationGroups.ChapterIV.OrientationRemark
 public import CompactTransformationGroups.ChapterIV.ManifoldPart
 public import CompactTransformationGroups.ChapterIV.FinitePrincipalIsotropy
 public import CompactTransformationGroups.ChapterIV.CodimensionOne
@@ -61,3 +64,11 @@ public import CompactTransformationGroups.ChapterIV.ActionsOnTori
 public import CompactTransformationGroups.ChapterIV.TopDegree
 public import CompactTransformationGroups.ChapterIV.NonprincipalOrbits
 public import CompactTransformationGroups.ChapterIV.OrbitTypeFiniteness
+public import CompactTransformationGroups.ChapterV.Collaring
+public import CompactTransformationGroups.ChapterV.ComplementaryDimension
+public import CompactTransformationGroups.ChapterV.Reductions
+public import CompactTransformationGroups.ChapterV.ReductionHomotopy
+public import CompactTransformationGroups.ChapterV.Straightening
+public import CompactTransformationGroups.ChapterV.TubeTheorem
+public import CompactTransformationGroups.ChapterV.Brieskorn
+public import CompactTransformationGroups.ChapterV.OrthogonalSpaces

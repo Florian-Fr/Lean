@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Topology.Baire.CompleteMetrizable
-public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Complete
-public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.CountableSeminorms
+public import TopComb.Manifold.Multijet.Baire
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Evaluation
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.ManifoldFamily
 public import TauCeti.Geometry.Manifold.ContMDiffMap.Chart.Strong
@@ -19,7 +17,7 @@ one-parameter families of perturbations are continuous in this topology.
 
 noncomputable section
 
-open scoped ContDiff Manifold TauCeti.ManifoldWeakWhitney Uniformity
+open scoped ContDiff Manifold TauCeti.ManifoldWeakWhitney
 open Filter Topology
 
 namespace CoupledEmbeddability
@@ -32,15 +30,8 @@ variable {E H X V : Type*}
 /-- The smooth maps on a sigma-compact manifold to a Banach space form a Baire space in the
 weak Whitney topology. -/
 theorem baireSpace_smoothMaps [IsManifold I ∞ X] [LocallyCompactSpace E] [SigmaCompactSpace X]
-    [CompleteSpace V] : BaireSpace C^∞⟮I, X; 𝓘(ℝ, V), V⟯ := by
-  let S := C^∞⟮I, X; 𝓘(ℝ, V), V⟯
-  let _ : TopologicalSpace.MetrizableSpace S :=
-    ContMDiffMap.metrizableSpace_manifoldWeakWhitney_of_sigmaCompact
-  let _ : UniformSpace S := IsTopologicalAddGroup.rightUniformSpace S
-  let _ : IsUniformAddGroup S := isUniformAddGroup_of_addCommGroup
-  let _ : (𝓤 S).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
-  let _ : CompleteSpace S := ContMDiffMap.completeSpace_manifoldWeakWhitney
-  infer_instance
+    [CompleteSpace V] : BaireSpace C^∞⟮I, X; 𝓘(ℝ, V), V⟯ :=
+  TopComb.Multijet.baireSpace_smoothMaps_weak
 
 /-- Perturb a smooth map in the target direction `v` with scalar coefficient `ψ`. -/
 def whitneyPerturb (f : C^∞⟮I, X; 𝓘(ℝ, V), V⟯) (ψ : C^∞⟮I, X; 𝓘(ℝ), ℝ⟯)

@@ -5,6 +5,14 @@ import ColorfulKomiya
 /-! Statements of the formalized results of arXiv:1710.07722 and a `#print axioms` guard for
 each. -/
 
+#check ColorfulKomiya.colorful_caratheodory_sets
+/--
+info: 'ColorfulKomiya.colorful_caratheodory_sets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.colorful_caratheodory_sets
+
 #check ColorfulKomiya.theorem_1_1
 /-- info: 'ColorfulKomiya.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -253,3 +261,115 @@ each. -/
 /-- info: 'ColorfulKomiya.theorem_1_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ColorfulKomiya.theorem_1_2
+
+#check ColorfulKomiya.colorful_closed_kkms
+/--
+info: 'ColorfulKomiya.colorful_closed_kkms' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.colorful_closed_kkms
+
+#check ColorfulKomiya.closed_kkms
+/--
+info: 'ColorfulKomiya.closed_kkms' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.closed_kkms
+
+#check ColorfulKomiya.closed_kkms_balanced_subfamily
+/--
+info: 'ColorfulKomiya.closed_kkms_balanced_subfamily' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.closed_kkms_balanced_subfamily
+
+#check ColorfulKomiya.RainbowKKM.isPolytope_product
+/--
+info: 'ColorfulKomiya.RainbowKKM.isPolytope_product' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.isPolytope_product
+
+#check ColorfulKomiya.RainbowKKM.isCover_iff
+/--
+info: 'ColorfulKomiya.RainbowKKM.isCover_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.isCover_iff
+
+#check ColorfulKomiya.RainbowKKM.fractionallyBalanced_univ
+/--
+info: 'ColorfulKomiya.RainbowKKM.fractionallyBalanced_univ' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.fractionallyBalanced_univ
+
+#check ColorfulKomiya.RainbowKKM.IsCover.exists_fractionallyBalanced
+/--
+info: 'ColorfulKomiya.RainbowKKM.IsCover.exists_fractionallyBalanced' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.IsCover.exists_fractionallyBalanced
+
+#check ColorfulKomiya.RainbowKKM.admissibleBound_of_matchingBound
+/--
+info: 'ColorfulKomiya.RainbowKKM.admissibleBound_of_matchingBound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.admissibleBound_of_matchingBound
+
+#check ColorfulKomiya.RainbowKKM.bm_isGreatest
+/--
+info: 'ColorfulKomiya.RainbowKKM.bm_isGreatest' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.bm_isGreatest
+
+#check ColorfulKomiya.RainbowKKM.ad_isGreatest
+/--
+info: 'ColorfulKomiya.RainbowKKM.ad_isGreatest' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.ad_isGreatest
+
+#check ColorfulKomiya.RainbowKKM.theorem_6_8
+/--
+info: 'ColorfulKomiya.RainbowKKM.theorem_6_8' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.RainbowKKM.theorem_6_8
+
+#check ColorfulKomiya.dual_closed_kkms_balanced_subfamily
+/--
+info: 'ColorfulKomiya.dual_closed_kkms_balanced_subfamily' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.dual_closed_kkms_balanced_subfamily
+
+#check ColorfulKomiya.bary_mem_convexHull_of_unit_loads
+/--
+info: 'ColorfulKomiya.bary_mem_convexHull_of_unit_loads' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.bary_mem_convexHull_of_unit_loads
+
+#check ColorfulKomiya.ichiishi_dual_kkms
+/--
+info: 'ColorfulKomiya.ichiishi_dual_kkms' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.ichiishi_dual_kkms

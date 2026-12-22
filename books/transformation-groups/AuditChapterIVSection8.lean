@@ -110,3 +110,11 @@ info: 'TomDieck.proposition_IV_8_13' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.proposition_IV_8_13
+
+#check @TomDieck.proposition_IV_8_10_iso
+/--
+info: 'TomDieck.proposition_IV_8_10_iso' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.proposition_IV_8_10_iso

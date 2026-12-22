@@ -7,6 +7,7 @@ import MetricReconstruction.KarcherRadialProjection
 import MetricReconstruction.KarcherSupportRangeFlatTorus
 import MetricReconstruction.KarcherHemisphere
 import MetricReconstruction.KarcherHemisphereRips
+import MetricReconstruction.KarcherPrintedMinimum
 
 /-! Statements and transitive axioms for the Riemannian reconstruction theorems. -/
 
@@ -575,3 +576,12 @@ info: 'MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MetricReconstruction.karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_hemisphereRadius
+
+#check MetricReconstruction.karcherMinimum_closedBall_printed
+
+/--
+info: 'MetricReconstruction.karcherMinimum_closedBall_printed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.karcherMinimum_closedBall_printed

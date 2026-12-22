@@ -1,5 +1,6 @@
 module
 
+public import MetricReconstruction.PowerRipsStability
 public import MetricReconstruction.Basic
 public import MetricReconstruction.Euclidean
 public import MetricReconstruction.Examples
@@ -117,6 +118,7 @@ public import MetricReconstruction.OrdinaryRipsC2
 public import MetricReconstruction.OrdinaryRipsC3
 public import MetricReconstruction.OrdinaryRipsCircleWedge
 public import MetricReconstruction.KarcherSupportRangeFlatTorus
+public import MetricReconstruction.KarcherPrintedMinimum
 public import MetricReconstruction.RotationQuotientRationalFour
 public import MetricReconstruction.RationalLowDegreeProducts
 public import MetricReconstruction.RationalIndecomposableProducts
@@ -195,6 +197,10 @@ public import MetricReconstruction.PersistenceDecoratedBarcodeMatching
 public import MetricReconstruction.PersistenceDecoratedBarcodeIso
 public import MetricReconstruction.PersistenceDecoratedRank
 public import MetricReconstruction.Completeness
+public import MetricReconstruction.OpenReconstruction
+public import MetricReconstruction.OpenVietoris
+public import MetricReconstruction.PositiveReach
+public import MetricReconstruction.PositiveReachCech
 
 /-!
 # Metric reconstruction via optimal transport (arXiv:1706.04876)

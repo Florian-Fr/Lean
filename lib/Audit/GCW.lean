@@ -9,6 +9,8 @@ import TopComb.GCW.InducedPushout
 import TopComb.GCW.Weyl
 import TopComb.GCW.WhiteheadSets
 import TopComb.GCW.Obstruction
+import TopComb.GCW.ObstructionExtension
+import TopComb.GCW.Suspension
 
 /-! # Axiom audit of equivariant CW complexes
 
@@ -527,3 +529,43 @@ info: 'TopComb.RelGCWComplex.obstructionCochain_basis' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.RelGCWComplex.obstructionCochain_basis
+
+-- Naturality of the obstruction cochain in the complex (tom Dieck II(3.11)).
+#check @TopComb.RelGCWComplex.obstructionCochain_precomp
+
+/--
+info: 'TopComb.RelGCWComplex.obstructionCochain_precomp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RelGCWComplex.obstructionCochain_precomp
+
+-- A vanishing obstruction cochain gives an extension (tom Dieck II(3.11)).
+#check @TopComb.RelGCWComplex.exists_extend_of_obstructionCochain_eq_zero
+
+/--
+info: 'TopComb.RelGCWComplex.exists_extend_of_obstructionCochain_eq_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RelGCWComplex.exists_extend_of_obstructionCochain_eq_zero
+
+-- Exactness of the obstruction sequence (tom Dieck II(3.11)).
+#check @TopComb.RelGCWComplex.obstructionCochain_eq_zero_iff_exists_extend
+
+/--
+info: 'TopComb.RelGCWComplex.obstructionCochain_eq_zero_iff_exists_extend' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RelGCWComplex.obstructionCochain_eq_zero_iff_exists_extend
+
+-- The suspension of cellular chains anticommutes with the differentials (tom Dieck II(3.8)).
+#check @TopComb.RelGCWComplex.cellularSuspension_d
+
+/--
+info: 'TopComb.RelGCWComplex.cellularSuspension_d' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RelGCWComplex.cellularSuspension_d

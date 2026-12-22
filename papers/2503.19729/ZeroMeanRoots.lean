@@ -17,6 +17,12 @@ public import ZeroMeanRoots.Cubature
 public import ZeroMeanRoots.ConvexCurve
 public import ZeroMeanRoots.Chebyshev
 public import ZeroMeanRoots.CyclicAction
+public import ZeroMeanRoots.PositiveCubature
+public import ZeroMeanRoots.TrigMoments
+public import ZeroMeanRoots.FiniteSubsampling
+public import ZeroMeanRoots.IntegrableCubature
+public import ZeroMeanRoots.SpectralBall
+public import ZeroMeanRoots.SupportCubature
 
 /-!
 # Roots of real-valued zero mean maps

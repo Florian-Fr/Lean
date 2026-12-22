@@ -20,5 +20,6 @@ public import FairSplittings.Kneser
 public import FairSplittings.KneserChromatic
 public import FairSplittings.KneserBalanced
 public import FairSplittings.KneserPowers
+public import FairSplittings.CycleRepresentation
 
 /-! # Fair splittings by independent sets in sparse graphs -/

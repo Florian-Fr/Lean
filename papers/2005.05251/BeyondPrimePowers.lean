@@ -7,6 +7,7 @@ public import BeyondPrimePowers.Section3
 public import BeyondPrimePowers.Section4
 public import BeyondPrimePowers.Section5
 public import BeyondPrimePowers.Section6
+public import BeyondPrimePowers.Birch.PlanarTriples
 
 /-!
 # The topological Tverberg problem beyond prime powers

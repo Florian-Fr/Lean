@@ -30,6 +30,14 @@ info: 'TomDieck.display_III_1_3' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.display_III_1_3
 
+#check TomDieck.display_III_1_5
+/--
+info: 'TomDieck.display_III_1_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_III_1_5
+
 #check TomDieck.display_III_1_6
 /--
 info: 'TomDieck.display_III_1_6' depends on axioms:
@@ -77,6 +85,14 @@ info: 'TomDieck.IsTotallyNonhomologousToZero' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.IsTotallyNonhomologousToZero
+
+#check TomDieck.proposition_III_1_14
+/--
+info: 'TomDieck.proposition_III_1_14' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.proposition_III_1_14
 
 #check TomDieck.display_III_1_15
 /--
@@ -141,3 +157,11 @@ info: 'TomDieck.display_III_1_13' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.display_III_1_13
+
+#check TomDieck.display_III_1_9
+/--
+info: 'TomDieck.display_III_1_9' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_III_1_9

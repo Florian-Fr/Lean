@@ -45,3 +45,19 @@ info: 'TomDieck.display_IV_5_5' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.display_IV_5_5
+
+#check @TomDieck.display_IV_5_3
+/--
+info: 'TomDieck.display_IV_5_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_IV_5_3
+
+#check @TomDieck.display_IV_5_4
+/--
+info: 'TomDieck.display_IV_5_4' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_IV_5_4

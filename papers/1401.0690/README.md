@@ -142,6 +142,11 @@ dimension at most `k` with intersecting images if and only if `N ≥ (r−1)(d+2
 | Theorem 6.3 for `(r−1)d ≤ rk` | `theorem_6_3_of_le` | [`Results.lean`](TverbergConstraints/Results.lean) |
 | Theorem 6.3 for `r ∣ d` | `theorem_6_3_of_dvd` | [`Results.lean`](TverbergConstraints/Results.lean) |
 | Theorem 6.6 for even `d` | `theorem_6_6_of_even` | [`Results.lean`](TverbergConstraints/Results.lean) |
+| Vrećica–Živaljević (arXiv:0911.3512), mixed affine partitions for prime r | `mixed_rainbow_hulls`, `mixed_rainbow_subsets`, `one_large_color`, `colored_radon` | [`MixedRainbow.lean`](TverbergConstraints/MixedRainbow.lean) |
+| Type B rainbow partitions and completion to one vertex of every color | `typeB_parameter_rat`, `typeB_rainbow`, `typeB_complete` | [`TypeBRainbow.lean`](TverbergConstraints/TypeBRainbow.lean) |
+| Mixed and type B coincidences for maps defined on the rainbow complex | `mixed_rainbow_subcomplex`, `typeB_rainbow_subcomplex`, `typeB_subcomplex_transversals` | [`TypeBSubcomplex.lean`](TverbergConstraints/TypeBSubcomplex.lean) |
+| Matoušek–Tancer–Wagner ([Theorem 2](https://arxiv.org/abs/1008.5275)). For prime `r`, the `d + 1` classes of size `r − 1` and the singleton admit a rainbow partition into `r` parts with intersecting convex hulls. The labeled version allows coincident points. | `labeled_bmz`, `bmz_point_sets`, `rainbow_partition_extension` | [`LabeledBMZ.lean`](TverbergConstraints/LabeledBMZ.lean) |
+| Bárány–Larman (1992), in part: the line for all `r` and all dimensions for `r = 2`. The general construction uses `r + 1` prime and gives complete transversals in that range; their planar theorem for arbitrary `r` is not formalized. | `barany_larman_line`, `barany_larman_two`, `complete_transversals_of_succ_prime` | [`CompleteTransversals.lean`](TverbergConstraints/CompleteTransversals.lean) |
 
 ## Dependencies
 
@@ -202,6 +207,11 @@ TverbergConstraints/Sharpness.lean     optimality for j = 2, Example 1 (ten poin
 Audit.lean                             statements and axiom checks
 scripts/verify.sh                      verification of this package
 verification.log                       output of a run of scripts/verify.sh
+TverbergConstraints/MixedRainbow.lean           Mixed rainbow partitions and colored Radon
+TverbergConstraints/TypeBRainbow.lean           Type B partitions for prime powers
+TverbergConstraints/TypeBSubcomplex.lean        Maps defined on the rainbow complex
+TverbergConstraints/LabeledBMZ.lean             Labeled BMZ partitions
+TverbergConstraints/CompleteTransversals.lean   Complete transversals
 ```
 
 ## License and authorship

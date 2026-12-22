@@ -145,3 +145,19 @@ import NonlinearLL
 #check NonlinearLL.Zp
 #check NonlinearLL.d0inf
 #check NonlinearLL.Z0inf
+
+#check NonlinearLL.exists_monotone_phase_zero
+/--
+info: 'NonlinearLL.exists_monotone_phase_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.exists_monotone_phase_zero
+
+#check NonlinearLL.exists_real_phase_w11_le
+/--
+info: 'NonlinearLL.exists_real_phase_w11_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NonlinearLL.exists_real_phase_w11_le

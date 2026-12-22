@@ -6,7 +6,9 @@ public import ReayThrackles.Linear
 public import ReayThrackles.LowerBounds
 public import ReayThrackles.Planar
 public import ReayThrackles.PlanarReay
+public import ReayThrackles.Pyramid
 public import ReayThrackles.PlanarDefs
+public import ReayThrackles.SevenGon
 public import ReayThrackles.ProjectivePlane
 public import ReayThrackles.Reay
 public import ReayThrackles.ReayRecurrence

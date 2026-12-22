@@ -9,16 +9,24 @@ import TopComb.BurnsideRing.Rational
 import TopComb.BurnsideRing.CongruenceCoefficients
 import TopComb.BurnsideRing.Localization
 import TopComb.BurnsideRing.Over
+import TopComb.BurnsideRing.OverQuotient
+import TopComb.BurnsideRing.CyclicCongruences
+import TopComb.BurnsideRing.QuotientNormal
+import TopComb.BurnsideRing.MultiplicativeInduction
+import TopComb.BurnsideRing.NormalFixedPoints
+import TopComb.BurnsideRing.FamilyIdeals
+import TopComb.BurnsideRing.LocalSplitting
 
 /-!
 # Axiom audit for the Burnside ring of a finite group
 
 `BurnsideRing/`: the Burnside ring `A(G)` of a finite group, its marks, functoriality, prime
-ideals, congruences, idempotents, induction, the Burnside groups `A(G; X)` of `G`-sets over `X`,
-the rational Burnside ring, the spectrum of
-`C(X, K)` and localizations (T. tom Dieck, *Transformation Groups*, I(2.18) and IV §§2, 4, 5, 7,
-9, 10, finite groups), and `GroupTheory/PResidual.lean`. Every guarded axiom list
-is contained in `[propext, Classical.choice, Quot.sound]`.
+ideals, congruences, idempotents, induction, the Burnside groups `A(G; X)` of `G`-sets over `X`
+(with `A(G; G/H) ≅ A(H)`), multiplicative induction, orbits of normal subgroups,
+the rational Burnside ring, the spectrum of `C(X, K)`, localizations, fixed points of normal
+subgroups and the ideals `A(G; F)` of families (T. tom Dieck, *Transformation Groups*, I(2.18)
+and IV §§2, 4, 5, 7, 9, 10, finite groups), and `GroupTheory/PResidual.lean`. Every guarded
+axiom list is contained in `[propext, Classical.choice, Quot.sound]`.
 -/
 
 #check @TopComb.BurnsideRing.ghostHom_injective
@@ -693,3 +701,299 @@ info: 'TopComb.BurnsideOver.instCommRing' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BurnsideOver.instCommRing
+
+#check @TopComb.BurnsideOver.markOver_smul
+/--
+info: 'TopComb.BurnsideOver.markOver_smul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.markOver_smul
+
+#check @TopComb.BurnsideOver.pointEquiv
+/--
+info: 'TopComb.BurnsideOver.pointEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.pointEquiv
+
+#check @TopComb.BurnsideOver.mark_pointEquiv
+/--
+info: 'TopComb.BurnsideOver.mark_pointEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.mark_pointEquiv
+
+#check @TopComb.BurnsideOver.pointEquiv_classOver
+/--
+info: 'TopComb.BurnsideOver.pointEquiv_classOver' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.pointEquiv_classOver
+
+#check @TopComb.BurnsideOver.quotientEquiv
+/--
+info: 'TopComb.BurnsideOver.quotientEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.quotientEquiv
+
+#check @TopComb.BurnsideOver.mark_quotientEquiv
+/--
+info: 'TopComb.BurnsideOver.mark_quotientEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.mark_quotientEquiv
+
+#check @TopComb.BurnsideOver.quotientEquiv_classOver
+/--
+info: 'TopComb.BurnsideOver.quotientEquiv_classOver' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.quotientEquiv_classOver
+
+#check @TopComb.BurnsideOver.quotientEquiv_symm_classOf
+/--
+info: 'TopComb.BurnsideOver.quotientEquiv_symm_classOf' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.quotientEquiv_symm_classOf
+
+#check @TopComb.BurnsideOver.pointEquiv_push
+/--
+info: 'TopComb.BurnsideOver.pointEquiv_push' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.pointEquiv_push
+
+#check @TopComb.BurnsideOver.quotientEquiv_pull
+/--
+info: 'TopComb.BurnsideOver.quotientEquiv_pull' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideOver.quotientEquiv_pull
+
+#check @TopComb.card_conjugates
+/--
+info: 'TopComb.card_conjugates' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.card_conjugates
+
+#check @TopComb.card_zpowers_isConjugate
+/--
+info: 'TopComb.card_zpowers_isConjugate' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.card_zpowers_isConjugate
+
+#check @TopComb.BurnsideRing.card_dvd_sum_generators_mark
+/--
+info: 'TopComb.BurnsideRing.card_dvd_sum_generators_mark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.card_dvd_sum_generators_mark
+
+#check @TopComb.BurnsideRing.weylCard_dvd_sum_generators_mark
+/--
+info: 'TopComb.BurnsideRing.weylCard_dvd_sum_generators_mark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.weylCard_dvd_sum_generators_mark
+
+#check @TopComb.BurnsideRing.quotientNormalHom_classOf
+/--
+info: 'TopComb.BurnsideRing.quotientNormalHom_classOf' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.quotientNormalHom_classOf
+
+#check @TopComb.card_mulActionHom
+/--
+info: 'TopComb.card_mulActionHom' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.card_mulActionHom
+
+#check @TopComb.MulInd.card_fixedPointsSet
+/--
+info: 'TopComb.MulInd.card_fixedPointsSet' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.MulInd.card_fixedPointsSet
+
+#check @TopComb.BurnsideRing.exists_ghostHom_eq_mulIndMark
+/--
+info: 'TopComb.BurnsideRing.exists_ghostHom_eq_mulIndMark' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.exists_ghostHom_eq_mulIndMark
+
+#check @TopComb.BurnsideRing.mark_mulInd
+/--
+info: 'TopComb.BurnsideRing.mark_mulInd' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.mark_mulInd
+
+#check @TopComb.BurnsideRing.mulInd_classOf
+/--
+info: 'TopComb.BurnsideRing.mulInd_classOf' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.mulInd_classOf
+
+#check @TopComb.BurnsideRing.mulInd_mul
+/--
+info: 'TopComb.BurnsideRing.mulInd_mul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.mulInd_mul
+
+#check @TopComb.BurnsideRing.mulInd_one
+/--
+info: 'TopComb.BurnsideRing.mulInd_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.mulInd_one
+
+#check @TopComb.BurnsideRing.normalFixedHom_surjective
+/--
+info: 'TopComb.BurnsideRing.normalFixedHom_surjective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.normalFixedHom_surjective
+
+#check @TopComb.BurnsideRing.ker_normalFixedHom
+/--
+info: 'TopComb.BurnsideRing.ker_normalFixedHom' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.ker_normalFixedHom
+
+#check @TopComb.bijective_isLocalizedModule_map
+/--
+info: 'TopComb.bijective_isLocalizedModule_map' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.bijective_isLocalizedModule_map
+
+#check @TopComb.BurnsideRing.exists_mul_eq_zero_of_primeIdeal_ne
+/--
+info: 'TopComb.BurnsideRing.exists_mul_eq_zero_of_primeIdeal_ne' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.exists_mul_eq_zero_of_primeIdeal_ne
+
+#check @TopComb.BurnsideRing.nontrivial_localizedModule_localization_iff
+/--
+info: 'TopComb.BurnsideRing.nontrivial_localizedModule_localization_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.nontrivial_localizedModule_localization_iff
+
+#check @TopComb.BurnsideRing.restrict_offBlock_eq
+/--
+info: 'TopComb.BurnsideRing.restrict_offBlock_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.restrict_offBlock_eq
+
+#check @TopComb.BurnsideRing.exists_familyQuotient_ringEquiv
+/--
+info: 'TopComb.BurnsideRing.exists_familyQuotient_ringEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.exists_familyQuotient_ringEquiv
+
+#check @TopComb.BurnsideRing.bijective_map_familyIdeal_subtype
+/--
+info: 'TopComb.BurnsideRing.bijective_map_familyIdeal_subtype' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.bijective_map_familyIdeal_subtype
+
+#check @TopComb.BurnsideRing.bijective_map_familyQuotient_mkQ
+/--
+info: 'TopComb.BurnsideRing.bijective_map_familyQuotient_mkQ' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.bijective_map_familyQuotient_mkQ
+
+#check @TopComb.BurnsideRing.exists_mul_sub_mem
+/--
+info: 'TopComb.BurnsideRing.exists_mul_sub_mem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.exists_mul_sub_mem
+
+#check @TopComb.BurnsideRing.isLocalizedModule_familyQuotient
+/--
+info: 'TopComb.BurnsideRing.isLocalizedModule_familyQuotient' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.isLocalizedModule_familyQuotient
+
+#check @TopComb.bijective_toPiLocalized
+/--
+info: 'TopComb.bijective_toPiLocalized' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.bijective_toPiLocalized
+
+#check @TopComb.BurnsideRing.eq_primeIdeal_or_eq_ker
+/--
+info: 'TopComb.BurnsideRing.eq_primeIdeal_or_eq_ker' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.eq_primeIdeal_or_eq_ker
+
+#check @TopComb.BurnsideRing.exists_mul_eq_zero_of_isMaximal
+/--
+info: 'TopComb.BurnsideRing.exists_mul_eq_zero_of_isMaximal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.exists_mul_eq_zero_of_isMaximal
+
+#check @TopComb.BurnsideRing.bijective_toPiLocalized_burnside
+/--
+info: 'TopComb.BurnsideRing.bijective_toPiLocalized_burnside' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.bijective_toPiLocalized_burnside

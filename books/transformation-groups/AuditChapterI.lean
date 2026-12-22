@@ -180,6 +180,14 @@ info: 'TomDieck.theorem_I_2_6' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.theorem_I_2_6
 
+#check TomDieck.display_I_2_13
+/--
+info: 'TomDieck.display_I_2_13' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_I_2_13
+
 #check TomDieck.display_I_2_6_sphere
 /--
 info: 'TomDieck.display_I_2_6_sphere' depends on axioms:

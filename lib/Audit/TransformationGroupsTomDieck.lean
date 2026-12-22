@@ -18,6 +18,7 @@ import TopComb.TransformationGroups.Coinduction
 import TopComb.TransformationGroups.SmashProduct
 import TopComb.TransformationGroups.PointedInduction
 import TopComb.TransformationGroups.RepresentationSpheres
+import TopComb.TransformationGroups.SphereHomogeneous
 import TopComb.TransformationGroups.NumerableFamilies
 import TopComb.Algebra.CategoryModules.Splitting
 
@@ -1143,3 +1144,33 @@ info: 'TopComb.splitting_extension_subsingleton' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.splitting_extension_subsingleton
+
+-- O(n + 1) acts transitively on the sphere (tom Dieck I(2.13)).
+#check @TopComb.orbit_single_zero_eq_sphere
+
+/--
+info: 'TopComb.orbit_single_zero_eq_sphere' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.orbit_single_zero_eq_sphere
+
+-- The sphere as the homogeneous space O(n + 1)/O(n) (tom Dieck I(2.13)).
+#check @TopComb.coe_sphereHomeomorphQuotient_smul
+
+/--
+info: 'TopComb.coe_sphereHomeomorphQuotient_smul' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.coe_sphereHomeomorphQuotient_smul
+
+-- The isotropy group of a unit vector is O(n) (tom Dieck I(2.13)).
+#check @TopComb.stabilizerSphereMulEquiv
+
+/--
+info: 'TopComb.stabilizerSphereMulEquiv' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.stabilizerSphereMulEquiv

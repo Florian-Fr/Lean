@@ -2,12 +2,15 @@ import TopComb.Probability.RandomGraph.Basic
 import TopComb.Probability.RandomGraph.Restrict
 import TopComb.Probability.RandomGraph.Tail
 import TopComb.Probability.RandomGraph.InducedCopies
+import TopComb.Probability.RandomGraph.Janson
+import TopComb.Probability.RandomGraph.MomentTail
 /-! # Axiom audit of the library: random graphs
 
 Prints the main results of `TopComb/Probability/RandomGraph/` (superpolynomially small sequences,
 "with high / overwhelming probability", union bounds, restriction and independence for
 independent-edge random graphs, disconnection bounds, a lower tail for independent types, induced
-copies of a balanced graph without vertices adjacent to all of one of two given sets) and
+copies of a balanced graph without vertices adjacent to all of one of two given sets, the Harris
+and Janson inequalities, upper tails by high moments and clique counts) and
 checks that each depends on no axioms beyond `propext`, `Classical.choice` and `Quot.sound`. Run
 with `lake env lean -DwarningAsError=true Audit/RandomGraph.lean`. The file imports only the
 modules of the results it checks (and, through them, the vendored PaperLib random-graph modules),
@@ -222,3 +225,69 @@ not the root `TopComb`. -/
 /-- info: 'TopComb.RandomGraph.whp_exists_induced_free' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.RandomGraph.whp_exists_induced_free
+
+#check TopComb.RandomGraph.bwt_mul_bwt
+
+/-- info: 'TopComb.RandomGraph.bwt_mul_bwt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.bwt_mul_bwt
+
+#check TopComb.RandomGraph.harris_indicator
+
+/-- info: 'TopComb.RandomGraph.harris_indicator' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.harris_indicator
+
+#check TopComb.RandomGraph.sum_indicator_mul_eq_of_sdiff
+
+/-- info: 'TopComb.RandomGraph.sum_indicator_mul_eq_of_sdiff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.sum_indicator_mul_eq_of_sdiff
+
+#check TopComb.RandomGraph.janson_key
+
+/-- info: 'TopComb.RandomGraph.janson_key' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.janson_key
+
+#check TopComb.RandomGraph.real_evCount_le_sub_le
+
+/-- info: 'TopComb.RandomGraph.real_evCount_le_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.real_evCount_le_sub_le
+
+#check TopComb.RandomGraph.real_evCount_le_half_le
+
+/-- info: 'TopComb.RandomGraph.real_evCount_le_half_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.real_evCount_le_half_le
+
+#check TopComb.RandomGraph.sum_indicator_mul_evCount_pow_le
+
+/-- info: 'TopComb.RandomGraph.sum_indicator_mul_evCount_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.sum_indicator_mul_evCount_pow_le
+
+#check TopComb.RandomGraph.integral_evCount_pow_le
+
+/-- info: 'TopComb.RandomGraph.integral_evCount_pow_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.integral_evCount_pow_le
+
+#check TopComb.RandomGraph.wop_evCount_le
+
+/-- info: 'TopComb.RandomGraph.wop_evCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.wop_evCount_le
+
+#check TopComb.RandomGraph.WOP.finset_forall
+
+/-- info: 'TopComb.RandomGraph.WOP.finset_forall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.WOP.finset_forall
+
+#check TopComb.RandomGraph.wop_cliqueCount_le
+
+/-- info: 'TopComb.RandomGraph.wop_cliqueCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.RandomGraph.wop_cliqueCount_le

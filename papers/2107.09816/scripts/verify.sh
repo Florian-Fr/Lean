@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Build the paper, audit its statements and the shared coupled-embedding and product-chart results,
-# and replay their modules. The other library modules it uses are checked by
-# ../../lib/scripts/verify.sh.
+# Check the paper and its shared coupled-embedding, product-chart and multijet modules.
+# The other library modules are checked by ../../lib/scripts/verify.sh.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -16,14 +15,16 @@ echo "Shared coupled-embedding declarations and transitive axioms"
 lake env lean -DwarningAsError=true ../../lib/Audit/Coupled.lean
 echo "Shared product-chart declarations and transitive axioms"
 lake env lean -DwarningAsError=true ../../lib/Audit/ProductCharts.lean
-echo "Replaying the paper, shared coupled-embedding and product-chart modules through Lean's kernel"
+echo "Shared multijet declarations and transitive axioms"
+lake env lean -DwarningAsError=true ../../lib/Audit/Multijet.lean
+echo "Replaying the paper and shared modules through Lean's kernel"
 # The root module contains imports only. Each declaration-bearing module gets a separate process.
 lake env bash -eu -c '
   {
     find CoupledEmbeddability -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g"
-    find ../../lib/TopComb/Coupled -name "*.lean" |
+    find ../../lib/TopComb/Coupled ../../lib/TopComb/Manifold/Multijet -name "*.lean" |
       sed -e "s|^../../lib/||" -e "s/\.lean$//" -e "s|/|.|g"
     echo TopComb.Manifold.ProductCharts
   } | sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
 '
-echo "Paper, shared coupled-embedding and product-chart verification passed."
+echo "Paper, coupled-embedding, product-chart and multijet verification passed."

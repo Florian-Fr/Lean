@@ -228,6 +228,123 @@ info: 'CoupledEmbeddability.proposition_2_13' depends on axioms:
 
 /-! ## Section 3 -/
 
+#check CoupledEmbeddability.corner_injective
+
+/--
+info: 'CoupledEmbeddability.corner_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.corner_injective
+
+#check CoupledEmbeddability.rectangleSection_mem
+
+/--
+info: 'CoupledEmbeddability.rectangleSection_mem' depends on axioms:
+[propext]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.rectangleSection_mem
+
+#check CoupledEmbeddability.contMDiff_corner
+
+/--
+info: 'CoupledEmbeddability.contMDiff_corner' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.contMDiff_corner
+
+#check CoupledEmbeddability.contMDiff_rectangleSection
+
+/--
+info: 'CoupledEmbeddability.contMDiff_rectangleSection' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.contMDiff_rectangleSection
+
+#check CoupledEmbeddability.theorem_3_1
+
+/--
+info: 'CoupledEmbeddability.theorem_3_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_3_1
+
+#check CoupledEmbeddability.theorem_3_1_dense
+
+/--
+info: 'CoupledEmbeddability.theorem_3_1_dense' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_3_1_dense
+
+#check CoupledEmbeddability.theorem_3_1_weak
+
+/--
+info: 'CoupledEmbeddability.theorem_3_1_weak' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_3_1_weak
+
+#check CoupledEmbeddability.failureLocus_eq_empty_iff
+
+/--
+info: 'CoupledEmbeddability.failureLocus_eq_empty_iff' depends on axioms:
+[propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.failureLocus_eq_empty_iff
+
+#check CoupledEmbeddability.surjective_parallelogramMap
+
+/--
+info: 'CoupledEmbeddability.surjective_parallelogramMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.surjective_parallelogramMap
+
+#check CoupledEmbeddability.rectangleDifference_eq_testMap
+
+/--
+info: 'CoupledEmbeddability.rectangleDifference_eq_testMap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.rectangleDifference_eq_testMap
+
+#check CoupledEmbeddability.generic_rectangleDifference
+
+/--
+info: 'CoupledEmbeddability.generic_rectangleDifference' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.generic_rectangleDifference
+
+#check CoupledEmbeddability.remark_3_2
+
+/--
+info: 'CoupledEmbeddability.remark_3_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.remark_3_2
+
+#check CoupledEmbeddability.theorem_1_7_a_strong
+
+/--
+info: 'CoupledEmbeddability.theorem_1_7_a_strong' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms CoupledEmbeddability.theorem_1_7_a_strong
+
 #check CoupledEmbeddability.example_3_4
 
 /--

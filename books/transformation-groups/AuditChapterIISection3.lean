@@ -101,3 +101,19 @@ info: 'TomDieck.lemma_II_3_12' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.lemma_II_3_12
+
+#check TomDieck.display_II_3_11_naturality_complex
+/--
+info: 'TomDieck.display_II_3_11_naturality_complex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_II_3_11_naturality_complex
+
+#check TomDieck.display_II_3_11_exact
+/--
+info: 'TomDieck.display_II_3_11_exact' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.display_II_3_11_exact

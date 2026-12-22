@@ -4,10 +4,11 @@
 > [arXiv:2107.09816](https://arxiv.org/abs/2107.09816).
 
 The package formalizes Theorems 1.7 and 1.9, the bilinear, biskew and configuration-space results of
-Section 2, and the combinatorial obstructions of Section 4. It includes Corollary 2.11, Example
-3.4, Proposition 3.9 in local coordinates and on products of smooth manifolds, and the exact
-dimensions of Corollary 4.9 for finite complexes and for the manifolds `ℝP²` and `ℂP²` paired
-with a sphere. Results outside this scope are listed under "Not formalized".
+Section 2, and the combinatorial obstructions of Section 4. Section 3 covers Theorem 3.1 on
+multijet transversality, Remark 3.2, Example 3.4 and Proposition 3.9 in local coordinates and
+on products of smooth manifolds. The package includes Corollary 2.11 and the exact dimensions
+of Corollary 4.9 for finite complexes and for the manifolds `ℝP²` and `ℂP²` paired with a sphere.
+Results outside this scope are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -37,6 +38,8 @@ machine-readable form.
 | Remark 2.10 | `remark_2_10` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
 | Corollary 2.11 | `corollary_2_11` | [`Manifolds.lean`](CoupledEmbeddability/Manifolds.lean) |
 | Proposition 2.13 | `proposition_2_13` | [`Basic.lean`](CoupledEmbeddability/Basic.lean) |
+| Theorem 3.1, multijet transversality | `theorem_3_1` | [`Multijet.lean`](CoupledEmbeddability/Multijet.lean) |
+| Remark 3.2, dimension of the failure locus | `remark_3_2` | [`FailureLocus.lean`](CoupledEmbeddability/FailureLocus.lean) |
 | Example 3.4 | `example_3_4` | [`ProjectiveManifolds.lean`](CoupledEmbeddability/ProjectiveManifolds.lean) |
 | Proposition 3.9, in local coordinates | `proposition_3_9`, `proposition_3_9_at` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
 | Proposition 3.9, on products of smooth manifolds | `proposition_3_9_manifold`, `proposition_3_9_manifold_at` | [`LocalManifolds.lean`](CoupledEmbeddability/LocalManifolds.lean) |
@@ -57,9 +60,8 @@ machine-readable form.
 
 **Not formalized:** Problems 1.2, 1.3, 1.4 and 1.8, which are questions; Remark 1.6, which cites
 an embedding `ℝP² × ℝP³ → ℝ⁷` of Akhmetiev–Repovš–Skopenkov; Remark 2.8, which cites a nonsingular
-biskew map of Gitler–Lam; in Section 3, Theorem 3.1, a multijet transversality theorem for smooth
-maps, and Remark 3.2, which applies it; Problem 3.3, a question; Theorem 3.5, a cited theorem of
-Haefliger on smooth embeddings; Conjecture 3.6.
+biskew map of Gitler–Lam. In Section 3, Problem 3.3 is a question, Theorem 3.5 is a cited theorem
+of Haefliger on smooth embeddings and Conjecture 3.6 is a conjecture.
 
 ## Definitions
 
@@ -79,6 +81,10 @@ Haefliger on smooth embeddings; Conjecture 3.6.
 | Kneser graph `KG(Σ)` of nonfaces | `TopComb.kneserGraph` | [`Family.lean`](../../lib/TopComb/Kneser/Family.lean) |
 | Join of three-point sets `[3]^{*(k+1)}` | `TopComb.Embedding.threeJoin` | [`Complexes.lean`](../../lib/TopComb/Embedding/Complexes.lean) |
 | `Σ_{ℝP²}`, `Σ_{ℂP²}` | `TopComb.Embedding.rp2Six`, `TopComb.Embedding.cp2Nine` | [`ProjectiveComplexes.lean`](../../lib/TopComb/Embedding/ProjectiveComplexes.lean) |
+| Section 3.1, configuration space `C` | `rectangleDomain` | [`GenericConfigurations.lean`](CoupledEmbeddability/GenericConfigurations.lean) |
+| Section 3.1, `J`, `ψ_f` and `T_W` | `rectangleJetSpace`, `rectangleSection`, `TransverseMaps` | [`Multijet.lean`](CoupledEmbeddability/Multijet.lean) |
+| Section 3.1, residual set | `TopComb.Multijet.ResidualGδ` | [`Generic.lean`](../../lib/TopComb/Manifold/Multijet/Generic.lean) |
+| Remark 3.2, failure locus | `failureLocus` | [`FailureLocus.lean`](CoupledEmbeddability/FailureLocus.lean) |
 | Definition 3.7, local coupled embedding | `IsLocalCoupledEmbeddingAt`, `IsLocalCoupledEmbedding` | [`Local.lean`](CoupledEmbeddability/Local.lean), [`LocalManifolds.lean`](CoupledEmbeddability/LocalManifolds.lean) |
 | Definition 3.8, coupled nonsingular map | `IsCoupledNonsingularAt`, `mixedDeriv` | [`Local.lean`](CoupledEmbeddability/Local.lean) |
 | Definition 3.8 on a product of smooth manifolds | `IsMfdCoupledNonsingularAt`, `IsCoupledNonsingular`, `writtenInProdCharts` | [`LocalManifolds.lean`](CoupledEmbeddability/LocalManifolds.lean) |
@@ -115,6 +121,21 @@ plane. The map `KuehnelBanchoff.kuehnelBanchoffMap` from `cp2Nine.space` to the 
 plane is continuous and sends points with disjoint supports to different points
 (`kuehnelBanchoffMap_ne`); this is what a coupled almost-embedding of `cp2Nine` with a sphere
 requires. The paper instead uses that `cp2Nine` triangulates `ℂP²`.
+
+**Multijet transversality.** Write a rectangle as `((x₁,x₂),(y₁,y₂))`. Its base lies in `C`
+when `x₁ ≠ x₂` and `y₁ ≠ y₂`. Over this base the section has four values, at `(x₁,y₁)`,
+`(x₂,y₂)`, `(x₁,y₂)` and `(x₂,y₁)` in that order. At each intersection with `W`,
+`TransverseMaps` requires the differential of the section and the differential of the
+inclusion of `W` to have images spanning the ambient tangent space. Both `C` and
+`J = C × (ℝᵈ)⁴` are open in the corresponding products, so one can compute the differentials
+there using the same formulas. `ResidualGδ` means equality with a countable intersection
+of open dense sets, as in §3.1.
+
+The map `parallelogramMap` takes a tuple to `z₁ + z₂ − z₃ − z₄`. Its zero set defines
+`Σ` in the fibers. The failure locus consists of the rectangles in `C` mapped into `Σ`.
+For `d ≤ 2(p+q)`, `remark_3_2` gives a dense residual set of maps for which this locus
+admits a smooth atlas of dimension `n` with `n + d = 2(p+q)` and smoothly embedded
+inclusion. It can be empty. This reading of the remark is confirmed by the author.
 
 **Local coupled embeddings.** Definitions 3.7 and 3.8 and Proposition 3.9 are first stated in local
 coordinates, for maps `f : ℝ^m × ℝ^n → ℝ^d`. `IsLocalCoupledEmbeddingAt f x y`, defined for maps on
@@ -186,6 +207,14 @@ are injective; for a compact source, such as a finite complex, a continuous inje
 dimensions, as the paper implicitly does, written as charted spaces modelled on `ℝ^{p+1}` and
 `ℝ^{q+1}`; the spheres are `S^p` and `S^q`. This convention is confirmed by the author.
 
+**Theorem 3.1.** The paper takes smooth manifolds and a submanifold of `J`.
+`theorem_3_1` uses finite-dimensional Hausdorff second countable smooth manifolds without
+boundary. The inclusion of `W ⊆ J` is a smooth embedding into the ambient product.
+The Whitney `C^∞` topology is TauCeti's strong topology, with a locally finite family
+of compact chart sets, one finite derivative order per neighborhood and separate
+positive tolerances. Neither source factor nor `W` needs to be compact for residuality.
+These conventions are confirmed by the author.
+
 **Proposition 3.9.** The printed definition of a coupled nonsingular map gives two formulations:
 `∂²f/∂x_i∂y_j ≠ 0` for all `i, j` in some local coordinates, and the second derivative nonzero on
 all pairs `(u,0)`, `(0,v)`. The local statements `proposition_3_9` and `proposition_3_9_at` use
@@ -208,6 +237,8 @@ version is stated for finite complexes. This convention is confirmed by the auth
 
 | Result | Lean | File |
 | --- | --- | --- |
+| Strong Whitney density and weak Whitney transversality | `theorem_3_1_dense`, `theorem_3_1_weak` | [`Multijet.lean`](CoupledEmbeddability/Multijet.lean) |
+| Generic coupled embeddings on noncompact manifolds | `theorem_1_7_a_strong` | [`FailureLocus.lean`](CoupledEmbeddability/FailureLocus.lean) |
 | Constraint obstructions for any proper colorings | `lemma_4_6_coloring`, `theorem_4_7_coloring`, `corollary_4_8_coloring` | [`Main.lean`](CoupledEmbeddability/Main.lean) |
 | Embeddings of finite complexes on the stretched moment curve | `TopComb.Embedding.momentCurveMap_isEmbedding` | [`MomentCurve.lean`](../../lib/TopComb/Embedding/MomentCurve.lean) |
 | Disjoint-face parallelogram for every map | `TopComb.Coupled.exists_discrete_parallelogram_of_coloring` | [`TestMap.lean`](../../lib/TopComb/Coupled/TestMap.lean) |
@@ -235,9 +266,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   and the mixed second derivative of `g ∘ (α × β)` (`fderiv_fderiv_prodMap_apply`);
 * TauCeti's transition maps of charts (`contDiffAt_symm_trans_of_mem_maximalAtlas`,
   `exists_hasFDerivAt_symm_trans`);
-* TauCeti's manifold Sard theorem, the Baire property of the Whitney `C^∞` topology on
-  vector-valued maps, and the agreement of the weak and strong Whitney topologies on compact
-  sources;
+* `TopComb.Multijet` supplies finite interpolation, transversality for ordered evaluations,
+  the Baire property of both Whitney topologies and the dimension of regular zero sets.
+* TauCeti supplies the manifold Sard theorem, regular level manifolds, the Whitney topologies
+  and their agreement on compact sources.
 * Mathlib's Tietze extension theorem; Mathlib's smooth manifolds (`IsManifold`, `ContMDiff`,
   maximal atlases).
 
@@ -252,9 +284,10 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also checks
-[`Coupled.lean`](../../lib/Audit/Coupled.lean) and
-[`ProductCharts.lean`](../../lib/Audit/ProductCharts.lean), and replays the shared modules in
-`TopComb/Coupled/` and `TopComb/Manifold/ProductCharts.lean`.
+[`Coupled.lean`](../../lib/Audit/Coupled.lean),
+[`ProductCharts.lean`](../../lib/Audit/ProductCharts.lean) and
+[`Multijet.lean`](../../lib/Audit/Multijet.lean), and replays the shared modules in
+`TopComb/Coupled/`, `TopComb/Manifold/ProductCharts.lean` and `TopComb/Manifold/Multijet/`.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -266,6 +299,9 @@ CoupledEmbeddability/Manifolds.lean             sphere maps from manifold charts
 CoupledEmbeddability/Local.lean                 local coupled embeddings
 CoupledEmbeddability/LocalManifolds.lean        local coupled embeddings of products of manifolds
 CoupledEmbeddability/Theorem17a.lean            generic smooth coupled embeddings
+CoupledEmbeddability/Theorem17b.lean            coupled embeddings by polynomial multiplication
+CoupledEmbeddability/Multijet.lean              transversality of the four-value section
+CoupledEmbeddability/FailureLocus.lean          dimension of the rectangle failure locus
 CoupledEmbeddability/Generic*.lean              rectangle configurations, perturbations and Whitney topology
 CoupledEmbeddability/Main.lean                  coloring constraints and embedding-space coindex
 CoupledEmbeddability/Bounds.lean                dimension lower bounds

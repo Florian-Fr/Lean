@@ -3,6 +3,7 @@ import TopComb.Homotopy.Cube
 import TopComb.Homotopy.CubeProd
 import TopComb.Homotopy.Freudenthal.Basic
 import TopComb.Homotopy.Freudenthal.Meridian
+import TopComb.Homotopy.Freudenthal.StableStem
 import TopComb.Homotopy.JoinSuspension
 import TopComb.Homotopy.LowConn
 import TopComb.Homotopy.OffDiag
@@ -14,7 +15,7 @@ import TopComb.Homotopy.Sphere
 
 Axiom audit of Freudenthal's suspension theorem, join suspensions, spheres, low connectivity and
 off-diagonal maps (`TopComb/Homotopy/`), from the MWPos program. It imports only the
-modules it checks. For each main result (20 here), a `#guard_msgs` check that its axioms are only
+modules it checks. For each main result (21 here), a `#guard_msgs` check that its axioms are only
 `propext`, `Classical.choice` and `Quot.sound`. Run by `scripts/verify.sh` as `lake env lean
 -DwarningAsError=true Audit/Homotopy.lean`. -/
 
@@ -54,6 +55,13 @@ modules it checks. For each main result (20 here), a `#guard_msgs` check that it
 /-- info: 'TopComb.Freudenthal.sphereSuspensionIter_injective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.Freudenthal.sphereSuspensionIter_injective
+
+-- the stable value: ι_{k,j} into the stable stem is bijective for j ≥ k.
+#check TopComb.Freudenthal.stableStem_ι_bijective
+
+/-- info: 'TopComb.Freudenthal.stableStem_ι_bijective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Freudenthal.stableStem_ι_bijective
 
 -- Homotopy core, part 1: models, HEP kit, LowConn (an interface of the globalization, proved), agreement.
 

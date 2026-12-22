@@ -424,3 +424,163 @@ info: 'NormedGH.correspondenceEGHDist_eq_hausdorffEDist_pi' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms NormedGH.correspondenceEGHDist_eq_hausdorffEDist_pi
+
+#check NormedGH.holeRadius_eq_hausdorffEDist
+/--
+info: 'NormedGH.holeRadius_eq_hausdorffEDist' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.holeRadius_eq_hausdorffEDist
+
+#check NormedGH.holes_finite_iff_net
+/--
+info: 'NormedGH.holes_finite_iff_net' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.holes_finite_iff_net
+
+#check NormedGH.finite_gh_iff_bounded_holes
+/--
+info: 'NormedGH.finite_gh_iff_bounded_holes' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.finite_gh_iff_bounded_holes
+
+#check NormedGH.mikhailov_tuzhilin_theorem_3_1
+/--
+info: 'NormedGH.mikhailov_tuzhilin_theorem_3_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.mikhailov_tuzhilin_theorem_3_1
+
+#check NormedGH.isometry_hilbertShift
+/--
+info: 'NormedGH.isometry_hilbertShift' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.isometry_hilbertShift
+
+#check NormedGH.range_hilbertShift
+/--
+info: 'NormedGH.range_hilbertShift' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.range_hilbertShift
+
+#check NormedGH.mikhailov_tuzhilin_example_3_1
+/--
+info: 'NormedGH.mikhailov_tuzhilin_example_3_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.mikhailov_tuzhilin_example_3_1
+
+#check NormedGH.shift_range_unbounded_holes
+/--
+info: 'NormedGH.shift_range_unbounded_holes' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.shift_range_unbounded_holes
+
+#check NormedGH.ivanov_mikhailov_tuzhilin_9_2
+/--
+info: 'NormedGH.ivanov_mikhailov_tuzhilin_9_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.ivanov_mikhailov_tuzhilin_9_2
+
+#check NormedGH.neighborhoodPath_zero
+/--
+info: 'NormedGH.neighborhoodPath_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.neighborhoodPath_zero
+
+#check NormedGH.neighborhoodPath_one
+/--
+info: 'NormedGH.neighborhoodPath_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.neighborhoodPath_one
+
+#check NormedGH.neighborhoodPath_dist
+/--
+info: 'NormedGH.neighborhoodPath_dist' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.neighborhoodPath_dist
+
+#check NormedGH.lineGeodesic_zero
+/--
+info: 'NormedGH.lineGeodesic_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.lineGeodesic_zero
+
+#check NormedGH.lineGeodesic_one
+/--
+info: 'NormedGH.lineGeodesic_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.lineGeodesic_one
+
+#check NormedGH.lineGeodesic_dist
+/--
+info: 'NormedGH.lineGeodesic_dist' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.lineGeodesic_dist
+
+#check NormedGH.ivanov_mikhailov_tuzhilin_9_3
+/--
+info: 'NormedGH.ivanov_mikhailov_tuzhilin_9_3' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.ivanov_mikhailov_tuzhilin_9_3
+
+#check NormedGH.integerLattice_closed
+/--
+info: 'NormedGH.integerLattice_closed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.integerLattice_closed
+
+#check NormedGH.ivanov_mikhailov_tuzhilin_9_5
+/--
+info: 'NormedGH.ivanov_mikhailov_tuzhilin_9_5' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.ivanov_mikhailov_tuzhilin_9_5
+
+#check NormedGH.integerLattice_dist
+/--
+info: 'NormedGH.integerLattice_dist' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.integerLattice_dist
+
+#check NormedGH.ivanov_mikhailov_tuzhilin_9_6
+/--
+info: 'NormedGH.ivanov_mikhailov_tuzhilin_9_6' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.ivanov_mikhailov_tuzhilin_9_6

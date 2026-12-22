@@ -15,7 +15,12 @@ public import ZeroSumRamsey.Lemma53
 public import ZeroSumRamsey.Hall
 public import ZeroSumRamsey.Barycenter
 public import ZeroSumRamsey.Simplicial
+public import ZeroSumRamsey.DeletedJoin
 public import ZeroSumRamsey.Constraints
+public import ZeroSumRamsey.EGZ
+public import ZeroSumRamsey.OrderedProduct
+public import ZeroSumRamsey.StarsAndMatchings
+public import ZeroSumRamsey.DeltaSystems
 
 /-!
 # Topological methods in zero-sum Ramsey theory

@@ -345,3 +345,43 @@ info: 'VietorisThickening.theorem_1_cech' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms VietorisThickening.theorem_1_cech
+
+#check VietorisThickening.vietoris_nerve
+/--
+info: 'VietorisThickening.vietoris_nerve' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.vietoris_nerve
+
+#check VietorisThickening.virk_theorem_3_9_lt
+/--
+info: 'VietorisThickening.virk_theorem_3_9_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.virk_theorem_3_9_lt
+
+#check VietorisThickening.virk_theorem_3_9_le
+/--
+info: 'VietorisThickening.virk_theorem_3_9_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.virk_theorem_3_9_le
+
+#check VietorisThickening.virk_theorem_3_9_lt_support
+/--
+info: 'VietorisThickening.virk_theorem_3_9_lt_support' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.virk_theorem_3_9_lt_support
+
+#check VietorisThickening.virk_theorem_3_9_le_support
+/--
+info: 'VietorisThickening.virk_theorem_3_9_le_support' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms VietorisThickening.virk_theorem_3_9_le_support

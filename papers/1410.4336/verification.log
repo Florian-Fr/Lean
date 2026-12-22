@@ -1,9 +1,12 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10774/10782] Built NerveArcs.FundamentalCycle (1.4s)
-✔ [10776/10782] Built NerveArcs.OddDual (4.2s)
-✔ [10778/10782] Built NerveArcs.EvenIntersection (2.9s)
-Build completed successfully (10782 jobs).
+✔ [10924/10936] Built NerveArcs.BoundaryFaces (2.2s)
+✔ [10926/10936] Built NerveArcs.BoundaryCover (3.4s)
+✔ [10928/10936] Built NerveArcs.BoundaryFourier (2.6s)
+✔ [10930/10936] Built NerveArcs.BoundaryCoords (2.9s)
+✔ [10932/10936] Built NerveArcs.BoundaryManifold (5.6s)
+✔ [10934/10936] Built NerveArcs (2.3s)
+Build completed successfully (10936 jobs).
 Declarations and transitive axioms
 NerveArcs.IsArc (U : Set UnitAddCircle) : Prop
 NerveArcs.closedArc (a b : UnitAddCircle) : Set UnitAddCircle
@@ -504,11 +507,42 @@ NerveArcs.remark_6_2_homotopy {n k l : ℕ} [NeZero n] (h : k * (l + 1) = l * n)
       (ContinuousMap.HomotopyEquiv
         (TopComb.Nerve.Poly (TopComb.Nerve.Circular.nervePre n k ⊓ NerveArcs.cyclicBoundary n (l + 1)))
         ↑(TopCat.sphereBouquet (n - k - 1) (2 * l)))
+NerveArcs.pureBoundary.{u_1} {ι : Type u_1} (K : PreAbstractSimplicialComplex ι) (d : ℕ) :
+  PreAbstractSimplicialComplex ι
+NerveArcs.bdFacet (n k : ℕ) [NeZero n] (i : Fin n) (c : ℕ) : Finset (Fin n)
+NerveArcs.TwistedSphereProduct (m : ℕ) : Set (ℂ × EuclideanSpace ℝ (Fin m) × Circle)
+NerveArcs.twistedCover (m : ℕ) (p : ℝ × EuclideanSpace ℝ (Fin m)) (t : ℝ) : ℂ × EuclideanSpace ℝ (Fin m) × Circle
+NerveArcs.isPure_nervePre {n k : ℕ} [NeZero n] (hk : k < n) : (TopComb.Nerve.Circular.nervePre n k).IsPure k
+NerveArcs.maximal_nervePre_iff {n k : ℕ} [NeZero n] (hk : k < n) {τ : Finset (Fin n)} :
+  Maximal (fun x => x ∈ TopComb.Nerve.Circular.nervePre n k) τ ↔ ∃ i, τ = TopComb.Nerve.Circular.cyclicInterval n i k
+NerveArcs.mem_pureBoundary_nervePre_iff {n k : ℕ} [NeZero n] (hk : 2 ≤ k) (hn : 2 * k + 1 ≤ n) {σ : Finset (Fin n)} :
+  σ ∈ NerveArcs.pureBoundary (TopComb.Nerve.Circular.nervePre n k) k ↔
+    σ.Nonempty ∧ ∃ i c, 1 ≤ c ∧ c + 1 ≤ k ∧ σ ⊆ NerveArcs.bdFacet n k i c
+NerveArcs.twistedCover_mem {m : ℕ} {p : ℝ × EuclideanSpace ℝ (Fin m)} (hp : p.1 ^ 2 + ‖p.2‖ ^ 2 = 1) (t : ℝ) :
+  NerveArcs.twistedCover m p t ∈ NerveArcs.TwistedSphereProduct m
+NerveArcs.twistedCover_surjective (m : ℕ) {q : ℂ × EuclideanSpace ℝ (Fin m) × Circle}
+  (hq : q ∈ NerveArcs.TwistedSphereProduct m) : ∃ p, p.1 ^ 2 + ‖p.2‖ ^ 2 = 1 ∧ ∃ t, NerveArcs.twistedCover m p t = q
+NerveArcs.twistedCover_eq_iff {m : ℕ} {p p' : ℝ × EuclideanSpace ℝ (Fin m)} {t t' : ℝ} :
+  NerveArcs.twistedCover m p t = NerveArcs.twistedCover m p' t' ↔ ∃ j, t' = t + ↑j ∧ p' = ((-1) ^ j * p.1, p.2)
+NerveArcs.remark_3_7 {n k : ℕ} [NeZero n] (hk : 2 ≤ k) (hn : 2 * k + 1 ≤ n) :
+  (TopComb.Nerve.Circular.nervePre n k).IsPure k ∧
+    (Odd k ∨ Even n →
+        Nonempty
+          (TopComb.Nerve.Poly (NerveArcs.pureBoundary (TopComb.Nerve.Circular.nervePre n k) k) ≃ₜ
+            ↑(Metric.sphere 0 1) × Circle)) ∧
+      (Even k ∧ Odd n →
+        Nonempty
+          (TopComb.Nerve.Poly (NerveArcs.pureBoundary (TopComb.Nerve.Circular.nervePre n k) k) ≃ₜ
+            ↑(NerveArcs.TwistedSphereProduct (k - 2))))
 Replaying the paper's modules through Lean's kernel
-replaying NerveArcs.Arcs
 replaying NerveArcs.Automorphisms
-replaying NerveArcs.CircularGraph
+replaying NerveArcs.Arcs
+replaying NerveArcs.BoundaryCoords
+replaying NerveArcs.BoundaryFaces
+replaying NerveArcs.BoundaryCover
+replaying NerveArcs.BoundaryFourier
 replaying NerveArcs.ClosedArcs
+replaying NerveArcs.CircularGraph
 replaying NerveArcs.ClosedModel
 replaying NerveArcs.ClosedRealization
 replaying NerveArcs.Connectivity
@@ -518,9 +552,9 @@ replaying NerveArcs.DiscreteArcs
 replaying NerveArcs.EvenBoundary
 replaying NerveArcs.EvenGenerators
 replaying NerveArcs.EvenIntersection
-replaying NerveArcs.Examples
 replaying NerveArcs.FiniteModel
 replaying NerveArcs.FundamentalCycle
+replaying NerveArcs.Examples
 replaying NerveArcs.HomologyAction
 replaying NerveArcs.HomotopyTypes
 replaying NerveArcs.Main
@@ -528,9 +562,10 @@ replaying NerveArcs.MetricArcs
 replaying NerveArcs.MetricModels
 replaying NerveArcs.Minimal
 replaying NerveArcs.Models
-replaying NerveArcs.OddDual
 replaying NerveArcs.PolytopeEquivalence
+replaying NerveArcs.OddDual
 replaying NerveArcs.Realization
 replaying NerveArcs.Reduction
 replaying NerveArcs.TrigPolynomials
+replaying NerveArcs.BoundaryManifold
 Paper verification passed.

@@ -12,6 +12,8 @@ public import GHSpheres.HemisphereLower
 public import GHSpheres.ModulusRips
 public import GHSpheres.ModulusSharp
 public import GHSpheres.Remark55
+public import GHSpheres.Remark57
+public import GHSpheres.KatzClassification
 public import GHSpheres.Remark58
 public import GHSpheres.Remark59
 public import GHSpheres.RipsPi

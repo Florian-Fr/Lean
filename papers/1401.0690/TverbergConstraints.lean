@@ -9,3 +9,8 @@ public import TverbergConstraints.Barycentric
 public import TverbergConstraints.Section9Mixed
 public import TverbergConstraints.Section9
 public import TverbergConstraints.Sharpness
+public import TverbergConstraints.MixedRainbow
+public import TverbergConstraints.TypeBRainbow
+public import TverbergConstraints.TypeBSubcomplex
+public import TverbergConstraints.LabeledBMZ
+public import TverbergConstraints.CompleteTransversals

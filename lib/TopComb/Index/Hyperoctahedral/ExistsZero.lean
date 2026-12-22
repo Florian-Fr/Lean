@@ -356,15 +356,18 @@ theorem frontier_cellDomK_subset (ℓ : Fin d) :
 /-- **Zeros of shielded `W_{k+1}`-maps from a reference on `θ_{k,ℓ}`.** Let
 `(k + 1) d = (2^{k+1} − 1) j + ℓ` with `j ≥ 1`, and let `φ` be a reference map on the cell
 `θ_{k,ℓ}` (`IsReferenceK`). Then every shielded `W_{k+1}`-map
-`F : (S^d)^{k+1} → (ℝ^{(ℤ/2)^{k+1}})^j` has a zero (the cell evaluation in the proof of
+`F : (S^d)^{k+1} → (ℝ^{(ℤ/2)^{k+1}})^j` has a zero in the slice (the cell evaluation in
 arXiv:1509.02959, Theorem 1.4). -/
-theorem exists_zero_of_isReferenceK {d j k : ℕ} {ℓ : Fin d} (hj : 0 < j)
+theorem exists_zero_on_slice_of_isReferenceK {d j k : ℕ} {ℓ : Fin d} (hj : 0 < j)
     (hdim : (k + 1) * d = (2 ^ (k + 1) - 1) * j + ℓ)
     {φ F : (Fin (k + 1) → Examples.Sphere d) → WkTarget j (k + 1)}
     (href : IsReferenceK ℓ φ) (hF : IsWkMapOn univ F) (hFs : IsShieldedK F) :
-    ∃ x, F x = 0 := by
+    ∃ x ∈ sliceK ℓ, F x = 0 := by
   by_contra hcon
-  have hF0 : ∀ x, F x ≠ 0 := fun x h => hcon ⟨x, h⟩
+  have hF0 : ∀ z ∈ chartL ℓ '' cellC (k := k) ℓ, joinMapK F z ≠ 0 := by
+    rintro _ ⟨u, _, rfl⟩ h
+    obtain ⟨hn, hρ, hFz⟩ := norm_eq_of_joinMapK_eq_zero h
+    exact hcon ⟨_, (ptOfK_chartL hn hρ).1, hFz⟩
   have hφc : Continuous φ := continuousOn_univ.mp href.isWkMap.continuousOn
   have hFc : Continuous F := continuousOn_univ.mp hF.continuousOn
   have hk : k + 1 ≠ 0 := Nat.succ_ne_zero k
@@ -387,10 +390,10 @@ theorem exists_zero_of_isReferenceK {d j k : ℕ} {ℓ : Fin d} (hj : 0 < j)
     ((isCompact_Icc.prod ((isCompact_outerC ℓ).image (continuous_chartL ℓ))).union
       (isCompact_Icc.prod (hJ1.inter_right isClosed_joinNonFree)))
   have hQ : ∀ p ∈ Q, H p ≠ 0 := by
-    rintro ⟨t, z⟩ ((⟨ht, hz⟩ | ⟨ht, u, ⟨hC, i, hi⟩, rfl⟩) | (⟨ht, u, ⟨hC, hu⟩, rfl⟩ | ⟨ht, -, hn⟩))
+    rintro ⟨t, z⟩ ((⟨ht, hz⟩ | ⟨ht, u, ⟨hC, i, hi⟩, rfl⟩) | (⟨ht, u, ⟨hC, hu⟩, rfl⟩ | ⟨ht, hz, hn⟩))
       h0 <;> have h0' := hH0 _ h0
     · rw [show t = 1 from ht, joinHom_one] at h0'
-      exact hF0 _ ((joinMapK_eq_zero_iff hk).1 h0').2
+      exact hF0 _ hz h0'
     · rw [show t = 0 from ht, joinHom_zero] at h0'
       obtain ⟨hn, hρ, hφ0⟩ := norm_eq_of_joinMapK_eq_zero h0'
       obtain ⟨hsl, h0c, hsc⟩ := ptOfK_chartL hn hρ
@@ -419,8 +422,8 @@ theorem exists_zero_of_isReferenceK {d j k : ℕ} {ℓ : Fin d} (hj : 0 < j)
         rw [hi] at this
         linarith
       · linarith
-    · exact joinHom_ne_zero_of_mem_joinNonFree hj hk href.isWkMap hF href.isStrictShielded hFs
-        hF0 ht hn h0'
+    · exact joinHom_ne_zero_of_nonfree_of_endpoint hj hk href.isWkMap hF href.isStrictShielded
+        hFs ht hn (hF0 _ hz) h0'
   obtain ⟨μ, hμ, hμQ⟩ := margin_of_ne_zero hHc hQc hQ
   -- the avoidance set
   set St := strataC (k := k) ℓ
@@ -514,5 +517,18 @@ theorem exists_zero_of_isReferenceK {d j k : ℕ} {ℓ : Fin d} (hj : 0 < j)
     linarith
   rw [heq] at hodd
   exact (Int.not_even_iff_odd.2 hodd) hev
+
+/-- **Zeros of shielded `W_{k+1}`-maps from a reference on `θ_{k,ℓ}`.** Let
+`(k + 1) d = (2^{k+1} − 1) j + ℓ` with `j ≥ 1`, and let `φ` be a reference map on the cell
+`θ_{k,ℓ}` (`IsReferenceK`). Then every shielded `W_{k+1}`-map
+`F : (S^d)^{k+1} → (ℝ^{(ℤ/2)^{k+1}})^j` has a zero (the cell evaluation in the proof of
+arXiv:1509.02959, Theorem 1.4). -/
+theorem exists_zero_of_isReferenceK {d j k : ℕ} {ℓ : Fin d} (hj : 0 < j)
+    (hdim : (k + 1) * d = (2 ^ (k + 1) - 1) * j + ℓ)
+    {φ F : (Fin (k + 1) → Examples.Sphere d) → WkTarget j (k + 1)}
+    (href : IsReferenceK ℓ φ) (hF : IsWkMapOn univ F) (hFs : IsShieldedK F) :
+    ∃ x, F x = 0 := by
+  obtain ⟨x, _, hx⟩ := exists_zero_on_slice_of_isReferenceK hj hdim href hF hFs
+  exact ⟨x, hx⟩
 
 end TopComb.Hyperoctahedral

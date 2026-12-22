@@ -413,6 +413,9 @@ author.
 
 | Result | Lean | File |
 | --- | --- | --- |
+| Haxell's matching criterion for finite families of nonempty links of size at most s. Every transversal for the links of k selected families must have more than (2s − 1)(k − 1) points for each nonempty selection. | `matching_connectivity_of_transversals`, `haxell_matching` | [`Haxell.lean`](FanCovering/Haxell.lean) |
+| For d + 1 orders on a finite closed antipode-free cover of Sⁿ, there is an alternating pattern, monotone in each order, of length L with L^(2^d) ≥ n + 2; signed coverage alone gives n + 1. Proved here; it sharpens the lower bound of Chornomaz (arXiv:2507.22184v1, Theorems 2 and 3). | `SeveralOrders.closed_cover`, `SeveralOrders.signed_cover` | [`SeveralOrders.lean`](FanCovering/SeveralOrders.lean) |
+| Matching examples and exact thresholds for both covering hypotheses in the several-orders problem of Chornomaz. | `SeveralOrders.closed_cover_iff`, `SeveralOrders.signed_cover_iff` | [`SeveralOrdersSharp.lean`](FanCovering/SeveralOrdersSharp.lean) |
 | Radon pairs on the moment curve alternate (Gale's evenness condition) | `TopComb.MomentCurve.exists_strictMono_alternating` | [`Convex/MomentRadon.lean`](../../lib/TopComb/Convex/MomentRadon.lean) |
 | Equivariant maps with connected carriers, built face by face | `TopComb.CarrierExtension.exists_equivariant` | [`Index/CarrierExtension.lean`](../../lib/TopComb/Index/CarrierExtension.lean) |
 | Proof of Theorem 2.5, covering theorem for odd maps | `TopComb.exists_pattern_of_odd` | [`Index/Crosspolytope.lean`](../../lib/TopComb/Index/Crosspolytope.lean) |
@@ -424,6 +427,8 @@ author.
 | The staircase triangulation of a product of two order complexes | `TopComb.Staircase.stair_isChainWeight`, `continuous_stair`, `stair_map` | [`Simplicial/Staircase.lean`](../../lib/TopComb/Simplicial/Staircase.lean) |
 | Continuity of masses of halfspaces and quadrants | `continuous_measureReal_setOf_forall_nonneg` | [`Masses.lean`](FanCovering/Masses.lean), [`MassPartition/HalfSpace.lean`](../../lib/TopComb/MassPartition/HalfSpace.lean) |
 | A `ℤ/2`-map `Sⁿ → B(G)` gives one into the part of `B₀(G)` where each half has weight `1/2` | `BoxB.exists_balanced_map` | [`LocalChromatic.lean`](FanCovering/LocalChromatic.lean) |
+| Ky Fan (1982), evenly distributed families on the sphere, with colors in a finite set, and the finite coloring theorem | `theorem_1`, `theorem_2` | [`EvenDistribution.lean`](FanCovering/EvenDistribution.lean) |
+| Simonyi–Tardos ([Theorem 3](https://arxiv.org/abs/math/0512019)). Given `d + 1` colors and coindex at least `d` for `B₀(G)`, every prescribed bipartition of the colors occurs on a complete bipartite subgraph with one vertex of each color. | `prescribed_bipartition` | [`PrescribedBipartition.lean`](FanCovering/PrescribedBipartition.lean) |
 
 ## Dependencies
 
@@ -537,6 +542,9 @@ mathematical module.
 
 ```
 FanCovering/Defs.lean                   antipodal coverings, the (ℤ/2)²-action on Sᵈ × S^{d−1}
+FanCovering/Haxell.lean                         Transversal bound for disjoint representatives
+FanCovering/SeveralOrders.lean                  Alternating patterns for several orders
+FanCovering/SeveralOrdersSharp.lean             Sharpness for both covering hypotheses
 FanCovering/Radon.lean                  Lemma 2.1, images of faces under linear maps
 FanCovering/Main.lean                   Theorems 1.2, 2.5 and 7.1
 FanCovering/Product.lean                Theorems 6.1 and 6.2
@@ -561,6 +569,8 @@ FanCovering/Fan.lean                    Theorems 7.2 and 7.3, tidy spaces
 Audit.lean                              statements and axiom checks
 KernelReplay.lean                       kernel replay of one module, run by scripts/verify.sh
 scripts/verify.sh                       verification of this package
+FanCovering/EvenDistribution.lean               Even distribution and alternating intersections
+FanCovering/PrescribedBipartition.lean          Prescribed color classes on the two sides
 ```
 
 ## License and authorship

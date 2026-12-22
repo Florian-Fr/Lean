@@ -4,6 +4,110 @@ import FanCovering
 
 /-! Check the public statements and reject any axiom beyond Lean's three standard axioms. -/
 
+#check FanCovering.matching_connectivity_of_transversals
+/--
+info: 'FanCovering.matching_connectivity_of_transversals' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.matching_connectivity_of_transversals
+
+#check FanCovering.haxell_matching
+/--
+info: 'FanCovering.haxell_matching' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.haxell_matching
+
+#check FanCovering.SeveralOrders.Pattern.first_strictMono
+/--
+info: 'FanCovering.SeveralOrders.Pattern.first_strictMono' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.Pattern.first_strictMono
+
+#check FanCovering.SeveralOrders.Pattern.other_monotone
+/--
+info: 'FanCovering.SeveralOrders.Pattern.other_monotone' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.Pattern.other_monotone
+
+#check FanCovering.SeveralOrders.Pattern.neg
+/--
+info: 'FanCovering.SeveralOrders.Pattern.neg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.Pattern.neg
+
+#check FanCovering.SeveralOrders.signed_cover
+/--
+info: 'FanCovering.SeveralOrders.signed_cover' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.signed_cover
+
+#check FanCovering.SeveralOrders.closed_cover
+/--
+info: 'FanCovering.SeveralOrders.closed_cover' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.closed_cover
+
+#check FanCovering.SeveralOrders.two_orders
+/--
+info: 'FanCovering.SeveralOrders.two_orders' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.two_orders
+
+#check FanCovering.SeveralOrders.exists_short_orders
+/--
+info: 'FanCovering.SeveralOrders.exists_short_orders' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.exists_short_orders
+
+#check FanCovering.SeveralOrders.closed_cover_sharp
+/--
+info: 'FanCovering.SeveralOrders.closed_cover_sharp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.closed_cover_sharp
+
+#check FanCovering.SeveralOrders.signed_cover_sharp
+/--
+info: 'FanCovering.SeveralOrders.signed_cover_sharp' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.signed_cover_sharp
+
+#check FanCovering.SeveralOrders.closed_cover_iff
+/--
+info: 'FanCovering.SeveralOrders.closed_cover_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.closed_cover_iff
+
+#check FanCovering.SeveralOrders.signed_cover_iff
+/--
+info: 'FanCovering.SeveralOrders.signed_cover_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.SeveralOrders.signed_cover_iff
+
 #check FanCovering.lemma_2_1
 /--
 info: 'FanCovering.lemma_2_1' depends on axioms:
@@ -649,3 +753,51 @@ info: 'FanCovering.exists_odd_choice' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.exists_odd_choice
+
+#check FanCovering.theorem_2
+/--
+info: 'FanCovering.theorem_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_2
+
+#check FanCovering.isOpen_poles
+/--
+info: 'FanCovering.isOpen_poles' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.isOpen_poles
+
+#check FanCovering.alternating_closed_cover
+/--
+info: 'FanCovering.alternating_closed_cover' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.alternating_closed_cover
+
+#check FanCovering.theorem_1
+/--
+info: 'FanCovering.theorem_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.theorem_1
+
+#check FanCovering.prescribed_color_representatives
+/--
+info: 'FanCovering.prescribed_color_representatives' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.prescribed_color_representatives
+
+#check FanCovering.prescribed_bipartition
+/--
+info: 'FanCovering.prescribed_bipartition' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.prescribed_bipartition

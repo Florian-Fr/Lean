@@ -7,6 +7,10 @@ cd "$(dirname "$0")/.."
 unset LEAN_PATH
 export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
+# Replay each module in its own process. Use the same concurrency limit as for paper modules.
+replay_library_modules() {
+  printf '%s\n' "$@" | lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+}
 echo "Toolchain"
 lake env lean --version
 lake build GHRTopology
@@ -32,9 +36,7 @@ echo "Library modules for this package (W_k scheme, reductions, equivariant exte
   lake build "${scheme_modules[@]}"
   lake env lean -DwarningAsError=true Audit/MassPartitionScheme.lean
   lake env lean -DwarningAsError=true Audit/Bisector.lean
-  for m in "${scheme_modules[@]}"; do
-    lake env leanchecker -v "$m"
-  done
+  replay_library_modules "${scheme_modules[@]}"
 )
 # Library modules for Lemmas 5.2 and 5.6: build, audit and replay.
 echo "Library modules for this package (degrees on products of spheres, standard configuration)"
@@ -45,9 +47,7 @@ lake build "${degree_modules[@]}"
 lake env lean -DwarningAsError=true ../../lib/Audit/SphereDegree.lean
 lake env lean -DwarningAsError=true ../../lib/Audit/BoundaryDegree.lean
 lake env lean -DwarningAsError=true ../../lib/Audit/StandardDegree.lean
-for module in "${degree_modules[@]}"; do
-  lake env leanchecker -v "$module"
-done
+replay_library_modules "${degree_modules[@]}"
 # Library modules for Theorem 5.3 and Corollary 5.4: build, audit and replay.
 echo "Library modules for this package (Kushkuley-Balanov for products of spheres, W_k degrees)"
 kb_modules=(TopComb.Homotopy.Backport.Cylinder TopComb.Index.EquivHopf.Orbits
@@ -55,19 +55,30 @@ kb_modules=(TopComb.Homotopy.Backport.Cylinder TopComb.Index.EquivHopf.Orbits
   TopComb.Index.EquivHopf.Spheres TopComb.MassPartition.WkDegree)
 lake build "${kb_modules[@]}"
 lake env lean -DwarningAsError=true ../../lib/Audit/EquivHopf.lean
-for module in "${kb_modules[@]}"; do
-  lake env leanchecker -v "$module"
-done
+replay_library_modules "${kb_modules[@]}"
 # Library modules for Lemma 6.4, Theorems 6.3 and 6.1 and Corollary 6.2: build, audit and replay.
-echo "Library modules for this package (orbit complexes, top obstruction, spine of Z_{d,k})"
+echo "Library modules for this package (orbit complexes, obstruction theory, cohomology of Z_{d,k})"
 sec6_modules=(TopComb.Smith.TopVanishing TopComb.TopObstruction.Cohomological
-  TopComb.MassPartition.FreeMaps TopComb.MassPartition.SpineHomology)
+  TopComb.MassPartition.FreeMaps TopComb.MassPartition.SpineHomology
+  TopComb.Smith.AllCoefficients TopComb.TopObstruction.AllCoefficients
+  TopComb.TopObstruction.Rim TopComb.TopObstruction.Layer TopComb.TopObstruction.Horn
+  TopComb.TopObstruction.Glue TopComb.TopObstruction.Difference TopComb.TopObstruction.Hurewicz
+  TopComb.TopObstruction.BoundaryCycle TopComb.TopObstruction.BoundaryClass
+  TopComb.TopObstruction.RestrictStep TopComb.TopObstruction.HigherStep TopComb.TopObstruction.Higher
+  TopComb.Cohomology.OpenComplement TopComb.MassPartition.DiagonalNerve
+  TopComb.MassPartition.DiagonalNeighborhood TopComb.MassPartition.FreeVanishing
+  TopComb.MassPartition.FreeCohomology TopComb.MassPartition.TangentTuples
+  TopComb.MassPartition.FreeNonvanishing TopComb.MassPartition.FreeMapsHigher)
+sec6_audits=(SmithTopVanishing TopObstructionCohomological MassPartitionCubeTriangulation
+  MassPartitionSpineHomology SmithAllCoefficients TopObstructionAllCoefficients
+  TopObstructionGlue TopObstructionHurewicz BoundaryCycle BoundaryClass TopObstructionRestrictStep
+  TopObstructionHigherStep TopObstructionHigher OpenComplement NerveSignedPartition
+  DiagonalNeighborhood FreeVanishing FreeCohomology FreeNonvanishing FreeMapsHigher)
 lake build "${sec6_modules[@]}"
-lake env lean -DwarningAsError=true ../../lib/Audit/SmithTopVanishing.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/TopObstructionCohomological.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/MassPartitionCubeTriangulation.lean
-lake env lean -DwarningAsError=true ../../lib/Audit/MassPartitionSpineHomology.lean
-for module in "${sec6_modules[@]}"; do
-  lake env leanchecker -v "$module"
-done
+lake env bash -eu -c '
+  for audit in "$@"; do
+    lean -DwarningAsError=true "../../lib/Audit/$audit.lean"
+  done
+' bash "${sec6_audits[@]}"
+replay_library_modules "${sec6_modules[@]}"
 echo "Paper verification passed."

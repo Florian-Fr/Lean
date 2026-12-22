@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Algebra.CategoryModules.Induction
+public import TopComb.Algebra.CategoryModules.GroupInduction
 public import TopComb.Algebra.CategoryModules.Splitting
 public import TopComb.TransformationGroups.OrbitCategories
 public import TauCeti.AlgebraicTopology.LocalCoefficient
@@ -25,6 +26,9 @@ submodules, kernels, cokernels and exactness are objectwise, and the category is
   `A ⊗_Γ B`, `Hom_Λ(B, C)` are `TopComb.CatTensor.bimodule A B`, `TopComb.CatTensor.homModule B C`.
 * (11.8), (11.9) `Res_F` and `Ind_F` are `TopComb.restrictionFunctor R F` and
   `TopComb.inductionFunctor R F`.
+* (11.10) For a group `G` the one-object category is `AsSmall (SingleObj G)`, with objects
+  lifted to the universe of the morphisms. The left action associated to a right module is
+  `g • m = m g⁻¹`.
 * (11.12) The free module on a `Γ`-set `B = (B_x)` is `TopComb.freeModule R B`, with basis
   elements `TopComb.basisElem x b`; `R Hom(?, y)` is `TopComb.freeYoneda R y`.
 
@@ -162,6 +166,20 @@ theorem definition_I_11_9 (F : Γ ⥤ Λ) (M : Γᵒᵖ ⥤ ModuleCat.{u} R) :
       ∀ (x : Γ) (y : Λᵒᵖ),
         ((indBimodule R F).obj x).obj y = ModuleCat.of R ((y.unop ⟶ F.obj x) →₀ R) :=
   ⟨rfl, fun _ _ => rfl⟩
+
+/-- **Example I.(11.10)** (p. 80). For a group homomorphism `φ : G → H`, the induction
+`Ind_φ M = M ⊗_{R G} R H` of right modules agrees naturally with the induced representation.
+Under the conversion to left actions, `m ⊗ h` goes to the class of `h ⊗ m` in Mathlib's
+coinvariants model `(R[H] ⊗_R M)_G`. -/
+theorem example_I_11_10 (R : Type u) [CommRing R] {G H : Type u} [Group G] [Group H]
+    (φ : G →* H) :
+    ∃ e : inductionFunctor R (groupCategoryMap φ) ⋙ (rightModuleRep R H).functor ≅
+        (rightModuleRep R G).functor ⋙ Rep.indFunctor R φ,
+      ∀ (M : (AsSmall.{0} (SingleObj G))ᵒᵖ ⥤ ModuleCat.{u} R)
+        (m : M.obj (op (groupPoint G))) (h : H),
+        (e.hom.app M).hom (groupInductionTensor φ M m h) =
+          Representation.IndV.mk φ ((rightModuleRep R G).functor.obj M).ρ h m :=
+  ⟨groupInductionIso R φ, groupInductionIso_tensor φ⟩
 
 /-- **Proposition I.(11.11)** (p. 80). Let `F : Γ → Λ`.
 * (i) `Ind_F` and `Res_F` are compatible with direct sums: they preserve all colimits;

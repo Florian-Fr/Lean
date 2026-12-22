@@ -531,3 +531,11 @@ info: 'FairSplittings.amConjecture_two_pow' depends on axioms:
 -/
 #guard_msgs in
 #print axioms FairSplittings.amConjecture_two_pow
+
+#check FairSplittings.fair_representation_cycle
+/--
+info: 'FairSplittings.fair_representation_cycle' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FairSplittings.fair_representation_cycle

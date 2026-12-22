@@ -81,6 +81,9 @@ machine-readable form.
 | Theorem 28, second part where the face numbers concentrate | `theorem_28_upper`, `theorem_28_upper_two_d_two` | [`Theorem28.lean`](RandomInvolution/Theorem28.lean) |
 | Proof of Theorem 28, second part: no faces where their expected number tends to `0`; the case `α (⌈i/2⌉ − 1) = 2`, `i` odd | `whp_faceCount_eq_zero`, `theorem_28_upper_boundary`, `splitCount_le_add_unsepCount`, `integral_unsepCount_le_rpow` | [`Theorem28Upper.lean`](RandomInvolution/Theorem28Upper.lean) |
 | Theorem 28 for `Z` | `theorem_28_lower_Z`, `theorem_28_upper_Z_all`, `theorem_28_upper_Z` | [`ZHomology.lean`](RandomInvolution/ZHomology.lean), [`Theorem28Upper.lean`](RandomInvolution/Theorem28Upper.lean) |
+| Theorem 28 with overwhelming probability: the first part as printed; the second part when `α (⌈(i+1)/2⌉ − 1) ≤ 2` and `α (⌊(i+1)/2⌋ − 1) ≤ 1`, in particular at `i = 2d + 2` for `α < 1/d` | `theorem_28_lower_wop`, `theorem_28_upper_wop`, `theorem_28_upper_two_d_two_wop` | [`Theorem28Overwhelming.lean`](RandomInvolution/Theorem28Overwhelming.lean) |
+| Theorem 28 for `Z` with overwhelming probability | `theorem_28_lower_Z_wop`, `theorem_28_upper_Z_wop`, `theorem_28_upper_two_d_two_Z_wop` | [`Theorem28Overwhelming.lean`](RandomInvolution/Theorem28Overwhelming.lean) |
+| Proof of Theorem 28 with overwhelming probability: lower tails of the face numbers by Janson's inequality, upper tails by high moments of clique counts | `wop_faceCount_lower`, `wop_splitCount_lower`, `wop_pairCount_lower`, `wop_crossCount_le`, `wop_faceCount_le` | [`Theorem28Overwhelming.lean`](RandomInvolution/Theorem28Overwhelming.lean) |
 | §8, positive answer to Question 29 | `question_29` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 | Claim 30 | `claim_30`, `real_cross_eq_zero` | [`Bipartite.lean`](RandomInvolution/Bipartite.lean) |
 
@@ -410,14 +413,20 @@ free pair `({0}, {0, 1})`, the complex `X^{*2}_{Δ̄}` is a hexagon, which has n
 
 **Theorem 28.** `faceCount m G` and `zFaceCount m G` are the numbers of faces of `Z̃(G)` and of
 `Z(G)` with `m` vertices, so the paper's `f_{i−1}` and `f_i` are `faceCount i` and
-`faceCount (i + 1)`. The paper prints "with overwhelming probability"; the Lean statements hold
-with high probability. "`f_i ≫ f_{i−1}`" is read as: for every `γ` below the exponent gap, with
-high probability `n^γ f_{i−1} ≤ f_i` (`theorem_28_lower`, gap `1 − α ⌊i/2⌋`, for `α d < 1` and
-`i ≤ 2d + 1`); "`f_i ≪ f_{i−1}`" is read as: with high probability `n^γ f_i ≤ f_{i−1}`
-(`theorem_28_upper`, gap `α ⌊i/2⌋ − 1`). In this reading the form "with overwhelming probability"
-does not hold where the expected face numbers tend to `0`. This reading is confirmed by the
-author. `theorem_28_upper_all` holds for every `i ≥ 1` and `α > 0`; `theorem_28_upper_printed` has
-the printed hypotheses `1/(d + 1) < α` and `i ≥ 2d + 2`, under which the gap is positive.
+`faceCount (i + 1)`. "`f_i ≫ f_{i−1}`" is read as: for every `γ` below the exponent gap,
+`n^γ f_{i−1} ≤ f_i` (gap `1 − α ⌊i/2⌋`, for `α d < 1` and `i ≤ 2d + 1`); "`f_i ≪ f_{i−1}`" is
+read as `n^γ f_i ≤ f_{i−1}` (gap `α ⌊i/2⌋ − 1`). In this reading the form "with overwhelming
+probability" does not hold where the expected face numbers tend to `0`. This reading is
+confirmed by the author. With overwhelming probability, as printed, the first part is
+`theorem_28_lower_wop`. The second part with overwhelming probability, `theorem_28_upper_wop`,
+assumes in addition `α (⌈(i+1)/2⌉ − 1) ≤ 2` and `α (⌊(i+1)/2⌋ − 1) ≤ 1`. These hold for
+`i = 2d + 2` when `d ≥ 1` and `α < 1/d` (`theorem_28_upper_two_d_two_wop`), the case used for
+Theorem 9 (4). In the rest of the printed range additional details are needed for the form with
+overwhelming probability: a `k`-clique whose expected number tends to `0` occurs with
+polynomially small probability, and with it about as many faces of split `(k, i + 1 − k)` as
+there are `(i + 1 − k)`-cliques. With high probability, `theorem_28_upper_all` holds for every
+`i ≥ 1` and `α > 0`; `theorem_28_upper_printed` has the printed hypotheses `1/(d + 1) < α` and
+`i ≥ 2d + 2`, under which the gap is positive.
 `theorem_28_upper` assumes in addition `α (⌈i/2⌉ − 1) < 2`, where both face numbers concentrate;
 this holds for `i = 2d + 2` when `α < 1/d` (`theorem_28_upper_two_d_two`), the case used for
 Theorem 9 (4). Where `α (⌈i/2⌉ − 1) ≥ 2`, the face numbers do not concentrate: with high
@@ -558,7 +567,10 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb.Simplicial.Homology.BlockJoin` (joins of chains on two blocks of a linear order, the
   cross-polytope cycle, cycles with a maximal face) for the cycle of `not_hZero_of_goodCopy`;
 * `TopComb.Probability.RandomGraph.InducedCopies` (pairs inside a set, induced copies of a
-  balanced graph in `G(n, n^{-α})` by the second moment) for Theorem 28 and `whp_goodCopy`, and
+  balanced graph in `G(n, n^{-α})` by the second moment) for Theorem 28 and `whp_goodCopy`;
+* `TopComb.Probability.RandomGraph.Janson` (the Harris inequality and Janson's inequality for
+  `G(V, p)`) and `TopComb.Probability.RandomGraph.MomentTail` (upper tails by high moments,
+  clique counts) for Theorem 28 with overwhelming probability, and
   `TopComb.CliqueConn.cliqueCx_collapsesTo_diff` (removing a dominated vertex by collapses, on top
   of TauCeti's `collapsesTo_deletion_vertex_of_dominated`) for `theorem_26_example`;
 * `TopComb.Embedding.HemiIcosahedron` (the six-vertex real projective plane `rp2Six` is
@@ -627,6 +639,7 @@ RandomInvolution/Corollary19.lean        Corollary 19; the law of a common neigh
 RandomInvolution/FaceCount.lean          faces of Z̃(G) by sign type: probabilities and moments
 RandomInvolution/Theorem28.lean          Theorem 28 (face numbers of Z̃(G))
 RandomInvolution/Theorem28Upper.lean     Theorem 28, second part, for every i
+RandomInvolution/Theorem28Overwhelming.lean  Theorem 28 with overwhelming probability
 RandomInvolution/ZtildeHomology.lean     Theorem 9 (4)
 RandomInvolution/ZHomology.lean          f_i(Z̃) = 2 f_i(Z), Theorem 1 (4), Theorem 28 for Z
 RandomInvolution/ZSingularHomology.lean  Z(G) realization; Theorem 1 (4) in singular homology

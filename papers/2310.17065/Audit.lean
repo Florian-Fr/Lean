@@ -480,6 +480,62 @@ info: 'ZeroSumRamsey.theorem_5_6_prime' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroSumRamsey.theorem_5_6_prime
 
+#check ZeroSumRamsey.pointsDeletedJoin
+
+#check ZeroSumRamsey.remark_5_1
+
+/--
+info: 'ZeroSumRamsey.remark_5_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.remark_5_1
+
+#check ZeroSumRamsey.remark_5_1_homeomorph
+
+/--
+info: 'ZeroSumRamsey.remark_5_1_homeomorph' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.remark_5_1_homeomorph
+
+#check ZeroSumRamsey.chessboard_swap
+
+/--
+info: 'ZeroSumRamsey.chessboard_swap' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.chessboard_swap
+
+#check ZeroSumRamsey.example_5_2_deletedJoin
+
+/--
+info: 'ZeroSumRamsey.example_5_2_deletedJoin' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.example_5_2_deletedJoin
+
+#check ZeroSumRamsey.egz_of_forall_surjOn
+
+/--
+info: 'ZeroSumRamsey.egz_of_forall_surjOn' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.egz_of_forall_surjOn
+
+#check ZeroSumRamsey.forall_surjOn_iff_egz
+
+/--
+info: 'ZeroSumRamsey.forall_surjOn_iff_egz' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.forall_surjOn_iff_egz
+
 #check ZeroSumRamsey.theorem_1_7
 
 /--
@@ -488,3 +544,75 @@ info: 'ZeroSumRamsey.theorem_1_7' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroSumRamsey.theorem_1_7
+
+#check ZeroSumRamsey.egz_integer
+/--
+info: 'ZeroSumRamsey.egz_integer' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.egz_integer
+
+#check ZeroSumRamsey.egz_commGroup
+/--
+info: 'ZeroSumRamsey.egz_commGroup' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.egz_commGroup
+
+#check ZeroSumRamsey.ordered_product_on
+/--
+info: 'ZeroSumRamsey.ordered_product_on' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.ordered_product_on
+
+#check ZeroSumRamsey.disjoint_matching_zero
+/--
+info: 'ZeroSumRamsey.disjoint_matching_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.disjoint_matching_zero
+
+#check ZeroSumRamsey.even_star_zero
+/--
+info: 'ZeroSumRamsey.even_star_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.even_star_zero
+
+#check ZeroSumRamsey.matching_zero_of_dvd_on
+/--
+info: 'ZeroSumRamsey.matching_zero_of_dvd_on' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.matching_zero_of_dvd_on
+
+#check ZeroSumRamsey.matching_coloring_no_zero
+/--
+info: 'ZeroSumRamsey.matching_coloring_no_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.matching_coloring_no_zero
+
+#check ZeroSumRamsey.matching_zero_iff
+/--
+info: 'ZeroSumRamsey.matching_zero_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.matching_zero_iff
+
+#check ZeroSumRamsey.sunflower_zero_prescribed_core
+/--
+info: 'ZeroSumRamsey.sunflower_zero_prescribed_core' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroSumRamsey.sunflower_zero_prescribed_core

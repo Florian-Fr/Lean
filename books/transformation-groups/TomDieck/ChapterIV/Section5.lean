@@ -2,6 +2,7 @@ module
 
 public import TopComb.BurnsideRing.Congruences
 public import TopComb.BurnsideRing.CongruenceCoefficients
+public import TopComb.BurnsideRing.CyclicCongruences
 public import Mathlib.RepresentationTheory.Character
 public import Mathlib.Analysis.Complex.Basic
 
@@ -34,6 +35,28 @@ variable {G : Type*} [Group G] [Finite G]
 theorem display_IV_5_2 (x : BurnsideRing G) :
     (Nat.card G : ℤ) ∣ ∑ᶠ g : G, mark (Subgroup.zpowers g) x :=
   card_dvd_finsum_mark_zpowers x
+
+/-- **IV(5.3)**: for a finite group `G` and `x ∈ A(G)`,
+`Σ_(H) |H*| |G/NH| φ_H(x) ≡ 0 mod |G|`, the sum over the conjugacy classes `(H)` of subgroups,
+`H* = {g : ⟨g⟩ = H}` the set of generators of `H` (empty unless `H` is cyclic, so only the cyclic
+`(H)` contribute) and `|G/NH|` the index of the normalizer. -/
+theorem display_IV_5_3 [Fintype (OrbitType G)] (x : BurnsideRing G) :
+    (Nat.card G : ℤ) ∣ ∑ o : OrbitType G,
+      ((Nat.card {g : G // Subgroup.zpowers g = o.out} *
+        (Subgroup.normalizer (o.out : Set G)).index : ℕ) : ℤ) * mark o.out x :=
+  card_dvd_sum_generators_mark x
+
+/-- **IV(5.4)** for finite `G`: the congruence (5.3) for `WH = NH/H` acting on the `H`-fixed
+points, `Σ_(C) |C*| |WH : N_{WH} C| φ_K(x) ≡ 0 mod |NH/H|`, the sum over the conjugacy classes `(C)`
+of subgroups of `WH` (only the cyclic ones contribute), `K = C̃ ≤ NH` the preimage of `C` (so
+`H ◁ K`, `K/H = C`, the `WH`-classes of the `C` are the `NH`-classes of the `K` and
+`|WH : N_{WH} C| = |NH : NH ∩ NK|`). -/
+theorem display_IV_5_4 (H : Subgroup G) [Fintype (OrbitType H.WeylGroup)] (x : BurnsideRing G) :
+    (Nat.card H.WeylGroup : ℤ) ∣ ∑ o : OrbitType H.WeylGroup,
+      ((Nat.card {w : H.WeylGroup // Subgroup.zpowers w = o.out} *
+        (Subgroup.normalizer (o.out : Set H.WeylGroup)).index : ℕ) : ℤ) *
+          mark (weylPreimage H o.out) x :=
+  weylCard_dvd_sum_generators_mark H x
 
 /-- **IV(5.5)** for finite `G`: for every subgroup `H` there are integers `n(H, K)`, indexed by
 the conjugacy classes `(K)`, with `n(H, H) = 1`, `n(H, K) ≠ 0` only for `(K) = (⟨w⟩H)` with

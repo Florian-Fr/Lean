@@ -13,8 +13,14 @@ remarks and corollaries they use; the exact scales use direct proofs in place of
 homotopy computations. It also covers the comparisons of Remarks 5.5, 5.8 and 5.9 with the
 covering bounds of Lim, Mémoli and Smith (with the covering radii of the icosahedron and the
 600-cell), the lower bounds of Table 1, the Kalton–Ostrovskii formula of §3 and the basic
-properties of `c_{n,k}` stated in §5. Remark 5.7, one construction in Example 7.8 and the
-results cited from the literature are listed under "Not formalized".
+properties of `c_{n,k}` stated in §5.
+
+For Remark 5.7 the formalization gives both the lower bound `arccos(−1/√5) ≤ c_{2,7}` and
+the homotopy classification cited from Lim, Mémoli and Okutan and from Katz. For
+`arccos(−1/3) < r < arccos(−1/√5)` the Rips realization of the two-sphere is homotopy
+equivalent to `S² ∗ (SO(3)/A₄)` for either diameter convention. The coindex bound has a
+separate proof by an odd map on the barycentric zero set. For the question ending the
+remark, one construction in Example 7.8 and other cited results, see "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -46,6 +52,9 @@ machine-readable form.
 | Corollary 5.4, asymptotic distortion | `tendsto_odd_distortion` | [`Asymptotics.lean`](GHSpheres/Asymptotics.lean) |
 | Remark 5.5, comparison with Lim–Mémoli–Smith, `cov_{ℝPⁿ}(k) ≤ cov_{Sⁿ}(k+1)`, the case `n = 1` | `remark_5_5`, `remark_5_5_ghDist`, `covRP_le_covS_succ`, `remark_5_5_circle`, `simplexAngle_one_lt_cnk` | [`Remark55.lean`](GHSpheres/Remark55.lean) |
 | Remark 5.6, projective packing | `cnk_le_of_packed`, `cnk_lt_pi` | [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) |
+| Remark 5.7, lower bound | `remark_5_7`, `remark_5_7_ghDist` | [`Remark57.lean`](GHSpheres/Remark57.lean) |
+| Remark 5.7, homotopy classification (cited) | `Katz.classification`, `Katz.classification_strict` | [`KatzClassification.lean`](GHSpheres/KatzClassification.lean) |
+| Remark 5.7, comparison of diameter conventions | `Katz.strict_equivalence` | [`KatzStrict.lean`](GHSpheres/KatzStrict.lean) |
 | Remark 5.8, the icosahedron | `remark_5_8_face`, `covS_two_twelve_le`, `covRP_two_six_le`, `remark_5_8` | [`Remark58.lean`](GHSpheres/Remark58.lean) |
 | Remark 5.9, the 600-cell (with the angle of a cell; see "Differences") | `remark_5_9_vertices`, `remark_5_9_closest`, `remark_5_9_cell`, `covS_three_le`, `covRP_three_le`, `remark_5_9` | [`Remark59.lean`](GHSpheres/Remark59.lean) |
 | Lemma 6.1, bounded-stretch correspondence | `lemma61` | [`BoundedStretch.lean`](GHSpheres/BoundedStretch.lean) |
@@ -63,14 +72,16 @@ machine-readable form.
 
 **Not formalized:**
 
-* Remark 5.7. It rests on the homotopy equivalence `VR(S²; r) ≃ S² ∗ SO(3)/A₄` for
-  `r₂ < r < arccos(−1/√5)`, which the paper cites from Lim, Mémoli and Okutan and from Katz; its
-  last sentence is an open question.
+* The last sentence of Remark 5.7, an open question about `c_{2,5}` and `c_{2,6}`. The
+  formalization proves the lower bound for `c_{2,7}`.
+* An equivariant form of the homotopy classification in Remark 5.7. `Katz.classification` is an
+  ordinary homotopy equivalence, as stated by Lim, Mémoli and Okutan and by Katz; the lower bound
+  for `c_{2,7}` is proved by a separate equivariant argument.
 * The construction in Example 7.8 through the Barvinok–Novik orbitope and Vietoris–Rips metric
   thickenings. Its conclusion is `example78`, proved by a direct construction.
 * Results cited from the literature that the formalized results do not use: Hausmann's theorem
   `VR(Sⁿ; r) ≃ Sⁿ` for small `r` (its consequences `c_{n,n} = 0` and `c_{n,k} > 0` for `k > n` are
-  `cnk_eq_zero_iff`), the homotopy types of `VR(S¹; r)` and `VR(Sⁿ; r)` (Adamaszek–Adams,
+  `cnk_eq_zero_iff`), other homotopy types of `VR(S¹; r)` and `VR(Sⁿ; r)` (Adamaszek–Adams,
   Adams–Adamaszek–Frick, Lim–Mémoli–Okutan, Katz), the upper bounds of Table 1 by Lim, Mémoli
   and Smith (the entries `(1, 3)`, `(2, 3)` and the bounds `< π`), the known exact
   Gromov–Hausdorff distances, the stability of Vietoris–Rips persistent homology, the
@@ -94,6 +105,15 @@ machine-readable form.
 | codistortion | `Metric.pairECodistortion` | [`PaperLib/Topology/MetricSpace/Correspondence.lean`](../../lib/Vendor/PaperLib/Topology/MetricSpace/Correspondence.lean) |
 | covering radii `cov_{Sⁿ}(k)`, `cov_{ℝPⁿ}(k)` | `covS`, `covRP` | [`Remark55.lean`](GHSpheres/Remark55.lean), [`ProjectiveCover.lean`](GHSpheres/ProjectiveCover.lean) |
 | critical scale with the convention `diam σ < r` | `cnkStrict`, `strictGraph` | [`ScaleConventions.lean`](GHSpheres/ScaleConventions.lean) |
+| Barycentric zero set | `Katz.bary`, `Katz.fiber` | [`KatzZero.lean`](GHSpheres/KatzZero.lean) |
+| Packing threshold and classes | `Katz.cutoff`, `Katz.Close`, `Katz.Base` | [`KatzBase.lean`](GHSpheres/KatzBase.lean) |
+| Ordered spherical tetrahedra | `Katz.Shape`, `Katz.Ordered` | [`KatzShape.lean`](GHSpheres/KatzShape.lean) |
+| Unordered spherical tetrahedra | `Katz.Unordered`, `Katz.points` | [`KatzUnordered.lean`](GHSpheres/KatzUnordered.lean) |
+| Compatibility of tetrahedra | `Katz.Compatible` | [`KatzCharts.lean`](GHSpheres/KatzCharts.lean) |
+| Face posets in the join decomposition | `Katz.lowerPart`, `Katz.upperPart` | [`KatzDecomposition.lean`](GHSpheres/KatzDecomposition.lean) |
+| Tetrahedral rotations | `Katz.Gram.rotations` | [`KatzSymmetry.lean`](GHSpheres/KatzSymmetry.lean) |
+| Rotation quotient | `Katz.Gram.rotationOrbit` | [`KatzOrbit.lean`](GHSpheres/KatzOrbit.lean) |
+| Join in Remark 5.7 | `Katz.ModelSpace` | [`KatzClassification.lean`](GHSpheres/KatzClassification.lean) |
 | the icosahedron, a face and its centre | `TopComb.OddMaps.icosahedronLines`, `icosaVertices`, `faceCentre` | [`Remark58.lean`](GHSpheres/Remark58.lean) |
 | the 600-cell, a cell and its centre | `TopComb.OddMaps.Hexacosichoron.vertices`, `e0`, `a1`, `a2`, `a3`, `cellSum` | [`OddMaps/Hexacosichoron.lean`](../../lib/TopComb/OddMaps/Hexacosichoron.lean) |
 | Gromov–Hausdorff distance | `Metric.correspondenceEGHDist` | [`PaperLib/Topology/MetricSpace/Correspondence.lean`](../../lib/Vendor/PaperLib/Topology/MetricSpace/Correspondence.lean) |
@@ -101,6 +121,13 @@ machine-readable form.
 **Vietoris–Rips complexes.** The package uses closed Rips complexes with their weak simplicial
 realization (`TopComb.Rips`). At and above the diameter π the antipodal action need not be free.
 The fixed midpoint of an antipodal edge gives every coindex at those scales.
+
+**The rotation quotient.** The four reference vertices are the sign triples with product
+one, normalized to the unit sphere. Their permutations give orthogonal transformations.
+Even permutations give rotations, and the map from the alternating group is injective.
+`Katz.Gram.rotationOrbit` is the quotient of `SO(3)` by the image of this homomorphism.
+`TopComb.QuotientJoin X Y` is the quotient of `X × Y × [0,1]` forgetting the first
+coordinate at zero and the second coordinate at one.
 
 **Critical scale.** `cnk n k = criticalScale (Rips.whole n) k` is the infimum of the radii `r < π`
 at which the Rips realization of `S^n` has coindex at least `k` (an odd map from `S^k`), capped at
@@ -181,6 +208,15 @@ confirmed by the author.
 
 | Result | Lean | File |
 | --- | --- | --- |
+| Five lines in three dimensions | `Katz.five_lines` | [`KatzPacking.lean`](GHSpheres/KatzPacking.lean) |
+| Four classes in a simplex about zero | `Katz.close_unique`, `Katz.close_trans` | [`KatzCluster.lean`](GHSpheres/KatzCluster.lean) |
+| Balanced configurations are regular tetrahedra below the cutoff | `Katz.balanced_regular` | [`KatzBalanced.lean`](GHSpheres/KatzBalanced.lean) |
+| Homotopy equivalence from common neighborhoods | `Katz.open_flag` | [`KatzOpenFlag.lean`](GHSpheres/KatzOpenFlag.lean) |
+| Join decomposition at the hemispherical faces | `Katz.decomposition_vr`, `Katz.decomposition_strict` | [`KatzDecomposition.lean`](GHSpheres/KatzDecomposition.lean) |
+| The upper factor as a compatibility complex | `Katz.upper_equiv` | [`KatzUpper.lean`](GHSpheres/KatzUpper.lean) |
+| The common neighborhood of compatible tetrahedra is contractible | `Katz.contractible_common` | [`KatzCommon.lean`](GHSpheres/KatzCommon.lean) |
+| Deformation of weighted tetrahedra | `Katz.Gram.weightedOrbitEquiv` | [`KatzQuotient.lean`](GHSpheres/KatzQuotient.lean) |
+| The rotation orbit of unordered tetrahedra | `Katz.unorderedEquiv` | [`KatzUnorderedEquiv.lean`](GHSpheres/KatzUnorderedEquiv.lean) |
 | No vertex of the 600-cell lies within the angle printed in Remark 5.9 of the centre of a cell | `remark_5_9_cell_centre` | [`Remark59.lean`](GHSpheres/Remark59.lean) |
 | Odd-degree upper bound of Theorem 5.1 from Vietoris–Rips complexes of finite circle samples | `cnk_circle_odd_le_circleSample` | [`CriticalScales.lean`](GHSpheres/CriticalScales.lean) |
 
@@ -191,6 +227,63 @@ Vietoris–Rips complex at scale `2π(2lK+1)/N` is a `(2l+1)`-sphere up to homot
 arXiv:1410.4336, due to Adamaszek; in the library, `TopComb.Rips.connectedBelow_vr_circleSample`),
 so it has coindex `2l+1`. The sample lies in the circle, and letting `K` grow gives the bound.
 `thm51` proves the equality by the direct argument of the package.
+
+**Four classes and the odd map.** Set `a = 1/√5`. In a simplex of diameter below
+`arccos(−a)` whose convex hull contains the origin, four vertices already span the origin.
+For such a tetrahedron, the six inner products lie strictly between `−a` and `a`.
+Among any five unit vectors in three dimensions there is a pair whose absolute inner
+product is at least `a`. To prove this, order five lines by the plane of their linear
+relations. If the bound were violated, each of five distinguished inner products
+after suitable sign changes would be strictly less than another one.
+
+Each point in the simplex therefore has inner product at least `a` with some vertex
+of the tetrahedron. A vertex exchange argument gives uniqueness and shows that the
+relation of having inner product at least `a` partitions the simplex into four classes.
+Every tetrahedron spanning zero contains one point from each class.
+
+On the zero set of the barycentric projection, sum the weighted vertices in each class.
+These four vectors are affinely independent. Form the three differences of opposite
+edge midpoints, doubled. For each difference `(x,y,z)` take the linear polynomial
+`x + iy + zt`. The constant and linear coefficients of the product give four real
+coordinates. They are invariant under relabeling and odd under the antipodal action.
+They cannot all vanish, since at most one difference is vertical. Local choices of
+class representatives give the same coordinates on overlaps.
+
+An odd map from `S⁷` would pull this construction back to the closed zero set of its
+three barycentric coordinates. Extend the other four coordinates by Tietze and apply
+Borsuk–Ulam on `S⁷`. An antipodal coincidence forces all seven coordinates to vanish.
+This proves `remark_5_7` independently of the homotopy classification.
+
+**The two factors in the classification.** Write `q = −cos r`, where
+`1/3 < q < 1/√5`. For the closed diameter convention a vertex is balanced if the tangent
+directions to its neighbors at distance `r` span zero by convex combinations. If every
+vertex of a finite simplex were balanced, separation of contact directions and the
+five-line bound would force a regular tetrahedron at `q = 1/3`. Moving an unbalanced
+vertex slightly makes all its contacts strict. This gives cones over finite sets in
+the strict common neighborhood of every closed simplex. Contractible carriers on the
+subdivision then give a homotopy inverse to the inclusion of the strict complex.
+
+Split the strict face poset into the hemispherical faces and the faces spanning zero.
+Open hemispheres give a good cover of the sphere. Their nerve, compared with the
+hemispherical Rips subcomplex, identifies the first factor with `S²` up to homotopy.
+The same comparison works below every face spanning zero. This makes the order complex
+of the whole poset homotopy equivalent to the join of the two order complexes.
+
+For the second factor, two unordered tetrahedra spanning zero are compatible when their
+union has diameter less than `r`. The operations of taking all tetrahedra inside a face
+and taking the union of a compatible family identify the second factor up to homotopy
+with the flag complex of this relation. The common neighborhood of each finite compatible
+family is contractible in the space of tetrahedra. A contraction replaces one vertex
+at a time, using the four classes to label the vertices continuously.
+
+The relation is open. The theorem `Katz.open_flag` compares the weak realization with the
+vertex space using contractible carriers in one direction and partitions of unity in
+the other. Finally, weight the vertices so that they sum to zero. They are the images of
+the reference vertices under an invertible matrix. Interpolating the Gram matrix to
+the identity preserves the angular inequalities. Polar decomposition lifts this path
+to matrices, compatibly with permutations. The positive scale is contractible, and
+the orthogonal frames up to permutation form the space `SO(3)/A₄`. The two compact
+models give the ordinary topological join in `Katz.classification`.
 
 ## Dependencies
 
@@ -212,6 +305,12 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   [`RipsSelector.lean`](GHSpheres/RipsSelector.lean),
   [`ModulusSharp.lean`](GHSpheres/ModulusSharp.lean) and
   [`DubinsSchwarz.lean`](GHSpheres/DubinsSchwarz.lean) give them the names of this package;
+* `TopComb/Nerve/` for the nerve theorem, gluing and order complexes, and
+  `TopComb/Spaces/GeometricJoin.lean` for the quotient topology on joins,
+* Mathlib for polar deformation by the continuous functional calculus and for the
+  permutation, alternating and orthogonal groups,
+* TauCeti for the weak realization, subdivision homeomorphism, homotopy extension
+  and the Whitehead theorem,
 * `TopComb/Index/` (`FlagComplex.lean`, `Sphere.lean`, `Connectivity.lean`): index, coindex and
   the equivariant sphere obstruction;
 * `TopComb/OddMaps/` (`Icosahedron.lean`, `IcosahedronCover.lean`, `Hexacosichoron.lean`): the
@@ -258,6 +357,8 @@ GHSpheres/RipsPi.lean                    §5: VR(Sⁿ; π) is contractible
 GHSpheres/ProjectiveCover.lean           Theorem 5.3
 GHSpheres/Remark55.lean, Remark58.lean, Remark59.lean
                                          Remarks 5.5, 5.8, 5.9
+GHSpheres/Remark57.lean                  Remark 5.7 and the distance bound
+GHSpheres/KatzClassification.lean        homotopy type for both diameter conventions
 GHSpheres/Table.lean                     Table 1, the limit of 2 d_GH(Sⁿ, S^k)
 GHSpheres/Asymptotics.lean               Corollaries 5.4 and 7.2
 GHSpheres/BoundedStretch.lean            Lemma 6.1
@@ -265,6 +366,59 @@ GHSpheres/ModulusRips.lean, ModulusSharp.lean, ChordModulus.lean, DubinsSchwarz.
                                          Section 7: modulus of discontinuity
 GHSpheres/Euclidean.lean, EuclideanHelmet.lean
                                          Corollary 7.11, Proposition 7.12, Lemma 7.13
+GHSpheres/KatzApproximation.lean         approximating the map from the subdivision
+GHSpheres/KatzBalanced.lean              balanced configurations on the two-sphere
+GHSpheres/KatzBase.lean                  four classes in a spherical configuration
+GHSpheres/KatzBox.lean                   compatible families of labelled tetrahedra
+GHSpheres/KatzCap.lean                   the good covers used
+GHSpheres/KatzCarrier.lean               contractible carriers for the face posets
+GHSpheres/KatzCentroid.lean              aggregating a zero measure by the four colours
+GHSpheres/KatzCharts.lean                the topology of the space of tetrahedra
+GHSpheres/KatzCluster.lean               the cluster relation for a simplex containing zero
+GHSpheres/KatzCommon.lean                common neighborhoods of compatible tetrahedra
+GHSpheres/KatzComparison.lean            comparing flag complexes using common neighborhoods
+GHSpheres/KatzCompat.lean                the graph of compatible tetrahedra
+GHSpheres/KatzDecomposition.lean         decomposition at the open hemispheres
+GHSpheres/KatzDeficit.lean               a bound on neighboring edges of a tetrahedron
+GHSpheres/KatzEdge.lean                  inner products in a tetrahedron about zero
+GHSpheres/KatzExchange.lean              exchanging a vertex in a tetrahedron about the origin
+GHSpheres/KatzFaceJoin.lean              join decomposition of the face poset
+GHSpheres/KatzFiber.lean                 supports of points of the barycentric zero set
+GHSpheres/KatzFrame.lean                 an odd invariant of unordered tetrahedra
+GHSpheres/KatzGale.lean                  the order of five lines in general position
+GHSpheres/KatzGlue.lean                  patching the four-coordinate obstruction
+GHSpheres/KatzGram.lean                  gram matrices of tetrahedra about the origin
+GHSpheres/KatzHemisphere.lean            the hemispherical subcomplex
+GHSpheres/KatzInclusion.lean             comparing nested complexes
+GHSpheres/KatzJoin.lean                  the join of compact models of the two factors
+GHSpheres/KatzJoinContinuity.lean        continuity on the weak join
+GHSpheres/KatzJoinModel.lean             from the upper factor to a topological join
+GHSpheres/KatzJoinParameters.lean        parameters for the join
+GHSpheres/KatzLabel.lean                 continuous canonical labeling near a marked tetrahedron
+GHSpheres/KatzModel.lean                 the matrix model of tetrahedra on the sphere
+GHSpheres/KatzMove.lean                  perturbing a vertex of a closed Rips simplex
+GHSpheres/KatzNeighborhood.lean          common neighborhoods of faces
+GHSpheres/KatzNerve.lean                 restricting a good cover
+GHSpheres/KatzOpenFlag.lean              recovering the vertex space from an open flag complex
+GHSpheres/KatzOrbit.lean                 the rotation quotient of the regular tetrahedron
+GHSpheres/KatzPacking.lean               the five-line bound
+GHSpheres/KatzParametric.lean            a parametric carrier comparison
+GHSpheres/KatzPolar.lean                 polar deformation of weighted tetrahedra
+GHSpheres/KatzPoset.lean                 a join splitting for the poset
+GHSpheres/KatzQuotient.lean              the homotopy type of unordered weighted tetrahedra
+GHSpheres/KatzRadius.lean                continuous approximation by probability vectors
+GHSpheres/KatzReplacement.lean           admissible vertices opposite a family of triangles
+GHSpheres/KatzShape.lean                 ordered tetrahedra on the two-sphere
+GHSpheres/KatzStress.lean                a separation lemma at a balanced vertex
+GHSpheres/KatzStrict.lean                the two Rips conventions in the interval of Remark 5.7
+GHSpheres/KatzSubdivision.lean           carriers on a barycentric subdivision
+GHSpheres/KatzSymmetry.lean              the orthogonal action permuting a regular tetrahedron
+GHSpheres/KatzTetra.lean                 tetrahedra in the zero fibre of the barycentric map
+GHSpheres/KatzUnordered.lean             forgetting the order of spherical tetrahedra
+GHSpheres/KatzUnorderedEquiv.lean        unordered tetrahedra and the rotation orbit
+GHSpheres/KatzUpper.lean                 a flag complex model for the upper part
+GHSpheres/KatzVertices.lean              reference coordinates for ordered tetrahedra
+GHSpheres/KatzZero.lean                  the barycentric zero set
 Audit.lean                               statements and axiom checks
 scripts/verify.sh                        verification of this package
 ```

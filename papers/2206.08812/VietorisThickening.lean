@@ -8,3 +8,4 @@ public import VietorisThickening.OpenCover
 public import VietorisThickening.Separable
 public import VietorisThickening.LocallyContractible
 public import VietorisThickening.WeakEquivalence
+public import VietorisThickening.RipsNerve

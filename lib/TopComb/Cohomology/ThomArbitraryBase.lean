@@ -57,47 +57,53 @@ private def baseCocone : Cocone (baseDiagram V) where
       naturality _ _ _ := TopCat.ext fun _ ↦ rfl }
 
 /-- The map of pairs over `S ⊆ T`. -/
-private abbrev pairMap {S T : Set Y} (h : S ⊆ T) :
+abbrev coverPairMap {S T : Set Y} (h : S ⊆ T) :
     TopPair.ofInclusion (inter_subset_left : q ⁻¹' S ∩ Z ⊆ q ⁻¹' S) ⟶
       TopPair.ofInclusion (inter_subset_left : q ⁻¹' T ∩ Z ⊆ q ⁻¹' T) :=
   TopPair.ofInclusionMap _ _ (ContinuousMap.inclusion (preimage_mono h))
     fun _ hx ↦ ⟨h hx.1, hx.2⟩
 
-/-- The map of ambient spaces of `pairMap` is the inclusion. -/
-private theorem pairMap_fst {S T : Set Y} (h : S ⊆ T) :
-    TopPair.Hom.fst (pairMap q Z h) = TopCat.ofHom (ContinuousMap.inclusion (preimage_mono h)) :=
+/-- The map of ambient spaces of `coverPairMap` is the inclusion. -/
+theorem coverPairMap_fst {S T : Set Y} (h : S ⊆ T) :
+    TopPair.Hom.fst (coverPairMap q Z h) =
+      TopCat.ofHom (ContinuousMap.inclusion (preimage_mono h)) :=
   TopPair.ofInclusionMap_fst _ _
 
-private theorem pairMap_fst_apply {S T : Set Y} (h : S ⊆ T) (x : ↥(q ⁻¹' S)) :
-    (TopPair.Hom.fst (pairMap q Z h) x).1 = x.1 := by
-  rw [pairMap_fst]; rfl
+/-- `coverPairMap` is the inclusion on points of the ambient spaces. -/
+theorem coverPairMap_fst_apply {S T : Set Y} (h : S ⊆ T) (x : ↥(q ⁻¹' S)) :
+    (TopPair.Hom.fst (coverPairMap q Z h) x).1 = x.1 := by
+  rw [coverPairMap_fst]; rfl
 
-private theorem pairMap_snd_apply {S T : Set Y} (h : S ⊆ T) (x : ↥(q ⁻¹' S ∩ Z)) :
-    (TopPair.Hom.snd (pairMap q Z h) x).1 = x.1 :=
+/-- `coverPairMap` is the inclusion on points of the subspaces. -/
+theorem coverPairMap_snd_apply {S T : Set Y} (h : S ⊆ T) (x : ↥(q ⁻¹' S ∩ Z)) :
+    (TopPair.Hom.snd (coverPairMap q Z h) x).1 = x.1 :=
   TopPair.ofInclusionMap_snd_apply _ _ _
 
-private theorem pairMap_comp {S T U : Set Y} (h : S ⊆ T) (h' : T ⊆ U) :
-    pairMap q Z h ≫ pairMap q Z h' = pairMap q Z (h.trans h') :=
+/-- The maps of pairs over `S ⊆ T ⊆ U` compose. -/
+theorem coverPairMap_comp {S T U : Set Y} (h : S ⊆ T) (h' : T ⊆ U) :
+    coverPairMap q Z h ≫ coverPairMap q Z h' = coverPairMap q Z (h.trans h') :=
   TopPair.hom_ext_of_fst _ (by
-    rw [TopPair.Hom.fst_comp, pairMap_fst, pairMap_fst, pairMap_fst]; rfl)
+    rw [TopPair.Hom.fst_comp, coverPairMap_fst, coverPairMap_fst, coverPairMap_fst]; rfl)
 
-private theorem pairMap_self {S : Set Y} : pairMap q Z (subset_refl S) = 𝟙 _ :=
-  TopPair.hom_ext_of_fst _ (by rw [pairMap_fst, TopPair.Hom.fst_id]; rfl)
+/-- The map of pairs over `S ⊆ S` is the identity. -/
+theorem coverPairMap_self {S : Set Y} : coverPairMap q Z (subset_refl S) = 𝟙 _ :=
+  TopPair.hom_ext_of_fst _ (by rw [coverPairMap_fst, TopPair.Hom.fst_id]; rfl)
 
 /-- The pairs over the finite unions of the members of a cover. -/
 private def pairDiagram : Finset ι ⥤ TopPair.{w} where
   obj s := TopPair.ofInclusion
     (inter_subset_left : q ⁻¹' (⋃ i ∈ s, V i) ∩ Z ⊆ q ⁻¹' (⋃ i ∈ s, V i))
-  map f := pairMap q Z (biUnion_subset_biUnion_left (Finset.coe_subset.2 f.le))
-  map_id _ := pairMap_self q Z
-  map_comp _ _ := (pairMap_comp q Z _ _).symm
+  map f := coverPairMap q Z (biUnion_subset_biUnion_left (Finset.coe_subset.2 f.le))
+  map_id _ := coverPairMap_self q Z
+  map_comp _ _ := (coverPairMap_comp q Z _ _).symm
 
 /-- The inclusions of the pairs over the finite unions into the pair over `univ`. -/
 private def pairCocone : Cocone (pairDiagram q Z V) where
   pt := TopPair.ofInclusion (inter_subset_left : q ⁻¹' (univ : Set Y) ∩ Z ⊆ q ⁻¹' univ)
   ι :=
-    { app s := pairMap q Z (subset_univ (⋃ i ∈ s, V i))
-      naturality _ t f := (pairMap_comp q Z (biUnion_subset_biUnion_left (Finset.coe_subset.2 f.le))
+    { app s := coverPairMap q Z (subset_univ (⋃ i ∈ s, V i))
+      naturality _ t f := (coverPairMap_comp q Z
+        (biUnion_subset_biUnion_left (Finset.coe_subset.2 f.le))
         (subset_univ (⋃ i ∈ t, V i))).trans (Category.comp_id _).symm }
 
 variable {V}
@@ -108,45 +114,46 @@ private theorem exists_finset_of_isCompact (hVo : ∀ i, IsOpen (V i)) (hV : ⋃
   hK.elim_finite_subcover V hVo (hV ▸ subset_univ K)
 
 /-- The inclusion of a subset into a larger one, as a map of spaces. -/
-private abbrev baseMap {S T : Set Y} (h : S ⊆ T) : TopCat.of ↥S ⟶ TopCat.of ↥T :=
+abbrev coverBaseMap {S T : Set Y} (h : S ⊆ T) : TopCat.of ↥S ⟶ TopCat.of ↥T :=
   TopCat.ofHom (ContinuousMap.inclusion h)
 
-private theorem baseMap_comp {S T U : Set Y} (h : S ⊆ T) (h' : T ⊆ U) :
-    baseMap h ≫ baseMap h' = baseMap (h.trans h') :=
+/-- The inclusions of `S ⊆ T ⊆ U` compose. -/
+theorem coverBaseMap_comp {S T U : Set Y} (h : S ⊆ T) (h' : T ⊆ U) :
+    coverBaseMap h ≫ coverBaseMap h' = coverBaseMap (h.trans h') :=
   TopCat.ext fun _ ↦ rfl
 
 /-- Classes on the pairs over the finite unions, compatible under restriction, extend uniquely. -/
-private theorem existsUnique_pair (hVo : ∀ i, IsOpen (V i)) (hV : ⋃ i, V i = univ) (m : ℕ)
+theorem existsUnique_coverPair (hVo : ∀ i, IsOpen (V i)) (hV : ⋃ i, V i = univ) (m : ℕ)
     (y : ∀ s : Finset ι, (TopPair.ofInclusion (inter_subset_left :
       q ⁻¹' (⋃ i ∈ s, V i) ∩ Z ⊆ q ⁻¹' (⋃ i ∈ s, V i))).singularCohomology
         (ModuleCat.of k k) k M m)
     (hy : ∀ {s t : Finset ι} (hst : s ⊆ t), TopPair.singularCohomologyMap
-      (pairMap q Z (biUnion_subset_biUnion_left (Finset.coe_subset.2 hst))) m (y t) = y s) :
+      (coverPairMap q Z (biUnion_subset_biUnion_left (Finset.coe_subset.2 hst))) m (y t) = y s) :
     ∃! x : (TopPair.ofInclusion (inter_subset_left :
         q ⁻¹' (univ : Set Y) ∩ Z ⊆ q ⁻¹' univ)).singularCohomology (ModuleCat.of k k) k M m,
-      ∀ s, TopPair.singularCohomologyMap (pairMap q Z (subset_univ (⋃ i ∈ s, V i))) m x =
+      ∀ s, TopPair.singularCohomologyMap (coverPairMap q Z (subset_univ (⋃ i ∈ s, V i))) m x =
         y s := by
   refine existsUnique_singularCohomology_of_directedUnion_field M (pairCocone q Z V)
     (fun s ↦ by
-      erw [pairMap_fst q Z (subset_univ (⋃ i ∈ s, V i))]
+      erw [coverPairMap_fst q Z (subset_univ (⋃ i ∈ s, V i))]
       exact IsEmbedding.inclusion (preimage_mono (subset_univ _)))
     (fun K hK ↦ ?_) (fun K hK ↦ ?_) m y (fun f ↦ hy f.le)
   · obtain ⟨s, hs⟩ := exists_finset_of_isCompact hVo hV
       (hK.image (q.hom.continuous.comp continuous_subtype_val))
     exact ⟨s, fun x hx ↦ ⟨⟨x.1, hs ⟨x, hx, rfl⟩⟩,
-      Subtype.ext (pairMap_fst_apply q Z (subset_univ _) _)⟩⟩
+      Subtype.ext (coverPairMap_fst_apply q Z (subset_univ _) _)⟩⟩
   · obtain ⟨s, hs⟩ := exists_finset_of_isCompact hVo hV
       (hK.image (q.hom.continuous.comp continuous_subtype_val))
     exact ⟨s, fun x hx ↦ ⟨⟨x.1, hs ⟨x, hx, rfl⟩, x.2.2⟩,
-      Subtype.ext (pairMap_snd_apply q Z (subset_univ _) _)⟩⟩
+      Subtype.ext (coverPairMap_snd_apply q Z (subset_univ _) _)⟩⟩
 
 /-- Classes on the finite unions, compatible under restriction, extend uniquely. -/
-private theorem existsUnique_base (hVo : ∀ i, IsOpen (V i)) (hV : ⋃ i, V i = univ) (p : ℕ)
+theorem existsUnique_coverBase (hVo : ∀ i, IsOpen (V i)) (hV : ⋃ i, V i = univ) (p : ℕ)
     (a : ∀ s : Finset ι, (TopCat.of ↥(⋃ i ∈ s, V i)).singularCohomology (ModuleCat.of k k) k M p)
     (ha : ∀ {s t : Finset ι} (hst : s ⊆ t), TopCat.singularCohomologyMap
-      (baseMap (biUnion_subset_biUnion_left (Finset.coe_subset.2 hst))) p (a t) = a s) :
+      (coverBaseMap (biUnion_subset_biUnion_left (Finset.coe_subset.2 hst))) p (a t) = a s) :
     ∃! x : (TopCat.of ↥(univ : Set Y)).singularCohomology (ModuleCat.of k k) k M p,
-      ∀ s, TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ s, V i))) p x = a s := by
+      ∀ s, TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ s, V i))) p x = a s := by
   refine existsUnique_singularCohomology_of_directedUnion_field' M (baseCocone V)
     (fun s ↦ IsEmbedding.inclusion (subset_univ _)) (fun K hK ↦ ?_) p a (fun f ↦ ha f.le)
   obtain ⟨s, hs⟩ := exists_finset_of_isCompact hVo hV (hK.image continuous_subtype_val)
@@ -170,49 +177,49 @@ theorem bijective_pullbackCup_of_iUnion_field (hVo : ∀ i, IsOpen (V i)) (hV : 
   -- Restriction from `univ` to the finite unions commutes with the maps `Φ`.
   have hnat (s : Finset ι) (a) :
       TopCat.pullbackCupRestrict q Z M (⋃ i ∈ s, V i) n p m h u
-          (TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ s, V i))) p a) =
-        TopPair.singularCohomologyMap (pairMap q Z (subset_univ (⋃ i ∈ s, V i))) m (Φ a) :=
+          (TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ s, V i))) p a) =
+        TopPair.singularCohomologyMap (coverPairMap q Z (subset_univ (⋃ i ∈ s, V i))) m (Φ a) :=
     TopCat.pullbackCupRestrict_naturality q Z M (subset_univ _) h u a
   have hbase {s t : Finset ι} (hst : s ⊆ t)
       (a : (TopCat.of ↥(univ : Set Y)).singularCohomology (ModuleCat.of k k) k M p) :
-      TopCat.singularCohomologyMap (baseMap (biUnion_subset_biUnion_left
+      TopCat.singularCohomologyMap (coverBaseMap (biUnion_subset_biUnion_left
         (Finset.coe_subset.2 hst))) p
-          (TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ t, V i))) p a) =
-        TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ s, V i))) p a := by
-    rw [← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp, baseMap_comp]
+          (TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ t, V i))) p a) =
+        TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ s, V i))) p a := by
+    rw [← ConcreteCategory.comp_apply, ← TopCat.singularCohomologyMap_comp, coverBaseMap_comp]
   have hpair {s t : Finset ι} (hst : s ⊆ t) (z : (TopPair.ofInclusion (inter_subset_left :
       q ⁻¹' (univ : Set Y) ∩ Z ⊆ q ⁻¹' univ)).singularCohomology (ModuleCat.of k k) k M m) :
-      TopPair.singularCohomologyMap (pairMap q Z (biUnion_subset_biUnion_left
+      TopPair.singularCohomologyMap (coverPairMap q Z (biUnion_subset_biUnion_left
         (Finset.coe_subset.2 hst))) m
-          (TopPair.singularCohomologyMap (pairMap q Z (subset_univ (⋃ i ∈ t, V i))) m z) =
-        TopPair.singularCohomologyMap (pairMap q Z (subset_univ (⋃ i ∈ s, V i))) m z := by
-    rw [← TopPair.singularCohomologyMap_comp_apply, pairMap_comp]
+          (TopPair.singularCohomologyMap (coverPairMap q Z (subset_univ (⋃ i ∈ t, V i))) m z) =
+        TopPair.singularCohomologyMap (coverPairMap q Z (subset_univ (⋃ i ∈ s, V i))) m z := by
+    rw [← TopPair.singularCohomologyMap_comp_apply, coverPairMap_comp]
   constructor
   · -- Injectivity: classes with the same image restrict to the same classes on every finite
     -- union, by injectivity there, so they agree by uniqueness of extensions.
     intro a b hab
     have hres (s : Finset ι) :
-        TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ s, V i))) p a =
-          TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ s, V i))) p b :=
+        TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ s, V i))) p a =
+          TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ s, V i))) p b :=
       (hfin s).1 ((hnat s a).trans ((congrArg _ hab).trans (hnat s b).symm))
-    obtain ⟨_, _, huniq⟩ := existsUnique_base M hVo hV p
-      (fun s ↦ TopCat.singularCohomologyMap (baseMap (subset_univ (⋃ i ∈ s, V i))) p b)
+    obtain ⟨_, _, huniq⟩ := existsUnique_coverBase M hVo hV p
+      (fun s ↦ TopCat.singularCohomologyMap (coverBaseMap (subset_univ (⋃ i ∈ s, V i))) p b)
       (fun hst ↦ hbase hst b)
     exact (huniq a hres).trans (huniq b fun _ ↦ rfl).symm
   · -- Surjectivity: the preimages of the restrictions of `y` on the finite unions are compatible,
     -- so they extend to a class `a`, and `Φ a` restricts like `y`.
     intro y
     set ys := fun s : Finset ι ↦
-      TopPair.singularCohomologyMap (pairMap q Z (subset_univ (⋃ i ∈ s, V i))) m y
+      TopPair.singularCohomologyMap (coverPairMap q Z (subset_univ (⋃ i ∈ s, V i))) m y
     choose a ha using fun s ↦ (hfin s).2 (ys s)
     have hcompat {s t : Finset ι} (hst : s ⊆ t) : TopCat.singularCohomologyMap
-        (baseMap (biUnion_subset_biUnion_left (Finset.coe_subset.2 hst))) p (a t) = a s := by
+        (coverBaseMap (biUnion_subset_biUnion_left (Finset.coe_subset.2 hst))) p (a t) = a s := by
       refine (hfin s).1 ?_
       rw [TopCat.pullbackCupRestrict_naturality q Z M _ h u (a t), ha, ha]
       exact hpair hst y
-    obtain ⟨x, hx, -⟩ := existsUnique_base M hVo hV p a hcompat
+    obtain ⟨x, hx, -⟩ := existsUnique_coverBase M hVo hV p a hcompat
     refine ⟨x, ?_⟩
-    obtain ⟨_, _, huniq⟩ := existsUnique_pair M q Z hVo hV m ys (fun hst ↦ hpair hst y)
+    obtain ⟨_, _, huniq⟩ := existsUnique_coverPair M q Z hVo hV m ys (fun hst ↦ hpair hst y)
     exact (huniq (Φ x) fun s ↦ by rw [← hnat, hx, ha]).trans (huniq y fun _ ↦ rfl).symm
 
 end Cover

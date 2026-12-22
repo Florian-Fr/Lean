@@ -189,6 +189,7 @@ triangle identity. Summing over a disk mesh then contradicts the one full turn a
 | Switching a largest odd-triangle packing to obtain a matching bound | `Birch.EdgeLabel.exists_switch_no_matching` | [`Birch/MatchingCompletion.lean`](BeyondPrimePowers/Birch/MatchingCompletion.lean) |
 | Component labels from a matching bound via Tutte's theorem | `Birch.EdgeLabel.exists_componentLabels` | [`Birch/ComponentLabels.lean`](BeyondPrimePowers/Birch/ComponentLabels.lean) |
 | Lift and component data at a point without a surrounding packing | `Birch.Drawing.exists_viewpoint_labels` | [`Birch/WindingMatching.lean`](BeyondPrimePowers/Birch/WindingMatching.lean) |
+| Birch (1959), a partition of 3n labeled planar points into n triples whose convex hulls meet | `planar_triples` | [`Birch/PlanarTriples.lean`](BeyondPrimePowers/Birch/PlanarTriples.lean) |
 
 ## Dependencies
 
@@ -260,6 +261,7 @@ BeyondPrimePowers.lean                   package imports
 Audit.lean                               statements and axiom checks
 KernelReplay.lean                        kernel replay driver for one module
 scripts/verify.sh                        verification of this package
+BeyondPrimePowers/Birch/PlanarTriples.lean      Birch partitions of arbitrary planar point lists
 ```
 
 ## License and authorship

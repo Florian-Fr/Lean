@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: A short proof of Kneser's conjecture in Lean
+  description: A concise geometric proof of Kneser's conjecture using Gale's hemisphere theorem and the
+    Borsuk–Ulam theorem. Kneser chromatic lower bound and the strengthened box-complex coindex form in
+    TopComb.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: A short proof of Kneser's conjecture
+  authors:
+  - Imre Bárány
+  id: doi:10.1016/0097-3165(78)90023-7
+  type: article
+  year: 1978
+  venue: Journal of Combinatorial Theory, Series A 25(3), 325–326
+  url: https://doi.org/10.1016/0097-3165(78)90023-7
+  location: Kneser chromatic lower bound and the strengthened box-complex coindex form in TopComb.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: Kneser chromatic lower bound and the strengthened box-complex coindex form in TopComb.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.Lovasz.le_chromaticNumber_kneserGraph
+    file: ../../lib/TopComb/Index/SchrijverBoxComplex.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.BoxComplex.coindexGE_kneserGraph_gale
+    file: ../../lib/TopComb/Index/SchrijverBoxComplex.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.Lovasz.coindexGE_boxComplex_kneserGraph
+    file: ../../lib/TopComb/Index/SchrijverBoxComplex.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopBounds.BoxComplex.chromaticNumber_kneser
+    file: ../../catalogue/TopBounds/BoxComplex.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: Bárány partitions the n-subsets of a (2n + k)-set into k + 1 classes. In Lean the subset
+    size is positive and the excess d is his k. The lower bound d + 2 gives the stated disjoint pair.
+    The exact chromatic number also uses an upper bound. Bárány's argument becomes a box-complex/coindex
+    argument in the library; this is a modern strengthening, not a printed indexed-complex assertion.
+    The hemisphere lemma itself is supplied by vendored PaperLib; the box-complex and chromatic arguments
+    are separate library statements. Bárány covers the sphere S^{n−2k} by open sets indexed by the colors,
+    using Gale's lemma, and applies the Lyusternik–Shnirelman form of the Borsuk–Ulam theorem. In Lean
+    the construction is read as equivariant maps (S^{n−2k} → |B(KG(n, k))| and S^{n−2k+1} → B₀(KG(n, k))),
+    and the chromatic bound follows from the coindex. Both maps pass through the stable Kneser graph,
+    using the stable form of Gale's lemma (exists_cyclicallyStable_in_open_hemisphere, vendored PaperLib).
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem (p. 325)
+    lean: TopComb.Lovasz.le_chromaticNumber_kneserGraph
+    module: ../../lib/TopComb/Index/SchrijverBoxComplex.lean
+    status: proved
+    note: For n=d+2k and k≥1, χ(KG(n,k))≥d+2, equivalent to the partition statement. The proof uses a
+      Gale-type hemisphere theorem and equivariant map.
+  - source: Theorem (p. 325), coindex strengthening
+    lean: TopComb.BoxComplex.coindexGE_kneserGraph_gale
+    module: ../../lib/TopComb/Index/SchrijverBoxComplex.lean
+    status: proved
+    note: A ℤ₂-map S^{n−2k+1} → B₀(KG(n, k)), n = d + 2k, through the stable Kneser graph; a modern strengthening,
+      the paper uses a sphere cover.
+  - source: Proof (p. 326), as a ℤ₂-map to the box complex
+    lean: TopComb.Lovasz.coindexGE_boxComplex_kneserGraph
+    module: ../../lib/TopComb/Index/SchrijverBoxComplex.lean
+    status: proved
+    note: For n = d + 2k and k ≥ 1, a ℤ₂-map S^{n−2k} → |B(KG(n, k))| (Matoušek's box complex), through
+      the stable Kneser graph; C. Schultz (arXiv:1003.5688, Remark 3.4) reads Bárány's covering as such
+      a map. A modern reading of the argument, not a statement of the paper.
+  - source: Theorem (p. 325), exact value
+    lean: TopBounds.BoxComplex.chromaticNumber_kneser
+    module: ../../catalogue/TopBounds/BoxComplex.lean
+    status: proved
+    note: Catalogue exact chromatic number formulation; equality using the upper bound.
+literature:
+  survey_row: 20
+  coverage: full
+  review_base: 1e3f4f1331994f6dc70da92a2ffcb40c754df6b3
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - colorings
+  source_evidence:
+  - https://www.renyi.hu/~barany/cikkek/1.pdf (author copy, unnumbered theorem, p. 325, and proof, p.
+    326)
+  formalization_credit: TopComb; the hemisphere result is reused from vendored PaperLib; the box-complex
+    proofs are in the collection
+  audit_files:
+  - catalogue/Audit.lean
+  - lib/Audit/SchrijverBoxComplex.lean

@@ -120,6 +120,7 @@ the author.
 | Signed-partition theorem behind Hobby–Rice | `TopComb.exists_signed_integral_partition` | [`HobbyRice/Cuts.lean`](../../lib/TopComb/HobbyRice/Cuts.lean) |
 | Theorem 3.5 with forward order preservation only | `TopComb.MotionPlanning.LiftedSystem.exists_equivariant_sphere_map` | [`MotionPlanning/Extension.lean`](../../lib/TopComb/MotionPlanning/Extension.lean) |
 | Proposition 2.1 for every finite measure, uniformly | `Zp.uniformContinuous_equiv_of_ne_top` | [`Topologies.lean`](NonlinearLL/Topologies.lean) |
+| Rutherfoord (arXiv:1212.5759, Theorem 2 and Corollary 4), smooth real phase, here with the bound `1 + 2πn` of Corollary 1.4, which implies the bound `5πn + 1` of Corollary 4 | `exists_monotone_phase_zero`, `exists_real_phase_w11_le` | [`RealPhase.lean`](NonlinearLL/RealPhase.lean) |
 
 The monotone-counter form of Hobby–Rice says: for any `n` real integrable functions there is a
 nondecreasing natural-valued function `g` on `[0,1]`, bounded by `n`, such that all integrals
@@ -177,6 +178,7 @@ NonlinearLL/Topologies.lean               Propositions 2.1–2.4 and the diagram
 Audit.lean                                statements and axiom checks
 scripts/verify.sh                         verification of this package
 verification.txt                          output of a run of scripts/verify.sh
+NonlinearLL/RealPhase.lean                      Monotone real lift and variation bound
 ```
 
 ## License and authorship

@@ -118,6 +118,11 @@ points of `M^K ∩ M_(K)`, and `Ȟᵏ(A⁺, ∞; 𝔽₂) ≠ 0` for closed sets
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.injOn_twistedSMul_fixedPointsDim
 
+#check TopComb.exists_isProperMap_isOpenCell_of_subset
+/-- info: 'TopComb.exists_isProperMap_isOpenCell_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.exists_isProperMap_isOpenCell_of_subset
+
 #check TopComb.nontrivial_cohomology_zmod_two_of_subset
 /-- info: 'TopComb.nontrivial_cohomology_zmod_two_of_subset' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

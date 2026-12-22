@@ -1,5 +1,8 @@
 module
 
+public import FanCovering.Haxell
+public import FanCovering.SeveralOrders
+public import FanCovering.SeveralOrdersSharp
 public import FanCovering.Defs
 public import FanCovering.Radon
 public import FanCovering.Main
@@ -22,3 +25,5 @@ public import FanCovering.ColorfulProduct
 public import FanCovering.ColorfulProductMasses
 public import FanCovering.OddLabeling
 public import FanCovering.LocalChromatic
+public import FanCovering.EvenDistribution
+public import FanCovering.PrescribedBipartition

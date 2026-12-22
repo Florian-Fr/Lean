@@ -6,7 +6,8 @@
 > [arXiv:1608.04279](https://arxiv.org/abs/1608.04279).
 
 This package formalizes Theorems 2.2, 2.4, 3.2, 4.3, 4.4 and 5.1, Remarks 2.3 and 2.5,
-Example 4.2 and the remarks after Theorems 3.2 and 5.1. Of the bounds cited in Theorem 2.1, it
+Example 4.2, the seven-gon example before Conjecture 4.1 and the remarks after Theorems 3.2
+and 5.1, including the square-pyramid remark. Of the bounds cited in Theorem 2.1, it
 proves the planar value `T(2,r,2) = 3r − 2`, two further bounds of (i) and Ziegler's bound (iii).
 Theorem 4.4 is stated with distinct traces, as described under "Differences from the paper". The
 remaining items are listed under "Not formalized".
@@ -31,6 +32,7 @@ machine-readable form.
 | Remark 2.5 | `remark_2_5`, `T_self` | [`LowerBounds.lean`](ReayThrackles/LowerBounds.lean) |
 | Theorem 3.2 | `theorem_3_2` | [`Colored.lean`](ReayThrackles/Colored.lean) |
 | Theorem 3.2, remark on `k = r` | `theorem_3_2_tight` | [`Colored.lean`](ReayThrackles/Colored.lean) |
+| Before Conjecture 4.1, the seven-gon example: `21` pairwise intersecting triangles on `7` vertices | `sevenGon_example`, `card_sevenGonTriangles`, `not_naiveConjecture` | [`SevenGon.lean`](ReayThrackles/SevenGon.lean) |
 | Example 4.2 | `example_4_2` | [`ProjectivePlane.lean`](ReayThrackles/ProjectivePlane.lean) |
 | Theorem 4.3 | `theorem_4_3` | [`Planar.lean`](ReayThrackles/Planar.lean) |
 | Theorem 4.4 | `theorem_4_4` | [`Incidence.lean`](ReayThrackles/Incidence.lean) |
@@ -38,15 +40,14 @@ machine-readable form.
 | Theorem 5.1 | `theorem_5_1` | [`Linear.lean`](ReayThrackles/Linear.lean) |
 | Theorem 5.1, tightness | `theorem_5_1_tight` | [`Linear.lean`](ReayThrackles/Linear.lean) |
 | Theorem 5.1, equality case | `theorem_5_1_eq` | [`Linear.lean`](ReayThrackles/Linear.lean) |
+| Theorem 5.1, square-pyramid remark: it fails for contractible intersections | `pyramid_remark`, `pyramidThrackle` | [`Pyramid.lean`](ReayThrackles/Pyramid.lean) |
 
 **Not formalized:** the bound `T(3,r,2) ≥ 3r` of Theorem 2.1(i) (Reay) and Theorem 2.1(ii)
 (Perles–Sigron), which are cited and used by no formalized result; Conjectures 3.1, 4.1 and 5.2,
-which are open (Conjecture 4.1 is stated as the definition `Conjecture_4_1`); the seven-gon
-example before Conjecture 4.1, a concrete configuration of 21 triangles that no result uses; the
-further tight examples for Conjecture 4.1, the spatial example after Theorem 4.4 and the linear
-2-thrackle with ten facets and nine vertices after Theorem 5.1, which are given only by figures,
-without coordinates; the square-pyramid remark after Theorem 5.1, which concerns a weaker
-definition of thrackle; and the closing argument of Section 5 that derives `dm ≤ 2.856n` from
+which are open (Conjecture 4.1 is stated as the definition `Conjecture_4_1`); the further tight
+examples for Conjecture 4.1, the spatial example after Theorem 4.4 and the linear 2-thrackle with
+ten facets and nine vertices after Theorem 5.1, which are given only by figures, without
+coordinates; and the closing argument of Section 5 that derives `dm ≤ 2.856n` from
 vertex links, which concerns continuous thrackles under additional assumptions on the map and
 uses the Fulek–Pach bound for plane thrackles.
 
@@ -60,6 +61,8 @@ uses the Fulek–Pach bound for plane thrackles.
 | Convex thrackle hypotheses | `planarHull`, `Conj41Hyp` | [`PlanarDefs.lean`](ReayThrackles/PlanarDefs.lean) |
 | Conjecture 4.1 | `Conjecture_4_1` | [`PlanarDefs.lean`](ReayThrackles/PlanarDefs.lean) |
 | Linear thrackle | `LinThrackle`, `facetRidges` | [`Thrackle/LinearBasic.lean`](ReayThrackles/Thrackle/LinearBasic.lean) |
+| Naive conjecture of Section 4, regular `7`-gon and its triangles with one edge | `NaiveConjecture`, `heptagonVertex`, `sevenGonTriangles`, `sevenGonHull` | [`SevenGon.lean`](ReayThrackles/SevenGon.lean) |
+| Thrackle with contractible intersections (remark after Theorem 5.1), the square pyramid | `WeakLinThrackle`, `pyramidPoint`, `pyramidFacets` | [`Pyramid.lean`](ReayThrackles/Pyramid.lean) |
 
 **Reay numbers.** A configuration is an indexed family `Fin n → Fin d → ℝ`; repeated points are
 allowed. A partition is a function `Fin n → Fin r`, so parts may be empty. `T d r k` is the
@@ -126,6 +129,18 @@ condition is not a hypothesis of this statement. This reading is confirmed by th
 remarks that every embedding of the boundary of a `d`-simplex attains the bound;
 `theorem_5_1_tight` gives this for the linear embedding on an affine basis of `ℝ^d`.
 
+**Seven-gon example.** The regular `7`-gon has the vertices `(cos(2πk/7), sin(2πk/7))`,
+`k = 0, …, 6` (`heptagonVertex`), and its edges are `{k, k + 1}` modulo `7`. The naive conjecture
+is read with distinct polygons, the convex hulls of subsets of an `n`-point set `V`
+(`NaiveConjecture`), since repeating one polygon would otherwise give a trivial counterexample.
+
+**Square-pyramid remark.** The weaker definition replaces condition (ii) of `LinThrackle`, an
+intersection of affine dimension `d − 2`, by a contractible intersection (`WeakLinThrackle`); as for
+Theorem 5.1, stability is not a condition. "All triangles of the pyramid" is read as its four
+triangular faces, the base being a square. The pyramid has the base `(0,0,0), (2,0,0), (2,2,0),
+(0,2,0)` and the apex `(1,1,1)`; "a ball of dimension at most two" is stated as a contractible
+intersection whose affine span has dimension at most two.
+
 ## Beyond the paper
 
 | Result | Lean | File |
@@ -185,6 +200,8 @@ ReayThrackles/Thrackle/Planar*.lean planar determinants, hulls and support-verte
 ReayThrackles/Planar.lean           planar convex thrackle bound
 ReayThrackles/Thrackle/Linear*.lean linear thrackles, ridge counting and facet separation
 ReayThrackles/Linear.lean           linear thrackle bound, tightness and equality case
+ReayThrackles/SevenGon.lean         seven-gon example, failure of the naive conjecture
+ReayThrackles/Pyramid.lean          square-pyramid remark after Theorem 5.1
 Audit.lean                          statements and axiom checks
 scripts/verify.sh                   verification of this package
 ```

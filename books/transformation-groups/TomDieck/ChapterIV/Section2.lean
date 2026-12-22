@@ -2,6 +2,8 @@ module
 
 public import TopComb.BurnsideRing.Functoriality
 public import TopComb.BurnsideRing.Induction
+public import TopComb.BurnsideRing.MultiplicativeInduction
+public import TopComb.BurnsideRing.QuotientNormal
 
 /-!
 # Chapter IV, Section 2: the Burnside ring (finite groups)
@@ -73,5 +75,27 @@ theorem proposition_IV_2_14 (H : Subgroup G) :
       (∀ (X : Type*) [MulAction H X] [Finite X], e (classOf X) = classOf (IndGSet H X)) ∧
       ∀ K x, mark K (e x) = indMark H K x :=
   ⟨ind H, fun X _ _ => ind_classOf H X, mark_ind H⟩
+
+/-- **IV(2.16) Proposition** for finite `G` (every subgroup `K` has finite index): the
+multiplicative induction `X ↦ Hom_K(G, X)` (I (4.10)) induces a map `m^G_K : A(K) → A(G)` which
+preserves products, with `φ_H(m x) = Π_{KgH} φ_{K ∩ gHg⁻¹}(x)` (the product over the `K`-orbits of
+`G/H`, `K ∩ gHg⁻¹` the stabilizer of `gH` in `K`). -/
+theorem proposition_IV_2_16 (K : Subgroup G) :
+    ∃ m : BurnsideRing K → BurnsideRing G,
+      (∀ (X : Type*) [MulAction K X] [Finite X], m (classOf X) = classOf (MulInd K X)) ∧
+      (∀ x y, m (x * y) = m x * m y) ∧ m 1 = 1 ∧
+      ∀ (H : Subgroup G) (x : BurnsideRing K),
+        mark H (m x) = ∏ᶠ ω : orbitRel.Quotient K (G ⧸ H), mark (stabilizer K ω.out) x := by
+  refine ⟨mulInd K, fun X _ _ => mulInd_classOf X, mulInd_mul, mulInd_one, fun H x => ?_⟩
+  let _ := Fintype.ofFinite (orbitRel.Quotient K (G ⧸ H))
+  rw [mark_mulInd, finprod_eq_prod_of_fintype]
+  rfl
+
+/-- **IV(2.18) Proposition** for finite `G`: for a normal subgroup `L`, `X ↦ X/L` induces an
+additive map `A(G) → A(G/L)`. -/
+theorem proposition_IV_2_18 (L : Subgroup G) [L.Normal] :
+    ∃ q : BurnsideRing G →+ BurnsideRing (G ⧸ L),
+      ∀ (X : Type*) [MulAction G X] [Finite X], q (classOf X) = classOf (OrbitsNormal L X) :=
+  ⟨quotientNormalHom L, fun X _ _ => quotientNormalHom_classOf X⟩
 
 end TomDieck

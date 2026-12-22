@@ -1,6 +1,6 @@
 module
 
-public import TopComb.GCW.Obstruction
+public import TopComb.GCW.ObstructionExtension
 
 /-!
 # Chapter II, Section 3: obstruction theory
@@ -21,7 +21,9 @@ book: a compact Lie group; for a discrete group `G₀ = 1`, so the `ℤ[G/G₀]`
 * (3.11), (3.12): the obstruction cochain of a `G`-map `h : Xₙ → Y`, in homological form with
   values in `Hₙ(Y)` (the book's `πₙ Y` for `(n − 1)`-connected `n`-simple `Y`, by the Hurewicz
   theorem), its cellular description, its vanishing when `h` extends over `Xₙ₊₁`, its naturality
-  in `Y`, and the cocycle property.
+  in `Y` and in the complex, and the cocycle property;
+* (3.11), the converse: for `n ≥ 2`, `(n − 1)`-connected `Y` and free `(n + 1)`-cells, `h` extends
+  over `Xₙ₊₁` if and only if `c^{n+1}(h) = 0`.
 
 The statements use the classical CW structure with the same skeleta
 (`TopComb.RelGCWComplex.toRelCWComplex`), through which the cellular homology of TauCeti applies.
@@ -137,6 +139,28 @@ theorem display_II_3_11_naturality {Y' : Type} [TopologicalSpace Y'] [MulAction 
       (SSet.homologyMap (TopCat.toSSet.map (TopCat.ofHom k)) (ModuleCat.of ℤ ℤ) n).hom ∘ₗ
         (K.obstructionCochain ℤ h).hom.toLinearMap :=
   K.obstructionCochain_comp ℤ h k hk
+
+/-- **Display II(3.11), naturality** (p. 116), in the complex: for a cellular `G`-map
+`f : (X', A') → (X, A)`, `c^{n+1}(h f) = c^{n+1}(h) ∘ f_♯`. -/
+theorem display_II_3_11_naturality_complex {X' : Type} [TopologicalSpace X'] [T2Space X']
+    [MulAction G X'] [ContinuousSMul G X'] {C' D' : Set X'} {K' : RelGCWComplex G C' D'}
+    {n : ℕ} (h : RelGCWComplex.SkeletonGMap K (Y := Y) n) (f : RelGCWComplex.CellularGMap K' K) :
+    K'.obstructionCochain ℤ (h.precomp f) =
+      (RelGCWComplex.cellularChainsMap ℤ f).f (n + 1) ≫ K.obstructionCochain ℤ h :=
+  RelGCWComplex.obstructionCochain_precomp ℤ h f
+
+/-- **Display II(3.11), exactness** (pp. 115–116), for `n ≥ 2` (here `n = m + 2`), an
+`(n − 1)`-connected `Y` and a complex whose `(n + 1)`-cells are free: a `G`-map `h : Xₙ → Y`
+extends to a `G`-map `Xₙ₊₁ → Y` if and only if its obstruction cochain vanishes. The direction
+"if" is the converse half proved on p. 116 (the attaching spheres composed with `h` are
+null-homotopic and `h` extends over the cells). -/
+theorem display_II_3_11_exact [ContinuousSMul G Y] {m : ℕ} {y₀ : Y}
+    (hY : ∀ k < m + 2, Subsingleton (HomotopyGroup (Fin k) Y y₀))
+    (hfree : ∀ j, K.isotropy (m + 3) j = ⊥) (h : RelGCWComplex.SkeletonGMap K (Y := Y) (m + 2)) :
+    K.obstructionCochain ℤ h = 0 ↔ ∃ h' : RelGCWComplex.SkeletonGMap K (Y := Y) (m + 3),
+      ∀ x : K.skeletonLT (m + 3),
+        h'.toFun ⟨x.1, K.skeletonLT_subset_succ (m + 3) x.2⟩ = h.toFun x :=
+  K.obstructionCochain_eq_zero_iff_exists_extend hY hfree h
 
 /-- **Lemma II(3.12)** (p. 116). The obstruction cochain is a cocycle of
 `C_G(X, A; Hₙ Y)`. -/

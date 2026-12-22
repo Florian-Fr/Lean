@@ -183,6 +183,9 @@ confirmed by the author.
 | Lemma 4.1 for every real inner product space | `intersectionProperty_of_innerProductSpace` | [`Intersection.lean`](NormedGH/Intersection.lean) |
 | Theorem 6.1 without the hypothesis `d_H(X, V) < ∞` | `theorem_6_1_general` | [`Strong.lean`](NormedGH/Strong.lean) |
 | Corollary 6.2 without the hypothesis `d_H(X, V) < ∞` | `corollary_6_2_general` | [`Corollary.lean`](NormedGH/Corollary.lean) |
+| Mikhailov–Tuzhilin (arXiv:2411.13539), bounded holes criterion and Hilbert space example | `mikhailov_tuzhilin_theorem_3_1`, `mikhailov_tuzhilin_example_3_1`, `shift_range_unbounded_holes` | [`Holes.lean`](NormedGH/Holes.lean) |
+| Ivanov–Mikhailov–Tuzhilin ([Theorem 9.2 and Corollary 9.3](https://arxiv.org/abs/2412.18888)). The extended Gromov–Hausdorff distance from a subset of the line to the line equals its ambient Hausdorff distance. For nonempty closed subsets at finite distance, the closed neighborhoods form a geodesic. Both are obtained here as consequences of Theorem 1.1 (`theorem_1_1_general`), not by the tree argument of arXiv:2412.18888. | `ivanov_mikhailov_tuzhilin_9_2`, `ivanov_mikhailov_tuzhilin_9_3` | [`Line.lean`](NormedGH/Line.lean) |
+| Ivanov–Mikhailov–Tuzhilin ([Theorem 9.5 and Corollary 9.6](https://arxiv.org/abs/2412.18888)). The distance from the integer lattice to the ambient sup-norm space of positive dimension is `1/2`, and the closed neighborhoods form a geodesic. Both are obtained here as consequences of Theorem 1.1 (`theorem_1_1_general`). | `ivanov_mikhailov_tuzhilin_9_5`, `integerLattice_dist`, `ivanov_mikhailov_tuzhilin_9_6` | [`Lattice.lean`](NormedGH/Lattice.lean) |
 
 ## Dependencies
 
@@ -244,6 +247,9 @@ NormedGH/Strong.lean        good covers of OnePoint V; Theorems 6.1, 1.1
 NormedGH/Corollary.lean     cylindrical norms; Corollary 6.2
 Audit.lean                  statements and axiom checks
 scripts/verify.sh           verification of this package
+NormedGH/Holes.lean                             Hole radii and the Hilbert shift
+NormedGH/Line.lean                              Geodesics to the real line
+NormedGH/Lattice.lean                           Integer lattices with the sup norm
 ```
 
 ## License and authorship

@@ -296,18 +296,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include I
 
-/-- **Top classes mod `2` of closed sets containing `G(M^K)`** (Bredon, *Introduction to Compact
-Transformation Groups*, the remark after Proposition IV.3.9 (p. 185), over `𝔽₂`): for a compact
-Lie group `G` acting locally smoothly on a locally compact, Hausdorff, second countable space
-`M`, a subgroup `K`, a closed set `A` containing `G(M^K)` (the points of type at most `G/K`), and
-a set `U ⊆ M_(K)` open in `A` with a point `x₀` at which `U` is locally Euclidean of dimension
-`k`, `Ȟᵏ(A⁺, ∞; 𝔽₂) ≠ 0`. -/
-theorem nontrivial_cohomology_zmod_two_of_subset (hM : IsLocallySmooth G M) (K : Subgroup G)
+/-- **Cells of `A` through a twisted product** (Bredon, *Introduction to Compact Transformation
+Groups*, the proof of Proposition IV.3.9, p. 184): for a compact Lie group `G` acting locally
+smoothly on a locally compact, Hausdorff, second countable space `M`, a subgroup `K`, a closed set
+`A` containing `G(M^K)`, a set `U ⊆ M_(K)` open in `A` with a point `x₀` at which `U` is locally
+Euclidean of dimension `k`, and a set `S` open in `A` containing `x₀`, there are a Hausdorff,
+second countable space `W`, locally Euclidean of dimension `k`, a proper map `ψ : W → A` and an
+open `k`-cell `V` of `W` on which `ψ` is an open embedding, with `ψ⁻¹(ψ(V)) = V`, such that
+`ψ(V) ⊆ S` is an open `k`-cell of `A`. The space `W` is `G ×_N F` for the normalizer `N` of `K`
+and a piece `F` of `M^K`. -/
+theorem exists_isProperMap_isOpenCell_of_subset (hM : IsLocallySmooth G M) (K : Subgroup G)
     {A : Set M} (hA : IsClosed A) (hKA : pointsOfTypeLE G K ⊆ A) {U : Set M}
     (hU : IsOpen (Subtype.val ⁻¹' U : Set A)) (hUK : U ⊆ pointsOfType G K) {k : ℕ} {x₀ : M}
-    (hx₀ : x₀ ∈ U) (hk : IsLocallyEuclideanAt (⟨x₀, hx₀⟩ : U) k) :
-    Nontrivial (Cech.cohomology PUnit.{1} (OnePoint A) {OnePoint.infty}
-      (Smith.fieldCoeff.{0, u} (ZMod 2)) k) := by
+    (hx₀ : x₀ ∈ U) (hk : IsLocallyEuclideanAt (⟨x₀, hx₀⟩ : U) k) {S : Set M}
+    (hS : IsOpen (Subtype.val ⁻¹' S : Set A)) (hx₀S : x₀ ∈ S) :
+    ∃ (W : Type u) (_ : TopologicalSpace W) (_ : T2Space W) (_ : SecondCountableTopology W)
+      (ψ : W → A) (V : Set W), Cech.IsLocallyEuclidean k W ∧ IsProperMap ψ ∧
+      Cech.IsOpenCell k V ∧ IsOpenEmbedding (V.domRestrict ψ) ∧ ψ ⁻¹' (ψ '' V) = V ∧
+      Cech.IsOpenCell k (ψ '' V) ∧ ψ '' V ⊆ Subtype.val ⁻¹' S := by
   have hG := isFiniteDimRealLieGroup_of_lieGroup I G
   have := hG.isTopologicalGroup
   have : T2Space G := hG.1
@@ -396,21 +402,22 @@ theorem nontrivial_cohomology_zmod_two_of_subset (hM : IsLocallySmooth G M) (K :
     have := hdisj a⁻¹ (a • x₀) hx₁f (by rw [inv_smul_smul]; exact hUK hx₀)
     rwa [inv_smul_smul] at this
   -- an open `k`-cell `P` of `A` around `x₀` inside `ψ(W)`
-  let O : Set A := Subtype.val ⁻¹' U ∩ Subtype.val ⁻¹' Bᶜ
-  have hO : IsOpen O := hU.inter (hB.isOpen_compl.preimage continuous_subtype_val)
+  let O : Set A := (Subtype.val ⁻¹' U ∩ Subtype.val ⁻¹' Bᶜ) ∩ Subtype.val ⁻¹' S
+  have hO : IsOpen O := (hU.inter (hB.isOpen_compl.preimage continuous_subtype_val)).inter hS
   have hιU : IsOpenEmbedding (inclusion hUA) := by
     refine ⟨IsEmbedding.inclusion hUA, ?_⟩
     rw [range_inclusion]
     exact hU
   obtain ⟨φ, hφ, hx₀φ, hφO⟩ := hk.exists_subset
-    ((hO.preimage hιU.continuous).mem_nhds (show inclusion hUA ⟨x₀, hx₀⟩ ∈ O from ⟨hx₀, hx₀B⟩))
+    ((hO.preimage hιU.continuous).mem_nhds
+      (show inclusion hUA ⟨x₀, hx₀⟩ ∈ O from ⟨⟨hx₀, hx₀B⟩, hx₀S⟩))
   have hΦ : IsOpenEmbedding (inclusion hUA ∘ φ) := hιU.comp hφ
   set P := range (inclusion hUA ∘ φ) with hPdef
   have hPO : P ⊆ O := by
     rintro _ ⟨v, rfl⟩
     exact hφO ⟨v, rfl⟩
   have hPψ : P ⊆ range ψ := fun p hp => by
-    obtain ⟨w, hw⟩ := hcover p (hPO hp).1 (hPO hp).2
+    obtain ⟨w, hw⟩ := hcover p (hPO hp).1.1 (hPO hp).1.2
     exact ⟨w, Subtype.ext hw⟩
   have hx₀P : (⟨x₀, hUA hx₀⟩ : A) ∈ P := by
     obtain ⟨v, hv⟩ := hx₀φ
@@ -421,8 +428,8 @@ theorem nontrivial_cohomology_zmod_two_of_subset (hM : IsLocallySmooth G M) (K :
     refine isHomeomorph_iff_continuous_isClosedMap_bijective.2
       ⟨hψc.restrictPreimage, (hψ.restrictPreimage P).isClosedMap, fun v v' hvv => ?_,
         fun p => ?_⟩
-    · exact Subtype.ext (injOn_twistedSMul_fixedPointsDim hK f (hUK (hPO v.2).1)
-        (hUK (hPO v'.2).1) (congrArg (fun q : P => ((q : A) : M)) hvv))
+    · exact Subtype.ext (injOn_twistedSMul_fixedPointsDim hK f (hUK (hPO v.2).1.1)
+        (hUK (hPO v'.2).1.1) (congrArg (fun q : P => ((q : A) : M)) hvv))
     · obtain ⟨w, hw⟩ := hPψ p.2
       exact ⟨⟨w, show ψ w ∈ P from hw ▸ p.2⟩, Subtype.ext hw⟩
   have hV : Cech.IsOpenCell k V :=
@@ -439,8 +446,27 @@ theorem nontrivial_cohomology_zmod_two_of_subset (hM : IsLocallySmooth G M) (K :
   have hpre : ψ ⁻¹' (ψ '' V) = V := by
     rw [hVdef, image_preimage_eq_of_subset hPψ]
   rw [hkfb] at hW
-  exact Cech.nontrivial_cohomology_zmod_two_of_isProperMap k (Cech.isLocallyEuclidean_iff.2 hW)
-    hψ hV hψV hpre
+  have hψP : ψ '' V = P := by rw [hVdef, image_preimage_eq_of_subset hPψ]
+  exact ⟨_, _, inferInstance, inferInstance, ψ, V, Cech.isLocallyEuclidean_iff.2 hW, hψ, hV, hψV,
+    hpre, hψP ▸ Cech.isOpenCell_range hΦ, hψP ▸ fun p hp => (hPO hp).2⟩
+
+/-- **Top classes mod `2` of closed sets containing `G(M^K)`** (Bredon, *Introduction to Compact
+Transformation Groups*, the remark after Proposition IV.3.9 (p. 185), over `𝔽₂`): for a compact
+Lie group `G` acting locally smoothly on a locally compact, Hausdorff, second countable space
+`M`, a subgroup `K`, a closed set `A` containing `G(M^K)` (the points of type at most `G/K`), and
+a set `U ⊆ M_(K)` open in `A` with a point `x₀` at which `U` is locally Euclidean of dimension
+`k`, `Ȟᵏ(A⁺, ∞; 𝔽₂) ≠ 0`. -/
+theorem nontrivial_cohomology_zmod_two_of_subset (hM : IsLocallySmooth G M) (K : Subgroup G)
+    {A : Set M} (hA : IsClosed A) (hKA : pointsOfTypeLE G K ⊆ A) {U : Set M}
+    (hU : IsOpen (Subtype.val ⁻¹' U : Set A)) (hUK : U ⊆ pointsOfType G K) {k : ℕ} {x₀ : M}
+    (hx₀ : x₀ ∈ U) (hk : IsLocallyEuclideanAt (⟨x₀, hx₀⟩ : U) k) :
+    Nontrivial (Cech.cohomology PUnit.{1} (OnePoint A) {OnePoint.infty}
+      (Smith.fieldCoeff.{0, u} (ZMod 2)) k) := by
+  have : LocallyCompactSpace A := hA.isClosedEmbedding_subtypeVal.locallyCompactSpace
+  obtain ⟨W, _, _, _, ψ, V, hW, hψ, hV, hψV, hpre, -, -⟩ :=
+    exists_isProperMap_isOpenCell_of_subset I hM K hA hKA hU hUK hx₀ hk (S := univ)
+      (by rw [preimage_univ]; exact isOpen_univ) (mem_univ x₀)
+  exact Cech.nontrivial_cohomology_zmod_two_of_isProperMap k hW hψ hV hψV hpre
 
 /-- **Proposition IV.3.9** (Bredon, *Introduction to Compact Transformation Groups*, p. 184): for a
 compact Lie group `G` acting locally smoothly on a locally compact, Hausdorff, second countable

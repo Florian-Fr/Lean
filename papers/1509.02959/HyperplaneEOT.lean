@@ -12,6 +12,7 @@ public import HyperplaneEOT.BoundaryCells
 public import HyperplaneEOT.BoundarySigns
 public import HyperplaneEOT.Boundary
 public import HyperplaneEOT.Obstruction
+public import HyperplaneEOT.ObstructionTheory
 public import HyperplaneEOT.StrataStatements
 public import HyperplaneEOT.GrayCodes
 public import HyperplaneEOT.Reference

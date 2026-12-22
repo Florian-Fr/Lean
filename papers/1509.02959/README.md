@@ -8,7 +8,8 @@ This package formalizes the main results of the paper on the Grünbaum–Hadwige
 the count of equipartitions of intervals on a moment curve by equiparting matrices
 (Theorem 1.3), the criterion of an odd number of equiparting matrices (Theorem 1.4), the values
 of `Δ(j, 2)` (Theorem 1.5) and of `Δ(2, 3)`, `Δ(4, 3)` (Theorem 1.6), Corollary 1.7, the product
-and join schemes of Section 2 with the obstruction cocycle of Section 2.6, the stratifications of
+and join schemes of Section 2 with the obstruction cocycle and the relative equivariant
+obstruction theory of Section 2.6, the stratifications of
 Section 3 with the regular `W_k`-CW model of the join (Proposition 3.7 and Theorem 3.11) and the
 boundary formulas of Example 3.12, and the Gray-code counts of Section 4, Table 1 included, by
 kernel computation. The results not formalized are listed under "Not formalized",
@@ -37,6 +38,14 @@ axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace
 | Section 2.6, the obstruction cocycle `𝔬(g)` with twisted coefficients | `section_2_6_twisted`, `section_2_6_coefficients`, `section_2_6_coefficients_two` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
 | Section 2.6, `𝔬(g)(e_θ)` as the sum of the local degrees | `section_2_6_value`, `section_2_6_zeros`, `section_2_6_odd`, `section_2_6_extends` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
 | Section 2.6 and Section 4, the coboundary argument | `section_2_6_coboundary_even`, `section_2_6_not_coboundary`, `section_2_6_obstruction_not_coboundary` | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean) |
+| Section 2.6, the relative `W_k`-CW complex `(X_{d,k}, X^{>1}_{d,k})`, free off `X^{>1}_{d,k}`, of dimension `N₁` | `section_2_6_relative_complex` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, `S(W_k ⊕ U_k^{⊕j})` is `(N₂ − 1)`-connected and `N₂`-simple (`N₂ ≥ 2`) | `section_2_6_connected`, `section_2_6_simple` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, the map exists for `N₁ ≤ N₂` | `section_2_6_exists_of_le`, `section_2_6_exists_of_le_joinMap`, `section_2_6_exists_of_le_masses` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, `h` extends to the `N₂`-skeleton | `section_2_6_extends_skeleton` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, `𝔬(g)` is a cocycle, `𝔬(g)(e) = [g ∘ f\|∂θ]` | `section_2_6_cocycle`, `section_2_6_obstruction_cell` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, `g` extends to the `(N₂ + 1)`-skeleton iff `𝔬(g) = 0` | `section_2_6_extends_iff` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, two extensions are homotopic on the `(N₂ − 1)`-skeleton, `[𝔬(g)] = [𝔬(g′)]` | `section_2_6_homotopic_skeleton`, `section_2_6_class_independent` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| Section 2.6, `[𝔬(g)] = 0` if `g` restricted to the `(N₂ − 1)`-skeleton extends; no map if `[𝔬(g)] ≠ 0` | `section_2_6_class_zero_of_extends`, `section_2_6_no_map` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
 | Definition 3.1 | `definition_3_1` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Example 3.2 | `example_3_2` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
 | Definition 3.3 | `definition_3_3` | [`StrataStatements.lean`](HyperplaneEOT/StrataStatements.lean) |
@@ -73,17 +82,18 @@ axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace
 | Remark 4.10 (Table 1), `k = 3` | `remark_4_10` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
 | Remark 4.10 (Table 1), `k = 4` | `remark_4_10_four` | [`GrayCodes.lean`](HyperplaneEOT/GrayCodes.lean) |
 
-**Not formalized:** the statements of Section 2.6 that rest on relative equivariant obstruction
-theory (tom Dieck, *Transformation groups*, II.3, cited): the existence of the map for `N₁ ≤ N₂`,
-the cocycle property of `𝔬(g)`, that `g` extends over the `(N₂ + 1)`-skeleton iff `𝔬(g) = 0` (the
-formalized half: no zeros on `θ` gives `𝔬(g)(e_θ) = 0`), the class `[𝔬(g)]` and its independence of
-the extension, and the `N₂`-simplicity of the sphere; the identification of the oriented boundary
-of Example 3.12 with the boundary of the cellular chain complex of the CW complex (degrees of
-attaching maps), which needs cellular homology; and the evaluation of `𝔬(g)(e_θ)` for the masses
-of Section 4, which the proofs of Theorems 1.4–1.6 replace by a degree argument (see "Differences
-from the paper"). The results cited in the introduction (the bounds of Avis, Ramos and
-Mani-Levitska–Vrećica–Živaljević, and the reduction `Δ(j, k) ≤ Δ(2j, k − 1)` of Hadwiger and
-Ramos) are used through the library and not restated.
+**Not formalized:** in Section 2.6, the converse half of "`[𝔬(g)] = 0` iff the restriction of
+`g` to the `(N₂ − 1)`-skeleton extends to the `(N₂ + 1)`-skeleton" (it needs the realization of a
+cochain as a difference cochain), the `N₂`-simplicity for `N₂ = 1` (`k = 1`, `j = 2`: the
+fundamental group of the circle is abelian), and the identification of the obstruction cocycle
+`𝔬(g)`, with values in `H_{N₂}(S(W_k ⊕ U_k^{⊕j}); ℤ)`, with the integer cochain `obstr` given by
+degrees (the degree of `ν ∘ α` on `∂θ` and the sum of the local degrees); the identification of
+the oriented boundary of Example 3.12 with the boundary of the cellular chain complex of the CW
+complex (degrees of attaching maps), which needs cellular homology; and the evaluation of
+`𝔬(g)(e_θ)` for the masses of Section 4, which the proofs of Theorems 1.4–1.6 replace by a degree
+argument (see "Differences from the paper"). The results cited in the introduction (the bounds of
+Avis, Ramos and Mani-Levitska–Vrećica–Živaljević, and the reduction `Δ(j, k) ≤ Δ(2j, k − 1)` of
+Hadwiger and Ramos) are used through the library and not restated.
 
 ## Definitions
 
@@ -125,6 +135,12 @@ Ramos) are used through the library and not restated.
 | equivariant cochains with twisted coefficients, the coboundary `δ` | `TopComb.CW.ConeChains.IsTwisted`, `cobdry` | [`ConeChains.lean`](../../lib/TopComb/CW/ConeChains.lean) |
 | the obstruction cocycle `𝔬(g)` of the join map of `F` | `Strata.obstr F bV` (`TopComb.CW.ConeChains.obsCochain`, `obsVal`) | [`Obstruction.lean`](HyperplaneEOT/Obstruction.lean), [`ConeObstruction.lean`](../../lib/TopComb/CW/ConeObstruction.lean) |
 | the cell `θ` of Example 3.12 | `Strata.ex312Theta d ℓ` | [`StrataExamples.lean`](HyperplaneEOT/StrataExamples.lean) |
+| `N₁ = (d + 1) k − 1`, `N₂ = (2^k − 1) j + k − 2` | `Strata.dimX d k`, `Strata.dimSV j k` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| the relative `W_k`-CW complex `X = (X_{d,k}, X^{>1}_{d,k})`, its `n`-skeleton `X^{(n)}` | `Strata.joinRelGCW d k`, `(joinRelGCW d k).skeletonLT (n + 1)` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| `S(W_k ⊕ U_k^{⊕j})` with the action `y ↦ g·y/\|g·y\|` | `Strata.SV j k` | [`ObstructionTheory.lean`](HyperplaneEOT/ObstructionTheory.lean) |
+| a relative `G`-CW complex, a `W_k`-map on the `n`-skeleton | `TopComb.RelGCWComplex`, `RelGCWComplex.SkeletonGMap` | [`Basic.lean`](../../lib/TopComb/GCW/Basic.lean), [`Obstruction.lean`](../../lib/TopComb/GCW/Obstruction.lean) |
+| the equivariant cellular chains, the obstruction cocycle `𝔬(g)` in `H_{N₂}(S(V); ℤ)` | `RelGCWComplex.cellularChains`, `RelGCWComplex.obstructionCochain` | [`CellularChains.lean`](../../lib/TopComb/GCW/CellularChains.lean), [`Obstruction.lean`](../../lib/TopComb/GCW/Obstruction.lean) |
+| the difference cochain `d(g, g′)` | `RelGCWComplex.differenceCochain` | [`ObstructionDifference.lean`](../../lib/TopComb/GCW/ObstructionDifference.lean) |
 | the set `θ` of Lemma 3.13 | `TopComb.Hyperoctahedral.thetaK ℓ` | [`Reference.lean`](../../lib/TopComb/Index/Hyperoctahedral/Reference.lean) |
 | the linear action of `W_k` on `W_k ⊕ U_k^{⊕j}` | `TopComb.Hyperoctahedral.jtActSub` | [`TargetSigns.lean`](../../lib/TopComb/Index/Hyperoctahedral/TargetSigns.lean) |
 
@@ -297,6 +313,25 @@ the identification of the degree on `∂θ` with the degree on the cell is not f
 coefficients twisted by a sign character, and the oddness of `𝔬(g)(e_θ)` under the hypotheses of
 Section 2.6: finitely many zeros of `ψ` on `θ`, of local degree `±1` and odd in number.
 
+**Section 2.6, relative equivariant obstruction theory.** `W_k` is a discrete group, and the
+relative `W_k`-CW complex `X = (X_{d,k}, X^{>1}_{d,k})` is the `W_k`-complex of `joinCW d k`
+(tom Dieck II(1.15)) relative to its subcomplex `X^{>1}_{d,k}`, with skeleta
+`X^{>1}_{d,k} ∪ X^{(n)}`; the `n`-skeleton `X^{(n)}` is `skeletonLT (n + 1)`. `N₁` and `N₂` are
+natural numbers, with `j, k ≥ 1`. `S(W_k ⊕ U_k^{⊕j})` is the unit sphere of `V` for the norm of
+`ℝ^k × (ℝ^{(ℤ/2)^k})^j`, and `W_k` acts on it by `y ↦ g·y/|g·y|`. The obstruction cocycle is
+tom Dieck's homological cochain `𝔬(g) = g_* ∘ ∂` with values in `H_{N₂}(S(V); ℤ)` (the library's
+form of II.3), which the Hurewicz theorem identifies with `π_{N₂}(S(V))` for `N₂ ≥ 2`;
+equivariant cochains are morphisms of `ℤ[W_k]`-modules `C_{N₂+1}(X) → H_{N₂}(S(V); ℤ)`. "The
+class `[𝔬(g)]`" is stated through cohomologous cochains: `[𝔬(g)] = [𝔬(g′)]` reads
+`𝔬(g) − 𝔬(g′) = δ c` and `[𝔬(g)] = 0` reads `𝔬(g) = δ c` for an equivariant cochain `c`. "`g`
+extends iff `𝔬(g) = 0`" assumes `N₂ ≥ 2`. "`N₂`-simple" is stated through the reasons the paper
+gives: the sphere is path connected for `N₂ ≥ 1` and its fundamental group is trivial for
+`N₂ ≥ 2`. "Any two extensions `g`, `g′` of `h`" are `W_k`-maps on `X^{(N₂)}` that agree on
+`X^{>1}_{d,k}`, and they are `W_k`-homotopic on `X^{(N₂−1)}` relative to `X^{>1}_{d,k}`. For
+`N₁ ≤ N₂` every `W_k`-map `X^{>1}_{d,k} → S(V)` extends to `X_{d,k}`; for masses, not all zero,
+the restriction of the map is `ν ∘ ψ_M` itself. In `section_2_6_no_map` a restriction
+"`W_k`-homotopic to" that of `g` means a `W_k`-homotopy over `[0, 1] × X^{>1}_{d,k}`.
+
 **Lemma 3.13.** The hyperplanes are numbered from `0` and there are `k + 1` of them, and `ℓ < d`.
 A hyperplane is given by its unit normal vector `x_r ∈ S^d` in the paper's coordinates, and
 `binSph` changes it to the library's encoding of affine hyperplanes. `lemma_3_13` characterizes
@@ -361,6 +396,13 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * the oriented cellular chains of complexes of cones, their boundary, the action of a group, twisted
   cochains and the obstruction cochain of a map, in `TopComb/CW/ConeChains.lean` and
   `ConeObstruction.lean`, with the audit [`Audit/ConeChains.lean`](../../lib/Audit/ConeChains.lean).
+* relative `W_k`-CW complexes and tom Dieck's equivariant obstruction theory for discrete groups
+  (II.1, II.3): the relative complex of a subcomplex and of a cellular action, extension over
+  free cells, the obstruction cocycle and its extension criterion, difference cochains and the
+  obstruction class, in `TopComb/GCW/RelSubcomplex.lean`, `FreeExtension.lean`,
+  `Obstruction.lean`, `ObstructionExtension.lean` and `ObstructionDifference.lean`, with the
+  audits [`Audit/GCW.lean`](../../lib/Audit/GCW.lean) and
+  [`Audit/GCWObstructionClass.lean`](../../lib/Audit/GCWObstructionClass.lean).
 
 ## Building and checking
 
@@ -374,8 +416,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also builds, audits and replays the
 library modules on Gray codes, equipartitions of intervals, the degree argument for `W_k`-maps,
-the reference maps, and the CW complexes, chains and obstruction cochains of cones listed under
-"Dependencies".
+the reference maps, the CW complexes, chains and obstruction cochains of cones, and the
+equivariant obstruction theory listed under "Dependencies".
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -394,6 +436,7 @@ HyperplaneEOT/BoundaryCells.lean      the facets of the cell θ of Example 3.12
 HyperplaneEOT/BoundarySigns.lean      the action of W_k on the walls of θ, determinants
 HyperplaneEOT/Boundary.lean           the boundary formulas (3.5)–(3.7) of Example 3.12
 HyperplaneEOT/Obstruction.lean        the obstruction cocycle of Section 2.6
+HyperplaneEOT/ObstructionTheory.lean  relative equivariant obstruction theory of Section 2.6
 HyperplaneEOT/Reference.lean          Lemma 3.13 and Remark 4.3
 HyperplaneEOT/Theorem13.lean          Theorem 1.3 and Lemmas 4.1, 4.2
 HyperplaneEOT/Theorem14.lean          Theorems 1.4, 1.6 and Corollary 1.7

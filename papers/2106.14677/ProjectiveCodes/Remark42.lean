@@ -162,4 +162,64 @@ theorem remark_4_2_hexacosichoron_circles : caraNum 3 59 ≤ π - π / 29 := by
   have h := remark_4_2_odd_sphere 14 (d := 2) (by norm_num)
   convert h using 1; norm_num; ring
 
+/-! ### The comparison of the two bounds -/
+
+/-- Remark 4.2 of arXiv:2106.14677, the earlier bound: for `e ≥ 1` and every `k` with
+`m ≤ 2ke + 2e − 1`, the bound of arXiv:1907.06276 and the monotonicity of `c_m` give
+`c_m(S^{2e−1}) ≤ 2πk/(2k+1)`. -/
+theorem remark_4_2_abf_bound {e m : ℕ} (he : 1 ≤ e) (k : ℕ) (hk : m ≤ 2 * k * e + 2 * e - 1) :
+    caraNum (2 * e - 1) m ≤ 2 * π * k / (2 * k + 1) :=
+  (monotone_nat_of_le_succ (caraNum_le_caraNum_succ (2 * e - 1)) hk).trans
+    (remark_4_2_odd_sphere k he)
+
+/-- Remark 4.2 of arXiv:2106.14677, what the earlier bound gives: for every `k` admissible in
+`remark_4_2_abf_bound`, the resulting lower bound `π − 2πk/(2k+1)` for `π − c_m(S^{2e−1})` is at
+most `2eπ/(m + 1)`, that is, of order `1/m`; for `d = 2e` and `m = n^{d−2}` this is the
+`Ω(1/n^{d−2})` of the remark. -/
+theorem remark_4_2_abf_margin {e m : ℕ} (he : 1 ≤ e) (k : ℕ) (hk : m ≤ 2 * k * e + 2 * e - 1) :
+    π - 2 * π * k / (2 * k + 1) ≤ 2 * e * π / (m + 1) := by
+  have hk' : (m : ℝ) + 1 ≤ 2 * e * (2 * k + 1) := by
+    have : m + 1 ≤ 2 * e * (2 * k + 1) := by
+      have : m + 1 ≤ 2 * k * e + 2 * e := by omega
+      nlinarith
+    exact_mod_cast this
+  have h1 : (0 : ℝ) < 2 * k + 1 := by positivity
+  have h2 : (0 : ℝ) < m + 1 := by positivity
+  have hpi : π - 2 * π * k / (2 * k + 1) = π / (2 * k + 1) := by
+    field_simp
+    ring
+  rw [hpi, div_le_div_iff₀ h1 h2]
+  nlinarith [Real.pi_pos]
+
+/-- Remark 4.2 of arXiv:2106.14677, "substantially improves": for even `d = 2e ≥ 6` and
+`n ≥ 4e`, the lower bound `π − c_{n^{d−2}}(S^{d−1}) ≥ 1/(dn²)` from the codes `S_r` and
+Corollary 4.1 is strictly larger than every lower bound `π − 2πk/(2k+1)` that the earlier bound of
+arXiv:1907.06276 gives for `c_{n^{d−2}}(S^{d−1})`. -/
+theorem remark_4_2_improves {e n : ℕ} (he : 3 ≤ e) (hn : 4 * e ≤ n) (k : ℕ)
+    (hk : n ^ (2 * e - 2) ≤ 2 * k * e + 2 * e - 1) :
+    π - 2 * π * k / (2 * k + 1) < 1 / ((2 * e : ℕ) * n ^ 2 : ℝ) ∧
+      1 / ((2 * e : ℕ) * n ^ 2 : ℝ) ≤ π - caraNum (2 * e - 1) (n ^ (2 * e - 2)) := by
+  refine ⟨(remark_4_2_abf_margin (by omega) k hk).trans_lt ?_, ?_⟩
+  · have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
+    have hn4 : (4 * e : ℝ) ≤ n := by exact_mod_cast hn
+    have he0 : (0 : ℝ) < e := by exact_mod_cast (by omega : 0 < e)
+    have hpow : (n : ℝ) ^ 4 ≤ (n : ℝ) ^ (2 * e - 2) :=
+      pow_le_pow_right₀ hn1 (by omega)
+    have hsq : (16 * e ^ 2 : ℝ) ≤ (n : ℝ) ^ 2 := by nlinarith
+    have hpi : π ≤ 4 := Real.pi_le_four
+    have hkey : 4 * (e : ℝ) ^ 2 * π * n ^ 2 < (n : ℝ) ^ (2 * e - 2) + 1 := by
+      have h4 : (n : ℝ) ^ 4 = n ^ 2 * n ^ 2 := by ring
+      have hn2 : (0 : ℝ) < n ^ 2 := by positivity
+      have h1 : 4 * (e : ℝ) ^ 2 * π * n ^ 2 ≤ 16 * e ^ 2 * n ^ 2 := by
+        have := mul_le_mul_of_nonneg_left hpi (by positivity : (0 : ℝ) ≤ 4 * e ^ 2 * n ^ 2)
+        nlinarith
+      have h2 : (16 * e ^ 2 : ℝ) * n ^ 2 ≤ n ^ 2 * n ^ 2 :=
+        mul_le_mul_of_nonneg_right hsq hn2.le
+      linarith
+    push_cast
+    rw [div_lt_div_iff₀ (by positivity) (by positivity)]
+    nlinarith
+  · have h := remark_4_2_lattice_asymptotic (d := 2 * e) (n := n) (by omega) (by omega)
+    convert h using 3
+
 end ProjectiveCodes

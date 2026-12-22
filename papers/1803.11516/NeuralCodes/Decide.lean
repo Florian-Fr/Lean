@@ -9,8 +9,11 @@ The decidability half of Theorem 5.18: an explicit search for collapse sequences
 that it decides collapsibility, and the resulting decision procedure for local greatness
 (Definition 5.11) of codes. The search tries every free pair at every step, so it decides
 collapsibility exactly (a greedy choice of free pairs would not). The NP-hardness in Theorem 5.18
-rests on Tancer's Lemma 5.17 and a complexity framework and is not formalized; its reduction is
-in `NeuralCodes.Reductions`.
+comes from Lemma 5.17 (Tancer), which is proved in this package (`NeuralCodes.lemma_5_17`,
+with `NeuralCodes.theorem_5_18` in `NeuralCodes.TableHardness`). The reduction is in
+`NeuralCodes.Reductions`, its polynomial time
+implementation in `NeuralCodes.PolynomialReduction`, and the proof of primitive recursiveness of
+the decision procedure on lists of codewords in `NeuralCodes.ComputableGreat`.
 
 ## Main definitions
 

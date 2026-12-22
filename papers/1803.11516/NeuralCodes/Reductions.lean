@@ -15,11 +15,14 @@ collapsible (Theorem 5.18).
 
 Here `Δ` is a precomplex on `Fin m` with at least one face, and the cone vertex is
 `Fin.last m`; `Δ` sits in `Fin (m + 1)` through `Fin.castSucc`. The undecidability in Theorem 4.3
-and the NP-hardness in Theorem 5.18 rest on Tancer's Lemmas 4.2 and 5.17 and are not formalized.
+and the NP-hardness in Theorem 5.18 come from Lemmas 4.2 and 5.17 (Tancer), both proved in this
+package (`NeuralCodes.RecognitionHardness`, `NeuralCodes.TableHardness`). For the effective
+reductions see `NeuralCodes.Equivalence` and `NeuralCodes.PolynomialReduction`.
 
 Theorem 4.3 is printed for `5`-sparse codes. The cone over a `4`-dimensional complex has faces with
-`6` vertices, so its cone code is `6`-sparse (`NeuralCodes.coneCode_isSparse`), and the reduction
-(`NeuralCodes.theorem_4_3_reduction`) gives undecidability for `6`-sparse codes.
+`6` vertices, so its cone code is `6`-sparse (`NeuralCodes.coneCode_isSparse`). Starting from a
+`3`-dimensional complex, the same reduction (`NeuralCodes.theorem_4_3_reduction`) gives the
+printed sparsity five (`NeuralCodes.theorem_4_3`).
 
 ## Main definitions
 

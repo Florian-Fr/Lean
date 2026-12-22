@@ -1,11 +1,8 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10256/10270] Built TopComb.CW.ConeChains (2.4s)
-✔ [10258/10270] Built TopComb.CW.ConeObstruction (2.1s)
-✔ [10260/10270] Built HyperplaneEOT.BoundaryCells (3.4s)
-✔ [10262/10270] Built HyperplaneEOT.BoundarySigns (2.2s)
-✔ [10264/10270] Built HyperplaneEOT.Boundary (4.6s)
-Build completed successfully (10270 jobs).
+✔ [10414/10418] Built HyperplaneEOT.ObstructionTheory (13s)
+✔ [10416/10418] Built HyperplaneEOT (1.9s)
+Build completed successfully (10418 jobs).
 Declarations and transitive axioms
 HyperplaneEOT.theorem_1_4 {j k : ℕ} (hk : 3 ≤ k) (hj : 1 ≤ j)
   (hodd :
@@ -488,6 +485,145 @@ HyperplaneEOT.section_2_6_obstruction_not_coboundary {d j k ℓ n : ℕ} [NeZero
       TopComb.CW.ConeChains.IsTwisted ⋯ (TopComb.TopObstruction.chiDet (HyperplaneEOT.Strata.τJ j k)) c ∧
         HyperplaneEOT.Strata.obstr F bV =
           TopComb.CW.ConeChains.cobdry (HyperplaneEOT.Strata.coneFamily d k) (HyperplaneEOT.Strata.nonFreeCones d k) c
+HyperplaneEOT.section_2_6_relative_complex {d k : ℕ} :
+  (∀ (n : ℕ),
+      (HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT n =
+        ↑(HyperplaneEOT.Strata.joinSubcomplex d k) ∪ ↑(Topology.RelCWComplex.skeletonLT Set.univ ↑n)) ∧
+    Subtype.val '' ↑(HyperplaneEOT.Strata.joinSubcomplex d k) =
+        TopComb.Hyperoctahedral.joinNonFree d k ∩ TopComb.Hyperoctahedral.joinSphere d k ∧
+      (∀ z ∉ ↑(HyperplaneEOT.Strata.joinSubcomplex d k), MulAction.stabilizer (TopComb.MassPartition.Wk k) z = ⊥) ∧
+        (HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimX d k + 1) = Set.univ
+HyperplaneEOT.section_2_6_connected {j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) :
+  Module.finrank ℝ ↥(HyperplaneEOT.Strata.JV j k) = HyperplaneEOT.Strata.dimSV j k + 1 ∧
+    Nonempty ↑(HyperplaneEOT.Strata.SV j k) ∧
+      ∀ i < HyperplaneEOT.Strata.dimSV j k,
+        ∀ (y : ↑(HyperplaneEOT.Strata.SV j k)), Subsingleton (HomotopyGroup (Fin i) (↑(HyperplaneEOT.Strata.SV j k)) y)
+HyperplaneEOT.section_2_6_simple {j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) :
+  (1 ≤ HyperplaneEOT.Strata.dimSV j k → PathConnectedSpace ↑(HyperplaneEOT.Strata.SV j k)) ∧
+    (2 ≤ HyperplaneEOT.Strata.dimSV j k →
+      ∀ (y : ↑(HyperplaneEOT.Strata.SV j k)), Subsingleton (HomotopyGroup (Fin 1) (↑(HyperplaneEOT.Strata.SV j k)) y))
+HyperplaneEOT.section_2_6_exists_of_le {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (hle : HyperplaneEOT.Strata.dimX d k ≤ HyperplaneEOT.Strata.dimSV j k)
+  (h : ↑(TopComb.Hyperoctahedral.joinSphere d k) → ↑(HyperplaneEOT.Strata.SV j k))
+  (hc : ContinuousOn h ↑(HyperplaneEOT.Strata.joinSubcomplex d k))
+  (hG : ∀ (g : TopComb.MassPartition.Wk k), ∀ z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k), h (g • z) = g • h z) :
+  ∃ L,
+    (∀ (g : TopComb.MassPartition.Wk k) (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)), L (g • z) = g • L z) ∧
+      ∀ z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k), L z = h z
+HyperplaneEOT.section_2_6_exists_of_le_joinMap {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (hle : HyperplaneEOT.Strata.dimX d k ≤ HyperplaneEOT.Strata.dimSV j k)
+  {F : (Fin k → TopComb.Examples.Sphere d) → TopComb.MassPartition.WkTarget j k}
+  (hF : TopComb.MassPartition.IsWkMapOn Set.univ F)
+  (hne :
+    ∀ z ∈ TopComb.Hyperoctahedral.joinSphere d k ∩ TopComb.Hyperoctahedral.joinNonFree d k,
+      TopComb.Hyperoctahedral.joinMapK F z ≠ 0) :
+  ∃ L,
+    (∀ (g : TopComb.MassPartition.Wk k) (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)), L (g • z) = g • L z) ∧
+      ∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)),
+        ↑z ∈ TopComb.Hyperoctahedral.joinNonFree d k →
+          ↑(L z) = ‖HyperplaneEOT.Strata.ψV F ↑z‖⁻¹ • HyperplaneEOT.Strata.ψV F ↑z
+HyperplaneEOT.section_2_6_exists_of_le_masses {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (hle : HyperplaneEOT.Strata.dimX d k ≤ HyperplaneEOT.Strata.dimSV j k)
+  {μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d))}
+  (hμ : ∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) (hne : ∃ l, (μ l) Set.univ ≠ 0) :
+  ∃ L,
+    (∀ (g : TopComb.MassPartition.Wk k) (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)), L (g • z) = g • L z) ∧
+      ∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)),
+        ↑z ∈ TopComb.Hyperoctahedral.joinNonFree d k →
+          ↑(L z) =
+            ‖HyperplaneEOT.Strata.ψV (TopComb.MassPartition.testMap μ) ↑z‖⁻¹ •
+              HyperplaneEOT.Strata.ψV (TopComb.MassPartition.testMap μ) ↑z
+HyperplaneEOT.section_2_6_extends_skeleton {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (h : ↑(TopComb.Hyperoctahedral.joinSphere d k) → ↑(HyperplaneEOT.Strata.SV j k))
+  (hc : ContinuousOn h ↑(HyperplaneEOT.Strata.joinSubcomplex d k))
+  (hG : ∀ (g : TopComb.MassPartition.Wk k), ∀ z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k), h (g • z) = g • h z) :
+  ∃ g,
+    ∀ (z : ↑((HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimSV j k + 1))),
+      ↑z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k) → g.toFun z = h ↑z
+HyperplaneEOT.section_2_6_cocycle {d j k : ℕ}
+  (g : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k)) :
+  CategoryTheory.CategoryStruct.comp
+      (((HyperplaneEOT.Strata.joinRelGCW d k).cellularChains ℤ).d (HyperplaneEOT.Strata.dimSV j k + 2)
+        (HyperplaneEOT.Strata.dimSV j k + 1))
+      ((HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g) =
+    0
+HyperplaneEOT.section_2_6_obstruction_cell {d j k : ℕ}
+  (g : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k))
+  (θ : (HyperplaneEOT.Strata.joinRelGCW d k).OrdCell (HyperplaneEOT.Strata.dimSV j k + 1)) :
+  (Rep.Hom.hom ((HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g))
+      (((HyperplaneEOT.Strata.joinRelGCW d k).cellularBasis ℤ (HyperplaneEOT.Strata.dimSV j k + 1)) θ) =
+    (CategoryTheory.ConcreteCategory.hom
+        (SSet.homologyMap (TopCat.toSSet.map (CategoryTheory.CategoryStruct.comp (TauCeti.cellAttachingMap θ) g.top))
+          (↧ℤ) (HyperplaneEOT.Strata.dimSV j k)))
+      ((CategoryTheory.ConcreteCategory.hom
+          ((TauCeti.reducedSingularHomologyι (↧ℤ) (HyperplaneEOT.Strata.dimSV j k)).app
+            (TopCat.diskBoundary (HyperplaneEOT.Strata.dimSV j k + 1))))
+        ((CategoryTheory.ConcreteCategory.hom
+            (TauCeti.reducedSingularHomologyTopCatSphereIso (↧ℤ) (HyperplaneEOT.Strata.dimSV j k)).inv)
+          1))
+HyperplaneEOT.section_2_6_extends_iff {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k) (h2 : 2 ≤ HyperplaneEOT.Strata.dimSV j k)
+  (g : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k)) :
+  (HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g = 0 ↔
+    ∃ g',
+      ∀ (x : ↑((HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimSV j k + 1))),
+        g'.toFun ⟨↑x, ⋯⟩ = g.toFun x
+HyperplaneEOT.section_2_6_homotopic_skeleton {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (g g' : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k))
+  (hA :
+    ∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)) (hz : z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k)),
+      g.toFun ⟨z, ⋯⟩ = g'.toFun ⟨z, ⋯⟩) :
+  ∃ H,
+    ContinuousOn H (Set.univ ×ˢ (HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimSV j k)) ∧
+      (∀ (γ : TopComb.MassPartition.Wk k) (t : ↑unitInterval),
+          ∀ z ∈ (HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimSV j k),
+            H (t, γ • z) = γ • H (t, z)) ∧
+        (∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k))
+            (hz : z ∈ (HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimSV j k)),
+            H (0, z) = g.toFun ⟨z, ⋯⟩ ∧ H (1, z) = g'.toFun ⟨z, ⋯⟩) ∧
+          ∀ (t : ↑unitInterval) (z : ↑(TopComb.Hyperoctahedral.joinSphere d k))
+            (hz : z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k)), H (t, z) = g.toFun ⟨z, ⋯⟩
+HyperplaneEOT.section_2_6_class_independent {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (g g' : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k))
+  (hA :
+    ∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)) (hz : z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k)),
+      g.toFun ⟨z, ⋯⟩ = g'.toFun ⟨z, ⋯⟩) :
+  ∃ c,
+    (HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g -
+        (HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g' =
+      CategoryTheory.CategoryStruct.comp
+        (((HyperplaneEOT.Strata.joinRelGCW d k).cellularChains ℤ).d (HyperplaneEOT.Strata.dimSV j k + 1)
+          (HyperplaneEOT.Strata.dimSV j k))
+        c
+HyperplaneEOT.section_2_6_class_zero_of_extends {d j k : ℕ}
+  (g : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k))
+  (g₂ : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k + 1))
+  (hg :
+    ∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k))
+      (hz : z ∈ (HyperplaneEOT.Strata.joinRelGCW d k).skeletonLT (HyperplaneEOT.Strata.dimSV j k)),
+      g₂.toFun ⟨z, ⋯⟩ = g.toFun ⟨z, ⋯⟩) :
+  ∃ c,
+    (HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g =
+      CategoryTheory.CategoryStruct.comp
+        (((HyperplaneEOT.Strata.joinRelGCW d k).cellularChains ℤ).d (HyperplaneEOT.Strata.dimSV j k + 1)
+          (HyperplaneEOT.Strata.dimSV j k))
+        c
+HyperplaneEOT.section_2_6_no_map {d j k : ℕ} (hj : 1 ≤ j) (hk : 1 ≤ k)
+  (g : (HyperplaneEOT.Strata.joinRelGCW d k).SkeletonGMap (HyperplaneEOT.Strata.dimSV j k))
+  (hnot :
+    ¬∃ c,
+        (HyperplaneEOT.Strata.joinRelGCW d k).obstructionCochain ℤ g =
+          CategoryTheory.CategoryStruct.comp
+            (((HyperplaneEOT.Strata.joinRelGCW d k).cellularChains ℤ).d (HyperplaneEOT.Strata.dimSV j k + 1)
+              (HyperplaneEOT.Strata.dimSV j k))
+            c) :
+  ¬∃ L,
+      (∀ (γ : TopComb.MassPartition.Wk k) (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)), L (γ • z) = γ • L z) ∧
+        ∃ H,
+          ContinuousOn H (Set.univ ×ˢ ↑(HyperplaneEOT.Strata.joinSubcomplex d k)) ∧
+            (∀ (γ : TopComb.MassPartition.Wk k) (t : ↑unitInterval),
+                ∀ z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k), H (t, γ • z) = γ • H (t, z)) ∧
+              ∀ (z : ↑(TopComb.Hyperoctahedral.joinSphere d k)) (hz : z ∈ ↑(HyperplaneEOT.Strata.joinSubcomplex d k)),
+                H (0, z) = L z ∧ H (1, z) = g.toFun ⟨z, ⋯⟩
 HyperplaneEOT.lemma_3_13 {d k : ℕ} {ℓ : Fin d} (x : Fin (k + 1) → TopComb.Examples.Sphere d) :
   x ∈ TopComb.Hyperoctahedral.thetaK ℓ ↔
     (∀ n < ↑ℓ,
@@ -562,23 +698,24 @@ HyperplaneEOT.remark_4_10 :
 HyperplaneEOT.remark_4_10_four :
   TopComb.GrayCode.numEquiparting 1 4 4 1 = 16 ∧ TopComb.GrayCode.numEquiparting 2 4 8 2 = 37964
 Replaying the paper's modules through Lean's kernel
+replaying HyperplaneEOT.BoundarySigns
 replaying HyperplaneEOT.Boundary
 replaying HyperplaneEOT.BoundaryCells
-replaying HyperplaneEOT.BoundarySigns
-replaying HyperplaneEOT.GrayCodes
 replaying HyperplaneEOT.Intro
 replaying HyperplaneEOT.Obstruction
+replaying HyperplaneEOT.ObstructionTheory
 replaying HyperplaneEOT.Reference
 replaying HyperplaneEOT.Scheme
 replaying HyperplaneEOT.StrataBasic
-replaying HyperplaneEOT.StrataCones
 replaying HyperplaneEOT.StrataCW
+replaying HyperplaneEOT.StrataCones
 replaying HyperplaneEOT.StrataExamples
 replaying HyperplaneEOT.StrataModel
 replaying HyperplaneEOT.StrataStatements
 replaying HyperplaneEOT.Theorem13
 replaying HyperplaneEOT.Theorem14
-Build completed successfully (10234 jobs).
+replaying HyperplaneEOT.GrayCodes
+Build completed successfully (10378 jobs).
 Library declarations and transitive axioms
 @TopComb.CW.ConeChains.orientation_consBasis_eq_iff_inducedOrM : ∀ {M : Type u_1} [inst : AddCommGroup M]
   [inst_1 : Module ℝ M] [inst_2 : FiniteDimensional ℝ M] {m : ℕ} (o : Orientation ℝ M (Fin (m + 1))) {p : M}
@@ -740,6 +877,171 @@ Library declarations and transitive axioms
   [inst_2 : FiniteDimensional ℝ E] {C : Set (Set E)} (hC : TopComb.CW.ConeComplex.IsConePartition C) {ν : E → ℝ}
   (hν : TopComb.CW.ConeCell.IsRadial ν) {T : Set E} (hT : ∀ (x : E), x ∈ T ↔ ν x = 1),
   {s | ∃ n i, s = Subtype.val '' Topology.RelCWComplex.openCell n i} = {s | ∃ c ∈ C, c ≠ {0} ∧ s = c ∩ T}
+@TopComb.GCellAttachment.relUnion : {G : Type u_2} →
+  {X : Type u_1} →
+    [inst : Group G] →
+      [inst_1 : TopologicalSpace G] →
+        [inst_2 : TopologicalSpace X] →
+          [inst_3 : MulAction G X] →
+            [ContinuousSMul G X] →
+              {A B : Set X} →
+                {n : ℕ} →
+                  (c : TopComb.GCellAttachment G A B n) →
+                    IsClosed A →
+                      (E : Set X) →
+                        IsClosed E →
+                          (∀ (g : G), ∀ x ∈ E, g • x ∈ E) →
+                            (∀ (j : c.ι), (c.openCell j ∩ E).Nonempty → c.closedCell j ⊆ E) →
+                              TopComb.GCellAttachment G (E ∪ A) (E ∪ B) n
+@TopComb.RelGCWComplex.IsSubcomplex.rel : {G : Type u_2} →
+  {X : Type u_1} →
+    [inst : Group G] →
+      [inst_1 : TopologicalSpace G] →
+        [inst_2 : TopologicalSpace X] →
+          [inst_3 : MulAction G X] →
+            [ContinuousSMul G X] →
+              {C D : Set X} →
+                {K : TopComb.RelGCWComplex G C D} → {E : Set X} → K.IsSubcomplex E D → TopComb.RelGCWComplex G C E
+@TopComb.IsCellularAction.toRelGCWComplex : {G : Type u_2} →
+  {X : Type u_1} →
+    [inst : Group G] →
+      [inst_1 : TopologicalSpace G] →
+        [DiscreteTopology G] →
+          [inst_3 : TopologicalSpace X] →
+            [T2Space X] →
+              [inst_5 : MulAction G X] →
+                [ContinuousSMul G X] →
+                  {C : Set X} →
+                    [inst_7 : Topology.CWComplex C] →
+                      TopComb.IsCellularAction G C →
+                        (E : Topology.RelCWComplex.Subcomplex C) →
+                          (∀ (g : G), ∀ x ∈ ↑E, g • x ∈ ↑E) → TopComb.RelGCWComplex G C ↑E
+@TopComb.RelGCWComplex.exists_extend_skeletonLT_of_free : ∀ {Y : Type u_3} [inst : TopologicalSpace Y] {G : Type u_2}
+  [inst_1 : Group G] {X : Type u_1} [inst_2 : TopologicalSpace X] [inst_3 : MulAction G X] {C D : Set X}
+  [inst_4 : TopologicalSpace G] [ContinuousSMul G X] [inst_6 : MulAction G Y] [ContinuousSMul G Y] [Nonempty Y]
+  (K : TopComb.RelGCWComplex G C D),
+  (∀ x ∈ C, x ∉ D → MulAction.stabilizer G x = ⊥) →
+    ∀ {m : ℕ},
+      (∀ k < m, ∀ (y : Y), Subsingleton (HomotopyGroup (Fin k) Y y)) →
+        ∀ (κ : X → Y),
+          ContinuousOn κ D →
+            (∀ (g : G), ∀ a ∈ D, κ (g • a) = g • κ a) →
+              ∃ L,
+                ContinuousOn L (K.skeletonLT (m + 1)) ∧
+                  (∀ (g : G), ∀ x ∈ K.skeletonLT (m + 1), L (g • x) = g • L x) ∧ ∀ a ∈ D, L a = κ a
+@TopComb.RelGCWComplex.exists_extend_of_free : ∀ {Y : Type u_3} [inst : TopologicalSpace Y] {G : Type u_2}
+  [inst_1 : Group G] {X : Type u_1} [inst_2 : TopologicalSpace X] [inst_3 : MulAction G X] {C D : Set X}
+  [inst_4 : TopologicalSpace G] [ContinuousSMul G X] [inst_6 : MulAction G Y] [ContinuousSMul G Y] [Nonempty Y]
+  (K : TopComb.RelGCWComplex G C D),
+  (∀ x ∈ C, x ∉ D → MulAction.stabilizer G x = ⊥) →
+    ∀ {m : ℕ},
+      K.skeletonLT (m + 1) = C →
+        (∀ k < m, ∀ (y : Y), Subsingleton (HomotopyGroup (Fin k) Y y)) →
+          ∀ (κ : X → Y),
+            ContinuousOn κ D →
+              (∀ (g : G), ∀ a ∈ D, κ (g • a) = g • κ a) →
+                ∃ L, ContinuousOn L C ∧ (∀ (g : G), ∀ x ∈ C, L (g • x) = g • L x) ∧ ∀ a ∈ D, L a = κ a
+@TopComb.RelGCWComplex.obstructionCochain_sub_eq : ∀ {G X : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : DiscreteTopology G] [inst_3 : TopologicalSpace X] [inst_4 : T2Space X] [inst_5 : MulAction G X]
+  [inst_6 : ContinuousSMul G X] {C D : Set X} (K : TopComb.RelGCWComplex G C D) (R : Type u_1) [inst_7 : CommRing R]
+  {Y : Type u_1} [inst_8 : TopologicalSpace Y] [inst_9 : MulAction G Y] [inst_10 : ContinuousConstSMul G Y] {n : ℕ}
+  (g₀ g₁ : K.SkeletonGMap n) (h : g₀.EqOnBelow g₁),
+  K.obstructionCochain R g₀ - K.obstructionCochain R g₁ =
+    CategoryTheory.CategoryStruct.comp ((K.cellularChains R).d (n + 1) n) (K.differenceCochain R g₀ g₁ h)
+@TopComb.RelGCWComplex.obstructionCochain_eq_of_homotopic : ∀ {G X : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : DiscreteTopology G] [inst_3 : TopologicalSpace X] [inst_4 : T2Space X]
+  [inst_5 : MulAction G X] [inst_6 : ContinuousSMul G X] {C D : Set X} (K : TopComb.RelGCWComplex G C D) (R : Type u_1)
+  [inst_7 : CommRing R] {Y : Type u_1} [inst_8 : TopologicalSpace Y] [inst_9 : MulAction G Y]
+  [inst_10 : ContinuousConstSMul G Y] {n : ℕ} {g₀ g₁ : K.SkeletonGMap n},
+  g₀.toFun.Homotopic g₁.toFun → K.obstructionCochain R g₀ = K.obstructionCochain R g₁
+@TopComb.RelGCWComplex.obstructionCochain_isCoboundary_of_extends : ∀ {G X : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : DiscreteTopology G] [inst_3 : TopologicalSpace X] [inst_4 : T2Space X]
+  [inst_5 : MulAction G X] [inst_6 : ContinuousSMul G X] {C D : Set X} (K : TopComb.RelGCWComplex G C D) (R : Type u_1)
+  [inst_7 : CommRing R] {Y : Type u_1} [inst_8 : TopologicalSpace Y] [inst_9 : MulAction G Y]
+  [inst_10 : ContinuousConstSMul G Y] {n : ℕ} (g : K.SkeletonGMap n) (g₂ : K.SkeletonGMap (n + 1)),
+  (∀ (x : X) (hx : x ∈ K.skeletonLT n), g₂.toFun ⟨x, ⋯⟩ = g.toFun ⟨x, ⋯⟩) →
+    ∃ c, K.obstructionCochain R g = CategoryTheory.CategoryStruct.comp ((K.cellularChains R).d (n + 1) n) c
+@TopComb.RelGCWComplex.exists_gHomotopy_skeletonLT_of_free : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] {X : Type u_2} [inst_2 : TopologicalSpace X] [inst_3 : MulAction G X]
+  [ContinuousSMul G X] {C D : Set X} {Y : Type u_3} [inst_5 : TopologicalSpace Y] [inst_6 : MulAction G Y]
+  [ContinuousSMul G Y] [Nonempty Y] (K : TopComb.RelGCWComplex G C D),
+  (∀ x ∈ C, x ∉ D → MulAction.stabilizer G x = ⊥) →
+    ∀ {n : ℕ},
+      (∀ k < n, ∀ (y : Y), Subsingleton (HomotopyGroup (Fin k) Y y)) →
+        ∀ (g₀ g₁ : X → Y),
+          ContinuousOn g₀ (K.skeletonLT n) →
+            ContinuousOn g₁ (K.skeletonLT n) →
+              (∀ (g : G), ∀ x ∈ K.skeletonLT n, g₀ (g • x) = g • g₀ x) →
+                (∀ (g : G), ∀ x ∈ K.skeletonLT n, g₁ (g • x) = g • g₁ x) →
+                  (∀ a ∈ D, g₀ a = g₁ a) →
+                    ∃ H,
+                      ContinuousOn H (Set.univ ×ˢ K.skeletonLT n) ∧
+                        (∀ (g : G) (t : ↑unitInterval), ∀ x ∈ K.skeletonLT n, H (t, g • x) = g • H (t, x)) ∧
+                          (∀ x ∈ K.skeletonLT n, H (0, x) = g₀ x ∧ H (1, x) = g₁ x) ∧
+                            ∀ (t : ↑unitInterval), ∀ a ∈ D, H (t, a) = g₀ a
+@TopComb.RelGCWComplex.exists_homotopy_extension_skeletonLT : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] {X : Type u_2} [inst_2 : TopologicalSpace X] [inst_3 : MulAction G X]
+  [ContinuousSMul G X] {C D : Set X} {Y : Type u_3} [inst_5 : TopologicalSpace Y] [inst_6 : MulAction G Y]
+  [ContinuousSMul G Y] (K : TopComb.RelGCWComplex G C D) {n : ℕ} (g' g : X → Y),
+  ContinuousOn g' (K.skeletonLT (n + 1)) →
+    (∀ (γ : G), ∀ x ∈ K.skeletonLT (n + 1), g' (γ • x) = γ • g' x) →
+      ContinuousOn g (K.skeletonLT n) →
+        (∀ (γ : G), ∀ x ∈ K.skeletonLT n, g (γ • x) = γ • g x) →
+          ∀ (H' : ↑unitInterval × X → Y),
+            ContinuousOn H' (Set.univ ×ˢ K.skeletonLT n) →
+              (∀ (γ : G) (t : ↑unitInterval), ∀ x ∈ K.skeletonLT n, H' (t, γ • x) = γ • H' (t, x)) →
+                (∀ x ∈ K.skeletonLT n, H' (0, x) = g' x) →
+                  (∀ x ∈ K.skeletonLT n, H' (1, x) = g x) →
+                    ∃ g'',
+                      ContinuousOn g'' (K.skeletonLT (n + 1)) ∧
+                        (∀ (γ : G), ∀ x ∈ K.skeletonLT (n + 1), g'' (γ • x) = γ • g'' x) ∧
+                          (∀ x ∈ K.skeletonLT n, g'' x = g x) ∧
+                            ∃ H₂,
+                              ContinuousOn H₂ (Set.univ ×ˢ K.skeletonLT (n + 1)) ∧
+                                (∀ x ∈ K.skeletonLT (n + 1), H₂ (0, x) = g' x) ∧
+                                  ∀ x ∈ K.skeletonLT (n + 1), H₂ (1, x) = g'' x
+@TopComb.RelGCWComplex.obstructionCochain_sub_isCoboundary_of_free : ∀ {G X : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : DiscreteTopology G] [inst_3 : TopologicalSpace X] [inst_4 : T2Space X]
+  [inst_5 : MulAction G X] [inst_6 : ContinuousSMul G X] {C D : Set X} (K : TopComb.RelGCWComplex G C D) (R : Type u_1)
+  [inst_7 : CommRing R] {Y : Type u_1} [inst_8 : TopologicalSpace Y] [inst_9 : MulAction G Y]
+  [inst_10 : ContinuousSMul G Y] [Nonempty Y],
+  (∀ x ∈ C, x ∉ D → MulAction.stabilizer G x = ⊥) →
+    ∀ {n : ℕ},
+      (∀ k < n, ∀ (y : Y), Subsingleton (HomotopyGroup (Fin k) Y y)) →
+        ∀ (g g' : K.SkeletonGMap n),
+          (∀ (a : X) (ha : a ∈ D), g.toFun ⟨a, ⋯⟩ = g'.toFun ⟨a, ⋯⟩) →
+            ∃ c,
+              K.obstructionCochain R g - K.obstructionCochain R g' =
+                CategoryTheory.CategoryStruct.comp ((K.cellularChains R).d (n + 1) n) c
+@TopComb.RelGCWComplex.exists_eq_on_base_of_gHomotopy : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G]
+  {X : Type u_2} [inst_2 : TopologicalSpace X] [inst_3 : MulAction G X] [ContinuousSMul G X] {C D : Set X}
+  {Y : Type u_3} [inst_5 : TopologicalSpace Y] [inst_6 : MulAction G Y] [ContinuousSMul G Y]
+  (K : TopComb.RelGCWComplex G C D) (L : X → Y),
+  ContinuousOn L C →
+    (∀ (γ : G), ∀ x ∈ C, L (γ • x) = γ • L x) →
+      ∀ (κ : X → Y),
+        ContinuousOn κ D →
+          (∀ (γ : G), ∀ a ∈ D, κ (γ • a) = γ • κ a) →
+            ∀ (H : ↑unitInterval × X → Y),
+              ContinuousOn H (Set.univ ×ˢ D) →
+                (∀ (γ : G) (t : ↑unitInterval), ∀ a ∈ D, H (t, γ • a) = γ • H (t, a)) →
+                  (∀ a ∈ D, H (0, a) = L a) →
+                    (∀ a ∈ D, H (1, a) = κ a) →
+                      ∃ L', ContinuousOn L' C ∧ (∀ (γ : G), ∀ x ∈ C, L' (γ • x) = γ • L' x) ∧ ∀ a ∈ D, L' a = κ a
+@TopComb.RelGCWComplex.not_exists_extend_of_not_isCoboundary : ∀ {G X : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : DiscreteTopology G] [inst_3 : TopologicalSpace X] [inst_4 : T2Space X]
+  [inst_5 : MulAction G X] [inst_6 : ContinuousSMul G X] {C D : Set X} (K : TopComb.RelGCWComplex G C D) (R : Type u_1)
+  [inst_7 : CommRing R] {Y : Type u_1} [inst_8 : TopologicalSpace Y] [inst_9 : MulAction G Y]
+  [inst_10 : ContinuousSMul G Y] [Nonempty Y],
+  (∀ x ∈ C, x ∉ D → MulAction.stabilizer G x = ⊥) →
+    ∀ {n : ℕ},
+      (∀ k < n, ∀ (y : Y), Subsingleton (HomotopyGroup (Fin k) Y y)) →
+        ∀ (g : K.SkeletonGMap n),
+          (¬∃ c, K.obstructionCochain R g = CategoryTheory.CategoryStruct.comp ((K.cellularChains R).d (n + 1) n) c) →
+            ∀ (L : X → Y),
+              ContinuousOn L (K.skeletonLT (n + 2)) →
+                (∀ (γ : G), ∀ x ∈ K.skeletonLT (n + 2), L (γ • x) = γ • L x) →
+                  (∀ (a : X) (ha : a ∈ D), L a = g.toFun ⟨a, ⋯⟩) → False
 TopComb.GrayCode.transitionCount_smul {j k : ℕ} (g : TopComb.MassPartition.Wk k)
   (A : Fin j → Fin (2 ^ k) → Fin k → ZMod 2) (r : Fin k) :
   TopComb.GrayCode.transitionCount (g • A) r = TopComb.GrayCode.transitionCount A ((Equiv.symm g.right) r)
@@ -1278,16 +1580,21 @@ TopComb.Hyperoctahedral.det_jtActSub_swap_two {j : ℕ} {i t : Fin 2} (hit : i �
   LinearMap.det (TopComb.Hyperoctahedral.jtActSub (TopComb.MassPartition.Wk.perm (Equiv.swap i t))) = (-1) ^ (j + 1)
 Replaying the library modules through Lean's kernel
 replaying TopComb.CW.ConeCell
-replaying TopComb.CW.ConeChains
 replaying TopComb.CW.ConeComplex
-replaying TopComb.CW.ConeObstruction
+replaying TopComb.CW.ConeChains
 replaying TopComb.Combinatorics.GrayCode
+replaying TopComb.CW.ConeObstruction
 replaying TopComb.Combinatorics.GrayCodeCanonical
 replaying TopComb.Combinatorics.GrayCodeCount
 replaying TopComb.Combinatorics.GrayCodeEnum
 replaying TopComb.Combinatorics.GrayCodeFour
 replaying TopComb.Combinatorics.GrayCodeTable
+replaying TopComb.GCW.FreeExtension
+replaying TopComb.GCW.Obstruction
+replaying TopComb.GCW.ObstructionDifference
 replaying TopComb.Combinatorics.GrayCodeValues
+replaying TopComb.GCW.RelSubcomplex
+replaying TopComb.GCW.ObstructionExtension
 replaying TopComb.Index.Hyperoctahedral.Avoid
 replaying TopComb.Index.Hyperoctahedral.Cell
 replaying TopComb.Index.Hyperoctahedral.Collar
@@ -1298,13 +1605,13 @@ replaying TopComb.Index.Hyperoctahedral.Join
 replaying TopComb.Index.Hyperoctahedral.Reference
 replaying TopComb.Index.Hyperoctahedral.TargetSigns
 replaying TopComb.MassPartition.MomentCurve.GrayCount
-replaying TopComb.MassPartition.MomentCurve.GrayZeros
 replaying TopComb.MassPartition.MomentCurve.PolyCurve
+replaying TopComb.MassPartition.MomentCurve.GrayZeros
 replaying TopComb.MassPartition.MomentCurve.ReferenceK
 replaying TopComb.MassPartition.MomentCurve.ReferenceKBasic
 replaying TopComb.MassPartition.MomentCurve.ReferenceKCount
 replaying TopComb.MassPartition.MomentCurve.ReferenceKGeneric
 replaying TopComb.MassPartition.MomentCurve.ReferenceKLocal
-replaying TopComb.MassPartition.MomentCurve.SignRegions
 replaying TopComb.MassPartition.OddEquiparting
+replaying TopComb.MassPartition.MomentCurve.SignRegions
 Paper verification passed.

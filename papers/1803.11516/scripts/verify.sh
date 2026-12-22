@@ -16,7 +16,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `NeuralCodes` only re-exports imports and has no declarations of its own, so it is
 # skipped.
-lake env bash -eu -c '
+lake env bash -eu -o pipefail -c '
   find NeuralCodes -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v

@@ -1,6 +1,8 @@
 module
 
 public import TopComb.Cohomology.BorelBasics
+public import TopComb.Cohomology.BorelInduction
+public import TopComb.Cohomology.BorelLerayHirsch
 public import TopComb.Cohomology.BorelPairs
 public import TopComb.Cohomology.BorelTrivialAction
 public import TopComb.Cohomology.BorelVectorBundle
@@ -9,10 +11,11 @@ public import TopComb.Cohomology.BorelVectorBundle
 # Chapter III, Section 1: equivariant bundle cohomology
 
 tom Dieck, *Transformation Groups*, III.1 (pp. 177–182): the Borel construction (1.1), Borel
-cohomology (1.2), its homotopy invariance (1.3), the exact sequence of a pair (1.4), restriction
-to subgroups (1.6)–(1.8), the Thom isomorphism (1.10), free actions (1.11), the Künneth formula for
-trivial actions (p. 180), cohomology extensions of the fibre (1.12) with the map `φ_t` (1.13), and
-the consequences (1.15), (1.16) of total non-homology to zero.
+cohomology (1.2), its homotopy invariance (1.3), the exact sequence of a pair (1.4), restriction to
+subgroups (1.6)–(1.8), induction (1.9), the Thom isomorphism (1.10), free actions (1.11), the
+Künneth formula for trivial actions (p. 180), cohomology extensions of the fibre (1.12) with the map
+`φ_t` (1.13), the Leray–Hirsch theorem (1.14), and the consequences (1.15), (1.16) of total
+non-homology to zero.
 
 **Setting.** `G` is a discrete group (the book's compact Lie group, restricted here to the
 finite and discrete case), `EG → BG` is Milnor's universal bundle
@@ -109,6 +112,35 @@ theorem display_III_1_8 (K : Subgroup G) (L : Subgroup K) (n : ℕ) :
 
 end Restriction
 
+section Induction
+
+variable {G : Type} [Group G] [TopologicalSpace G] [DiscreteTopology G] (K : Subgroup G)
+  (X : Type) [TopologicalSpace X] [MulAction K X] [ContinuousConstSMul K X]
+
+/-- **Display (1.9)** (p. 179), induction: for a subgroup `K` of `G` and a `K`-space `X`, the map
+`EK ×_K X → EG ×_G (G ×_K X)`, `[e, x] ↦ [e, [1, x]]` (`TopComb.borelInductionMap`), induces an
+isomorphism `r : H*_G(G ×_K X; k) ≅ H*_K(X; k)`, and `r(x y) = res^G_K(x) r(y)` for
+`x ∈ Hᵖ(BG; k)` and `y ∈ H^q_G(G ×_K X; M)`. Stated for a discrete group `G` and coefficients in a
+field `k` (the module property for every `k`-module `M`). The book's isomorphism comes from the
+canonical homeomorphism `EG ×_G (G ×_K X) ≅ EG ×_K X` (`TopComb.borelInductionHomeomorph`) and
+`EG` as a model of `EK` (`TopComb.bijective_borelSubgroupModelMap`). -/
+theorem display_III_1_9 (k : Type) [Field k] :
+    (∀ n, Function.Bijective (TopCat.singularCohomologyMap (R := ModuleCat.of k k) (k := k)
+      (M := ModuleCat.of k k) (TopCat.ofHom (borelInductionMap K X)) n)) ∧
+    ∀ (M : ModuleCat.{0} k) (p q n : ℕ) (h : p + q = n)
+      (x : (TopCat.of (classifyingSpace G)).singularCohomology
+        (ModuleCat.of k k) k (ModuleCat.of k k) p)
+      (y : borelCohomology G (TwistedProduct K X) (ModuleCat.of k k) k M q),
+      TopCat.singularCohomologyMap (TopCat.ofHom (borelInductionMap K X)) n
+          (borelCupAction k M p q n h x y) =
+        borelCupAction k M p q n h
+          (TopCat.singularCohomologyMap (TopCat.ofHom K.subtype.classifyingSpaceMap) p x)
+          (TopCat.singularCohomologyMap (TopCat.ofHom (borelInductionMap K X)) q y) :=
+  ⟨bijective_borelInduction K X k,
+    fun M p q n h x y => borelInduction_borelCupAction K X k M p q n h x y⟩
+
+end Induction
+
 section Free
 
 variable {G X B : Type w} [Group G] [TopologicalSpace X] [TopologicalSpace B] [MulAction G X]
@@ -143,6 +175,39 @@ theorem display_III_1_4 (n : ℕ) :
     borelPair_exact_subspace R k M A n, borelPair_exact_relative R k M A n⟩
 
 end Pairs
+
+section Module
+
+variable {G X : Type} [Group G] [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
+  (k : Type) [CommRing k] (M : ModuleCat.{0} k) (A : SubMulAction G X)
+
+/-- **Display (1.5)** (p. 178), the `H*(BG)`-module structure of `H*_G(X, A)`: for
+`x ∈ Hᵖ(BG; M)` and `y ∈ H^q_G(X, A; k)` the product `x y = p_X^*(x) ⌣ y ∈ Hᵖ⁺^q_G(X, A; M)`
+(`TopPair.pullbackCup` along `p_X : X_G → BG`). The unit `1 ∈ H⁰(BG; k)` acts as the identity,
+and `x (x' y) = (x x') y` for `x ∈ Hᵖ(BG; M)`, `x' ∈ H^q(BG; k)`. Stated for a `G`-invariant
+subset `A` (the book also states the product pairing `H_G(X, A) ⊗ H_G(X, B) → H_G(X, A ∪ B)`,
+not included here). -/
+theorem display_III_1_5 :
+    (∀ (n : ℕ) (y : (borelPair A).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) n),
+      (borelPair A).pullbackCup (ModuleCat.of k k) (TopCat.ofHom (borelBaseProj G X)) n 0 n
+        (zero_add n) y (((TopCat.of (classifyingSpace G)).singularCochainComplex
+          (ModuleCat.of k k) k (ModuleCat.of k k)).homologyπ 0
+          ((TopCat.of (classifyingSpace G)).constSingularCocycle k (𝟙 (ModuleCat.of k k)))) = y) ∧
+    ∀ {p q n r s m : ℕ} (hpq : p + q = n) (hqr : q + r = s) (h : p + s = m) (h' : n + r = m)
+      (y : (borelPair A).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) r)
+      (x' : (TopCat.of (classifyingSpace G)).singularCohomology (ModuleCat.of k k) k
+        (ModuleCat.of k k) q)
+      (x : (TopCat.of (classifyingSpace G)).singularCohomology (ModuleCat.of k k) k M p),
+      (borelPair A).pullbackCup M (TopCat.ofHom (borelBaseProj G X)) s p m h
+          ((borelPair A).pullbackCup (ModuleCat.of k k) (TopCat.ofHom (borelBaseProj G X)) r q s
+            hqr y x') x =
+        (borelPair A).pullbackCup M (TopCat.ofHom (borelBaseProj G X)) r n m h' y
+          ((TopCat.of (classifyingSpace G)).singularCup k (λ_ (𝟙_ (ModuleCat.{0} k))).inv
+            (ρ_ M).hom p q n hpq x x') :=
+  ⟨fun _ y ↦ TopPair.pullbackCup_one _ _ _ y,
+    fun hpq hqr h h' y x' x ↦ TopPair.pullbackCup_pullbackCup _ _ hpq hqr h h' y x' x⟩
+
+end Module
 
 section TrivialAction
 
@@ -210,6 +275,28 @@ theorem display_III_1_13
   rfl
 
 end LerayHirsch
+
+section LerayHirschTheorem
+
+variable (G X : Type) [Group G] [TopologicalSpace X] [MulAction G X] [ContinuousConstSMul G X]
+  (k : Type) [Field k]
+
+/-- **Proposition (1.14)** (p. 181), the Leray–Hirsch theorem: if `H*(X; k)` is finite
+dimensional in each degree and `t` is a cohomology extension of the fibre, then
+`φ_t : ⨁_{p + q = n} Hᵖ(BG; k) ⊗ H^q(X; k) → Hⁿ_G(X; k)`, `u ⊗ v ↦ p_X^*(u) ⌣ t(v)`, is bijective
+in every degree. Stated for a discrete group `G`, coefficients in a field `k` (the book: a
+principal ideal domain `R` and `H*(X, A)` finitely generated free) and single spaces. -/
+theorem proposition_III_1_14
+    (t : ∀ n, (TopCat.of X).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) n →ₗ[k]
+      borelCohomology G X (ModuleCat.of k k) k (ModuleCat.of k k) n)
+    (ht : IsCohomologyExtensionOfFiber G X k t)
+    (hX : ∀ q, Module.Finite k ((TopCat.of X).singularCohomology (ModuleCat.of k k) k
+      (ModuleCat.of k k) q)) (n : ℕ) :
+    Function.Bijective (DirectSum.toModule k {pq : ℕ × ℕ // pq.1 + pq.2 = n} _
+      fun pq ↦ lerayHirschMap G X k t pq.1.1 pq.1.2 n pq.2) :=
+  bijective_borelLerayHirschTensor t (fun n v ↦ (definition_III_1_12 G X k t).1 ht n v) hX n
+
+end LerayHirschTheorem
 
 section NonhomologousToZero
 

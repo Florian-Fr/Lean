@@ -39,6 +39,54 @@ import TopComb.Convex.CATZero
 /-! Statements of the formalized results of arXiv:1706.04876 and a `#print axioms` guard for
 each. -/
 
+#check MetricReconstruction.powerRips_isEmpty_zero
+/--
+info: 'MetricReconstruction.powerRips_isEmpty_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.powerRips_isEmpty_zero
+
+#check MetricReconstruction.powerRips_nonempty_iff
+/--
+info: 'MetricReconstruction.powerRips_nonempty_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.powerRips_nonempty_iff
+
+#check MetricReconstruction.powerRips_interleaving_of_edistortion_le
+/--
+info: 'MetricReconstruction.powerRips_interleaving_of_edistortion_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.powerRips_interleaving_of_edistortion_le
+
+#check MetricReconstruction.powerRips_interleaving_of_correspondenceEGHDist_lt
+/--
+info: 'MetricReconstruction.powerRips_interleaving_of_correspondenceEGHDist_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.powerRips_interleaving_of_correspondenceEGHDist_lt
+
+#check MetricReconstruction.powerRips_interleavingDist_le
+/--
+info: 'MetricReconstruction.powerRips_interleavingDist_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.powerRips_interleavingDist_le
+
+#check MetricReconstruction.powerRips_interleavingDist_le_ghDist
+/--
+info: 'MetricReconstruction.powerRips_interleavingDist_le_ghDist' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.powerRips_interleavingDist_le_ghDist
+
 #check TopComb.ComplexThickening
 
 #check TopComb.vietorisRipsLt
@@ -8181,3 +8229,219 @@ info: 'MetricReconstruction.nonempty_spinThirdIntegralHomologyIso' depends on ax
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MetricReconstruction.nonempty_spinThirdIntegralHomologyIso
+
+#check MetricReconstruction.rips_metric_reconstruction_Ioc
+/--
+info: 'MetricReconstruction.rips_metric_reconstruction_Ioc' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.rips_metric_reconstruction_Ioc
+
+#check MetricReconstruction.open_realization_reconstruction_Ioc
+/--
+info: 'MetricReconstruction.open_realization_reconstruction_Ioc' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.open_realization_reconstruction_Ioc
+
+#check MetricReconstruction.open_cover_toThickening
+/--
+info: 'MetricReconstruction.open_cover_toThickening' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.open_cover_toThickening
+
+#check MetricReconstruction.open_cover_toThickening_weak
+/--
+info: 'MetricReconstruction.open_cover_toThickening_weak' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.open_cover_toThickening_weak
+
+#check MetricReconstruction.vietoris_homology_cohomology_iso
+/--
+info: 'MetricReconstruction.vietoris_homology_cohomology_iso' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.vietoris_homology_cohomology_iso
+
+#check MetricReconstruction.mem_ambientCechLtComplex
+/--
+info: 'MetricReconstruction.mem_ambientCechLtComplex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.mem_ambientCechLtComplex
+
+#check MetricReconstruction.ambientCechLtComplex_id
+/--
+info: 'MetricReconstruction.ambientCechLtComplex_id' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.ambientCechLtComplex_id
+
+#check MetricReconstruction.ambient_cech_toThickening
+/--
+info: 'MetricReconstruction.ambient_cech_toThickening' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.ambient_cech_toThickening
+
+#check MetricReconstruction.openRipsRealizationPersistentHomologyIso_hom_app
+/--
+info: 'MetricReconstruction.openRipsRealizationPersistentHomologyIso_hom_app' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.openRipsRealizationPersistentHomologyIso_hom_app
+
+#check MetricReconstruction.openCechRealizationPersistentHomologyIso_hom_app
+/--
+info: 'MetricReconstruction.openCechRealizationPersistentHomologyIso_hom_app' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.openCechRealizationPersistentHomologyIso_hom_app
+
+#check MetricReconstruction.PositiveReach.exists_equiv_of_star
+/--
+info: 'MetricReconstruction.PositiveReach.exists_equiv_of_star' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.exists_equiv_of_star
+
+#check MetricReconstruction.PositiveReach.mean_mem_tube
+/--
+info: 'MetricReconstruction.PositiveReach.mean_mem_tube' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.mean_mem_tube
+
+#check MetricReconstruction.PositiveReach.retract_dirac
+/--
+info: 'MetricReconstruction.PositiveReach.retract_dirac' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.retract_dirac
+
+#check MetricReconstruction.PositiveReach.adams_mirth_lemma_3_3_lt
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_lemma_3_3_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_lemma_3_3_lt
+
+#check MetricReconstruction.PositiveReach.adams_mirth_theorem_3_4_lt
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_3_4_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_3_4_lt
+
+#check MetricReconstruction.PositiveReach.adams_mirth_lemma_3_3_le
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_lemma_3_3_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_lemma_3_3_le
+
+#check MetricReconstruction.PositiveReach.adams_mirth_theorem_3_4_le
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_3_4_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_3_4_le
+
+#check MetricReconstruction.PositiveReach.mem_ambientCechLt
+/--
+info: 'MetricReconstruction.PositiveReach.mem_ambientCechLt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.mem_ambientCechLt
+
+#check MetricReconstruction.PositiveReach.mem_ambientCechLe
+/--
+info: 'MetricReconstruction.PositiveReach.mem_ambientCechLe' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.mem_ambientCechLe
+
+#check MetricReconstruction.PositiveReach.cechWithCenters_lt_eq
+/--
+info: 'MetricReconstruction.PositiveReach.cechWithCenters_lt_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.cechWithCenters_lt_eq
+
+#check MetricReconstruction.PositiveReach.cechWithCenters_le_eq
+/--
+info: 'MetricReconstruction.PositiveReach.cechWithCenters_le_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.cechWithCenters_le_eq
+
+#check MetricReconstruction.PositiveReach.cech_mean_projection
+/--
+info: 'MetricReconstruction.PositiveReach.cech_mean_projection' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.cech_mean_projection
+
+#check MetricReconstruction.PositiveReach.cech_deformation
+/--
+info: 'MetricReconstruction.PositiveReach.cech_deformation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.cech_deformation
+
+#check MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_ambient_lt
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_ambient_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_ambient_lt
+
+#check MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_ambient_le
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_ambient_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_ambient_le
+
+#check MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_lt
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_lt
+
+#check MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_le
+/--
+info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_le

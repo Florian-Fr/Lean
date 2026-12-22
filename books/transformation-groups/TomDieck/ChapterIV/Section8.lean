@@ -2,6 +2,7 @@ module
 
 public import TopComb.Mackey.Green
 public import TopComb.Mackey.BurnsideGreen
+public import TopComb.BurnsideRing.OverQuotient
 
 /-!
 # Chapter IV, Section 8: induction categories, pairings and Green functors (finite groups)
@@ -142,6 +143,25 @@ theorem proposition_IV_8_10 :
   ⟨fun hpb b => DFunLike.congr_fun ((burnsideMackey G).mackey hpb) b,
    fun f => ⟨BurnsideOver.pull_mul (toHom f), BurnsideOver.mul_push (toHom f),
      BurnsideOver.push_mul (toHom f), BurnsideOver.pull_one (toHom f)⟩⟩
+
+/-- **IV(8.10)**, the identification `U(G/H) = A(G; G/H) ≅ A(H)` (p. 276) for finite `G`:
+`[f : Y → G/H] ↦ [f⁻¹(eH)]` (the fibre over the base point, an `H`-set) is a ring isomorphism
+with inverse `[X] ↦ [G ×_H X → G/H]`; for a point `P`, `A(G; P) ≅ A(G)`, `[Y → P] ↦ [Y]`, and
+under these isomorphisms the push-forward along `G/H → P` is the induction `A(H) → A(G)` and the
+pullback is the restriction `A(G) → A(H)`. -/
+theorem proposition_IV_8_10_iso (H : Subgroup G) (P : Type u) [MulAction G P] [Unique P] :
+    (∀ (Y : Type u) [MulAction G Y] [Finite Y] (f : Y →[G] G ⧸ H),
+      quotientEquiv H (classOver Y f) = BurnsideRing.classOf (Fibre H f)) ∧
+    (∀ (X : Type u) [MulAction H X] [Finite X],
+      (quotientEquiv H).symm (BurnsideRing.classOf X) = classOver (IndGSet H X) (projHom X)) ∧
+    (∀ (Y : Type u) [MulAction G Y] [Finite Y] (f : Y →[G] P),
+      pointEquiv P (classOver Y f) = BurnsideRing.classOf Y) ∧
+    (∀ a : BurnsideOver G (G ⧸ H),
+      pointEquiv P (push (toPoint P (G ⧸ H)) a) = BurnsideRing.ind H (quotientEquiv H a)) ∧
+    ∀ b : BurnsideOver G P,
+      quotientEquiv H (pull (toPoint P (G ⧸ H)) b) = BurnsideRing.res H.subtype (pointEquiv P b) :=
+  ⟨fun Y _ _ f => quotientEquiv_classOver Y f, fun X _ _ => quotientEquiv_symm_classOf X,
+    fun Y _ _ f => pointEquiv_classOver Y f, pointEquiv_push, quotientEquiv_pull⟩
 
 /-- **IV(8.11) Proposition** (p. 277): `δ : A(G; S) → End_Ω(S)`,
 `[f : X → S] ↦ [(f, f) : X → S × S]`, is a ring homomorphism. -/

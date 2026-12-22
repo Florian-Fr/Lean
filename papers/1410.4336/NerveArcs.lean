@@ -16,6 +16,7 @@ public import NerveArcs.EvenBoundary
 public import NerveArcs.FundamentalCycle
 public import NerveArcs.OddDual
 public import NerveArcs.EvenIntersection
+public import NerveArcs.BoundaryManifold
 
 /-!
 # Nerve complexes of circular arcs

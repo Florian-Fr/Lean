@@ -4,17 +4,17 @@
 > circular arcs*, Discrete Comput. Geom. 56 (2016), 251–273,
 > [arXiv:1410.4336](https://arxiv.org/abs/1410.4336).
 
-This package formalizes the circular nerve and clique classifications in Sections 3 and 8,
-Corollary 4.2 on circular complete graphs, Gale's evenness condition (Theorem 5.2) and the
-trigonometric cyclic polytope (Proposition 5.4), the theorem of Gilbert and Smyth on positive
-homogeneous trigonometric polynomials (Theorem 5.6) with Corollary 5.7 and Theorem 5.12, the
-embedded boundary of the cyclic polytope in the odd-sphere regime (Lemma 5.8 and Theorem 5.9),
-the dual generator of Remark 5.10, Conjecture 5.11 as a proposition, the minimal generators of the
-even-dimensional homology (Proposition 6.1) with Remark 6.2, the automorphism group of the circular
-nerves and its action on homology (Lemma 7.1, Propositions 7.2 and 7.3), and the classification
-of arbitrary finite circular-arc families in Section 9. It includes the finite nerve theorem, the
-metric identifications and examples, the endpoint domination criteria, and the existence
-statement of Theorem 9.7.
+This package formalizes the circular nerve and clique classifications in Sections 3 and 8, the
+boundary manifolds of `N(n,k)` (Remark 3.7), Corollary 4.2 on circular complete graphs, Gale's
+evenness condition (Theorem 5.2) and the trigonometric cyclic polytope (Proposition 5.4), the
+theorem of Gilbert and Smyth on positive homogeneous trigonometric polynomials (Theorem 5.6) with
+Corollary 5.7 and Theorem 5.12, the embedded boundary of the cyclic polytope in the odd-sphere
+regime (Lemma 5.8 and Theorem 5.9), the dual generator of Remark 5.10, Conjecture 5.11 as a
+proposition, the minimal generators of the even-dimensional homology (Proposition 6.1) with Remark
+6.2, the automorphism group of the circular nerves and its action on homology (Lemma 7.1,
+Propositions 7.2 and 7.3), and the classification of arbitrary finite circular-arc families in
+Section 9. It includes the finite nerve theorem, the metric identifications and examples, the
+endpoint domination criteria, and the existence statement of Theorem 9.7.
 The other results are listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -34,6 +34,8 @@ machine-readable form.
 | Lemma 3.4 | `lemma_3_4`, `lemma_3_4_stable` | [`Models.lean`](NerveArcs/Models.lean) |
 | Proposition 3.5 | `proposition_3_5`, `proposition_3_5_stable` | [`Models.lean`](NerveArcs/Models.lean) |
 | Theorem 3.6 | `theorem_3_6_odd`, `theorem_3_6_even`, `theorem_3_6_regimes` | [`Models.lean`](NerveArcs/Models.lean) |
+| Remark 3.7 | `remark_3_7` | [`BoundaryManifold.lean`](NerveArcs/BoundaryManifold.lean) |
+| Remark 3.7, the faces of the boundary of `N(n,k)` | `mem_pureBoundary_nervePre_iff`, `isPure_nervePre` | [`BoundaryFaces.lean`](NerveArcs/BoundaryFaces.lean) |
 | Section 4, chromatic number | `chromaticNumber_circularComplete`, `chromaticNumber_circularComplete_eq_ceil` | [`CircularGraph.lean`](NerveArcs/CircularGraph.lean) |
 | Section 4, neighborhood complex | `neighborhoodPre_circularComplete` | [`CircularGraph.lean`](NerveArcs/CircularGraph.lean) |
 | Corollary 4.2 | `corollary_4_2`, `corollary_4_2_ite` | [`Connectivity.lean`](NerveArcs/Connectivity.lean) |
@@ -78,8 +80,6 @@ machine-readable form.
 
 **Not formalized:**
 
-* Remark 3.7 describes the boundary manifolds by PL manifold recognition, which the library does
-  not contain.
 * Theorem 4.1 (Lovász, cited) is not needed: Corollary 4.2 is proved by a direct calculation.
 * Conjecture 5.11 is open; it is stated as the proposition `Conjecture_5_11`, with no proof
   asserted.
@@ -98,6 +98,8 @@ machine-readable form.
 | Section 2, domination and minimality | `Dominated`, `IsMinimal` | [`DiscreteArcs.lean`](NerveArcs/DiscreteArcs.lean) |
 | Definition 3.1, cyclic interval | `discreteInterval` | [`Models.lean`](NerveArcs/Models.lean) |
 | Definition 3.2, circular nerve | `nerveModel` | [`Models.lean`](NerveArcs/Models.lean) |
+| Remark 3.7, boundary of a pure complex | `pureBoundary` | [`BoundaryFaces.lean`](NerveArcs/BoundaryFaces.lean) |
+| Remark 3.7, twisted sphere product `S^m ×~ S¹` | `TwistedSphereProduct`, `twistedCover` | [`BoundaryManifold.lean`](NerveArcs/BoundaryManifold.lean) |
 | Definition 8.1, circular clique complex | `cliqueModel` | [`Models.lean`](NerveArcs/Models.lean) |
 | Section 4, circular complete graph | `circularComplete`, `neighborhoodPre`, `neighborhoodComplex` | [`CircularGraph.lean`](NerveArcs/CircularGraph.lean) |
 | Definition 5.1, cyclic polytope `C_d(n)` | `cyclicPolytope`, `TopComb.Polytope.momentPt` | [`CyclicPolytopes.lean`](NerveArcs/CyclicPolytopes.lean) |
@@ -182,6 +184,14 @@ homology `singularH m` of the realization, where `h ∈ D_{2n}` acts by
 maximal faces of `∂C_{2l+2}(n)` are the even block sets with `l + 1` blocks, and `gⁱΔ` is the
 image of the vertex set of `Δ` under `rot n i`.
 
+**Remark 3.7.** `pureBoundary K d` is the subcomplex generated by the faces of `K` with `d`
+vertices that lie in exactly one maximal face (`Maximal (· ∈ K)`); `remark_3_7` applies it to
+`nervePre n k` with `d = k`, the number of vertices of a `(k-1)`-face. `S^{k-2} × S¹` is
+`Metric.sphere (0 : EuclideanSpace ℝ (Fin (k - 1))) 1 × Circle`. The twisted sphere product
+`TwistedSphereProduct m` is the set of `(w, y, z) ∈ ℂ × ℝ^m × S¹` with `|w|² + |y|² = 1` and
+`w² = |w|² z`; `twistedCover_surjective` and `twistedCover_eq_iff` identify it with the quotient
+of `S^m × ℝ` by `((a, y), t) ∼ ((-a, y), t + 1)`, the mapping torus of a reflection of `S^m`.
+
 **Remark 5.10.** An `(n,k)`-admissible set is a set of vertices `a₁ < ⋯ < a_{2l+2}` of `ℤ/n`
 (represented by `0, …, n - 1`) with the printed conditions for `a₀ = 0` (`IsAdmissibleSeq`), and
 `oddBeta n k l` is the cochain with value `1` on admissible sets, each listed in increasing order,
@@ -220,6 +230,12 @@ is included.
 then `N(𝒰) ≃ K`. `theorem_2_2` assumes in addition that `K` is finite and that the covering
 family is finite, the form used for the circular models. This version is confirmed by the
 author.
+
+**Remark 3.7.** The paper obtains the boundary manifolds from Kühnel–Lassmann and
+Bagchi–Datta. `remark_3_7` proves them directly, and reads "is a triangulation of" as a
+homeomorphism from the polyhedron of the boundary onto the named space; the PL structure is not
+addressed. It also states that `N(n,k)` is pure of dimension `k`, as the definition of the
+boundary requires.
 
 **Lemma 3.4.** The paper states that if `K` is the union of two contractible subcomplexes `K₁`
 and `K₂`, then `K ≃ Σ(K₁ ∩ K₂)`. `lemma_3_4` states this with the simplicial suspension, whose
@@ -368,6 +384,11 @@ NerveArcs/HomologyAction.lean     the dihedral action on homology (Propositions 
 NerveArcs/FundamentalCycle.lean   the fundamental cycle of the boundary of C_{2d}(n)
 NerveArcs/OddDual.lean            the dual generator of the odd homology (Remark 5.10)
 NerveArcs/EvenIntersection.lean   N(n,k) ∩ ∂C_{2l+2}(n) (Remark 6.2)
+NerveArcs/BoundaryFaces.lean      the faces of the boundary of N(n,k) (Remark 3.7)
+NerveArcs/BoundaryCover.lean      windows of the universal cover of the boundary
+NerveArcs/BoundaryFourier.lean    real Fourier coordinates on ℤ/k
+NerveArcs/BoundaryCoords.lean     global coordinates on the boundary
+NerveArcs/BoundaryManifold.lean   the boundary manifolds (Remark 3.7)
 Audit.lean                        statements and axiom checks
 scripts/verify.sh                 verification of this package
 ```

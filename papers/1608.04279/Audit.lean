@@ -208,6 +208,52 @@ info: 'ReayThrackles.theorem_5_1_eq' depends on axioms: [propext, Classical.choi
 #guard_msgs (whitespace := lax) in
 #print axioms ReayThrackles.theorem_5_1_eq
 
+#check ReayThrackles.sevenGonTriangles
+
+#check ReayThrackles.heptagonVertex
+
+#check ReayThrackles.NaiveConjecture
+
+#check ReayThrackles.card_sevenGonTriangles
+
+/--
+info: 'ReayThrackles.card_sevenGonTriangles' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ReayThrackles.card_sevenGonTriangles
+
+#check ReayThrackles.sevenGon_example
+
+/--
+info: 'ReayThrackles.sevenGon_example' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ReayThrackles.sevenGon_example
+
+#check ReayThrackles.not_naiveConjecture
+
+/--
+info: 'ReayThrackles.not_naiveConjecture' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ReayThrackles.not_naiveConjecture
+
+#check ReayThrackles.WeakLinThrackle
+
+#check ReayThrackles.pyramidThrackle
+
+#check ReayThrackles.pyramid_remark
+
+/--
+info: 'ReayThrackles.pyramid_remark' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ReayThrackles.pyramid_remark
+
 /-! ## Supporting results: the planar three-ray construction and the thrackle bounds -/
 
 #check ReayThrackles.not_mem_convexHull_of_unique_zero

@@ -246,3 +246,187 @@ All numbered results are checked below.
 /-- info: 'TverbergConstraints.example_2_no_auxiliary_integer' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms TverbergConstraints.example_2_no_auxiliary_integer
+
+#check TverbergConstraints.simplex_labeling
+/--
+info: 'TverbergConstraints.simplex_labeling' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.simplex_labeling
+
+#check TverbergConstraints.affine_rainbow_hulls
+/--
+info: 'TverbergConstraints.affine_rainbow_hulls' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.affine_rainbow_hulls
+
+#check TverbergConstraints.mixed_counts
+/--
+info: 'TverbergConstraints.mixed_counts' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.mixed_counts
+
+#check TverbergConstraints.mixed_rainbow_hulls
+/--
+info: 'TverbergConstraints.mixed_rainbow_hulls' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.mixed_rainbow_hulls
+
+#check TverbergConstraints.mixed_rainbow_subsets
+/--
+info: 'TverbergConstraints.mixed_rainbow_subsets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.mixed_rainbow_subsets
+
+#check TverbergConstraints.one_large_color
+/--
+info: 'TverbergConstraints.one_large_color' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.one_large_color
+
+#check TverbergConstraints.colored_radon
+/--
+info: 'TverbergConstraints.colored_radon' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.colored_radon
+
+#check TverbergConstraints.typeB_parameter
+/--
+info: 'TverbergConstraints.typeB_parameter' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_parameter
+
+#check TverbergConstraints.typeB_parameter_rat
+/--
+info: 'TverbergConstraints.typeB_parameter_rat' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_parameter_rat
+
+#check TverbergConstraints.typeB_rainbow_simplex
+/--
+info: 'TverbergConstraints.typeB_rainbow_simplex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_rainbow_simplex
+
+#check TverbergConstraints.typeB_rainbow
+/--
+info: 'TverbergConstraints.typeB_rainbow' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_rainbow
+
+#check TverbergConstraints.typeB_complete
+/--
+info: 'TverbergConstraints.typeB_complete' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_complete
+
+#check TverbergConstraints.mixed_rainbow_subcomplex
+/--
+info: 'TverbergConstraints.mixed_rainbow_subcomplex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.mixed_rainbow_subcomplex
+
+#check TverbergConstraints.typeB_rainbow_subcomplex
+/--
+info: 'TverbergConstraints.typeB_rainbow_subcomplex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_rainbow_subcomplex
+
+#check TverbergConstraints.typeB_subcomplex_transversals
+/--
+info: 'TverbergConstraints.typeB_subcomplex_transversals' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.typeB_subcomplex_transversals
+
+#check TverbergConstraints.rainbow_partition_extension
+/--
+info: 'TverbergConstraints.rainbow_partition_extension' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.rainbow_partition_extension
+
+#check TverbergConstraints.labeled_optimal_colored_tverberg
+/--
+info: 'TverbergConstraints.labeled_optimal_colored_tverberg' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.labeled_optimal_colored_tverberg
+
+#check TverbergConstraints.labeled_bmz
+/--
+info: 'TverbergConstraints.labeled_bmz' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.labeled_bmz
+
+#check TverbergConstraints.bmz_point_sets
+/--
+info: 'TverbergConstraints.bmz_point_sets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.bmz_point_sets
+
+#check TverbergConstraints.transversal_size_bound
+/--
+info: 'TverbergConstraints.transversal_size_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.transversal_size_bound
+
+#check TverbergConstraints.complete_transversals_of_succ_prime
+/--
+info: 'TverbergConstraints.complete_transversals_of_succ_prime' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.complete_transversals_of_succ_prime
+
+#check TverbergConstraints.barany_larman_two
+/--
+info: 'TverbergConstraints.barany_larman_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.barany_larman_two
+
+#check TverbergConstraints.barany_larman_line
+/--
+info: 'TverbergConstraints.barany_larman_line' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TverbergConstraints.barany_larman_line

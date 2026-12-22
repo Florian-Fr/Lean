@@ -304,6 +304,27 @@ each. -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHRTopology.theorem_6_3
 
+#check GHRTopology.theorem_6_3_general
+/--
+info: 'GHRTopology.theorem_6_3_general' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_6_3_general
+
+#check GHRTopology.claim_cohdim
+/-- info: 'GHRTopology.claim_cohdim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.claim_cohdim
+
+#check GHRTopology.theorem_6_1
+/--
+info: 'GHRTopology.theorem_6_1' depends on axioms:
+  [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.theorem_6_1
+
 #check GHRTopology.theorem_6_1_of_le
 /-- info: 'GHRTopology.theorem_6_1_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -323,3 +344,11 @@ each. -/
 /-- info: 'GHRTopology.corollary_6_2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GHRTopology.corollary_6_2
+
+#check GHRTopology.discrete_octants
+/--
+info: 'GHRTopology.discrete_octants' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms GHRTopology.discrete_octants

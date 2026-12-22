@@ -82,6 +82,7 @@ explains where the formal statements differ from the printed ones.
 | [`books/using-borsuk-ulam`](books/using-borsuk-ulam/) | J. Matoušek, *Using the Borsuk–Ulam Theorem. Lectures on Topological Methods in Combinatorics and Geometry*, written in cooperation with A. Björner and G. M. Ziegler, Universitext, Springer, 2003; corrected 2nd printing 2008, ISBN 978-3-540-00362-5 | `usingBorsukUlam` | `lib/` |
 | [`books/compact-transformation-groups`](books/compact-transformation-groups/) | G. E. Bredon, *Introduction to Compact Transformation Groups*, Pure and Applied Mathematics 46, Academic Press, New York and London, 1972; Library of Congress Catalog Card Number 75-180794 | `compactTransformationGroups` | `lib/` |
 | [`books/transformation-groups`](books/transformation-groups/) | T. tom Dieck, *Transformation Groups*, de Gruyter Studies in Mathematics 8, Walter de Gruyter, Berlin and New York, 1987; ISBN 3-11-009745-1 | `transformationGroupsTomDieck` | `lib/` |
+| [`books/degree-theory-equivariant-maps`](books/degree-theory-equivariant-maps/) | A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, Lecture Notes in Mathematics 1632, Springer, Berlin and Heidelberg, 1996. ISBN 3-540-61529-6 | `degreeTheoryKushkuleyBalanov` | `lib/` |
 
 ## The library
 
@@ -90,7 +91,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and a few further modules: 2,586 modules, about 669,000 lines, plus 199 modules
+catalogue use, and a few further modules: 3,275 modules, about 789,000 lines, plus 199 modules
 vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
@@ -107,8 +108,31 @@ vendored from the PaperLib library of
 `TopComb.KTheory.BottTensor`, `TopComb.KTheory.BundleSum`, `TopComb.KTheory.BundleRange`,
 `TopComb.PLMfd.CrossSphereMesh`, `TopComb.Index.FadellHusseini.VolovikovIndex`,
 `TopComb.Volovikov.InfiniteExample`, `TopComb.Volovikov.SerreRows`,
-`TopComb.Cohomology.Grassmann.Stong` and `TopComb.Cohomology.Grassmann.WronskianBound`. The
-library's `Audit/` files check the axioms of its main results.
+`TopComb.Cohomology.Grassmann.Stong`, `TopComb.Cohomology.Grassmann.WronskianBound`,
+`TopComb.Adams.ComplexCliffordPencil`, `TopComb.Adams.ComplexHopf`, `TopComb.Adams.MatrixPencil`,
+`TopComb.Adams.ProjectiveCell`, `TopComb.Adams.ProjectiveRestriction`,
+`TopComb.BurnsideRing.Connected`, `TopComb.BurnsideRing.MarkExpansion`,
+`TopComb.BurnsideRing.RationalIdempotents`, `TopComb.Cech.PeriodicHomeomorphism`,
+`TopComb.Cohomology.DeRham.Periods`, `TopComb.Cohomology.Grassmann.CategoricalCover`,
+`TopComb.Cohomology.Grassmann.HeightBounds`, `TopComb.Cohomology.Grassmann.MaximalPower`,
+`TopComb.Convex.Expectation`, `TopComb.Convex.HellyBounded`, `TopComb.Convex.MinimaxDeterminant`,
+`TopComb.Convex.StrictKirchberger`, `TopComb.Convex.UniformApproximation`,
+`TopComb.Dimension.FreeSphereMaps`, `TopComb.FairDivision.ConsensusHalving`,
+`TopComb.FairDivision.Multilabeled`, `TopComb.FairDivision.WeakKKM`,
+`TopComb.Index.Hyperoctahedral.ExistsZero`, `TopComb.Index.OrbitCoincidence`,
+`TopComb.Index.SeparatedRanks`, `TopComb.Kneser.ColorfulParts`, `TopComb.Manifold.CompactCircle`,
+`TopComb.Manifold.StrongWhitney.CompactWhitney`, `TopComb.MassPartition.Atomic`,
+`TopComb.MassPartition.DihedralPowers`, `TopComb.MassPartition.DimensionDrop`,
+`TopComb.MassPartition.OrthantMarginal`, `TopComb.MassPartition.ThirdBisector`,
+`TopComb.MetricThickening.LipschitzBarycenter`, `TopComb.MetricThickening.PowerDiameter`,
+`TopComb.MetricThickening.Reach`, `TopComb.MetricThickening.ReachBall`,
+`TopComb.MetricThickening.ReachNormal`, `TopComb.MetricThickening.ReachVariance`,
+`TopComb.Nerve.CoverMorphism`, `TopComb.Nerve.Dowker`, `TopComb.Nerve.FacetNerve`,
+`TopComb.Nerve.StrongCore`, `TopComb.Riemannian.Jung.PlanarJung`,
+`TopComb.Homotopy.Freudenthal.StableStem`, `TopComb.Cohomology.Grassmann.TwoInFour`,
+`TopComb.Cohomology.Grassmann.TwoInEight` and
+`TopComb.TransformationGroups.ReductionHomotopyProduct`. The library's `Audit/` files check the
+axioms of its main results.
 
 ## The Catalogue of Topological Bounds
 
@@ -121,7 +145,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (68 papers); the authors of these papers were not involved. Each
+formalized in this collection (133 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the

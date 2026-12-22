@@ -4,6 +4,7 @@ public import Mathlib.RepresentationTheory.Coinduced
 public import TopComb.TransformationGroups.InductionAdjunction
 public import TopComb.TransformationGroups.InductionFormulas
 public import TopComb.TransformationGroups.Coinduction
+public import TopComb.TransformationGroups.MultiplicativePushforward
 public import TopComb.TransformationGroups.PointedInduction
 
 /-!
@@ -221,5 +222,31 @@ theorem proposition_I_4_9 {X : Type*} [TopologicalSpace X] [MulAction H X]
   ⟨PointedInduced.homotopyEquiv hy₀, PointedInduced.homotopyEquiv_mk hy₀,
     PointedInduced.restrict_apply, PointedInduced.homotopyEquiv_symm_mk hy₀,
     PointedInduced.extend_apply hy₀⟩
+
+open TopComb.MultiplicativePushforward in
+omit [IsTopologicalGroup G] in
+/-- **Display I.(4.13)** (p. 36), `p^* φ₍ₘ₎ = F₍ₘ₎ P^*`. Take `G`-maps `φ : A → B` and
+`p : D → B` of finite discrete `G`-sets, and a `G`-space `X` over `A` via `q`. The projections
+of `C = A ×_B D` are `P : C → A` and `F : C → D`. Read the multiplicative pushforward at `b`
+as the product of the fibres `Xₐ` over `φ a = b`. The two spaces over `D` are `G`-homeomorphic,
+with the coordinate at `a` carried to the coordinate at `(a, d)`. The proof only needs finiteness
+of `A` and `D` for continuity of the actions. Naturality in `X` is
+`TopComb.MultiplicativePushforward.baseChange_natural`. -/
+theorem display_I_4_13 {A B D X : Type*} [MulAction G A] [MulAction G B] [MulAction G D]
+    [MulAction G X] [TopologicalSpace A] [TopologicalSpace B] [TopologicalSpace D]
+    [TopologicalSpace X] [DiscreteTopology A] [DiscreteTopology B] [DiscreteTopology D]
+    [Finite A] [Finite D] [ContinuousSMul G A] [ContinuousSMul G B] [ContinuousSMul G D]
+    [ContinuousSMul G X] {φ : A → B} {p : D → B} {q : X → A}
+    (hφ : ∀ (g : G) (a : A), φ (g • a) = g • φ a)
+    (hq : ∀ (g : G) (x : X), q (g • x) = g • q x)
+    (hp : ∀ (g : G) (d : D), p (g • d) = g • p d) :
+    ContinuousSMul G (MultiplicativePushforward.Pullback hφ hq hp) ∧
+    ContinuousSMul G (PushforwardPullback hφ hq hp) ∧
+    ∃ Φ : MultiplicativePushforward.Pullback hφ hq hp ≃ₜ PushforwardPullback hφ hq hp,
+      (∀ (g : G) z, Φ (g • z) = g • Φ z) ∧ (∀ z, proj (Φ z) = z.1.2) ∧
+      ∀ z (c : fiberProduct φ p hφ hp) (hc : fiberProductSnd hφ hp c = (Φ z).1)
+        (ha : φ c.1.1 = z.1.1.1), ((Φ z).2 ⟨c, hc⟩).1.1.1 = (z.1.1.2 ⟨c.1.1, ha⟩).1 :=
+  ⟨inferInstance, inferInstance, baseChange hφ hq hp, baseChange_smul hφ hq hp,
+    baseChange_proj hφ hq hp, baseChange_apply hφ hq hp⟩
 
 end TomDieck

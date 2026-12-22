@@ -4,11 +4,10 @@
 > hyperplane mass partition problem*, Trans. Amer. Math. Soc. 370 (2018),
 > [arXiv:1502.02975](https://arxiv.org/abs/1502.02975).
 
-This package formalizes results of Sections 2–5 and 7 of the paper, and Lemma 6.4, the case
-`dim X ≤ dim W` of Theorem 6.3, the case `dk ≤ (2^k − 1) j + 1` of Theorem 6.1 (which is all of
-Theorem 6.1 for `k = 3`) and Corollary 6.2 from Section 6. The results not formalized are listed
-under "Not formalized". Lemma 5.6 is stated with the computed value of the degree (see
-"Differences from the paper").
+This package formalizes results of Sections 2–7, including all numbered results of Section 6
+and the claim on the cohomological dimension of the free configuration space. The results not
+formalized are listed under "Not formalized". Lemma 5.6 is stated with the computed value of
+the degree (see "Differences from the paper").
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -47,8 +46,12 @@ machine-readable form.
 | Lemma 5.6 for `j = 2^t + 1`, `t ≥ 2` (`deg φ̃ ≡ 4 mod 8`) | `lemma_5_6_two_pow_add_one` | [`StandardDegree.lean`](GHRTopology/StandardDegree.lean) |
 | Lemma 6.4 (Bredon, Exercise III.9) | `lemma_6_4` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
 | Lemma 6.4, for pairs `(X, A)` | `TopComb.Smith.quotient_subsingleton_cohomology_int_gt` | [`Smith/TopVanishing.lean`](../../lib/TopComb/Smith/TopVanishing.lean) |
+| Theorem 6.3 | `theorem_6_3_general` | [`SectionSix.lean`](GHRTopology/SectionSix.lean) |
 | Theorem 6.3, for `dim X ≤ dim W` | `theorem_6_3` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
 | proof of Theorem 6.3, the obstruction in `H^{dim W}(X/G; ℤ)` | `TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton` | [`TopObstruction/Cohomological.lean`](../../lib/TopComb/TopObstruction/Cohomological.lean) |
+| Theorem 6.3, extension over successive skeleta | `TopComb.TopObstruction.higher_step`, `TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton_ge` | [`TopObstruction/HigherStep.lean`](../../lib/TopComb/TopObstruction/HigherStep.lean), [`TopObstruction/Higher.lean`](../../lib/TopComb/TopObstruction/Higher.lean) |
+| Theorem 6.1 | `theorem_6_1` | [`SectionSix.lean`](GHRTopology/SectionSix.lean) |
+| Claim, cohomological dimension of `Z_{d,k}` | `claim_cohdim` | [`SectionSix.lean`](GHRTopology/SectionSix.lean) |
 | Theorem 6.1, for `dk ≤ (2^k − 1) j` | `theorem_6_1_of_le` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
 | proof of Theorem 6.1, a `W_k`-equivariant triangulation of `Y_{d,k} = (S^d)^k` in which `Y_{d,k}^{>1}` is a subcomplex | `TopComb.MassPartition.triHomeo`, `TopComb.MassPartition.triHomeo_pAct`, `TopComb.MassPartition.mem_freeConfig_triHomeo_iff` | [`MassPartition/CubeTriangulation.lean`](../../lib/TopComb/MassPartition/CubeTriangulation.lean) |
 | proof of Theorem 6.1, a `W_k`-map from `Z_{d,k}` to a free `W_k`-complex of dimension `dk − 1` | `TopComb.MassPartition.freeMap_wkAct`, `TopComb.MassPartition.exists_spine`, `TopComb.MassPartition.eq_one_of_smul_eq` | [`MassPartition/FreeComplex.lean`](../../lib/TopComb/MassPartition/FreeComplex.lean), [`MassPartition/Spine.lean`](../../lib/TopComb/MassPartition/Spine.lean) |
@@ -76,18 +79,8 @@ equivariant Hopf theorem (Lemma 4.2, cited from tom Dieck), the circle of common
 that Corollary 5.4 uses (see "Differences"); for general compact manifolds and actions it is not
 formalized. Matschke's reduction (3.2) (cited) is not
 formalized; the only result that uses it, the remark after Theorem 5.1, follows from the exact value
-`Δ(2^t, 2) = 3·2^{t−1}` of the library. In Section 6, Theorem 6.3 is formalized in the case
-`dim X ≤ dim W`, where the only obstruction lies in `H^{dim W}(X/G; ℤ)`; for `dim X > dim W` its
-proof uses the obstructions with coefficients `π_{dim W}(S(W)) ≅ π_{dim W + 1}(S(W)) ≅ ℤ/2`, and
-obstruction theory with these coefficients is not available in the library. Theorem 6.1 is
-formalized in the case `dk ≤ (2^k − 1) j + 1` (see "Differences"), which contains the case `k = 3`
-and Corollary 6.2 (`dk = 16 = dim U_4 + 1`). The case `dk = (2^k − 1) j + 2` (possible for
-`k ≥ 4`) and the claim `cohdim Z_{d,k} = (d − 1)k + 1` are not formalized: the former needs
-Theorem 6.3 beyond the case above, the latter Poincaré–Lefschetz duality for the complement of
-`Y_{d,k}^{>1}` in `(S^d)^k` in all degrees and the nerve lemma for the cover by the `L^±_{s,r}`
-with the homotopy type of the type-`B` intersection poset. Lemma 7.6 does not hold
-in general (Example 7.7);
-it is stated as a definition. Section 8 discusses other papers and has no numbered results.
+`Δ(2^t, 2) = 3·2^{t−1}` of the library. Lemma 7.6 does not hold in general (Example 7.7).
+It is stated as a definition. Section 8 discusses other papers and has no numbered results.
 
 ## Definitions
 
@@ -101,6 +94,7 @@ it is stated as a definition. Section 8 discusses other papers and has no number
 | no `W_k`-map `Y_{d,k} → S(U_k^{⊕j})` | `AllWkMapsVanish` | [`Bounds.lean`](GHRTopology/Bounds.lean) |
 | `U_k^{⊕j}`, `U_k^{⊕(j−1)} ⊕ ⨁_{α ∈ B} V_α` | `sumZero`, `lastBlockB` | [`Bounds.lean`](GHRTopology/Bounds.lean) |
 | `Y_{d−1,k} ⊆ Y_{d,k}`, the map `Φ` of Proposition 3.3 | `equator`, `toEquator`, `lastRow` | [`Bounds.lean`](GHRTopology/Bounds.lean) |
+| Integral simplicial cohomology of `K` | `cohomInt` | [`EquivariantMaps.lean`](GHRTopology/EquivariantMaps.lean) |
 | number of carries | `carries` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | unoriented hyperplanes, the equipartitions counted in Lemma 5.5 | `hyperplane`, `unorientedPairsThroughOrigin` | [`TwoPowPlusOne.lean`](GHRTopology/TwoPowPlusOne.lean) |
 | test space `U_k^{⊕j}`, test sphere `S(U_k^{⊕j})` | `TopComb.SphereDegree.testSpace`, `TopComb.SphereDegree.testSphere` | [`Index/SphereDegree.lean`](../../lib/TopComb/Index/SphereDegree.lean) |
@@ -350,12 +344,22 @@ complex `K/G`, and `H^i(−; ℤ)` and `cohdim` as simplicial cohomology with in
 (`cohomInt`). In Theorem 6.3 the free `G`-CW complex `X` is a finite simplicial complex with a
 regular action that is free on the vertices (the proof applies Lemma 6.4 to `X`, which needs `X`
 compact), the orthogonal representation is a homomorphism `ρ : G →* (W ≃ₗᵢ[ℝ] W)`, and the map
-`X → S(W)` is a continuous equivariant map on the realization `|K| ⊂ ℝ^ι`. Theorem 6.3 is stated
-for `dim X ≤ dim W`, so that `I ⊆ {dim W − 1}`; hypothesis (i) is
-`(∃ i ≥ 2, H^i(X; ℤ) ≠ 0) ∧ ∀ i ≥ dim W, H^i(X; ℤ) = 0`, and hypothesis (ii) for
-`i = dim W − 1` (required only when `dim X = dim W`) is read as "every element of `G` acts on `W`
-with positive determinant", which is how the proof of Theorem 6.1 (ii) verifies it. These readings
-are confirmed by the author.
+`X → S(W)` is a continuous equivariant map on the realization `|K| ⊂ ℝ^ι`. The statement
+`theorem_6_3` treats `dim X ≤ dim W`. It reads hypothesis (i) as
+`(∃ i ≥ 2, H^i(X; ℤ) ≠ 0) ∧ ∀ i ≥ dim W, H^i(X; ℤ) = 0` and hypothesis (ii) for
+`i = dim W − 1` as positive determinants when `dim X = dim W`. These readings are confirmed
+by the author.
+
+**Theorem 6.3, arbitrary dimension.** `theorem_6_3_general` uses the same simplicial model and
+hypothesis (i). The paper asks for the trivial action on `π_i S(W)` for each
+`dim W − 1 ≤ i < dim X`. When this range is nonempty, the Lean statement requires positive
+determinants. The action on the first group in the range is by the sign of the determinant.
+Every orientation-preserving orthogonal transformation is homotopic to the identity on the
+sphere, so the condition also gives trivial action in all higher degrees.
+
+**Section 6, claim in Theorem 6.1.** `claim_cohdim` expresses `cohdim Z_{d,k} = (d − 1)k + 1`
+by saying that `(d − 1)k + 1` is the greatest degree with nonzero integral singular cohomology.
+Here `Z_{d,k}` is the open subspace `freeOpens d k` of `(S^d)^k`.
 
 **Section 6, Theorem 6.1 for `dk ≤ (2^k − 1) j`.** The statement is the printed one with the
 additional hypothesis `dk ≤ (2^k − 1) j`; the map `Z_{d,k} → S(U_k^{⊕j})` is continuous on the
@@ -377,8 +381,8 @@ is the printed statement with the additional hypothesis `dk ≤ (2^k − 1) j + 
 printed hypothesis implies it, and `theorem_6_1_three` is Theorem 6.1 for `k = 3` as printed.
 `corollary_6_2` is the printed statement, with the map continuous on `Z_{4,4}` and equivariant for
 `wkTest 1 4`. The printed proof uses `cohdim Z_{d,k} = (d − 1)k + 1` (the claim); the
-formalization uses only the top degree of the `(dk − 1)`-dimensional spine `X` above: for
-`dk = (2^k − 1) j + 1 = dim U + 1` the obstruction lies in `H^{dim U}(X/W_k; ℤ)`, which vanishes
+proof of this case uses only the top degree of the `(dk − 1)`-dimensional spine `X` above.
+For `dk = (2^k − 1) j + 1 = dim U + 1` the obstruction lies in `H^{dim U}(X/W_k; ℤ)`, which vanishes
 (Lemma 6.4 in its mod `p` form) because `H_{dk−1}(X; 𝔽_p) = 0`. The realization of `X` is a
 retract of `Z_{d,k}` (the subdivision map `|X| → |T| ∖ |L|` followed by the map to
 `Δ(T ∖ L)` and the spine retraction is the identity), and
@@ -404,6 +408,8 @@ the top lid (`exampleMap_topLid_zeros`). This encoding, with Lemma 7.6 as the pr
 | Result | Lean | File |
 | --- | --- | --- |
 | Lemma 5.2 without the divisibility hypothesis | `lemma_5_2'` | [`EquatorDegree.lean`](GHRTopology/EquatorDegree.lean) |
+| Equivariant map for `3 ≤ k ≤ d + 1` and `(d − 1)k + 1 < (2^k − 1)j` | `TopComb.MassPartition.exists_wkMap_of_cohdim_lt` | [`MassPartition/FreeMapsHigher.lean`](../../lib/TopComb/MassPartition/FreeMapsHigher.lean) |
+| Three affine planes in `ℝ³` such that each of the eight open sign regions contains at most `⌊n/8⌋` of the `n` labeled points. Points on the planes are excluded from each count. See [Yao–Dobkin–Edelsbrunner–Paterson](https://doi.org/10.1137/0218025). | `discrete_octants` | [`DiscreteOctants.lean`](GHRTopology/DiscreteOctants.lean) |
 
 ## Dependencies
 
@@ -473,6 +479,18 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
   `TopComb.bijective_dualityMap`, and `TopComb/Nerve/ComplementEval.lean`):
   `H_{dk−1}(Z_{d,k}) = 0`, the spine as a retract of `Z_{d,k}`, the positive determinants, and the
   case `dk ≤ (2^k − 1) j + 1` of Theorem 6.1;
+* `TopComb/TopObstruction/Higher.lean` and `HigherStep.lean` give the equivariant extension
+  over successive skeleta for Theorem 6.3. The obstruction classes use the Hurewicz isomorphism
+  on simplex boundaries and skeleta. `TopComb/Smith/AllCoefficients.lean` passes from integral
+  cohomology vanishing to vanishing with arbitrary abelian coefficients.
+* For the upper bound in `claim_cohdim`, `TopComb/MassPartition/DiagonalNeighborhood.lean`
+  gives arbitrarily small `(k − 3)`-connected neighbourhoods of the signed diagonals.
+  `TopComb/Cohomology/OpenComplement.lean` uses duality and excision to give homology vanishing
+  in `FreeVanishing.lean`. The universal coefficient theorem gives the cohomology bound in
+  `FreeCohomology.lean`. For the lower bound `FreeNonvanishing.lean` exhibits a retract, the
+  closed manifold of `k − 1` unit tangent vectors based at one point of `S^d`. Its dimension is
+  `d + (k − 1)(d − 1) = (d − 1)k + 1`. `FreeMapsHigher.lean` applies the upper bound to the
+  spine for Theorem 6.1.
 * Mathlib's convex hulls, affine independence and Euclidean spaces for Section 7
   ([`RamosLemma.lean`](GHRTopology/RamosLemma.lean)).
 
@@ -487,10 +505,8 @@ scripts/verify.sh               # build, axiom audit, kernel replay of this pack
 `scripts/verify.sh` builds the package with warnings as errors, runs [`Audit.lean`](Audit.lean)
 (the statement of every result and a `#print axioms` guard for each), and replays the modules
 of this package through Lean's kernel with `leanchecker`. It also builds, audits and replays the
-twenty-two library modules listed in the script (the `W_k` scheme, the reductions, the
-equivariant extension, the bisectors, the degrees on products of spheres and the standard
-configuration, the equivariant Hopf theorem, and for Section 6 the orbit complexes, the top
-obstruction and the spine of `Z_{d,k}`).
+library modules listed in the script, including the cohomology calculations, obstruction
+theory and equivariant maps of Section 6.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -506,11 +522,13 @@ GHRTopology/
   TwoPowPlusOne.lean     Section 5: Theorem 5.1, Lemmas 5.5, 5.7
   EquivariantMaps.lean   Section 6: Lemma 6.4, Theorem 6.3 for dim X ≤ dim W, Theorem 6.1 for
                          dk ≤ (2^k − 1) j + 1, Corollary 6.2
+  SectionSix.lean        Theorems 6.1 and 6.3, claim on cohomological dimension
   RamosLemma.lean        Section 7: (B^p)^q_≤, Definitions 7.4, 7.5, Lemma 7.6 as a definition
   RamosTestMap.lean      Section 7: Propositions 7.1, 7.3, Definition 7.2
   RamosExample.lean      Section 7: Example 7.7
 Audit.lean               statements and axiom checks
 scripts/verify.sh        verification of this package
+GHRTopology/DiscreteOctants.lean                Three-plane partitions of point sets
 ```
 
 ## License and authorship

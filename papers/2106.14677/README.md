@@ -5,11 +5,12 @@
 
 The package formalizes Theorems 1–6 (Theorems 2–4 for metric thickenings, with their coindex and
 cohomological-index clauses), Lemmas 2.1 and 2.2 with the latter's optimality, Remark 3.1,
-Corollaries 3.2, 4.1 and 4.4, Remark 4.2 for explicit codes, odd spheres and the circle,
-Example 4.5, Section 5, Theorems 9–15, and Remarks 6.1 and 6.2, together with the homotopy types
-`S^d_δ ≃ S^d` for `δ ≤ π/2` (Section 3), `S¹_δ ≃ S¹` for `δ < 2π/3` (the `k = 0` member of the
-circle family of Section 2.1) and `S¹_{2π/3} ≃ S³` (Section 8). Theorem 4 uses an isometric action,
-and Lemma 5.3 is formalized in a corrected form, described under "Differences from the paper".
+Corollaries 3.2, 4.1 and 4.4, Remark 4.2 for explicit codes, odd spheres and the circle, with
+its comparison of the two bounds, Example 4.5, Section 5, Theorems 9–15, and Remarks 6.1 and
+6.2, together with the homotopy types `S^d_δ ≃ S^d` for `δ ≤ π/2` (Section 3), `S¹_δ ≃ S¹` for
+`δ < 2π/3` (the `k = 0` member of the circle family of Section 2.1) and `S¹_{2π/3} ≃ S³`
+(Section 8). Theorem 4 uses an isometric action, and Lemma 5.3 is formalized in a corrected form,
+described under "Differences from the paper".
 Remark 6.1 is stated in the paper without proof; its Lean proof is an argument supplied by the
 formalization, also described there. The remaining results are listed under "Not formalized".
 
@@ -54,6 +55,8 @@ machine-readable form.
 | Remark 4.2, 600-cell | `remark_4_2_hexacosichoron`, `remark_4_2_hexacosichoron_cara` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, cited bound on `S³` | `remark_4_2_hexacosichoron_circles` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Remark 4.2, `c_{2k+1}(S¹) = 2πk/(2k+1)` | `remark_4_2_circle` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
+| Remark 4.2, the earlier bound gives only `π − c_m(S^{2e−1}) ≥ π/(2k+1)` with `π/(2k+1) ≤ 2eπ/(m+1)` | `remark_4_2_abf_bound`, `remark_4_2_abf_margin` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
+| Remark 4.2, "substantially improves": for `d = 2e ≥ 6`, `n ≥ 4e` the bound `1/(dn²)` beats the earlier one | `remark_4_2_improves` | [`Remark42.lean`](ProjectiveCodes/Remark42.lean) |
 | Section 5, circle coindex | `circle_coindexGE_odd`, `TopComb.MetricThickening.coindexGE_circle` | [`ThickeningCircle.lean`](ProjectiveCodes/ThickeningCircle.lean), [`SphereCircle.lean`](../../lib/TopComb/MetricThickening/SphereCircle.lean) |
 | Theorem 7 (Simonyi–Tardos, cited) | `theorem_7`, `TopComb.le_circularChromaticNumber_of_coindexGE` | [`Circular.lean`](ProjectiveCodes/Circular.lean), [`Index/SimonyiTardos.lean`](../../lib/TopComb/Index/SimonyiTardos.lean) |
 | Theorem 8 | `theorem_8` | [`Circular.lean`](ProjectiveCodes/Circular.lean) |
@@ -77,9 +80,8 @@ machine-readable form.
 **Not formalized:** the homotopy types `S¹_δ ≃ S^{2k+1}` for
 `2πk/(2k+1) ≤ δ < 2π(k+1)/(2k+3)` cited in Section 2.1 (Moy; Adamaszek–Adams), except at
 `δ = 2π/3`, and their `Z/2`-equivariance, whose proofs need the homotopy types of Vietoris–Rips
-thickenings of the circle at all scales; the qualitative and `Ω(1/n^{d−2})` comparisons in
-Remark 4.2, which concern the relative strength of the estimates; Remark 4.3, which raises an open
-problem; and the questions of Section 8.
+thickenings of the circle at all scales; Remark 4.3, which raises an open problem; and the
+questions of Section 8.
 
 ## Definitions
 
@@ -242,6 +244,16 @@ with the paper's `p_1 = +∞` but not with `projCode 0 1 = 0` (see "Projective c
 "Definitions"). The asymptotic statement `π − c_{n^{d−2}}(S^{d−1}) = Ω(1/(dn²))` is formalized
 as the inequality `π − c_{n^{d−2}}(S^{d−1}) ≥ 1/(dn²)` (`remark_4_2_lattice_asymptotic`). This
 convention is confirmed by the author.
+
+**Remark 4.2, the comparison.** The earlier bound `c_{2kd+2d−1}(S^{2d−1}) ≤ 2πk/(2k+1)` applies to
+odd spheres, so the comparison is formalized for `S^{d−1}` with `d = 2e` even. "The earlier bound
+would only give `π − c_{n^{d−2}}(S^{d−1}) = Ω(1/n^{d−2})`" is read as: for every `k` for which the
+earlier bound and the monotonicity of `c_m` in `m` bound `c_m(S^{2e−1})` by `2πk/(2k+1)`
+(`m ≤ 2ke + 2e − 1`, `remark_4_2_abf_bound`), the resulting lower bound `π/(2k+1)` for
+`π − c_m(S^{2e−1})` is at most `2eπ/(m + 1)` (`remark_4_2_abf_margin`). "Substantially improves" is
+read as: for `e ≥ 3` and `n ≥ 4e`, the bound `1/(dn²)` of the integer points is strictly larger
+than each of these lower bounds for `m = n^{d−2}` (`remark_4_2_improves`); for `d = 4` both are of
+order `1/n²`.
 
 **Theorem 8.** For `k = 0` the statement assumes that `G` has a vertex (`hV : Nonempty V ∨ 1 ≤ k`),
 as the paper implicitly does, since for the graph without vertices `χ_c(CG) = 0` under Definition

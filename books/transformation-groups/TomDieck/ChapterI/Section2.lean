@@ -4,6 +4,7 @@ public import TopComb.GroupTheory.DoubleCosetOrbits
 public import TopComb.TransformationGroups.Representation
 public import TopComb.TransformationGroups.Mostow
 public import TopComb.TransformationGroups.RepresentationSpheres
+public import TopComb.TransformationGroups.SphereHomogeneous
 public import PaperLib.Geometry.Manifold.CompactLieSlice.OrthogonalSlice
 public import TauCeti.AlgebraicTopology.UniversalCover.Quotient
 public import TauCeti.AlgebraicTopology.UniversalCover.Classification.Bijection
@@ -181,5 +182,24 @@ theorem display_I_2_9_iv {G X : Type*} [Group G] [TopologicalSpace X] [MulAction
         obtain ⟨y, ⟨u, hu, rfl⟩, hyU⟩ := hg
         exact (hU g hg1).ne_of_mem hyU ⟨u, hu, rfl⟩ rfl }
   exact hq.isCoveringMap
+
+/-- **Display I.(2.13)**, spheres (p. 16). The orthogonal group `O(n + 1)` acts transitively on
+the unit sphere `Sⁿ ⊆ ℝⁿ⁺¹`, the isotropy group of the unit vector `e₀` is isomorphic to `O(n)`,
+and `A ↦ A e₀` induces an isomorphism of `O(n + 1)`-spaces `O(n + 1)/O(n) ≅ Sⁿ`. -/
+theorem display_I_2_13 (n : ℕ) :
+    orbit (Matrix.orthogonalGroup (Fin (n + 1)) ℝ) (sphereBasePoint n) = Metric.sphere 0 1 ∧
+      Nonempty (stabilizer (Matrix.orthogonalGroup (Fin (n + 1)) ℝ) (sphereBasePoint n) ≃*
+        Matrix.orthogonalGroup (Fin n) ℝ) ∧
+      ∃ Φ : Matrix.orthogonalGroup (Fin (n + 1)) ℝ ⧸
+          stabilizer (Matrix.orthogonalGroup (Fin (n + 1)) ℝ) (sphereBasePoint n) ≃ₜ
+          Metric.sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1,
+        (∀ A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ,
+          (Φ (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ ⧸ _) :
+            EuclideanSpace ℝ (Fin (n + 1))) = A • sphereBasePoint n) ∧
+        ∀ (A : Matrix.orthogonalGroup (Fin (n + 1)) ℝ) q,
+          (Φ (A • q) : EuclideanSpace ℝ (Fin (n + 1))) =
+            A • (Φ q : EuclideanSpace ℝ (Fin (n + 1))) :=
+  ⟨orbit_single_zero_eq_sphere n, ⟨stabilizerSphereMulEquiv⟩, sphereHomeomorphQuotient n,
+    coe_sphereHomeomorphQuotient_mk n, coe_sphereHomeomorphQuotient_smul n⟩
 
 end TomDieck

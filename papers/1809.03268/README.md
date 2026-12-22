@@ -173,6 +173,7 @@ stability, and assumes `q₁ ≥ 2` (the printed `w₁ ≥ 2`). It concludes sta
 | Conjecture 7.1 for every power of two | `amUnbalancedConjecture_two_pow` | [`KneserBalanced.lean`](FairSplittings/KneserBalanced.lean) |
 | Product step of Alishahi and Meunier (cited in the proof of Theorem 7.2), exact form | `amConjectureExact_mul` | [`KneserPowers.lean`](FairSplittings/KneserPowers.lean) |
 | Conjecture 6.1 for powers of two with exactly `q - 1` uncovered vertices per part | `amConjectureExact_two`, `amConjectureExact_two_pow` | [`KneserPowers.lean`](FairSplittings/KneserPowers.lean) |
+| Aharoni et al. ([Theorem 1.8](https://arxiv.org/abs/1611.03196)). For arbitrary parts of a cycle, one independent set meets each part of size `m` in at least `m/2 − 1` vertices. | `fair_representation_cycle` | [`CycleRepresentation.lean`](FairSplittings/CycleRepresentation.lean) |
 
 ## Dependencies
 
@@ -235,6 +236,7 @@ FairSplittings/KneserBalanced.lean    the balanced two-set conclusion, Conjectur
 FairSplittings/KneserPowers.lean      the product step, Conjecture 6.1 for 2^t
 Audit.lean                            statements and axiom checks
 scripts/verify.sh                     verification of this package
+FairSplittings/CycleRepresentation.lean         Fair representation on cycles
 ```
 
 ## License and authorship

@@ -284,3 +284,299 @@ each. -/
 /-- info: 'ZeroMeanRoots.lemma_4_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroMeanRoots.lemma_4_1
+
+#check ZeroMeanRoots.positive_formula_of_strictly_positive
+/--
+info: 'ZeroMeanRoots.positive_formula_of_strictly_positive' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.positive_formula_of_strictly_positive
+
+#check ZeroMeanRoots.compress_positive_formula
+/--
+info: 'ZeroMeanRoots.compress_positive_formula' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.compress_positive_formula
+
+#check ZeroMeanRoots.positive_formula_on_compact
+/--
+info: 'ZeroMeanRoots.positive_formula_on_compact' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.positive_formula_on_compact
+
+#check ZeroMeanRoots.finrank_restrictTotalDegree
+/--
+info: 'ZeroMeanRoots.finrank_restrictTotalDegree' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.finrank_restrictTotalDegree
+
+#check ZeroMeanRoots.polynomial_cubature
+/--
+info: 'ZeroMeanRoots.polynomial_cubature' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.polynomial_cubature
+
+#check ZeroMeanRoots.polynomial_cubature_of_relation
+/--
+info: 'ZeroMeanRoots.polynomial_cubature_of_relation' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.polynomial_cubature_of_relation
+
+#check ZeroMeanRoots.polynomial_cubature_on_support
+/--
+info: 'ZeroMeanRoots.polynomial_cubature_on_support' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.polynomial_cubature_on_support
+
+#check ZeroMeanRoots.trigPeriodic
+/--
+info: 'ZeroMeanRoots.trigPeriodic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.trigPeriodic
+
+#check ZeroMeanRoots.trigMoment_coe
+/--
+info: 'ZeroMeanRoots.trigMoment_coe' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.trigMoment_coe
+
+#check ZeroMeanRoots.trigMoment_exposing
+/--
+info: 'ZeroMeanRoots.trigMoment_exposing' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.trigMoment_exposing
+
+#check ZeroMeanRoots.trigMoment_injective
+/--
+info: 'ZeroMeanRoots.trigMoment_injective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.trigMoment_injective
+
+#check ZeroMeanRoots.trigMoment_isConvexCurve
+/--
+info: 'ZeroMeanRoots.trigMoment_isConvexCurve' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.trigMoment_isConvexCurve
+
+#check ZeroMeanRoots.RepresentsTrigMoments.pos
+/--
+info: 'ZeroMeanRoots.RepresentsTrigMoments.pos' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.RepresentsTrigMoments.pos
+
+#check ZeroMeanRoots.RepresentsTrigMoments.mem_body
+/--
+info: 'ZeroMeanRoots.RepresentsTrigMoments.mem_body' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.RepresentsTrigMoments.mem_body
+
+#check ZeroMeanRoots.RepresentsTrigMoments.average
+/--
+info: 'ZeroMeanRoots.RepresentsTrigMoments.average' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.RepresentsTrigMoments.average
+
+#check ZeroMeanRoots.trig_quadrature
+/--
+info: 'ZeroMeanRoots.trig_quadrature' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.trig_quadrature
+
+#check ZeroMeanRoots.boundary_support
+/--
+info: 'ZeroMeanRoots.boundary_support' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.boundary_support
+
+#check ZeroMeanRoots.RepresentsTrigMoments.support_subset
+/--
+info: 'ZeroMeanRoots.RepresentsTrigMoments.support_subset' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.RepresentsTrigMoments.support_subset
+
+#check ZeroMeanRoots.boundary_unique
+/--
+info: 'ZeroMeanRoots.boundary_unique' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.boundary_unique
+
+#check ZeroMeanRoots.boundary_of_small_support
+/--
+info: 'ZeroMeanRoots.boundary_of_small_support' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.boundary_of_small_support
+
+#check ZeroMeanRoots.mem_frontier_trigMomentBody_iff
+/--
+info: 'ZeroMeanRoots.mem_frontier_trigMomentBody_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.mem_frontier_trigMomentBody_iff
+
+#check ZeroMeanRoots.boundary_exists_unique
+/--
+info: 'ZeroMeanRoots.boundary_exists_unique' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.boundary_exists_unique
+
+#check ZeroMeanRoots.thin_positive_dependence
+/--
+info: 'ZeroMeanRoots.thin_positive_dependence' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.thin_positive_dependence
+
+#check ZeroMeanRoots.finite_subsampling
+/--
+info: 'ZeroMeanRoots.finite_subsampling' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.finite_subsampling
+
+#check ZeroMeanRoots.finite_subsampling_nonempty
+/--
+info: 'ZeroMeanRoots.finite_subsampling_nonempty' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.finite_subsampling_nonempty
+
+#check ZeroMeanRoots.finite_subsampling_of_one_mem
+/--
+info: 'ZeroMeanRoots.finite_subsampling_of_one_mem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.finite_subsampling_of_one_mem
+
+#check ZeroMeanRoots.zero_moment_subsampling_example
+/--
+info: 'ZeroMeanRoots.zero_moment_subsampling_example' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.zero_moment_subsampling_example
+
+#check ZeroMeanRoots.integrable_cubature
+/--
+info: 'ZeroMeanRoots.integrable_cubature' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.integrable_cubature
+
+#check ZeroMeanRoots.cubature_of_monomials
+/--
+info: 'ZeroMeanRoots.cubature_of_monomials' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.cubature_of_monomials
+
+#check ZeroMeanRoots.bayer_teichmann_theorem_2
+/--
+info: 'ZeroMeanRoots.bayer_teichmann_theorem_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.bayer_teichmann_theorem_2
+
+#check ZeroMeanRoots.integrable_polynomial_cubature
+/--
+info: 'ZeroMeanRoots.integrable_polynomial_cubature' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.integrable_polynomial_cubature
+
+#check ZeroMeanRoots.spectral_zero_lift
+/--
+info: 'ZeroMeanRoots.spectral_zero_lift' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.spectral_zero_lift
+
+#check ZeroMeanRoots.torusSpectralSum_toTorus
+/--
+info: 'ZeroMeanRoots.torusSpectralSum_toTorus' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.torusSpectralSum_toTorus
+
+#check ZeroMeanRoots.spectralSum_periodic
+/--
+info: 'ZeroMeanRoots.spectralSum_periodic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.spectralSum_periodic
+
+#check ZeroMeanRoots.dist_toTorus_le
+/--
+info: 'ZeroMeanRoots.dist_toTorus_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.dist_toTorus_le
+
+#check ZeroMeanRoots.kozma_oravecz_theorem_1
+/--
+info: 'ZeroMeanRoots.kozma_oravecz_theorem_1' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.kozma_oravecz_theorem_1
+
+#check ZeroMeanRoots.putinar_theorem_2
+/--
+info: 'ZeroMeanRoots.putinar_theorem_2' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.putinar_theorem_2

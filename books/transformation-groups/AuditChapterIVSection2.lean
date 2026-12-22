@@ -53,3 +53,19 @@ info: 'TomDieck.proposition_IV_2_14' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.proposition_IV_2_14
+
+#check @TomDieck.proposition_IV_2_16
+/--
+info: 'TomDieck.proposition_IV_2_16' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.proposition_IV_2_16
+
+#check @TomDieck.proposition_IV_2_18
+/--
+info: 'TomDieck.proposition_IV_2_18' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TomDieck.proposition_IV_2_18

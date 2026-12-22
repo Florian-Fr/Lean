@@ -1,0 +1,102 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Kneser's conjecture, chromatic number, and homotopy in Lean
+  description: A topological lower bound on graph chromatic number, applied to Kneser graphs. Neighborhood-complex
+    connectivity bound, connectivity of Kneser graph neighborhood complex, and Kneser's conjecture.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Kneser's conjecture, chromatic number, and homotopy
+  authors:
+  - László Lovász
+  id: doi:10.1016/0097-3165(78)90022-5
+  type: article
+  year: 1978
+  venue: Journal of Combinatorial Theory, Series A 25(3), 319–324
+  url: https://doi.org/10.1016/0097-3165(78)90022-5
+  location: Neighborhood-complex connectivity bound, connectivity of Kneser graph neighborhood complex,
+    and Kneser's conjecture.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: Neighborhood-complex connectivity bound, connectivity of Kneser graph neighborhood complex, and
+    Kneser's conjecture.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.NeighborhoodComplex.natCast_le_chromaticNumber
+    file: ../../lib/TopComb/Nerve/NeighborhoodComplex.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.NeighborhoodComplex.connGE_kneser
+    file: ../../lib/TopComb/Nerve/NeighborhoodComplex.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.NeighborhoodComplex.chromaticNumber_kneser_ge
+    file: ../../lib/TopComb/Nerve/NeighborhoodComplex.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: 'Uses Fin n and positive k; connectivity represented by integer-valued ConnGE; χ valued
+    in extended naturals. Notation: the paper''s KG_{n,k} is the Kneser graph of the n-subsets of a (2n+k)-element
+    set, which is SimpleGraph.kneserGraph (Fin (2n+k)) n in Lean. The neighbourhood complex N(G) has as
+    faces the nonempty sets of vertices with a common neighbour. In the hypothesis of Theorem 2 we read
+    “(k + 2)-connected” as “(k − 2)-connected”, the form used in the abstract, the proof and the deduction
+    of Theorem 1; that is the form formalized. The Lean proof goes through the box complex B₀(G) and its
+    coindex. Theorem 3: for n < 2k the Lean statement is vacuous (connectivity index at most −2); for
+    the paper''s KG_{n,k} it is (k − 1)-connectedness. Theorem 1 is derived from Theorems 2 and 3, as
+    in the paper. For Theorem 2 put m = k − 1 in the Lean result. Connectivity m − 1 then precludes a
+    coloring with k colors. For Theorem 3 only the ground set of size 2n + k is used, where the union
+    bound n + k says precisely that the vertices have a common neighbor.'
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem 2 (p. 320), in the (k − 2)-connected form of the abstract
+    lean: TopComb.NeighborhoodComplex.natCast_le_chromaticNumber
+    module: ../../lib/TopComb/Nerve/NeighborhoodComplex.lean
+    status: proved
+    note: Set k = m + 1. Then (m − 1)-connectivity implies χ ≥ m + 2. This is the version used in the
+      abstract and argument.
+  - source: Theorem 3 (p. 321), connectivity of N(KG_{n,k})
+    lean: TopComb.NeighborhoodComplex.connGE_kneser
+    module: ../../lib/TopComb/Nerve/NeighborhoodComplex.lean
+    status: proved-weaker
+    note: For 1≤k, ConnGE of KG(n,k) is at least n−2k−1; with Lovász's old notation KG_{k,d} on 2k+d elements
+      this is d−1.
+  - source: Theorem 1 (p. 319), Kneser's conjecture (lower bound)
+    lean: TopComb.NeighborhoodComplex.chromaticNumber_kneser_ge
+    module: ../../lib/TopComb/Nerve/NeighborhoodComplex.lean
+    status: proved
+    note: For k≥1 and n≥2k, χ(KG(n,k))≥n−2k+2. The evident upper bound gives equality.
+literature:
+  survey_row: 19
+  coverage: full
+  review_base: 1e3f4f1331994f6dc70da92a2ffcb40c754df6b3
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - colorings
+  source_evidence:
+  - https://www.sciencedirect.com/science/article/pii/0097316578900225 (publisher text, pp. 319–323, abstract,
+    Theorems 1, 1′, 2 and 3, and proof of Theorem 2)
+  formalization_credit: TopComb; AI coding agents under the direction of Florian Frick
+  audit_files:
+  - lib/Audit/Nerve.lean

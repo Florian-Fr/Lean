@@ -858,3 +858,93 @@ info: 'RandomInvolution.theorem_26_large_singular' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms RandomInvolution.theorem_26_large_singular
+
+#check RandomInvolution.wop_rpow_mul_le
+/-- info: 'RandomInvolution.wop_rpow_mul_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.wop_rpow_mul_le
+
+#check RandomInvolution.phiPos_add_le_of_mono
+/-- info: 'RandomInvolution.phiPos_add_le_of_mono' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.phiPos_add_le_of_mono
+
+#check RandomInvolution.phiPos_add_le_of_balanced
+/-- info: 'RandomInvolution.phiPos_add_le_of_balanced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.phiPos_add_le_of_balanced
+
+#check RandomInvolution.splitCount_le_cliqueCount_mul
+/-- info: 'RandomInvolution.splitCount_le_cliqueCount_mul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.splitCount_le_cliqueCount_mul
+
+#check RandomInvolution.wop_faceCount_le
+/-- info: 'RandomInvolution.wop_faceCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.wop_faceCount_le
+
+#check RandomInvolution.pairCount_le_splitCount_add
+/-- info: 'RandomInvolution.pairCount_le_splitCount_add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.pairCount_le_splitCount_add
+
+#check RandomInvolution.real_pairCount_le_half_le
+/-- info: 'RandomInvolution.real_pairCount_le_half_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.real_pairCount_le_half_le
+
+#check RandomInvolution.wop_pairCount_lower
+/-- info: 'RandomInvolution.wop_pairCount_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.wop_pairCount_lower
+
+#check RandomInvolution.crossCount_extension_le
+/-- info: 'RandomInvolution.crossCount_extension_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.crossCount_extension_le
+
+#check RandomInvolution.wop_crossCount_le
+/-- info: 'RandomInvolution.wop_crossCount_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.wop_crossCount_le
+
+#check RandomInvolution.wop_splitCount_lower
+/-- info: 'RandomInvolution.wop_splitCount_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.wop_splitCount_lower
+
+#check RandomInvolution.wop_faceCount_lower
+/-- info: 'RandomInvolution.wop_faceCount_lower' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.wop_faceCount_lower
+
+#check RandomInvolution.theorem_28_lower_wop
+/-- info: 'RandomInvolution.theorem_28_lower_wop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_lower_wop
+
+#check RandomInvolution.theorem_28_upper_wop
+/-- info: 'RandomInvolution.theorem_28_upper_wop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_wop
+
+#check RandomInvolution.theorem_28_upper_two_d_two_wop
+/-- info: 'RandomInvolution.theorem_28_upper_two_d_two_wop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_two_d_two_wop
+
+#check RandomInvolution.theorem_28_lower_Z_wop
+/-- info: 'RandomInvolution.theorem_28_lower_Z_wop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_lower_Z_wop
+
+#check RandomInvolution.theorem_28_upper_Z_wop
+/-- info: 'RandomInvolution.theorem_28_upper_Z_wop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_Z_wop
+
+#check RandomInvolution.theorem_28_upper_two_d_two_Z_wop
+/-- info: 'RandomInvolution.theorem_28_upper_two_d_two_Z_wop' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms RandomInvolution.theorem_28_upper_two_d_two_Z_wop

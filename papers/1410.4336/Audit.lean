@@ -14,6 +14,7 @@ import NerveArcs.EvenBoundary
 import NerveArcs.FundamentalCycle
 import NerveArcs.OddDual
 import NerveArcs.EvenIntersection
+import NerveArcs.BoundaryManifold
 
 /-! Public statements and exact transitive axiom guards. -/
 
@@ -1346,3 +1347,71 @@ info: 'NerveArcs.remark_6_2_homotopy' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms NerveArcs.remark_6_2_homotopy
+
+#check NerveArcs.pureBoundary
+#check NerveArcs.bdFacet
+#check NerveArcs.TwistedSphereProduct
+#check NerveArcs.twistedCover
+
+#check NerveArcs.isPure_nervePre
+
+/--
+info: 'NerveArcs.isPure_nervePre' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.isPure_nervePre
+
+#check NerveArcs.maximal_nervePre_iff
+
+/--
+info: 'NerveArcs.maximal_nervePre_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.maximal_nervePre_iff
+
+#check NerveArcs.mem_pureBoundary_nervePre_iff
+
+/--
+info: 'NerveArcs.mem_pureBoundary_nervePre_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.mem_pureBoundary_nervePre_iff
+
+#check NerveArcs.twistedCover_mem
+
+/--
+info: 'NerveArcs.twistedCover_mem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.twistedCover_mem
+
+#check NerveArcs.twistedCover_surjective
+
+/--
+info: 'NerveArcs.twistedCover_surjective' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.twistedCover_surjective
+
+#check NerveArcs.twistedCover_eq_iff
+
+/--
+info: 'NerveArcs.twistedCover_eq_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.twistedCover_eq_iff
+
+#check NerveArcs.remark_3_7
+
+/--
+info: 'NerveArcs.remark_3_7' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NerveArcs.remark_3_7

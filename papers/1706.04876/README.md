@@ -60,6 +60,7 @@ machine-readable form.
 | Section 4, simultaneous endpoints of the Riemannian scale bounds for Vietoris–Rips, Čech and ball covers | `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_half_triple_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_half_triple_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_half_triple_le_convexityRadius` | [`KarcherEndpointRanges.lean`](MetricReconstruction/KarcherEndpointRanges.lean) |
 | Section 4, support-ball localization and uniqueness and Čech and ball-cover reconstruction when `r√κ ≤ π/3` and `3r/2 ≤ ρ(M)` | `mem_closedBall_of_karcherMinimizer_of_mul_le_pi_div_three`, `existsUnique_karcherMean_riemannian_closedBall_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_cechLt_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_cechLe_of_mul_le_pi_div_three`, `karcherHomotopyEquiv_riemannian_ballCover_of_mul_le_pi_div_three` | [`KarcherSupportRange.lean`](MetricReconstruction/KarcherSupportRange.lean) |
 | Section 4, convexity-radius bound for support-ball localization and uniqueness, Čech thickenings, and variable-radius ball covers | `mem_closedBall_of_karcherMinimizer_of_five_quarters_le_convexityRadius`, `existsUnique_karcherMean_riemannian_closedBall_of_five_quarters_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_five_quarters_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_five_quarters_le_convexityRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_five_quarters_le_convexityRadius` | [`KarcherRadialProjection.lean`](MetricReconstruction/KarcherRadialProjection.lean) |
+| Section 4, the Karcher mean of a law supported in an open ball of radius at most `ρ`: the unique minimum of `P_μ` on the closed ball, attained in the open ball | `karcherMinimum_closedBall_printed` | [`KarcherPrintedMinimum.lean`](MetricReconstruction/KarcherPrintedMinimum.lean) |
 | Section 4, closed-ball endpoint counterexample | `exists_karcherMinimizer_outside_closedBall_at_convexityRadius_flatTorus`, `exists_nonunique_karcherMean_cechLe_at_convexityRadius_flatTorus` | [`KarcherSupportRangeFlatTorus.lean`](MetricReconstruction/KarcherSupportRangeFlatTorus.lean) |
 | Section 4 and Main Theorem (4), Rips reconstruction at both hemisphere endpoints | `exists_tendsto_openSupportBall_of_support_diam_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLt_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_vietorisRipsLe_of_lt_hemisphereRadius` | [`KarcherHemisphereRips.lean`](MetricReconstruction/KarcherHemisphereRips.lean) |
 | Section 4, the hemisphere range for support balls and Čech reconstruction | `karcherFun_cos_gap_of_lt_convexityRadius`, `karcherFun_sq_gap_of_lt_convexityRadius`, `existsUnique_karcherMean_riemannian_closedBall_of_lt_hemisphereRadius`, `unique_karcherMean_mem_openBall_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_cechLe_of_lt_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_cechLt_of_le_hemisphereRadius`, `karcherHomotopyEquiv_riemannian_ballCover_of_le_hemisphereRadius` | [`KarcherHemisphere.lean`](MetricReconstruction/KarcherHemisphere.lean) |
@@ -184,14 +185,8 @@ are listed under "Beyond the paper".
 
 **Not formalized**
 
-The closed support-ball endpoint at the convexity radius can have nonunique Karcher means,
-as described below. For Remark 5.6, the intermediate integral homology groups
-of the rotation quotient are partly computed for `n ≥ 4`. The group homology
-comparisons and annihilator bounds leave the isomorphism types of the torsion
-in degree three and the group in degree four undetermined. The formalization
-lacks full rational Betti tables for `n ≥ 12`. The bottleneck cost for q-tame
-modules uses the numerical endpoints, and the decorated rank formula concerns
-maps between distinct scales.
+The bottleneck cost for q-tame modules uses the numerical endpoints, and the decorated rank
+formula concerns maps between distinct scales.
 Remarks 3.2–3.4 and 6.11 and the paragraph on configuration spaces in Section 3 quote results
 from the literature. Conjectures 5.7 and 6.9 are not formalized. For Conjectures 6.12 and 6.14
 the cases proved are listed under "Beyond the paper"; the endpoint statement of Conjecture 6.12
@@ -372,7 +367,11 @@ Vietoris–Rips conventions, open Čech, and open-ball covers allow `r ≤ ρ(M)
 Closed support-ball localization and uniqueness and closed Čech use `r < ρ(M)` and
 `r√κ < π/2`. At `r = ρ(M)`, an equally weighted two-point law on a flat torus has two
 global minimizers, one outside the closed support ball. The example meets `r√κ ≤ π/4`.
-This reading is confirmed by the author.
+This reading is confirmed by the author. The paper takes the support of a law in an open
+ball of radius at most `ρ` and uses scales `r < ρ`, so closed support balls of radius `ρ(M)`
+do not occur in it. For an open support ball of radius at most `ρ ≤ ρ(M)` with
+`2ρ√κ < π/2`, the minimum of `P_μ` on the closed ball is unique and lies in the open ball
+(`karcherMinimum_closedBall_printed`).
 
 **Approximation in Corollary 6.8.** For a compact Riemannian manifold with positive upper
 sectional-curvature bound `κ`, the scale-specific statement uses `0 < r < ρ(M)` and
@@ -588,6 +587,9 @@ quotient `SO(n+1)/A_{n+2}` and of the critical thickenings go beyond it.
 | Remark 5.6, codimension-four homology and third homology torsion | `rotationQuotientCodimensionFourHomologyEquivThirdTorsion`, `criticalGeodesicSphereCodimensionFourHomologyEquivThirdTorsion`, `criticalChordalSphereCodimensionFourHomologyEquivThirdTorsion` | [`RotationQuotientIntegralFourth.lean`](MetricReconstruction/RotationQuotientIntegralFourth.lean) |
 | Remark 5.6, fourth integral homology of the binary simplex group and quotient | `rotationQuotientFourthHomologyIsoBinaryGroup`, `div_prime_factorial_nsmul_id_rotationQuotientFourthHomology_eq_zero`, `injective_prime_nsmul_rotationQuotientFourthHomology_of_not_sq_dvd` | [`RotationQuotientIntegralPrimeFourth.lean`](MetricReconstruction/RotationQuotientIntegralPrimeFourth.lean) |
 | Remark 5.6, torsion in third homology and the deck group | `nsmul_eq_zero_of_isOfFinAddOrder_rotationQuotientThirdHomology_of_deckHomology` | [`RotationQuotientIntegralPrimeThird.lean`](MetricReconstruction/RotationQuotientIntegralPrimeThird.lean) |
+| Latschev (2001) and Adams–Karassev–Virk (arXiv:2512.23108), reconstruction for `0 < r ≤ R` | `open_realization_reconstruction_Ioc`, `rips_metric_reconstruction_Ioc` | [`OpenReconstruction.lean`](MetricReconstruction/OpenReconstruction.lean) |
+| Gillespie (arXiv:2303.01019) and Adams–Karassev–Virk, comparison for uniformly bounded open covers and ambient Čech complexes. The Lean statements need no finite-dimensional or Polish hypothesis; this generality comes from the comparison theorem of this package. | `open_cover_toThickening`, `vietoris_homology_cohomology_iso`, `ambient_cech_toThickening` | [`OpenVietoris.lean`](MetricReconstruction/OpenVietoris.lean) |
+| Adams–Mirth ([Lemma 3.3 and Theorem 3.4](https://arxiv.org/abs/1709.02492)). With ambient Euclidean distances and `0 < r < τ` below the reach, the metric thickening is homotopy equivalent to the set, for both the strict and the closed metric thickening. Projecting the barycenter, as in the printed proof, gives a strong deformation retraction onto the Dirac copy. | `PositiveReach.adams_mirth_theorem_3_4_lt`, `PositiveReach.adams_mirth_theorem_3_4_le` | [`PositiveReach.lean`](MetricReconstruction/PositiveReach.lean) |
 
 The three-sphere rotation quotient has integral homology `ℤ` in degrees zero and six,
 `ℤ × ℤ` in degree three, and zero in every other degree. By the homology shift, either
@@ -680,6 +682,11 @@ one except at `n = 11`, where it is two. The twelfth is one at `n = 9` and
 zero otherwise. The thirteenth is one at `n = 13` and zero otherwise. The
 fourteenth is two at `n = 11` and one otherwise. In the two thickenings
 these ranks occur in degrees `n + 11` through `n + 15`, respectively.
+
+The paper does not determine the intermediate homology of the rotation quotients for
+`n ≥ 3`. Among these groups, the isomorphism types of the torsion subgroup `T` of third
+integral homology and of fourth integral homology for `n ≥ 4`, and the full rational Betti
+tables for `n ≥ 12`, are not determined here.
 
 **Binary simplex groups.** For `n ≥ 6`, every central extension of the inverse
 image of `A_{n+2}` in `Spin(n+1)` with kernel of prime exponent splits.
@@ -788,6 +795,7 @@ homotopy inverses.
 
 | Result | Lean | File |
 | --- | --- | --- |
+| Adams–Mémoli–Moy–Wang, Theorem B, finite metric spaces. For real p ≥ 1 the strict p-diameter filtration of finite laws has interleaving distance in singular homology at most twice the Gromov–Hausdorff distance between the nonempty spaces. | `powerRips_interleaving_of_edistortion_le`, `powerRips_interleavingDist_le_ghDist` | [`PowerRipsStability.lean`](MetricReconstruction/PowerRipsStability.lean) |
 | The critical geodesic Vietoris–Rips metric thickening of `S^n` is `(n + 1)`-connected | `isConnBelow_criticalGeodesicThickening` | [`CriticalConnectivity.lean`](MetricReconstruction/CriticalConnectivity.lean) |
 | Lemma A.1 for any complexes whose laws are within `r` of a Dirac mass | `correspondenceEGHDist_complexThickening_le` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
 | `d_GH` of two points and a shorter interval | `correspondenceEGHDist_twoPoint_interval` | [`GromovHausdorff.lean`](MetricReconstruction/GromovHausdorff.lean) |
@@ -800,6 +808,7 @@ homotopy inverses.
 | retractions of the Dirac embedding with the star condition | `retractionHomotopyEquiv` | [`Basic.lean`](MetricReconstruction/Basic.lean) |
 | Corollary 6.10 for any monotone family of complexes | `persistentHomologyIso` | [`Persistence.lean`](MetricReconstruction/Persistence.lean) |
 | thickenings with dense high-dimensional laws are incomplete | `not_completeSpace_of_forall_exists` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
+| Adams–Mirth, Theorem 4.5. For a Euclidean subset of reach at least τ and 0 < r < τ, the ambient and intrinsic Čech thickenings with open or closed balls are homotopy equivalent to the set; the printed proof gives a strong deformation retraction onto the Dirac copy, which is the form proved here. The paper uses scale 2r. | `PositiveReach.adams_mirth_theorem_4_5_ambient_lt`, `PositiveReach.adams_mirth_theorem_4_5_ambient_le`, `PositiveReach.adams_mirth_theorem_4_5_intrinsic_lt`, `PositiveReach.adams_mirth_theorem_4_5_intrinsic_le` | [`PositiveReachCech.lean`](MetricReconstruction/PositiveReachCech.lean) |
 
 ## Dependencies
 
@@ -882,6 +891,7 @@ and replays the library modules written for this paper, `MetricThickening/Mass.l
 
 ```
 MetricReconstruction.lean                   root module; imports the files below
+MetricReconstruction/PowerRipsStability.lean    Stability of persistent homology for finite p
 MetricReconstruction/Basic.lean             Lemmas 3.6, 3.7, 3.9, thickenings, Main Theorem (1)
 MetricReconstruction/Frechet.lean           Remark 4.3
 MetricReconstruction/KarcherEnergy.lean     Finite-law energy, existence, and localization
@@ -897,6 +907,7 @@ MetricReconstruction/KarcherEndpointRanges.lean  Reconstruction at the endpoint 
 MetricReconstruction/KarcherSupportRange.lean  Čech and ball-cover reconstruction up to the π/3 curvature scale
 MetricReconstruction/KarcherRadialProjection.lean  Radial projection and the 5r/4 convexity-radius bound
 MetricReconstruction/KarcherSupportRangeFlatTorus.lean  Counterexample at the closed convexity-radius endpoint
+MetricReconstruction/KarcherPrintedMinimum.lean  The Karcher mean of Section 4 in the printed form
 MetricReconstruction/CompactCurvature.lean  Uniform sectional-curvature upper bound on compact manifolds
 MetricReconstruction/CompactConvexityRadius.lean  Positive convexity radius on compact manifolds
 MetricReconstruction/LatschevCompact.lean  Compact-manifold reconstruction scales and uniform ball covers
@@ -1053,6 +1064,10 @@ MetricReconstruction/CrushingExamples.lean  Examples C.1, C.2
 MetricReconstruction/Completeness.lean      Theorems D.1, D.2
 Audit.lean                                  statements and axiom checks
 scripts/verify.sh                           verification of this package
+MetricReconstruction/OpenReconstruction.lean    Reconstruction on a half-open scale interval
+MetricReconstruction/OpenVietoris.lean          Open covers, ambient Čech and induced maps
+MetricReconstruction/PositiveReach.lean         Euclidean Rips thickenings below the reach
+MetricReconstruction/PositiveReachCech.lean     Čech reconstruction below the reach
 ```
 
 ## License and authorship

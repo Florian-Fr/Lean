@@ -1,8 +1,8 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [10572/10576] Built GHRTopology.EquivariantMaps (1.9s)
-✔ [10574/10576] Built GHRTopology (1.7s)
-Build completed successfully (10576 jobs).
+✔ [11850/11854] Built GHRTopology.SectionSix (2.4s)
+✔ [11852/11854] Built GHRTopology (2.0s)
+Build completed successfully (11854 jobs).
 Declarations and transitive axioms
 GHRTopology.testMap_isWkMap {d k j : ℕ} (μ : Fin j → MeasureTheory.Measure (EuclideanSpace ℝ (Fin d)))
   (hμ : ∀ (l : Fin j), TopComb.MassPartition.IsMass (μ l)) :
@@ -232,16 +232,71 @@ GHRTopology.theorem_6_3.{u_1} {G : Type u_1} [Group G] [Fintype G] {ι : Type} [
     ContinuousOn f (TopComb.Realization (TopComb.TopObstruction.faceSet K)) ∧
       Set.MapsTo f (TopComb.Realization (TopComb.TopObstruction.faceSet K)) (Metric.sphere 0 1) ∧
         ∀ (g : G), ∀ p ∈ TopComb.Realization (TopComb.TopObstruction.faceSet K), f (TopComb.AKS.pAct g p) = (ρ g) (f p)
+GHRTopology.theorem_6_3_general.{u_1} {G : Type u_1} [Group G] [Fintype G] {ι : Type} [LinearOrder ι] [Fintype ι]
+  [MulAction G ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  (hfree : ∀ (g : G) (v : ι), g • v = v → g = 1) {W : Type} [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+  [FiniteDimensional ℝ W] (ρ : G →* W ≃ₗᵢ[ℝ] W)
+  (hi :
+    (∃ i, 2 ≤ i ∧ Nontrivial ↑(GHRTopology.cohomInt K i)) ∧
+      ∀ (i : ℕ), Module.finrank ℝ W ≤ i → Subsingleton ↑(GHRTopology.cohomInt K i))
+  (hii : (∃ s ∈ K, Module.finrank ℝ W + 1 ≤ s.card) → ∀ (g : G), 0 < LinearMap.det ↑(ρ g).toLinearEquiv) :
+  ∃ f,
+    ContinuousOn f (TopComb.Realization (TopComb.TopObstruction.faceSet K)) ∧
+      Set.MapsTo f (TopComb.Realization (TopComb.TopObstruction.faceSet K)) (Metric.sphere 0 1) ∧
+        ∀ (g : G), ∀ p ∈ TopComb.Realization (TopComb.TopObstruction.faceSet K), f (TopComb.AKS.pAct g p) = (ρ g) (f p)
+GHRTopology.claim_cohdim {d k : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k) :
+  IsGreatest
+    {i | Nontrivial ↑(TopCat.singularCohomology ↧(ULift.{0, 0} ℤ) ℤ (↧ℤ) (↧↥(TopComb.MassPartition.freeOpens d k)) i)}
+    ((d - 1) * k + 1)
+GHRTopology.theorem_6_1 {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k)
+  (hj : max (d * k) (d * k + 4 - k) ≤ (2 ^ k - 1) * j + 2) :
+  ∃ f,
+    ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+        ∀ (g : TopComb.MassPartition.Wk k),
+          ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+            f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j k) g) (f x)
+GHRTopology.theorem_6_1_of_le {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k)
+  (_hj : max (d * k) (d * k + 4 - k) ≤ (2 ^ k - 1) * j + 2) (hle : d * k ≤ (2 ^ k - 1) * j) :
+  ∃ f,
+    ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+        ∀ (g : TopComb.MassPartition.Wk k),
+          ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+            f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j k) g) (f x)
+GHRTopology.theorem_6_1_of_le_succ {d k j : ℕ} (hdk : k ≤ d) (hk : 3 ≤ k)
+  (_hj : max (d * k) (d * k + 4 - k) ≤ (2 ^ k - 1) * j + 2) (hle : d * k ≤ (2 ^ k - 1) * j + 1) :
+  ∃ f,
+    ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+        ∀ (g : TopComb.MassPartition.Wk k),
+          ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+            f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j k) g) (f x)
+GHRTopology.theorem_6_1_three {d j : ℕ} (hdk : 3 ≤ d) (hj : max (d * 3) (d * 3 + 4 - 3) ≤ (2 ^ 3 - 1) * j + 2) :
+  ∃ f,
+    ContinuousOn f (TopComb.MassPartition.freeConfig d 3) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig d 3) (Metric.sphere 0 1) ∧
+        ∀ (g : TopComb.MassPartition.Wk 3),
+          ∀ x ∈ TopComb.MassPartition.freeConfig d 3,
+            f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j 3) g) (f x)
+GHRTopology.corollary_6_2 :
+  ∃ f,
+    ContinuousOn f (TopComb.MassPartition.freeConfig 4 4) ∧
+      Set.MapsTo f (TopComb.MassPartition.freeConfig 4 4) (Metric.sphere 0 1) ∧
+        ∀ (g : TopComb.MassPartition.Wk 4),
+          ∀ x ∈ TopComb.MassPartition.freeConfig 4 4,
+            f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest 1 4) g) (f x)
 Replaying the paper's modules through Lean's kernel
-replaying GHRTopology.Bounds
 replaying GHRTopology.EquatorDegree
 replaying GHRTopology.EquivariantMaps
-replaying GHRTopology.KushkuleyBalanov
-replaying GHRTopology.RamosExample
+replaying GHRTopology.Bounds
 replaying GHRTopology.RamosLemma
+replaying GHRTopology.KushkuleyBalanov
 replaying GHRTopology.RamosTestMap
 replaying GHRTopology.Scheme
+replaying GHRTopology.SectionSix
 replaying GHRTopology.StandardDegree
+replaying GHRTopology.RamosExample
 replaying GHRTopology.TwoPowPlusOne
 replaying GHRTopology.TwoTwo
 Library modules for this package (W_k scheme, reductions, equivariant extension, bisectors)
@@ -624,8 +679,8 @@ TopComb.MassPartition.degree_restrictedTestMap_two_pow_add_one {t n : ℕ} (ht :
 replaying TopComb.Index.SphereDegree
 replaying TopComb.Index.BoundaryDegree
 replaying TopComb.Index.BallSphereDegree
-replaying TopComb.Index.OrientationCalculus
 replaying TopComb.Index.BallSphereCharts
+replaying TopComb.Index.OrientationCalculus
 replaying TopComb.MassPartition.MomentCurve.Standard
 replaying TopComb.MassPartition.MomentCurve.StandardDegree
 Library modules for this package (Kushkuley-Balanov for products of spheres, W_k degrees)
@@ -740,15 +795,15 @@ TopComb.MassPartition.card_wk_dvd_degree_sub {j k n : ℕ} (hn : 2 ≤ n) {D D' 
       ↑(ψ (TopComb.MassPartition.wkAct g x)) = ((TopComb.MassPartition.wkTest j k) g) ↑(ψ x))
   (hN : ∀ x ∉ TopComb.MassPartition.freeConfig n k, ↑(φ x) ≠ -↑(ψ x)) :
   ↑(2 ^ k * k.factorial) ∣ o.degree oS hE φ - o.degree oS hE ψ
-replaying TopComb.Homotopy.Backport.Cylinder
 replaying TopComb.Index.EquivHopf.Orbits
+replaying TopComb.Homotopy.Backport.Cylinder
 replaying TopComb.Index.EquivHopf.Cylinder
-replaying TopComb.Index.EquivHopf.Regular
 replaying TopComb.Index.EquivHopf.Perturb
+replaying TopComb.Index.EquivHopf.Regular
 replaying TopComb.Index.EquivHopf.Spheres
 replaying TopComb.MassPartition.WkDegree
-Library modules for this package (vanishing on orbit complexes, top-dimensional obstruction)
-Build completed successfully (9024 jobs).
+Library modules for this package (orbit complexes, obstruction theory, cohomology of Z_{d,k})
+Build completed successfully (11818 jobs).
 @TopComb.Smith.quotient_subsingleton_homology_ge_of_card_eq_prime : ∀ {ι : Type u_1} [inst : LinearOrder ι]
   {K : AbstractSimplicialComplex ι} {L : PreAbstractSimplicialComplex ι} {G : Type u_2} [inst_1 : Group G]
   [inst_2 : MulAction G ι] [TopComb.Smith.IsRegularAction K G] [TopComb.Smith.IsInvariant L G]
@@ -928,6 +983,687 @@ TopComb.Smith.coeffShortComplex_shortExact : ∀ (p : ℕ) [inst : Fact (Nat.Pri
                       ∀ (g : G),
                         ∀ p ∈ TopComb.Realization (TopComb.TopObstruction.faceSet K),
                           f (TopComb.AKS.pAct g p) = (ρ g) (f p)
-replaying TopComb.Smith.TopVanishing
+@TopComb.ProductChains.eq_of_marg_eq : ∀ {P : Type u_1} [inst : Fintype P] [inst_1 : DecidableEq P] {κ : Type u_2}
+  [inst_2 : Fintype κ] [inst_3 : DecidableEq κ] [inst_4 : PartialOrder P] [Nonempty κ] {z z' : (κ → P) → ℝ},
+  (∀ (c : κ → P), 0 ≤ z c) →
+    (∀ (c : κ → P), 0 ≤ z' c) →
+      IsChain (fun x1 x2 => x1 ≤ x2) ↑(TopComb.supp z) →
+        IsChain (fun x1 x2 => x1 ≤ x2) ↑(TopComb.supp z') →
+          (∀ (s : κ), TopComb.ProductChains.marg z s = TopComb.ProductChains.marg z' s) → z = z'
+@TopComb.ProductChains.exists_marg_eq : ∀ {P : Type u_1} [inst : Fintype P] [inst_1 : DecidableEq P] {κ : Type u_2}
+  [inst_2 : Fintype κ] [inst_3 : DecidableEq κ] [inst_4 : PartialOrder P] [Nonempty κ] {x : κ → P → ℝ},
+  (∀ (s : κ), x s ∈ TopComb.Realization (TopComb.ProductChains.chains P)) →
+    ∃ z ∈ TopComb.Realization (TopComb.ProductChains.chains (κ → P)), ∀ (s : κ), TopComb.ProductChains.marg z s = x s
+TopComb.MassPartition.triHomeo : (d k : ℕ) →
+  [NeZero k] → ↑(TopComb.Realization (TopComb.MassPartition.tri d k)) ≃ₜ (Fin k → TopComb.Examples.Sphere d)
+@TopComb.MassPartition.triHomeo_pAct : ∀ {d k : ℕ} [inst : NeZero k] (g : TopComb.MassPartition.Wk k)
+  (z : ↑(TopComb.Realization (TopComb.MassPartition.tri d k))),
+  (TopComb.MassPartition.triHomeo d k) ⟨TopComb.AKS.pAct g ↑z, ⋯⟩ =
+    TopComb.MassPartition.wkAct g ((TopComb.MassPartition.triHomeo d k) z)
+@TopComb.MassPartition.xi_eq_or_iff : ∀ {d k : ℕ} [NeZero k] {z : TopComb.MassPartition.Cell d k → ℝ},
+  z ∈ TopComb.Realization (TopComb.MassPartition.tri d k) →
+    ∀ {s r : Fin k},
+      s ≠ r →
+        (TopComb.MassPartition.xi z s = TopComb.MassPartition.xi z r ∨
+            TopComb.MassPartition.xi z s = -TopComb.MassPartition.xi z r ↔
+          (∀ c ∈ TopComb.supp z, c s = c r) ∨ ∀ c ∈ TopComb.supp z, c s = -c r)
+@TopComb.MassPartition.mem_freeConfig_triHomeo_iff : ∀ {d k : ℕ} [inst : NeZero k]
+  (z : ↑(TopComb.Realization (TopComb.MassPartition.tri d k))),
+  (TopComb.MassPartition.triHomeo d k) z ∈ TopComb.MassPartition.freeConfig d k ↔
+    TopComb.supp ↑z ∉ TopComb.MassPartition.lcx d k
+@TopComb.ComplementDual.dual_mem_realization : ∀ {U : Type u_1} [inst : Fintype U] [inst_1 : DecidableEq U]
+  {S : Set (Finset U)} {p : U → ℝ},
+  (∀ (u : U), 0 ≤ p u) →
+    (TopComb.supp p).Nonempty →
+      TopComb.supp p ∈ S → TopComb.ComplementDual.dual S p ∈ TopComb.Realization (TopComb.ComplementDual.chainCx S)
+@TopComb.ComplementDual.dual_pAct : ∀ {U : Type u_1} [inst : Fintype U] [inst_1 : DecidableEq U] {G : Type u_2}
+  [inst_2 : Group G] [inst_3 : MulAction G U] {S : Set (Finset U)},
+  (∀ (g : G), ∀ σ ∈ S, g • σ ∈ S) →
+    ∀ (g : G) (p : U → ℝ),
+      TopComb.ComplementDual.dual S (TopComb.AKS.pAct g p) = TopComb.AKS.pAct g (TopComb.ComplementDual.dual S p)
+@TopComb.MassPartition.smul_mem_freeS : ∀ {d k : ℕ} {σ : Finset (TopComb.MassPartition.Cell d k)},
+  σ ∈ TopComb.MassPartition.freeS d k → ∀ (g : TopComb.MassPartition.Wk k), g • σ ∈ TopComb.MassPartition.freeS d k
+@TopComb.MassPartition.freeMap_mem : ∀ {d k : ℕ} [inst : NeZero k] {x : Fin k → TopComb.Examples.Sphere d},
+  x ∈ TopComb.MassPartition.freeConfig d k →
+    TopComb.MassPartition.freeMap d k x ∈
+      TopComb.Realization (TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k))
+@TopComb.MassPartition.continuousOn_freeMap : ∀ {d k : ℕ} [inst : NeZero k],
+  ContinuousOn (TopComb.MassPartition.freeMap d k) (TopComb.MassPartition.freeConfig d k)
+@TopComb.MassPartition.freeMap_wkAct : ∀ {d k : ℕ} [inst : NeZero k] (g : TopComb.MassPartition.Wk k)
+  (x : Fin k → TopComb.Examples.Sphere d),
+  TopComb.MassPartition.freeMap d k (TopComb.MassPartition.wkAct g x) =
+    TopComb.AKS.pAct g (TopComb.MassPartition.freeMap d k x)
+@TopComb.Collapse.exists_retraction : ∀ {U : Type u_1} {G : Type u_2} [inst : Group G] [inst_1 : MulAction G U]
+  [inst_2 : Fintype U] [inst_3 : DecidableEq U] [Fintype G] {K : Set (Finset U)} {n : ℕ},
+  1 ≤ n →
+    (∀ τ ∈ K, τ.card ≤ n + 1) →
+      (∀ (g : G), ∀ τ ∈ K, τ.card = n + 1 → g • τ = τ → g = 1) →
+        ∀ (h : Finset U → ℕ),
+          (∀ τ ∈ K,
+              τ.card = n + 1 →
+                (∃ ρ, TopComb.Collapse.IsFreeFacet K n τ ρ) ∨
+                  ∃ τ' ∈ K, τ'.card = n + 1 ∧ TopComb.Collapse.IsThin K n τ τ' ∧ h τ' < h τ) →
+            (∀ τ ∈ K, ∀ (ρ : Finset U), ρ.Nonempty → ρ ⊆ τ → ρ ∈ K) →
+              (∀ (g : G), ∀ τ ∈ K, g • τ ∈ K) → TopComb.Collapse.Retracts G K n
+@TopComb.Collapse.exists_retraction_flags : ∀ {V : Type u_1} [inst : DecidableEq V] {n : ℕ} {S : Set (Finset V)},
+  (∀ σ ∈ S, σ.Nonempty ∧ σ.card ≤ n + 1) →
+    ∀ [inst_1 : Fintype V] {G : Type u_2} [inst_2 : Group G] [Fintype G] [inst_4 : MulAction G V] (hn : 1 ≤ n),
+      (∀ (g : G), ∀ σ ∈ S, g • σ ∈ S) →
+        (∀ (g : G), ∀ σ ∈ S, g • σ = σ → g = 1) →
+          ∀ (hs : (Fin (n + 1) → V) → ℕ),
+            (∀ (e : Fin (n + 1) → V),
+                TopComb.Collapse.IsFull S e →
+                  {e ⟨1, ⋯⟩} ∉ S ∨
+                    (∃ i,
+                        ∃ (hi : ↑i < n),
+                          TopComb.Collapse.IsFull S (e ∘ ⇑(Equiv.swap i (TopComb.Collapse.nxt i hi))) ∧
+                            hs (e ∘ ⇑(Equiv.swap i (TopComb.Collapse.nxt i hi))) < hs e) ∨
+                      ∃ x,
+                        TopComb.Collapse.IsFull S (Function.update e (Fin.last n) x) ∧
+                          (∀ (y : V),
+                              TopComb.Collapse.IsFull S (Function.update e (Fin.last n) y) →
+                                y = e (Fin.last n) ∨ y = x) ∧
+                            hs (Function.update e (Fin.last n) x) < hs e) →
+              TopComb.Collapse.Retracts G (TopComb.ComplementDual.chainCx S) n
+@TopComb.MassPartition.eq_one_of_smul_eq : ∀ {d k : ℕ} [NeZero k] {σ : Finset (TopComb.MassPartition.Cell d k)},
+  σ ∈ TopComb.MassPartition.freeS d k → ∀ {g : TopComb.MassPartition.Wk k}, g • σ = σ → g = 1
+@TopComb.MassPartition.exists_spine : ∀ {d k : ℕ},
+  1 ≤ d →
+    2 ≤ k →
+      TopComb.Collapse.Retracts (TopComb.MassPartition.Wk k)
+        (TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k)) (d * k)
+@TopComb.MassPartition.edgeCondition_toCx : ∀ {d k : ℕ} {X : Set (Finset (Finset (TopComb.MassPartition.Cell d k)))},
+  X ⊆ TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k) →
+    ∀ (hXd : ∀ τ ∈ X, ∀ (ρ : Finset (Finset (TopComb.MassPartition.Cell d k))), ρ.Nonempty → ρ ⊆ τ → ρ ∈ X)
+      (hXi : ∀ (g : TopComb.MassPartition.Wk k), ∀ τ ∈ X, g • τ ∈ X),
+      TopComb.Smith.EdgeCondition (TopComb.Collapse.toCx hXd) (TopComb.MassPartition.Wk k)
+@TopComb.MassPartition.exists_wkMap_of_le : ∀ {d k : ℕ},
+  1 ≤ d →
+    2 ≤ k →
+      ∀ {j : ℕ},
+        1 ≤ j →
+          d * k ≤ (2 ^ k - 1) * j →
+            ∃ f,
+              ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+                Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+                  ∀ (g : TopComb.MassPartition.Wk k),
+                    ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+                      f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j k) g) (f x)
+@TopComb.CodimOne.isNConnected_one_subtypeVal : ∀ {X : Type} [inst : TopologicalSpace X] [SimplyConnectedSpace X]
+  {A : Set X}, IsPathConnected A → (ContinuousMap.subtypeVal A).IsNConnected 1
+@TopComb.CodimOne.isZero_singularCohomology_ofSubset_one : ∀ {X : Type} [inst : TopologicalSpace X]
+  [SimplyConnectedSpace X] {A : Set X},
+  IsPathConnected A →
+    ∀ (F : ModuleCat ℤ), CategoryTheory.Limits.IsZero ((TopPair.ofSubset A).singularCohomology ↧(ULift.{0, 0} ℤ) ℤ F 1)
+TopComb.CodimOne.subsingleton_singularHomology_of_restrictScalars : ∀ (R : Type) [inst : Ring R] (X : TopCat) (n : ℕ),
+  Subsingleton
+      ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) n).obj
+              ((ModuleCat.restrictScalars (Int.castRingHom R)).obj ↧R)).obj
+          X) →
+    Subsingleton ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat R) n).obj ↧R).obj X)
+@TopComb.CodimOne.subsingleton_singularHomology_of_isOpen : ∀ {M E : Type} [inst : TopologicalSpace M]
+  [inst_1 : T2Space M] [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E] [inst_4 : FiniteDimensional ℝ E]
+  [inst_5 : ChartedSpace E M] {n : ℕ} (o : TauCeti.HomologicalOrientation M E n),
+  Module.finrank ℝ E = n →
+    ∀ (F : ModuleCat ℤ) [SimplyConnectedSpace M] (U : TopologicalSpace.Opens M),
+      (∀ (K : Set M), IsCompact K → K ⊆ ↑U → ∃ K', IsCompact K' ∧ K ⊆ K' ∧ K' ⊆ ↑U ∧ IsPathConnected K'ᶜ) →
+        ∀ {m : ℕ},
+          1 + m = n → Subsingleton ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) m).obj F).obj ↧↥U)
+@TopComb.ComplementDual.supp_eval : ∀ {U : Type u_1} [inst : Fintype U] [inst_1 : DecidableEq U] {S : Set (Finset U)}
+  {q : Finset U → ℝ},
+  q ∈ TopComb.Realization (TopComb.ComplementDual.chainCx S) →
+    ∃ μ ∈ TopComb.supp q, TopComb.supp (TopComb.ComplementDual.eval q) = μ
+@TopComb.ComplementDual.eval_mem_realization : ∀ {U : Type u_1} [inst : Fintype U] [inst_1 : DecidableEq U]
+  {S : Set (Finset U)} {q : Finset U → ℝ},
+  (∀ σ ∈ S, σ.Nonempty) →
+    q ∈ TopComb.Realization (TopComb.ComplementDual.chainCx S) → TopComb.ComplementDual.eval q ∈ TopComb.Realization S
+@TopComb.ComplementDual.dual_eval : ∀ {U : Type u_1} [inst : Fintype U] [inst_1 : DecidableEq U] {S : Set (Finset U)}
+  {q : Finset U → ℝ},
+  (∀ σ ∈ S, σ.Nonempty) →
+    q ∈ TopComb.Realization (TopComb.ComplementDual.chainCx S) →
+      TopComb.ComplementDual.dual S (TopComb.ComplementDual.eval q) = q
+@TopComb.MassPartition.isPathConnected_compl_freeConfig : ∀ {d k : ℕ},
+  1 ≤ d → 3 ≤ k → IsPathConnected (TopComb.MassPartition.freeConfig d k)ᶜ
+@TopComb.MassPartition.isPathConnected_thickening : ∀ {d k : ℕ},
+  1 ≤ d →
+    3 ≤ k → ∀ {ε : ℝ}, 0 < ε → ε ≤ 1 → IsPathConnected (Metric.thickening ε (TopComb.MassPartition.freeConfig d k)ᶜ)
+@TopComb.MassPartition.subsingleton_homology_freeOpens : ∀ {d k : ℕ},
+  2 ≤ d →
+    3 ≤ k →
+      ∀ (F : ModuleCat ℤ),
+        Subsingleton
+          ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (d * k - 1)).obj F).obj
+              ↧↥(TopComb.MassPartition.freeOpens d k))
+@TopComb.MassPartition.subsingleton_homology_freeOpens_ring : ∀ {d k : ℕ},
+  2 ≤ d →
+    3 ≤ k →
+      ∀ (R : Type) [inst : Ring R],
+        Subsingleton
+          ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat R) (d * k - 1)).obj ↧R).obj
+              ↧↥(TopComb.MassPartition.freeOpens d k))
+@TopComb.MassPartition.sign_labelPerm : ∀ {j k : ℕ},
+  3 ≤ k → ∀ (g : TopComb.MassPartition.Wk k), Equiv.Perm.sign (TopComb.MassPartition.labelPerm g) = 1
+@TopComb.MassPartition.det_wkTest : ∀ {j k : ℕ},
+  3 ≤ k → ∀ (g : TopComb.MassPartition.Wk k), LinearMap.det ↑↑((TopComb.MassPartition.wkTest j k) g) = 1
+@TopComb.MassPartition.spineRetr_spineIncl : ∀ {d k : ℕ} {X : Set (Finset (Finset (TopComb.MassPartition.Cell d k)))}
+  (hXd : ∀ τ ∈ X, ∀ (ρ : Finset (Finset (TopComb.MassPartition.Cell d k))), ρ.Nonempty → ρ ⊆ τ → ρ ∈ X)
+  (hXK : X ⊆ TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k)) [inst : NeZero k]
+  {r : (Finset (TopComb.MassPartition.Cell d k) → ℝ) → Finset (TopComb.MassPartition.Cell d k) → ℝ} (hrc : Continuous r)
+  (hrm :
+    Set.MapsTo r (TopComb.Realization (TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k)))
+      (TopComb.Realization X)),
+  (∀ p ∈ TopComb.Realization X, r p = p) →
+    ∀ (x : (TopComb.Collapse.toCx hXd).Realization),
+      (TopComb.MassPartition.spineRetr hXd hrc hrm) ((TopComb.MassPartition.spineIncl hXd hXK) x) = x
+@TopComb.MassPartition.subsingleton_spine_homology : ∀ {d k : ℕ},
+  2 ≤ d →
+    3 ≤ k →
+      ∀ {X : Set (Finset (Finset (TopComb.MassPartition.Cell d k)))},
+        X ⊆ TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k) →
+          ∀ (hXd : ∀ τ ∈ X, ∀ (ρ : Finset (Finset (TopComb.MassPartition.Cell d k))), ρ.Nonempty → ρ ⊆ τ → ρ ∈ X),
+            (∀ τ ∈ X, τ.card ≤ d * k) →
+              ∀ {r : (Finset (TopComb.MassPartition.Cell d k) → ℝ) → Finset (TopComb.MassPartition.Cell d k) → ℝ},
+                Continuous r →
+                  Set.MapsTo r (TopComb.Realization (TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k)))
+                      (TopComb.Realization X) →
+                    (∀ p ∈ TopComb.Realization X, r p = p) →
+                      ∀ [inst : LinearOrder (TopComb.Collapse.Vert X)] (R : Type) [inst_1 : Ring R] (i : ℕ),
+                        d * k - 1 ≤ i →
+                          Subsingleton
+                            ↑(HomologicalComplex.homology
+                                (TopComb.Smith.relChainComplex (TopComb.Collapse.toCx hXd) ⊥ R) i)
+@TopComb.MassPartition.exists_wkMap_of_le_succ : ∀ {d k : ℕ},
+  2 ≤ d →
+    3 ≤ k →
+      ∀ {j : ℕ},
+        1 ≤ j →
+          d * k ≤ (2 ^ k - 1) * j + 1 →
+            ∃ f,
+              ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+                Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+                  ∀ (g : TopComb.MassPartition.Wk k),
+                    ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+                      f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j k) g) (f x)
+@TopComb.Smith.exists_primitive_finsupp_of_int : ∀ {ι : Type u_1} [inst : LinearOrder ι]
+  (K : AbstractSimplicialComplex ι) (L : PreAbstractSimplicialComplex ι) {α : Type u_2} [Finite α] {m : ℕ},
+  Subsingleton ↑(TopComb.Smith.relCohomology K L ℤ TopComb.Smith.intCoeff (m + 1)) →
+    ∀ (f : TopComb.Smith.RelChain K L ℤ (m + 1) →ₗ[ℤ] α →₀ ℤ),
+      f ∘ₗ TopComb.Smith.RelChain.boundary ℤ (m + 1) = 0 → ∃ g, g ∘ₗ TopComb.Smith.RelChain.boundary ℤ m = f
+@TopComb.Smith.exists_relChain_splitting_of_int : ∀ {ι : Type u_1} [inst : LinearOrder ι]
+  (K : AbstractSimplicialComplex ι) (L : PreAbstractSimplicialComplex ι) [Finite ι] (n : ℕ),
+  (∀ (i : ℕ), n < i → Subsingleton ↑(TopComb.Smith.relCohomology K L ℤ TopComb.Smith.intCoeff i)) →
+    ∀ (m : ℕ),
+      n ≤ m →
+        ∃ s t,
+          ∀ (x : TopComb.Smith.RelChain K L ℤ (m + 1)),
+            s ((TopComb.Smith.RelChain.boundary ℤ m) x) = x - (TopComb.Smith.RelChain.boundary ℤ (m + 1)) (t x)
+@TopComb.Smith.subsingleton_relCohomology_of_int : ∀ {ι : Type u_1} [inst : LinearOrder ι]
+  (K : AbstractSimplicialComplex ι) (L : PreAbstractSimplicialComplex ι) [Finite ι] (A : ModuleCat ℤ) (n : ℕ),
+  (∀ (i : ℕ), n < i → Subsingleton ↑(TopComb.Smith.relCohomology K L ℤ TopComb.Smith.intCoeff i)) →
+    ∀ (i : ℕ), n < i → Subsingleton ↑(TopComb.Smith.relCohomology K L ℤ A i)
+@TopComb.TopObstruction.exists_vertexEmbedding_of_orbit_strictMono : ∀ {ι : Type u_1} {G : Type u_2} [inst : Group G]
+  [inst_1 : MulAction G ι] (K : AbstractSimplicialComplex ι) [inst_2 : LinearOrder (MulAction.orbitRel.Quotient G ι)]
+  {n : ℕ} {x : Fin (n + 1) → ι},
+  TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+    StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) →
+      ∃ d, AbstractSimplicialComplex.orbitQuotMk G ∘ x = ⇑d.vertexEmbedding
+@TopComb.TopObstruction.eq_cellLift_of_invariant : ∀ {ι : Type u_1} {G : Type u_2} [inst : Group G]
+  [inst_1 : MulAction G ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_3 : LinearOrder (MulAction.orbitRel.Quotient G ι)] {A : Type u_1} {n : ℕ} (c : (Fin (n + 1) → ι) → A),
+  (∀ (g : G) (x : Fin (n + 1) → ι),
+      TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+        StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) → (c fun i => g • x i) = c x) →
+    ∀ {x : Fin (n + 1) → ι},
+      TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+        ∀ {d : (K.quotient G).RealizationCell n},
+          AbstractSimplicialComplex.orbitQuotMk G ∘ x = ⇑d.vertexEmbedding →
+            c x = c (TopComb.TopObstruction.cellLift K d)
+@TopComb.TopObstruction.exists_primitive_of_subsingleton : ∀ {ι : Type u_1} {G : Type u_2} [inst : Group G]
+  [inst_1 : MulAction G ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_3 : LinearOrder (MulAction.orbitRel.Quotient G ι)] {A : Type u_1} [inst_4 : AddCommGroup A] {m : ℕ},
+  Subsingleton ↑(TopComb.Smith.relCohomology (K.quotient G) ⊥ ℤ (↧A) (m + 1)) →
+    ∀ (c : (Fin (m + 2) → ι) → A),
+      (∀ (g : G) (x : Fin (m + 2) → ι),
+          TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+            StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) → (c fun i => g • x i) = c x) →
+        (∀ (x : Fin (m + 3) → ι),
+            TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+              StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) → ∑ j, (-1) ^ ↑j • c (x ∘ j.succAbove) = 0) →
+          ∃ e,
+            (∀ (g : G) (x : Fin (m + 1) → ι), (e fun i => g • x i) = e x) ∧
+              ∀ (x : Fin (m + 1 + 1) → ι),
+                TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+                  StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) → ∑ j, (-1) ^ ↑j • e (x ∘ j.succAbove) = c x
+@TopComb.TopObstruction.embed_comp : ∀ {ι : Type u_1} {k l : ℕ} (x : Fin k → ι) (a : Fin l → Fin k)
+  (p : TopComb.TopObstruction.ObSimplex l),
+  TopComb.TopObstruction.embed (x ∘ a) p = TopComb.TopObstruction.embed x (Convexity.StdSimplex.map a p)
+@TopComb.TopObstruction.embed_smul : ∀ {ι : Type u_1} {k : ℕ} {G : Type u_2} [inst : Group G] [inst_1 : MulAction G ι]
+  (g : G) (x : Fin k → ι) (p : TopComb.TopObstruction.ObSimplex k),
+  TopComb.TopObstruction.embed (fun i => g • x i) p = TopComb.AKS.pAct g (TopComb.TopObstruction.embed x p)
+@TopComb.TopObstruction.embed_injective : ∀ {ι : Type u_1} {k : ℕ} {x : Fin k → ι},
+  Function.Injective x → Function.Injective (TopComb.TopObstruction.embed x)
+@TopComb.TopObstruction.embed_mem_skel : ∀ {ι : Type u_1} {k m : ℕ} [inst : Fintype ι] (K : AbstractSimplicialComplex ι)
+  {x : Fin k → ι},
+  TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+    ∀ (p : TopComb.TopObstruction.ObSimplex k),
+      p.support.card ≤ m →
+        TopComb.TopObstruction.embed x p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) m)
+@TopComb.TopObstruction.mem_skel_succ_iff : ∀ {ι : Type u_1} {m : ℕ} {G : Type u_2} [inst : Group G]
+  [inst_1 : MulAction G ι] [inst_2 : Fintype ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_4 : LinearOrder (MulAction.orbitRel.Quotient G ι)] (p : ι → ℝ),
+  p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (m + 1)) ↔
+    p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) m) ∨
+      ∃ x,
+        TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x ∧
+          StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) ∧ p ∈ Set.range (TopComb.TopObstruction.embed x)
+@TopComb.TopObstruction.glue_step : ∀ {ι : Type u_1} {m : ℕ} {G : Type u_2} [inst : Group G] [inst_1 : MulAction G ι]
+  [inst_2 : Fintype ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_4 : LinearOrder (MulAction.orbitRel.Quotient G ι)] {Y : Type u_3} [inst_5 : TopologicalSpace Y]
+  [inst_6 : MulAction G Y] [inst_7 : ContinuousConstSMul G Y],
+  (∀ (g : G) (v : ι), g • v = v → g = 1) →
+    ∀ {f : (ι → ℝ) → Y},
+      ContinuousOn f (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) m)) →
+        (∀ (g : G),
+            ∀ p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) m),
+              f (TopComb.AKS.pAct g p) = g • f p) →
+          ∀ (P : (Fin (m + 1) → ι) → C(TopComb.TopObstruction.ObSimplex (m + 1), Y) → Prop),
+            (∀ (g : G) (x : Fin (m + 1) → ι) (F : C(TopComb.TopObstruction.ObSimplex (m + 1), Y)),
+                TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+                  StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) → P x F → P (fun i => g • x i) (g • F)) →
+              (∀ (x : Fin (m + 1) → ι),
+                  TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+                    StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) →
+                      ∃ F,
+                        P x F ∧
+                          ∀ (p : TopComb.TopObstruction.ObSimplex (m + 1)),
+                            p.support.card ≤ m → F p = f (TopComb.TopObstruction.embed x p)) →
+                ∃ f',
+                  ContinuousOn f' (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (m + 1))) ∧
+                    (∀ (g : G),
+                        ∀ p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (m + 1)),
+                          f' (TopComb.AKS.pAct g p) = g • f' p) ∧
+                      Set.EqOn f' f (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) m)) ∧
+                        ∀ (x : Fin (m + 1) → ι),
+                          TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x →
+                            StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) →
+                              ∃ F,
+                                P x F ∧
+                                  ∀ (p : TopComb.TopObstruction.ObSimplex (m + 1)),
+                                    f' (TopComb.TopObstruction.embed x p) = F p
+@TopComb.TopObstruction.mem_rim_iff : ∀ {k : ℕ} (p : TopComb.TopObstruction.ObSimplex (k + 1)),
+  p.support.card ≤ k ↔ ∃ i, p.weights i = 0
+@TopComb.TopObstruction.extend_rim : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] {n : ℕ}
+  {f : C(TopComb.TopObstruction.Rim (n + 1), Y)},
+  f.Nullhomotopic → ∃ F, ∀ (p : TopComb.TopObstruction.Rim (n + 1)), F ↑p = f p
+@TopComb.TopObstruction.homotopic_agree_horn : ∀ {Y : Type u_1} [inst : TopologicalSpace Y] [PathConnectedSpace Y]
+  (n : ℕ) (f g : C(TopComb.TopObstruction.Rim (n + 1), Y)),
+  ∃ f', f'.Homotopic f ∧ ∀ (p : TopComb.TopObstruction.Rim (n + 1)), (∃ i, i ≠ 0 ∧ (↑p).weights i = 0) → f' p = g p
+@TopComb.TopObstruction.liftClass : {X Y : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : TopologicalSpace Y] →
+      [SimplyConnectedSpace Y] →
+        {n : ℕ} →
+          TopologicalSpace.IsConnBelow (n + 2) X →
+            (y : Y) →
+              C(X, Y) → ↑(TopComb.TopObstruction.IntHomology X (n + 2)) →+ Additive (HomotopyGroup (Fin (n + 2)) Y y)
+@TopComb.TopObstruction.liftClass_hurewiczIntHom : ∀ {X Y : Type} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : SimplyConnectedSpace Y] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 2) X)
+  (y : Y) (f : C(X, Y)) {x : X} (a : HomotopyGroup (Fin (n + 2)) X x) (γ : Path (f x) y),
+  (TopComb.TopObstruction.liftClass hX y f) ((HomotopyGroup.hurewiczIntHom X x (n + 1)) (Additive.ofMul a)) =
+    Additive.ofMul (TauCeti.homotopyGroupTransport γ (HomotopyGroup.map f ⋯ a))
+@TopComb.TopObstruction.liftClass_comp : ∀ {X Y Z : Type} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [inst_2 : TopologicalSpace Z] [inst_3 : SimplyConnectedSpace Y] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 2) X)
+  (hZ : TopologicalSpace.IsConnBelow (n + 2) Z) (y : Y) (f : C(X, Y)) (g : C(Z, X))
+  (z : ↑(TopComb.TopObstruction.IntHomology Z (n + 2))),
+  (TopComb.TopObstruction.liftClass hZ y (f.comp g)) z =
+    (TopComb.TopObstruction.liftClass hX y f)
+      ((ModuleCat.Hom.hom
+          (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (n + 2)).obj ↧ℤ).map (TopCat.ofHom g)))
+        z)
+@TopComb.TopObstruction.liftClass_homotopic : ∀ {X Y : Type} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [inst_2 : SimplyConnectedSpace Y] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 2) X) (y : Y) {f g : C(X, Y)},
+  f.Homotopic g → TopComb.TopObstruction.liftClass hX y f = TopComb.TopObstruction.liftClass hX y g
+@TopComb.TopObstruction.liftClass_of_nullhomotopic : ∀ {X Y : Type} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : SimplyConnectedSpace Y] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 2) X)
+  (y : Y) {f : C(X, Y)}, f.Nullhomotopic → TopComb.TopObstruction.liftClass hX y f = 0
+@TopComb.TopObstruction.liftClass_eq_zero_iff : ∀ {X Y : Type} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [inst_2 : SimplyConnectedSpace Y] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 2) X) (y : Y)
+  (e : X ≃ₜ ↑(Metric.sphere 0 1)) {z : ↑(TopComb.TopObstruction.IntHomology X (n + 2))},
+  (Function.Surjective fun a => a • z) →
+    ∀ (f : C(X, Y)), (TopComb.TopObstruction.liftClass hX y f) z = 0 ↔ f.Nullhomotopic
+@TopComb.TopObstruction.surjective_liftClass : ∀ {X Y : Type} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [inst_2 : SimplyConnectedSpace Y] {n : ℕ} (hX : TopologicalSpace.IsConnBelow (n + 2) X) (y : Y)
+  (e : X ≃ₜ ↑(Metric.sphere 0 1)) {z : ↑(TopComb.TopObstruction.IntHomology X (n + 2))},
+  (Function.Surjective fun a => a • z) → Function.Surjective fun f => (TopComb.TopObstruction.liftClass hX y f) z
+TopComb.TopObstruction.exists_boundaryCycle : ∀ (n : ℕ),
+  ∃ z,
+    (Function.Surjective fun a => a • z) ∧
+      ∑ i,
+          (-1) ^ ↑i •
+            (CategoryTheory.ConcreteCategory.hom
+                (((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (n + 2)).obj ↧ℤ).map
+                  (TopCat.ofHom (TopComb.TopObstruction.obCoface i))))
+              z =
+        0
+@TopComb.TopObstruction.layerHomeomorph_coface : ∀ {n : ℕ} (i : Fin (n + 5)) (p : TopComb.TopObstruction.obBoundary n),
+  (TopComb.TopObstruction.layerHomeomorph (n + 2) (n + 5)) ((TopComb.TopObstruction.obCoface i) p) =
+    (TopComb.TopObstruction.Layer.push (n + 3) i.succAbove) ((TopComb.TopObstruction.layerHomeomorph (n + 2) (n + 4)) p)
+TopComb.TopObstruction.isConnBelow_simplex_skeleton : ∀ (m k : ℕ) [NeZero k],
+  TopologicalSpace.IsConnBelow m (⊤.skeleton m).Realization
+TopComb.TopObstruction.nonempty_obBoundary_homeomorph_sphere : ∀ (n : ℕ),
+  Nonempty (TopComb.TopObstruction.obBoundary n ≃ₜ ↑(Metric.sphere 0 1))
+@TopComb.TopObstruction.exists_boundaryClass : ∀ {Y : Type} [inst : TopologicalSpace Y] [SimplyConnectedSpace Y] (y : Y)
+  (n : ℕ),
+  ∃ c,
+    Function.Surjective c ∧
+      (∀ (f : C(TopComb.TopObstruction.Rim (n + 3), Y)), c f = 0 ↔ f.Nullhomotopic) ∧
+        (∀ (f g : C(TopComb.TopObstruction.Rim (n + 3), Y)), f.Homotopic g → c f = c g) ∧
+          ∀ (F : C(TopComb.TopObstruction.Layer (n + 3) (n + 5), Y)),
+            ∑ i, (-1) ^ ↑i • c (F.comp (TopComb.TopObstruction.Layer.push (n + 3) i.succAbove)) = 0
+@TopComb.TopObstruction.restrictFace_comp : ∀ {ι : Type} [inst : Fintype ι] (K : AbstractSimplicialComplex ι) {Y : Type}
+  [inst_1 : TopologicalSpace Y] {m : ℕ} {f : (ι → ℝ) → Y}
+  (hf : ContinuousOn f (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) m))) {k l : ℕ}
+  {x : Fin k → ι} (hx : TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x) (a : Fin l → Fin k)
+  (ha : TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) (x ∘ a)),
+  TopComb.TopObstruction.restrictFace K hf ha =
+    (TopComb.TopObstruction.restrictFace K hf hx).comp (TopComb.TopObstruction.Layer.push m a)
+@TopComb.TopObstruction.exists_correction : ∀ {ι : Type} [inst : Fintype ι] (K : AbstractSimplicialComplex ι) {Y : Type}
+  [inst_1 : TopologicalSpace Y] {G : Type u_1} [inst_2 : Group G] [inst_3 : MulAction G ι]
+  [TopComb.Smith.IsRegularAction K G] [inst_5 : LinearOrder (MulAction.orbitRel.Quotient G ι)] [inst_6 : MulAction G Y]
+  [inst_7 : ContinuousConstSMul G Y],
+  (∀ (g : G) (v : ι), g • v = v → g = 1) →
+    (∀ (g : G), (g • ContinuousMap.id Y).Homotopic (ContinuousMap.id Y)) →
+      ∀ {n : ℕ},
+        (∀ (A : Type) [inst : AddCommGroup A],
+            Subsingleton ↑(TopComb.Smith.relCohomology (K.quotient G) ⊥ ℤ (↧A) (n + 3))) →
+          ∀ {f : (ι → ℝ) → Y}
+            (hf : ContinuousOn f (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (n + 3)))),
+            (∀ (g : G),
+                ∀ p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (n + 3)),
+                  f (TopComb.AKS.pAct g p) = g • f p) →
+              ∀ {A : Type} [inst_8 : AddCommGroup A] (c : C(TopComb.TopObstruction.Rim (n + 3), Y) → A),
+                (∀ (f g : C(TopComb.TopObstruction.Rim (n + 3), Y)), f.Homotopic g → c f = c g) →
+                  (∀ (F : C(TopComb.TopObstruction.Layer (n + 3) (n + 5), Y)),
+                      ∑ i, (-1) ^ ↑i • c (F.comp (TopComb.TopObstruction.Layer.push (n + 3) i.succAbove)) = 0) →
+                    ∃ e,
+                      (∀ (g : G) (x : Fin (n + 3) → ι), (e fun i => g • x i) = e x) ∧
+                        ∀ (x : Fin (n + 4) → ι)
+                          (hx : TopComb.TopObstruction.FaceTuple (TopComb.TopObstruction.faceSet K) x),
+                          StrictMono (AbstractSimplicialComplex.orbitQuotMk G ∘ x) →
+                            ∑ j, (-1) ^ ↑j • e (x ∘ j.succAbove) = c (TopComb.TopObstruction.restrictFace K hf hx)
+@TopComb.TopObstruction.Layer.exists_change : ∀ {m : ℕ} {Y A : Type} [inst : TopologicalSpace Y] [PathConnectedSpace Y]
+  (c : C(TopComb.TopObstruction.Rim (m + 1), Y) → A),
+  Function.Surjective c →
+    (∀ (f g : C(TopComb.TopObstruction.Rim (m + 1), Y)), f.Homotopic g → c f = c g) →
+      ∀ (u : C(TopComb.TopObstruction.ObSimplex (m + 1), Y)) (a : A),
+        ∃ v,
+          TopComb.TopObstruction.Layer.Change c u v a ∧
+            ∀ (p : TopComb.TopObstruction.ObSimplex (m + 1)), p.support.card ≤ m → v p = u p
+@TopComb.TopObstruction.Layer.change_one : ∀ {m : ℕ} {Y A : Type} [inst : TopologicalSpace Y] [inst_1 : AddCommGroup A]
+  {c : C(TopComb.TopObstruction.Rim (m + 1), Y) → A},
+  TopComb.TopObstruction.Layer.Relation c →
+    (∀ (u : C(TopComb.TopObstruction.ObSimplex (m + 1), Y)), c (u.comp (TopComb.TopObstruction.Layer.fold m)) = 0) →
+      ∀ (f g : C(TopComb.TopObstruction.Rim (m + 1), Y)) (i : Fin (m + 2)),
+        (∀ (p : TopComb.TopObstruction.Rim (m + 1)), (↑p).support.card < m + 1 → g p = f p) →
+          (∀ (p : TopComb.TopObstruction.Rim (m + 1)) (j : Fin (m + 2)), j ≠ i → j ∉ (↑p).support → g p = f p) →
+            ∀ {a : A},
+              TopComb.TopObstruction.Layer.Change c (f.comp (TopComb.TopObstruction.Layer.facet i))
+                  (g.comp (TopComb.TopObstruction.Layer.facet i)) a →
+                c g - c f = (-1) ^ ↑i • a
+@TopComb.TopObstruction.Layer.difference : ∀ {m : ℕ} {Y A : Type} [inst : TopologicalSpace Y] [inst_1 : AddCommGroup A]
+  {c : C(TopComb.TopObstruction.Rim (m + 1), Y) → A},
+  TopComb.TopObstruction.Layer.Relation c →
+    (∀ (u : C(TopComb.TopObstruction.ObSimplex (m + 1), Y)), c (u.comp (TopComb.TopObstruction.Layer.fold m)) = 0) →
+      ∀ (f g : C(TopComb.TopObstruction.Rim (m + 1), Y)),
+        (∀ (p : TopComb.TopObstruction.Rim (m + 1)), (↑p).support.card < m + 1 → g p = f p) →
+          ∀ (a : Fin (m + 2) → A),
+            (∀ (i : Fin (m + 1 + 1)),
+                TopComb.TopObstruction.Layer.Change c (f.comp (TopComb.TopObstruction.Layer.facet i))
+                  (g.comp (TopComb.TopObstruction.Layer.facet i)) (a i)) →
+              c g - c f = ∑ i, (-1) ^ ↑i • a i
+@TopComb.TopObstruction.higher_step : ∀ {G : Type u_1} [inst : Group G] {ι : Type} [inst_1 : Fintype ι]
+  [inst_2 : MulAction G ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_4 : LinearOrder (MulAction.orbitRel.Quotient G ι)] {Y : Type} [inst_5 : TopologicalSpace Y]
+  [inst_6 : MulAction G Y] [inst_7 : ContinuousConstSMul G Y] {f : (ι → ℝ) → Y} [SimplyConnectedSpace Y],
+  (∀ (g : G) (v : ι), g • v = v → g = 1) →
+    (∀ (g : G), (g • ContinuousMap.id Y).Homotopic (ContinuousMap.id Y)) →
+      ∀ {n : ℕ},
+        (∀ (A : Type) [inst_9 : AddCommGroup A],
+            Subsingleton ↑(TopComb.Smith.relCohomology (K.quotient G) ⊥ ℤ (↧A) (n + 3))) →
+          ContinuousOn f (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (n + 3))) →
+            (∀ (g : G),
+                ∀ p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (n + 3)),
+                  f (TopComb.AKS.pAct g p) = g • f p) →
+              ∃ f',
+                ContinuousOn f' (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (n + 4))) ∧
+                  ∀ (g : G),
+                    ∀ p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) (n + 4)),
+                      f' (TopComb.AKS.pAct g p) = g • f' p
+@TopComb.TopObstruction.simplyConnectedSpace_punctured : ∀ {V : Type} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V], 3 ≤ Module.finrank ℝ V → SimplyConnectedSpace { x // x ≠ 0 }
+@TopComb.TopObstruction.exists_punctured_homotopy : ∀ {V : Type} [inst : NormedAddCommGroup V]
+  [inst_1 : NormedSpace ℝ V] [FiniteDimensional ℝ V] (e : V ≃L[ℝ] V),
+  0 < LinearMap.det ↑↑e → ∃ H, (∀ (x : { x // x ≠ 0 }), ↑(H (0, x)) = e ↑x) ∧ ∀ (x : { x // x ≠ 0 }), ↑(H (1, x)) = ↑x
+@TopComb.TopObstruction.exists_equivariant_of_skeleton : ∀ {G : Type u_1} [inst : Group G] {ι : Type}
+  [inst_1 : Fintype ι] [inst_2 : MulAction G ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_4 : LinearOrder (MulAction.orbitRel.Quotient G ι)] {Y : Type} [inst_5 : TopologicalSpace Y]
+  [SimplyConnectedSpace Y] [inst_7 : MulAction G Y] [inst_8 : ContinuousConstSMul G Y],
+  (∀ (g : G) (v : ι), g • v = v → g = 1) →
+    (∀ (g : G), (g • ContinuousMap.id Y).Homotopic (ContinuousMap.id Y)) →
+      ∀ {w : ℕ},
+        3 ≤ w →
+          (∀ (i : ℕ), w ≤ i → Subsingleton ↑(TopComb.Smith.relCohomology (K.quotient G) ⊥ ℤ TopComb.Smith.intCoeff i)) →
+            ∀ {f : (ι → ℝ) → Y},
+              ContinuousOn f (TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) w)) →
+                (∀ (g : G),
+                    ∀ p ∈ TopComb.Realization (TopComb.AKS.skel (TopComb.TopObstruction.faceSet K) w),
+                      f (TopComb.AKS.pAct g p) = g • f p) →
+                  ∃ F,
+                    ContinuousOn F (TopComb.Realization (TopComb.TopObstruction.faceSet K)) ∧
+                      ∀ (g : G),
+                        ∀ p ∈ TopComb.Realization (TopComb.TopObstruction.faceSet K), F (TopComb.AKS.pAct g p) = g • F p
+@TopComb.TopObstruction.exists_equivariant_ne_zero_of_subsingleton_ge : ∀ {G : Type u_1} [inst : Group G] {ι : Type}
+  [inst_1 : Fintype ι] [inst_2 : MulAction G ι] (K : AbstractSimplicialComplex ι) [TopComb.Smith.IsRegularAction K G]
+  [inst_4 : LinearOrder (MulAction.orbitRel.Quotient G ι)] [Fintype G],
+  (∀ (g : G) (v : ι), g • v = v → g = 1) →
+    ∀ {V : Type} [inst_6 : NormedAddCommGroup V] [inst_7 : NormedSpace ℝ V] [FiniteDimensional ℝ V],
+      3 ≤ Module.finrank ℝ V →
+        ∀ (ρ : G →* V ≃L[ℝ] V),
+          ((∃ s ∈ K, Module.finrank ℝ V + 1 ≤ s.card) → ∀ (g : G), 0 < LinearMap.det ↑↑(ρ g)) →
+            (∀ (i : ℕ),
+                Module.finrank ℝ V ≤ i →
+                  Subsingleton ↑(TopComb.Smith.relCohomology (K.quotient G) ⊥ ℤ TopComb.Smith.intCoeff i)) →
+              ∃ F,
+                ContinuousOn F (TopComb.Realization (TopComb.TopObstruction.faceSet K)) ∧
+                  (∀ p ∈ TopComb.Realization (TopComb.TopObstruction.faceSet K), F p ≠ 0) ∧
+                    ∀ (g : G),
+                      ∀ p ∈ TopComb.Realization (TopComb.TopObstruction.faceSet K),
+                        F (TopComb.AKS.pAct g p) = (ρ g) (F p)
+@TopComb.OpenComplement.isNConnected_subtypeVal : ∀ {X : Type} [inst : TopologicalSpace X] {A : Set X} {r : ℕ},
+  TopologicalSpace.IsConnBelow (r + 1) X →
+    TopologicalSpace.IsConnBelow r ↑A → (ContinuousMap.subtypeVal A).IsNConnected r
+@TopComb.OpenComplement.isZero_singularHomology_ofSubset : ∀ {X : Type} [inst : TopologicalSpace X] {A : Set X} {r : ℕ},
+  TopologicalSpace.IsConnBelow (r + 1) X →
+    TopologicalSpace.IsConnBelow r ↑A →
+      ∀ (R : Type) [inst_1 : Ring R] {i : ℕ},
+        i ≤ r → CategoryTheory.Limits.IsZero ((TopPair.ofSubset A).singularHomology (↧R) i)
+@TopComb.OpenComplement.isZero_singularCohomology_ofSubset : ∀ {X : Type} [inst : TopologicalSpace X] {A : Set X}
+  {r : ℕ},
+  TopologicalSpace.IsConnBelow (r + 1) X →
+    TopologicalSpace.IsConnBelow r ↑A →
+      ∀ (F : ModuleCat ℤ) {i : ℕ},
+        i ≤ r → CategoryTheory.Limits.IsZero ((TopPair.ofSubset A).singularCohomology ↧(ULift.{0, 0} ℤ) ℤ F i)
+@TopComb.OpenComplement.subsingleton_compactSupportCohomology : ∀ {M : Type} [inst : TopologicalSpace M] [T2Space M]
+  (F : ModuleCat ℤ) (U : TopologicalSpace.Opens M) {r : ℕ},
+  TopologicalSpace.IsConnBelow (r + 1) M →
+    (∀ (K : Set M),
+        IsCompact K → K ⊆ ↑U → ∃ K', IsCompact K' ∧ K ⊆ K' ∧ K' ⊆ ↑U ∧ TopologicalSpace.IsConnBelow r ↑K'ᶜ) →
+      ∀ {i : ℕ}, i ≤ r → Subsingleton ↑((↧↥U).compactSupportCohomology ↧(ULift.{0, 0} ℤ) ℤ F i)
+@TopComb.OpenComplement.subsingleton_singularHomology_of_isOpen : ∀ {M : Type} [inst : TopologicalSpace M]
+  [inst_1 : T2Space M] {E : Type} [inst_2 : NormedAddCommGroup E] [inst_3 : NormedSpace ℝ E]
+  [inst_4 : FiniteDimensional ℝ E] [inst_5 : ChartedSpace E M] {n : ℕ} (o : TauCeti.HomologicalOrientation M E n),
+  Module.finrank ℝ E = n →
+    ∀ (F : ModuleCat ℤ) (U : TopologicalSpace.Opens M) {r : ℕ},
+      TopologicalSpace.IsConnBelow (r + 1) M →
+        (∀ (K : Set M),
+            IsCompact K → K ⊆ ↑U → ∃ K', IsCompact K' ∧ K ⊆ K' ∧ K' ⊆ ↑U ∧ TopologicalSpace.IsConnBelow r ↑K'ᶜ) →
+          ∀ {i m : ℕ},
+            i ≤ r →
+              i + m = n → Subsingleton ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) m).obj F).obj ↧↥U)
+TopComb.Nerve.SignedPartition.isConnBelow_orderComplex : ∀ (n : ℕ),
+  TopologicalSpace.IsConnBelow n
+    (TauCeti.AbstractSimplicialComplex.orderComplex (TopComb.Nerve.SignedPartition.Proper (n + 2))).Realization
+@TopComb.Nerve.SignedPartition.le_merge : ∀ {m : ℕ} {y : TopComb.Nerve.SignedPartition (m + 1)}
+  {π : TopComb.Nerve.SignedPartition (m + 2)} (hπ : π.restrict ≤ y), π ≤ TopComb.Nerve.SignedPartition.merge hπ
+@TopComb.Nerve.SignedPartition.restrict_merge : ∀ {m : ℕ} {y : TopComb.Nerve.SignedPartition (m + 1)}
+  {π : TopComb.Nerve.SignedPartition (m + 2)} (hπ : π.restrict ≤ y),
+  (TopComb.Nerve.SignedPartition.merge hπ).restrict ≤ y
+@TopComb.MassPartition.yVertex_rel : ∀ {d k : ℕ} (y : TopComb.Nerve.SignedPartition k) {a b : Fin k × Bool},
+  y.r a b →
+    TopComb.MassPartition.sval (TopComb.MassPartition.yVertex y) a =
+      TopComb.MassPartition.sval (TopComb.MassPartition.yVertex y) b
+@TopComb.MassPartition.bot_lt_gen : ∀ {d k : ℕ} {τ : Finset (TopComb.MassPartition.Eqn k)}
+  (h : ∃ c, TopComb.MassPartition.Witness τ c),
+  τ.Nonempty → TopComb.Nerve.SignedPartition.bot < TopComb.MassPartition.gen τ h
+@TopComb.MassPartition.isConnBelow_diagNerve : ∀ {d k : ℕ},
+  2 ≤ k → TopologicalSpace.IsConnBelow (k - 2) (TopComb.MassPartition.diagNerve d k).Realization
+@TopComb.MassPartition.forall_holds_iff : ∀ {d k : ℕ} [inst : NeZero k] {z : TopComb.MassPartition.Cell d k → ℝ}
+  (hz : z ∈ TopComb.Realization (TopComb.MassPartition.tri d k)) (i : TopComb.MassPartition.Eqn k),
+  (∀ c ∈ TopComb.supp z, TopComb.MassPartition.Holds i c) ↔
+    TopComb.MassPartition.HoldsP i ((TopComb.MassPartition.triHomeo d k) ⟨z, hz⟩)
+@TopComb.MassPartition.isConnBelow_inter : ∀ {d k : ℕ},
+  2 ≤ k →
+    ∀ {τ : Finset (TopComb.MassPartition.Eqn k)},
+      τ ∈ TopComb.MassPartition.diagNerve d k →
+        TopologicalSpace.IsConnBelow d (TopComb.Nerve.Poly (⨅ i ∈ τ, TopComb.MassPartition.eqCx i))
+@TopComb.MassPartition.isConnBelow_poly_lcx : ∀ {d k : ℕ},
+  2 ≤ k → k ≤ d + 2 → TopologicalSpace.IsConnBelow (k - 2) (TopComb.Nerve.Poly (TopComb.MassPartition.lcxPre d k))
+@TopComb.FaceNeighborhood.homotopyEquiv : {V : Type} →
+  [inst : Fintype V] →
+    {L T : PreAbstractSimplicialComplex V} →
+      {ε : ℝ} →
+        L ≤ T →
+          0 < ε → ContinuousMap.HomotopyEquiv ↑(TopComb.FaceNeighborhood.tube L T ε) ↑(TopComb.Realization L.faces)
+@TopComb.MassPartition.polyHomeomorphRealization : {V : Type} →
+  [inst : Fintype V] → (P : PreAbstractSimplicialComplex V) → TopComb.Nerve.Poly P ≃ₜ ↑(TopComb.Realization P.faces)
+TopComb.MassPartition.diagonalHomeomorph : (d k : ℕ) →
+  [NeZero k] → TopComb.Nerve.Poly (TopComb.MassPartition.lcxPre d k) ≃ₜ ↑(TopComb.MassPartition.freeConfig d k)ᶜ
+@TopComb.MassPartition.exists_compact_superset_isConnBelow : ∀ {d k : ℕ},
+  2 ≤ k →
+    k ≤ d + 2 →
+      ∀ (K : Set (Fin k → TopComb.Examples.Sphere d)),
+        IsCompact K →
+          K ⊆ TopComb.MassPartition.freeConfig d k →
+            ∃ K',
+              IsCompact K' ∧
+                K ⊆ K' ∧ K' ⊆ TopComb.MassPartition.freeConfig d k ∧ TopologicalSpace.IsConnBelow (k - 2) ↑K'ᶜ
+@TopComb.MassPartition.subsingleton_homology_freeOpens_of_lt : ∀ {d k : ℕ},
+  2 ≤ d →
+    2 ≤ k →
+      k ≤ d + 1 →
+        ∀ (F : ModuleCat ℤ) {m : ℕ},
+          (d - 1) * k + 1 < m →
+            Subsingleton
+              ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) m).obj F).obj
+                  ↧↥(TopComb.MassPartition.freeOpens d k))
+@TopComb.MassPartition.subsingleton_homology_freeOpens_ring_of_lt : ∀ {d k : ℕ},
+  2 ≤ d →
+    2 ≤ k →
+      k ≤ d + 1 →
+        ∀ (R : Type) [inst : Ring R] {m : ℕ},
+          (d - 1) * k + 1 < m →
+            Subsingleton
+              ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat R) m).obj ↧R).obj
+                  ↧↥(TopComb.MassPartition.freeOpens d k))
+TopComb.subsingleton_cohomology_of_homology_all : ∀ (X : Type) [inst : TopologicalSpace X] [TauCeti.FiniteCWType X]
+  (n : ℕ),
+  (∀ (F : ModuleCat ℤ),
+      Subsingleton ↑(((AlgebraicTopology.singularHomologyFunctor (ModuleCat ℤ) (n + 1)).obj F).obj ↧X)) →
+    ∀ (M : ModuleCat ℤ), Subsingleton ↑(TopCat.singularCohomology ↧(ULift.{0, 0} ℤ) ℤ M (↧X) (n + 1))
+TopComb.MassPartition.finiteCWType_freeOpens : ∀ (d k : ℕ) [NeZero k],
+  TauCeti.FiniteCWType ↥(TopComb.MassPartition.freeOpens d k)
+@TopComb.MassPartition.subsingleton_cohomology_freeOpens_of_lt : ∀ {d k : ℕ},
+  2 ≤ d →
+    2 ≤ k →
+      k ≤ d + 1 →
+        ∀ (M : ModuleCat ℤ) {m : ℕ},
+          (d - 1) * k + 1 < m →
+            Subsingleton ↑(TopCat.singularCohomology ↧(ULift.{0, 0} ℤ) ℤ M (↧↥(TopComb.MassPartition.freeOpens d k)) m)
+@TopComb.MassPartition.TangentTuples.trivialization : {n : ℕ} →
+  (p : TopComb.Examples.Sphere (n + 1)) →
+    (S : Set (TopComb.Examples.Sphere (n + 1))) →
+      p ∉ S → (l : ℕ) → ↑{t | (↑t).1 ∈ S} ≃ₜ ↑S × (Fin l → TopComb.Examples.Sphere n)
+TopComb.MassPartition.TangentTuples.charts : (n l : ℕ) →
+  ChartedSpace (EuclideanSpace ℝ (Fin (n + 1)) × (Fin l → EuclideanSpace ℝ (Fin n)))
+    ↑(TopComb.MassPartition.tangentTuples n l)
+@TopComb.MassPartition.TangentTuples.simplyConnectedSpace : ∀ {n : ℕ},
+  2 ≤ n → ∀ (l : ℕ), SimplyConnectedSpace ↑(TopComb.MassPartition.tangentTuples n l)
+@TopComb.MassPartition.TangentTuples.nontrivial_cohomology : ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (l : ℕ),
+      Nontrivial
+        ↑(TopCat.singularCohomology ↧(ULift.{0, 0} ℤ) ℤ (↧ℤ) (↧↑(TopComb.MassPartition.tangentTuples n l))
+            (n * (l + 1) + 1))
+@TopComb.MassPartition.TangentTuples.directions_atHeights : ∀ {n l : ℕ}
+  (t : ↑(TopComb.MassPartition.tangentTuples n l)),
+  (TopComb.MassPartition.TangentTuples.directions n l) ((TopComb.MassPartition.TangentTuples.atHeights n l) t) = t
+@TopComb.MassPartition.nontrivial_cohomology_freeOpens : ∀ {d k : ℕ},
+  3 ≤ d →
+    1 ≤ k →
+      Nontrivial
+        ↑(TopCat.singularCohomology ↧(ULift.{0, 0} ℤ) ℤ (↧ℤ) (↧↥(TopComb.MassPartition.freeOpens d k))
+            ((d - 1) * k + 1))
+@TopComb.MassPartition.subsingleton_spine_cohomology_of_lt : ∀ {d k : ℕ},
+  2 ≤ d →
+    2 ≤ k →
+      k ≤ d + 1 →
+        ∀ {X : Set (Finset (Finset (TopComb.MassPartition.Cell d k)))},
+          X ⊆ TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k) →
+            ∀ (hXd : ∀ τ ∈ X, ∀ (ρ : Finset (Finset (TopComb.MassPartition.Cell d k))), ρ.Nonempty → ρ ⊆ τ → ρ ∈ X)
+              {r : (Finset (TopComb.MassPartition.Cell d k) → ℝ) → Finset (TopComb.MassPartition.Cell d k) → ℝ},
+              Continuous r →
+                Set.MapsTo r (TopComb.Realization (TopComb.ComplementDual.chainCx (TopComb.MassPartition.freeS d k)))
+                    (TopComb.Realization X) →
+                  (∀ p ∈ TopComb.Realization X, r p = p) →
+                    ∀ [inst : LinearOrder (TopComb.Collapse.Vert X)] (i : ℕ),
+                      (d - 1) * k + 1 < i →
+                        Subsingleton
+                          ↑(TopComb.Smith.relCohomology (TopComb.Collapse.toCx hXd) ⊥ ℤ TopComb.Smith.intCoeff i)
+@TopComb.MassPartition.exists_wkMap_of_cohdim_lt : ∀ {d k : ℕ},
+  2 ≤ d →
+    3 ≤ k →
+      k ≤ d + 1 →
+        ∀ {j : ℕ},
+          (d - 1) * k + 1 < (2 ^ k - 1) * j →
+            ∃ f,
+              ContinuousOn f (TopComb.MassPartition.freeConfig d k) ∧
+                Set.MapsTo f (TopComb.MassPartition.freeConfig d k) (Metric.sphere 0 1) ∧
+                  ∀ (g : TopComb.MassPartition.Wk k),
+                    ∀ x ∈ TopComb.MassPartition.freeConfig d k,
+                      f (TopComb.MassPartition.wkAct g x) = ((TopComb.MassPartition.wkTest j k) g) (f x)
 replaying TopComb.TopObstruction.Cohomological
+replaying TopComb.MassPartition.FreeMaps
+replaying TopComb.Smith.AllCoefficients
+replaying TopComb.MassPartition.SpineHomology
+replaying TopComb.TopObstruction.Rim
+replaying TopComb.TopObstruction.AllCoefficients
+replaying TopComb.TopObstruction.Layer
+replaying TopComb.TopObstruction.Horn
+replaying TopComb.TopObstruction.Glue
+replaying TopComb.TopObstruction.Difference
+replaying TopComb.TopObstruction.Hurewicz
+replaying TopComb.TopObstruction.BoundaryCycle
+replaying TopComb.TopObstruction.BoundaryClass
+replaying TopComb.TopObstruction.RestrictStep
+replaying TopComb.TopObstruction.HigherStep
+replaying TopComb.TopObstruction.Higher
+replaying TopComb.Cohomology.OpenComplement
+replaying TopComb.MassPartition.DiagonalNerve
+replaying TopComb.MassPartition.DiagonalNeighborhood
+replaying TopComb.MassPartition.FreeVanishing
+replaying TopComb.MassPartition.FreeCohomology
+replaying TopComb.MassPartition.TangentTuples
+replaying TopComb.MassPartition.FreeMapsHigher
+replaying TopComb.MassPartition.FreeNonvanishing
+replaying TopComb.Smith.TopVanishing
 Paper verification passed.

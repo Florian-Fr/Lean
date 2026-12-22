@@ -135,12 +135,16 @@ matching is unconstrained. This convention is confirmed by the author.
 
 | Result | Lean | File |
 | --- | --- | --- |
+| Bárány's colorful Carathéodory theorem for arbitrary subsets of ℝᵈ. A point common to their d + 1 convex hulls lies in the convex hull of a transversal. The proof reduces to Theorem 3.1. | `colorful_caratheodory_sets` | [`ArbitraryColors.lean`](ColorfulKomiya/ArbitraryColors.lean) |
 | Colorful polytopal KKMS theorem, general form | `TopComb.Polytope.colorful_komiya` | [`Polytope/ColorfulKomiya.lean`](../../lib/TopComb/Polytope/ColorfulKomiya.lean) |
 | The general form for sets open in `P` | `TopComb.Polytope.colorful_komiya_isOpen` | [`Polytope/ColorfulKomiya.lean`](../../lib/TopComb/Polytope/ColorfulKomiya.lean) |
 | Theorem 2.2 for any target point and vertex map | `TopComb.Polytope.exists_mem_convexHull_image` | [`Polytope/ColorfulKomiya.lean`](../../lib/TopComb/Polytope/ColorfulKomiya.lean) |
 | Face-preserving self-maps of polytopes are surjective | `TopComb.Polytope.surjOn_of_mem_minimalFace` | [`Polytope/Surjective.lean`](../../lib/TopComb/Polytope/Surjective.lean) |
 | Carathéodory's theorem for any point of `conv X` | `remark_3_2_point` | [`ColorfulCaratheodory.lean`](ColorfulKomiya/ColorfulCaratheodory.lean) |
 | Füredi's bound for every rank `r ≥ 1` | `TopComb.fracMatchingWeight_le_of_rank_le` | [`Combinatorics/Furedi.lean`](../../lib/TopComb/Combinatorics/Furedi.lean) |
+| Shapley's KKMS theorem (*On balanced games without side payments*, 1973) for a closed cover of the simplex. At a common point, nonnegative coalition weights give every player total weight one. In addition, at most as many coalitions as players receive positive weight; this bound is proved here. | `closed_kkms`, `closed_kkms_balanced_subfamily`, `colorful_closed_kkms` | [`BalancedCoalitions.lean`](ColorfulKomiya/BalancedCoalitions.lean) |
+| Aharoni–Berger–Briggs–Segal-Halevi–Zerbib ([Theorem 6.8](https://arxiv.org/abs/2011.01053)). On a product of simplices, `bm(n,n₁,…,n_d) ≤ ad(n;n₁,…,n_d)` for positive side sizes. | `RainbowKKM.theorem_6_8` | [`AdmissibleSubfamilies.lean`](ColorfulKomiya/AdmissibleSubfamilies.lean) |
+| Ichiishi's dual closed-cover condition gives a common point for a balanced subfamily. The simplex barycenter belongs to the convex hull of their barycenters. The bound of at most as many coalitions as players, and positive weights, come from the closed KKMS theorem above. | `dual_closed_kkms_balanced_subfamily`, `ichiishi_dual_kkms` | [`DualCoalitions.lean`](ColorfulKomiya/DualCoalitions.lean) |
 
 The general form of the colorful polytopal KKMS theorem holds for a polytope `P` with
 `dim P ≤ m` in any finite-dimensional real inner product space, with `m + 1` colors, points and
@@ -210,6 +214,7 @@ linear-programming and cslib modules that the package imports.
 
 ```
 ColorfulKomiya.lean      root module; imports the files below
+ColorfulKomiya/ArbitraryColors.lean             Arbitrary color classes in colorful Carathéodory
 ColorfulKomiya/Defs.lean        `ℝ^k`, cones, faces
 ColorfulKomiya/Theorem11.lean   Theorem 1.1 and its version for open sets
 ColorfulKomiya/Komiya.lean      Theorems 2.1 (with open sets) and 2.2
@@ -223,6 +228,9 @@ ColorfulKomiya/SimplexFaces.lean    the simplex Δ_k, its faces, the sets A_T on
 ColorfulKomiya/General.lean         Theorem 1.3(1), Theorem 1.2 (first half), Theorem 4.1 (rank)
 Audit.lean               statements and axiom checks
 scripts/verify.sh        verification of this package
+ColorfulKomiya/BalancedCoalitions.lean          Closed KKMS covers
+ColorfulKomiya/AdmissibleSubfamilies.lean       Rainbow KKM on products
+ColorfulKomiya/DualCoalitions.lean              Ichiishi's dual KKMS theorem
 ```
 
 ## License and authorship
