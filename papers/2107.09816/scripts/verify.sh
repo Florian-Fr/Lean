@@ -25,6 +25,6 @@ lake env bash -eu -c '
     find ../../lib/TopComb/Coupled ../../lib/TopComb/Manifold/Multijet -name "*.lean" |
       sed -e "s|^../../lib/||" -e "s/\.lean$//" -e "s|/|.|g"
     echo TopComb.Manifold.ProductCharts
-  } | sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  } | sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper, coupled-embedding, product-chart and multijet verification passed."

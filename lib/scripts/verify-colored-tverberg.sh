@@ -17,6 +17,6 @@ lake env lean -DautoImplicit=false -Dwarn.sorry=true -DwarningAsError=true Audit
 echo "Replaying every module through Lean's kernel"
 # One exact module per process avoids concurrent import/replay of an entire prefix.
 for module in "${modules[@]}"; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 echo "Optimal colored Tverberg verification passed."

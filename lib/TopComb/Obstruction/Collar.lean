@@ -562,13 +562,14 @@ theorem eq_one_of_card_le_one {μ : Fin (m + 1) → Finset (Fin (N + 1))}
 variable {μ : Fin (m + 1) → Finset (Fin (N + 1))} (hE : #(edgeSet μ) = n)
   {H : ℝ → (Fin (m + 1) → Fin (N + 1) → ℝ) → Fin n → ℝ}
 
-/-- **The coboundary identity on a top cell.** The signed zeros of `H 0` on the open cell
-and the signed zeros of `H` on `(0, 1) × relint τ` over its facets `τ` cancel with the incidence
-signs, provided `H` has no zeros at time `1`, on the faces of codimension `≥ 2`, and at time `0`
-on the boundary, and its zeros are regular. -/
-theorem collar_identity (hmin : ∀ i, minV (μ i) ∈ μ i)
+/-- **The signed zeros on a top cell and the degree of the collar map.** The signed zeros of
+`H 0` on the open cell and the signed zeros of `H` on `(0, 1) × relint τ` over its facets `τ`,
+counted with the incidence signs, add up to the degree of the collar map. Here `H` has no zeros at
+time `1` on the retraction of `∂D = {ρ = 2}`, none on the faces of codimension `≥ 2`, and none at
+time `0` on the boundary, and its zeros are regular. -/
+theorem zc_add_sum_cz_eq_brouwerDegree_collar (hmin : ∀ i, minV (μ i) ∈ μ i)
     (hcont : Continuous fun p : ℝ × (Fin (m + 1) → Fin (N + 1) → ℝ) => H p.1 p.2)
-    (hone : ∀ y : Fin (m + 1) → Fin (N + 1) → ℝ, (∀ i, y i ∈ face (μ i)) → H 1 y ≠ 0)
+    (hone : ∀ z, rho μ hE z = 2 → H 1 (chart μ hE (retr μ hE z)) ≠ 0)
     (hlow : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ y : Fin (m + 1) → Fin (N + 1) → ℝ,
       (∀ i, y i ∈ face (μ i)) → prodDim (fun i => supp (y i)) + 2 ≤ n → H t y ≠ 0)
     (hzero : ∀ y : Fin (m + 1) → Fin (N + 1) → ℝ, (∀ i, y i ∈ face (μ i)) →
@@ -577,7 +578,8 @@ theorem collar_identity (hmin : ∀ i, minV (μ i) ∈ μ i)
     (hregt : ∀ k, ∀ v ∈ μ k, 2 ≤ #(μ k) → ∀ hk : #(edgeSet (delFacet μ k v)) + 1 = n,
       IsRegZ (Gt H (delFacet μ k v) hk) (tDom (delFacet μ k v) hk)) :
     zc (G0 H μ hE) (cellDom μ hE) +
-      ∑ k, ∑ v ∈ μ k, (if 2 ≤ #(μ k) then incid μ k v * cz H (delFacet μ k v) else 0) = 0 := by
+      ∑ k, ∑ v ∈ μ k, (if 2 ≤ #(μ k) then incid μ k v * cz H (delFacet μ k v) else 0) =
+        brouwerDegree (collar μ hE H) (colDom μ hE) 0 := by
   have hdim : prodDim μ = n := (card_edgeSet μ).symm.trans hE
   have hkk : ∀ k, ∀ v ∈ μ k, 2 ≤ #(μ k) → #(edgeSet (delFacet μ k v)) + 1 = n :=
     fun k v hv h2 => by rw [card_edgeSet, prodDim_delFacet hv h2, hdim]
@@ -648,25 +650,23 @@ theorem collar_identity (hmin : ∀ i, minV (μ i) ∈ μ i)
       obtain ⟨hd, hdet⟩ := hregt k v hv h2 hk _ hs hG
       obtain ⟨h1, -, h3⟩ := collar_chain hE hk hv h2 hmin H hp hd hdet
       exact ⟨h1, h3⟩
-  -- the degree is `0` and is the signed count of the zeros
+  -- the degree is the signed count of the zeros
   have hp0 : (0 : Fin n → ℝ) ∉ A '' frontier (colDom μ hE) := by
     rintro ⟨z, hz, h0⟩
     have h2 : rho μ hE z = 2 := frontier_colDom_subset hE hz
     rw [hA, collar, h2] at h0
     norm_num at h0
-    exact hone _ (chart_retr_mem_face hE hmin z) h0
+    exact hone z h2 h0
   have hderiv : ∀ z ∈ colDom μ hE, A z = 0 → HasFDerivAt A (fderiv ℝ A z) z :=
     fun z hz h0 => (hregZ z ⟨hz, h0⟩).1.hasFDerivAt
   have hdet0 : ∀ z ∈ colDom μ hE, A z = 0 → (fderiv ℝ A z).det ≠ 0 :=
     fun z hz h0 => (hregZ z ⟨hz, h0⟩).2
   have hfin : Z.Finite := finite_zeros_of_hasFDerivAt (isOpen_colDom hE) (isBounded_colDom hE hmin)
     (continuous_collar hE hcont).continuousOn hp0 hderiv hdet0
-  have hdeg := brouwerDegree_collar_eq_zero hE hmin hcont hone
-  rw [brouwerDegree_eq_sum_sign_det (isOpen_colDom hE) (isBounded_colDom hE hmin)
-    (continuous_collar hE hcont).continuousOn hp0 hderiv hdet0] at hdeg
-  have hsum : ∑ᶠ z ∈ Z, sg z = 0 := by
+  have hsum : ∑ᶠ z ∈ Z, sg z = brouwerDegree A (colDom μ hE) 0 := by
     rw [finsum_mem_eq_finite_toFinset_sum _ hfin]
-    exact hdeg
+    exact (brouwerDegree_eq_sum_sign_det (isOpen_colDom hE) (isBounded_colDom hE hmin)
+      (continuous_collar hE hcont).continuousOn hp0 hderiv hdet0).symm
   -- split the zeros
   set I : Set (Fin (m + 1) × Fin (N + 1)) := {kv | kv.2 ∈ μ kv.1 ∧ 2 ≤ #(μ kv.1)} with hI
   have hZeq : Z = (cellDom μ hE ∩ Z) ∪ ⋃ kv ∈ I, (piece hE kv.1 kv.2 ∩ Z) := by
@@ -756,6 +756,26 @@ theorem collar_identity (hmin : ∀ i, minV (μ i) ∈ μ i)
   refine sum_congr rfl fun k _ => ?_
   simp only [ite_and]
   rw [sum_ite_mem, univ_inter]
+
+/-- **The coboundary identity on a top cell.** The signed zeros of `H 0` on the open cell
+and the signed zeros of `H` on `(0, 1) × relint τ` over its facets `τ` cancel with the incidence
+signs, provided `H` has no zeros at time `1`, on the faces of codimension `≥ 2`, and at time `0`
+on the boundary, and its zeros are regular. -/
+theorem collar_identity (hmin : ∀ i, minV (μ i) ∈ μ i)
+    (hcont : Continuous fun p : ℝ × (Fin (m + 1) → Fin (N + 1) → ℝ) => H p.1 p.2)
+    (hone : ∀ y : Fin (m + 1) → Fin (N + 1) → ℝ, (∀ i, y i ∈ face (μ i)) → H 1 y ≠ 0)
+    (hlow : ∀ t ∈ Set.Icc (0 : ℝ) 1, ∀ y : Fin (m + 1) → Fin (N + 1) → ℝ,
+      (∀ i, y i ∈ face (μ i)) → prodDim (fun i => supp (y i)) + 2 ≤ n → H t y ≠ 0)
+    (hzero : ∀ y : Fin (m + 1) → Fin (N + 1) → ℝ, (∀ i, y i ∈ face (μ i)) →
+      prodDim (fun i => supp (y i)) + 1 ≤ n → H 0 y ≠ 0)
+    (hreg0 : IsRegZ (G0 H μ hE) (cellDom μ hE))
+    (hregt : ∀ k, ∀ v ∈ μ k, 2 ≤ #(μ k) → ∀ hk : #(edgeSet (delFacet μ k v)) + 1 = n,
+      IsRegZ (Gt H (delFacet μ k v) hk) (tDom (delFacet μ k v) hk)) :
+    zc (G0 H μ hE) (cellDom μ hE) +
+      ∑ k, ∑ v ∈ μ k, (if 2 ≤ #(μ k) then incid μ k v * cz H (delFacet μ k v) else 0) = 0 :=
+  (zc_add_sum_cz_eq_brouwerDegree_collar hE hmin hcont
+    (fun z _ => hone _ (chart_retr_mem_face hE hmin z)) hlow hzero hreg0 hregt).trans
+    (brouwerDegree_collar_eq_zero hE hmin hcont hone)
 
 end Identity
 

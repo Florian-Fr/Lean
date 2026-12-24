@@ -3,7 +3,7 @@ version: v0.4
 project:
   name: Topology of random clique complexes in Lean
   description: Homology of random clique complexes in the Erdős–Rényi model. The sparse-regime integral
-    homology vanishing theorem.
+    homology vanishing theorem and the retraction onto a sphere.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -18,12 +18,12 @@ sources:
   year: 2009
   venue: Discrete Mathematics 309(6), 1658–1671; DOI 10.1016/j.disc.2008.02.037
   url: https://arxiv.org/abs/math/0605536
-  location: The sparse-regime integral homology vanishing theorem.
+  location: The sparse-regime integral homology vanishing theorem and the retraction onto a sphere.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: The sparse-regime integral homology vanishing theorem.
+  scope: The sparse-regime integral homology vanishing theorem and the retraction onto a sphere.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -39,6 +39,18 @@ status:
     file: ../../lib/TopComb/Probability/RandomGraph/SmallSubgraphs.lean
     sorry_count: 0
     axioms: *id001
+  - declaration: TopComb.RandomGraph.Kahle.whp_sphere_retraction_and_homology_of_limits
+    file: ../../lib/TopComb/Probability/RandomGraph/Kahle.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.RandomGraph.Kahle.whp_homology_summand_of_limits
+    file: ../../lib/TopComb/Probability/RandomGraph/Kahle.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.RandomGraph.Kahle.whp_sphere_retraction_and_homology
+    file: ../../lib/TopComb/Probability/RandomGraph/Kahle.lean
+    sorry_count: 0
+    axioms: *id001
 automation:
   methods:
   - method: agent
@@ -47,9 +59,10 @@ automation:
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
   divergences: Exponent sign convention is reversed, and the Lean statement gives simultaneous vanishing
-    in all degrees at least d+1. Homology is simplicial homology of the clique complex computed from its
-    faces (reduced, agreeing with the paper’s H_q for q ≥ 1); with high probability means probability
-    tending to 1.
+    in all degrees at least d+1. With high probability means probability tending to 1. In the results
+    for Theorem 3.6 the homology is reduced simplicial homology computed from the faces of the clique
+    complex; in the results for Theorem 3.5 and Corollary 3.7(2) it is reduced singular homology of the
+    geometric realization.
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
@@ -68,10 +81,29 @@ alignment:
     status: proved
     note: For p = n^(−α) with α(d+1) > 1, with high probability every induced subcomplex X[W] of the clique
       complex has H̃_q(X[W]; ℤ) = 0 for all q ≥ d+1; W = V(G) gives Theorem 3.6 with k = d+1.
+  - source: Theorem 3.5, retraction
+    lean: TopComb.RandomGraph.Kahle.whp_sphere_retraction_and_homology_of_limits
+    module: ../../lib/TopComb/Probability/RandomGraph/Kahle.lean
+    status: proved
+    note: If np^k → ∞ and np^(k+1) → 0 for a sequence p = p(n) in [0,1], with high probability the clique
+      complex of G(n,p) retracts onto a k-sphere, and its reduced integral homology in degree k is nonzero.
+      The case k = 0 is included.
+  - source: Theorem 3.5, ℤ summand
+    lean: TopComb.RandomGraph.Kahle.whp_homology_summand_of_limits
+    module: ../../lib/TopComb/Probability/RandomGraph/Kahle.lean
+    status: proved
+    note: Under the same conditions, with high probability ℤ is a retract, hence a direct summand, of
+      the reduced integral singular homology in degree k.
+  - source: Corollary 3.7(2)
+    lean: TopComb.RandomGraph.Kahle.whp_sphere_retraction_and_homology
+    module: ../../lib/TopComb/Probability/RandomGraph/Kahle.lean
+    status: proved
+    note: For k ≥ 1 and p = n^(−α) with 1/(k+1) < α < 1/k, with high probability the reduced integral
+      homology in degree k is nonzero, and the clique complex retracts onto a k-sphere.
 literature:
   survey_row: 91
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: be377400962c4b451b43a1d9887e2d164eac68b3
   publication_approved: true
   source_basis: primary
   topics:
@@ -83,4 +115,5 @@ literature:
   formalization_credit: Paper package 2210.11316; TopComb probability library
   audit_files:
   - lib/Audit/FlagVanishing.lean
+  - lib/Audit/Kahle.lean
   - papers/2210.11316/Audit.lean

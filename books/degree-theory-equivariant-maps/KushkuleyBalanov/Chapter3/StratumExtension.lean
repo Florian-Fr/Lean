@@ -375,6 +375,21 @@ inductive StratumStageFrom (G : Type*) [Group G] [MulAction G X] (A : Set X) : S
       (hm : H ∈ stabilizer G '' Dᶜ) (hh : higherIsotropy X H ⊆ D) :
       StratumStageFrom G A (stratumStage D H)
 
+/-- A relative Weyl map at a maximal remaining stabilizer must preserve
+the invariant P of the partial map. Only maps satisfying P enter this
+condition. The equations on the overlaps ensure that the prescribed
+extension exists uniquely for continuous finite group actions. -/
+def HasStratumSteps (G : Type*) [Group G] [MulAction G X] [MulAction G Y]
+    (f : C(A, Y)) (P : ∀ D : Set X, C(D, Y) → Prop) : Prop :=
+  ∀ (D : Set X), StratumStageFrom G A D → A ⊆ D → IsClosed D → (∀ g : G, ∀ x ∈ D, g • x ∈ D) →
+  ∀ d : C(D, Y), (∀ (g : G) (x y : D), (y : X) = g • (x : X) → d y = g • d x) →
+    (∀ (x : A) (y : D), (y : X) = x → d y = f x) → P D d →
+  ∀ H : Subgroup G, H ∈ stabilizer G '' Dᶜ → higherIsotropy X H ⊆ D →
+  ∃ u : C(fixedSubMulAction H X, fixedSubMulAction H Y),
+    (∀ (q : WeylGroup H) x, u (q • x) = q • u x) ∧
+    (∀ (x : fixedSubMulAction H X) (y : D), (x : X) = y → (u x : Y) = d y) ∧
+    ∀ L : C(stratumStage D H, Y), IsStratumExtension d u L → P (stratumStage D H) L
+
 /-- The input required at one step of the finite orbit-type induction. Given
 an intermediate map with finitely many new points in the target trace, supply
 a relative Weyl map on a maximal remaining stabilizer's fixed set. The initial
@@ -392,28 +407,25 @@ def HasFiniteTraceSteps (G : Type*) [Group G] [MulAction G X] [MulAction G Y]
 
 variable [Finite G] [T2Space X] [ContinuousConstSMul G X] [ContinuousConstSMul G Y]
 
-/-- **Finite orbit-type induction from assumed fixed-set extensions**, an
-ingredient of Lemma 3.8. The step data are assumed (`HasFiniteTraceSteps`):
-a fixed-slice prescription with finitely many new points in the trace at every
-maximal remaining type, for every admissible intermediate map. These yield one
-global equivariant map. Outside the initial data only finitely many points hit the
-invariant target subset. The proof terminates by removing stabilizers. -/
-theorem exists_extension_of_finiteTraceSteps (ha : IsClosed A)
+/-- **Orbit-type induction with a stage invariant**, an ingredient of Lemma 3.8.
+The step data are assumed (`HasStratumSteps`): given an initial prescription satisfying
+P and relative Weyl maps preserving P at each stage, extend equivariantly over the entire
+space while retaining P. The number of remaining stabilizers decreases at each step. -/
+theorem exists_extension_of_stratumSteps (ha : IsClosed A)
     (hi : ∀ g : G, ∀ x ∈ A, g • x ∈ A) (f : C(A, Y))
     (hf : ∀ (g : G) (x y : A), (y : X) = g • (x : X) → f y = g • f x)
-    {Z : Set Y} (hz : ∀ g : G, ∀ y ∈ Z, g • y ∈ Z) (hs : HasFiniteTraceSteps G f Z) :
+    {P : ∀ D : Set X, C(D, Y) → Prop} (hp : P A f) (hs : HasStratumSteps G f P) :
     ∃ F : C(X, Y), (∀ (g : G) x, F (g • x) = g • F x) ∧ (∀ x : A, F x = f x) ∧
-      (F ⁻¹' Z \ A).Finite := by
+      P univ (F.restrict univ) := by
   classical
   suffices ∀ (n : ℕ) (D : Set X), (stabilizer G '' Dᶜ).ncard ≤ n → A ⊆ D →
       StratumStageFrom G A D → IsClosed D → (∀ g : G, ∀ x ∈ D, g • x ∈ D) →
       ∀ d : C(D, Y), (∀ (g : G) (x y : D), (y : X) = g • (x : X) → d y = g • d x) →
-        (∀ (x : A) (y : D), (y : X) = x → d y = f x) → (partialMapTrace d Z \ A).Finite →
+        (∀ (x : A) (y : D), (y : X) = x → d y = f x) → P D d →
       ∃ F : C(X, Y), (∀ (g : G) x, F (g • x) = g • F x) ∧ (∀ x : A, F x = f x) ∧
-        (F ⁻¹' Z \ A).Finite by
-    refine this _ A le_rfl Subset.rfl .initial ha hi f hf
-      (fun _ _ he => congrArg f (Subtype.ext he)) ?_
-    exact finite_empty.subset fun _ ⟨⟨x, _, he⟩, h⟩ => (h (he ▸ x.2)).elim
+        P univ (F.restrict univ) by
+    exact this _ A le_rfl Subset.rfl .initial ha hi f hf
+      (fun _ _ he => congrArg f (Subtype.ext he)) hp
   intro n
   induction n using Nat.strong_induction_on with | ind n ih =>
   intro D hn had hstage hd hdi d he hf' ht
@@ -432,20 +444,45 @@ theorem exists_extension_of_finiteTraceSteps (ha : IsClosed A)
       refine hx (Or.inr (subset_saturation _ ?_))
       intro g hg
       exact mem_stabilizer_iff.mp (hxe.symm ▸ hg)
-    refine ih _ (lt_of_lt_of_le (ncard_lt_ncard hlt) hn) (stratumStage D H) le_rfl
+    exact ih _ (lt_of_lt_of_le (ncard_lt_ncard hlt) hn) (stratumStage D H) le_rfl
       (had.trans subset_union_left) (.next H hstage hH hh) (isClosed_stratumStage hd H)
       (stratumStage_invariant hdi H)
-      L hl.equivariant (fun x y hy => (hl.old ⟨x, had x.2⟩ y hy).trans (hf' x _ rfl)) ?_
+      L hl.equivariant (fun x y hy => (hl.old ⟨x, had x.2⟩ y hy).trans (hf' x _ rfl))
+      (ht' L hl)
+  · have hd' : D = univ := eq_univ_of_forall fun x =>
+      Classical.byContradiction fun hx => hne ⟨x, hx⟩
+    subst D
+    let F : C(X, Y) :=
+      ⟨fun x => d ⟨x, trivial⟩, d.continuous.comp (continuous_id.subtype_mk fun _ => trivial)⟩
+    have heq : F.restrict univ = d := by ext x; rfl
+    exact ⟨F, fun g x => he g ⟨x, trivial⟩ ⟨_, trivial⟩ rfl,
+      fun x => hf' x ⟨x, trivial⟩ rfl, heq.symm ▸ ht⟩
+
+/-- **Finite orbit-type induction from assumed fixed-set extensions**, an
+ingredient of Lemma 3.8. The step data are assumed (`HasFiniteTraceSteps`):
+a fixed-slice prescription with finitely many new points in the trace at every
+maximal remaining type, for every admissible intermediate map. These yield one
+global equivariant map. Outside the initial data only finitely many points hit the
+invariant target subset. The proof terminates by removing stabilizers. -/
+theorem exists_extension_of_finiteTraceSteps (ha : IsClosed A)
+    (hi : ∀ g : G, ∀ x ∈ A, g • x ∈ A) (f : C(A, Y))
+    (hf : ∀ (g : G) (x y : A), (y : X) = g • (x : X) → f y = g • f x)
+    {Z : Set Y} (hz : ∀ g : G, ∀ y ∈ Z, g • y ∈ Z) (hs : HasFiniteTraceSteps G f Z) :
+    ∃ F : C(X, Y), (∀ (g : G) x, F (g • x) = g • F x) ∧ (∀ x : A, F x = f x) ∧
+      (F ⁻¹' Z \ A).Finite := by
+  let P (D : Set X) (d : C(D, Y)) := (partialMapTrace d Z \ A).Finite
+  have hp : P A f := finite_empty.subset fun _ ⟨⟨x, _, he⟩, h⟩ => (h (he ▸ x.2)).elim
+  have hstep : HasStratumSteps G f P := by
+    intro D hstage had hd hdi d he hf' ht H hH hh
+    obtain ⟨u, hu, hu', ht'⟩ := hs D hstage had hd hdi d he hf' ht H hH hh
+    refine ⟨u, hu, hu', fun L hl => ?_⟩
     refine (ht.union (hl.finite_newTrace hdi hz ht')).subset ?_
     rintro x ⟨hx, ha'⟩
     by_cases hx' : x ∈ D
     · exact Or.inl ⟨(hl.trace_inter_old Z).subset ⟨hx, hx'⟩, ha'⟩
     · exact Or.inr ⟨hx, hx'⟩
-  · have hall : ∀ x : X, x ∈ D := fun x => Classical.byContradiction fun hx => hne ⟨x, hx⟩
-    let F : C(X, Y) :=
-      ⟨fun x => d ⟨x, hall x⟩, d.continuous.comp (continuous_id.subtype_mk hall)⟩
-    exact ⟨F, fun g x => he g ⟨x, hall x⟩ ⟨_, hall _⟩ rfl,
-      fun x => hf' x ⟨x, hall x⟩ rfl, ht.subset fun x hx => ⟨⟨⟨x, hall x⟩, hx.1, rfl⟩, hx.2⟩⟩
+  obtain ⟨F, hF, hpres, hfin⟩ := exists_extension_of_stratumSteps ha hi f hf hp hstep
+  exact ⟨F, hF, hpres, hfin.subset fun x hx => ⟨⟨⟨x, trivial⟩, hx.1, rfl⟩, hx.2⟩⟩
 
 end Induction
 

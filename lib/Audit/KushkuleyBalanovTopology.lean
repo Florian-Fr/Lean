@@ -51,6 +51,7 @@ import TopComb.TransformationGroups.SaturationGlue
 import TopComb.TransformationGroups.SectionDimension
 import TopComb.TransformationGroups.SectionFrontier
 import TopComb.TransformationGroups.SphereAction
+import TopComb.TransformationGroups.SphereNormalChart
 import TopComb.TransformationGroups.SphereTube
 import TopComb.TransformationGroups.StratumSections
 import TopComb.TransformationGroups.TorusPrimeSubgroups
@@ -1255,6 +1256,46 @@ import TopComb.TransformationGroups.TrivialFixed
 /-- info: 'TopComb.contMDiff_sphereActionHom' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.contMDiff_sphereActionHom
+
+-- TopComb.TransformationGroups.SphereNormalChart
+
+#check TopComb.SphereTube.orthogonal_sum_ne_zero
+/-- info: 'TopComb.SphereTube.orthogonal_sum_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereTube.orthogonal_sum_ne_zero
+
+#check TopComb.SphereTube.normalChart
+
+#check TopComb.SphereTube.normalChart_zero
+/-- info: 'TopComb.SphereTube.normalChart_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereTube.normalChart_zero
+
+#check TopComb.SphereTube.normalChart_fst
+/-- info: 'TopComb.SphereTube.normalChart_fst' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereTube.normalChart_fst
+
+#check TopComb.SphereTube.normalChart_snd
+/-- info: 'TopComb.SphereTube.normalChart_snd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereTube.normalChart_snd
+
+#check TopComb.SphereTube.normalChart_projection_ne_zero
+/-- info: 'TopComb.SphereTube.normalChart_projection_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereTube.normalChart_projection_ne_zero
+
+#check TopComb.SphereTube.normalChartIn
+
+#check TopComb.SphereTube.normalChartInv
+
+#check TopComb.SphereTube.normalChartHomeomorph
+
+#check TopComb.SphereTube.isOpenEmbedding_normalChart
+/-- info: 'TopComb.SphereTube.isOpenEmbedding_normalChart' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.SphereTube.isOpenEmbedding_normalChart
 
 -- TopComb.TransformationGroups.SphereTube
 

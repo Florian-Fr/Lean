@@ -16,15 +16,15 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find RandomInvolution -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Library: the nerve theorem for connectivity and clique complexes"
 (
   cd ../../lib
   lake --wfail build TopComb.Connectivity.NerveConn TopComb.Connectivity.CliqueConn
   lake env lean -DwarningAsError=true Audit/NerveConnectivity.lean
-  lake env leanchecker -v TopComb.Connectivity.NerveConn
-  lake env leanchecker -v TopComb.Connectivity.CliqueConn
+  lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Connectivity.NerveConn
+  lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Connectivity.CliqueConn
 )
 echo "Library: set-indexed chains and Garland's method"
 lake --wfail build TopComb.Simplicial.Homology.SetChains TopComb.Simplicial.Homology.Bridge \
@@ -32,13 +32,13 @@ lake --wfail build TopComb.Simplicial.Homology.SetChains TopComb.Simplicial.Homo
 lake env lean -DwarningAsError=true ../../lib/Audit/Garland.lean
 for module in TopComb.Simplicial.Homology.SetChains TopComb.Simplicial.Homology.Bridge \
     TopComb.Simplicial.Garland; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 echo "Library: the gap criterion and spectral gaps of random graphs"
 lake --wfail build TopComb.Simplicial.GapCriterion TopComb.Probability.RandomGraph.Spectral
 lake env lean -DwarningAsError=true ../../lib/Audit/RandomGraphSpectral.lean
 for module in TopComb.Simplicial.GapCriterion TopComb.Probability.RandomGraph.Spectral; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 echo "Library: the random-graph layer (TopComb.Probability.RandomGraph) and its vendored closure"
 (
@@ -52,21 +52,21 @@ echo "Library: the random-graph layer (TopComb.Probability.RandomGraph) and its 
   # shellcheck disable=SC2086
   lake --wfail build $mods
   lake env lean -DwarningAsError=true Audit/RandomGraph.lean
-  echo "$mods" | lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  echo "$mods" | lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 )
 echo "Library: the rational Hurewicz theorem in a range"
 (
   cd ../../lib
   lake --wfail build TopComb.Homotopy.RationalHurewicz
   lake env lean -DwarningAsError=true Audit/RationalHurewicz.lean
-  lake env leanchecker -v TopComb.Homotopy.RationalHurewicz
+  lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Homotopy.RationalHurewicz
 )
 echo "Library: Bilu–Linial"
 (
   cd ../../lib
   lake --wfail build TopComb.LinAlg.BiluLinial
   lake env lean -DwarningAsError=true Audit/BiluLinial.lean
-  lake env leanchecker -v TopComb.LinAlg.BiluLinial
+  lake env "${LEANCHECKER:-leanchecker}" -v TopComb.LinAlg.BiluLinial
 )
 echo "Library: joins of set-indexed chains and random bipartite gaps"
 (
@@ -76,7 +76,7 @@ echo "Library: joins of set-indexed chains and random bipartite gaps"
   lake env lean -DwarningAsError=true Audit/JoinChains.lean
   for module in TopComb.Simplicial.Homology.Join TopComb.Simplicial.Homology.BlockJoin \
       TopComb.Simplicial.GapCriterion TopComb.Probability.RandomGraph.Bipartite; do
-    lake env leanchecker -v "$module"
+    lake env "${LEANCHECKER:-leanchecker}" -v "$module"
   done
 )
 echo "Library: vanishing of the homology of flag complexes and of random induced subcomplexes"
@@ -85,7 +85,7 @@ echo "Library: vanishing of the homology of flag complexes and of random induced
   lake --wfail build TopComb.Simplicial.Homology.FlagVanishing \
     TopComb.Probability.RandomGraph.SmallSubgraphs
   lake env lean -DwarningAsError=true Audit/FlagVanishing.lean
-  lake env leanchecker -v TopComb.Simplicial.Homology.FlagVanishing
+  lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Simplicial.Homology.FlagVanishing
 )
 echo "Library: the six-vertex real projective plane is homeomorphic to RP^2"
 (
@@ -94,6 +94,6 @@ echo "Library: the six-vertex real projective plane is homeomorphic to RP^2"
   mapfile -t embedding_modules < <(sed -n 's/^import //p' Audit/Embedding.lean)
   lake --wfail build "${embedding_modules[@]}"
   lake env lean -DwarningAsError=true Audit/Embedding.lean
-  lake env leanchecker -v TopComb.Embedding.HemiIcosahedron
+  lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Embedding.HemiIcosahedron
 )
 echo "Paper verification passed."

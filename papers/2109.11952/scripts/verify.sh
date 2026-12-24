@@ -32,6 +32,6 @@ lib_modules=(
 lake env bash -eu -c '
   { printf "%s\n" "$@"
     find FreeAbelianPi1 -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort; } |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 ' _ "${lib_modules[@]}"
 echo "Paper verification passed."

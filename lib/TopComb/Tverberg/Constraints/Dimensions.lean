@@ -1,6 +1,7 @@
 module
 
 public import TopComb.Tverberg.Constraints.Method
+public import TopComb.Tverberg.VanKampenFlores
 
 @[expose] public section
 
@@ -25,20 +26,8 @@ variable {r d N k s : ℕ}
 assumption on the target dimension. -/
 theorem topPrescribableAt_dimension_bound (hpp : IsPrimePow r)
     (hk : (r - 1) * d ≤ r * k) (hN : (r - 1) * (d + 2) ≤ N) :
-    TopPrescribableAt r d N (fun _ => k) := by
-  classical
-  have hr := hpp.two_le
-  refine TopPrescribableAt.mono (M := (r - 1) * (d + 2)) ?_ hN
-  intro f hf
-  have hcard : (univ : Finset (Fin ((r - 1) * (d + 2) + 1))).card <
-      (k + 1 + 1) * r := by
-    simp only [card_univ, Fintype.card_fin]
-    have hsub : r - 1 + 1 = r := Nat.sub_add_cancel (by omega)
-    nlinarith
-  obtain ⟨σ, hσ, hK⟩ := exists_tvPartition_mem_unavoidable_one hpp le_rfl f hf
-    (cxAtMost univ (k + 1)) (tvUnavoidable_cxAtMost univ (k + 1) hcard f)
-  refine ⟨σ, ⟨fun i => ⟨hσ.1 i, ?_⟩, hσ.2.1⟩, hσ.2.2⟩
-  simpa [cxAtMost] using (hK i).2
+    TopPrescribableAt r d N (fun _ => k) :=
+  (van_kampen_flores_general hpp hk).mono hN
 
 /-- A collection of disjoint faces contained in `S` occupies at most `|S|`
 vertices in total. -/

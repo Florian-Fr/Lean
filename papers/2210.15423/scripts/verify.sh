@@ -20,7 +20,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find TransversalEquipartitions -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the shared modules of Theorems 4.1, 5.1, 6.1, 6.4 and Propositions 6.5–6.7"
 # Theorem 4.1 (Tverberg/MultiRadon), Theorems 5.1 and 6.1 (Tverberg/MultiRadonDihedral, the D4
@@ -61,7 +61,7 @@ mapfile -t replay_library_modules < <(
 # Some of these library modules sit outside the paper's import closure.
 lake --wfail build "${replay_library_modules[@]/#/+}"
 printf '%s\n' "${replay_library_modules[@]}" |
-  lake env bash -eu -c 'xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v'
+  lake env bash -eu -c 'xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v'
 echo "Replaying the library modules of Theorem 1.4(v)-(vi) through Lean's kernel"
 # The values Δ(2, 3) = 5 and Δ(4, 3) = 10 for masses of arXiv:1509.02959
 # (MassPartition/OddEquiparting, with Masses and TestMap): the counts of equiparting matrices
@@ -79,6 +79,6 @@ lake env bash -eu -c '
     for m in GrayCode GrayCodeCount GrayCodeEnum GrayCodeTable GrayCodeValues; do
       echo "TopComb.Combinatorics.$m"
     done
-  } | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  } | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

@@ -29,17 +29,22 @@ This is the bridge to the cellular homology of classical CW complexes (TauCeti's
   (`TopComb.RelGCWComplex.exists_finset_of_isCompact`) for ordinary instead of equivariant cells:
   a set meeting each ordinary open cell in at most one point and missing `D` has only closed
   subsets, since for a discrete group closedness in `G × Dⁿ` is tested on the slices `{g} × Dⁿ`.
+
+For an arbitrary topological group `G`, the orbit pair of a relative `G`-complex is a relative
+complex for the trivial group (`TopComb.RelGCWComplex.toOrbitSpace`), hence a relative CW complex
+if the orbit space is Hausdorff (`TopComb.RelGCWComplex.exists_orbitRelCW`; tom Dieck II(1.17),
+Exercise 2).
 -/
 
 @[expose] public section
 
 noncomputable section
 
-open Set Topology Metric
+open Set Topology Metric MulAction
 
 namespace TopComb
 
-universe u
+universe u w
 
 variable {G X : Type u} [Group G] [TopologicalSpace G] [TopologicalSpace X] [MulAction G X]
 
@@ -375,5 +380,113 @@ theorem coe_skeletonLT_toRelCWComplex [T2Space X] (n : ℕ) :
         mem_ball_zero_iff.2 hz, (K.cells m).ordMap_mk j g z⟩
 
 end RelGCWComplex
+
+/-! ### Orbit spaces -/
+
+section Orbit
+
+variable {G X : Type u} [Group G] [TopologicalSpace G] [TopologicalSpace X] [MulAction G X]
+
+/-- The projection onto the orbit space. -/
+def toOrbit (G : Type u) [Group G] {X : Type u} [MulAction G X] : X → orbitRel.Quotient G X :=
+  Quotient.mk _
+
+omit [TopologicalSpace G] in
+theorem isQuotientMap_toOrbit : IsQuotientMap (toOrbit G : X → orbitRel.Quotient G X) :=
+  isQuotientMap_quotient_mk'
+
+omit [TopologicalSpace G] [TopologicalSpace X] in
+theorem toOrbit_smul (g : G) (x : X) : toOrbit G (g • x) = toOrbit G x :=
+  Quotient.sound (s := orbitRel G X) ⟨g, rfl⟩
+
+omit [TopologicalSpace G] [TopologicalSpace X] in
+theorem toOrbit_preimage_image {S : Set X} (h : ∀ g : G, ∀ x ∈ S, g • x ∈ S) :
+    toOrbit G ⁻¹' (toOrbit G '' S) = S := by
+  ext x
+  refine ⟨fun ⟨y, hy, e⟩ ↦ ?_, fun hx ↦ ⟨x, hx, rfl⟩⟩
+  obtain ⟨g, rfl⟩ : ∃ g : G, g • y = x := Quotient.exact e.symm
+  exact h g _ hy
+
+omit [TopologicalSpace G] in
+theorem isClosed_image_toOrbit {S : Set X} (h : ∀ g : G, ∀ x ∈ S, g • x ∈ S) (hs : IsClosed S) :
+    IsClosed (toOrbit G '' S) := by
+  rw [← isQuotientMap_toOrbit.isClosed_preimage, toOrbit_preimage_image h]
+  exact hs
+
+/-- The orbit space of a cell attachment: cells `G/H_j × Dⁿ` become cells `Dⁿ`, here with the
+trivial action of the trivial group. -/
+def GCellAttachment.toOrbitSpace {A B : Set X} {n : ℕ} (c : GCellAttachment.{u, u, w} G A B n) :
+    GCellAttachment.{u, u, w} PUnit.{u + 1} (toOrbit G '' A) (toOrbit G '' B) n where
+  ι := c.ι
+  isotropy _ := ⊤
+  isClosed_isotropy _ := isClosed_univ
+  charMap j := ⟨fun x ↦ toOrbit G (c.charMap j x),
+    isQuotientMap_toOrbit.continuous.comp (c.charMap j).continuous⟩
+  smul_charMap _ _ _ _ := rfl
+  subset := image_mono c.subset
+  smul_mem_base _ _ hx := hx
+  smul_charMap_mem j _ x := ⟨_, c.charMap_mem j x, rfl⟩
+  charMap_mem_base j x hx := ⟨_, c.charMap_mem_base j x hx, rfl⟩
+  charMap_notMem_base j x hx h := by
+    have h' : c.charMap j x ∈ toOrbit G ⁻¹' (toOrbit G '' A) := h
+    rw [toOrbit_preimage_image c.smul_mem_base] at h'
+    exact c.charMap_notMem_base j x hx h'
+  injective := by
+    intro j k _ _ x y hx hy e
+    obtain ⟨g, hg⟩ : ∃ g : G, g • c.charMap k y = c.charMap j x :=
+      Quotient.exact (show toOrbit G (c.charMap j x) = toOrbit G (c.charMap k y) from e)
+    obtain ⟨hj, he, -⟩ := c.injective hx hy ((one_smul G _).trans hg.symm)
+    exact ⟨hj, he, Subgroup.mem_top _⟩
+  exists_eq := by
+    rintro _ ⟨x, hx, rfl⟩ h
+    obtain ⟨j, g, y, hy, rfl⟩ := c.exists_eq x hx (fun ha ↦ h ⟨x, ha, rfl⟩)
+    exact ⟨j, 1, y, hy, (toOrbit_smul g _).symm⟩
+  isClosed_of S hs hA hcell := by
+    rw [← isQuotientMap_toOrbit.isClosed_preimage]
+    refine c.isClosed_of _ ?_ ?_ fun j ↦ ?_
+    · have hb := preimage_mono (f := toOrbit G) hs
+      rwa [toOrbit_preimage_image (fun g x hx ↦ c.smul_mem (g := g) hx)] at hb
+    · have h := hA.preimage (isQuotientMap_toOrbit (G := G) (X := X)).continuous
+      rwa [preimage_inter, toOrbit_preimage_image c.smul_mem_base] at h
+    · have h := (hcell j).preimage (f := fun p : G × CubeDisk n ↦ ((1 : PUnit.{u + 1}), p.2))
+        (continuous_const.prodMk continuous_snd)
+      have h' : {p : G × CubeDisk n | toOrbit G (c.charMap j p.2) ∈ S} =
+          {p : G × CubeDisk n | p.1 • c.charMap j p.2 ∈ toOrbit G ⁻¹' S} := by
+        ext p
+        exact (congrArg (· ∈ S) (toOrbit_smul p.1 (c.charMap j p.2))).symm.to_iff
+      rw [← h']
+      exact h
+
+namespace RelGCWComplex
+
+variable {C D : Set X} (K : RelGCWComplex.{u, u} G C D)
+
+/-- The orbit space of a relative `G`-complex as a complex for the trivial group. -/
+@[simps]
+def toOrbitSpace : RelGCWComplex PUnit.{u + 1} (toOrbit G '' C) (toOrbit G '' D) where
+  skeletonLT i := toOrbit G '' K.skeletonLT i
+  skeletonLT_zero := by rw [K.skeletonLT_zero]
+  isGCellAttachment i := (K.cells i).toOrbitSpace.isGCellAttachment
+  isClosed_base := isClosed_image_toOrbit (fun g _ h ↦ K.smul_mem_base g h) K.isClosed_base
+  iUnion_skeletonLT := by rw [← image_iUnion, K.iUnion_skeletonLT]
+  isClosed_of_inter S hS h := by
+    rw [← isQuotientMap_toOrbit.isClosed_preimage]
+    refine K.isClosed_of_inter _ ?_ fun i ↦ ?_
+    · have hb := preimage_mono (f := toOrbit G) hS
+      rwa [toOrbit_preimage_image (fun g x hx ↦ K.smul_mem g hx)] at hb
+    · have h' := (h i).preimage (isQuotientMap_toOrbit (G := G) (X := X)).continuous
+      rwa [preimage_inter, toOrbit_preimage_image (fun g x hx ↦ K.smul_mem_skeletonLT g hx)] at h'
+
+/-- **The orbit pair of a relative `G`-complex is a relative CW complex**, with the images of the
+skeleta as its skeleta (tom Dieck II(1.17), Exercise 2). -/
+theorem exists_orbitRelCW [T2Space (orbitRel.Quotient G X)] :
+    ∃ _ : RelCWComplex (toOrbit G '' C) (toOrbit G '' D), ∀ i : ℕ,
+      (RelCWComplex.skeletonLT (toOrbit G '' C) (i : ℕ∞) : Set _) = toOrbit G '' K.skeletonLT i :=
+  have : ContinuousSMul PUnit.{u + 1} (orbitRel.Quotient G X) := ⟨continuous_snd⟩
+  ⟨K.toOrbitSpace.toRelCWComplex, K.toOrbitSpace.coe_skeletonLT_toRelCWComplex⟩
+
+end RelGCWComplex
+
+end Orbit
 
 end TopComb

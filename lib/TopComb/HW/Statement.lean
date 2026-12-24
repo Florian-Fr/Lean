@@ -16,8 +16,9 @@ simplicial complex `K` of dimension at most `n` has a PL embedding in `ℝ^d` wh
 and there is a continuous map `Conf₂ |K| → S^{d-1}` that is odd for the swap of the two points.
 It is the hard direction of Theorem 3.1 of arXiv:2511.07636 in its simplicial form.
 
-This file states it (`WeberStmt`; not proved in the library), together with the statements of
-the two steps of Weber's proof as Skopenkov presents it (survey arXiv:math/0604045, §8):
+This file states it (`WeberStmt`; it is proved in `TopComb/HW/SBFinal.lean`, `weberStmt`), together
+with the statements of the two steps of Weber's proof as Skopenkov presents it (survey
+arXiv:math/0604045, §8):
 
 * `NondegAEStmt n d`: an `𝔖₂`-map `Π_2^{(n,n)}(K) → S(W_2^{⊕d})` gives a PL map that is
   injective on every face of `K` and sends disjoint faces to disjoint sets;

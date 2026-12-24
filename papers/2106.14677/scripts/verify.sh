@@ -43,9 +43,9 @@ echo "Replaying the paper's modules through Lean's kernel"
 # skipped.
 printf '%s\n' "${paper_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
-    sh -c 'PROJECTIVE_CODES_REPLAY_MODULE="$1" lean KernelReplay.lean' _
+    sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; PROJECTIVE_CODES_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "Replaying the metric-thickening, Bukh–Cox and supporting library modules"
 printf '%s\n' "${library_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
-    sh -c 'PROJECTIVE_CODES_REPLAY_MODULE="$1" lean KernelReplay.lean' _
+    sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; PROJECTIVE_CODES_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "Paper verification passed."

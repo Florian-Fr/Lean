@@ -83,6 +83,7 @@ explains where the formal statements differ from the printed ones.
 | [`books/compact-transformation-groups`](books/compact-transformation-groups/) | G. E. Bredon, *Introduction to Compact Transformation Groups*, Pure and Applied Mathematics 46, Academic Press, New York and London, 1972; Library of Congress Catalog Card Number 75-180794 | `compactTransformationGroups` | `lib/` |
 | [`books/transformation-groups`](books/transformation-groups/) | T. tom Dieck, *Transformation Groups*, de Gruyter Studies in Mathematics 8, Walter de Gruyter, Berlin and New York, 1987; ISBN 3-11-009745-1 | `transformationGroupsTomDieck` | `lib/` |
 | [`books/degree-theory-equivariant-maps`](books/degree-theory-equivariant-maps/) | A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, Lecture Notes in Mathematics 1632, Springer, Berlin and Heidelberg, 1996. ISBN 3-540-61529-6 | `degreeTheoryKushkuleyBalanov` | `lib/` |
+| [`books/combinatorial-algebraic-topology`](books/combinatorial-algebraic-topology/) | D. Kozlov, *Combinatorial Algebraic Topology*, Algorithms and Computation in Mathematics 21, Springer, 2008, ISBN 978-3-540-71961-8 | `combinatorialAlgebraicTopology` | `lib/` |
 
 ## The library
 
@@ -91,7 +92,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and a few further modules: 3,275 modules, about 789,000 lines, plus 199 modules
+catalogue use, and a few further modules: 6,744 modules, about 1,810,000 lines, plus 199 modules
 vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
@@ -99,10 +100,11 @@ vendored from the PaperLib library of
 [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier)
 (`lib/Vendor/Cslib`, `lib/Vendor/CslibFrontier`), and one module adapted from
 [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry)
-(`lib/Vendor/TopCombDG`). The further modules, each with its imports, are `TopComb.ColoredTverberg`
-(with the modules under it), `TopComb.MetricThickening.Measure`, `TopComb.Cech.Cohomology`,
-`TopComb.Cech.Finitistic`, `TopComb.Cech.FinitisticOrbit`, `TopComb.Cech.Pullback`,
-`TopComb.Smith.TripleSequence`, `TopComb.Smith.SigmaNaturality`,
+(`lib/Vendor/TopCombDG`), and 525 modules vendored from the same project
+(`lib/Vendor/DifferentialGeometry`). The further modules, each with its imports, are
+`TopComb.ColoredTverberg` (with the modules under it), `TopComb.MetricThickening.Measure`,
+`TopComb.Cech.Cohomology`, `TopComb.Cech.Finitistic`, `TopComb.Cech.FinitisticOrbit`,
+`TopComb.Cech.Pullback`, `TopComb.Smith.TripleSequence`, `TopComb.Smith.SigmaNaturality`,
 `TopComb.Smith.QuotientTripleCohomology`, `TopComb.Cech.SmithSequence`,
 `TopComb.MetricThickening.Isometry`, `TopComb.Index.Dihedral.Unshielded`,
 `TopComb.KTheory.BottTensor`, `TopComb.KTheory.BundleSum`, `TopComb.KTheory.BundleRange`,
@@ -130,9 +132,28 @@ vendored from the PaperLib library of
 `TopComb.Nerve.CoverMorphism`, `TopComb.Nerve.Dowker`, `TopComb.Nerve.FacetNerve`,
 `TopComb.Nerve.StrongCore`, `TopComb.Riemannian.Jung.PlanarJung`,
 `TopComb.Homotopy.Freudenthal.StableStem`, `TopComb.Cohomology.Grassmann.TwoInFour`,
-`TopComb.Cohomology.Grassmann.TwoInEight` and
-`TopComb.TransformationGroups.ReductionHomotopyProduct`. The library's `Audit/` files check the
-axioms of its main results.
+`TopComb.Cohomology.Grassmann.TwoInEight`, `TopComb.TransformationGroups.ReductionHomotopyProduct`,
+`TopComb.Probability.RandomGraph.Kahle`, `TopComb.Tverberg.HellCounting`,
+`TopComb.Dimension.CentralPoint`, `TopComb.Combinatorics.Ryser`,
+`TopComb.Combinatorics.MatchingWidthPartial`, `TopComb.Combinatorics.MatchingConnectivity`,
+`TopComb.SpectralSequence.Homological`,
+`TopComb.TransformationGroups.SmoothBundles.EquivariantBundleIff`,
+`TopComb.BorelCech.FiniteGroupsConnecting`, `TopComb.GCW.ObstructionLie.DiscreteTheorems`,
+`TopComb.BurnsideRingLie.Finiteness`, `TopComb.TransformationGroups.LocalOrbitTypes`,
+`TopComb.TransformationGroups.CircleDescent`, `TopComb.Cech.FixedSphereParity`,
+`TopComb.Cech.PrimeSphere`, `TopComb.Cech.FreeSphereSubgroups`,
+`TopComb.EquivariantHomotopy.TorusRepInfinite.Classification`,
+`TopComb.CompactLie.HomogeneousEuler`, `TopComb.TransformationGroups.SliceAtPoint`,
+`TopComb.EquivariantRetracts.FixedPointCriterion`,
+`TopComb.TransformationGroups.ContractibleOrbits`, `TopComb.GCW.FixedWhitehead`,
+`TopComb.Cech.PeriodicCover`, `TopComb.TransformationGroups.CompactSmoothEmbedding`,
+`TopComb.TransformationGroups.CompactCollar`, `TopComb.BurnsideRingLie.ClopenMarks`,
+`TopComb.TransformationGroups.SmoothActions.FixedPointLinearization`,
+`TopComb.TransformationGroups.FiniteStabilizers`, `TopComb.Cech.TransferInvariants`,
+`TopComb.CechBorel.ProjectiveFixedComponents`,
+`TopComb.TransformationGroups.TwistedClassifyingMaps`, `TopComb.Cech.RelativePeriodicCover` and
+`TopComb.BurnsideRingLie.PrimeParameters`. The library's `Audit/` files check the axioms of its main
+results.
 
 ## The Catalogue of Topological Bounds
 
@@ -145,7 +166,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (133 papers); the authors of these papers were not involved. Each
+formalized in this collection (135 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the
@@ -207,6 +228,10 @@ Apache License 2.0 ([`LICENSE`](LICENSE)), except:
   [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry) at
   `260d78bd`, Apache License 2.0 (see its `LICENSE`, `NOTICE` and `PROVENANCE.json`);
   `lib/TopComb/PLMfd/EquivariantTriangulation.lean` adapts code from it;
+* `lib/Vendor/DifferentialGeometry`: copied from
+  [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry) at
+  `260d78bd`, Apache License 2.0, with five declarations renamed in four files (see its `README.md`,
+  `LICENSE`, `NOTICE` and `SHA256SUMS`);
 * `lib/TopComb/Homotopy/Backport`: files backported from
   [TauCeti](https://github.com/TauCetiProject/TauCeti), Apache License 2.0 (see its `NOTICE`).
 
@@ -217,5 +242,6 @@ TauCeti.
 
 The Lean code was written by AI coding agents under the direction of Florian Frick, an author of
 every paper here; he is not an author of the books. Formal statements that differ from the
-printed ones were adopted only with his approval: as an author of the paper, or as the maintainer
-of a book's formalization. Each package's `README.md` and `formalization.yaml` give the details.
+printed ones are listed in each package's `README.md`. For the papers they were adopted only with
+the approval of an author of the paper; for the books, a note confirmed by the maintainer of the
+formalization says so. Each package's `README.md` and `formalization.yaml` give the details.

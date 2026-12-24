@@ -68,22 +68,6 @@ info: 'TomDieck.theorem_III_4_40_algebra' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TomDieck.theorem_III_4_40_algebra
 
-#check @TomDieck.theorem_III_4_40_gysin
-/--
-info: 'TomDieck.theorem_III_4_40_gysin' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TomDieck.theorem_III_4_40_gysin
-
-#check @TomDieck.theorem_III_4_40_restriction
-/--
-info: 'TomDieck.theorem_III_4_40_restriction' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TomDieck.theorem_III_4_40_restriction
-
 #check @TomDieck.theorem_III_4_40_sum
 /--
 info: 'TomDieck.theorem_III_4_40_sum' depends on axioms:

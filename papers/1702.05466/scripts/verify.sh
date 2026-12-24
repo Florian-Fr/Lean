@@ -30,6 +30,6 @@ lake env bash -eu -c '
     find ../../lib/TopComb/Combinatorics/Chessboard -name "*.lean" |
       sed -e "s|../../lib/||"; } |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 ' _ "${volovikov_modules[@]}"
 echo "Paper verification passed."

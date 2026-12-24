@@ -19,7 +19,7 @@ echo "Replaying the catalogue's modules through Lean's kernel"
 lake env bash -eu -c '
   find TopBounds -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "The data against the Lean export"
 out="$(mktemp -d)"

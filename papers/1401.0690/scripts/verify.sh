@@ -18,12 +18,12 @@ for source in ../../lib/TopComb/Tverberg/Constraints/*.lean; do
   module="${source#../../lib/}"
   module="${module%.lean}"
   module="${module//\//.}"
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 for source in TverbergConstraints/*.lean; do
   module="${source%.lean}"
   module="${module//\//.}"
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 # The import-only root is checked by lake build; it introduces no proof terms.
 echo "Paper verification passed."

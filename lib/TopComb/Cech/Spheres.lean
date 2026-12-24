@@ -22,15 +22,16 @@ The proof is that of Theorems III.5.1 and III.5.2 (pp. 129–130):
   (`Cech.cohomologyIsoOfHomeomorph`); a nonempty space has `Ȟ⁰(X; 𝔽_p) ≠ 0`
   (`Cech.one_le_rankENat_cohomology_zero`, through a retraction onto a point, whose Čech
   cohomology is that of the nerve of the covering `{pt}`), and the Čech cohomology of the empty
-  space vanishes (`Cech.rankENat_cohomology_of_isEmpty`).
+  space vanishes (`Cech.rankENat_cohomology_of_isEmpty`); both hold over every field
+  (`Cech.one_le_rankENat_cohomology_zero_field`, `Cech.rankENat_cohomology_of_isEmpty_field`).
 * **Fixed point sets.** For a normal subgroup `H` of `G`, `G/H` acts on `X^H` by homeomorphisms
   and `(X^H)^{G/H} ≃ₜ X^G` (`Cech.fixedPointsQuotientHomeomorph`); `X^H` is closed, hence
   paracompact and finitistic (`Cech.Finitistic.fixedPoints`).
 * **The prime-order case** (`Cech.prime_fixed_isModCohomologySphere`,
   `Cech.prime_fixed_isModCohomologyDisk`): Theorem 7.9 bounds the ranks of `Ȟ*(X^G, A^G)` by
   those of `Ȟ*(X, A)` in every range of degrees `≥ m`, and Theorem 7.10 gives
-  `χ(X^G, A^G) ≡ χ(X, A) (mod p)` (`Cech.exists_fixed_ranks`); the numerical cores
-  `Smith.sphere_ranks` and `Smith.disk_ranks` conclude.
+  `χ(X^G, A^G) ≡ χ(X, A) (mod p)` (`Cech.exists_fixed_ranks`); the numerical statements
+  `Smith.sphere_ranks_or` and `Smith.exists_disk_ranks` conclude.
 * **`p`-groups**, by induction on `|G|` through a normal subgroup of order `p`.
 
 Mod `p` Čech cohomology spheres and disks are defined by the ranks of the Čech cohomology with
@@ -102,51 +103,73 @@ def isTerminalPointCovering : IsTerminal pointCovering.{u} :=
     refine ⟨U, hU, fun y _ => ?_⟩
     rwa [Subsingleton.elim y PUnit.unit]) fun _ _ => Subsingleton.elim _ _
 
-/-- **The Čech cohomology of a point**: `Ȟ⁰(pt; 𝔽_p) ≠ 0`. -/
-theorem one_le_rankENat_cohomology_point :
-    1 ≤ rankENat (ZMod p)
-      (cohomology PUnit.{1} PUnit.{u + 1} ∅ (Smith.fieldCoeff.{0, u} (ZMod p)) 0) := by
+section Field
+
+variable (k : Type) [Field k]
+
+/-- **The Čech cohomology of a point over a field**: `Ȟ⁰(pt; k) ≠ 0`. -/
+theorem one_le_rankENat_cohomology_point_field :
+    1 ≤ rankENat k (cohomology PUnit.{1} PUnit.{u + 1} ∅ (Smith.fieldCoeff.{0, u} k) 0) := by
   have := isIso_ι_of_isTerminal isTerminalPointCovering.{u}
-    (cohomologyDiagram PUnit.{1} PUnit.{u + 1} .rel ∅ (Smith.fieldCoeff.{0, u} (ZMod p)) 0)
+    (cohomologyDiagram PUnit.{1} PUnit.{u + 1} .rel ∅ (Smith.fieldCoeff.{0, u} k) 0)
   refine le_of_le_of_eq ?_ (rankENat_congr (asIso (colimit.ι (cohomologyDiagram PUnit.{1}
-    PUnit.{u + 1} .rel ∅ (Smith.fieldCoeff.{0, u} (ZMod p)) 0) pointCovering)).toLinearEquiv)
+    PUnit.{u + 1} .rel ∅ (Smith.fieldCoeff.{0, u} k) 0) pointCovering)).toLinearEquiv)
   rw [cohomologyDiagram_obj, GCovering.subnerve_rel, GCovering.nerveRel_empty,
     Smith.relCohomology]
   simp only [Smith.rankENat_cohomology_eq]
   exact Smith.one_le_rankENat_homology_zero _ ⟨univ, rfl, univ_nonempty⟩
 
-/-- **A nonempty space has `Ȟ⁰(X; 𝔽_p) ≠ 0`** (Bredon, proof of Theorem III.5.1, p. 129, in
-Čech cohomology): the map `X → pt` has a right inverse, so `Ȟ⁰(pt) → Ȟ⁰(X)` is injective. -/
-theorem one_le_rankENat_cohomology_zero {X : Type u} [TopologicalSpace X] [Nonempty X] :
-    1 ≤ rankENat (ZMod p) (cohomology PUnit.{1} X ∅ (Smith.fieldCoeff.{0, u} (ZMod p)) 0) := by
+/-- **A nonempty space has `Ȟ⁰(X; k) ≠ 0`** over a field `k` (Bredon, proof of Theorem III.5.1,
+p. 129, in Čech cohomology). -/
+theorem one_le_rankENat_cohomology_zero_field {X : Type u} [TopologicalSpace X] [Nonempty X] :
+    1 ≤ rankENat k (cohomology PUnit.{1} X ∅ (Smith.fieldCoeff.{0, u} k) 0) := by
   obtain ⟨x⟩ := ‹Nonempty X›
-  have h := (cohomologyMap_comp (k := .rel) (M := Smith.fieldCoeff.{0, u} (ZMod p)) (n := 0)
+  have h := (cohomologyMap_comp (k := .rel) (M := Smith.fieldCoeff.{0, u} k) (n := 0)
     (f := fun _ : PUnit.{u + 1} => x) (g := fun _ : X => PUnit.unit) continuous_const
     (fun _ _ => rfl) continuous_const (fun _ _ => rfl) continuous_const (fun _ _ => rfl)
     (empty_subset _) (empty_subset _) (empty_subset _)).symm.trans
       (cohomologyMap_eq_id .rel _ 0 continuous_const _ (funext fun _ => rfl) (empty_subset _))
   have hmono := mono_of_mono_fac h
-  refine (one_le_rankENat_cohomology_point p).trans
+  refine (one_le_rankENat_cohomology_point_field k).trans
     (OrderHomClass.mono Cardinal.toENat (LinearMap.rank_le_of_injective _
       ((ModuleCat.mono_iff_injective _).mp hmono)))
 
-/-- **The Čech cohomology of the empty space vanishes**: its coverings have empty nerves. -/
-theorem rankENat_cohomology_of_isEmpty {X : Type u} [TopologicalSpace X] [IsEmpty X]
+/-- **The Čech cohomology of the empty space vanishes**, over a field `k`. -/
+theorem rankENat_cohomology_of_isEmpty_field {X : Type u} [TopologicalSpace X] [IsEmpty X]
     (A : Set X) (j : ℕ) :
-    rankENat (ZMod p) (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) j) = 0 := by
-  have hz : IsZero (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) j) := by
+    rankENat k (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} k) j) = 0 := by
+  have hz : IsZero (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} k) j) := by
     refine (IsZero.iff_id_eq_zero _).mpr (cohomology_hom_ext fun 𝒰 => ?_)
     have : IsEmpty 𝒰.Vertex := ⟨fun V => isEmptyElim V.nonempty.some⟩
-    have h0 : rankENat (ZMod p) (Smith.relCohomology 𝒰.nerve (𝒰.subnerve .rel A) (ZMod p)
-        (Smith.fieldCoeff.{0, u} (ZMod p)) j) = 0 := by
+    have h0 : rankENat k (Smith.relCohomology 𝒰.nerve (𝒰.subnerve .rel A) k
+        (Smith.fieldCoeff.{0, u} k) j) = 0 := by
       simp only [Smith.relCohomology, Smith.rankENat_cohomology_eq]
-      have := Smith.subsingleton_homology_of_isEmpty 𝒰.nerve (k := ZMod p)
-        (𝒰.subnerve .rel A) j
+      have := Smith.subsingleton_homology_of_isEmpty 𝒰.nerve (k := k) (𝒰.subnerve .rel A) j
       exact rankENat_eq_zero
     have := rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp h0)
     exact (ModuleCat.isZero_of_subsingleton _).eq_of_src _ _
   have := ModuleCat.subsingleton_of_isZero hz
   exact rankENat_eq_zero
+
+end Field
+
+/-- **The Čech cohomology of a point**: `Ȟ⁰(pt; 𝔽_p) ≠ 0`. -/
+theorem one_le_rankENat_cohomology_point :
+    1 ≤ rankENat (ZMod p)
+      (cohomology PUnit.{1} PUnit.{u + 1} ∅ (Smith.fieldCoeff.{0, u} (ZMod p)) 0) :=
+  one_le_rankENat_cohomology_point_field (ZMod p)
+
+/-- **A nonempty space has `Ȟ⁰(X; 𝔽_p) ≠ 0`** (Bredon, proof of Theorem III.5.1, p. 129, in
+Čech cohomology): the map `X → pt` has a right inverse, so `Ȟ⁰(pt) → Ȟ⁰(X)` is injective. -/
+theorem one_le_rankENat_cohomology_zero {X : Type u} [TopologicalSpace X] [Nonempty X] :
+    1 ≤ rankENat (ZMod p) (cohomology PUnit.{1} X ∅ (Smith.fieldCoeff.{0, u} (ZMod p)) 0) :=
+  one_le_rankENat_cohomology_zero_field (ZMod p)
+
+/-- **The Čech cohomology of the empty space vanishes**: its coverings have empty nerves. -/
+theorem rankENat_cohomology_of_isEmpty {X : Type u} [TopologicalSpace X] [IsEmpty X]
+    (A : Set X) (j : ℕ) :
+    rankENat (ZMod p) (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) j) = 0 :=
+  rankENat_cohomology_of_isEmpty_field (ZMod p) A j
 
 end Point
 
@@ -258,60 +281,11 @@ theorem exists_fixed_ranks (hH : Nat.card H = p) {h₀ : H}
       (∀ j, n < j → a j = 0) ∧
       ∑ j ∈ Finset.range (n + 1), a j ≤ ∑ j ∈ Finset.range (n + 1), c j ∧
       ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡
-        ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * c j [ZMOD p] := by
-  set F := Smith.fieldCoeff.{0, u} (ZMod p)
-  have hp := (Fact.out : p.Prime)
-  have hcI : ∀ m, ∑' j : Set.Ici m, rankENat (ZMod p) (cohomology PUnit.{1} X A F j) =
-      ((∑ j ∈ Finset.Ico m (n + 1), c j : ℕ) : ℕ∞) := fun m => by
-    rw [Smith.tsum_Ici_eq_sum_Ico (f := fun j => rankENat (ZMod p)
-      (cohomology PUnit.{1} X A F j)) m (n + 1) fun j hj => by rw [hc, hcn j (by omega)]; rfl]
-    push_cast
-    exact Finset.sum_congr rfl fun j _ => hc j
-  have hfl : ∀ m, ∑' j : Set.Ici m, rankENat (ZMod p) (fixedPointsCohomology H X p F A j) ≤
-      ((∑ j ∈ Finset.Ico m (n + 1), c j : ℕ) : ℕ∞) := fun m =>
-    (le_add_self.trans (floyd_rank_inequality hA F hAc hH hh₀ hX (i := 1) le_rfl
-      (by have := hp.two_le; omega) m)).trans_eq (hcI m)
-  have hle : ∀ j, rankENat (ZMod p) (fixedPointsCohomology H X p F A j) ≤
-      ((∑ j ∈ Finset.Ico j (n + 1), c j : ℕ) : ℕ∞) := fun j =>
-    (le_tsum_Ici (fun j => rankENat (ZMod p) (fixedPointsCohomology H X p F A j)) j).trans (hfl j)
-  have hzero : ∀ j, n < j → rankENat (ZMod p) (fixedPointsCohomology H X p F A j) = 0 :=
-    fun j hj => by
-      have := hle j
-      rwa [Finset.Ico_eq_empty (by omega), Finset.sum_empty, Nat.cast_zero,
-        nonpos_iff_eq_zero] at this
-  have : ∀ j, FiniteDimensional (ZMod p) (fixedPointsCohomology H X p F A j) := fun j =>
-    finiteDimensional_of_rankENat_lt_top
-      ((hle j).trans_lt (ENat.natCast_lt_top _))
-  have : ∀ j, FiniteDimensional (ZMod p) (cohomology PUnit.{1} X A F j) := fun j =>
-    finiteDimensional_of_rankENat_lt_top (by rw [hc]; exact ENat.natCast_lt_top _)
-  have hcf : ∀ j, Module.finrank (ZMod p) (cohomology PUnit.{1} X A F j) = c j := fun j => by
-    have := hc j
-    rw [rankENat_eq_finrank] at this
-    exact_mod_cast this
-  refine ⟨fun j => Module.finrank (ZMod p) (fixedPointsCohomology H X p F A j),
-    fun j => rankENat_eq_finrank, fun j hj => ?_, ?_, ?_⟩
-  · have := hzero j hj
-    rw [rankENat_eq_finrank] at this
-    exact_mod_cast this
-  · have h := hfl 0
-    rw [Smith.tsum_Ici_eq_sum_Ico (f := fun j => rankENat (ZMod p)
-      (fixedPointsCohomology H X p F A j)) 0 (n + 1) fun j hj => hzero j (by omega)] at h
-    simp only [rankENat_eq_finrank] at h
-    rw [← Finset.range_eq_Ico] at h
-    exact_mod_cast h
-  · have hfin : ∑' j, rankENat (ZMod p) (cohomology PUnit.{1} X A F j) < ⊤ := by
-      rw [tsum_eq_sum (s := Finset.range (n + 1)) fun j hj => by
-        rw [hc, hcn j (by simpa using hj)]; rfl]
-      exact ENat.sum_lt_top.mpr fun j _ => by rw [hc]; exact ENat.natCast_lt_top _
-    have hχ := floyd_euler_modEq hA F hAc hH hh₀ hX hfin
-    rw [gradedEulerChar_eq_sum (n + 1) fun j hj =>
-        rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp (hzero j (by omega))),
-      gradedEulerChar_eq_sum (n + 1) fun j hj =>
-        rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp
-          (by rw [← rankENat, hc, hcn j (by omega)]; rfl))]
-      at hχ
-    simp only [hcf] at hχ
-    exact hχ
+        ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * c j [ZMOD p] :=
+  Smith.exists_ranks_of_tsum_Ici_le c hc hcn
+    (fun m => le_add_self.trans (floyd_rank_inequality hA _ hAc hH hh₀ hX (i := 1) le_rfl
+      (Nat.le_sub_one_of_lt (Fact.out : p.Prime).one_lt) m))
+    (floyd_euler_modEq hA _ hAc hH hh₀ hX)
 
 /-- **Theorem III.7.11 for a group of prime order, spheres** (Bredon, p. 145): if `H` has prime
 order `p` and acts on a paracompact Hausdorff finitistic space `X` which is a mod `p` Čech
@@ -322,45 +296,13 @@ theorem prime_fixed_isModCohomologySphere (hH : Nat.card H = p) {h₀ : H}
     (hS : IsModCohomologySphere p X n) :
     (IsEmpty (fixedPoints H X) ∧ (p ≠ 2 → Odd n)) ∨
       ∃ r ≤ n, IsModCohomologySphere p (fixedPoints H X) r ∧ (p ≠ 2 → Even (n - r)) := by
-  have hp := (Fact.out : p.Prime)
-  obtain ⟨a, ha, hvan, hsum, hχ⟩ := exists_fixed_ranks (n := n) hH hh₀ hX isClosed_empty
-    (fun _ => by simp) (fun j => (if j = 0 then 1 else 0) + (if j = n then 1 else 0)) hS
-    fun j hj => by simp [show j ≠ 0 by omega, show j ≠ n by omega]
-  have hc2 : ∑ j ∈ Finset.range (n + 1), ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) =
-      2 := by
-    rw [Finset.sum_add_distrib]
-    simp [Finset.sum_ite_eq']
-  have hcχ : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j *
-      (((if j = 0 then 1 else 0) + (if j = n then 1 else 0) : ℕ) : ℤ) = 1 + (-1) ^ n := by
-    push_cast
-    simp_rw [mul_add, Finset.sum_add_distrib]
-    simp [Finset.sum_ite_eq']
-  rw [hc2] at hsum
-  rw [hcχ] at hχ
-  have ha' : ∀ j, rankENat (ZMod p) (cohomology PUnit.{1} (fixedPoints H X) ∅
-      (Smith.fieldCoeff.{0, u} (ZMod p)) j) = a j := fun j => by
-    have := ha j
-    rwa [fixedPointsCohomology, preimage_empty] at this
-  by_cases he : IsEmpty (fixedPoints H X)
-  · refine Or.inl ⟨he, fun hp2 => ?_⟩
-    have hz : ∀ j, a j = 0 := fun j => by
-      have := (ha' j).symm.trans (rankENat_cohomology_of_isEmpty p ∅ j)
-      exact_mod_cast this
-    simp only [hz, Nat.cast_zero, mul_zero, Finset.sum_const_zero] at hχ
-    rcases Nat.even_or_odd n with hn | hn
-    · exfalso
-      rw [hn.neg_one_pow] at hχ
-      have h2 : (p : ℤ) ∣ 2 := by simpa using hχ.dvd
-      have := Nat.le_of_dvd two_pos (Int.natCast_dvd_natCast.mp h2)
-      have := hp.two_le
-      omega
-    · exact hn
-  · have : Nonempty (fixedPoints H X) := not_isEmpty_iff.mp he
-    have h0 : 1 ≤ a 0 := by
-      have := (one_le_rankENat_cohomology_zero p).trans_eq (ha' 0)
-      exact_mod_cast this
-    obtain ⟨r, hrn, har, hpar⟩ := Smith.sphere_ranks hp a hvan hsum h0 hχ
-    exact Or.inr ⟨r, hrn, fun i => by rw [ha', har i], hpar⟩
+  refine Smith.sphere_ranks_or (Fact.out : p.Prime)
+    (fun _ => rankENat_cohomology_of_isEmpty p ∅) (fun he => ?_) (by
+      simpa only [fixedPointsCohomology, preimage_empty] using exists_fixed_ranks (n := n) hH hh₀ hX
+        isClosed_empty (fun _ => by simp) _ hS
+          fun j hj => by simp [show j ≠ 0 by omega, show j ≠ n by omega])
+  have : Nonempty (fixedPoints H X) := not_isEmpty_iff.mp he
+  exact one_le_rankENat_cohomology_zero p
 
 /-- **Theorem III.7.11 for a group of prime order, disks** (Bredon, p. 145): if `H` has prime
 order `p`, `X` is paracompact Hausdorff finitistic, `A` is closed and invariant and `(X, A)` is a
@@ -370,20 +312,9 @@ theorem prime_fixed_isModCohomologyDisk (hH : Nat.card H = p) {h₀ : H}
     (hh₀ : ∀ h : H, h ∈ Subgroup.zpowers h₀) (hX : Finitistic X) (hAc : IsClosed A)
     (hA : ∀ h : H, h • A ⊆ A) {n : ℕ} (hD : IsModCohomologyDisk p X A n) :
     ∃ r ≤ n, IsModCohomologyDisk p (fixedPoints H X) (Subtype.val ⁻¹' A) r ∧
-      (p ≠ 2 → Even (n - r)) := by
-  have hp := (Fact.out : p.Prime)
-  obtain ⟨a, ha, hvan, hsum, hχ⟩ := exists_fixed_ranks (n := n) hH hh₀ hX hAc hA
-    (fun j => if j = n then 1 else 0) hD fun j hj => by simp [show j ≠ n by omega]
-  have hc1 : ∑ j ∈ Finset.range (n + 1), (if j = n then 1 else 0) = 1 := by
-    simp [Finset.sum_ite_eq']
-  have hcχ : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * ((if j = n then 1 else 0 : ℕ) : ℤ) =
-      (-1) ^ n := by
-    push_cast
-    simp [Finset.sum_ite_eq']
-  rw [hc1] at hsum
-  rw [hcχ] at hχ
-  obtain ⟨r, hrn, har, hpar⟩ := Smith.disk_ranks hp a hvan hsum hχ
-  exact ⟨r, hrn, fun i => by rw [← har i]; exact ha i, hpar⟩
+      (p ≠ 2 → Even (n - r)) :=
+  Smith.exists_disk_ranks (Fact.out : p.Prime) (exists_fixed_ranks hH hh₀ hX hAc hA _ hD
+    fun j hj => by simp [show j ≠ n by omega])
 
 end PrimeOrder
 

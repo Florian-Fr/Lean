@@ -24,7 +24,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -euo pipefail -c '
   find RamosCounterexamples -type f -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the library modules for Corollary 5.1 through Lean's kernel"
 # The bounds of Blagojević, Frick, Haase and Ziegler: the D₄ obstruction (`Index/Dihedral`), the
@@ -40,6 +40,6 @@ lake env bash -euo pipefail -c '
     echo TopComb/PhaseRetrieval/GenericConverse.lean
     echo TopComb/PhaseRetrieval/GenericTopology.lean
   } | sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

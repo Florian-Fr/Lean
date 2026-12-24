@@ -9,16 +9,19 @@ public import Mathlib.Data.Fintype.Powerset
 @[expose] public section
 
 /-!
-# Dilworth truncation for an abstract supermodular function (relative Core Lemma)
+# Dilworth truncation for a supermodular function
 
-This is `CoreLemma/Dilworth.lean` with the function `I ↦ #A_I` replaced by an abstract
-`c : Finset ι → ℕ` that is supermodular on intersecting pairs and bounded by `D` on nonempty sets.
+Let `c : Finset ι → ℕ` be supermodular on intersecting pairs and bounded by `D` on nonempty sets.
 A weight `δ : ι → ℕ` is *feasible* if `∑_{i ∈ I} δ i + c I ≤ D` for all nonempty `I`.
 
 `exists_dilworth`: there are a feasible `δ` and a partition `𝓑` of `ι` (into nonempty blocks)
 with `∑ δ + ∑_{B ∈ 𝓑} c B = #𝓑 * D`.
 
-For the relative Core Lemma, `c I = dim ⋂_{j ∈ I} V_j + #⋂_{j ∈ I} G_j`.
+The proof is the classical greedy argument: a feasible `δ` of maximal total weight puts every index
+into a tight set, tight sets that meet have a tight union, and the maximal tight sets partition `ι`.
+
+The case `c I = #⋂_{j ∈ I} A_j` is `CoreLemma.exists_dilworth`. For the relative
+Core Lemma, `c I = dim ⋂_{j ∈ I} V_j + #⋂_{j ∈ I} G_j`.
 -/
 
 noncomputable section

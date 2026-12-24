@@ -39,7 +39,7 @@ fi
 echo "Replaying the dihedral homotopy and zero-theorem modules through Lean's kernel"
 # One module per process limits peak memory during replay.
 for module in "${modules[@]}"; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 echo "Dihedral unshielded verification passed."
 

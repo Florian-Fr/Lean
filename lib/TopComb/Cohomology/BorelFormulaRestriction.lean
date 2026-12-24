@@ -3,13 +3,12 @@ module
 public import TopComb.Cohomology.BorelFormulaGysin
 
 /-!
-# Borel's formula with a nonempty fixed sphere
+# Extension of base multiples of a class on the fixed space
 
 Let `z` be a class on the global fixed space. For a space containing it,
 consider the base classes whose products with `z` extend over that space.
-A principal generator for these classes is the Euler input. Localization on
-the spaces themselves then gives the factorization and dimension formula,
-without assuming localization of a pair or a relative Thom comparison.
+Localization on the spaces themselves gives such classes among the products of
+characters, and among the powers of the character of a hyperplane.
 -/
 
 @[expose] public section
@@ -35,19 +34,6 @@ def Extends (j : EquivariantMap G Y X) (z : borelCohomology G Y F (ZMod p) F r) 
     Prop :=
   ∃ (n : ℕ) (h : a.1 + r = n) (x : borelCohomology G X F (ZMod p) F n),
     borelCohomologyMap j n x = borelCupAction (ZMod p) F a.1 r n h a.2 z
-
-/-- The principal image condition for an Euler class. -/
-structure EulerImage (j : EquivariantMap G Y X)
-    (z : borelCohomology G Y F (ZMod p) F r) (e : B) : Prop where
-  lift : Extends j z e
-  exact : ∀ a : B, Extends j z a → ∃ c, a = cup e c
-
-theorem EulerImage.dvd {σ : Type*} [Fintype σ] {b : G ≃* Multiplicative (σ → ZMod p)}
-    (π : PolynomialPart b) {j : EquivariantMap G Y X}
-    {z : borelCohomology G Y F (ZMod p) F r} {e a : B} (he : EulerImage j z e)
-    (h : Extends j z a) : π.val e ∣ π.val a := by
-  obtain ⟨c, rfl⟩ := he.exact a h
-  exact ⟨_, π.mul _ _⟩
 
 theorem Extends.restrict {j : EquivariantMap G Y W} {f : EquivariantMap G W X}
     {z : borelCohomology G Y F (ZMod p) F r} {a : B} (h : Extends (f.comp j) z a) :
@@ -124,31 +110,5 @@ theorem exists_fixed_power_extension [Finite G] (hX : Cech.Finitistic X) (H : Hy
     ← borelCohomologyMap_comp, show q.comp j = EquivariantMap.id G Z from rfl,
     borelCohomologyMap_id]
   rfl
-
-/-- The factorization and degree formula with a nonempty fixed sphere.
-For its top Borel class `z`, the Euler classes are taken to generate the ideals
-of extendible multiples on `X` and on each `X^H`. -/
-theorem formula_of_restriction {σ : Type*} [Fintype σ]
-    {b : G ≃* Multiplicative (σ → ZMod p)} (π : PolynomialPart b)
-    (hX : Cech.Finitistic X) (z : borelCohomology G Z F (ZMod p) F r)
-    (ht : IsBorelTaut F Z) (htH : ∀ H : Hyperplane p G, IsBorelTaut F (fixed H.val X))
-    (htG : ∀ H : Hyperplane p G, IsBorelTaut F (fixedSetSubMulAction G (fixed H.val X)))
-    {e : B} (he : EulerImage (subMulActionIncl Z) z e)
-    {u : Hyperplane p G → B} (hu : ∀ H, EulerImage (fixedInclusion X H.val) z (u H)) :
-    DimensionFormula π e u := by
-  have : Finite G := Finite.of_injective _ b.injective
-  obtain ⟨s, hs, x, hx⟩ := (localization_top (pow_eq_one b) hX F ht).2 r z
-  have hd := he.dvd π (a := s) ⟨_, rfl, x, hx⟩
-  obtain ⟨w, hw⟩ := exists_characterProduct b hs
-  rw [π.of_product hw] at hd
-  obtain ⟨m, hm⟩ := ((hyperplaneForms b).mem_global_iff _).mp
-    ((hyperplaneForms b).global_of_dvd (hw.mem_global_iff.mpr hs) hd)
-  refine π.dimension_formula hm fun H => π.local_factor H hm ?_ ?_ ?_
-  · obtain ⟨a, ha, hz⟩ := exists_fixed_power_extension hX H (htG H) z
-    exact ⟨a, ha, (hu H).dvd π hz⟩
-  · exact (hu H).dvd π (Extends.restrict (f := subMulActionIncl (fixed H.val X)) he.lift)
-  · obtain ⟨a, ha, hz⟩ := (hu H).lift.after_denominator
-      (localization (pow_eq_one b) hX F H.val (htH H))
-    exact ⟨a, ha, he.dvd π hz⟩
 
 end TopComb.BorelFormula

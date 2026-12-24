@@ -493,7 +493,19 @@ a guard that it depends only on the axioms `propext`, `Classical.choice` and
 #guard_msgs (whitespace := lax) in
 #print axioms TopBounds.Grassmannian.ht_six_eight
 
--- hom-complex.chromatic (partial)
+-- hom-complex.chromatic (formalized)
+
+#check @TopBounds.HomComplex.oddCycle_le_chromaticNumber
+/-- info: 'TopBounds.HomComplex.oddCycle_le_chromaticNumber' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.HomComplex.oddCycle_le_chromaticNumber
+
+#check @TopBounds.HomComplex.oddCycle_ht_add_three_le
+/-- info: 'TopBounds.HomComplex.oddCycle_ht_add_three_le' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.HomComplex.oddCycle_ht_add_three_le
 
 #check @TopBounds.HomComplex.le_chromaticNumber_of_heightGE
 /-- info: 'TopBounds.HomComplex.le_chromaticNumber_of_heightGE' depends on axioms:

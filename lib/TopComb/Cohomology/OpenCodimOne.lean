@@ -16,11 +16,13 @@ Let `M` be an oriented Hausdorff `n`-manifold without boundary (TauCeti's
 (`TopComb.CodimOne.subsingleton_singularHomology_of_isOpen`).
 
 Poincaré duality (`TopComb.bijective_dualityMap`) identifies `H_{n−1}(U; F)` with
-`H¹_c(U; F) = colim_K H¹(U, U ∖ K; F)`. A class comes from some `H¹(U, U ∖ K')` as above, which is
-`H¹(M, M ∖ K')` by excision. The inclusion `M ∖ K' → M` is `1`-connected
-(`TopComb.CodimOne.isNConnected_one_subtypeVal`), so the relative homology `H_j(M, M ∖ K')`
-vanishes for `j ≤ 1` (`TopComb.CodimOne.isZero_singularHomology_ofSubset`), and with it
-`H¹(M, M ∖ K'; F)` (relative chains are projective).
+`H¹_c(U; F) = colim_K H¹(U, U ∖ K; F)`. The inclusion `M ∖ K' → M` is `1`-connected
+(`TopComb.CodimOne.isNConnected_one_subtypeVal`). In general, if these inclusions are `r`-connected,
+then `H^i_c(U; F) = 0` for `i ≤ r`
+(`TopComb.OpenComplement.subsingleton_compactSupportCohomology_of_isNConnected`): a class comes from
+some `H^i(U, U ∖ K')`, which is `H^i(M, M ∖ K')` by excision; the relative homology `H_j(M, M ∖ K')`
+vanishes for `j ≤ r`, and with it `H^i(M, M ∖ K'; F)` (relative chains are projective). The case of
+an `r`-connected manifold is in `TopComb.Cohomology.OpenComplement`.
 
 Used for the codimension-one spine of the free configuration space `Z_{d,k} ⊆ (S^d)^k` in
 `TopComb.MassPartition` (arXiv:1502.02975, Section 6).
@@ -30,10 +32,95 @@ noncomputable section
 
 open CategoryTheory Limits Module Set TauCeti TopCat Topology TopologicalSpace
 
-namespace TopComb.CodimOne
+namespace TopComb
 
 set_option quotPrecheck false in
 local notation "ℤ₀" => ModuleCat.of ℤ (ULift.{0} ℤ)
+
+/-- The integers as a ring and as `ULift ℤ` give the same relative homology. -/
+def CodimOne.singularHomologyIsoULift (P : TopPair.{0}) (j : ℕ) :
+    P.singularHomology (ModuleCat.of ℤ ℤ) j ≅ P.singularHomology ℤ₀ j :=
+  HomologicalComplex.homologyMapIso
+    (((SSetPair.chainComplexFunctor (ModuleCat.{0} ℤ)).mapIso
+      (LinearEquiv.toModuleIso (ULift.moduleEquiv (R := ℤ) (M := ℤ)).symm)).app _) j
+
+/-! ### Complements with highly connected inclusion -/
+
+namespace OpenComplement
+
+section Pair
+
+variable {X : Type} [TopologicalSpace X] {A : Set X} {r : ℕ}
+
+/-- If the inclusion of `A` in `X` is `r`-connected, then the relative homology of `(X, A)` vanishes
+through degree `r`, with coefficients in any ring. -/
+theorem isZero_singularHomology_of_isNConnected
+    (hf : (ContinuousMap.subtypeVal A).IsNConnected r) (R : Type) [Ring R] {i : ℕ} (hi : i ≤ r) :
+    IsZero ((TopPair.ofSubset (X := TopCat.of X) A).singularHomology (ModuleCat.of R R) i) := by
+  have hmap := TopPair.ofSubset_map (X := TopCat.of X) A
+  cases i with
+  | zero =>
+    refine TopPair.isZero_singularHomology_zero_of_epi _ _ ?_
+    rw [hmap]
+    exact hf.epi_singularHomologyMap R hi
+  | succ j =>
+    refine TopPair.isZero_singularHomology_of_epi_of_mono _ _ (rfl : j + 1 = j + 1) ?_ ?_
+    · rw [hmap]
+      exact hf.epi_singularHomologyMap R hi
+    · rw [hmap]
+      exact @IsIso.mono_of_iso _ _ _ _ _ (hf.isIso_singularHomologyMap R (m := j) hi)
+
+/-- If the inclusion of `A` in `X` is `r`-connected, then the relative cohomology of `(X, A)`
+vanishes through degree `r`, with coefficients in any abelian group. -/
+theorem isZero_singularCohomology_of_isNConnected
+    (hf : (ContinuousMap.subtypeVal A).IsNConnected r) (F : ModuleCat.{0} ℤ) {i : ℕ} (hi : i ≤ r) :
+    IsZero ((TopPair.ofSubset (X := TopCat.of X) A).singularCohomology ℤ₀ ℤ F i) := by
+  have : Projective ℤ₀ := ModuleCat.projective_of_free (Module.Free.chooseBasis ℤ (ULift.{0} ℤ))
+  exact TopPair.isZero_singularCohomology_of_isZero_singularHomology (R := ℤ₀) (k := ℤ) (M := F)
+    _ i fun j hj =>
+    (isZero_singularHomology_of_isNConnected hf ℤ (hj.trans hi)).of_iso
+      (CodimOne.singularHomologyIsoULift _ j).symm
+
+end Pair
+
+section Duality
+
+variable {M : Type} [TopologicalSpace M] [T2Space M]
+
+/-- Vanishing of compactly supported cohomology of an open subset, using a cofinal family of compact
+subsets whose complements have `r`-connected inclusion in the ambient space. -/
+theorem subsingleton_compactSupportCohomology_of_isNConnected (F : ModuleCat.{0} ℤ) (U : Opens M)
+    {r : ℕ} (hK : ∀ K : Set M, IsCompact K → K ⊆ U → ∃ K' : Set M, IsCompact K' ∧ K ⊆ K' ∧ K' ⊆ U ∧
+      (ContinuousMap.subtypeVal K'ᶜ).IsNConnected r) {i : ℕ} (hi : i ≤ r) :
+    Subsingleton ((TopCat.of U).compactSupportCohomology ℤ₀ ℤ F i) := by
+  refine subsingleton_of_forall_eq 0 fun x => ?_
+  obtain ⟨K, -, z, rfl⟩ := TopCat.exists_compactSupportCohomologyι_eq x ⊥
+  obtain ⟨K', hK'c, hKK', hK'U, hconn⟩ := hK (Subtype.val '' (K : Set U))
+    (K.isCompact.image continuous_subtype_val) (by rintro _ ⟨y, -, rfl⟩; exact y.2)
+  have hLc : IsCompact (Subtype.val ⁻¹' K' : Set U) := by
+    rw [Subtype.isCompact_iff]
+    convert hK'c using 1
+    ext y
+    exact ⟨fun ⟨z, hz, h⟩ => h ▸ hz, fun hy => ⟨⟨y, hK'U hy⟩, hy, rfl⟩⟩
+  let L : Compacts (TopCat.of U) := ⟨Subtype.val ⁻¹' K', hLc⟩
+  have hKL : K ≤ L := fun y hy => hKK' ⟨y, hy, rfl⟩
+  rw [← TopCat.singularCohomologyMap_comp_compactSupportCohomologyι_apply i hKL]
+  have hiso := TopPair.isIso_singularCohomologyMap_excisionMap_of_isClosed_subset ℤ₀ ℤ F
+    (X := TopCat.of M) (U := (U : Set M)) (K := K') U.isOpen hK'c.isClosed hK'U i
+  have hz : IsZero ((TopPair.interPair (X := TopCat.of M) (U : Set M) K'ᶜ).singularCohomology
+      ℤ₀ ℤ F i) :=
+    (isZero_singularCohomology_of_isNConnected hconn F hi).of_iso (@asIso _ _ _ _ _ hiso).symm
+  have : Subsingleton ((TopPair.ofSubset (L : Set (TopCat.of U))ᶜ).singularCohomology
+      ℤ₀ ℤ F i) := ModuleCat.isZero_iff_subsingleton.1 hz
+  rw [Subsingleton.elim (TopPair.singularCohomologyMap _ i z) 0, map_zero]
+
+end Duality
+
+end OpenComplement
+
+/-! ### Codimension one -/
+
+namespace CodimOne
 
 section Connected
 
@@ -61,40 +148,11 @@ theorem isNConnected_one_subtypeVal [SimplyConnectedSpace X] {A : Set X} (hA : I
     have := subsingleton_homotopyGroup_of_le_one ((ContinuousMap.subtypeVal A) x) hk
     exact fun b => ⟨default, Subsingleton.elim _ _⟩
 
-/-- **Relative homology of a path-connected subset of a simply connected space** vanishes in
-degrees `0` and `1`. -/
-theorem isZero_singularHomology_ofSubset [SimplyConnectedSpace X] {A : Set X}
-    (hA : IsPathConnected A) (R : Type) [Ring R] {j : ℕ} (hj : j ≤ 1) :
-    IsZero ((TopPair.ofSubset (X := TopCat.of X) A).singularHomology (ModuleCat.of R R) j) := by
-  have hf := isNConnected_one_subtypeVal hA
-  have hmap : (TopPair.ofSubset (X := TopCat.of X) A).map =
-      TopCat.ofHom (ContinuousMap.subtypeVal A) := TopPair.ofSubset_map (X := TopCat.of X) A
-  rcases Nat.le_one_iff_eq_zero_or_eq_one.1 hj with rfl | rfl
-  · refine TopPair.isZero_singularHomology_zero_of_epi _ _ ?_
-    rw [hmap]
-    exact hf.epi_singularHomologyMap R zero_le_one
-  · refine TopPair.isZero_singularHomology_of_epi_of_mono _ _ (zero_add 1) ?_ ?_
-    · rw [hmap]
-      exact hf.epi_singularHomologyMap R le_rfl
-    · rw [hmap]
-      have := hf.isIso_singularHomologyMap R (m := 0) one_pos
-      exact @IsIso.mono_of_iso _ _ _ _ _ this
-
-/-- The integers as a ring and as `ULift ℤ` give the same relative homology. -/
-def singularHomologyIsoULift (P : TopPair.{0}) (j : ℕ) :
-    P.singularHomology (ModuleCat.of ℤ ℤ) j ≅ P.singularHomology ℤ₀ j :=
-  HomologicalComplex.homologyMapIso
-    (((SSetPair.chainComplexFunctor (ModuleCat.{0} ℤ)).mapIso
-      (LinearEquiv.toModuleIso (ULift.moduleEquiv (R := ℤ) (M := ℤ)).symm)).app _) j
-
 /-- **`H¹(X, A; F) = 0`** for a path-connected subset `A` of a simply connected space `X`. -/
 theorem isZero_singularCohomology_ofSubset_one [SimplyConnectedSpace X] {A : Set X}
     (hA : IsPathConnected A) (F : ModuleCat.{0} ℤ) :
-    IsZero ((TopPair.ofSubset (X := TopCat.of X) A).singularCohomology ℤ₀ ℤ F 1) := by
-  have : Projective ℤ₀ := ModuleCat.projective_of_free (Module.Free.chooseBasis ℤ (ULift.{0} ℤ))
-  exact TopPair.isZero_singularCohomology_of_isZero_singularHomology (R := ℤ₀) (k := ℤ) (M := F)
-    _ 1 fun j hj =>
-    (isZero_singularHomology_ofSubset hA ℤ hj).of_iso (singularHomologyIsoULift _ j).symm
+    IsZero ((TopPair.ofSubset (X := TopCat.of X) A).singularCohomology ℤ₀ ℤ F 1) :=
+  OpenComplement.isZero_singularCohomology_of_isNConnected (isNConnected_one_subtypeVal hA) F le_rfl
 
 end Connected
 
@@ -144,34 +202,14 @@ theorem subsingleton_singularHomology_of_isOpen [SimplyConnectedSpace M] (U : Op
       ∃ K' : Set M, IsCompact K' ∧ K ⊆ K' ∧ K' ⊆ U ∧ IsPathConnected K'ᶜ)
     {m : ℕ} (hm : 1 + m = n) :
     Subsingleton (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} ℤ) m).obj F).obj
-      (TopCat.of U)) := by
-  have hsurj := (bijective_dualityMap (o.comap U.isOpenEmbedding') hn F 1 m hm).2
-  suffices h : Subsingleton ((TopCat.of U).compactSupportCohomology ℤ₀ ℤ F 1) from
-    hsurj.subsingleton
-  refine ⟨fun x y => ?_⟩
-  suffices h0 : ∀ x : (TopCat.of U).compactSupportCohomology ℤ₀ ℤ F 1, x = 0 by
-    rw [h0 x, h0 y]
-  intro x
-  obtain ⟨K, -, z, rfl⟩ := TopCat.exists_compactSupportCohomologyι_eq x ⊥
-  obtain ⟨K', hK'c, hKK', hK'U, hpc⟩ := hK (Subtype.val '' (K : Set U))
-    (K.isCompact.image continuous_subtype_val) (by rintro _ ⟨y, -, rfl⟩; exact y.2)
-  have hLc : IsCompact (Subtype.val ⁻¹' K' : Set U) := by
-    rw [Subtype.isCompact_iff]
-    convert hK'c using 1
-    ext y
-    exact ⟨fun ⟨z, hz, h⟩ => h ▸ hz, fun hy => ⟨⟨y, hK'U hy⟩, hy, rfl⟩⟩
-  let L : Compacts (TopCat.of U) := ⟨Subtype.val ⁻¹' K', hLc⟩
-  have hKL : K ≤ L := fun y hy => hKK' ⟨y, hy, rfl⟩
-  rw [← TopCat.singularCohomologyMap_comp_compactSupportCohomologyι_apply 1 hKL]
-  have hiso := TopPair.isIso_singularCohomologyMap_excisionMap_of_isClosed_subset ℤ₀ ℤ F
-    (X := TopCat.of M) (U := (U : Set M)) (K := K') U.isOpen hK'c.isClosed hK'U 1
-  have hz : IsZero ((TopPair.interPair (X := TopCat.of M) (U : Set M) K'ᶜ).singularCohomology
-      ℤ₀ ℤ F 1) :=
-    (isZero_singularCohomology_ofSubset_one hpc F).of_iso (@asIso _ _ _ _ _ hiso).symm
-  have : Subsingleton ((TopPair.ofSubset (L : Set (TopCat.of U))ᶜ).singularCohomology
-      ℤ₀ ℤ F 1) := (ModuleCat.isZero_iff_subsingleton).1 hz
-  rw [Subsingleton.elim (TopPair.singularCohomologyMap _ 1 z) 0, map_zero]
+      (TopCat.of U)) :=
+  have := OpenComplement.subsingleton_compactSupportCohomology_of_isNConnected F U (r := 1)
+    (fun K hKc hKU => (hK K hKc hKU).imp fun _ h =>
+      ⟨h.1, h.2.1, h.2.2.1, isNConnected_one_subtypeVal h.2.2.2⟩) le_rfl
+  (bijective_dualityMap (o.comap U.isOpenEmbedding') hn F 1 m hm).2.subsingleton
 
 end Duality
 
-end TopComb.CodimOne
+end CodimOne
+
+end TopComb

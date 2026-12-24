@@ -1,8 +1,11 @@
 module
 
+public import TopComb.Homotopy.EuclideanRetract
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Subdivision.Neighborhood
 public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Analysis.Complex.Tietze
+public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 public import Mathlib.Topology.TietzeExtension
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.Homotopy.Basic
@@ -23,17 +26,23 @@ homotopy between the extensions (`TopComb.HomotopyExtension.exists_homotopy_exte
 
 The proof is the standard one for absolute neighborhood retracts.
 
-* `|L|` lies in the realization `Δ` of the full simplex on the vertices, the subcomplex `⊤`,
-  as the closed set of points whose support is a face of `L`.
-* `Δ` is a retract of the coordinate space `V → ℝ` (`toSimplex`, built from the coordinatewise
-  positive part and a normalization), so maps into `Δ` extend by Tietze's theorem.
-* The open simplicial neighborhood of `|L|` in `Δ` retracts onto `|L|`
-  (`AbstractSimplicialComplex.openSimplicialNeighborhoodRetraction`).
-* The map given by the homotopy on `A × [0, 1]` and by the extension of `φ₁` on `X × {1}`
-  extends to `Ψ : X × [0, 1] → Δ`. The preimage of the neighborhood contains a tube `W × [0, 1]`
-  around `A × [0, 1]`; an Urysohn function `u` with `u = 1` on `A` and `u = 0` off `W`
-  reparametrizes `Ψ` to `(t, x) ↦ Ψ(x, 1 - u(x) (1 - t))`, which takes values in the neighborhood.
-  Composed with the retraction it is the homotopy sought.
+* Compact polyhedra are Euclidean neighborhood retracts
+  (`TopComb.IsEuclideanNeighborhoodRetract.realization`). `|L|` lies in the realization `Δ` of the
+  full simplex on the vertices, the subcomplex `⊤`, as the closed set of points whose support is a
+  face of `L`. `Δ` is a retract of the coordinate space `V → ℝ` (`toSimplex`, built from the
+  coordinatewise positive part and a normalization), and the open simplicial neighborhood of `|L|`
+  in `Δ` retracts onto `|L|` (`AbstractSimplicialComplex.openSimplicialNeighborhoodRetraction`).
+* Let `Y` be a Euclidean neighborhood retract: `e : Y → ℝ^N` is an embedding and `r : U → Y`, with
+  `U ⊇ e(Y)` open, satisfies `r ∘ e = id`. The map given by the homotopy on `A × [0, 1]` and by the
+  extension of `φ₁` on `X × {1}`, composed with `e`, extends to `Ψ : X × [0, 1] → ℝ^N` by Tietze's
+  theorem. The preimage of `U` contains a tube `W × [0, 1]` around `A × [0, 1]`; an Urysohn function
+  `u` with `u = 1` on `A` and `u = 0` off `W` reparametrizes `Ψ` to
+  `(t, x) ↦ Ψ(x, 1 - u(x) (1 - t))`, which takes values in `U`. Composed with `r` it is the homotopy
+  sought
+  (`exists_homotopy_extension_of_isEuclideanNeighborhoodRetract_of_normalSpace`).
+
+Further forms for Euclidean neighborhood retracts are in
+`TopComb.Homotopy.EuclideanRetractExtension`.
 
 This is the step "a map homotopic to one that extends also extends" in the proof of Bredon,
 *Introduction to Compact Transformation Groups*, Lemma II.9.1 (p. 104; the step is on p. 105),
@@ -45,7 +54,9 @@ noncomputable section
 
 open Set Topology unitInterval AbstractSimplicialComplex
 
-namespace TopComb.HomotopyExtension
+namespace TopComb
+
+namespace HomotopyExtension
 
 /-! ### The full simplex as a retract of the coordinate space -/
 
@@ -136,6 +147,87 @@ theorem toSimplex_coe [Nonempty V] (p : FullSimplex V) : toSimplex (fun v => p.1
 
 end Simplex
 
+end HomotopyExtension
+
+/-! ### Compact polyhedra as Euclidean neighborhood retracts -/
+
+namespace IsEuclideanNeighborhoodRetract
+
+variable {P : Type*} [TopologicalSpace P]
+
+/-- **Neighborhood retracts in finite-dimensional real normed spaces.** If `P` embeds in a
+finite-dimensional real normed space `E` by `e`, and a map `r : E → P`, continuous on an open
+`U ⊇ e(P)`, satisfies `r ∘ e = id`, then `P` is a Euclidean neighborhood retract. -/
+theorem of_isEmbedding {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {e : P → E} {U : Set E} {r : E → P} (he : IsEmbedding e)
+    (hU : IsOpen U) (heU : range e ⊆ U) (hr : ContinuousOn r U) (hre : ∀ p, r (e p) = p) :
+    IsEuclideanNeighborhoodRetract P := by
+  let T := (toEuclidean : E ≃L[ℝ] EuclideanSpace ℝ (Fin (Module.finrank ℝ E))).toHomeomorph
+  refine ⟨_, T ∘ e, T.symm ⁻¹' U, r ∘ T.symm, T.isEmbedding.comp he,
+    hU.preimage T.symm.continuous, ?_, hr.comp T.symm.continuous.continuousOn
+      (mapsTo_preimage _ _), fun p => ?_⟩
+  · rintro _ ⟨p, rfl⟩
+    change T.symm (T (e p)) ∈ U
+    rw [Homeomorph.symm_apply_apply]
+    exact heU (mem_range_self p)
+  · change r (T.symm (T (e p))) = p
+    rw [Homeomorph.symm_apply_apply, hre]
+
+/-- **Compact polyhedra are Euclidean neighborhood retracts.** The realization of a simplicial
+complex on a finite nonempty vertex type is a Euclidean neighborhood retract. -/
+theorem realization {V : Type*} [Finite V] [Nonempty V] (L : AbstractSimplicialComplex V) :
+    IsEuclideanNeighborhoodRetract L.Realization := by
+  classical
+  let := Fintype.ofFinite V
+  let T : AbstractSimplicialComplex V := ⊤
+  have hLT : L ≤ T := le_top
+  let i : L.Realization → T.Realization := realizationMap hLT
+  let S : Set T.Realization := {y | y.1.support ∈ L.toPreAbstractSimplicialComplex}
+  have hrange : range i = S := by
+    ext y
+    exact mem_range_realizationMap hLT y
+  have hiS : ∀ p, i p ∈ S := fun p => hrange ▸ mem_range_self p
+  let j : S ≃ₜ L.Realization :=
+    ((isClosedEmbedding_realizationMap hLT).isEmbedding.toHomeomorph.trans
+      (Homeomorph.setCongr hrange)).symm
+  have hj : ∀ p, j ⟨i p, hiS p⟩ = p := fun p => by
+    rw [Homeomorph.symm_apply_eq]
+    rfl
+  let Nb := T.openSimplicialNeighborhood L.toPreAbstractSimplicialComplex
+  have hSN : S ⊆ Nb := T.setOf_support_mem_subset_openSimplicialNeighborhood _
+  let ρ := T.openSimplicialNeighborhoodRetraction L.toPreAbstractSimplicialComplex
+  have hρ : ∀ y (hy : y ∈ S), ρ ⟨y, hSN hy⟩ = ⟨y, hy⟩ := fun y hy =>
+    T.openSimplicialNeighborhoodRetraction_inclusion _ ⟨y, hy⟩
+  let s : C(V → ℝ, T.Realization) := HomotopyExtension.toSimplex
+  have hs : ∀ p : L.Realization, s (fun v => p.1 v) = i p := fun p => by
+    have := HomotopyExtension.toSimplex_coe (i p)
+    rwa [realizationMap_val] at this
+  let r : (V → ℝ) → L.Realization := fun y =>
+    if h : s y ∈ Nb then j (ρ ⟨s y, h⟩) else L.vertex (Classical.arbitrary V)
+  refine of_isEmbedding (E := V → ℝ) (e := fun p => (p.1 : V → ℝ)) (U := s ⁻¹' Nb) (r := r)
+    (L.isClosedEmbedding_realization_coe (Set.toFinite _)).isEmbedding
+    ((T.isOpen_openSimplicialNeighborhood _).preimage s.continuous) ?_ ?_ fun p => ?_
+  · rintro _ ⟨p, rfl⟩
+    change s (fun v => p.1 v) ∈ Nb
+    rw [hs]
+    exact hSN (hiS p)
+  · rw [continuousOn_iff_continuous_domRestrict]
+    have : (s ⁻¹' Nb).domRestrict r = fun y : s ⁻¹' Nb => j (ρ ⟨s y, y.2⟩) :=
+      funext fun y => dite_eq_left y.2
+    rw [this]
+    fun_prop
+  · have h : s (fun v => p.1 v) ∈ Nb := by
+      rw [hs]
+      exact hSN (hiS p)
+    change (if h : s (fun v => p.1 v) ∈ Nb then j (ρ ⟨s _, h⟩) else _) = p
+    rw [dite_eq_left h]
+    have hρ' : (⟨s (fun v => p.1 v), h⟩ : Nb) = ⟨i p, hSN (hiS p)⟩ := Subtype.ext (hs p)
+    rw [hρ', hρ _ (hiS p), hj]
+
+end IsEuclideanNeighborhoodRetract
+
+namespace HomotopyExtension
+
 /-! ### Borsuk's homotopy extension theorem -/
 
 variable {V : Type*} [Finite V] {X : Type*} [TopologicalSpace X] {A : Set X}
@@ -191,6 +283,80 @@ theorem exists_tube_cutoff [NormalSpace X] {Z : Type*} [TopologicalSpace Z] (hA 
       rw [this]
       exact hΨ₁ x
 
+section EuclideanRetract
+
+variable {X : Type*} [TopologicalSpace X] {A : Set X} {Y : Type*} [TopologicalSpace Y]
+
+/-- **Borsuk's homotopy extension theorem for Euclidean neighborhood retracts**, for binormal
+spaces. Let `Y` be a Euclidean neighborhood retract, `X` a space such that `X` and `X × [0, 1]`
+are normal, and `A ⊆ X` closed. A homotopy `H` between maps `φ₀ φ₁ : A → Y` such that `φ₁`
+extends to a map `F₁ : X → Y` extends to a homotopy between a map `F₀ : X → Y` and `F₁`; in
+particular `F₀` extends `φ₀`. -/
+theorem exists_homotopy_extension_of_isEuclideanNeighborhoodRetract_of_normalSpace [NormalSpace X]
+    [NormalSpace (X × I)] (hY : IsEuclideanNeighborhoodRetract Y) (hA : IsClosed A)
+    {φ₀ φ₁ : C(A, Y)} (H : φ₀.Homotopy φ₁) (F₁ : C(X, Y)) (hF₁ : ∀ a : A, F₁ a = φ₁ a) :
+    ∃ (F₀ : C(X, Y)) (G : F₀.Homotopy F₁), ∀ (t : I) (a : A), G (t, (a : X)) = H (t, a) := by
+  classical
+  obtain ⟨N, e, U, r, he, hU, heU, hr, hre⟩ := hY
+  have hec := he.continuous
+  -- The map on `A × I ∪ X × {1}` and its extension `Ψ` to `X × I`.
+  have hZ₁ : IsClosed (A ×ˢ (univ : Set I)) := hA.prod isClosed_univ
+  have hZ₂ : IsClosed ((univ : Set X) ×ˢ ({1} : Set I)) := isClosed_univ.prod isClosed_singleton
+  let g : X × I → EuclideanSpace ℝ (Fin N) := fun p =>
+    if hp : p.1 ∈ A then e (H (p.2, ⟨p.1, hp⟩)) else e (F₁ p.1)
+  have hg₁ : ContinuousOn g (A ×ˢ univ) := by
+    rw [continuousOn_iff_continuous_domRestrict]
+    have : (A ×ˢ (univ : Set I)).domRestrict g = fun p => e (H (p.1.2, ⟨p.1.1, p.2.1⟩)) := by
+      funext p
+      exact dite_eq_left p.2.1
+    rw [this]
+    fun_prop
+  have hg₂ : ContinuousOn g (univ ×ˢ {1}) := by
+    refine (show Continuous fun p : X × I => e (F₁ p.1) by fun_prop).continuousOn.congr ?_
+    rintro ⟨x, t⟩ ⟨-, ht⟩
+    rw [mem_singleton_iff] at ht
+    subst ht
+    by_cases hx : x ∈ A
+    · simp only [g, dite_eq_left hx, ContinuousMap.Homotopy.apply_one, ← hF₁]
+    · simp only [g, dite_eq_right hx]
+  have hg := hg₁.union_of_isClosed hg₂ hZ₁ hZ₂
+  obtain ⟨Ψ, hΨ⟩ := ContinuousMap.exists_restrict_eq (hZ₁.union hZ₂) ⟨_, hg.domRestrict⟩
+  have hΨZ : ∀ p ∈ A ×ˢ (univ : Set I) ∪ univ ×ˢ {1}, Ψ p = g p := fun p hp =>
+    DFunLike.congr_fun hΨ ⟨p, hp⟩
+  have hΨA : ∀ (a : A) (t : I), Ψ ((a : X), t) = e (H (t, a)) := by
+    intro a t
+    rw [hΨZ _ (Or.inl ⟨a.2, mem_univ _⟩)]
+    exact dite_eq_left a.2
+  have hΨ₁ : ∀ x, Ψ (x, 1) = e (F₁ x) := by
+    intro x
+    rw [hΨZ _ (Or.inr ⟨mem_univ _, mem_singleton _⟩)]
+    by_cases hx : x ∈ A
+    · simp only [g, dite_eq_left hx, ContinuousMap.Homotopy.apply_one, ← hF₁]
+    · exact dite_eq_right hx
+  -- A tube `W × I` around `A × I` inside `Ψ⁻¹(U)`, and an Urysohn function.
+  obtain ⟨τ, hτA, hτ₁, hτU⟩ := HomotopyExtension.exists_tube_cutoff hA Ψ hU
+    (fun a ha t => by rw [hΨA ⟨a, ha⟩ t]; exact heU (mem_range_self _))
+    (fun x => by rw [hΨ₁]; exact heU (mem_range_self _))
+  have hΘ : ∀ p : I × X, Ψ (p.2, τ (p.2, p.1)) ∈ U := fun p => hτU p.2 p.1
+  -- The homotopy.
+  let K : C(I × X, Y) := ⟨fun p => r (Ψ (p.2, τ (p.2, p.1))),
+    hr.comp_continuous (by fun_prop) hΘ⟩
+  have hK : ∀ p : I × X, ∀ q : Y, Ψ (p.2, τ (p.2, p.1)) = e q → K p = q := by
+    intro p q hq
+    change r (Ψ (p.2, τ (p.2, p.1))) = q
+    rw [hq, hre]
+  have hK₁ : ∀ x, K (1, x) = F₁ x := fun x => hK _ _ (by
+    change Ψ (x, τ (x, 1)) = _
+    rw [hτ₁, hΨ₁])
+  refine ⟨K.comp ⟨fun x => (0, x), by fun_prop⟩,
+    { toContinuousMap := K, map_zero_left := fun _ => rfl, map_one_left := hK₁ }, ?_⟩
+  intro t a
+  refine hK _ _ ?_
+  change Ψ ((a : X), τ (a, t)) = _
+  rw [hτA _ a.2, hΨA]
+
+end EuclideanRetract
+
 /-- **Borsuk's homotopy extension theorem for compact polyhedra**, for binormal spaces. Let `L` be
 a simplicial complex on a finite vertex type, `X` a space such that `X` and `X × [0, 1]` are
 normal, and `A ⊆ X` closed. A homotopy `H` between maps `φ₀ φ₁ : A → |L|` such that `φ₁`
@@ -201,98 +367,13 @@ theorem exists_homotopy_extension_of_normalSpace [NormalSpace X] [NormalSpace (X
     (H : φ₀.Homotopy φ₁) (F₁ : C(X, L.Realization)) (hF₁ : ∀ a : A, F₁ a = φ₁ a) :
     ∃ (F₀ : C(X, L.Realization)) (G : F₀.Homotopy F₁),
       ∀ (t : I) (a : A), G (t, (a : X)) = H (t, a) := by
-  classical
-  let := Fintype.ofFinite V
   rcases isEmpty_or_nonempty V with hV | hV
   · have : IsEmpty X := ⟨fun x => by
       obtain ⟨v, -⟩ := L.isRelLowerSet_faces.prop_of_mem (support_mem L (F₁ x))
       exact isEmptyElim v⟩
     exact ⟨F₁, ContinuousMap.Homotopy.refl F₁, fun _ a => isEmptyElim (a : X)⟩
-  -- `|L|` inside the full simplex `T`, its neighborhood `N` and the retraction `r`.
-  let T : AbstractSimplicialComplex V := ⊤
-  have hLT : L ≤ T := le_top
-  let i : C(L.Realization, T.Realization) := ⟨realizationMap hLT, continuous_realizationMap hLT⟩
-  let P := L.toPreAbstractSimplicialComplex
-  let S : Set T.Realization := {y | y.1.support ∈ P}
-  have hrange : range i = S := by
-    ext y
-    exact mem_range_realizationMap hLT y
-  have hiS : ∀ p, i p ∈ S := fun p => hrange ▸ mem_range_self p
-  let j : S ≃ₜ L.Realization :=
-    ((isClosedEmbedding_realizationMap hLT).isEmbedding.toHomeomorph.trans
-      (Homeomorph.setCongr hrange)).symm
-  have hj : ∀ p, j ⟨i p, hiS p⟩ = p := fun p => by
-    rw [Homeomorph.symm_apply_eq]
-    rfl
-  let N := T.openSimplicialNeighborhood P
-  have hSN : S ⊆ N := T.setOf_support_mem_subset_openSimplicialNeighborhood P
-  let r := T.openSimplicialNeighborhoodRetraction P
-  have hr : ∀ y (hy : y ∈ S), r ⟨y, hSN hy⟩ = ⟨y, hy⟩ := fun y hy =>
-    T.openSimplicialNeighborhoodRetraction_inclusion P ⟨y, hy⟩
-  let c : C(T.Realization, V → ℝ) := ⟨fun y => y.1, continuous_realization_coe T⟩
-  -- The map on `A × I ∪ X × {1}` and its extension `Ψ` to `X × I`.
-  have hZ₁ : IsClosed (A ×ˢ (univ : Set I)) := hA.prod isClosed_univ
-  have hZ₂ : IsClosed ((univ : Set X) ×ˢ ({1} : Set I)) := isClosed_univ.prod isClosed_singleton
-  let g : X × I → V → ℝ := fun p =>
-    if hp : p.1 ∈ A then c (i (H (p.2, ⟨p.1, hp⟩))) else c (i (F₁ p.1))
-  have hg₁ : ContinuousOn g (A ×ˢ univ) := by
-    rw [continuousOn_iff_continuous_domRestrict]
-    have : (A ×ˢ (univ : Set I)).domRestrict g =
-        fun p => c (i (H (p.1.2, ⟨p.1.1, p.2.1⟩))) := by
-      funext p
-      exact dite_eq_left p.2.1
-    rw [this]
-    fun_prop
-  have hg₂ : ContinuousOn g (univ ×ˢ {1}) := by
-    refine (show Continuous fun p : X × I => c (i (F₁ p.1)) by fun_prop).continuousOn.congr ?_
-    rintro ⟨x, t⟩ ⟨-, ht⟩
-    rw [mem_singleton_iff] at ht
-    subst ht
-    by_cases hx : x ∈ A
-    · simp only [g, dite_eq_left hx, ContinuousMap.Homotopy.apply_one, ← hF₁]
-    · simp only [g, dite_eq_right hx]
-  have hg := hg₁.union_of_isClosed hg₂ hZ₁ hZ₂
-  obtain ⟨G₀, hG₀⟩ := ContinuousMap.exists_restrict_eq (hZ₁.union hZ₂) ⟨_, hg.domRestrict⟩
-  have hG₀Z : ∀ p ∈ A ×ˢ (univ : Set I) ∪ univ ×ˢ {1}, G₀ p = g p := fun p hp =>
-    DFunLike.congr_fun hG₀ ⟨p, hp⟩
-  let Ψ : C(X × I, T.Realization) := toSimplex.comp G₀
-  have hΨA : ∀ (a : A) (t : I), Ψ ((a : X), t) = i (H (t, a)) := by
-    intro a t
-    change toSimplex (G₀ _) = _
-    rw [hG₀Z _ (Or.inl ⟨a.2, mem_univ _⟩)]
-    simp only [g, dite_eq_left a.2]
-    exact toSimplex_coe _
-  have hΨ₁ : ∀ x, Ψ (x, 1) = i (F₁ x) := by
-    intro x
-    change toSimplex (G₀ _) = _
-    rw [hG₀Z _ (Or.inr ⟨mem_univ _, mem_singleton _⟩)]
-    by_cases hx : x ∈ A
-    · simp only [g, dite_eq_left hx, ContinuousMap.Homotopy.apply_one, ← hF₁]
-      exact toSimplex_coe _
-    · simp only [g, dite_eq_right hx]
-      exact toSimplex_coe _
-  -- A tube `W × I` around `A × I` inside `Ψ⁻¹(N)`, and an Urysohn function.
-  obtain ⟨τ, hτA, hτ₁, hτN⟩ := exists_tube_cutoff hA Ψ (T.isOpen_openSimplicialNeighborhood P)
-    (fun a ha t => by rw [hΨA ⟨a, ha⟩ t]; exact hSN (hiS _))
-    (fun x => by rw [hΨ₁]; exact hSN (hiS _))
-  have hΘ : ∀ p : I × X, Ψ (p.2, τ (p.2, p.1)) ∈ N := fun p => hτN p.2 p.1
-  -- The homotopy.
-  let Θ : C(I × X, N) := ⟨fun p => ⟨Ψ (p.2, τ (p.2, p.1)), hΘ p⟩, by fun_prop⟩
-  let K : C(I × X, L.Realization) := (j : C(S, L.Realization)).comp (r.comp Θ)
-  have hK : ∀ p : I × X, ∀ q : L.Realization, Ψ (p.2, τ (p.2, p.1)) = i q → K p = q := by
-    intro p q hq
-    have : Θ p = ⟨i q, hSN (hiS q)⟩ := Subtype.ext hq
-    change j (r (Θ p)) = q
-    rw [this, hr _ (hiS q), hj]
-  have hK₁ : ∀ x, K (1, x) = F₁ x := fun x => hK _ _ (by
-    change Ψ (x, τ (x, 1)) = _
-    rw [hτ₁, hΨ₁])
-  refine ⟨K.comp ⟨fun x => (0, x), by fun_prop⟩,
-    { toContinuousMap := K, map_zero_left := fun _ => rfl, map_one_left := hK₁ }, ?_⟩
-  intro t a
-  refine hK _ _ ?_
-  change Ψ ((a : X), τ (a, t)) = _
-  rw [hτA _ a.2, hΨA]
+  exact exists_homotopy_extension_of_isEuclideanNeighborhoodRetract_of_normalSpace (.realization L)
+    hA H F₁ hF₁
 
 /-- **Borsuk's homotopy extension theorem for compact polyhedra.** Let `L` be a simplicial complex
 on a finite vertex type, `X` paracompact Hausdorff and `A ⊆ X` closed. A homotopy `H` between
@@ -336,4 +417,6 @@ theorem exists_extension_of_homotopic_of_homeomorph [ParacompactSpace X] [T2Spac
   simp only [ContinuousMap.comp_apply, hF₀, ContinuousMap.coe_ofClass, E,
     Homeomorph.apply_symm_apply]
 
-end TopComb.HomotopyExtension
+end HomotopyExtension
+
+end TopComb

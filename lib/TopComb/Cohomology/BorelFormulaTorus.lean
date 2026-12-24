@@ -10,8 +10,8 @@ For a torus with no stationary points, Bredon's formula gives the multiplicity
 of each codimension-one subtorus. We label these subtori by nonassociate linear
 forms over the rationals and encode the dimension function by the product of
 those forms with the indicated multiplicities. The polynomial is constructed
-from fixed dimensions. Its identification with a topological Euler class
-would require a separate comparison theorem.
+from fixed dimensions. For finite dimensional complexes `TopComb.TorusEuler.exists_euler_eq_product`
+identifies it with the topological Euler class.
 -/
 
 @[expose] public section

@@ -19,7 +19,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find ColorfulKomiya -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Library modules for this package (surjectivity, fine triangulations, colorful KKMS theorem)"
 # Build the library modules of this package, run their audit and replay them through the kernel
@@ -32,7 +32,7 @@ echo "Library modules for this package (surjectivity, fine triangulations, color
   lake build "${komiya_modules[@]}"
   lake env lean -DwarningAsError=true Audit/PolytopeKomiya.lean
   for m in "${komiya_modules[@]}"; do
-    lake env leanchecker -v "$m"
+    lake env "${LEANCHECKER:-leanchecker}" -v "$m"
   done
 )
 echo "Vendored hypergraph and linear-programming modules: build and kernel replay"
@@ -49,5 +49,5 @@ lake env bash -eu -c '
 echo "Library module for Füredi's rank bound: build, axioms and kernel replay"
 lake --wfail build TopComb.Combinatorics.Furedi
 lake env lean -DwarningAsError=true ../../lib/Audit/Furedi.lean
-lake env leanchecker -v TopComb.Combinatorics.Furedi
+lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Combinatorics.Furedi
 echo "Paper verification passed."

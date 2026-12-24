@@ -76,5 +76,5 @@ echo "Replaying the paper, shared modules, and Schrijver closure through Lean's 
 # These targets are leaf modules, so direct replay checks the same modules as the CLI.
 printf '%s\n' "${replay_modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
-    sh -c 'STABLE_KNESER_REPLAY_MODULE="$1" lean KernelReplay.lean' _
+    sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; STABLE_KNESER_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "Paper, shared stable-Kneser modules, and Schrijver closure verification passed."

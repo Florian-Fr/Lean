@@ -17,6 +17,6 @@ lake env bash -euo pipefail -c '
   {
     find KushkuleyBalanov -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g"
     sed -n "s/^import \\(TopComb\\..*\\)$/\\1/p" ../../lib/Audit/KushkuleyBalanov*.lean
-  } | sort -u | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  } | sort -u | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Package verification passed."

@@ -24,7 +24,8 @@ comparison of simplicial with singular homology (TauCeti's
 compute homology with the canonical orbit-compatible vertex order; the topological forms involve
 no vertex order. Singular homology is taken in `Type`, so the vertex type `V` is in `Type` here.
 
-Singular homology of pairs is not available in the library, so the forms concern `L = ∅`.
+The forms here concern `L = ∅`; the forms of Theorems III.4.3 and III.5.2 for pairs are in
+`TopologicalFormsPairs.lean`.
 
 * Theorem III.4.3 for `|K|`: `theorem_III_4_3_realization`.
 * Theorem III.5.1 for `|K|`: `theorem_III_5_1_realization`.

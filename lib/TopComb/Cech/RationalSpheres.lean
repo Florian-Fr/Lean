@@ -14,9 +14,6 @@ space `X` with `Ȟⁱ(X; ℚ)` of rank `1` for `i = 0` and `i = n` (rank `2` in 
 (`TopComb.Cech.IsRatCohomologyDisk`), as the mod `p` forms `TopComb.Cech.IsModCohomologySphere`,
 `TopComb.Cech.IsModCohomologyDisk` with the coefficients `Smith.fieldCoeff ℚ`.
 
-* **Basic facts over a field** (`TopComb.Cech.one_le_rankENat_cohomology_zero_field`,
-  `TopComb.Cech.rankENat_cohomology_of_isEmpty_field`): `Ȟ⁰(X; k) ≠ 0` for nonempty `X`, and the
-  Čech cohomology of the empty space vanishes.
 * **The numerical core** (`TopComb.Cech.exists_ranks_of_parity_le`): ranks of a graded vector
   space `V` bounded in each parity of degrees `≥ m` by those of a graded space `W` with ranks
   vanishing above `n`, and with `χ(V) = χ(W)`, have the bounds of the proof of Theorem III.5.1.
@@ -43,56 +40,6 @@ open scoped Pointwise
 namespace TopComb.Cech
 
 universe u
-
-section Point
-
-variable (k : Type) [Field k]
-
-/-- **The Čech cohomology of a point over a field**: `Ȟ⁰(pt; k) ≠ 0`. -/
-theorem one_le_rankENat_cohomology_point_field :
-    1 ≤ rankENat k (cohomology PUnit.{1} PUnit.{u + 1} ∅ (Smith.fieldCoeff.{0, u} k) 0) := by
-  have := isIso_ι_of_isTerminal isTerminalPointCovering.{u}
-    (cohomologyDiagram PUnit.{1} PUnit.{u + 1} .rel ∅ (Smith.fieldCoeff.{0, u} k) 0)
-  refine le_of_le_of_eq ?_ (rankENat_congr (asIso (colimit.ι (cohomologyDiagram PUnit.{1}
-    PUnit.{u + 1} .rel ∅ (Smith.fieldCoeff.{0, u} k) 0) pointCovering)).toLinearEquiv)
-  rw [cohomologyDiagram_obj, GCovering.subnerve_rel, GCovering.nerveRel_empty,
-    Smith.relCohomology]
-  simp only [Smith.rankENat_cohomology_eq]
-  exact Smith.one_le_rankENat_homology_zero _ ⟨univ, rfl, univ_nonempty⟩
-
-/-- **A nonempty space has `Ȟ⁰(X; k) ≠ 0`** over a field `k` (Bredon, proof of Theorem III.5.1,
-p. 129, in Čech cohomology). -/
-theorem one_le_rankENat_cohomology_zero_field {X : Type u} [TopologicalSpace X] [Nonempty X] :
-    1 ≤ rankENat k (cohomology PUnit.{1} X ∅ (Smith.fieldCoeff.{0, u} k) 0) := by
-  obtain ⟨x⟩ := ‹Nonempty X›
-  have h := (cohomologyMap_comp (k := .rel) (M := Smith.fieldCoeff.{0, u} k) (n := 0)
-    (f := fun _ : PUnit.{u + 1} => x) (g := fun _ : X => PUnit.unit) continuous_const
-    (fun _ _ => rfl) continuous_const (fun _ _ => rfl) continuous_const (fun _ _ => rfl)
-    (empty_subset _) (empty_subset _) (empty_subset _)).symm.trans
-      (cohomologyMap_eq_id .rel _ 0 continuous_const _ (funext fun _ => rfl) (empty_subset _))
-  have hmono := mono_of_mono_fac h
-  refine (one_le_rankENat_cohomology_point_field k).trans
-    (OrderHomClass.mono Cardinal.toENat (LinearMap.rank_le_of_injective _
-      ((ModuleCat.mono_iff_injective _).mp hmono)))
-
-/-- **The Čech cohomology of the empty space vanishes**, over a field `k`. -/
-theorem rankENat_cohomology_of_isEmpty_field {X : Type u} [TopologicalSpace X] [IsEmpty X]
-    (A : Set X) (j : ℕ) :
-    rankENat k (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} k) j) = 0 := by
-  have hz : IsZero (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} k) j) := by
-    refine (IsZero.iff_id_eq_zero _).mpr (cohomology_hom_ext fun 𝒰 => ?_)
-    have : IsEmpty 𝒰.Vertex := ⟨fun V => isEmptyElim V.nonempty.some⟩
-    have h0 : rankENat k (Smith.relCohomology 𝒰.nerve (𝒰.subnerve .rel A) k
-        (Smith.fieldCoeff.{0, u} k) j) = 0 := by
-      simp only [Smith.relCohomology, Smith.rankENat_cohomology_eq]
-      have := Smith.subsingleton_homology_of_isEmpty 𝒰.nerve (k := k) (𝒰.subnerve .rel A) j
-      exact rankENat_eq_zero
-    have := rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp h0)
-    exact (ModuleCat.isZero_of_subsingleton _).eq_of_src _ _
-  have := ModuleCat.subsingleton_of_isZero hz
-  exact rankENat_eq_zero
-
-end Point
 
 section Definitions
 
@@ -174,59 +121,19 @@ theorem exists_ranks_of_parity_le {n : ℕ} (c : ℕ → ℕ) (hc : ∀ j, rankE
       ∑ j ∈ Finset.range (n + 1), a j ≤ ∑ j ∈ Finset.range (n + 1), c j ∧
       ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j =
         ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * c j := by
-  have hW0 : ∀ j, n < j → rankENat k (W j) = 0 := fun j hj => by rw [hc, hcn j hj]; rfl
-  have hWsum : ∑' j, rankENat k (W j) = ((∑ j ∈ Finset.range (n + 1), c j : ℕ) : ℕ∞) := by
-    rw [tsum_eq_sum (s := Finset.range (n + 1)) fun j hj => hW0 j (by simpa using hj)]
-    push_cast
-    exact Finset.sum_congr rfl fun j _ => hc j
-  have hV0 : ∀ j, n < j → rankENat k (V j) = 0 := fun j hj => by
-    have h1 : rankENat k (V (j + 2 * 0)) ≤ ∑' i, rankENat k (V (j + 2 * i)) :=
-      le_tsum (fun i => rankENat k (V (j + 2 * i))) 0
-    have h2 : ∑' i, rankENat k (W (j + 2 * i)) = 0 := by
-      rw [show (fun i => rankENat k (W (j + 2 * i))) = fun _ => 0 from
-        funext fun i => hW0 _ (by omega), tsum_zero]
-    rw [mul_zero, add_zero] at h1
-    exact nonpos_iff_eq_zero.mp (h1.trans ((hfl j).trans_eq h2))
-  have hVsum : ∑' j, rankENat k (V j) ≤ ∑' j, rankENat k (W j) := by
-    have h0 := hfl 0
-    have h1 := hfl 1
-    have e0 : ∀ (U : ℕ → Type u) [∀ j, AddCommGroup (U j)] [∀ j, Module k (U j)],
-        (fun i => rankENat k (U (0 + 2 * i))) = fun i => rankENat k (U (2 * i)) :=
-      fun U _ _ => funext fun i => by rw [zero_add]
-    have e1 : ∀ (U : ℕ → Type u) [∀ j, AddCommGroup (U j)] [∀ j, Module k (U j)],
-        (fun i => rankENat k (U (1 + 2 * i))) = fun i => rankENat k (U (2 * i + 1)) :=
-      fun U _ _ => funext fun i => by rw [add_comm]
-    rw [e0 V, e0 W] at h0
-    rw [e1 V, e1 W] at h1
-    rw [tsum_eq_tsum_even_add_tsum_odd, tsum_eq_tsum_even_add_tsum_odd (fun j => rankENat k (W j))]
-    exact add_le_add h0 h1
-  have hVfin : ∀ j, rankENat k (V j) < ⊤ := fun j =>
-    ((le_tsum (fun j => rankENat k (V j)) j).trans (hVsum.trans_eq hWsum)).trans_lt
-      (ENat.natCast_lt_top _)
-  have : ∀ j, FiniteDimensional k (V j) := fun j => finiteDimensional_of_rankENat_lt_top (hVfin j)
-  have : ∀ j, FiniteDimensional k (W j) := fun j =>
-    finiteDimensional_of_rankENat_lt_top (by rw [hc]; exact ENat.natCast_lt_top _)
-  have hWf : ∀ j, Module.finrank k (W j) = c j := fun j => by
-    have := hc j
-    rw [rankENat_eq_finrank] at this
-    exact_mod_cast this
-  refine ⟨fun j => Module.finrank k (V j), fun j => rankENat_eq_finrank, fun j hj => ?_, ?_, ?_⟩
-  · have := hV0 j hj
-    rw [rankENat_eq_finrank] at this
-    exact_mod_cast this
-  · have h := hVsum.trans_eq hWsum
-    rw [tsum_eq_sum (s := Finset.range (n + 1)) fun j hj => hV0 j (by simpa using hj)] at h
-    simp only [rankENat_eq_finrank] at h
-    exact_mod_cast h
-  · have hsub : ∀ j, n < j → Subsingleton (W j) := fun j hj =>
-      rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp (hW0 j hj))
-    have hsubV : ∀ j, n + 1 ≤ j → Subsingleton (V j) := fun j hj =>
-      rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp (hV0 j (by omega)))
-    have h := hχ ⟨fun j => inferInstance, n, hsub⟩
-    rw [gradedEulerChar_eq_sum (n + 1) fun j hj => hsub j (by omega),
-      gradedEulerChar_eq_sum (n + 1) hsubV] at h
-    simp only [hWf] at h
-    exact h.symm
+  have hIci : ∀ (f : ℕ → ℕ∞) (m : ℕ), ∑' j : Set.Ici m, f j =
+      ∑' i, f (m + 2 * i) + ∑' i, f (m + 1 + 2 * i) := fun f m => by
+    let e : ℕ ≃ Set.Ici m := ⟨fun i => ⟨m + i, Nat.le_add_right m i⟩, fun j => j - m,
+      fun i => Nat.add_sub_cancel_left m i, fun j => Subtype.ext (Nat.add_sub_cancel' j.2)⟩
+    rw [← e.tsum_eq, tsum_eq_tsum_even_add_tsum_odd]
+    exact congrArg _ (tsum_congr fun i => congrArg f (by change m + (2 * i + 1) = _; omega))
+  simp only [← Int.modEq_zero_iff]
+  refine Smith.exists_ranks_of_tsum_Ici_le c hc hcn (fun m => ?_) fun _ => ?_
+  · rw [hIci fun j => rankENat k (V j), hIci fun j => rankENat k (W j)]
+    exact add_le_add (hfl m) (hfl (m + 1))
+  · refine Int.modEq_zero_iff.mpr (hχ ⟨fun j => ?_, n, fun j hj => ?_⟩).symm
+    · exact finiteDimensional_of_rankENat_lt_top (by rw [hc]; exact ENat.natCast_lt_top _)
+    · exact Smith.subsingleton_of_rankENat_eq_zero (k := k) (by rw [hc, hcn j hj]; rfl)
 
 end Numerical
 
@@ -247,37 +154,14 @@ theorem isRatCohomologySphere_of_parity_le (hS : IsRatCohomologySphere X n)
       gradedEulerChar ℚ (fun i => cohomology PUnit.{1} X ∅ (Smith.fieldCoeff.{0, u} ℚ) i) =
         gradedEulerChar ℚ (fun i => cohomology PUnit.{1} F ∅ (Smith.fieldCoeff.{0, u} ℚ) i)) :
     (IsEmpty F ∧ Odd n) ∨ ∃ r ≤ n, IsRatCohomologySphere F r ∧ Even (n - r) := by
-  obtain ⟨a, ha, hvan, hsum, hχ'⟩ := exists_ranks_of_parity_le (n := n)
-    (fun j => (if j = 0 then 1 else 0) + (if j = n then 1 else 0)) hS
+  obtain ⟨a, ha, hvan, hsum, hχ'⟩ := exists_ranks_of_parity_le (n := n) _ hS
     (fun j hj => by simp [show j ≠ 0 by omega, show j ≠ n by omega]) hfl hχ
-  have hc2 : ∑ j ∈ Finset.range (n + 1), ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) =
-      2 := by
-    rw [Finset.sum_add_distrib]
-    simp [Finset.sum_ite_eq']
-  have hcχ : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j *
-      (((if j = 0 then 1 else 0) + (if j = n then 1 else 0) : ℕ) : ℤ) = 1 + (-1) ^ n := by
-    push_cast
-    simp_rw [mul_add, Finset.sum_add_distrib]
-    simp [Finset.sum_ite_eq']
-  rw [hc2] at hsum
-  rw [hcχ] at hχ'
-  by_cases he : IsEmpty F
-  · refine Or.inl ⟨he, ?_⟩
-    have hz : ∀ j, a j = 0 := fun j => by
-      have := (ha j).symm.trans (rankENat_cohomology_of_isEmpty_field ℚ ∅ j)
-      exact_mod_cast this
-    simp only [hz, Nat.cast_zero, mul_zero, Finset.sum_const_zero] at hχ'
-    rcases Nat.even_or_odd n with hn | hn
-    · rw [hn.neg_one_pow] at hχ'
-      norm_num at hχ'
-    · exact hn
-  · have : Nonempty F := not_isEmpty_iff.mp he
-    have h0 : 1 ≤ a 0 := by
-      have := (one_le_rankENat_cohomology_zero_field ℚ).trans_eq (ha 0)
-      exact_mod_cast this
-    obtain ⟨r, hrn, har, hpar⟩ := Smith.sphere_ranks Nat.prime_three a hvan hsum h0
-      (hχ' ▸ Int.ModEq.refl _)
-    exact Or.inr ⟨r, hrn, fun i => by rw [ha, har i], hpar (by norm_num)⟩
+  rcases Smith.sphere_ranks_or (E := IsEmpty F) Nat.prime_three
+    (fun _ => rankENat_cohomology_of_isEmpty_field ℚ ∅)
+    (fun he => have := not_isEmpty_iff.mp he; one_le_rankENat_cohomology_zero_field ℚ)
+    ⟨a, ha, hvan, hsum, hχ' ▸ Int.ModEq.refl _⟩ with ⟨he, hn⟩ | ⟨r, hrn, hr, hpar⟩
+  · exact Or.inl ⟨he, hn (by norm_num)⟩
+  · exact Or.inr ⟨r, hrn, hr, hpar (by norm_num)⟩
 
 /-- **Rational disks from the rational Floyd theorem** (Bredon, Corollary III.10.10, p. 164, the
 proof of Theorem III.5.2 with Theorem III.10.9): if `(X, A)` is a rational Čech cohomology
@@ -293,19 +177,11 @@ theorem isRatCohomologyDisk_of_parity_le {A : Set X} {B : Set F}
       gradedEulerChar ℚ (fun i => cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} ℚ) i) =
         gradedEulerChar ℚ (fun i => cohomology PUnit.{1} F B (Smith.fieldCoeff.{0, u} ℚ) i)) :
     ∃ r ≤ n, IsRatCohomologyDisk F B r ∧ Even (n - r) := by
-  obtain ⟨a, ha, hvan, hsum, hχ'⟩ := exists_ranks_of_parity_le (n := n)
-    (fun j => if j = n then 1 else 0) hD (fun j hj => by simp [show j ≠ n by omega]) hfl hχ
-  have hc1 : ∑ j ∈ Finset.range (n + 1), (if j = n then 1 else 0) = 1 := by
-    simp [Finset.sum_ite_eq']
-  have hcχ : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * ((if j = n then 1 else 0 : ℕ) : ℤ) =
-      (-1) ^ n := by
-    push_cast
-    simp [Finset.sum_ite_eq']
-  rw [hc1] at hsum
-  rw [hcχ] at hχ'
-  obtain ⟨r, hrn, har, hpar⟩ := Smith.disk_ranks Nat.prime_three a hvan hsum
-    (hχ' ▸ Int.ModEq.refl _)
-  exact ⟨r, hrn, fun i => by rw [ha, har i], hpar (by norm_num)⟩
+  obtain ⟨a, ha, hvan, hsum, hχ'⟩ := exists_ranks_of_parity_le (n := n) _ hD
+    (fun j hj => by simp [show j ≠ n by omega]) hfl hχ
+  obtain ⟨r, hrn, hr, hpar⟩ := Smith.exists_disk_ranks Nat.prime_three
+    ⟨a, ha, hvan, hsum, hχ' ▸ Int.ModEq.refl _⟩
+  exact ⟨r, hrn, hr, hpar (by norm_num)⟩
 
 end Floyd
 

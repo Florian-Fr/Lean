@@ -36,7 +36,7 @@ if "$skip_replay"; then
 else
   echo "Replaying Bukh–Cox modules through Lean's kernel"
   for module in "${modules[@]}"; do
-    lake env leanchecker -v "$module"
+    lake env "${LEANCHECKER:-leanchecker}" -v "$module"
   done
   echo "Bukh–Cox verification passed."
 fi

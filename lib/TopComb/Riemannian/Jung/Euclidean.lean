@@ -7,6 +7,7 @@ public import Mathlib.Analysis.Convex.Topology
 public import Mathlib.Analysis.Convex.StdSimplex
 public import Mathlib.Analysis.InnerProductSpace.Continuous
 public import Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional
+public import TauCeti.Analysis.Convex.Caratheodory
 public import TopComb.Riemannian.Jung.Circumradius
 
 /-!
@@ -128,71 +129,11 @@ theorem two_mul_finrank_succ_mul_sq_le_of_inner_le {u v : E} {R n : ℝ} (hu : �
   rw [norm_sub_sq_real, hu, hv]
   nlinarith
 
-/-- In a finite-dimensional space the convex hull of a compact set is compact: by Carathéodory's
-theorem it is the image of `Δⁿ × sⁿ⁺¹` under `(w, z) ↦ ∑ wᵢ zᵢ`. -/
+/-- In a finite-dimensional space the convex hull of a compact set is compact
+(`IsCompact.convexHull`, by Carathéodory's theorem). -/
 theorem isCompact_convexHull_of_isCompact {s : Set E} (hs : IsCompact s) :
-    IsCompact (convexHull ℝ s) := by
-  rcases s.eq_empty_or_nonempty with rfl | ⟨s₀, hs₀⟩
-  · simp
-  set N := Module.finrank ℝ E + 1
-  set Δ : Set (Fin N → ℝ) := {w | (∀ i, 0 ≤ w i) ∧ ∑ i, w i = 1}
-  have hΔ : IsCompact Δ := by
-    refine (isCompact_univ_pi fun _ ↦ isCompact_Icc (a := (0 : ℝ)) (b := 1)).of_isClosed_subset
-      ?_ fun w hw i _ ↦ ⟨hw.1 i, ?_⟩
-    · have : Δ = (⋂ i, {w : Fin N → ℝ | 0 ≤ w i}) ∩ {w | ∑ i, w i = 1} := by
-        ext w; simp [Δ]
-      rw [this]
-      exact (isClosed_iInter fun i ↦ isClosed_le continuous_const (continuous_apply i)).inter
-        (isClosed_eq (by fun_prop : Continuous fun w : Fin N → ℝ ↦ ∑ i, w i) continuous_const)
-    · rw [← hw.2]
-      exact Finset.single_le_sum (fun j _ ↦ hw.1 j) (mem_univ i)
-  set K : Set ((Fin N → ℝ) × (Fin N → E)) := Δ ×ˢ Set.pi univ fun _ ↦ s
-  have hK : IsCompact K := hΔ.prod (isCompact_univ_pi fun _ ↦ hs)
-  have hf : Continuous fun p : (Fin N → ℝ) × (Fin N → E) ↦ ∑ i, p.1 i • p.2 i := by fun_prop
-  suffices h : convexHull ℝ s = (fun p : (Fin N → ℝ) × (Fin N → E) ↦ ∑ i, p.1 i • p.2 i) '' K by
-    rw [h]; exact hK.image hf
-  apply Set.Subset.antisymm
-  · intro x hx
-    obtain ⟨ι, _, z, w, hzs, hai, hwpos, hw1, hsum⟩ := eq_pos_convex_span_of_mem_convexHull hx
-    have hcard : Fintype.card ι ≤ N := by
-      have h1 := hai.card_le_finrank_succ
-      have h2 : Module.finrank ℝ (vectorSpan ℝ (range z)) ≤ Module.finrank ℝ E :=
-        Submodule.finrank_le _
-      omega
-    classical
-    let e : ι ↪ Fin N := (Fintype.equivFin ι).toEmbedding.trans (Fin.castLEEmb hcard)
-    let w' : Fin N → ℝ := Function.extend e w 0
-    let z' : Fin N → E := Function.extend e z fun _ ↦ s₀
-    have hw' (i : ι) : w' (e i) = w i := e.injective.extend_apply _ _ _
-    have hz' (i : ι) : z' (e i) = z i := e.injective.extend_apply _ _ _
-    have hw'0 (k : Fin N) (hk : k ∉ univ.map e) : w' k = 0 := by
-      refine Function.extend_apply' _ _ _ fun ⟨i, hi⟩ ↦ hk ?_
-      exact Finset.mem_map.2 ⟨i, mem_univ i, hi⟩
-    have hsumw (g : Fin N → E) (hg : ∀ k ∉ univ.map e, g k = 0) :
-        ∑ k, g k = ∑ i, g (e i) := by
-      rw [← Finset.sum_subset (subset_univ (univ.map e)) fun k _ hk ↦ hg k hk, Finset.sum_map]
-    have hsumr : ∑ k, w' k = ∑ i, w' (e i) := by
-      rw [← Finset.sum_subset (subset_univ (univ.map e)) fun k _ hk ↦ hw'0 k hk, Finset.sum_map]
-    refine ⟨(w', z'), ⟨⟨fun k ↦ ?_, ?_⟩, fun k _ ↦ ?_⟩, ?_⟩
-    · show 0 ≤ w' k
-      by_cases hk : k ∈ univ.map e
-      · obtain ⟨i, -, rfl⟩ := Finset.mem_map.1 hk
-        rw [hw']; exact (hwpos i).le
-      · rw [hw'0 k hk]
-    · show ∑ k, w' k = 1
-      rw [hsumr]; simpa only [hw'] using hw1
-    · by_cases hk : ∃ i, e i = k
-      · obtain ⟨i, rfl⟩ := hk
-        show z' (e i) ∈ s
-        rw [hz']; exact hzs (mem_range_self i)
-      · show z' k ∈ s
-        simp only [z', Function.extend_apply' _ _ _ hk]; exact hs₀
-    · show ∑ k, w' k • z' k = x
-      rw [hsumw _ fun k hk ↦ by rw [hw'0 k hk, zero_smul]]
-      simpa only [hw', hz'] using hsum
-  · rintro _ ⟨⟨w, z⟩, ⟨⟨hw0, hw1⟩, hz⟩, rfl⟩
-    exact (convex_convexHull ℝ s).sum_mem (fun i _ ↦ hw0 i) hw1
-      fun i _ ↦ subset_convexHull ℝ s (hz i (mem_univ i))
+    IsCompact (convexHull ℝ s) :=
+  hs.convexHull
 
 /-- **Separation from a compact set.** If `0` is not in the convex hull of a compact set `S`,
 some vector `w` has positive inner product with every vector of `S`. -/

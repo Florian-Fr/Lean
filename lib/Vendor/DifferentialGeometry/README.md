@@ -1,0 +1,49 @@
+# DifferentialGeometry: the topological Poincaré theorem and the Schoenflies theorem
+
+Selected source from
+[DifferentialGeometry v1.0.0](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f),
+revision `260d78bde1734eea2c25ed8b015c254d680f481f`, under the Apache License 2.0.
+`LICENSE` and `NOTICE` are copies of the upstream files.
+
+## Contents
+
+The 525 modules are the import closure, beyond Mathlib, of two modules:
+
+* `DifferentialGeometry.Topology.HighDimensional.PoincareHighDim`: a Hausdorff topological manifold
+  of dimension `n ≥ 5` without boundary that is homotopy equivalent to `Sⁿ` is homeomorphic to `Sⁿ`
+  (`DifferentialGeometry.Topology.poincare_high_dim_topological`). The proof uses engulfing.
+* `DifferentialGeometry.Topology.Schoenflies.BrownSchoenflies`: M. Brown's theorem on bicollared
+  spheres (`DifferentialGeometry.Topology.exists_side_disks_of_height_collar`).
+
+They form the Lean library `DifferentialGeometry` of this package, with the upstream options.
+`Vendor/TopCombDG` holds adapted excerpts of the same source in a namespace of its own.
+
+## Changes
+
+The Lean files are copied byte for byte, except four. In these, declarations whose names also occur
+in TauCeti are renamed, so that both libraries can be imported together. No statement and no other
+part of a proof is changed. Each of the four files begins with a comment that says so.
+
+| File | Upstream name | Name here |
+|---|---|---|
+| `Topology/Simplex/Coordinates.lean` | `Convexity.StdSimplex.contractibleSpace` | `Convexity.StdSimplex.contractibleSpace_of_finite` |
+| `Topology/Simplex/Coordinates.lean` | `Convexity.StdSimplex.locallyPathConnectedSpace` | `Convexity.StdSimplex.locallyPathConnectedSpace_of_finite` |
+| `Topology/Manifold/PartialDiffeomorphTrans.lean` | `PartialDiffeomorph.trans_source` | `PartialDiffeomorph.source_trans` |
+| `Topology/Manifold/PartialDiffeomorphTrans.lean` | `PartialDiffeomorph.trans_target` | `PartialDiffeomorph.target_trans` |
+| `Topology/Homology/Naturality.lean` | `ZerothHomotopy.mk_injective_of_totallyDisconnectedSpace` | `ZerothHomotopy.injective_mk_of_totallyDisconnectedSpace` |
+
+`Topology/Manifold/PartialDiffeomorph/Chart.lean` uses the first of the two names on partial
+diffeomorphisms.
+
+## Source records
+
+The folders `External/CanonicalTopology` and `External/ClassificationOfSurfaces` contain code that
+upstream took from other projects; see `NOTICE` and the `LICENSE`, `MODIFICATIONS.md` and
+`provenance` files there, which are copies of the upstream files. These name further records that
+are in the upstream repository only.
+
+From the repository root, check the digests of the vendored files with:
+
+```bash
+sha256sum -c lib/Vendor/DifferentialGeometry/SHA256SUMS
+```

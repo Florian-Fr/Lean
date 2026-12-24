@@ -74,9 +74,9 @@ multiple of the orders of all finite subgroups, equal to zero for unbounded orde
   freeness on the target manifold. In equal positive dimensions `corollary_2_7` gives
   coprimality with the finite group order, or degree `±1` for an infinite compact Lie
   group. `corollary_2_8_of_free_subgroup` assumes a nontrivial subgroup acts freely.
-* For Corollary 2.8 we impose the fixed-set conditions for extension from the
-  manifold and for self-map comparison on the sphere. The latter hold automatically
-  for representation spheres. Composition with an equivariant map in the reverse
+* Corollary 2.8 has the fixed-set conditions for extension from the manifold and for
+  self-map comparison on the sphere as hypotheses. The latter hold automatically for
+  representation spheres. Composition with an equivariant map in the reverse
   direction gives a multiplicative inverse for the degree modulo the gcd.
 * In Corollary 2.9 it suffices that every nonidentity finite-order element acts
   without fixed points outside the homotopy set. This holds on the principal orbits

@@ -477,13 +477,12 @@ theorem IsTameAt.comp_scale {A A' : Set B} {H : B × Ico (0 : ℝ) 1 → X} {b :
 
 /-! ### Normal collars (p. 227) -/
 
-/-- **Normalizing a collar** (Bredon, *Introduction to Compact Transformation Groups*, p. 227).
-Let `k` be a collar of an open set `U ⊆ B` and `b₀ ∈ U`. There is a map `μ : B → [0, 1]` with
-`μ(b₀) > 0` and `U_μ = {μ > 0} ⊆ U` such that `h(b, t) = k(b, μ(b) t)` is a tame collar of `U_μ`
-whose image meets `B` exactly in `U_μ`. -/
-theorem exists_isTameOn_scale [RegularSpace X] [T2Space X] (hB : IsClosed B) [NormalSpace B]
+/-- Normalizing a collar only requires closed neighbourhoods at the chosen point.
+This version also applies in a Hausdorff space near a compact, locally collared subspace. -/
+theorem exists_isTameOn_scale_of_shrink [T2Space X] (hB : IsClosed B) [NormalSpace B]
     [ParacompactSpace B] {U : Set B} {k : B × Ico (0 : ℝ) 1 → X} (hk : IsCollarOn U k)
-    {b₀ : B} (hb₀ : b₀ ∈ U) :
+    {b₀ : B} (hb₀ : b₀ ∈ U)
+    (hshrink : ∀ D ∈ 𝓝 (b₀ : X), ∃ W ∈ 𝓝 (b₀ : X), IsClosed W ∧ W ⊆ D) :
     ∃ μ : B → ℝ, Continuous μ ∧ (∀ y, 0 ≤ μ y) ∧ (∀ y, μ y ≤ 1) ∧ 0 < μ b₀ ∧
       {y | 0 < μ y} ⊆ U ∧ IsCollarOn {y | 0 < μ y} (k ∘ scale μ) ∧
       IsTameOn {y | 0 < μ y} (k ∘ scale μ) ∧
@@ -496,7 +495,7 @@ theorem exists_isTameOn_scale [RegularSpace X] [T2Space X] (hB : IsClosed B) [No
   have hD : IsOpen D := hk.isOpen_range.inter (hB.inter hO.isClosed_compl).isOpen_compl
   have hb₀D : (b₀ : X) ∈ D :=
     ⟨hk.mem_range hb₀, fun h => h.2 (show b₀ ∈ Subtype.val ⁻¹' O from hOU ▸ hb₀)⟩
-  obtain ⟨W', hW', hW'c, hW'D⟩ := exists_mem_nhds_isClosed_subset (hD.mem_nhds hb₀D)
+  obtain ⟨W', hW', hW'c, hW'D⟩ := hshrink D (hD.mem_nhds hb₀D)
   set W := interior W'
   have hb₀W : (b₀ : X) ∈ W := mem_interior_iff_mem_nhds.2 hW'
   -- a map `ρ` with `ρ(b₀) = 1` vanishing off `U ∩ W`
@@ -548,6 +547,20 @@ theorem exists_isTameOn_scale [RegularSpace X] [T2Space X] (hB : IsClosed B) [No
       (hk.apply_zero _ hxU)
     rw [show (⟨k (scale μ p), hx⟩ : B) = p.1 from congrArg Prod.fst heq]
     exact hp.1
+
+/-- **Normalizing a collar** (Bredon, *Introduction to Compact Transformation Groups*, p. 227).
+Let `k` be a collar of an open set `U ⊆ B` and `b₀ ∈ U`. There is a map `μ : B → [0, 1]` with
+`μ(b₀) > 0` and `U_μ = {μ > 0} ⊆ U` such that `h(b, t) = k(b, μ(b) t)` is a tame collar of `U_μ`
+whose image meets `B` exactly in `U_μ`. -/
+theorem exists_isTameOn_scale [RegularSpace X] [T2Space X] (hB : IsClosed B) [NormalSpace B]
+    [ParacompactSpace B] {U : Set B} {k : B × Ico (0 : ℝ) 1 → X} (hk : IsCollarOn U k)
+    {b₀ : B} (hb₀ : b₀ ∈ U) :
+    ∃ μ : B → ℝ, Continuous μ ∧ (∀ y, 0 ≤ μ y) ∧ (∀ y, μ y ≤ 1) ∧ 0 < μ b₀ ∧
+      {y | 0 < μ y} ⊆ U ∧ IsCollarOn {y | 0 < μ y} (k ∘ scale μ) ∧
+      IsTameOn {y | 0 < μ y} (k ∘ scale μ) ∧
+      ∀ p ∈ {y | 0 < μ y} ×ˢ (univ : Set (Ico (0 : ℝ) 1)), ∀ hx : k (scale μ p) ∈ B,
+        0 < μ ⟨k (scale μ p), hx⟩ :=
+  exists_isTameOn_scale_of_shrink hB hk hb₀ fun _ h => exists_mem_nhds_isClosed_subset h
 
 /-! ### Comparison with `TauCeti.IsCollar` -/
 

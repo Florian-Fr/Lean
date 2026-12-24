@@ -57,6 +57,26 @@ homeomorphisms.
   of subspaces. The inverse image of all translates of a subspace `L` has covering
   dimension at most `dim L − k − 1`. It is finite for `dim L = k + 1` and empty
   for `dim L ≤ k`. Two relative versions allow prescribed values.
+* **[Lemma 3.8, semifree representation spheres (in part)](KushkuleyBalanov/Chapter3/SemifreeExtension.lean).**
+  Let a finite group act orthogonally on E and V and freely off the fixed
+  points of the unit sphere of E. Suppose `0 < dim Eᴳ ≤ dim Vᴳ` and
+  `dim E ≤ dim V`. Any two equivariant maps from the sphere of E to the
+  sphere of V extend to a ball-valued cylinder map with finitely many zeros.
+  At every fixed zero the extension uses the same map of normal spheres.
+  With equality in both comparisons and compatible orientations, the normal
+  cone index multiplies the sum of the fixed-cylinder indices to give the
+  ambient contribution of those zeros. In rank one this factor is the sign
+  of an isometry of lines.
+* **[Lemma 3.8, three stabilizers on representation spheres (in part)](KushkuleyBalanov/Chapter3/ChainZeros.lean).**
+  Suppose each stabilizer on the source sphere is trivial, a specified subgroup
+  H or the whole group G. For each of these subgroups K assume
+  `dim Eᴷ ≤ dim Vᴷ`. Any two equivariant sphere-valued ends admit an extension
+  to the closed ball in V with finitely many zeros. At each zero, equality
+  holds for its stabilizer. This includes empty fixed spheres. For a normal H
+  and positive source fixed ranks, [the construction](KushkuleyBalanov/Chapter3/ChainCylinder.lean)
+  gives compatible normal models. With matching ranks and compatible
+  orientations, two successive normal indices give the common factor in the
+  contribution of the G-fixed zeros.
 
 ## Results
 
@@ -145,7 +165,8 @@ Smooth actions and fixed-set degrees. Normalizer indices, comparison on joins, e
 | Lemma 3.5 | `lemma_3_5_a_tube`, `lemma_3_5_b_tube` | [`NormalDisc.lean`](KushkuleyBalanov/Chapter3/NormalDisc.lean) |
 | Lemma 3.6 | `lemma_3_6_orthogonal_sphere`, `lemma_3_6_orthogonal_principal` | [`Product.lean`](KushkuleyBalanov/Chapter3/Product.lean) |
 | Lemma 3.7 | `lemma_3_7_orthogonal` | [`Product.lean`](KushkuleyBalanov/Chapter3/Product.lean) |
-| Lemma 3.8 | `lemma_3_8_cylinder_free_complement`, `lemma_3_8_cylinder_regions`, `lemma_3_8_cylinder_on`, `lemma_3_8_cylinder_relative`, `lemma_3_8_cylinder_regular`, `lemma_3_8_cylinder_ends` | [`CylinderPosition.lean`](KushkuleyBalanov/Chapter3/CylinderPosition.lean) |
+| Lemma 3.8, cases | `lemma_3_8_semifree`, `lemma_3_8_semifree_prescribed`, `lemma_3_8_three_stabilizers`, `lemma_3_8_three_zeros` | [`SemifreeExtension.lean`](KushkuleyBalanov/Chapter3/SemifreeExtension.lean), [`SemifreeCylinder.lean`](KushkuleyBalanov/Chapter3/SemifreeCylinder.lean), [`ChainCylinder.lean`](KushkuleyBalanov/Chapter3/ChainCylinder.lean), [`ChainZeros.lean`](KushkuleyBalanov/Chapter3/ChainZeros.lean) |
+| Lemma 3.8, ingredients | `lemma_3_8_cylinder_free_complement`, `lemma_3_8_cylinder_regions`, `lemma_3_8_cylinder_on`, `lemma_3_8_cylinder_relative`, `lemma_3_8_cylinder_regular`, `lemma_3_8_cylinder_ends` | [`CylinderPosition.lean`](KushkuleyBalanov/Chapter3/CylinderPosition.lean) |
 | Lemma 3.9 | `lemma_3_9_of_le_normalizer`, `lemma_3_9_of_finiteIndex`, `lemma_3_9_iff_multiplicativity`, `lemma_3_9_fixed_cosets` | [`Euler.lean`](KushkuleyBalanov/Chapter3/Euler.lean), [`Normalizer.lean`](KushkuleyBalanov/Chapter3/Normalizer.lean) |
 | Lemma A | `lemma_A_orthogonal` | [`SphereTube.lean`](KushkuleyBalanov/Chapter3/SphereTube.lean) |
 | Lemma B | `lemma_B_arrangement`, `lemma_B_cylinder_approx`, `lemma_B_free_complement`, `lemma_B_approx_transverse`, `lemma_B_approx_in_dim_supported`, `lemma_B_approx_in_dim`, `lemma_B_approx`, `lemma_B`, `lemma_B_dimension_single`, `lemma_B_dimension_on`, `lemma_B_dimension`, `lemma_B_dimension_of_transverse`, `lemma_B_finite`, `lemma_B_avoidance`, `lemma_B_relative`, `lemma_B_approx_dimH`, `lemma_B_sphereTube` | [`ArrangementPosition.lean`](KushkuleyBalanov/Chapter3/ArrangementPosition.lean), [`CylinderPosition.lean`](KushkuleyBalanov/Chapter3/CylinderPosition.lean), [`FreeComplement.lean`](KushkuleyBalanov/Chapter3/FreeComplement.lean), [`GeneralPosition.lean`](KushkuleyBalanov/Chapter3/GeneralPosition.lean), [`RegularDimension.lean`](KushkuleyBalanov/Chapter3/RegularDimension.lean), [`RelativePosition.lean`](KushkuleyBalanov/Chapter3/RelativePosition.lean), [`TubeDimension.lean`](KushkuleyBalanov/Chapter3/TubeDimension.lean) |
@@ -233,6 +254,17 @@ This version is confirmed by the maintainer.
 Sard's theorem and does not require an equivariant triangulation.
 This version is confirmed by the maintainer.
 
+**Lemma 3.8 (in part).** The printed lemma concerns a finite group acting smoothly on a
+manifold and gives one map with conditions (i)–(vi) on p. 63. The Lean results treat
+spheres of orthogonal representations whose points have stabilizer 1, H or G, under the
+dimension bounds `dim Eᴷ ≤ dim Vᴷ` for these subgroups. The maps have finitely many zeros,
+none at a stabilizer with strict inequality (condition (v)). For normal H and positive
+fixed dimensions they have the product form of condition (iii) near the zeros, with a
+normal map that is the same at all of them. Conditions (i), (ii), (iv) and (vi) are not
+stated. For general orbit types the induction assumes relative extensions on the
+fixed cylinders that satisfy the required local conditions.
+This version is confirmed by the maintainer.
+
 ## Beyond the numbered results
 
 For separable metrizable spaces the library proves that covering dimension, small
@@ -250,13 +282,15 @@ The guides to [Chapter 1](KushkuleyBalanov/Chapter1/README.md),
 [Chapter 3](KushkuleyBalanov/Chapter3/README.md) list the omitted results and the
 mathematical ingredients they require. Chapters 4 and 5 are outside this package's coverage.
 
-Lemma 3.8 (pp. 62–70) is not formalized. The package proves three ingredients. The first is
-the cylinder extension with finitely many regular zeros when every non-free point carries a
-prescribed nonvanishing homotopy, or the action is free. The second is the gluing of a Weyl
-map over the translates of a fixed set. The third is an induction over orbit types that
-assumes `HasFiniteTraceSteps`, the existence of fixed-set extensions with finitely many new
-zeros at every stage. Conditions (i)–(vi) of the lemma, the normal degrees and the treatment
-of spurious orbit types on pp. 64–66 are open.
+Lemma 3.8 (pp. 62–70) is formalized in part, as described above: for semifree actions and
+for three stabilizers on spheres of orthogonal representations. For other actions the package
+proves ingredients: the cylinder extension with finitely many regular zeros when every
+non-free point carries a prescribed nonvanishing homotopy, relative extensions that keep
+prescribed germs at zeros, the gluing of a Weyl map over the translates of a fixed set, and
+an induction over orbit types that assumes the fixed-set extensions at every stage
+(`HasFiniteTraceSteps`, `HasFixedCylinderSteps`). Conditions (i), (ii), (iv) and (vi), general
+smooth manifolds, incomparable stabilizers, the coefficients `α` and the treatment of spurious
+orbit types on pp. 64–66 are open.
 
 ## Building and checking
 

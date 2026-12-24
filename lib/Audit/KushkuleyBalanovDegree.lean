@@ -5,9 +5,12 @@ import TopComb.Index.EquivHopf.BundleThom
 import TopComb.Index.EquivHopf.CapNormalization
 import TopComb.Index.EquivHopf.CircleDegree
 import TopComb.Index.EquivHopf.ConeExtension
+import TopComb.Index.EquivHopf.ConeIndex
 import TopComb.Index.EquivHopf.CupOrientation
 import TopComb.Index.EquivHopf.CylinderDegree
+import TopComb.Index.EquivHopf.IndexModel
 import TopComb.Index.EquivHopf.IntBundleThom
+import TopComb.Index.EquivHopf.LineIndex
 import TopComb.Index.EquivHopf.LocalProduct
 import TopComb.Index.EquivHopf.ManifoldApprox
 import TopComb.Index.EquivHopf.ManifoldAvoid
@@ -24,6 +27,7 @@ import TopComb.Index.EquivHopf.ManifoldPerturb
 import TopComb.Index.EquivHopf.ManifoldRetraction
 import TopComb.Index.EquivHopf.ManifoldTransverse
 import TopComb.Index.EquivHopf.NormalChart
+import TopComb.Index.EquivHopf.NormalCone
 import TopComb.Index.EquivHopf.NormalSupport
 import TopComb.Index.EquivHopf.OrbitIndex
 import TopComb.Index.EquivHopf.OrbitPieces
@@ -31,10 +35,12 @@ import TopComb.Index.EquivHopf.OrderedProduct
 import TopComb.Index.EquivHopf.OrientationGlue
 import TopComb.Index.EquivHopf.ProductCap
 import TopComb.Index.EquivHopf.ProductCapSupport
+import TopComb.Index.EquivHopf.ProductIndex
 import TopComb.Index.EquivHopf.Products
 import TopComb.Index.EquivHopf.RadialAction
 import TopComb.Index.EquivHopf.Relative
 import TopComb.Index.EquivHopf.RetractCap
+import TopComb.Index.EquivHopf.ScaleIndex
 import TopComb.Index.EquivHopf.SphereJoin
 import TopComb.Index.EquivHopf.SupportedCap
 import TopComb.Index.EquivHopf.TriadCap
@@ -166,6 +172,25 @@ import TopComb.Index.EquivHopf.TubeClass
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.EquivHopf.exists_equivariant_cone_extension
 
+-- TopComb.Index.EquivHopf.ConeIndex
+
+#check TopComb.EquivHopf.sphereBoundaryOrientation
+
+#check TopComb.EquivHopf.fundamentalClass_sphereBoundaryOrientation
+/-- info: 'TopComb.EquivHopf.fundamentalClass_sphereBoundaryOrientation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.fundamentalClass_sphereBoundaryOrientation
+
+#check TopComb.EquivHopf.map_sphereClass_normalCone
+/-- info: 'TopComb.EquivHopf.map_sphereClass_normalCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.map_sphereClass_normalCone
+
+#check TopComb.EquivHopf.localIndex_normalCone
+/-- info: 'TopComb.EquivHopf.localIndex_normalCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_normalCone
+
 -- TopComb.Index.EquivHopf.CupOrientation
 
 #check TopComb.EquivHopf.CupOriented
@@ -242,6 +267,20 @@ import TopComb.Index.EquivHopf.TubeClass
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.EquivHopf.degree_prodMap_id_ioo
 
+-- TopComb.Index.EquivHopf.IndexModel
+
+#check TopComb.EquivHopf.changeOrientationModel
+
+#check TopComb.EquivHopf.changeOrientationModel_apply
+/-- info: 'TopComb.EquivHopf.changeOrientationModel_apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.changeOrientationModel_apply
+
+#check TopComb.EquivHopf.localIndex_changeOrientationModel
+/-- info: 'TopComb.EquivHopf.localIndex_changeOrientationModel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_changeOrientationModel
+
 -- TopComb.Index.EquivHopf.IntBundleThom
 
 #check TopComb.EquivHopf.intBundleThom
@@ -250,6 +289,43 @@ import TopComb.Index.EquivHopf.TubeClass
 /-- info: 'TopComb.EquivHopf.intBundleThom_restrict' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.EquivHopf.intBundleThom_restrict
+
+-- TopComb.Index.EquivHopf.LineIndex
+
+#check TopComb.EquivHopf.normalCone_eq_linearIsometry_of_nonconstant
+/-- info: 'TopComb.EquivHopf.normalCone_eq_linearIsometry_of_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.normalCone_eq_linearIsometry_of_nonconstant
+
+#check TopComb.EquivHopf.isProperMap_normalCone
+/-- info: 'TopComb.EquivHopf.isProperMap_normalCone' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.isProperMap_normalCone
+
+#check TopComb.EquivHopf.localIndex_normalCone_eq_degree
+/-- info: 'TopComb.EquivHopf.localIndex_normalCone_eq_degree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_normalCone_eq_degree
+
+#check TopComb.EquivHopf.localIndex_normalCone_of_not_surjective
+/-- info: 'TopComb.EquivHopf.localIndex_normalCone_of_not_surjective' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_normalCone_of_not_surjective
+
+#check TopComb.EquivHopf.localIndex_normalCone_eq_one_iff
+/-- info: 'TopComb.EquivHopf.localIndex_normalCone_eq_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_normalCone_eq_one_iff
+
+#check TopComb.EquivHopf.localIndex_normalCone_of_nonconstant
+/-- info: 'TopComb.EquivHopf.localIndex_normalCone_of_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_normalCone_of_nonconstant
+
+#check TopComb.EquivHopf.localIndex_normalCone_eq_zero_iff
+/-- info: 'TopComb.EquivHopf.localIndex_normalCone_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_normalCone_eq_zero_iff
 
 -- TopComb.Index.EquivHopf.LocalProduct
 
@@ -569,6 +645,35 @@ import TopComb.Index.EquivHopf.TubeClass
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.EquivHopf.normalChart_restrict_of_fibre
 
+-- TopComb.Index.EquivHopf.NormalCone
+
+#check TopComb.EquivHopf.normalCone
+
+#check TopComb.EquivHopf.normalCone_norm
+/-- info: 'TopComb.EquivHopf.normalCone_norm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.normalCone_norm
+
+#check TopComb.EquivHopf.normalCone_eq_zero_iff
+/-- info: 'TopComb.EquivHopf.normalCone_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.normalCone_eq_zero_iff
+
+#check TopComb.EquivHopf.normalCone_zero
+/-- info: 'TopComb.EquivHopf.normalCone_zero' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.normalCone_zero
+
+#check TopComb.EquivHopf.normalCone_coe
+/-- info: 'TopComb.EquivHopf.normalCone_coe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.normalCone_coe
+
+#check TopComb.EquivHopf.normalCone_smul_coe
+/-- info: 'TopComb.EquivHopf.normalCone_smul_coe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.normalCone_smul_coe
+
 -- TopComb.Index.EquivHopf.NormalSupport
 
 #check TopComb.EquivHopf.isZero_singularCohomology_inner_normalSupport
@@ -731,6 +836,50 @@ import TopComb.Index.EquivHopf.TubeClass
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.EquivHopf.productCap_restrict
 
+-- TopComb.Index.EquivHopf.ProductIndex
+
+#check TopComb.EquivHopf.pointFibreMap
+
+#check TopComb.EquivHopf.prodMap_point_fibre
+/-- info: 'TopComb.EquivHopf.prodMap_point_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.prodMap_point_fibre
+
+#check TopComb.EquivHopf.pointCup_naturality
+/-- info: 'TopComb.EquivHopf.pointCup_naturality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.pointCup_naturality
+
+#check TopComb.EquivHopf.pointCup_zsmul
+/-- info: 'TopComb.EquivHopf.pointCup_zsmul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.pointCup_zsmul
+
+#check TopComb.EquivHopf.pointFibreMap_localIndex
+/-- info: 'TopComb.EquivHopf.pointFibreMap_localIndex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.pointFibreMap_localIndex
+
+#check TopComb.EquivHopf.pointFibreMap_kronecker
+/-- info: 'TopComb.EquivHopf.pointFibreMap_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.pointFibreMap_kronecker
+
+#check TopComb.EquivHopf.pointFibreMap_dual
+/-- info: 'TopComb.EquivHopf.pointFibreMap_dual' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.pointFibreMap_dual
+
+#check TopComb.EquivHopf.localIndex_prodMap_of_singleton
+/-- info: 'TopComb.EquivHopf.localIndex_prodMap_of_singleton' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_prodMap_of_singleton
+
+#check TopComb.EquivHopf.localIndex_prodMap
+/-- info: 'TopComb.EquivHopf.localIndex_prodMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_prodMap
+
 -- TopComb.Index.EquivHopf.Products
 
 #check TopComb.EquivHopf.intCoeff
@@ -876,6 +1025,23 @@ import TopComb.Index.EquivHopf.TubeClass
 /-- info: 'TopComb.EquivHopf.project_retractCap_point' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.EquivHopf.project_retractCap_point
+
+-- TopComb.Index.EquivHopf.ScaleIndex
+
+#check TopComb.EquivHopf.localIndex_eq_of_homotopy_fibre
+/-- info: 'TopComb.EquivHopf.localIndex_eq_of_homotopy_fibre' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_eq_of_homotopy_fibre
+
+#check TopComb.EquivHopf.localIndex_eq_of_eventually_pos_smul
+/-- info: 'TopComb.EquivHopf.localIndex_eq_of_eventually_pos_smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_eq_of_eventually_pos_smul
+
+#check TopComb.EquivHopf.localIndex_smul_of_pos
+/-- info: 'TopComb.EquivHopf.localIndex_smul_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.EquivHopf.localIndex_smul_of_pos
 
 -- TopComb.Index.EquivHopf.SphereJoin
 

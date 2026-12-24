@@ -17,7 +17,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find ColorfulBU -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Replaying the supporting library modules through Lean's kernel"
 for module in TopComb.BorsukUlamSurjective TopComb.Combinatorics.SignedMatching \
@@ -25,6 +25,6 @@ for module in TopComb.BorsukUlamSurjective TopComb.Combinatorics.SignedMatching 
     TopComb.Simplicial.FineSubdivision TopComb.Covering.JoinSphereHomeomorph \
     TopComb.Simplicial.SphereFaces PaperLib.Analysis.BrouwerDegree.Borsuk \
     TopComb.Index.BorsukDegree; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 echo "Paper verification passed."

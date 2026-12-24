@@ -8,7 +8,8 @@ Source: doi:10.1112/jlms/49.1.25 — https://doi.org/10.1112/jlms/49.1.25
 Formalized in this collection; the authors of the paper were not involved.
 
 Connectivity, homology and related combinatorial properties of complexes of rook placements and
-matchings. Theorem 1.1, connectivity of a rectangular chessboard complex.
+matchings. Theorem 1.1, connectivity of a rectangular chessboard complex, and Theorem 4.1,
+connectivity of the matching complexes of complete uniform hypergraphs.
 
 Formalization: TopComb library and catalogue.
 
@@ -25,6 +26,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Theorem 1.1 | `TopComb.Chessboard.isConnBelow_poly_rookPre` | proved | The polyhedron of rook placements on R×C has IsConnBelow(μ−1), i.e. (μ−2)-connected, where μ=min(\|R\|,\|C\|,⌊(\|R\|+\|C\|+1)/3⌋). |
 | Theorem 1.1 (catalogue form) | `TopBounds.Chessboard.connGE_general` | proved | Same classical rectangular bound in the catalogue's signed-integer connectivity convention. |
 | Theorem 1.1 (full board, integer bound) | `TopComb.connGE_sigmaCx_zero` | proved | For all N and r, the realization of Δ_{N+1,r} (sigmaCx r N 0) is (μ−2)-connected in the integer convention ConnGE, μ = min(N+1, r, ⌊(N+r+2)/3⌋); for μ = 0 the statement is empty. The catalogue form TopBounds.Chessboard.connGE_general restates it. |
+| Theorem 4.1 | `TopComb.MatchingConnectivity.connGE_completeUniform` | proved | For 1 ≤ k ≤ n the complex of the nonempty families of pairwise disjoint k-subsets of an n-element set is (⌊(n+2k−3)/(2k−1)⌋−2)-connected. For k = 2 this is the bound ⌊(n+1)/3⌋−2 for the matching complex of the complete graph. |
 
 ## Proof locations and audits
 
@@ -33,6 +35,7 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.Chessboard.isConnBelow_poly_rookPre` | [Lean file](../../lib/TopComb/Combinatorics/Chessboard/Connectivity.lean) | [Audit](../../lib/Audit/Connectivity.lean) |
 | `TopBounds.Chessboard.connGE_general` | [Lean file](../../catalogue/TopBounds/Chessboard.lean) | [Audit](../../catalogue/Audit.lean) |
 | `TopComb.connGE_sigmaCx_zero` | [Lean file](../../lib/TopComb/Combinatorics/Chessboard/Connectivity.lean) | [Audit](../../lib/Audit/Connectivity.lean) |
+| `TopComb.MatchingConnectivity.connGE_completeUniform` | [Lean file](../../lib/TopComb/Combinatorics/MatchingConnectivity.lean) | [Audit](../../lib/Audit/MatchingConnectivity.lean) |
 
 ## Differences from the paper
 
@@ -47,8 +50,8 @@ complex containing it; IsConnBelow (μ−1) (nonempty with trivial homotopy grou
 
 ## Not formalized
 
-- Matching complexes; higher-dimensional chessboards (Theorem 3.1); the paper's homology,
-  Cohen–Macaulay and depth consequences beyond the connectivity theorem are not mapped.
+- Higher-dimensional chessboards (Theorem 3.1); the paper's homology, Cohen–Macaulay and depth
+  consequences beyond the connectivity theorem are not mapped.
 
 ## Sources consulted
 

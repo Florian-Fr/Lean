@@ -386,6 +386,14 @@ info: 'FanCovering.cd_eq_colorabilityDefect' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms FanCovering.cd_eq_colorabilityDefect
 
+#check FanCovering.zigzag
+/--
+info: 'FanCovering.zigzag' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms FanCovering.zigzag
+
 #check FanCovering.theorem_4_2
 /--
 info: 'FanCovering.theorem_4_2' depends on axioms:

@@ -687,51 +687,27 @@ end SecondMoment
 
 /-! ### Copies with high probability -/
 
-/-- **Induced copies without bad vertices.** Let `H` be a graph on `Fin m`, `m ≥ 1`, with
-`a · eIn H U ≤ b |U|` for every set `U` of vertices, let `α > 0` with `α b < a`, and let `X₁`, `X₂`
-be sets of vertices of `H` with `α |Xᵢ| > 1`. With high probability `G(n, n^{-α})` contains an
-induced copy of `H` such that no vertex outside it is adjacent to all of `X₁` or to all of `X₂`. -/
-theorem whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} (ha : 0 < a)
-    (hbal : ∀ U, a * eIn H U ≤ b * #U) {α : ℝ} (hα0 : 0 < α) (hαb : α * b < a) (hm : 1 ≤ m)
-    (X₁ X₂ : Finset (Fin m)) (h₁ : 1 < α * #X₁) (h₂ : 1 < α * #X₂) :
-    WHP (pw α) fun n G => ∃ e : Fin m ↪o Fin n, Induced H G e.toEmbedding ∧
-      ∀ u, u ∉ Set.range e → (¬ ∀ i ∈ X₁, G.Adj u (e i)) ∧ ¬ ∀ i ∈ X₂, G.Adj u (e i) := by
-  set E := #H.edgeFinset with hEdef
+/-- A finite bound on the failure probability. The exponent may depend on `n`.
+The two inverse powers come from the variance bound and the last term from the
+expected number of vertices adjacent to a whole distinguished set. -/
+theorem real_no_induced_free_le {m n : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ}
+    (ha : 0 < a) (hbal : ∀ U, a * eIn H U ≤ b * #U) {α : ℝ} (hα0 : 0 ≤ α)
+    (hρ : α * b / a ≤ 1) (X₁ X₂ : Finset (Fin m)) (hn2 : 2 * m ≤ n) (hn1 : 1 ≤ n)
+    (hq : (1 / 2 : ℝ) ≤ (1 - (pw α n : ℝ)) ^ #(pairsIn (univ : Finset (Fin m)) \ H.edgeFinset)) :
+    (G(Fin n, pw α n)).real {G | ¬ ∃ e : Fin m ↪o Fin n, Induced H G e.toEmbedding ∧
+        ∀ u, u ∉ Set.range e → (¬ ∀ i ∈ X₁, G.Adj u (e i)) ∧ ¬ ∀ i ∈ X₂, G.Adj u (e i)} ≤
+      8 / (1 / (2 ^ m * m.factorial)) * (n : ℝ) ^ (-((m : ℝ) - α * #H.edgeFinset)) +
+      16 * ((m + 1) * 2 ^ m) / (1 / (2 ^ m * m.factorial)) *
+        (n : ℝ) ^ (-(2 * (1 - α * b / a))) +
+      2 * ((n : ℝ) * (pw α n : ℝ) ^ #X₁ + (n : ℝ) * (pw α n : ℝ) ^ #X₂) := by
+  set E := #H.edgeFinset
   set Nn := #(pairsIn (univ : Finset (Fin m)) \ H.edgeFinset)
-  have ha' : (0 : ℝ) < a := by exact_mod_cast ha
-  have hρ : α * b / a < 1 := by rw [div_lt_one ha']; exact hαb
   set β := 1 - α * b / a with hβdef
-  have hβ : 0 < β := by simp only [β]; linarith
-  have hEm : (a : ℝ) * E ≤ b * m := by
-    have := hbal univ
-    rw [eIn_univ, card_univ, Fintype.card_fin] at this
-    exact_mod_cast this
   set γ := (m : ℝ) - α * E with hγdef
-  have hγ : 0 < γ := by
-    have h1 : α * E ≤ α * b / a * m := by
-      rw [div_mul_eq_mul_div, le_div_iff₀ ha']
-      nlinarith [mul_le_mul_of_nonneg_left hEm hα0.le]
-    have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
-    simp only [γ]; nlinarith
-  set k₁ := α * #X₁ - 1 with hk₁def
-  set k₂ := α * #X₂ - 1 with hk₂def
-  have hk₁ : 0 < k₁ := by simp only [k₁]; linarith
-  have hk₂ : 0 < k₂ := by simp only [k₂]; linarith
   set c : ℝ := 1 / (2 ^ m * m.factorial) with hcdef
   have hc : 0 < c := by positivity
   set K : ℝ := (m + 1) * 2 ^ m with hKdef
   have hK : 0 < K := by positivity
-  clear_value c K β γ k₁ k₂
-  rw [whp_iff_tendsto_zero]
-  have hlim : Tendsto (fun n : ℕ => 8 / c * (n : ℝ) ^ (-γ) + 16 * K / c * (n : ℝ) ^ (-(2 * β)) +
-      2 * ((n : ℝ) ^ (-k₁) + (n : ℝ) ^ (-k₂))) atTop (nhds 0) := by
-    simpa using (((tendsto_natCast_rpow_neg hγ).const_mul (8 / c)).add
-      ((tendsto_natCast_rpow_neg (by positivity : 0 < 2 * β)).const_mul (16 * K / c))).add
-      (((tendsto_natCast_rpow_neg hk₁).add (tendsto_natCast_rpow_neg hk₂)).const_mul 2)
-  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
-    (Eventually.of_forall fun _ => measureReal_nonneg) ?_
-  filter_upwards [eventually_ge_atTop (2 * m), eventually_ge_atTop 1,
-    eventually_one_sub_pw_pow_ge hα0 Nn] with n hn2 hn1 hq
   set μ := G(Fin n, pw α n)
   set p := pw α n
   have hn1' : (1 : ℝ) ≤ n := by exact_mod_cast hn1
@@ -741,7 +717,7 @@ theorem whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} 
   have hQ : 0 < Q := Real.rpow_pos_of_pos hn0 _
   set q : ℝ := (p : ℝ) ^ E * (1 - p) ^ Nn with hqdef
   have hq2 : Q / 2 ≤ q := by
-    rw [hqdef, pw_pow hα0.le hn1 E]
+    rw [hqdef, pw_pow hα0 hn1 E]
     calc Q / 2 = Q * (1 / 2) := by ring
       _ ≤ Q * (1 - (p : ℝ)) ^ Nn := mul_le_mul_of_nonneg_left hq hQ.le
   have hN0 : c * (n : ℝ) ^ m ≤ N0 := by
@@ -769,8 +745,8 @@ theorem whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} 
   have hEYpos : 0 < EY := lt_of_lt_of_le (by positivity) hEYlow
   -- the second moment
   have hVar : Var[copyCount H; μ] ≤ EY + N0 * (K * (n : ℝ) ^ ((m : ℝ) - α * (2 * E) - 2 * β)) :=
-    (variance_copyCount_le H ha hbal hα0.le hn1).trans
-      (add_le_add le_rfl ((sum_overlap_copy_le H hρ.le hn1).trans_eq (by rw [hKdef, hβdef])))
+    (variance_copyCount_le H ha hbal hα0 hn1).trans
+      (add_le_add le_rfl ((sum_overlap_copy_le H hρ hn1).trans_eq (by rw [hKdef, hβdef])))
   -- the bad pairs
   have hBad := integral_badCount_le (V := Fin n) H p X₁ X₂
   rw [Fintype.card_fin] at hBad
@@ -832,11 +808,6 @@ theorem whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} 
             mul_one]
       _ ≤ (16 * K / c * R * N0) * (N0 * q ^ 2) := by gcongr
       _ = 16 * K / c * R * (N0 * q) ^ 2 := by ring
-  have hiii : ∀ k : ℕ, (n : ℝ) * (p : ℝ) ^ k = (n : ℝ) ^ (-(α * k - 1)) := by
-    intro k
-    rw [pw_pow hα0.le hn1, show (n : ℝ) * (n : ℝ) ^ (-(k * α)) = (n : ℝ) ^ (1 + -(k * α)) by
-      rw [Real.rpow_add hn0, Real.rpow_one]]
-    congr 1; ring
   calc μ.real {G | ¬ ∃ e : Fin m ↪o Fin n, Induced H G e.toEmbedding ∧
         ∀ u, u ∉ Set.range e → (¬ ∀ i ∈ X₁, G.Adj u (e i)) ∧ ¬ ∀ i ∈ X₂, G.Adj u (e i)}
       ≤ μ.real ({G | EY / 2 ≤ |copyCount H G - μ[copyCount H]|} ∪
@@ -851,8 +822,60 @@ theorem whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} 
           2 * ((n : ℝ) * (p : ℝ) ^ #X₁ + (n : ℝ) * (p : ℝ) ^ #X₂) := by
           field_simp; ring
     _ ≤ 8 / c * (n : ℝ) ^ (-γ) + 16 * K / c * (n : ℝ) ^ (-(2 * β)) +
-          2 * ((n : ℝ) ^ (-k₁) + (n : ℝ) ^ (-k₂)) := by
-          rw [hiii, hiii, hk₁def, hk₂def]
-          exact add_le_add (add_le_add hi hii) le_rfl
+          2 * ((n : ℝ) * (p : ℝ) ^ #X₁ + (n : ℝ) * (p : ℝ) ^ #X₂) :=
+          add_le_add (add_le_add hi hii) le_rfl
+
+/-- **Induced copies without bad vertices.** Let `H` be a graph on `Fin m`, `m ≥ 1`, with
+`a · eIn H U ≤ b |U|` for every set `U` of vertices, let `α > 0` with `α b < a`, and let `X₁`, `X₂`
+be sets of vertices of `H` with `α |Xᵢ| > 1`. With high probability `G(n, n^{-α})` contains an
+induced copy of `H` such that no vertex outside it is adjacent to all of `X₁` or to all of `X₂`. -/
+theorem whp_exists_induced_free {m : ℕ} (H : SimpleGraph (Fin m)) {a b : ℕ} (ha : 0 < a)
+    (hbal : ∀ U, a * eIn H U ≤ b * #U) {α : ℝ} (hα0 : 0 < α) (hαb : α * b < a) (hm : 1 ≤ m)
+    (X₁ X₂ : Finset (Fin m)) (h₁ : 1 < α * #X₁) (h₂ : 1 < α * #X₂) :
+    WHP (pw α) fun n G => ∃ e : Fin m ↪o Fin n, Induced H G e.toEmbedding ∧
+      ∀ u, u ∉ Set.range e → (¬ ∀ i ∈ X₁, G.Adj u (e i)) ∧ ¬ ∀ i ∈ X₂, G.Adj u (e i) := by
+  set E := #H.edgeFinset with hEdef
+  set Nn := #(pairsIn (univ : Finset (Fin m)) \ H.edgeFinset)
+  have ha' : (0 : ℝ) < a := by exact_mod_cast ha
+  have hρ : α * b / a < 1 := by rw [div_lt_one ha']; exact hαb
+  set β := 1 - α * b / a with hβdef
+  have hβ : 0 < β := by simp only [β]; linarith
+  have hEm : (a : ℝ) * E ≤ b * m := by
+    have := hbal univ
+    rw [eIn_univ, card_univ, Fintype.card_fin] at this
+    exact_mod_cast this
+  set γ := (m : ℝ) - α * E with hγdef
+  have hγ : 0 < γ := by
+    have h1 : α * E ≤ α * b / a * m := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ ha']
+      nlinarith [mul_le_mul_of_nonneg_left hEm hα0.le]
+    have hm' : (1 : ℝ) ≤ m := by exact_mod_cast hm
+    simp only [γ]; nlinarith
+  set k₁ := α * #X₁ - 1 with hk₁def
+  set k₂ := α * #X₂ - 1 with hk₂def
+  have hk₁ : 0 < k₁ := by simp only [k₁]; linarith
+  have hk₂ : 0 < k₂ := by simp only [k₂]; linarith
+  set c : ℝ := 1 / (2 ^ m * m.factorial) with hcdef
+  have hc : 0 < c := by positivity
+  set K : ℝ := (m + 1) * 2 ^ m with hKdef
+  clear_value c K β γ k₁ k₂
+  rw [whp_iff_tendsto_zero]
+  have hlim : Tendsto (fun n : ℕ => 8 / c * (n : ℝ) ^ (-γ) + 16 * K / c * (n : ℝ) ^ (-(2 * β)) +
+      2 * ((n : ℝ) ^ (-k₁) + (n : ℝ) ^ (-k₂))) atTop (nhds 0) := by
+    simpa using (((tendsto_natCast_rpow_neg hγ).const_mul (8 / c)).add
+      ((tendsto_natCast_rpow_neg (by positivity : 0 < 2 * β)).const_mul (16 * K / c))).add
+      (((tendsto_natCast_rpow_neg hk₁).add (tendsto_natCast_rpow_neg hk₂)).const_mul 2)
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hlim
+    (Eventually.of_forall fun _ => measureReal_nonneg) ?_
+  filter_upwards [eventually_ge_atTop (2 * m), eventually_ge_atTop 1,
+    eventually_one_sub_pw_pow_ge hα0 Nn] with n hn2 hn1 hq
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast hn1
+  have hiii : ∀ k : ℕ, (n : ℝ) * (pw α n : ℝ) ^ k = (n : ℝ) ^ (-(α * k - 1)) := by
+    intro k
+    rw [pw_pow hα0.le hn1, show (n : ℝ) * (n : ℝ) ^ (-(k * α)) = (n : ℝ) ^ (1 + -(k * α)) by
+      rw [Real.rpow_add hn0, Real.rpow_one]]
+    congr 1; ring
+  refine (real_no_induced_free_le H ha hbal hα0.le hρ.le X₁ X₂ hn2 hn1 hq).trans_eq ?_
+  rw [hiii, hiii, hk₁def, hk₂def, hcdef, hKdef, hγdef, hβdef, hEdef]
 
 end TopComb.RandomGraph

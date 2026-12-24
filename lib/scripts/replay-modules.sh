@@ -13,8 +13,8 @@ prefixes=$(awk '{ m[$0] = 1; p[NR] = $0 }
 if [[ -n "$prefixes" ]]; then
   echo "Modules replayed with --fresh (a module of the same name prefix exists): $(wc -l <<<"$prefixes")"
   grep -vxF -f <(printf '%s\n' "$prefixes") <<<"$modules" |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
-  xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v --fresh <<<"$prefixes"
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
+  xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v --fresh <<<"$prefixes"
 else
-  xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v <<<"$modules"
+  xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v <<<"$modules"
 fi

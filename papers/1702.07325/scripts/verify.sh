@@ -13,16 +13,16 @@ lake env lean -DwarningAsError=true Audit.lean
   lake env lean -DwarningAsError=true Audit/FairDivision.lean
 )
 while IFS= read -r module; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done < <(find SecretPreferences -name '*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort)
 while IFS= read -r module; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done < <(find ../../lib/TopComb/FairDivision -name '*.lean' | sed -e 's|^../../lib/||' -e 's/\.lean$//' -e 's|/|.|g' | sort)
-lake env leanchecker -v TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
-lake env leanchecker -v TauCeti.Analysis.Convex.SimplicialComplex.Interpolation
-lake env leanchecker -v TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
+lake env "${LEANCHECKER:-leanchecker}" -v TauCeti.AlgebraicTopology.Singular.BrouwerFixedPoint
+lake env "${LEANCHECKER:-leanchecker}" -v TauCeti.Analysis.Convex.SimplicialComplex.Interpolation
+lake env "${LEANCHECKER:-leanchecker}" -v TauCeti.Analysis.Convex.SimplicialComplex.Subdivision
 while IFS= read -r module; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done < <(printf 'PaperLib.AlgebraicTopology.SimplicialComplex.%s\n' \
   Pseudomanifold Sperner KuhnTriangulation.Grid KuhnTriangulation.Pseudomanifold \
   KuhnTriangulation.Boundary SimplexTriangulation.Basic SimplexTriangulation.General)

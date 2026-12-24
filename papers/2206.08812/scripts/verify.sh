@@ -23,6 +23,6 @@ lake env bash -eu -c '
   {
     find VietorisThickening -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort
     printf "%s\n" TopComb.Nerve.HomotopyNerveMap TopComb.Nerve.LevelN TopComb.Nerve.LevelNSharp
-  } | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  } | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

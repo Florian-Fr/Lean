@@ -63,5 +63,5 @@ echo "Replaying the paper and shared modules through Lean's kernel"
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort
 } |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
-    sh -c 'DISCONTINUITY_REPLAY_MODULE="$1" lean KernelReplay.lean' _
+    sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; DISCONTINUITY_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "arXiv:2511.07636 verification passed."

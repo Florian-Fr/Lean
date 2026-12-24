@@ -15,8 +15,9 @@ We prove IV (10.19) for all compact Lie groups by applying the slice theorem to
 conjugation near each element. For IV (10.20) and
 (10.21) the group is finite. The K-theory result is in degree zero on discrete
 G-sets, with vector bundles as functors from the action groupoid to finite-dimensional
-complex vector spaces. It also holds algebraically for any R(G)-module. The general
-topological K-theory statement for compact G-spaces remains open.
+complex vector spaces. It also holds algebraically for any R(G)-module. The
+statements for compact G-spaces are in `Section10Continuous` (finite groups) and `Section10KTheoryLie`
+(compact Lie groups).
 -/
 
 @[expose] public section

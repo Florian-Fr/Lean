@@ -1,0 +1,293 @@
+module
+
+public import TopComb.EquivariantHomotopy.LocalizationFamilies.LocalizationTriangle
+
+/-!
+# The localization and homology with families for pairs
+
+Let `h` be a stable equivariant homology theory on pointed `G`-spaces. The homology of a pair
+`(X, A)` is the group `h_a(C(f))` of the mapping cone of `f : A⁺ → X⁺`; more generally one can take
+an arbitrary pointed `G`-map `f : A → X`. The boundary map `h_{a+1}(X, A) → h_a(A)` is given by the
+map `C(f) → S¹ ∧ A` and the suspension isomorphism
+(`TopComb.StableHomologyTheory.pairBoundary`).
+
+The groups `(S⁻¹h_*(X, A))_a` and `h_a[𝔉_∞, 𝔉_S](X, A)` have long exact sequences of the same kind
+(`TopComb.StableHomologyTheory.exact_localized_pairBoundary`,
+`TopComb.StableHomologyTheory.exact_familyPairBoundary` and the accompanying statements), and the
+isomorphisms `(S⁻¹h_*(X, A))_a ≅ h_a[𝔉_∞, 𝔉_S](X, A)` form an isomorphism of these sequences: they
+are natural and commute with the boundary maps
+(`TopComb.StableHomologyTheory.localizationFamilyEquiv_pairBoundary`). In this sense they are a
+natural isomorphism of equivariant homology theories (T. tom Dieck, *Transformation Groups*, de
+Gruyter, 1987, III.(3.11), p. 194).
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open Set Topology CategoryTheory unitInterval TauCeti
+
+universe u v w
+
+namespace TopComb
+
+open PointedGSpace
+
+namespace StableHomologyTheory
+
+/-! ### Exactness of the localization -/
+
+section Exact
+
+variable {G : Type v} [Group G] [Finite G] {C : ObjectProperty (PointedGSpace.{u} G)}
+  {A : Type*} [AddCommGroup A] [DecidableEq A] {T : StableHomologyTheory.{u, v, w} C A}
+  (hC : IsSuspensionStable C) (S : AddSubmonoid (ComplexRepClass G))
+
+/-- **The localization is exact**: if `h_a(X) → h_a(Y) → h_a(Z)` is exact for all `a`, then
+`(S⁻¹h_*(X))_a → (S⁻¹h_*(Y))_a → (S⁻¹h_*(Z))_a` is exact. -/
+theorem exact_localizedPieceMap {X Y Z : C.FullSubcategory} (f : X ⟶ Y) (g : Y ⟶ Z)
+    (hfg : ∀ a, Function.Exact ((T.h a).map f) ((T.h a).map g)) (a : A) :
+    Function.Exact (T.localizedPieceMap hC S f a) (T.localizedPieceMap hC S g a) := by
+  rintro ⟨-, s, x, rfl⟩
+  constructor
+  · intro hz
+    have h1 : (T.eulerAction hC Z).frac (T.push g (.of _ _ x)) s = 0 :=
+      (T.localizedPush_frac hC S g _ s).symm.trans (congrArg Subtype.val hz)
+    obtain ⟨u, hu⟩ := (GradedMonoidAction.frac_eq_zero_iff _).1 h1
+    obtain ⟨x', hx'⟩ := (T.eulerAction hC Y).exists_op_of (u : ComplexRepClass G) rfl x
+    have h2 : (T.h _).map g x' = 0 := by
+      refine DirectSum.of_injective (β := fun a ↦ (T.h a).obj Z) _ ?_
+      rw [map_zero, ← T.push_of, ← hx', T.push_op, hu]
+    obtain ⟨y, hy⟩ := (hfg _ x').1 h2
+    refine ⟨⟨(T.eulerAction hC X).frac (.of _ _ y) (s + u),
+      (T.eulerAction hC X).frac_of_mem_piece _ ?_ y⟩, Subtype.ext ?_⟩
+    · rw [AddSubmonoid.coe_add, map_add, add_assoc]
+      rfl
+    · refine (T.localizedPush_frac hC S f _ _).trans ?_
+      rw [T.push_of, hy, ← hx']
+      exact (T.eulerAction hC Y).frac_op _ s (s + u) rfl
+  · rintro ⟨⟨-, t, y, rfl⟩, hz⟩
+    rw [← hz, ← localizedPieceMap_comp]
+    refine Subtype.ext ((T.localizedPush_frac hC S _ _ _).trans ?_)
+    rw [T.push_of, T.map_comp_apply]
+    exact (congrArg (fun z ↦ (T.eulerAction hC Z).frac (.of _ _ z) t)
+      ((hfg _ _).2 ⟨y, rfl⟩)).trans (by rw [map_zero, GradedMonoidAction.frac_zero]; rfl)
+
+/-- The suspension isomorphism `σ : (S⁻¹h_*(X))_a ≅ (S⁻¹h_*(S¹ ∧ X))_{a+1}`. -/
+def localizedLineEquiv (hL : ∀ X, C X → C ((suspension (TrivialRep G 1)).obj X))
+    (X : C.FullSubcategory) (a : A) :
+    T.localizedPiece hC S X a ≃+ T.localizedPiece hC S ⟨_, hL _ X.property⟩ (a + T.ι 1) :=
+  AddEquiv.ofBijective
+    (((T.localizedLineSusp hC S hL X).toAddMonoidHom.comp
+      (T.localizedPiece hC S X a).subtype).codRestrict _ fun z ↦
+        localizedLineSusp_mem hC hL X a z.2) (by
+    constructor
+    · intro z z' h
+      exact Subtype.ext ((localizedLineSusp_bijective hC hL X).1 (congrArg Subtype.val h))
+    · rintro ⟨-, s, x, rfl⟩
+      obtain ⟨b, hb⟩ : ∃ b, b = a + (T.eulerAction hC X).deg (s : ComplexRepClass G) := ⟨_, rfl⟩
+      have h1 : ∀ (d : A) (_ : d = b + T.ι 1) (x : (T.h d).obj ⟨_, hL _ X.property⟩),
+          ∃ y : (T.h b).obj X, T.lineSusp hL X (.of _ b y) =
+            .of (fun a ↦ (T.h a).obj (⟨_, hL _ X.property⟩ : C.FullSubcategory)) d x := by
+        rintro d rfl x
+        have := T.isIso_σ b X (hL _ X.property)
+        obtain ⟨y, hy⟩ := (ConcreteCategory.bijective_of_isIso (T.σ b X (hL _ X.property))).2 x
+        exact ⟨y, (T.lineSusp_of hL X b y).trans (congrArg _ hy)⟩
+      obtain ⟨y, hy⟩ := h1 _ (by rw [hb, add_right_comm]; rfl) x
+      refine ⟨⟨_, (T.eulerAction hC X).frac_of_mem_piece s hb y⟩, Subtype.ext ?_⟩
+      exact (T.localizedLineSusp_frac hC S hL X _ s).trans (congrArg (fun z ↦
+        (T.eulerAction hC (⟨_, hL _ X.property⟩ : C.FullSubcategory)).frac z s) hy))
+
+theorem coe_localizedLineEquiv (hL : ∀ X, C X → C ((suspension (TrivialRep G 1)).obj X))
+    (X : C.FullSubcategory) (a : A) (z : T.localizedPiece hC S X a) :
+    (localizedLineEquiv hC S hL X a z : T.Localized hC S ⟨_, hL _ X.property⟩) =
+      T.localizedLineSusp hC S hL X z := rfl
+
+end Exact
+
+/-! ### The boundary maps -/
+
+variable {G : Type u} [Group G] [Finite G] [TopologicalSpace G] [DiscreteTopology G]
+  {C : ObjectProperty (PointedGSpace.{u} G)} {A : Type*} [AddCommGroup A] [DecidableEq A]
+  {T : StableHomologyTheory.{u, u, w} C A} (hC : IsFamilyStable C)
+  {S : AddSubmonoid (ComplexRepClass G)} {E : GTopPair G}
+  (hcof : IsGCofibration G (E.sub : Set E.carrier)) (hE : IsFamilyPair univ (eulerFamily S) E)
+  (hT : T.IsAdditive) (e : E.carrier) (he : ∀ g : G, g • e = e)
+  {X Y : C.FullSubcategory} (f : X ⟶ Y) (a : A)
+
+omit [DiscreteTopology G] [DecidableEq A] in
+variable (T) in
+/-- **The boundary map `h_{a+1}(C(f)) → h_a(X)`** of a pointed `G`-map `f : X → Y`. -/
+def pairBoundary : (T.h (a + T.ι 1)).obj (hC.coneObj f) →+ (T.h a).obj X :=
+  (T.lineEquiv hC.line X a).symm.toAddMonoidHom.comp ((T.h _).map (coneToLineHom hC f)).hom
+
+variable (T S) in
+/-- **The boundary map `(S⁻¹h_*(C(f)))_{a+1} → (S⁻¹h_*(X))_a`.** -/
+def localizedPairBoundary : T.localizedPiece hC.suspension S (hC.coneObj f) (a + T.ι 1) →+
+    T.localizedPiece hC.suspension S X a :=
+  (localizedLineEquiv hC.suspension S hC.line X a).symm.toAddMonoidHom.comp
+    (T.localizedPieceMap hC.suspension S (coneToLineHom hC f) (a + T.ι 1))
+
+include hE hT e he in
+/-- The exchange `S¹ ∧ E ∧ X → E ∧ S¹ ∧ X` induces isomorphisms. -/
+theorem bijective_smashLineTwistHom (X : C.FullSubcategory) (a : A) :
+    Function.Bijective ((T.h (a + T.ι 1)).map (smashLineTwistHom hC hcof X)) := by
+  let θ := localizationFamilyEquiv hC hcof hE hT e he X a
+  let θ' := localizationFamilyEquiv hC hcof hE hT e he (hC.lineObj X) (a + T.ι 1)
+  let L := localizedLineEquiv (T := T) hC.suspension S hC.line X a
+  let σ' := T.lineEquiv hC.line (hC.smashObj E hcof X) a
+  have h1 : (T.h (a + T.ι 1)).map (smashLineTwistHom hC hcof X) ∘ (θ.trans σ') = L.trans θ' :=
+    funext fun z ↦ (localizationFamilyEquiv_lineSusp hC hcof hE hT e he X a z).symm
+  refine (Function.Bijective.of_comp_iff _ (θ.trans σ').bijective).1 ?_
+  rw [h1]
+  exact (L.trans θ').bijective
+
+/-- The suspension isomorphism `h_a[𝔉_∞, 𝔉_S](X) ≅ h_{a+1}[𝔉_∞, 𝔉_S](S¹ ∧ X)`. -/
+def familyLineEquiv (X : C.FullSubcategory) (a : A) :
+    (T.h a).obj (hC.smashObj E hcof X) ≃+
+      (T.h (a + T.ι 1)).obj (hC.smashObj E hcof (hC.lineObj X)) :=
+  (T.lineEquiv hC.line (hC.smashObj E hcof X) a).trans (AddEquiv.ofBijective
+    ((T.h (a + T.ι 1)).map (smashLineTwistHom hC hcof X)).hom
+      (bijective_smashLineTwistHom hC hcof hE hT e he X a))
+
+/-- **The boundary map `h_{a+1}[𝔉_∞, 𝔉_S](C(f)) → h_a[𝔉_∞, 𝔉_S](X)`.** -/
+def familyPairBoundary : (T.h (a + T.ι 1)).obj (hC.smashObj E hcof (hC.coneObj f)) →+
+    (T.h a).obj (hC.smashObj E hcof X) :=
+  (familyLineEquiv hC hcof hE hT e he X a).symm.toAddMonoidHom.comp
+    ((T.h _).map (smashHom hC hcof (coneToLineHom hC f))).hom
+
+/-- **The isomorphisms `(S⁻¹h_*(X, A))_a ≅ h_a[𝔉_∞, 𝔉_S](X, A)` commute with the boundary maps** (T.
+tom Dieck, *Transformation Groups*, III.(3.11), p. 194). -/
+theorem localizationFamilyEquiv_pairBoundary
+    (z : T.localizedPiece hC.suspension S (hC.coneObj f) (a + T.ι 1)) :
+    localizationFamilyEquiv hC hcof hE hT e he X a (T.localizedPairBoundary hC S f a z) =
+      familyPairBoundary hC hcof hE hT e he f a
+        (localizationFamilyEquiv hC hcof hE hT e he (hC.coneObj f) (a + T.ι 1) z) := by
+  let L := localizedLineEquiv (T := T) hC.suspension S hC.line X a
+  have h1 : L (T.localizedPairBoundary hC S f a z) =
+      T.localizedPieceMap hC.suspension S (coneToLineHom hC f) (a + T.ι 1) z :=
+    L.apply_symm_apply _
+  refine (familyLineEquiv hC hcof hE hT e he X a).injective ?_
+  refine Eq.trans ?_ ((familyLineEquiv hC hcof hE hT e he X a).apply_symm_apply _).symm
+  refine (localizationFamilyEquiv_lineSusp hC hcof hE hT e he X a _).symm.trans ?_
+  refine Eq.trans ?_ (localizationFamilyEquiv_naturality hC hcof hE hT e he
+    (coneToLineHom hC f) (a + T.ι 1) z)
+  exact congrArg (localizationFamilyEquiv hC hcof hE hT e he (hC.lineObj X) (a + T.ι 1)) h1
+
+omit [DiscreteTopology G] in
+variable (T S) in
+/-- The canonical maps `h_*(X) → S⁻¹h_*(X)` commute with the boundary maps. -/
+theorem localizedPairBoundary_toLocalizedPiece (x : (T.h (a + T.ι 1)).obj (hC.coneObj f)) :
+    T.localizedPairBoundary hC S f a (T.toLocalizedPiece hC.suspension S _ _ x) =
+      T.toLocalizedPiece hC.suspension S X a (T.pairBoundary hC f a x) := by
+  let L := localizedLineEquiv (T := T) hC.suspension S hC.line X a
+  refine L.injective ((L.apply_symm_apply _).trans ?_)
+  rw [localizedPieceMap_toLocalizedPiece]
+  refine Subtype.ext (Eq.symm ?_)
+  refine (T.localizedLineSusp_frac hC.suspension S hC.line X _ 0).trans ?_
+  rw [T.lineSusp_of]
+  exact congrArg (fun y ↦ (T.eulerAction hC.suspension (hC.lineObj X)).frac (.of _ _ y) 0)
+    ((T.lineEquiv hC.line X a).apply_symm_apply _)
+
+/-! ### The long exact sequences -/
+
+omit [DiscreteTopology G] in
+variable (T S) in
+/-- Exactness of `(S⁻¹h_*(X))_a → (S⁻¹h_*(Y))_a → (S⁻¹h_*(C(f)))_a`. -/
+theorem exact_localized_coneIncl :
+    Function.Exact (T.localizedPieceMap hC.suspension S f a)
+      (T.localizedPieceMap hC.suspension S (coneInclHom hC f) a) :=
+  exact_localizedPieceMap hC.suspension S _ _ (fun a ↦ T.exact_map_coneIncl hC a f) a
+
+omit [DiscreteTopology G] in
+variable (T S) in
+/-- Exactness of `(S⁻¹h_*(Y))_{a+1} → (S⁻¹h_*(C(f)))_{a+1} → (S⁻¹h_*(X))_a`. -/
+theorem exact_localized_pairBoundary :
+    Function.Exact (T.localizedPieceMap hC.suspension S (coneInclHom hC f) (a + T.ι 1))
+      (T.localizedPairBoundary hC S f a) := fun z ↦
+  Iff.trans (EmbeddingLike.map_eq_zero_iff
+    (f := (localizedLineEquiv (T := T) hC.suspension S hC.line X a).symm))
+    (exact_localizedPieceMap hC.suspension S _ _ (fun a ↦ T.exact_coneIncl_collapse hC a f)
+      (a + T.ι 1) z)
+
+omit [DiscreteTopology G] in
+variable (T S) in
+/-- Exactness of `(S⁻¹h_*(C(f)))_{a+1} → (S⁻¹h_*(X))_a → (S⁻¹h_*(Y))_a`. -/
+theorem exact_localizedPairBoundary_map :
+    Function.Exact (T.localizedPairBoundary hC S f a)
+      (T.localizedPieceMap hC.suspension S f a) := fun w ↦ by
+  let L (X : C.FullSubcategory) := localizedLineEquiv (T := T) hC.suspension S hC.line X a
+  have h1 : L Y (T.localizedPieceMap hC.suspension S f a w) =
+      T.localizedPieceMap hC.suspension S (lineHom hC f) (a + T.ι 1) (L X w) := by
+    obtain ⟨-, s, x, rfl⟩ := w
+    refine Subtype.ext ?_
+    change T.localizedLineSusp hC.suspension S hC.line Y (T.localizedPush hC.suspension S f
+      ((T.eulerAction hC.suspension X).frac (.of _ _ x) s)) = T.localizedPush hC.suspension S
+        (lineHom hC f) (T.localizedLineSusp hC.suspension S hC.line X
+          ((T.eulerAction hC.suspension X).frac (.of _ _ x) s))
+    rw [localizedPush_frac, localizedLineSusp_frac, localizedLineSusp_frac, localizedPush_frac,
+      lineSusp_naturality]
+  rw [← EmbeddingLike.map_eq_zero_iff (f := L Y), h1,
+    exact_localizedPieceMap hC.suspension S _ _ (fun a ↦ T.exact_collapse_suspension hC a f)
+      (a + T.ι 1) (L X w)]
+  constructor
+  · rintro ⟨z, hz⟩
+    exact ⟨z, (L X).injective (((L X).apply_symm_apply _).trans hz)⟩
+  · rintro ⟨z, rfl⟩
+    exact ⟨z, ((L X).apply_symm_apply _).symm⟩
+
+include hE hT e he in
+/-- Exactness of `h_a[𝔉_∞, 𝔉_S](X) → h_a[𝔉_∞, 𝔉_S](Y) → h_a[𝔉_∞, 𝔉_S](C(f))`. -/
+theorem exact_family_coneIncl :
+    Function.Exact ((T.h a).map (smashHom hC hcof f))
+      ((T.h a).map (smashHom hC hcof (coneInclHom hC f))) :=
+  Function.Exact.of_ladder_addEquiv_of_exact
+    (e₁ := localizationFamilyEquiv hC hcof hE hT e he X a)
+    (e₂ := localizationFamilyEquiv hC hcof hE hT e he Y a)
+    (e₃ := localizationFamilyEquiv hC hcof hE hT e he (hC.coneObj f) a)
+    (f₁₂ := T.localizedPieceMap hC.suspension S f a)
+    (f₂₃ := T.localizedPieceMap hC.suspension S (coneInclHom hC f) a)
+    (g₁₂ := ((T.h a).map (smashHom hC hcof f)).hom)
+    (g₂₃ := ((T.h a).map (smashHom hC hcof (coneInclHom hC f))).hom)
+    (AddMonoidHom.ext fun z ↦ (localizationFamilyEquiv_naturality hC hcof hE hT e he f a z).symm)
+    (AddMonoidHom.ext fun z ↦ (localizationFamilyEquiv_naturality hC hcof hE hT e he _ a z).symm)
+    (T.exact_localized_coneIncl hC S f a)
+
+/-- Exactness of
+`h_{a+1}[𝔉_∞, 𝔉_S](Y) → h_{a+1}[𝔉_∞, 𝔉_S](C(f)) → h_a[𝔉_∞, 𝔉_S](X)`. -/
+theorem exact_familyPairBoundary :
+    Function.Exact ((T.h (a + T.ι 1)).map (smashHom hC hcof (coneInclHom hC f)))
+      (familyPairBoundary hC hcof hE hT e he f a) :=
+  Function.Exact.of_ladder_addEquiv_of_exact
+    (e₁ := localizationFamilyEquiv hC hcof hE hT e he Y (a + T.ι 1))
+    (e₂ := localizationFamilyEquiv hC hcof hE hT e he (hC.coneObj f) (a + T.ι 1))
+    (e₃ := localizationFamilyEquiv hC hcof hE hT e he X a)
+    (f₁₂ := T.localizedPieceMap hC.suspension S (coneInclHom hC f) (a + T.ι 1))
+    (f₂₃ := T.localizedPairBoundary hC S f a)
+    (g₁₂ := ((T.h (a + T.ι 1)).map (smashHom hC hcof (coneInclHom hC f))).hom)
+    (g₂₃ := familyPairBoundary hC hcof hE hT e he f a)
+    (AddMonoidHom.ext fun z ↦ (localizationFamilyEquiv_naturality hC hcof hE hT e he _ _ z).symm)
+    (AddMonoidHom.ext fun z ↦
+      (localizationFamilyEquiv_pairBoundary hC hcof hE hT e he f a z).symm)
+    (T.exact_localized_pairBoundary hC S f a)
+
+/-- Exactness of `h_{a+1}[𝔉_∞, 𝔉_S](C(f)) → h_a[𝔉_∞, 𝔉_S](X) → h_a[𝔉_∞, 𝔉_S](Y)`. -/
+theorem exact_familyPairBoundary_map :
+    Function.Exact (familyPairBoundary hC hcof hE hT e he f a)
+      ((T.h a).map (smashHom hC hcof f)) :=
+  Function.Exact.of_ladder_addEquiv_of_exact
+    (e₁ := localizationFamilyEquiv hC hcof hE hT e he (hC.coneObj f) (a + T.ι 1))
+    (e₂ := localizationFamilyEquiv hC hcof hE hT e he X a)
+    (e₃ := localizationFamilyEquiv hC hcof hE hT e he Y a)
+    (f₁₂ := T.localizedPairBoundary hC S f a)
+    (f₂₃ := T.localizedPieceMap hC.suspension S f a)
+    (g₁₂ := familyPairBoundary hC hcof hE hT e he f a)
+    (g₂₃ := ((T.h a).map (smashHom hC hcof f)).hom)
+    (AddMonoidHom.ext fun z ↦
+      (localizationFamilyEquiv_pairBoundary hC hcof hE hT e he f a z).symm)
+    (AddMonoidHom.ext fun z ↦ (localizationFamilyEquiv_naturality hC hcof hE hT e he f a z).symm)
+    (T.exact_localizedPairBoundary_map hC S f a)
+
+end StableHomologyTheory
+
+end TopComb

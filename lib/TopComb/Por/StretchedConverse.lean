@@ -1,9 +1,8 @@
 module
 
+public import TopComb.Convex.Kirchberger
 public import TopComb.Por.StretchedBridge
 public import TopComb.Por.StretchedColorful
-public import Mathlib.Analysis.Convex.Caratheodory
-public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 
@@ -226,59 +225,15 @@ hull of at most `d + 1` of them. -/
 theorem exists_small_subset {P : Finset ℕ} {p : Fin d → ℝ}
     (hp : p ∈ convexHull ℝ (stretchedSeq d '' ↑P)) :
     ∃ B ⊆ P, #B ≤ d + 1 ∧ p ∈ convexHull ℝ (stretchedSeq d '' ↑B) := by
-  rw [convexHull_eq_union] at hp
-  simp only [Set.mem_iUnion, exists_prop] at hp
-  obtain ⟨t, ht, hai, hpt⟩ := hp
-  have hcard : #t ≤ d + 1 := by
-    have h1 := hai.card_le_finrank_succ
-    have h2 := Submodule.finrank_le (vectorSpan ℝ (Set.range ((↑) : t → Fin d → ℝ)))
-    rw [Module.finrank_fin_fun] at h2
-    rw [Fintype.card_coe] at h1
-    omega
-  set sel : (Fin d → ℝ) → ℕ := fun x =>
-    if h : ∃ i ∈ P, stretchedSeq d i = x then h.choose else 0 with hsel
-  have hsel_spec : ∀ x ∈ t, sel x ∈ P ∧ stretchedSeq d (sel x) = x := fun x hx => by
-    have h : ∃ i ∈ P, stretchedSeq d i = x := by
-      obtain ⟨i, hi, hix⟩ := ht hx
-      exact ⟨i, hi, hix⟩
-    simp only [hsel, dite_eq_left h]
-    exact h.choose_spec
-  refine ⟨t.image sel, fun i hi => ?_, card_image_le.trans hcard, ?_⟩
-  · obtain ⟨x, hx, rfl⟩ := mem_image.1 hi
-    exact (hsel_spec x hx).1
-  · have : stretchedSeq d '' ↑(t.image sel) = ↑t := by
-      ext x
-      simp only [coe_image, Set.mem_image, mem_coe]
-      constructor
-      · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-        rw [(hsel_spec y hy).2]
-        exact hy
-      · intro hx
-        exact ⟨sel x, ⟨x, hx, rfl⟩, (hsel_spec x hx).2⟩
-    rw [this]
-    exact hpt
+  simpa using Kirchberger.exists_subset_card_le (stretchedSeq d) hp
 
 /-- Weights for a point of the convex hull of the points `B` of the curve. -/
 theorem exists_weights {B : Finset ℕ} {p : Fin d → ℝ}
     (hp : p ∈ convexHull ℝ (stretchedSeq d '' ↑B)) :
     ∃ w : ℕ → ℝ, (∀ i, 0 ≤ w i) ∧ ∑ i ∈ B, w i = 1 ∧
       ∀ s, ∑ i ∈ B, w i * stretchedSeq d i s = p s := by
-  have himg : (fun i : B => stretchedSeq d i) '' Set.univ = stretchedSeq d '' ↑B := by
-    ext x
-    simp
-  rw [← himg, mem_convexHull_image_iff] at hp
-  obtain ⟨W, hW0, -, hW1, hWp⟩ := hp
-  refine ⟨fun i => if h : i ∈ B then W ⟨i, h⟩ else 0, fun i => ?_, ?_, fun s => ?_⟩
-  · dsimp only
-    split_ifs
-    · exact hW0 _
-    · exact le_rfl
-  · rw [← sum_coe_sort B]
-    simpa using hW1
-  · rw [← sum_coe_sort B]
-    have := congrFun hWp s
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul] at this
-    simpa using this
+  obtain ⟨w, hw0, hw1, rfl⟩ := Kirchberger.exists_weights (stretchedSeq d) B hp
+  exact ⟨w, hw0, hw1, fun s => by simp⟩
 
 theorem stretchedSeq_apply {i t : ℕ} (ht1 : 1 ≤ t) (ht : t ≤ d) :
     stretchedSeq d i ⟨t - 1, by omega⟩ = (2 : ℝ) ^ (t * (d + 2) ^ i) := by

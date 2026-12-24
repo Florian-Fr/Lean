@@ -60,6 +60,10 @@ modules=(
   ColorfulWords.StrongPosition
 )
 for module in "${modules[@]}"; do
-  CW_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    CW_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "arXiv:2205.04776 verification passed."

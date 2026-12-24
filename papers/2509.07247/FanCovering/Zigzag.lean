@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Finset.Sort
 public import FanCovering.Cyclic
 public import FanCovering.Labeling
 public import TopComb.Index.KneserBoxComplex
@@ -7,7 +8,12 @@ public import TopComb.Index.KneserBoxComplex
 @[expose] public section
 
 /-!
-# The zig-zag theorem: Theorem 4.2
+# The zig-zag theorem for graphs and Theorem 4.2
+
+For a finite graph `G` with `coind B₀(G) ≥ t − 1`, the Simonyi–Tardos zig-zag theorem
+(`zigzag`) gives a complete bipartite subgraph on `t` alternating colors in every proper
+coloring from a linearly ordered palette. Only the order on the finite set of colors
+used by the coloring matters.
 
 The colorability defect `cd(F)` of a set system `F` on `[n]` (`cd`, as printed in Section 4.1 of
 arXiv:2509.07247) is the library's `TopComb.colorabilityDefect 2 F` (`cd_eq_colorabilityDefect`).
@@ -63,6 +69,56 @@ theorem exists_alternating_vertices {V : Type*} [DecidableEq V] {m c : ℕ} {G :
   simp only [hfu]
   exact hi hab
 
+/-- The zig-zag theorem for a finite palette, obtained by putting the colors on the
+moment curve in `ℝ^(t - 2)` for `t ≥ 2`. -/
+private theorem zigzag_fin {V : Type*} [Fintype V] {m t : ℕ} (hm : 1 ≤ m)
+    (G : SimpleGraph V) (hG : CoindexGE (BoxComplex.involution G) (t - 1))
+    (f : G.Coloring (Fin m)) :
+    ∃ u : Fin t → V, StrictMono (fun k => f (u k)) ∧
+      ∀ k l : Fin t, Even (k : ℕ) → ¬ Even (l : ℕ) → G.Adj (u k) (u l) := by
+  classical
+  rcases t with _ | _ | e
+  · exact ⟨Fin.elim0, fun a => Fin.elim0 a, fun k => Fin.elim0 k⟩
+  · -- A point of the box complex has a nonzero coordinate at some signed vertex.
+    obtain ⟨g, -⟩ := hG
+    obtain ⟨x⟩ := TopComb.sphere_nonempty 0
+    have hsum := (g x).property.1.2
+    obtain ⟨l, -, -⟩ := Finset.exists_ne_zero_of_sum_ne_zero (hsum.trans_ne one_ne_zero)
+    refine ⟨fun _ => Signed.base l, fun a b hab => absurd hab (by omega), fun k j hk hj => ?_⟩
+    rw [Fin.fin_one_eq_zero k] at hk
+    rw [Fin.fin_one_eq_zero j] at hj
+    exact absurd hk hj
+  · obtain ⟨M, rfl⟩ : ∃ M, m = M + 1 := ⟨m - 1, by omega⟩
+    change CoindexGE (BoxComplex.involution G) (e + 1) at hG
+    obtain ⟨S, T, hST, σ, τ, -, hadj, hmeet, hσ, hτ⟩ :=
+      corollary_4_6_ii G hG (fun i : Fin (M + 1) => MomentCurve.point e (i : ℕ)) f
+    obtain ⟨i, hi, halt⟩ := exists_strictMono_alternating_index hST hmeet
+    rcases halt with ⟨h1, h2⟩ | ⟨h1, h2⟩
+    · exact exists_alternating_vertices hadj hi (fun k hk => hσ ▸ h1 k hk)
+        fun k hk => hτ ▸ h2 k hk
+    · exact exists_alternating_vertices (fun u hu w hw => (hadj w hw u hu).symm) hi
+        (fun k hk => hτ ▸ h1 k hk) fun k hk => hσ ▸ h2 k hk
+
+/-- **Simonyi–Tardos zig-zag theorem** (arXiv:math/0407075). In every proper coloring
+of a finite graph `G` with `coind B₀(G) ≥ t − 1` by a linearly ordered set of colors,
+there are `t` vertices of strictly increasing colors. The even and odd positions span
+a complete bipartite subgraph `K_{⌈t/2⌉,⌊t/2⌋}`. -/
+theorem zigzag {V C : Type*} [Fintype V] [LinearOrder C] {t : ℕ} (G : SimpleGraph V)
+    (hG : CoindexGE (BoxComplex.involution G) (t - 1)) (f : G.Coloring C) :
+    ∃ u : Fin t → V, StrictMono (fun k => f (u k)) ∧
+      ∀ k l : Fin t, Even (k : ℕ) → ¬ Even (l : ℕ) → G.Adj (u k) (u l) := by
+  classical
+  let S := Finset.univ.image f
+  let c : V → S := fun v => ⟨f v, Finset.mem_image_of_mem f (Finset.mem_univ v)⟩
+  let rank : S ≃o Fin S.card := (S.orderIsoOfFin rfl).symm
+  -- The extra, unused color lets the finite palette be nonempty even when `V` is empty.
+  let g : G.Coloring (Fin (S.card + 1)) := SimpleGraph.Coloring.mk
+    (fun v => (rank (c v)).castSucc) fun hvw he =>
+      f.valid hvw (congrArg Subtype.val (rank.injective (Fin.castSucc_injective _ he)))
+  obtain ⟨u, hu, hadj⟩ := zigzag_fin (Nat.succ_pos S.card) G hG g
+  refine ⟨u, fun i j hij => ?_, hadj⟩
+  exact rank.lt_iff_lt.mp (Fin.castSucc_lt_castSucc_iff.mp (hu hij))
+
 /-- **Theorem 4.2 (Simonyi–Tardos).** Let `m ≥ 1`, and let `F` be a set system of nonempty sets
 on `[n]` with `cd(F) = c`. Then for any proper coloring `f` of `KG(F)` with `m` colors there is a
 complete bipartite subgraph `K_{⌈c/2⌉,⌊c/2⌋}` such that `c` different colors occur alternating
@@ -77,32 +133,8 @@ theorem theorem_4_2 {n m c : ℕ} (hm : 1 ≤ m) {F : Set (Finset (Fin n))} (hF 
   classical
   have : Fintype F := Fintype.ofFinite F
   rw [cd_eq_colorabilityDefect hF] at hc
-  rcases c with _ | _ | e
-  · -- `c = 0`: no vertices
-    exact ⟨Fin.elim0, fun a => Fin.elim0 a, fun k => Fin.elim0 k⟩
-  · -- `c = 1`: one vertex; `F` is nonempty since `cd(∅) = 0`
-    obtain ⟨S, hS⟩ : F.Nonempty := by
-      rw [Set.nonempty_iff_ne_empty]
-      rintro rfl
-      have h := (isGreatest_card_union_colorabilityDefect hF).2
-        ⟨Finset.univ, Finset.univ, fun S hS => absurd hS (Set.notMem_empty S), rfl⟩
-      rw [Finset.union_self, Finset.card_univ] at h
-      have := colorabilityDefect_le_card 2 (∅ : Set (Finset (Fin n)))
-      omega
-    refine ⟨fun _ => ⟨S, hS⟩, fun a b hab => absurd hab (by omega), fun k l hk hl => ?_⟩
-    rw [Fin.fin_one_eq_zero k] at hk
-    rw [Fin.fin_one_eq_zero l] at hl
-    exact absurd hk hl
-  · -- `c = e + 2`: Corollary 4.6(ii) with the colors on the moment curve in `ℝᵉ`
-    obtain ⟨M, rfl⟩ : ∃ M, m = M + 1 := ⟨m - 1, by omega⟩
-    have hG := BoxComplex.coindexGE_kneserGraph hF (e := e + 1) hc.ge
-    obtain ⟨S, T, hST, σ, τ, -, hadj, hmeet, hσ, hτ⟩ :=
-      corollary_4_6_ii (kneserGraph F) hG (fun i : Fin (M + 1) => MomentCurve.point e (i : ℕ)) f
-    obtain ⟨i, hi, halt⟩ := exists_strictMono_alternating_index hST hmeet
-    rcases halt with ⟨h1, h2⟩ | ⟨h1, h2⟩
-    · exact exists_alternating_vertices hadj hi (fun k hk => hσ ▸ h1 k hk)
-        fun k hk => hτ ▸ h2 k hk
-    · exact exists_alternating_vertices (fun u hu w hw => (hadj w hw u hu).symm) hi
-        (fun k hk => hτ ▸ h1 k hk) fun k hk => hσ ▸ h2 k hk
+  cases c with
+  | zero => exact ⟨Fin.elim0, fun a => Fin.elim0 a, fun k => Fin.elim0 k⟩
+  | succ e => exact zigzag_fin hm (kneserGraph F) (BoxComplex.coindexGE_kneserGraph hF hc.ge) f
 
 end FanCovering

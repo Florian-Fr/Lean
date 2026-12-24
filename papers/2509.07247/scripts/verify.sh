@@ -72,6 +72,10 @@ modules=(
   FanCovering.LocalChromatic
 )
 for module in "${modules[@]}"; do
-  FAN_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    FAN_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "arXiv:2509.07247 verification passed."

@@ -35,6 +35,6 @@ lake env bash -euo pipefail -c '
       TopComb.Necklace.ColoredCyclic
   } |
     LC_ALL=C sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper verification passed."

@@ -18,12 +18,12 @@ echo "Replaying the library and paper modules through Lean's kernel"
 # One exact module name per process: leanchecker starts concurrent import tasks for all modules
 # matching a prefix, which can exhaust memory.
 for module in TopComb.Polytope.Simplex TopComb.Polytope.Image; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 for source in SkeletonBarycenters/*.lean; do
   module="${source%.lean}"
   module="${module//\//.}"
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done
 # The import-only root is checked by lake build; it introduces no proof terms.
 echo "Paper verification passed."

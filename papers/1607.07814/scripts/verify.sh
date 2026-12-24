@@ -9,6 +9,6 @@ lake build Minkowski
 lake env lean -DwarningAsError=true -DautoImplicit=false Audit.lean
 lake env bash -eu -c '
   find Minkowski -name "*.lean" | sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Minkowski complexes verification passed."

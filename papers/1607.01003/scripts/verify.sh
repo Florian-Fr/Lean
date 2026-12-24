@@ -19,7 +19,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find IntersectionPatterns -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules of Sections 4–6: Kříž's width, the codimension count, the stable Kneser
 # conjecture, Schrijver's vertex-criticality, polytope boundaries, cyclic and neighborly polytopes,
@@ -48,5 +48,5 @@ for audit in Kneser Polytope Convex; do
 done
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

@@ -29,6 +29,10 @@ modules=(
   ConstrainedBarycenters.Results
 )
 for module in "${modules[@]}"; do
-  CB_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    CB_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "arXiv:1411.4417 verification passed."

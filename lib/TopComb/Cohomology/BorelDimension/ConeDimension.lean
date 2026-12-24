@@ -1,0 +1,174 @@
+module
+
+public import TopComb.Cohomology.BorelDimension.ConeSphere
+public import TopComb.ClassifyingSpaces.Circle.ProductCircle
+
+/-!
+# Cohomology spheres over a field and their cones
+
+A space `X` is a cohomology sphere of dimension `n` over the field `K` if `H^*(X; K) ≅ H^*(Sⁿ; K)`,
+and the empty space counts as a sphere of dimension `-1`. We use the dimension shifted by one,
+`d = n + 1`. Then `X` is a sphere of shifted dimension `d` if and only if `H^*(CX, X; K)` is
+one-dimensional and concentrated in the degree `d`.
+
+* `TopComb.BorelDimension.IsShiftedSphere`: the definition;
+* `TopComb.BorelDimension.isShiftedSphere_iff`: the characterization by the cone.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open CategoryTheory Set TopCat Topology
+
+namespace TopComb.BorelDimension
+
+variable (K : Type) [Field K]
+
+/-- The space `X` is empty and `d = 0`, or `H^*(X; K)` is isomorphic to the cohomology of the sphere
+of dimension `n` with `d = n + 1`. -/
+def IsShiftedSphere (X : Type) [TopologicalSpace X] (d : ℕ) : Prop :=
+  (d = 0 ∧ IsEmpty X) ∨ ∃ n, d = n + 1 ∧ ∀ j, Module.rank K (CohomologyGroup K (of X) j) =
+    (if j = 0 then 1 else 0) + (if j = n then 1 else 0)
+
+variable {K} {X : Type} [TopologicalSpace X]
+
+theorem IsShiftedSphere.of_homeomorph {Y : Type} [TopologicalSpace Y] {d : ℕ}
+    (h : IsShiftedSphere K X d) (e : X ≃ₜ Y) : IsShiftedSphere K Y d := by
+  rcases h with ⟨rfl, h⟩ | ⟨n, rfl, h⟩
+  · exact Or.inl ⟨rfl, e.symm.toEquiv.isEmpty⟩
+  · refine Or.inr ⟨n, rfl, fun j ↦ (h j).symm.trans ?_ |>.symm⟩
+    exact (LinearEquiv.ofBijective (cohomologyMap (K := K) (ofHom (e : C(X, Y))) j)
+      (bijective_cohomologyMap_homeomorph K e j)).rank_eq.symm
+
+variable (G : Type) [Group G] [MulAction G X]
+
+theorem rank_of_isGenerator {P : TopPair.{0}} {d : ℕ}
+    {u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) d}
+    (hu : IsGenerator (k := K) u) (j : ℕ) :
+    Module.rank K (P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) j) =
+      if j = d then 1 else 0 := by
+  refine (rank_eq_card_basis (Module.Basis.mk (hu j).1 (hu j).2)).trans ?_
+  split_ifs with h
+  · have : Unique (PLift (j = d)) := ⟨⟨⟨h⟩⟩, fun _ ↦ rfl⟩
+    rw [Fintype.card_unique, Nat.cast_one]
+  · have : IsEmpty (PLift (j = d)) := ⟨fun h' ↦ h h'.down⟩
+    rw [Fintype.card_eq_zero, Nat.cast_zero]
+
+theorem exists_isGenerator_of_rank {P : TopPair.{0}} {d : ℕ}
+    (h : ∀ j, Module.rank K (P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) j) =
+      if j = d then 1 else 0) :
+    ∃ u : P.singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) d,
+      IsGenerator (k := K) u := by
+  have h1 := h d
+  rw [ite_eq_left rfl, Module.rank_eq_one_iff_finrank_eq_one] at h1
+  obtain ⟨u, hu, hs⟩ := finrank_eq_one_iff'.1 h1
+  refine ⟨u, isGenerator_of hu hs fun j hj ↦ ?_⟩
+  have h2 := h j
+  rw [ite_eq_right hj] at h2
+  exact rank_zero_iff.1 h2
+
+/-- The dimensions of `H^{j+1}(CX, X)` and `H^j(X)` differ by one for `j = 0` and agree for
+`j > 0`. -/
+theorem rank_conePair [Nonempty X] (j : ℕ) :
+    Module.rank K ((conePairTop G X).singularCohomology (ModuleCat.of K K) K
+      (ModuleCat.of K K) (j + 1)) + (if j = 0 then 1 else 0) =
+        Module.rank K (CohomologyGroup K (of X) j) := by
+  let c := coneConnecting (k := K) G X j
+  have hr : Module.rank K (LinearMap.ker c) = if j = 0 then 1 else 0 := by
+    let f : of X ⟶ of (Cone X) := (coneBaseIso G X).inv ≫ (conePairTop G X).map
+    have hk (x) : x ∈ LinearMap.ker c ↔ ∃ y, TopCat.singularCohomologyMap f j y = x :=
+      coneConnecting_eq_zero_iff G X
+    cases j with
+    | zero =>
+      have h1 : LinearMap.ker c = Submodule.span K {(of X).singularCohomologyZeroOne (k := K)} := by
+        ext x
+        rw [hk, Submodule.mem_span_singleton]
+        constructor
+        · rintro ⟨y, rfl⟩
+          obtain ⟨a, rfl⟩ := exists_smul_one (k := K) y
+          exact ⟨a, (singularCohomologyMap_smul_one f a).symm⟩
+        · rintro ⟨a, rfl⟩
+          exact ⟨a • (of (Cone X)).singularCohomologyZeroOne, singularCohomologyMap_smul_one f a⟩
+      rw [h1, ite_eq_left rfl]
+      refine (Module.rank_eq_one_iff_finrank_eq_one).2 (finrank_span_singleton fun h ↦ ?_)
+      exact one_ne_zero (eq_zero_of_smul_one (Y := of X) (Classical.arbitrary X)
+        ((one_smul K _).trans h))
+    | succ j =>
+      have := subsingleton_cone (k := K) X (j + 1) j.succ_ne_zero
+      have h1 : LinearMap.ker c = ⊥ := by
+        ext x
+        rw [hk, Submodule.mem_bot]
+        constructor
+        · rintro ⟨y, rfl⟩
+          rw [Subsingleton.elim y 0, map_zero]
+        · rintro rfl
+          exact ⟨0, map_zero _⟩
+      rw [h1, ite_eq_right j.succ_ne_zero, rank_bot]
+  rw [← hr, ← LinearMap.rank_range_add_rank_ker c,
+    LinearMap.range_eq_top.2 (coneConnecting_surjective G X j), rank_top]
+
+/-- **Cohomology spheres and cones.** The space `X` is a cohomology sphere of shifted dimension `d`
+if and only if `H^*(CX, X; K)` is generated by one class of degree `d`. -/
+theorem isShiftedSphere_iff {d : ℕ} : IsShiftedSphere K X d ↔
+    ∃ u : (conePairTop G X).singularCohomology (ModuleCat.of K K) K (ModuleCat.of K K) d,
+      IsGenerator (k := K) u := by
+  constructor
+  · rintro (⟨rfl, h⟩ | ⟨n, rfl, h⟩)
+    · exact exists_isGenerator_of_isEmpty G X
+    · have : Nonempty X := by
+        by_contra he
+        have := not_nonempty_iff.1 he
+        have h0 : Subsingleton (CohomologyGroup K (of X) 0) :=
+          ModuleCat.subsingleton_of_isZero (TauCeti.isZero_singularCohomology_of_isEmpty _ _ _ _ 0)
+        have h1 := h 0
+        rw [rank_zero_iff.2 h0, ite_eq_left rfl] at h1
+        exact one_ne_zero (add_eq_zero.1 h1.symm).1
+      refine exists_isGenerator_of_rank fun j ↦ ?_
+      cases j with
+      | zero =>
+        have := subsingleton_conePair_zero (k := K) G X
+        rw [ite_eq_right n.succ_ne_zero.symm]
+        exact rank_zero_iff.2 this
+      | succ j =>
+        have h1 := (rank_conePair (K := K) G (X := X) j).trans (h j)
+        rw [add_comm] at h1
+        have h2 := Cardinal.eq_of_add_eq_add_left h1 (by
+          split_ifs
+          exacts [Cardinal.one_lt_aleph0, Cardinal.aleph0_pos])
+        rw [h2]
+        exact if_congr Nat.succ_inj.symm rfl rfl
+  · rintro ⟨u, hu⟩
+    rcases isEmpty_or_nonempty X with he | he
+    · obtain ⟨v, hv⟩ := exists_isGenerator_of_isEmpty (k := K) G X
+      have h1 := (rank_of_isGenerator hu 0).symm.trans (rank_of_isGenerator hv 0)
+      rw [ite_eq_left rfl] at h1
+      refine Or.inl ⟨?_, he⟩
+      by_contra hd
+      rw [ite_eq_right (Ne.symm hd)] at h1
+      exact zero_ne_one h1
+    · cases d with
+      | zero =>
+        have := subsingleton_conePair_zero (k := K) G X
+        have h1 := rank_of_isGenerator hu 0
+        rw [ite_eq_left rfl, rank_zero_iff.2 this] at h1
+        exact (zero_ne_one h1).elim
+      | succ n =>
+        refine Or.inr ⟨n, rfl, fun j ↦ ?_⟩
+        rw [← rank_conePair (K := K) G (X := X) j, rank_of_isGenerator hu, add_comm]
+        simp only [Nat.add_right_cancel_iff]
+
+/-- The shifted dimension of a cohomology sphere is unique. -/
+theorem IsShiftedSphere.unique {d d' : ℕ} (h : IsShiftedSphere K X d)
+    (h' : IsShiftedSphere K X d') : d = d' := by
+  let _ : MulAction PUnit.{1} X :=
+    { smul := fun _ x ↦ x, one_smul := fun _ ↦ rfl, mul_smul := fun _ _ _ ↦ rfl }
+  obtain ⟨u, hu⟩ := (isShiftedSphere_iff PUnit.{1}).1 h
+  obtain ⟨v, hv⟩ := (isShiftedSphere_iff PUnit.{1}).1 h'
+  have h1 := (rank_of_isGenerator hu d).symm.trans (rank_of_isGenerator hv d)
+  rw [ite_eq_left rfl] at h1
+  by_contra hd
+  rw [ite_eq_right hd] at h1
+  exact one_ne_zero h1
+
+end TopComb.BorelDimension

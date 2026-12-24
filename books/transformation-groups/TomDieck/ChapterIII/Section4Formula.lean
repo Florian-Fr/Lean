@@ -10,8 +10,8 @@ public import TopComb.Cohomology.BorelFormulaSubtori
 We use Čech cohomology for the fixed sphere dimensions and the geometric
 torus formula. The finite-prime character products and localization use singular
 cohomology. The algebraic argument applies to the polynomial and polynomial–exterior
-models. Its application to a general finite-prime action requires a polynomial
-projection on cohomology and the principal Euler ideal hypotheses stated below.
+models. For the application to actions of elementary abelian `p`-groups on cohomology spheres
+see `theorem_III_4_40` and `theorem_III_4_40_finitistic` in `Section4BorelFormula.lean`.
 -/
 
 @[expose] public section
@@ -111,34 +111,7 @@ section Finite
 
 variable {p : ℕ} [Fact p.Prime] {G : Type} [CommGroup G] {σ : Type*} [Fintype σ]
   {b : G ≃* Multiplicative (σ → ZMod p)} (π : PolynomialPart b)
-  {X : Type} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
-  [MulAction G X] [ContinuousConstSMul G X] (hX : Cech.Finitistic X)
   {e : BorelClass G (ZMod p)} {u : Hyperplane p G → BorelClass G (ZMod p)}
-
-local notation "F" => ModuleCat.of (ZMod p) (ZMod p)
-local notation "Z" => fixedSetSubMulAction G X
-
-include hX in
-/-- **Theorem (4.40)**, no stationary points. Given the polynomial projection
-and Gysin kernels on `X` and its hyperplane fixed spaces, localization gives the
-factorization and the sum of the Euler degrees `n+1 = ∑ (n(H)+1)`. -/
-theorem theorem_III_4_40_gysin (hfree : fixedPoints G X = ∅) (he : GysinKernel X e)
-    (htaut : ∀ H : Hyperplane p G, IsBorelTaut F (fixed H.val X))
-    (hu : ∀ H, GysinKernel (fixed H.val X) (u H)) :
-    DimensionFormula π e u :=
-  formula_of_gysin π hX hfree he htaut hu
-
-include hX in
-/-- **Theorem (4.40)**, a fixed class `z` in degree `r`. The Euler input is
-that the ideals of multiples of `z` extending over `X` and `X^H` are principal.
-The comparison uses actual singular Borel localization. -/
-theorem theorem_III_4_40_restriction {r : ℕ} (z : borelCohomology G Z F (ZMod p) F r)
-    (ht : IsBorelTaut F Z) (htH : ∀ H : Hyperplane p G, IsBorelTaut F (fixed H.val X))
-    (htG : ∀ H : Hyperplane p G, IsBorelTaut F (fixedSetSubMulAction G (fixed H.val X)))
-    (he : EulerImage (Volovikov.subMulActionIncl Z) z e)
-    (hu : ∀ H, EulerImage (fixedInclusion X H.val) z (u H)) :
-    DimensionFormula π e u :=
-  formula_of_restriction π hX z ht htH htG he hu
 
 /-- The numerical statement of (4.40)(ii) for integer dimensions, once
 the Euler degrees have been identified with the dimension drops. -/

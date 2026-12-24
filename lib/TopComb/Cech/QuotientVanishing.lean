@@ -530,18 +530,18 @@ theorem eq_zero_of_prime_smul_eq_zero_of_subsingleton (q : ℕ) [Fact q.Prime] (
 variable {G : Type v} [Group G] [Finite G] {X : Type u} [TopologicalSpace X] [T2Space X]
   [ParacompactSpace X] [MulAction G X] [ContinuousConstSMul G X] {A : Set X}
 
-/-- **Theorem III.7.13, integral clause** (Bredon, *Introduction to Compact Transformation
-Groups*, Theorem III.7.13, p. 146): if the hypothesis of the mod `p` clause holds for every prime
-`p` and `Ȟᵏ(X, A; ℤ) = 0` for `k ≤ N`, then `Ȟᵏ(X/G, A/G; ℤ) = 0` for `k ≤ N`: `|G|` kills
-`Ȟᵏ(X/G, A/G; ℤ)` since `μ^* π^* = |G|` (Bredon, (7.1)), and the mod `q` vanishing leaves no
-`q`-torsion. -/
-theorem subsingleton_quotient_cohomology_int_of_pSubgroups (hAc : IsClosed A)
-    (hA : ∀ g : G, g • A ⊆ A) {N : ℕ}
+/-- **Theorem III.7.13, integral clause, with the integral hypothesis up to `M ≤ N + 1`**: if
+`Ȟᵏ(X^P, A^P; 𝔽_p) = 0` for `k ≤ N` for all primes `p` and `p`-subgroups `P`, and
+`Ȟᵏ(X, A; ℤ) = 0` for `k ≤ M`, then `Ȟᵏ(X/G, A/G; ℤ) = 0` for `k ≤ M`. The cases `M = N` and
+`M = N + 1` are `subsingleton_quotient_cohomology_int_of_pSubgroups` and
+`subsingleton_quotient_cohomology_int_of_pSubgroups_succ`. -/
+theorem subsingleton_quotient_cohomology_int_of_pSubgroups_of_le (hAc : IsClosed A)
+    (hA : ∀ g : G, g • A ⊆ A) {N M : ℕ} (hNM : M ≤ N + 1)
     (hyp : ∀ p : ℕ, p.Prime → ∀ P : Subgroup G, IsPGroup p P → ∀ k ≤ N, Subsingleton
       (cohomology PUnit.{1} ↥(fixedPoints P X) (Subtype.val ⁻¹' A)
         (Smith.fieldCoeff.{0, u} (ZMod p)) k))
-    (hint : ∀ k ≤ N, Subsingleton (cohomology PUnit.{1} X A intCoeff.{u} k)) :
-    ∀ k ≤ N, Subsingleton (cohomology PUnit.{1} (orbitRel.Quotient G X)
+    (hint : ∀ k ≤ M, Subsingleton (cohomology PUnit.{1} X A intCoeff.{u} k)) :
+    ∀ k ≤ M, Subsingleton (cohomology PUnit.{1} (orbitRel.Quotient G X)
       (Quotient.mk (orbitRel G X) '' A) intCoeff.{u} k) := by
   have : Fintype G := Fintype.ofFinite G
   intro k hk
@@ -564,6 +564,21 @@ theorem subsingleton_quotient_cohomology_int_of_pSubgroups (hAc : IsClosed A)
         ((quotientProjCohomologyMap G A intCoeff.{u} k).hom z) = 0
       rw [Subsingleton.elim ((quotientProjCohomologyMap G A intCoeff.{u} k).hom z) 0, map_zero]
   exact ⟨fun x y => (htor x).trans (htor y).symm⟩
+
+/-- **Theorem III.7.13, integral clause** (Bredon, *Introduction to Compact Transformation
+Groups*, Theorem III.7.13, p. 146): if the hypothesis of the mod `p` clause holds for every prime
+`p` and `Ȟᵏ(X, A; ℤ) = 0` for `k ≤ N`, then `Ȟᵏ(X/G, A/G; ℤ) = 0` for `k ≤ N`: `|G|` kills
+`Ȟᵏ(X/G, A/G; ℤ)` since `μ^* π^* = |G|` (Bredon, (7.1)), and the mod `q` vanishing leaves no
+`q`-torsion. -/
+theorem subsingleton_quotient_cohomology_int_of_pSubgroups (hAc : IsClosed A)
+    (hA : ∀ g : G, g • A ⊆ A) {N : ℕ}
+    (hyp : ∀ p : ℕ, p.Prime → ∀ P : Subgroup G, IsPGroup p P → ∀ k ≤ N, Subsingleton
+      (cohomology PUnit.{1} ↥(fixedPoints P X) (Subtype.val ⁻¹' A)
+        (Smith.fieldCoeff.{0, u} (ZMod p)) k))
+    (hint : ∀ k ≤ N, Subsingleton (cohomology PUnit.{1} X A intCoeff.{u} k)) :
+    ∀ k ≤ N, Subsingleton (cohomology PUnit.{1} (orbitRel.Quotient G X)
+      (Quotient.mk (orbitRel G X) '' A) intCoeff.{u} k) :=
+  subsingleton_quotient_cohomology_int_of_pSubgroups_of_le hAc hA (Nat.le_succ N) hyp hint
 
 end Integral
 

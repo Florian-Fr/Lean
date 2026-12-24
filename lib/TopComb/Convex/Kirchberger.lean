@@ -19,6 +19,9 @@ of *Very colorful theorems*; Proposition 9 of arXiv:2205.04776): a Tverberg `r`-
 vector space of dimension `D` contains a Tverberg `r`-tuple with at most `(r - 1)(D + 1) + 1`
 points in all.
 
+`Kirchberger.exists_weights` and `Kirchberger.exists_subset_card_le`: weights for a point of the
+convex hull of an indexed family, and Carathéodory's theorem for such families.
+
 The proof is Sarkaria's lift followed by Carathéodory's theorem. A point `x i` of the class `j`
 goes to the vector `v i ∈ (E × ℝ)^{r-1}` whose component `k` is `(x i, 1)` if `k = j`, `-(x i, 1)`
 if `j = r - 1`, and `0` otherwise. A weighted sum of these vectors vanishes if and only if the
@@ -64,6 +67,20 @@ theorem exists_weights (x : ι → E) (B : Finset ι) {p : E}
       exact add_nonneg (mul_nonneg ha (h0₁ i)) (mul_nonneg hb (h0₂ i))
     · simp [sum_add_distrib, ← mul_sum, h1₁, h1₂, hab]
     · simp [add_smul, mul_smul, sum_add_distrib, smul_sum]
+
+/-- **Carathéodory's theorem for an indexed family.** A point of the convex hull of finitely many
+points `x i` lies in the convex hull of at most `dim E + 1` of them. -/
+theorem exists_subset_card_le [FiniteDimensional ℝ E] (x : ι → E) {P : Finset ι} {p : E}
+    (hp : p ∈ convexHull ℝ (x '' ↑P)) :
+    ∃ B ⊆ P, #B ≤ Module.finrank ℝ E + 1 ∧ p ∈ convexHull ℝ (x '' ↑B) := by
+  rw [convexHull_eq_union] at hp
+  simp only [Set.mem_iUnion, exists_prop] at hp
+  obtain ⟨t, ht, hai, hpt⟩ := hp
+  obtain ⟨s, hs, hb⟩ := (show Set.SurjOn x ↑P ↑t from ht).exists_bijOn_subset
+  lift s to Finset ι using P.finite_toSet.subset hs
+  refine ⟨s, mod_cast hs, ?_, by rwa [hb.image_eq]⟩
+  rw [hb.finsetCard_eq, ← Fintype.card_coe]
+  exact hai.card_le_finrank_succ.trans (Nat.succ_le_succ (Submodule.finrank_le _))
 
 end Kirchberger
 

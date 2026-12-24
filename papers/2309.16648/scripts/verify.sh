@@ -39,7 +39,11 @@ modules=(
   HausdorffGH.FillingRadius
 )
 for module in "${modules[@]}"; do
-  HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "Functorial nerve lemma: library audit and kernel replay"
 lake env lean -DwarningAsError=true ../../lib/Audit/NerveFunctorial.lean
@@ -60,7 +64,11 @@ nerve_modules=(
   HausdorffGH.CechHomotopy
 )
 for module in "${nerve_modules[@]}"; do
-  HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "Riemannian geometry, Section 7 and the flat torus: library audits and kernel replay"
 lake env lean -DwarningAsError=true ../../lib/Audit/Riemannian.lean
@@ -87,6 +95,10 @@ riemann_modules=(
   HausdorffGH.FlatTorus
 )
 for module in "${riemann_modules[@]}"; do
-  HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    HGH_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "arXiv:2309.16648 verification passed."

@@ -18,7 +18,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find HyperplaneEOT -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules for the paper's results: the CW complexes of partitions into cones with their
 # oriented chains and obstruction cochains, the relative equivariant obstruction theory of
@@ -70,5 +70,5 @@ for audit in ConeChains ConeComplex GCWObstructionClass GrayCode GrayCount Hyper
 done
 echo "Replaying the library modules through Lean's kernel"
 printf '%s\n' "${lib_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

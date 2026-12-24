@@ -41,7 +41,7 @@ Solomon’s Theorem 2 identifies a Möbius algebra over every field of character
 to the group order. The first two entries record rational consequences. Theorem 3 also describes a
 character map.
 
-Theorem 4 assumes that H is cyclic. Only in this case do we credit the explicit formula to this
+Theorem 4 assumes that H is cyclic. Only in this case is the explicit formula credited to this
 paper. The Lean sum over all K ≤ H has coefficients |K| μ(K,H) / |N_G(H)| and is proved for
 arbitrary H. This general form is due to Gluck (1981) and Yoshida (1983). The earlier change of
 basis by Möbius inversion on conjugacy classes is a different formula.

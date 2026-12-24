@@ -2,6 +2,7 @@ module
 
 public import TopComb.Smith.Floyd
 public import TopComb.Smith.FixedQuotient
+public import TopComb.Smith.RankEngine
 public import Mathlib.GroupTheory.PGroup
 
 @[expose] public section
@@ -252,7 +253,112 @@ theorem disk_ranks {p : ℕ} (hp : p.Prime) {n : ℕ} (a : ℕ → ℕ) (hvan : 
       · rw [hoth j (Finset.mem_range.mpr (by omega)) hjr]; simp [hjr]
       · rw [hvan j (by omega)]; simp [hjr]
 
+/-- **The dichotomy of Theorem III.5.1**: if `f j = a j` are ranks bounded by those of an
+`n`-sphere, in the sense of `Smith.exists_ranks_of_tsum_Ici_le`, vanishing in the case `E` and with
+`f 0 ≥ 1` otherwise, then `E` holds (and `n` is odd if `p` is odd) or `f` consists of the ranks of
+an `r`-sphere, `r ≤ n`, and `n − r` is even if `p` is odd. -/
+theorem sphere_ranks_or {p : ℕ} (hp : p.Prime) {n : ℕ} {f : ℕ → ℕ∞} {E : Prop}
+    (hE : E → ∀ j, f j = 0) (hE' : ¬ E → 1 ≤ f 0)
+    (h : ∃ a : ℕ → ℕ, (∀ j, f j = a j) ∧ (∀ j, n < j → a j = 0) ∧
+      ∑ j ∈ Finset.range (n + 1), a j ≤
+        ∑ j ∈ Finset.range (n + 1), ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) ∧
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡ ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j *
+        (((if j = 0 then 1 else 0) + (if j = n then 1 else 0) : ℕ) : ℤ) [ZMOD p]) :
+    (E ∧ (p ≠ 2 → Odd n)) ∨ ∃ r ≤ n,
+      (∀ j, f j = (((if j = 0 then 1 else 0) + (if j = r then 1 else 0) : ℕ) : ℕ∞)) ∧
+        (p ≠ 2 → Even (n - r)) := by
+  obtain ⟨a, ha, hvan, hsum, hχ⟩ := h
+  have hc2 : ∑ j ∈ Finset.range (n + 1), ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) =
+      2 := by
+    rw [Finset.sum_add_distrib]
+    simp [Finset.sum_ite_eq']
+  have hcχ : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j *
+      (((if j = 0 then 1 else 0) + (if j = n then 1 else 0) : ℕ) : ℤ) = 1 + (-1) ^ n := by
+    push_cast
+    simp_rw [mul_add, Finset.sum_add_distrib]
+    simp [Finset.sum_ite_eq']
+  rw [hc2] at hsum
+  rw [hcχ] at hχ
+  by_cases he : E
+  · refine Or.inl ⟨he, fun hp2 => ?_⟩
+    have hz : ∀ j, a j = 0 := fun j => by exact_mod_cast (ha j).symm.trans (hE he j)
+    simp only [hz, Nat.cast_zero, mul_zero, Finset.sum_const_zero] at hχ
+    by_contra hn
+    rw [(Nat.not_odd_iff_even.mp hn).neg_one_pow] at hχ
+    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp
+      (Int.natCast_dvd_natCast.mp (by simpa using hχ.dvd)))
+  · obtain ⟨r, hrn, har, hpar⟩ :=
+      sphere_ranks hp a hvan hsum (by exact_mod_cast (hE' he).trans_eq (ha 0)) hχ
+    exact Or.inr ⟨r, hrn, fun i => by rw [ha, har i], hpar⟩
+
+/-- **The conclusion of Theorem III.5.2**: if `f j = a j` are ranks bounded by those of an
+`n`-disk, in the sense of `Smith.exists_ranks_of_tsum_Ici_le`, then `f` consists of the ranks of an
+`r`-disk, `r ≤ n`, and `n − r` is even if `p` is odd. -/
+theorem exists_disk_ranks {p : ℕ} (hp : p.Prime) {n : ℕ} {f : ℕ → ℕ∞}
+    (h : ∃ a : ℕ → ℕ, (∀ j, f j = a j) ∧ (∀ j, n < j → a j = 0) ∧
+      ∑ j ∈ Finset.range (n + 1), a j ≤ ∑ j ∈ Finset.range (n + 1), (if j = n then 1 else 0) ∧
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡ ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j *
+        ((if j = n then 1 else 0 : ℕ) : ℤ) [ZMOD p]) :
+    ∃ r ≤ n, (∀ j, f j = ((if j = r then 1 else 0 : ℕ) : ℕ∞)) ∧ (p ≠ 2 → Even (n - r)) := by
+  obtain ⟨a, ha, hvan, hsum, hχ⟩ := h
+  obtain ⟨r, hrn, har, hpar⟩ := disk_ranks hp a hvan (by simpa using hsum) (by simpa using hχ)
+  exact ⟨r, hrn, fun i => by rw [ha, har i], hpar⟩
+
 end Combinatorics
+
+section Ranks
+
+variable {k : Type*} [Field k] {V W : ℕ → Type u} [∀ j, AddCommGroup (V j)] [∀ j, Module k (V j)]
+  [∀ j, AddCommGroup (W j)] [∀ j, Module k (W j)]
+
+/-- **Floyd's inequality and Euler characteristics** (Bredon, proofs of Theorems III.5.1 and
+III.5.2, p. 129): if `rk W j = c j` is finite, `c j = 0` for `j > n`,
+`∑_{j ≥ m} rk V j ≤ ∑_{j ≥ m} rk W j` for every `m`, and `χ(V) ≡ χ(W) (mod q)` when `W` has finite
+total rank, then the ranks `a j` of `V` are finite, vanish for `j > n`, and satisfy
+`∑_{j ≤ n} a j ≤ ∑_{j ≤ n} c j` and `∑ (−1)^j a j ≡ ∑ (−1)^j c j (mod q)`. -/
+theorem exists_ranks_of_tsum_Ici_le {q : ℤ} {n : ℕ} (c : ℕ → ℕ)
+    (hc : ∀ j, rankENat k (W j) = c j) (hcn : ∀ j, n < j → c j = 0)
+    (hfl : ∀ m : ℕ, ∑' j : Set.Ici m, rankENat k (V j) ≤ ∑' j : Set.Ici m, rankENat k (W j))
+    (hχ : ∑' j, rankENat k (W j) < ⊤ → gradedEulerChar k V ≡ gradedEulerChar k W [ZMOD q]) :
+    ∃ a : ℕ → ℕ, (∀ j, rankENat k (V j) = a j) ∧ (∀ j, n < j → a j = 0) ∧
+      ∑ j ∈ Finset.range (n + 1), a j ≤ ∑ j ∈ Finset.range (n + 1), c j ∧
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡
+        ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * c j [ZMOD q] := by
+  have hW0 : ∀ j, n + 1 ≤ j → rankENat k (W j) = 0 := fun j hj => by
+    rw [hc, hcn j (by omega)]; rfl
+  have hsum : ∀ m, ∑' j : Set.Ici m, rankENat k (V j) ≤
+      ((∑ j ∈ Finset.Ico m (n + 1), c j : ℕ) : ℕ∞) := fun m => by
+    refine (hfl m).trans_eq ?_
+    rw [tsum_Ici_eq_sum_Ico (f := fun j => rankENat k (W j)) m (n + 1) hW0]
+    push_cast
+    exact Finset.sum_congr rfl fun j _ => hc j
+  have hle : ∀ j, rankENat k (V j) ≤ ((∑ j ∈ Finset.Ico j (n + 1), c j : ℕ) : ℕ∞) := fun j =>
+    (le_tsum (fun i : Set.Ici j => rankENat k (V i)) ⟨j, Set.self_mem_Ici⟩).trans (hsum j)
+  have hV0 : ∀ j, n + 1 ≤ j → rankENat k (V j) = 0 := fun j hj => by
+    simpa [Finset.Ico_eq_empty (show ¬ j < n + 1 by omega)] using hle j
+  have : ∀ j, FiniteDimensional k (V j) := fun j =>
+    finiteDimensional_of_rankENat_lt_top ((hle j).trans_lt (ENat.natCast_lt_top _))
+  have : ∀ j, FiniteDimensional k (W j) := fun j =>
+    finiteDimensional_of_rankENat_lt_top (by rw [hc]; exact ENat.natCast_lt_top _)
+  have hcf : ∀ j, Module.finrank k (W j) = c j := fun j => by
+    exact_mod_cast rankENat_eq_finrank.symm.trans (hc j)
+  refine ⟨fun j => Module.finrank k (V j), fun j => rankENat_eq_finrank, fun j hj => ?_, ?_, ?_⟩
+  · exact_mod_cast rankENat_eq_finrank.symm.trans (hV0 j hj)
+  · have h := hsum 0
+    rw [tsum_Ici_eq_sum_Ico (f := fun j => rankENat k (V j)) 0 (n + 1) hV0,
+      ← Finset.range_eq_Ico] at h
+    simp only [rankENat_eq_finrank] at h
+    exact_mod_cast h
+  · have h := hχ (by
+      rw [tsum_eq_sum (s := Finset.range (n + 1)) fun j hj => hW0 j (by simpa using hj)]
+      exact ENat.sum_lt_top.mpr fun j _ => by rw [hc]; exact ENat.natCast_lt_top _)
+    rw [gradedEulerChar_eq_sum (n + 1) fun j hj =>
+        rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp (hV0 j hj)),
+      gradedEulerChar_eq_sum (n + 1) fun j hj =>
+        rank_zero_iff.mp (Cardinal.toENat_eq_zero.mp (hW0 j hj))] at h
+    simpa only [hcf] using h
+
+end Ranks
 
 section Definitions
 
@@ -302,194 +408,43 @@ theorem homologyEulerChar_fixed_bot :
       homologyEulerChar (relChainComplex (fixedComplex G K) ⊥ (ZMod p)) := by
   simp only [preFixedComplex_bot]
 
-/-- The ranks and Euler characteristics of a pair with finite total rank, as finite sums. -/
-theorem homology_data {κ : Type u} [LinearOrder κ] (K' : AbstractSimplicialComplex κ)
-    (L' : PreAbstractSimplicialComplex κ) (N : ℕ) (hN : ∀ s ∈ K', s.card ≤ N)
-    (hfd : ∀ j, FiniteDimensional (ZMod p) ((relChainComplex K' L' (ZMod p)).homology j)) :
-    (∀ m, ∑' j : Set.Ici m, rankENat (ZMod p) ((relChainComplex K' L' (ZMod p)).homology j) =
-      ((∑ j ∈ Finset.Ico m N,
-        Module.finrank (ZMod p) ((relChainComplex K' L' (ZMod p)).homology j) : ℕ) : ℕ∞)) ∧
-    homologyEulerChar (relChainComplex K' L' (ZMod p)) = ∑ j ∈ Finset.range N,
-      (-1 : ℤ) ^ j * Module.finrank (ZMod p) ((relChainComplex K' L' (ZMod p)).homology j) := by
-  have hv : ∀ j, N ≤ j → Subsingleton ((relChainComplex K' L' (ZMod p)).homology j) :=
-    fun j hj => subsingleton_relHomology (L := L') (ZMod p) hN hj
-  refine ⟨fun m => ?_, homologyEulerChar_eq_sum _ N hv⟩
-  rw [tsum_Ici_eq_sum_Ico (f := fun j => rankENat (ZMod p)
-      ((relChainComplex K' L' (ZMod p)).homology j)) m N fun j hj => by
-    have := hv j hj; exact rankENat_eq_zero]
-  push_cast
-  exact Finset.sum_congr rfl fun j _ => rankENat_eq_finrank
+/-- **The ranks of the fixed complex, prime order** (Bredon, proofs of Theorems III.5.1 and III.5.2,
+pp. 129–130): `Smith.exists_ranks_of_tsum_Ici_le` for the homology of `(K^G, L^G)` and `(K, L)`,
+by Theorems III.4.1 and III.4.3. -/
+theorem exists_fixed_homology_ranks (hS : SmithHypotheses K p g) (hK : ∃ N, ∀ s ∈ K, s.card ≤ N)
+    {n : ℕ} (c : ℕ → ℕ) (hc : ∀ j, rankENat (ZMod p) (relHomology K L p j) = c j)
+    (hcn : ∀ j, n < j → c j = 0) :
+    ∃ a : ℕ → ℕ, (∀ j, rankENat (ZMod p) (fixedHomology K L p G j) = a j) ∧
+      (∀ j, n < j → a j = 0) ∧
+      ∑ j ∈ Finset.range (n + 1), a j ≤ ∑ j ∈ Finset.range (n + 1), c j ∧
+      ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡
+        ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * c j [ZMOD p] :=
+  exists_ranks_of_tsum_Ici_le c hc hcn
+    (fun m => le_add_self.trans (floyd_rank_inequality hS hK le_rfl
+      (Nat.le_sub_one_of_lt (Fact.out : p.Prime).one_lt) m))
+    (homologyEulerChar_fixed_modEq hS hK)
 
 /-- **Theorem III.5.1 for a group of prime order** (Bredon, p. 129). -/
 theorem prime_fixed_isModHomologySphere (hS : SmithHypotheses K p g)
     (hK : ∃ N, ∀ s ∈ K, s.card ≤ N) {n : ℕ} (hsph : IsModHomologySphere p K n) :
     (IsEmpty (MulAction.fixedPoints G ι) ∧ (p ≠ 2 → Odd n)) ∨
       ∃ r ≤ n, IsModHomologySphere p (fixedComplex G K) r ∧ (p ≠ 2 → Even (n - r)) := by
-  have hp := (Fact.out : p.Prime)
-  obtain ⟨N₀, hN₀⟩ := hK
-  set N := max N₀ (n + 1) with hNdef
-  have hN : ∀ s ∈ K, s.card ≤ N := fun s hs => (hN₀ s hs).trans (le_max_left _ _)
-  have hNF := card_le_of_mem_fixedComplex (G := G) hN
-  -- the homology of `K`
-  have hfdK : ∀ j, FiniteDimensional (ZMod p) ((relChainComplex K ⊥ (ZMod p)).homology j) :=
-    fun j => finiteDimensional_of_rankENat_lt_top (by rw [hsph j]; exact ENat.natCast_lt_top _)
-  have hfrK : ∀ j, Module.finrank (ZMod p) ((relChainComplex K ⊥ (ZMod p)).homology j) =
-      (if j = 0 then 1 else 0) + (if j = n then 1 else 0) := fun j => by
-    have := hsph j; rw [rankENat_eq_finrank] at this; exact_mod_cast this
-  obtain ⟨hsumK, hχK⟩ := homology_data K ⊥ N hN hfdK
-  have hfin : ∑' j, rankENat (ZMod p) (relHomology K ⊥ p j) < ⊤ := by
-    rw [tsum_eq_sum (s := Finset.range N) fun j hj => by
-      have := subsingleton_relHomology (L := ⊥) (ZMod p) hN
-        (by simpa using hj : N ≤ j)
-      exact rankENat_eq_zero]
-    exact ENat.sum_lt_top.mpr fun j _ => by rw [hsph j]; exact ENat.natCast_lt_top _
-  have hχKv : homologyEulerChar (relChainComplex K ⊥ (ZMod p)) = 1 + (-1) ^ n := by
-    rw [hχK]
-    simp_rw [hfrK]
-    push_cast
-    simp_rw [mul_add, Finset.sum_add_distrib]
-    simp [Finset.sum_ite_eq', hNdef]
-  -- the homology of `K^G`
-  obtain ⟨hfdF', -⟩ := homologyEulerChar_eq_mul_add (L := ⊥) hS ⟨N, hN⟩ hfin
-  have hχ := homologyEulerChar_fixed_modEq (L := ⊥) hS ⟨N, hN⟩ hfin
-  have hfdF : ∀ j, FiniteDimensional (ZMod p)
-      ((relChainComplex (fixedComplex G K) ⊥ (ZMod p)).homology j) :=
-    fun j => by have := hfdF' j; rwa [fixedHomology_bot] at this
-  rw [homologyEulerChar_fixed_bot, hχKv] at hχ
-  obtain ⟨hsumF, hχF⟩ := homology_data (fixedComplex G K) ⊥ N hNF hfdF
-  let a : ℕ → ℕ := fun j =>
-    Module.finrank (ZMod p) ((relChainComplex (fixedComplex G K) ⊥ (ZMod p)).homology j)
-  have h41 : ∀ m, ∑ j ∈ Finset.Ico m N, a j ≤
-      ∑ j ∈ Finset.Ico m N, ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) := fun m => by
-    have h := le_trans le_add_self (floyd_rank_inequality (L := ⊥) hS ⟨N, hN⟩ le_rfl
-      (Nat.le_sub_one_of_lt hp.one_lt) m)
-    rw [show (∑' j : Set.Ici m, rankENat (ZMod p) (fixedHomology K ⊥ p G j)) =
-      ∑' j : Set.Ici m, rankENat (ZMod p)
-        ((relChainComplex (fixedComplex G K) ⊥ (ZMod p)).homology j) from
-      tsum_congr fun j => by rw [fixedHomology_bot]] at h
-    rw [hsumF m, hsumK m] at h
-    simp_rw [hfrK] at h
-    exact_mod_cast h
-  have hvan : ∀ j, n < j → a j = 0 := fun j hj => by
-    by_cases hjN : j < N
-    · have h := h41 (n + 1)
-      have hz : ∑ j ∈ Finset.Ico (n + 1) N,
-          ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) = 0 :=
-        Finset.sum_eq_zero fun i hi => by
-          rw [Finset.mem_Ico] at hi; simp [show i ≠ 0 by omega, show i ≠ n by omega]
-      rw [hz] at h
-      exact Finset.sum_eq_zero_iff.mp (Nat.le_zero.mp h) j (Finset.mem_Ico.mpr ⟨hj, hjN⟩)
-    · have := subsingleton_relHomology (K := fixedComplex G K) (L := ⊥) (ZMod p) hNF
-        (not_lt.mp hjN)
-      exact Module.finrank_zero_of_subsingleton
-  have hsplit : ∀ f : ℕ → ℤ, (∀ j, n < j → f j = 0) →
-      ∑ j ∈ Finset.range N, f j = ∑ j ∈ Finset.range (n + 1), f j := fun f hf =>
-    (Finset.sum_subset (Finset.range_mono (le_max_right _ _)) fun j _ hj =>
-      hf j (by simp at hj; omega)).symm
-  have hsum : ∑ j ∈ Finset.range (n + 1), a j ≤ 2 := by
-    have h := h41 0
-    rw [← Finset.range_eq_Ico] at h
-    have h' : ∑ j ∈ Finset.range N, ((if j = 0 then 1 else 0) + (if j = n then 1 else 0)) = 2 := by
-      rw [Finset.sum_add_distrib]; simp [Finset.sum_ite_eq', hNdef]
-    rw [h'] at h
-    refine le_trans (Finset.sum_le_sum_of_subset (Finset.range_mono (le_max_right _ _))) h
-  have hχF' : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡ 1 + (-1) ^ n [ZMOD p] := by
-    rw [← hsplit (fun j => (-1 : ℤ) ^ j * a j) fun j hj => by simp [hvan j hj]]
-    rw [hχF] at hχ
-    exact hχ
-  by_cases he : IsEmpty (MulAction.fixedPoints G ι)
-  · refine Or.inl ⟨he, fun hp2 => ?_⟩
-    have hz : ∀ j, a j = 0 := fun j => by
-      have := subsingleton_homology_of_isEmpty (fixedComplex G K) (k := ZMod p) ⊥ j
-      exact Module.finrank_zero_of_subsingleton
-    simp only [hz, Nat.cast_zero, mul_zero, Finset.sum_const_zero] at hχF'
-    rcases Nat.even_or_odd n with hn | hn
-    · exfalso
-      rw [hn.neg_one_pow] at hχF'
-      have := hχF'.dvd
-      have h2 : (p : ℤ) ∣ 2 := by simpa using this
-      have := Nat.le_of_dvd two_pos (Int.natCast_dvd_natCast.mp h2)
-      have := hp.two_le; omega
-    · exact hn
+  obtain ⟨a, ha, h⟩ := exists_fixed_homology_ranks (n := n) (L := ⊥) hS hK _ hsph
+    fun j hj => by simp [show j ≠ 0 by omega, show j ≠ n by omega]
+  refine sphere_ranks_or (Fact.out : p.Prime) (fun he j => ?_) (fun he => ?_)
+    ⟨a, fun j => by rw [← ha, fixedHomology_bot], h⟩
+  · have := subsingleton_homology_of_isEmpty (fixedComplex G K) (k := ZMod p) ⊥ j
+    exact rankENat_eq_zero
   · obtain ⟨v⟩ := not_isEmpty_iff.mp he
-    have h0 : 1 ≤ a 0 := by
-      have := one_le_rankENat_homology_zero (fixedComplex G K) (k := ZMod p) v
-      rw [rankENat_eq_finrank] at this
-      exact_mod_cast this
-    obtain ⟨r, hrn, har, hpar⟩ := sphere_ranks hp a hvan hsum h0 hχF'
-    refine Or.inr ⟨r, hrn, fun i => ?_, hpar⟩
-    rw [rankENat_eq_finrank]
-    exact_mod_cast har i
+    exact one_le_rankENat_homology_zero (fixedComplex G K) v
 
 /-- **Theorem III.5.2 for a group of prime order** (Bredon, p. 130). -/
 theorem prime_fixed_isModHomologyDisk (hS : SmithHypotheses K p g)
     (hK : ∃ N, ∀ s ∈ K, s.card ≤ N) {n : ℕ} (hdisk : IsModHomologyDisk p K L n) :
     ∃ r ≤ n, IsModHomologyDisk p (fixedComplex G K) (preFixedComplex G L) r ∧
-      (p ≠ 2 → Even (n - r)) := by
-  have hp := (Fact.out : p.Prime)
-  obtain ⟨N₀, hN₀⟩ := hK
-  set N := max N₀ (n + 1) with hNdef
-  have hN : ∀ s ∈ K, s.card ≤ N := fun s hs => (hN₀ s hs).trans (le_max_left _ _)
-  have hNF := card_le_of_mem_fixedComplex (G := G) hN
-  have hfdK : ∀ j, FiniteDimensional (ZMod p) ((relChainComplex K L (ZMod p)).homology j) :=
-    fun j => finiteDimensional_of_rankENat_lt_top (by rw [hdisk j]; exact ENat.natCast_lt_top _)
-  have hfrK : ∀ j, Module.finrank (ZMod p) ((relChainComplex K L (ZMod p)).homology j) =
-      if j = n then 1 else 0 := fun j => by
-    have := hdisk j; rw [rankENat_eq_finrank] at this; exact_mod_cast this
-  obtain ⟨hsumK, hχK⟩ := homology_data K L N hN hfdK
-  have hfin : ∑' j, rankENat (ZMod p) (relHomology K L p j) < ⊤ := by
-    rw [tsum_eq_sum (s := Finset.range N) fun j hj => by
-      have := subsingleton_relHomology (L := L) (ZMod p) hN
-        (by simpa using hj : N ≤ j)
-      exact rankENat_eq_zero]
-    exact ENat.sum_lt_top.mpr fun j _ => by rw [hdisk j]; exact ENat.natCast_lt_top _
-  have hχKv : homologyEulerChar (relChainComplex K L (ZMod p)) = (-1) ^ n := by
-    rw [hχK]
-    simp_rw [hfrK]
-    push_cast
-    simp [Finset.sum_ite_eq', hNdef]
-  obtain ⟨hfdF, -⟩ := homologyEulerChar_eq_mul_add hS ⟨N, hN⟩ hfin
-  have hχ := homologyEulerChar_fixed_modEq hS ⟨N, hN⟩ hfin
-  rw [hχKv] at hχ
-  obtain ⟨hsumF, hχF⟩ := homology_data (fixedComplex G K) (preFixedComplex G L) N hNF hfdF
-  let a : ℕ → ℕ := fun j => Module.finrank (ZMod p) (fixedHomology K L p G j)
-  have h41 : ∀ m, ∑ j ∈ Finset.Ico m N, a j ≤
-      ∑ j ∈ Finset.Ico m N, (if j = n then 1 else 0) := fun m => by
-    have h := le_trans le_add_self (floyd_rank_inequality (L := L) hS ⟨N, hN⟩ le_rfl
-      (Nat.le_sub_one_of_lt hp.one_lt) m)
-    rw [hsumF m, hsumK m] at h
-    simp_rw [hfrK] at h
-    exact_mod_cast h
-  have hvan : ∀ j, n < j → a j = 0 := fun j hj => by
-    by_cases hjN : j < N
-    · have h := h41 (n + 1)
-      have hz : ∑ j ∈ Finset.Ico (n + 1) N, (if j = n then 1 else 0) = 0 :=
-        Finset.sum_eq_zero fun i hi => by
-          rw [Finset.mem_Ico] at hi; simp [show i ≠ n by omega]
-      rw [hz] at h
-      exact Finset.sum_eq_zero_iff.mp (Nat.le_zero.mp h) j (Finset.mem_Ico.mpr ⟨hj, hjN⟩)
-    · have := subsingleton_relHomology (K := fixedComplex G K) (L := preFixedComplex G L)
-        (ZMod p) hNF (not_lt.mp hjN)
-      exact Module.finrank_zero_of_subsingleton
-  have hsplit : ∀ f : ℕ → ℤ, (∀ j, n < j → f j = 0) →
-      ∑ j ∈ Finset.range N, f j = ∑ j ∈ Finset.range (n + 1), f j := fun f hf =>
-    (Finset.sum_subset (Finset.range_mono (le_max_right _ _)) fun j _ hj =>
-      hf j (by simp at hj; omega)).symm
-  have hsum : ∑ j ∈ Finset.range (n + 1), a j ≤ 1 := by
-    have h := h41 0
-    rw [← Finset.range_eq_Ico] at h
-    have h' : ∑ j ∈ Finset.range N, (if j = n then 1 else 0) = 1 := by
-      simp [Finset.sum_ite_eq', hNdef]
-    rw [h'] at h
-    exact le_trans (Finset.sum_le_sum_of_subset (Finset.range_mono (le_max_right _ _))) h
-  have hχF' : ∑ j ∈ Finset.range (n + 1), (-1 : ℤ) ^ j * a j ≡ (-1) ^ n [ZMOD p] := by
-    rw [← hsplit (fun j => (-1 : ℤ) ^ j * a j) fun j hj => by simp [hvan j hj]]
-    rw [hχF] at hχ
-    exact hχ
-  obtain ⟨r, hrn, har, hpar⟩ := disk_ranks hp a hvan hsum hχF'
-  refine ⟨r, hrn, fun i => ?_, hpar⟩
-  rw [rankENat_eq_finrank]
-  exact_mod_cast har i
+      (p ≠ 2 → Even (n - r)) :=
+  exists_disk_ranks (Fact.out : p.Prime) (exists_fixed_homology_ranks hS hK _ hdisk
+    fun j hj => by simp [show j ≠ n by omega])
 
 end PrimeOrder
 

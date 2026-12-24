@@ -90,32 +90,32 @@ theorem card_supp_le_of_skelWeight_eq_zero {M k : ℕ} {x : Fin (M + 1) → ℝ}
       (mem_powersetCard.2 ⟨subset_univ _, hcard⟩)
   linarith
 
-/-- Pigeonhole: among `r` pairwise disjoint subsets of a set with `(k+2)r − 1` elements, one has at
-most `k + 1` elements. -/
-theorem exists_card_le_of_disjoint {M k : ℕ} (hM : M + 2 = (k + 2) * r)
-    (σ : Fin r → Finset (Fin (M + 1))) (hdisj : ∀ i j, i ≠ j → Disjoint (σ i) (σ j)) :
-    ∃ i, #(σ i) ≤ k + 1 := by
+/-- Pigeonhole for arbitrary vertex bounds: a disjoint family has a face of
+dimension at most `k` if `N + 2 ≤ r(k + 2)`. -/
+theorem exists_card_le_of_disjoint_le {N k : ℕ} (hN : N + 2 ≤ r * (k + 2))
+    (σ : Fin r → Finset (Fin (N + 1)))
+    (hdisj : ∀ i j, i ≠ j → Disjoint (σ i) (σ j)) :
+    ∃ i, (σ i).card ≤ k + 1 := by
   by_contra hc
   push Not at hc
-  have h1 : ∑ i, #(σ i) ≤ M + 1 := by
+  have hsum : ∑ i, (σ i).card ≤ N + 1 := by
     rw [← card_biUnion (fun i _ j _ hij => hdisj i j hij)]
     exact (card_le_univ _).trans (by simp)
-  have h2 : ∑ _i : Fin r, (k + 2) ≤ ∑ i, #(σ i) := sum_le_sum fun i _ => hc i
-  simp only [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at h2
-  have : r * (k + 2) = (k + 2) * r := mul_comm _ _
-  linarith
+  have hlarge : ∑ _i : Fin r, (k + 2) ≤ ∑ i, (σ i).card :=
+    sum_le_sum fun i _ => hc i
+  simp only [sum_const, card_univ, Fintype.card_fin, smul_eq_mul] at hlarge
+  omega
 
-/-- **The constraint lemma** [Gromov, 2.9.c; Blagojević–Frick–Ziegler, Lem. 4.1 (iii), 4.2;
-Sk16, Lemma 1.8; AKS, Lemma 2.1]. Let `M = (k+2)r − 2`. If some continuous map `Δ_M → ℝ^d` maps no
-`r` pairwise disjoint faces of dimension `≤ k` to a common point (an almost `r`-embedding of the
-`k`-skeleton, extended to `Δ_M`), then there is an almost `r`-embedding `Δ_M → ℝ^{d+1}`. -/
-theorem constraint_lemma {k d : ℕ} (hr : 1 ≤ r)
-    (h : ¬ TopPrescribableAt r d ((k + 2) * r - 2) (fun _ => k)) :
-    ∃ F : (Fin ((k + 2) * r - 2 + 1) → ℝ) → Fin (d + 1) → ℝ, IsAlmostEmb r F := by
+/-- The constraint lemma for every `N` with `N + 2 ≤ r(k + 2)`: if some continuous map
+`Δ_N → ℝ^d` maps no `r` pairwise disjoint faces of dimension `≤ k` to a common point, then there is
+an almost `r`-embedding `Δ_N → ℝ^{d+1}`. -/
+theorem exists_isAlmostEmb_of_not_topPrescribableAt {N k d : ℕ} (hN : N + 2 ≤ r * (k + 2))
+    (h : ¬ TopPrescribableAt r d N (fun _ => k)) :
+    ∃ F : (Fin (N + 1) → ℝ) → Fin (d + 1) → ℝ, IsAlmostEmb r F := by
   unfold TopPrescribableAt at h
   push Not at h
   obtain ⟨f, hf, hno⟩ := h
-  let F : (Fin ((k + 2) * r - 2 + 1) → ℝ) → Fin (d + 1) → ℝ :=
+  let F : (Fin (N + 1) → ℝ) → Fin (d + 1) → ℝ :=
     fun x j => if hj : (j : ℕ) < d then f x ⟨j, hj⟩ else skelWeight k x
   refine ⟨F, ?_, ?_⟩
   · refine continuousOn_pi.2 fun j => ?_
@@ -127,8 +127,7 @@ theorem constraint_lemma {k d : ℕ} (hr : 1 ≤ r)
   · rintro σ - hdisj ⟨y, hy⟩
     simp only [Set.mem_image] at hy
     choose x hx hxy using hy
-    have hP : 2 ≤ (k + 2) * r := by nlinarith
-    obtain ⟨i₀, hi₀⟩ := exists_card_le_of_disjoint (Nat.sub_add_cancel hP) σ hdisj
+    obtain ⟨i₀, hi₀⟩ := exists_card_le_of_disjoint_le hN σ hdisj
     have hlast : ∀ i, skelWeight k (x i) = y (Fin.last d) := fun i => by
       have := congrFun (hxy i) (Fin.last d)
       simpa [F] using this
@@ -142,6 +141,14 @@ theorem constraint_lemma {k d : ℕ} (hr : 1 ≤ r)
     funext j
     have := congrFun (hxy i) (Fin.castSucc j)
     simpa [F] using this
+/-- **The constraint lemma** [Gromov, 2.9.c; Blagojević–Frick–Ziegler, Lem. 4.1 (iii), 4.2;
+Sk16, Lemma 1.8; AKS, Lemma 2.1]. Let `M = (k+2)r − 2`. If some continuous map `Δ_M → ℝ^d` maps no
+`r` pairwise disjoint faces of dimension `≤ k` to a common point (an almost `r`-embedding of the
+`k`-skeleton, extended to `Δ_M`), then there is an almost `r`-embedding `Δ_M → ℝ^{d+1}`. -/
+theorem constraint_lemma {k d : ℕ} (hr : 1 ≤ r)
+    (h : ¬ TopPrescribableAt r d ((k + 2) * r - 2) (fun _ => k)) :
+    ∃ F : (Fin ((k + 2) * r - 2 + 1) → ℝ) → Fin (d + 1) → ℝ, IsAlmostEmb r F :=
+  exists_isAlmostEmb_of_not_topPrescribableAt (by have := Nat.mul_le_mul_right 2 hr; grind) h
 
 /-- The constraint lemma for any `N` with `N = (k+2)r − 2`. -/
 theorem constraint_lemma' {k d N : ℕ} (hr : 1 ≤ r) (hN : N = (k + 2) * r - 2)

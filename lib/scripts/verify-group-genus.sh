@@ -39,7 +39,7 @@ if "$skip_replay"; then
 else
   echo "Replaying Schwarz genus modules through Lean's kernel"
   for module in "${modules[@]}"; do
-    lake env leanchecker -v "$module"
+    lake env "${LEANCHECKER:-leanchecker}" -v "$module"
   done
   echo "Schwarz genus verification passed."
 fi

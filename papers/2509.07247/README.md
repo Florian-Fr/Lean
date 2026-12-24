@@ -428,6 +428,7 @@ author.
 | Continuity of masses of halfspaces and quadrants | `continuous_measureReal_setOf_forall_nonneg` | [`Masses.lean`](FanCovering/Masses.lean), [`MassPartition/HalfSpace.lean`](../../lib/TopComb/MassPartition/HalfSpace.lean) |
 | A `ℤ/2`-map `Sⁿ → B(G)` gives one into the part of `B₀(G)` where each half has weight `1/2` | `BoxB.exists_balanced_map` | [`LocalChromatic.lean`](FanCovering/LocalChromatic.lean) |
 | Ky Fan (1982), evenly distributed families on the sphere, with colors in a finite set, and the finite coloring theorem | `theorem_1`, `theorem_2` | [`EvenDistribution.lean`](FanCovering/EvenDistribution.lean) |
+| Simonyi–Tardos ([Zig-zag theorem, §3.3](https://arxiv.org/abs/math/0407075)). If the coindex of `B₀(G)` is at least `t − 1`, every proper coloring of a finite graph `G` by a linearly ordered set contains a complete bipartite subgraph on `t` distinctly colored vertices. In increasing order of color the vertices alternate between the two sides. | `zigzag` | [`Zigzag.lean`](FanCovering/Zigzag.lean) |
 | Simonyi–Tardos ([Theorem 3](https://arxiv.org/abs/math/0512019)). Given `d + 1` colors and coindex at least `d` for `B₀(G)`, every prescribed bipartition of the colors occurs on a complete bipartite subgraph with one vertex of each color. | `prescribed_bipartition` | [`PrescribedBipartition.lean`](FanCovering/PrescribedBipartition.lean) |
 
 ## Dependencies

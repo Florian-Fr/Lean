@@ -259,42 +259,7 @@ of at most `d + 1` of them. -/
 theorem exists_small_subset_of_mem {ι : Type*} [DecidableEq ι] (x : ι → Fin d → ℝ)
     {P : Finset ι} {p : Fin d → ℝ} (hp : p ∈ convexHull ℝ (x '' ↑P)) :
     ∃ B ⊆ P, #B ≤ d + 1 ∧ p ∈ convexHull ℝ (x '' ↑B) := by
-  obtain ⟨i₀, -⟩ : P.Nonempty := by
-    by_contra h
-    rw [not_nonempty_iff_eq_empty] at h
-    simp [h] at hp
-  rw [convexHull_eq_union] at hp
-  simp only [Set.mem_iUnion, exists_prop] at hp
-  obtain ⟨t, ht, hai, hpt⟩ := hp
-  have hcard : #t ≤ d + 1 := by
-    have h1 := hai.card_le_finrank_succ
-    have h2 := Submodule.finrank_le (vectorSpan ℝ (Set.range ((↑) : t → Fin d → ℝ)))
-    rw [Module.finrank_fin_fun] at h2
-    rw [Fintype.card_coe] at h1
-    omega
-  classical
-  set sel : (Fin d → ℝ) → ι := fun z =>
-    if h : ∃ i ∈ P, x i = z then h.choose else i₀ with hsel
-  have hsel_spec : ∀ z ∈ t, sel z ∈ P ∧ x (sel z) = z := fun z hz => by
-    have h : ∃ i ∈ P, x i = z := by
-      obtain ⟨i, hi, hiz⟩ := ht hz
-      exact ⟨i, hi, hiz⟩
-    simp only [hsel, dite_eq_left h]
-    exact h.choose_spec
-  refine ⟨t.image sel, fun i hi => ?_, card_image_le.trans hcard, ?_⟩
-  · obtain ⟨z, hz, rfl⟩ := mem_image.1 hi
-    exact (hsel_spec z hz).1
-  · have : x '' ↑(t.image sel) = ↑t := by
-      ext z
-      simp only [coe_image, Set.mem_image, mem_coe]
-      constructor
-      · rintro ⟨_, ⟨y, hy, rfl⟩, rfl⟩
-        rw [(hsel_spec y hy).2]
-        exact hy
-      · intro hz
-        exact ⟨sel z, ⟨z, hz, rfl⟩, (hsel_spec z hz).2⟩
-    rw [this]
-    exact hpt
+  simpa using Kirchberger.exists_subset_card_le x hp
 
 /-- **Common points of the hulls** of the classes of a coloring of positions of a sequence whose
 lifts become super-dominant under a linear map `T`: there are at least `(r - 1)(d + 1) + 1`

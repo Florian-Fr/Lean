@@ -48,6 +48,10 @@ modules=(
   ErdosKneser.Section6
 )
 for module in "${modules[@]}"; do
-  EK_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  if [[ -n "${LEANCHECKER:-}" ]]; then
+    lake env "$LEANCHECKER" -v "$module"
+  else
+    EK_REPLAY_MODULE="$module" lake env lean KernelReplay.lean
+  fi
 done
 echo "arXiv:1712.03456 verification passed."

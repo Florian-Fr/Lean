@@ -997,3 +997,35 @@ info: 'TopComb.BurnsideRing.bijective_toPiLocalized_burnside' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BurnsideRing.bijective_toPiLocalized_burnside
+
+#check @TopComb.BurnsideRing.subconjFamily
+/--
+info: 'TopComb.BurnsideRing.subconjFamily' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.subconjFamily
+
+#check @TopComb.BurnsideRing.primeFamily
+/--
+info: 'TopComb.BurnsideRing.primeFamily' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.primeFamily
+
+#check @TopComb.BurnsideRing.familyIdeal
+/--
+info: 'TopComb.BurnsideRing.familyIdeal' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.familyIdeal
+
+#check @TopComb.BurnsideRing.FamilyQuotient
+/--
+info: 'TopComb.BurnsideRing.FamilyQuotient' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.BurnsideRing.FamilyQuotient

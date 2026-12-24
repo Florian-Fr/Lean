@@ -1,8 +1,8 @@
 Toolchain
 Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
-✔ [15330/15334] Built KushkuleyBalanov.Chapter3.ArrangementPosition (8.5s)
-✔ [15332/15334] Built KushkuleyBalanov (4.1s)
-Build completed successfully (15334 jobs).
+✔ [15406/15410] Built KushkuleyBalanov.Chapter3.ChainZeros (9.1s)
+✔ [15408/15410] Built KushkuleyBalanov (2.8s)
+Build completed successfully (15410 jobs).
 Declarations and transitive axioms
 KushkuleyBalanov.IsFreeAction.{u_1, u_2} (G : Type u_1) (X : Type u_2) [Group G] [MulAction G X] : Prop
 KushkuleyBalanov.IsSemifreeAction.{u_1, u_2} (G : Type u_1) (X : Type u_2) [Group G] [MulAction G X] : Prop
@@ -2534,6 +2534,409 @@ KushkuleyBalanov.theorem_3_1_three_types.{u_1, u_2} {a b c : ℕ} {G : Type u_1}
                         o.degree o ⋯ u - o.degree o ⋯ v = n ∧
                           q.degree q ⋯ f - q.degree q ⋯ g = m * ↑(Nat.card Q) + β * n ∧
                             s.degree s ⋯ φ - s.degree s ⋯ ψ = l * ↑(Nat.card G) + α * m * ↑(Nat.card Q) + α * β * n
+KushkuleyBalanov.HasNormalGerms.liftIndex.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {m p q : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)] {X Y : Type} [NormedAddCommGroup X]
+  [NormedSpace ℝ X] [FiniteDimensional ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y]
+  [ChartedSpace X (↑(Metric.sphere 0 1) × ℝ)] [ChartedSpace Y ↥(KushkuleyBalanov.sphereFixedSpace μ)]
+  [ChartedSpace ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) V]
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f x‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  (hg : KushkuleyBalanov.HasNormalGerms ρ μ f hb F) (hne : ∃ x, f x = 0) (hx : Module.finrank ℝ X = p)
+  (hy : Module.finrank ℝ Y = p) (hs : m + 1 = p) (ha : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) = p)
+  (ht : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = q)
+  (hv : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = q)
+  (s : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ) X p)
+  (a : TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)) Y p)
+  (t :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      q)
+  (b :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      q)
+  (O :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (p + q))
+  (Z :
+    TauCeti.HomologicalOrientation V (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (p + q))
+  (hw : ∀ (y : ↑(Metric.sphere 0 1) × ℝ), TopComb.EquivHopf.CupOriented ⋯ (s y) (t 0) ((O.comap ⋯) (y, 0)))
+  (hz : TopComb.EquivHopf.CupOriented ⋯ (a 0) (b 0) ((Z.comap ⋯) (0, 0))) :
+  ∃ u,
+    (∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y)) ∧
+      ∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval),
+        f x = 0 →
+          O.localIndex Z (F.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+              (KushkuleyBalanov.cylinderIncl ↑(Metric.sphere 0 1) ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2)) =
+            s.localIndex a (f.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+                (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x) *
+              t.localIndex b (TopComb.EquivHopf.normalCone u) 0
+KushkuleyBalanov.HasNormalGerms.chainContribution.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] {m l : ℕ}
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  [hd : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  [ChartedSpace
+      ((EuclideanSpace ℝ (Fin l) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ)
+      (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace
+      (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)) ×
+        ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ)
+      ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))]
+  [ChartedSpace ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ)
+      (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace
+      (↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)) ×
+        ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ)
+      V]
+  {d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)))}
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))}
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} {hb : ∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d x‖ ≤ 1}
+  {hf : ∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f x‖ ≤ 1}
+  (h₁ :
+    KushkuleyBalanov.HasNormalGerms (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb f)
+  (h₂ : KushkuleyBalanov.HasNormalGerms (ρ.comp H.subtype) (μ.comp H.subtype) f hf F)
+  (hr : KushkuleyBalanov.RegularCylinderOff (EuclideanSpace ℝ (Fin l)) ∅ d)
+  (hends : ∀ (x : ↑(Metric.sphere 0 1)), d (x, 0) ≠ 0 ∧ d (x, 1) ≠ 0) (hne : ∃ x, d x = 0)
+  (htop :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) =
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)))
+  (hmid :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) =
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+  (hamb : Module.finrank ℝ E = Module.finrank ℝ V)
+  (s :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ) (EuclideanSpace ℝ (Fin l) × ℝ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (a :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)))
+      (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)))
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (t :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ)
+      (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ))
+  (b :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ)
+      (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ))
+  (s' :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin l) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)) +
+        Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ))
+  (a' :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+      (↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)) ×
+        ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)) +
+        Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ))
+  (t' :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ)
+      (↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ))
+  (b' :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ)
+      (↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ))
+  (O :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)) +
+          Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ +
+        Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ))
+  (T :
+    TauCeti.HomologicalOrientation V
+      (↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)) ×
+        ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)) +
+          Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))ᗮ +
+        Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ))
+  (hi : ∀ (y : ↑(Metric.sphere 0 1) × ℝ), TopComb.EquivHopf.CupOriented ⋯ (s y) (t 0) ((s'.comap ⋯) (y, 0)))
+  (hj : TopComb.EquivHopf.CupOriented ⋯ (a 0) (b 0) ((a'.comap ⋯) (0, 0)))
+  (hw : ∀ (y : ↑(Metric.sphere 0 1) × ℝ), TopComb.EquivHopf.CupOriented ⋯ (s' y) (t' 0) ((O.comap ⋯) (y, 0)))
+  (hz : TopComb.EquivHopf.CupOriented ⋯ (a' 0) (b' 0) ((T.comap ⋯) (0, 0))) :
+  have i := fun x =>
+    O.localIndex T (F.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl ↑(Metric.sphere 0 1)
+        ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype))
+            ((KushkuleyBalanov.fixedSphereIncl (KushkuleyBalanov.fixedQuotient ρ H)) x.1),
+          x.2));
+  have j := fun x =>
+    s.localIndex a (d.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x);
+  ∃ u v,
+    (∀ (g : G ⧸ H) (x y : ↑(Metric.sphere 0 1)),
+        ((KushkuleyBalanov.fixedQuotient ρ H) g) ↑↑x = ↑↑y →
+          ((KushkuleyBalanov.fixedQuotient μ H) g) ↑↑(u x) = ↑↑(u y)) ∧
+      (∀ (g : ↥H) (x y : ↑(Metric.sphere 0 1)),
+          ((ρ.comp H.subtype) g) ↑↑x = ↑↑y → ((μ.comp H.subtype) g) ↑↑(v x) = ↑↑(v y)) ∧
+        have α :=
+          t.localIndex b (TopComb.EquivHopf.normalCone u) 0 * t'.localIndex b' (TopComb.EquivHopf.normalCone v) 0;
+        (∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), d x = 0 → (j x = 1 ∨ j x = -1) ∧ i x = j x * α) ∧
+          ∀ (D : Finset (↑(Metric.sphere 0 1) × ↑unitInterval)), (∀ x ∈ D, d x = 0) → ∑ x ∈ D, i x = (∑ x ∈ D, j x) * α
+KushkuleyBalanov.lemma_3_8_chain_deficit.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n m : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1)
+  (hmid :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) <
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+  (hm :
+    KushkuleyBalanov.IsSemifreeCylinder (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H)
+      (KushkuleyBalanov.fixedEnd (ρ.comp H.subtype) (μ.comp H.subtype) φ ⋯)
+      (KushkuleyBalanov.fixedEnd (ρ.comp H.subtype) (μ.comp H.subtype) ψ ⋯) d f)
+  (hg :
+    KushkuleyBalanov.HasNormalGerms (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb f)
+  (htop :
+    (∃ p, d p = 0) →
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) =
+        Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      KushkuleyBalanov.IsSemifreeCylinder (ρ.comp H.subtype) (μ.comp H.subtype) φ ψ f F ∧
+        KushkuleyBalanov.HasNormalGerms ρ μ (KushkuleyBalanov.ambientFixedMap ρ μ H d) ⋯ F
+KushkuleyBalanov.IsChainCylinder.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] {n m : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) (l : ℕ)
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)) : Prop
+KushkuleyBalanov.IsChainCylinder.fixed.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] {n m : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) {l : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (c : KushkuleyBalanov.IsChainCylinder ρ μ H φ ψ hφ hψ f d hb l F)
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  F ((KushkuleyBalanov.fixedSphereIncl ρ) x, t) = ↑((KushkuleyBalanov.ambientFixedMap ρ μ H d) (x, t))
+KushkuleyBalanov.IsChainCylinder.zeroSet.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] {n m : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) {l : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (c : KushkuleyBalanov.IsChainCylinder ρ μ H φ ψ hφ hψ f d hb l F) :
+  ⇑F ⁻¹' {0} =
+    Prod.map (⇑(KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype))) id ''
+        (Prod.map (⇑(KushkuleyBalanov.fixedSphereIncl (KushkuleyBalanov.fixedQuotient ρ H))) id '' ⇑d ⁻¹' {0} ∪
+          {p | p.1 ∉ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl (KushkuleyBalanov.fixedQuotient ρ H)) ∧ f p = 0}) ∪
+      {p | p.1 ∉ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) ∧ F p = 0}
+KushkuleyBalanov.IsChainCylinder.finite.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] {n m : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) {l : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (c : KushkuleyBalanov.IsChainCylinder ρ μ H φ ψ hφ hψ f d hb l F) :
+  (⇑F ⁻¹' {0}).Finite
+KushkuleyBalanov.lemma_3_8_chain_relative.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n m : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) {l : ℕ}
+  [hl : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  (hmid :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) ≤
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+  (htop :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) ≤ Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (hm :
+    KushkuleyBalanov.IsSemifreeCylinder (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H)
+      (KushkuleyBalanov.fixedEnd (ρ.comp H.subtype) (μ.comp H.subtype) φ ⋯)
+      (KushkuleyBalanov.fixedEnd (ρ.comp H.subtype) (μ.comp H.subtype) ψ ⋯) d f)
+  (hg :
+    KushkuleyBalanov.HasNormalGerms (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb f)
+  (hr : KushkuleyBalanov.RegularCylinderOff (EuclideanSpace ℝ (Fin l)) ∅ d) :
+  ∃ F, KushkuleyBalanov.IsChainCylinder ρ μ H φ ψ hφ hψ f d hb l F
+KushkuleyBalanov.lemma_3_8_three_stabilizers.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n m : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) = m + 1)]
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1) {l : ℕ}
+  [hl : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) = l + 1)]
+  (hmid :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) ≤
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+  (htop :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) ≤ Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)) :
+  ∃ F f d,
+    ∃ (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1),
+      KushkuleyBalanov.IsChainCylinder ρ μ H φ ψ hφ hψ f d hb l F ∧ (⇑F ⁻¹' {0}).Finite
+KushkuleyBalanov.mem_subgroupNormal_iff.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal]
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))) :
+  x ∈ (KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ ↔
+    ↑x ∈ (KushkuleyBalanov.sphereFixedSpace ρ)ᗮ
+KushkuleyBalanov.subgroupNormalIncl.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] :
+  ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ →ₗᵢ[ℝ]
+    ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ
+KushkuleyBalanov.subgroupNormalIncl_apply.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal]
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ) :
+  ↑((KushkuleyBalanov.subgroupNormalIncl ρ H) x) = ↑↑x
+KushkuleyBalanov.subgroupNormalSphereIncl.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] :
+  C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))
+KushkuleyBalanov.subgroupNormalSphereIncl_apply.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal]
+  (x : ↑(Metric.sphere 0 1)) :
+  ↑((KushkuleyBalanov.subgroupNormalSphereIncl ρ H) x) = (KushkuleyBalanov.subgroupNormalIncl ρ H) ↑x
+KushkuleyBalanov.extend_chainDirection.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V)
+  (htop :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hu :
+    ∀ (g : G ⧸ H) (x y : ↑(Metric.sphere 0 1)),
+      ((KushkuleyBalanov.fixedQuotient ρ H) g) ↑↑x = ↑↑y → ((KushkuleyBalanov.fixedQuotient μ H) g) ↑↑(u x) = ↑↑(u y)) :
+  ∃ ψ,
+    (∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(ψ x) = ↑↑(ψ y)) ∧
+      ∀ (x : ↑(Metric.sphere 0 1)),
+        ψ ((KushkuleyBalanov.subgroupNormalSphereIncl ρ H) x) = (KushkuleyBalanov.subgroupNormalSphereIncl μ H) (u x)
+KushkuleyBalanov.exists_chainDirection.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V)
+  (hmid :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) ≤
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+  (htop :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)) :
+  ∃ ψ, ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(ψ x) = ↑↑(ψ y)
+KushkuleyBalanov.EqualZeroRanks.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)) : Prop
+KushkuleyBalanov.orthogonalFixed_subgroup.{u_1} {G : Type u_1} [Group G] {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (K : Subgroup G) :
+  KushkuleyBalanov.orthogonalFixed ρ K = KushkuleyBalanov.sphereFixedSpace (ρ.comp K.subtype)
+KushkuleyBalanov.orthogonalFixed_top.{u_1} {G : Type u_1} [Group G] {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  KushkuleyBalanov.orthogonalFixed ρ ⊤ = KushkuleyBalanov.sphereFixedSpace ρ
+KushkuleyBalanov.orthogonalFixed_bot.{u_1} {G : Type u_1} [Group G] {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) : KushkuleyBalanov.orthogonalFixed ρ ⊥ = ⊤
+KushkuleyBalanov.IsSemifreeCylinder.rank_eq_off.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)] {φ ψ : C(↑(Metric.sphere 0 1), V)}
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (h : KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) (hz : F (x, t) = 0)
+  (hx : ↑x ∉ KushkuleyBalanov.sphereFixedSpace ρ) : Module.finrank ℝ E = Module.finrank ℝ V
+KushkuleyBalanov.equalZeroRanks_of_middle.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G)
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) {n : ℕ} [Fact (Module.finrank ℝ E = n + 1)]
+  {φ ψ : C(↑(Metric.sphere 0 1), V)} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))}
+  (h : KushkuleyBalanov.IsSemifreeCylinder (ρ.comp H.subtype) (μ.comp H.subtype) φ ψ f F)
+  (ht :
+    ∀ (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (x, t) = 0 →
+        ↑↑x ∈ KushkuleyBalanov.sphereFixedSpace ρ →
+          Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) =
+            Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (hm :
+    ∀ (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (x, t) = 0 →
+        ↑↑x ∉ KushkuleyBalanov.sphereFixedSpace ρ →
+          Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) =
+            Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))) :
+  KushkuleyBalanov.EqualZeroRanks ρ μ F
+KushkuleyBalanov.lemma_3_8_three_zeros.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G)
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) [Finite G] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (hmid :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) ≤
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype)))
+  (htop :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) ≤ Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      (∀ (x : ↑(Metric.sphere 0 1)), F (x, 0) = φ x) ∧
+        (∀ (x : ↑(Metric.sphere 0 1)), F (x, 1) = ψ x) ∧
+          (∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖F p‖ ≤ 1) ∧
+            (⇑F ⁻¹' {0}).Finite ∧ KushkuleyBalanov.EqualZeroRanks ρ μ F
 KushkuleyBalanov.exists_homotopy_on_of_fixed.{u_1, u_2, u_3} {G : Type u_1} [Group G] [Finite G] {X : Type u_2}
   {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [MulAction G X] [ContinuousConstSMul G X]
   [TopologicalSpace Y] [T2Space Y] [CompactSpace Y] [MulAction G Y] [ContinuousConstSMul G Y] (n : Subgroup G → ℕ)
@@ -2756,6 +3159,112 @@ KushkuleyBalanov.theorem_3_1_bottom_of_coveringDim.{u_1} {G : Type u_1} [Group G
       coveringDim ↥(TopComb.fixedSubMulAction L M) = coveringDim ↥(TopComb.fixedSubMulAction L ↑(Metric.sphere 0 1)) →
         IsCoprime (α (TopComb.orbitTypeOf G x)) ↑(Nat.card ↥L)) :
   ∃ b, o.degree oS hE φ - o.degree oS hE ψ = ∑ L ∈ S, α L * b L * ↑(KushkuleyBalanov.orbitSize L)
+KushkuleyBalanov.cylinderClamp.{u_1} (M : Type u_1) [TopologicalSpace M] : C(M × ℝ, M × ↑unitInterval)
+KushkuleyBalanov.cylinderClamp_incl.{u_1} (M : Type u_1) [TopologicalSpace M] (p : M × ↑unitInterval) :
+  (KushkuleyBalanov.cylinderClamp M) (KushkuleyBalanov.cylinderIncl M p) = p
+KushkuleyBalanov.cylinderIncl_clamp.{u_1} (M : Type u_1) [TopologicalSpace M] (p : M × ↑unitInterval) (h₀ : p.2 ≠ 0)
+  (h₁ : p.2 ≠ 1) :
+  KushkuleyBalanov.cylinderIncl M ∘ ⇑(KushkuleyBalanov.cylinderClamp M) =ᶠ[nhds (KushkuleyBalanov.cylinderIncl M p)] id
+KushkuleyBalanov.exists_cylinder_end_adjustment.{u_1} {G : Type u_1} [Group G] {M V : Type} [TopologicalSpace M]
+  [CompactSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V] (τ : G →* Equiv.Perm M) (ρ : G →* V ≃L[ℝ] V)
+  (hρ : ∀ (g : G) (v : V), ‖(ρ g) v‖ = ‖v‖) (B : C(M × ↑unitInterval, V))
+  (hB : ∀ (g : G) (x : M) (t : ↑unitInterval), B ((τ g) x, t) = (ρ g) (B (x, t)))
+  (hb : ∀ (p : M × ↑unitInterval), ‖B p‖ ≤ 1) {N : Set M} (hN : IsClosed N) (hz : ∀ x ∈ N, B (x, 0) ≠ 0 ∧ B (x, 1) ≠ 0)
+  (φ ψ : C(M, V)) (hφ : ∀ (g : G) (x : M), φ ((τ g) x) = (ρ g) (φ x))
+  (hψ : ∀ (g : G) (x : M), ψ ((τ g) x) = (ρ g) (ψ x)) (hbφ : ∀ (x : M), ‖φ x‖ ≤ 1) (hbψ : ∀ (x : M), ‖ψ x‖ ≤ 1) :
+  ∃ A,
+    (∀ (g : G) (x : M) (t : ↑unitInterval), A ((τ g) x, t) = (ρ g) (A (x, t))) ∧
+      (∀ (p : M × ↑unitInterval), ‖A p‖ ≤ 1) ∧
+        (∀ (x : M), A (x, 0) = φ x) ∧
+          (∀ (x : M), A (x, 1) = ψ x) ∧
+            (∀ (x : M), B (x, 0) = φ x → B (x, 1) = ψ x → ∀ (t : ↑unitInterval), A (x, t) = B (x, t)) ∧
+              ∀ (p : M × ↑unitInterval), p.1 ∈ N → B p = 0 → ⇑A =ᶠ[nhds p] ⇑B
+KushkuleyBalanov.fixedModel_congr_germ.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (f d : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (hd : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval)
+  (hg : ⇑f =ᶠ[nhds (x, t)] ⇑d) :
+  ⇑(KushkuleyBalanov.fixedModel ρ μ f hb) =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) x, t)]
+    ⇑(KushkuleyBalanov.fixedModel ρ μ d hd)
+KushkuleyBalanov.fixedEnd_quotient.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] (φ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x)) (q : G ⧸ H)
+  (x : ↑(Metric.sphere 0 1)) :
+  (KushkuleyBalanov.fixedEnd (ρ.comp H.subtype) (μ.comp H.subtype) φ ⋯)
+      (KushkuleyBalanov.orthogonalSphereMap (KushkuleyBalanov.fixedQuotient ρ H) q x) =
+    ((KushkuleyBalanov.fixedQuotient μ H) q) ((KushkuleyBalanov.fixedEnd (ρ.comp H.subtype) (μ.comp H.subtype) φ ⋯) x)
+KushkuleyBalanov.quotientCylinder_equivariant.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hf :
+    ∀ (q : G ⧸ H) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (KushkuleyBalanov.orthogonalSphereMap (KushkuleyBalanov.fixedQuotient ρ H) q x, t) =
+        ((KushkuleyBalanov.fixedQuotient μ H) q) (f (x, t)))
+  (g : G) (x y : ↑(Metric.sphere 0 1)) (h : (ρ g) ↑↑x = ↑↑y) (t : ↑unitInterval) : (μ g) ↑(f (x, t)) = ↑(f (y, t))
+KushkuleyBalanov.exists_cylinder_of_restriction.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hfree :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (hf :
+    ∀ (q : G ⧸ H) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (KushkuleyBalanov.orthogonalSphereMap (KushkuleyBalanov.fixedQuotient ρ H) q x, t) =
+        ((KushkuleyBalanov.fixedQuotient μ H) q) (f (x, t)))
+  (h₀ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (h₁ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (A : C(↑(Metric.sphere 0 1) × ↑unitInterval, V))
+  (he :
+    ∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      A (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (A (x, t)))
+  (ha : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖A p‖ ≤ 1)
+  (hz :
+    ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+      A p = 0 → p.1 ∈ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)))
+  (r : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hr :
+    ∀ (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      A ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x, t) = ↑(r (x, t)))
+  (hg : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), f p = 0 → ⇑f =ᶠ[nhds p] ⇑r) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      KushkuleyBalanov.IsSemifreeCylinder (ρ.comp H.subtype) (μ.comp H.subtype) φ ψ f F ∧
+        ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+          f p = 0 → ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) p.1, p.2)] ⇑A
+KushkuleyBalanov.RegularCylinderOff {M V : Type} [TopologicalSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V]
+  (E : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [ChartedSpace E M] (N : Set M) (F : C(M × ↑unitInterval, V)) :
+  Prop
+KushkuleyBalanov.lemma_3_8_cylinder_model.{u_1} {M V : Type} [TopologicalSpace M] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] {G : Type u_1} [Group G] [Finite G] {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E] [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] [CompactSpace M] [FiniteDimensional ℝ V] (τ : G →* Equiv.Perm M)
+  (hτ : ∀ (g : G), ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ↑⊤ ⇑(τ g)) (ρ : G →* V ≃L[ℝ] V)
+  (hρ : ∀ (g : G) (v : V), ‖(ρ g) v‖ = ‖v‖) (hdim : Module.finrank ℝ E + 1 ≤ Module.finrank ℝ V) {N : Set M}
+  (hc : IsClosed N) (hi : ∀ (g : G), ∀ x ∈ N, (τ g) x ∈ N) (hf : ∀ x ∉ N, ∀ (g : G), (τ g) x = x → g = 1)
+  (φ ψ : C(M, V)) (hφ : ∀ (g : G) (x : M), φ ((τ g) x) = (ρ g) (φ x))
+  (hψ : ∀ (g : G) (x : M), ψ ((τ g) x) = (ρ g) (ψ x)) (hbφ : ∀ (x : M), ‖φ x‖ = 1) (hbψ : ∀ (x : M), ‖ψ x‖ = 1)
+  (B : C(M × ↑unitInterval, V)) (hB : ∀ (g : G) (x : M) (t : ↑unitInterval), B ((τ g) x, t) = (ρ g) (B (x, t)))
+  (hb : ∀ (p : M × ↑unitInterval), ‖B p‖ ≤ 1) (h₀ : ∀ x ∈ N, B (x, 0) = φ x) (h₁ : ∀ x ∈ N, B (x, 1) = ψ x)
+  (hz : ∀ (p : M × ↑unitInterval), p.1 ∈ N → B p = 0 → ∀ᶠ (q : M × ↑unitInterval) in nhds p, B q = 0 → q.1 ∈ N) :
+  ∃ F,
+    (∀ (g : G) (x : M) (t : ↑unitInterval), F ((τ g) x, t) = (ρ g) (F (x, t))) ∧
+      (∀ (x : M), F (x, 0) = φ x) ∧
+        (∀ (x : M), F (x, 1) = ψ x) ∧
+          (∀ (p : M × ↑unitInterval), ‖F p‖ ≤ 1) ∧
+            (∀ (p : M × ↑unitInterval), p.1 ∈ N → F p = B p) ∧
+              (∀ (p : M × ↑unitInterval), p.1 ∈ N → B p = 0 → ⇑F =ᶠ[nhds p] ⇑B) ∧
+                KushkuleyBalanov.RegularCylinderOff E N F
 KushkuleyBalanov.cylinderPerm.{u_1, u_3} {M : Type} {G : Type u_1} [Group G] (τ : G →* Equiv.Perm M) (T : Type u_3) :
   G →* Equiv.Perm (M × T)
 KushkuleyBalanov.cylinderIncl.{u_3} (M : Type u_3) : M × ↑unitInterval → M × ℝ
@@ -3312,6 +3821,69 @@ KushkuleyBalanov.corollary_3_7_join.{u_1} {a b : ℕ} {G : Type u_1} [Group G]
       (a + b + 1))
   [TopologicalSpace G] [CompactSpace G] (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) :
   q.degree q ⋯ φ ≡ o.degree o ⋯ f * p.degree p ⋯ u [ZMOD ↑(Nat.card G)]
+KushkuleyBalanov.normalDirection_nonconstant.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hu : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y))
+  (h : 0 < Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) : ∃ x y, u x ≠ u y
+KushkuleyBalanov.normalLine_isometry.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hu : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y))
+  (ht : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = 1)
+  (hb : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = 1) :
+  ∃ e,
+    (∀ (z : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ), (TopComb.EquivHopf.normalCone u) z = e z) ∧
+      ∀ (g : G) (z : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ),
+        e (((KushkuleyBalanov.normalRepresentation ρ) g) z) = ((KushkuleyBalanov.normalRepresentation μ) g) (e z)
+KushkuleyBalanov.HasNormalGerms.lineContribution.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {m : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)]
+  [ChartedSpace ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) V]
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  (hg : KushkuleyBalanov.HasNormalGerms ρ μ f hb F)
+  (hr : KushkuleyBalanov.RegularCylinderOff (EuclideanSpace ℝ (Fin m)) ∅ f)
+  (hends : ∀ (x : ↑(Metric.sphere 0 1)), f (x, 0) ≠ 0 ∧ f (x, 1) ≠ 0) (hne : ∃ x, f x = 0)
+  (hs : m + 1 = Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (ht : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = 1)
+  (hv : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = 1)
+  (s :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ) (EuclideanSpace ℝ (Fin m) × ℝ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (a :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)) (↥(KushkuleyBalanov.sphereFixedSpace μ))
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (t :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      1)
+  (b :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      1)
+  (O :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) + 1))
+  (Z :
+    TauCeti.HomologicalOrientation V (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) + 1))
+  (hw : ∀ (y : ↑(Metric.sphere 0 1) × ℝ), TopComb.EquivHopf.CupOriented ⋯ (s y) (t 0) ((O.comap ⋯) (y, 0)))
+  (hz : TopComb.EquivHopf.CupOriented ⋯ (a 0) (b 0) ((Z.comap ⋯) (0, 0))) :
+  have i := fun x =>
+    O.localIndex Z (F.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl ↑(Metric.sphere 0 1) ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2));
+  have j := fun x =>
+    s.localIndex a (f.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x);
+  ∃ e,
+    (∀ (g : G) (z : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ),
+        e (((KushkuleyBalanov.normalRepresentation ρ) g) z) = ((KushkuleyBalanov.normalRepresentation μ) g) (e z)) ∧
+      have ε := t.degree b ht ↑e.toHomeomorph;
+      (ε = 1 ∨ ε = -1) ∧
+        (∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), f x = 0 → (i x = 1 ∨ i x = -1) ∧ i x = j x * ε) ∧
+          ∀ (A : Finset (↑(Metric.sphere 0 1) × ↑unitInterval)), (∀ x ∈ A, f x = 0) → ∑ x ∈ A, i x = (∑ x ∈ A, j x) * ε
 KushkuleyBalanov.pullback_pointCup_eq_zero {M : Type} [TopologicalSpace M] {D F : Type} [TopologicalSpace D]
   [TopologicalSpace F] [T2Space D] [T2Space F] {p q n : ℕ} (f : C(M, D × F)) {x : D} {y : F} (h : p + q = n)
   (a : ↑(TopComb.EquivHopf.PointClass x p)) (b : ↑(TopComb.EquivHopf.PointClass y q))
@@ -3476,6 +4048,266 @@ KushkuleyBalanov.retractPointCapProj_orientation {M N E F : Type} [TopologicalSp
         ((s 0).cohomologyClass (chartAt F 0) ⋯))
   (hc : TopComb.EquivHopf.CupOriented ⋯ (s 0) ((o.comap hg) 0) ((w.comap hj) (0, 0))) :
   TopComb.EquivHopf.retractPointCapProj π i hi x ⋯ t ↑(w (i x)) = ↑(o x)
+KushkuleyBalanov.nestedCone.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) : C(E, V)
+KushkuleyBalanov.nestedCone_smul.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) {r : ℝ}
+  (hr : 0 ≤ r) (x : E) : (KushkuleyBalanov.nestedCone ρ μ H u w) (r • x) = r • (KushkuleyBalanov.nestedCone ρ μ H u w) x
+KushkuleyBalanov.nestedCone_mem.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : E) :
+  (KushkuleyBalanov.nestedCone ρ μ H u w) x ∈ (KushkuleyBalanov.sphereFixedSpace μ)ᗮ
+KushkuleyBalanov.nestedCone_project.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : E) :
+  (KushkuleyBalanov.nestedCone ρ μ H u w) ((KushkuleyBalanov.sphereFixedSpace ρ)ᗮ.starProjection x) =
+    (KushkuleyBalanov.nestedCone ρ μ H u w) x
+KushkuleyBalanov.normalModel_nestedCone.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) [FiniteDimensional ℝ V] (x : ↑(Metric.sphere 0 1))
+  (t : ↑unitInterval) :
+  (KushkuleyBalanov.normalModel (ρ.comp H.subtype) (μ.comp H.subtype)
+        (KushkuleyBalanov.normalModel (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb u)
+        ⋯ w)
+      (x, t) =
+    (KushkuleyBalanov.fixedModel ρ μ (KushkuleyBalanov.ambientFixedMap ρ μ H d) ⋯) (x, t) +
+      (KushkuleyBalanov.nestedCone ρ μ H u w) ↑x
+KushkuleyBalanov.nestedCone_norm.{u_1} {G : Type u_1} {E V : Type} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  ‖(KushkuleyBalanov.nestedCone ρ μ H u w) ↑x‖ = ‖x‖
+KushkuleyBalanov.nestedDirection.{u_1} {G : Type u_1} {E V : Type} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))
+KushkuleyBalanov.nestedDirection_subgroup.{u_1} {G : Type u_1} {E V : Type} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : ↑(Metric.sphere 0 1)) :
+  (KushkuleyBalanov.nestedDirection ρ μ H u w) ((KushkuleyBalanov.subgroupNormalSphereIncl ρ H) x) =
+    (KushkuleyBalanov.subgroupNormalSphereIncl μ H) (u x)
+KushkuleyBalanov.nestedDirection_cone.{u_1} {G : Type u_1} {E V : Type} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  ↑(TauCeti.sphereCone (fun a => ↑((KushkuleyBalanov.nestedDirection ρ μ H u w) a)) x) =
+    (KushkuleyBalanov.nestedCone ρ μ H u w) ↑x
+KushkuleyBalanov.normalModel_nestedDirection.{u_1} {G : Type u_1} {E V : Type} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ V]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) :
+  KushkuleyBalanov.normalModel (ρ.comp H.subtype) (μ.comp H.subtype)
+      (KushkuleyBalanov.normalModel (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb u) ⋯
+      w =
+    KushkuleyBalanov.normalModel ρ μ (KushkuleyBalanov.ambientFixedMap ρ μ H d) ⋯
+      (KushkuleyBalanov.nestedDirection ρ μ H u w)
+KushkuleyBalanov.exists_nestedDirection.{u_1} {G : Type u_1} {E V : Type} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hu :
+    ∀ (q : G ⧸ H) (x y : ↑(Metric.sphere 0 1)),
+      ((KushkuleyBalanov.fixedQuotient ρ H) q) ↑↑x = ↑↑y → ((KushkuleyBalanov.fixedQuotient μ H) q) ↑↑(u x) = ↑↑(u y))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hw : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(w x) = ↑↑(w y)) :
+  ∃ v,
+    (∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(v x) = ↑↑(v y)) ∧
+      KushkuleyBalanov.normalModel (ρ.comp H.subtype) (μ.comp H.subtype)
+          (KushkuleyBalanov.normalModel (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb
+            u)
+          ⋯ w =
+        KushkuleyBalanov.normalModel ρ μ (KushkuleyBalanov.ambientFixedMap ρ μ H d) ⋯ v
+KushkuleyBalanov.sphereFixedSpace_le_subgroup.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) :
+  KushkuleyBalanov.sphereFixedSpace ρ ≤ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)
+KushkuleyBalanov.nestedProject.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] (x : E) :
+  (KushkuleyBalanov.fixedQuotientEquiv ρ H)
+      ((KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)).orthogonalProjectionOnto
+        ((KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)).orthogonalProjectionOnto x)) =
+    (KushkuleyBalanov.sphereFixedSpace ρ).orthogonalProjectionOnto x
+KushkuleyBalanov.nestedNormalProject.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] (x : E) :
+  (KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ.orthogonalProjectionOnto
+      ((KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)).orthogonalProjectionOnto x) =
+    (KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ.orthogonalProjectionOnto
+      ((KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)).orthogonalProjectionOnto
+        ((KushkuleyBalanov.sphereFixedSpace ρ)ᗮ.starProjection x))
+KushkuleyBalanov.outerNormalProject.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) (x : E) :
+  (KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ.orthogonalProjectionOnto x =
+    (KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ.orthogonalProjectionOnto
+      ((KushkuleyBalanov.sphereFixedSpace ρ)ᗮ.starProjection x)
+KushkuleyBalanov.nestedNormal_norm_sq.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal]
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  ‖(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ.orthogonalProjectionOnto
+            ((KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)).orthogonalProjectionOnto ↑x)‖ ^
+        2 +
+      ‖(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ.orthogonalProjectionOnto ↑x‖ ^ 2 =
+    ‖x‖ ^ 2
+KushkuleyBalanov.HasNormalGerms.coneContribution.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {m : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)]
+  [ChartedSpace ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) V] {r : ℕ}
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  (hg : KushkuleyBalanov.HasNormalGerms ρ μ f hb F)
+  (hr : KushkuleyBalanov.RegularCylinderOff (EuclideanSpace ℝ (Fin m)) ∅ f)
+  (hends : ∀ (x : ↑(Metric.sphere 0 1)), f (x, 0) ≠ 0 ∧ f (x, 1) ≠ 0) (hne : ∃ x, f x = 0)
+  (hs : m + 1 = Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (ht : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = r)
+  (hb' : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = r)
+  (s :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ) (EuclideanSpace ℝ (Fin m) × ℝ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (t :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      r)
+  (a :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)) (↥(KushkuleyBalanov.sphereFixedSpace μ))
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (b :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      r)
+  (O :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) + r))
+  (Z :
+    TauCeti.HomologicalOrientation V (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) + r))
+  (hw : ∀ (y : ↑(Metric.sphere 0 1) × ℝ), TopComb.EquivHopf.CupOriented ⋯ (s y) (t 0) ((O.comap ⋯) (y, 0)))
+  (hz : TopComb.EquivHopf.CupOriented ⋯ (a 0) (b 0) ((Z.comap ⋯) (0, 0))) :
+  have i := fun x =>
+    O.localIndex Z (F.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl ↑(Metric.sphere 0 1) ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2));
+  have j := fun x =>
+    s.localIndex a (f.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x);
+  ∃ u,
+    (∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y)) ∧
+      have α := t.localIndex b (TopComb.EquivHopf.normalCone u) 0;
+      (∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), f x = 0 → (j x = 1 ∨ j x = -1) ∧ i x = j x * α) ∧
+        ∀ (A : Finset (↑(Metric.sphere 0 1) × ↑unitInterval)), (∀ x ∈ A, f x = 0) → ∑ x ∈ A, i x = (∑ x ∈ A, j x) * α
+KushkuleyBalanov.HasNormalGerms.fixedContribution.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {m k : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)]
+  [ht : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = k + 1 + 1)]
+  [hb' : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = k + 1 + 1)]
+  [ChartedSpace ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) V]
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  (hg : KushkuleyBalanov.HasNormalGerms ρ μ f hb F)
+  (hr : KushkuleyBalanov.RegularCylinderOff (EuclideanSpace ℝ (Fin m)) ∅ f)
+  (hends : ∀ (x : ↑(Metric.sphere 0 1)), f (x, 0) ≠ 0 ∧ f (x, 1) ≠ 0) (hne : ∃ x, f x = 0)
+  (hs : m + 1 = Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (s :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ) (EuclideanSpace ℝ (Fin m) × ℝ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (t :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      (k + 1 + 1))
+  (a :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)) (↥(KushkuleyBalanov.sphereFixedSpace μ))
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (b :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (k + 1 + 1))
+  (O :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) + (k + 1 + 1)))
+  (Z :
+    TauCeti.HomologicalOrientation V (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) + (k + 1 + 1)))
+  (hw : ∀ (y : ↑(Metric.sphere 0 1) × ℝ), TopComb.EquivHopf.CupOriented ⋯ (s y) (t 0) ((O.comap ⋯) (y, 0)))
+  (hz : TopComb.EquivHopf.CupOriented ⋯ (a 0) (b 0) ((Z.comap ⋯) (0, 0))) :
+  have i := fun x =>
+    O.localIndex Z (F.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl ↑(Metric.sphere 0 1) ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2));
+  have j := fun x =>
+    s.localIndex a (f.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x);
+  ∃ u,
+    (∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y)) ∧
+      have α :=
+        (TopComb.EquivHopf.sphereBoundaryOrientation t).degree (TopComb.EquivHopf.sphereBoundaryOrientation b) ⋯ u;
+      (∀ (x : ↑(Metric.sphere 0 1) × ↑unitInterval), f x = 0 → (j x = 1 ∨ j x = -1) ∧ i x = j x * α) ∧
+        ∀ (A : Finset (↑(Metric.sphere 0 1) × ↑unitInterval)), (∀ x ∈ A, f x = 0) → ∑ x ∈ A, i x = (∑ x ∈ A, j x) * α
+KushkuleyBalanov.normalCylinderChart.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  C((↑(Metric.sphere 0 1) × ↑unitInterval) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ,
+    ↑(Metric.sphere 0 1) × ↑unitInterval)
+KushkuleyBalanov.normalCylinderChart_zero.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.normalCylinderChart ρ) ((x, t), 0) = ((KushkuleyBalanov.fixedSphereIncl ρ) x, t)
+KushkuleyBalanov.isOpenEmbedding_normalCylinderChart.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  Topology.IsOpenEmbedding ⇑(KushkuleyBalanov.normalCylinderChart ρ)
+KushkuleyBalanov.normalCylinderScale.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  C((↑(Metric.sphere 0 1) × ↑unitInterval) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ, ℝ)
+KushkuleyBalanov.normalCylinderScale_pos.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (p : (↑(Metric.sphere 0 1) × ↑unitInterval) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  0 < (KushkuleyBalanov.normalCylinderScale ρ) p
+KushkuleyBalanov.normalModel_chart.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) (y : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  (KushkuleyBalanov.normalModel ρ μ f hb ψ) ((KushkuleyBalanov.normalCylinderChart ρ) ((x, t), y)) =
+    ((KushkuleyBalanov.normalCylinderScale ρ) ((x, t), y))⁻¹ • (↑(f (x, t)) + ↑(TauCeti.sphereCone (fun u => ↑(ψ u)) y))
+KushkuleyBalanov.normalModel_chart_rescale.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (p : (↑(Metric.sphere 0 1) × ↑unitInterval) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  (KushkuleyBalanov.normalCylinderScale ρ) p •
+      (KushkuleyBalanov.normalModel ρ μ f hb ψ) ((KushkuleyBalanov.normalCylinderChart ρ) p) =
+    ↑(f p.1) + ↑(TauCeti.sphereCone (fun u => ↑(ψ u)) p.2)
+KushkuleyBalanov.normalModel_germ.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  {A : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval)
+  (h : ⇑A =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) x, t)] ⇑(KushkuleyBalanov.normalModel ρ μ f hb ψ)) :
+  (fun p => A ((KushkuleyBalanov.normalCylinderChart ρ) p)) =ᶠ[nhds ((x, t), 0)] fun p =>
+    ((KushkuleyBalanov.normalCylinderScale ρ) p)⁻¹ • (↑(f p.1) + ↑(TauCeti.sphereCone (fun u => ↑(ψ u)) p.2))
+KushkuleyBalanov.normalModel_germ_rescale.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  {A : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval)
+  (h : ⇑A =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) x, t)] ⇑(KushkuleyBalanov.normalModel ρ μ f hb ψ)) :
+  (fun p =>
+      (KushkuleyBalanov.normalCylinderScale ρ) p • A ((KushkuleyBalanov.normalCylinderChart ρ) p)) =ᶠ[nhds ((x, t), 0)]
+    fun p => ↑(f p.1) + ↑(TauCeti.sphereCone (fun u => ↑(ψ u)) p.2)
 KushkuleyBalanov.exists_normal_sphere_map_lie {b : ℕ} {G : Type} [Group G] [TopologicalSpace G] [CompactSpace G]
   (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
   (σ : G →* EuclideanSpace ℝ (Fin (b + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (b + 1)))
@@ -3520,6 +4352,37 @@ KushkuleyBalanov.corollary_3_7_sign {b : ℕ} {G : Type} [Group G] [TopologicalS
   p.degree p ⋯ u = 1 ∨ p.degree p ⋯ u = -1
 KushkuleyBalanov.corollary_3_2_b_of_two_rows {G : Type} [Group G] [Finite G] [Nontrivial G] {p : ℕ} [Fact (Nat.Prime p)]
   (hG : IsPGroup p G) {d e α : ℤ} (h : ∃ c, d = c * ↑(Nat.card G) + α * e) : d ≡ α * e [ZMOD ↑p]
+KushkuleyBalanov.map_normalFixedSpace.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (g : G) :
+  Submodule.map (↑(ρ g).toLinearEquiv) (KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = (KushkuleyBalanov.sphereFixedSpace ρ)ᗮ
+KushkuleyBalanov.subspaceOrthogonalAction.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (W : Submodule ℝ E)
+  (hW : ∀ (g : G), Submodule.map (↑(ρ g).toLinearEquiv) W = W) : G →* ↥W ≃ₗᵢ[ℝ] ↥W
+KushkuleyBalanov.normalRepresentation.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  G →* ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ ≃ₗᵢ[ℝ] ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ
+KushkuleyBalanov.normalRepresentation_apply.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (g : G)
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) : ↑(((KushkuleyBalanov.normalRepresentation ρ) g) x) = (ρ g) ↑x
+KushkuleyBalanov.normalSphere_free.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (hs : KushkuleyBalanov.IsSemifreeAction G ↑(Metric.sphere 0 1)) (x : ↑(Metric.sphere 0 1)) (g : G) : g • x = x → g = 1
+KushkuleyBalanov.exists_subspaceDirection.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) [Finite G] (W : Submodule ℝ E) (Z : Submodule ℝ V)
+  (hW : ∀ (g : G), Submodule.map (↑(ρ g).toLinearEquiv) W = W)
+  (hZ : ∀ (g : G), Submodule.map (↑(μ g).toLinearEquiv) Z = Z)
+  (hf : ∀ (x : ↑(Metric.sphere 0 1)) (g : G), (ρ g) ↑↑x = ↑↑x → g = 1)
+  (hd : Module.finrank ℝ ↥W ≤ Module.finrank ℝ ↥Z) :
+  ∃ ψ, ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(ψ x) = ↑↑(ψ y)
+KushkuleyBalanov.exists_normalDirection.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) [Finite G]
+  (hs : KushkuleyBalanov.IsSemifreeAction G ↑(Metric.sphere 0 1))
+  (hd :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ ≤
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) :
+  ∃ ψ, ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(ψ x) = ↑↑(ψ y)
 KushkuleyBalanov.tubeNormalMap {M E B D F V : Type} [TopologicalSpace M] [TopologicalSpace B] [NormedAddCommGroup E]
   [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V]
   [NormedSpace ℝ V] (e : V ≃L[ℝ] D × F) (f : C(M, V)) (j : C(B × E, M)) : C(B × E, F)
@@ -3574,6 +4437,213 @@ KushkuleyBalanov.tubeNormalMap_eq_zero_iff {M H E B D F V : Type} [TopologicalSp
   (hs : ∀ (b : B) (x : E), x ≠ 0 → (e (f (j (b, x)))).2 ≠ 0) [PathConnectedSpace B]
   (hr : Module.finrank ℝ E = Module.finrank ℝ F) (hd : o.localDegree o' hh f 0 ≠ 0) (b : B) (x : E) :
   (e (f (j (b, x)))).2 = 0 ↔ x = 0
+KushkuleyBalanov.splitNormalTarget.{u_1} {G : Type u_1} [Group G] {V : Type} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (μ : G →* V ≃ₗᵢ[ℝ] V) :
+  V ≃L[ℝ] ↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ
+KushkuleyBalanov.splitNormalTarget_add.{u_1} {G : Type u_1} [Group G] {V : Type} [NormedAddCommGroup V]
+  [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] (μ : G →* V ≃ₗᵢ[ℝ] V) (x : ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (y : ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) : (KushkuleyBalanov.splitNormalTarget μ) (↑x + ↑y) = (x, y)
+KushkuleyBalanov.openCylinderChart.{u_1} {G : Type u_1} [Group G] {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  C((↑(Metric.sphere 0 1) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ, ↑(Metric.sphere 0 1) × ℝ)
+KushkuleyBalanov.isOpenEmbedding_openCylinderChart.{u_1} {G : Type u_1} [Group G] {E : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) :
+  Topology.IsOpenEmbedding ⇑(KushkuleyBalanov.openCylinderChart ρ)
+KushkuleyBalanov.splitCylinder.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)) :
+  C((↑(Metric.sphere 0 1) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ,
+    ↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+KushkuleyBalanov.splitCylinder_apply.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V))
+  (p : (↑(Metric.sphere 0 1) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) :
+  (KushkuleyBalanov.splitCylinder ρ μ F) p =
+    (KushkuleyBalanov.splitNormalTarget μ)
+      (F ((KushkuleyBalanov.normalCylinderChart ρ) ((KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)) p.1, p.2)))
+KushkuleyBalanov.splitCylinder_germ.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : ↑(Metric.sphere 0 1) × ↑unitInterval)
+  (hg : ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2)] ⇑(KushkuleyBalanov.normalModel ρ μ f hb u)) :
+  ∀ᶠ (p : (↑(Metric.sphere 0 1) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) in
+    nhds (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x, 0),
+    ∃ r,
+      0 < r ∧
+        (KushkuleyBalanov.splitCylinder ρ μ F) p =
+          r • (f ((KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)) p.1), TauCeti.sphereCone (fun z => ↑(u z)) p.2)
+KushkuleyBalanov.splitCylinder_localIndex.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  {m p q : ℕ} [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)]
+  (s : TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ) (EuclideanSpace ℝ (Fin m) × ℝ) p)
+  (t :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      q)
+  (a :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)) (↥(KushkuleyBalanov.sphereFixedSpace μ)) p)
+  (b :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) (↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      q)
+  (w :
+    TauCeti.HomologicalOrientation ((↑(Metric.sphere 0 1) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (p + q))
+  (z :
+    TauCeti.HomologicalOrientation (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) (p + q))
+  (hs : m + 1 = p) (ht : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ = q)
+  (ha : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) = p)
+  (hb' : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = q)
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : ↑(Metric.sphere 0 1) × ↑unitInterval) (hx : f x = 0)
+  (hg : ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2)] ⇑(KushkuleyBalanov.normalModel ρ μ f hb u))
+  (hw :
+    TopComb.EquivHopf.CupOriented ⋯ (s (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x)) (t 0)
+      (w (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x, 0)))
+  (hz : TopComb.EquivHopf.CupOriented ⋯ (a 0) (b 0) (z (0, 0))) :
+  w.localIndex z (KushkuleyBalanov.splitCylinder ρ μ F) (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x, 0) =
+    s.localIndex a (f.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+        (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x) *
+      t.localIndex b (TopComb.EquivHopf.normalCone u) 0
+KushkuleyBalanov.splitCylinder_localIndex_comap.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {m p q : ℕ}
+  [Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)]
+  [ChartedSpace ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (↑(Metric.sphere 0 1) × ℝ)]
+  [ChartedSpace (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ) V]
+  (O :
+    TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1) × ℝ)
+      ((EuclideanSpace ℝ (Fin m) × ℝ) × ↥(KushkuleyBalanov.sphereFixedSpace ρ)ᗮ) (p + q))
+  (Z :
+    TauCeti.HomologicalOrientation V (↥(KushkuleyBalanov.sphereFixedSpace μ) × ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ)
+      (p + q))
+  (ha : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ) = p)
+  (hb' : Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ)ᗮ = q) (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V))
+  (x : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  (O.comap ⋯).localIndex (Z.comap ⋯) (KushkuleyBalanov.splitCylinder ρ μ F)
+      (KushkuleyBalanov.cylinderIncl (↑(Metric.sphere 0 1)) x, 0) =
+    O.localIndex Z (F.comp (KushkuleyBalanov.cylinderClamp ↑(Metric.sphere 0 1)))
+      (KushkuleyBalanov.cylinderIncl ↑(Metric.sphere 0 1) ((KushkuleyBalanov.fixedSphereIncl ρ) x.1, x.2))
+KushkuleyBalanov.fixedSphereIncl.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))
+KushkuleyBalanov.fixedSphereIncl_injective.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) : Function.Injective ⇑(KushkuleyBalanov.fixedSphereIncl ρ)
+KushkuleyBalanov.mem_range_fixedSphereIncl.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (x : ↑(Metric.sphere 0 1)) :
+  x ∈ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl ρ) ↔ ↑x ∈ KushkuleyBalanov.sphereFixedSpace ρ
+KushkuleyBalanov.fixedModel.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)
+KushkuleyBalanov.fixedModel_fixed.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.fixedModel ρ μ f hb) ((KushkuleyBalanov.fixedSphereIncl ρ) x, t) = ↑(f (x, t))
+KushkuleyBalanov.fixedModel_equivariant.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (g : G) (x : ↑(Metric.sphere 0 1))
+  (t : ↑unitInterval) :
+  (KushkuleyBalanov.fixedModel ρ μ f hb) (g • x, t) = (μ g) ((KushkuleyBalanov.fixedModel ρ μ f hb) (x, t))
+KushkuleyBalanov.fixedModel_norm_le_projection.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  ‖(KushkuleyBalanov.fixedModel ρ μ f hb) p‖ ≤ ‖(KushkuleyBalanov.sphereFixedSpace ρ).starProjection ↑p.1‖
+KushkuleyBalanov.fixedModel_norm_le.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  ‖(KushkuleyBalanov.fixedModel ρ μ f hb) p‖ ≤ 1
+KushkuleyBalanov.normalModel.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) :
+  C(↑(Metric.sphere 0 1) × ↑unitInterval, V)
+KushkuleyBalanov.normalModel_fixed.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.normalModel ρ μ f hb ψ) ((KushkuleyBalanov.fixedSphereIncl ρ) x, t) = ↑(f (x, t))
+KushkuleyBalanov.normalModel_tangent.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  (KushkuleyBalanov.sphereFixedSpace μ).starProjection ((KushkuleyBalanov.normalModel ρ μ f hb ψ) p) =
+    (KushkuleyBalanov.fixedModel ρ μ f hb) p
+KushkuleyBalanov.normalModel_normal.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  (KushkuleyBalanov.sphereFixedSpace μ)ᗮ.starProjection ((KushkuleyBalanov.normalModel ρ μ f hb ψ) p) =
+    ↑(TauCeti.sphereCone (fun u => ↑(ψ u)) ((KushkuleyBalanov.sphereFixedSpace ρ)ᗮ.orthogonalProjectionOnto ↑p.1))
+KushkuleyBalanov.normalModel_radius.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  TopComb.SphereTube.radius (KushkuleyBalanov.sphereFixedSpace μ) ((KushkuleyBalanov.normalModel ρ μ f hb ψ) p) =
+    TopComb.SphereTube.radius (KushkuleyBalanov.sphereFixedSpace ρ) ↑p.1
+KushkuleyBalanov.normalModel_norm_le.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (p : ↑(Metric.sphere 0 1) × ↑unitInterval) : ‖(KushkuleyBalanov.normalModel ρ μ f hb ψ) p‖ ≤ 1
+KushkuleyBalanov.normalModel_norm_eq.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (t : ↑unitInterval) (ht : ∀ (x : ↑(Metric.sphere 0 1)), ‖f (x, t)‖ = 1)
+  (x : ↑(Metric.sphere 0 1)) : ‖(KushkuleyBalanov.normalModel ρ μ f hb ψ) (x, t)‖ = 1
+KushkuleyBalanov.normalModel_mem_fixed_iff.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  (KushkuleyBalanov.normalModel ρ μ f hb ψ) p ∈ KushkuleyBalanov.sphereFixedSpace μ ↔
+    ↑p.1 ∈ KushkuleyBalanov.sphereFixedSpace ρ
+KushkuleyBalanov.normalModel_eq_zero_iff.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  (KushkuleyBalanov.normalModel ρ μ f hb ψ) p = 0 ↔ ∃ x, (KushkuleyBalanov.fixedSphereIncl ρ) x = p.1 ∧ f (x, p.2) = 0
+KushkuleyBalanov.normalModel_zeroSet.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  [FiniteDimensional ℝ V] :
+  ⇑(KushkuleyBalanov.normalModel ρ μ f hb ψ) ⁻¹' {0} = Prod.map (⇑(KushkuleyBalanov.fixedSphereIncl ρ)) id '' ⇑f ⁻¹' {0}
+KushkuleyBalanov.normalModel_equivariant.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (ψ : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hψ : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(ψ x) = ↑↑(ψ y)) (g : G)
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.normalModel ρ μ f hb ψ) (g • x, t) = (μ g) ((KushkuleyBalanov.normalModel ρ μ f hb ψ) (x, t))
 KushkuleyBalanov.singularCohomologyMap_compl_zero_of_localDegree_eq_zero {E F : Type} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {n : ℕ}
   (o : TauCeti.HomologicalOrientation E E n) (o' : TauCeti.HomologicalOrientation F F n) (he : Module.finrank ℝ E = n)
@@ -3703,6 +4773,150 @@ KushkuleyBalanov.lemma_3_2_product_of_point {N E F : Type} [TopologicalSpace N] 
         (TopPair.singularHomologyMap (TopComb.EquivHopf.productZeroSection F A) TopComb.EquivHopf.intCoeff
           (Module.finrank ℝ E)))
       (o.fundamentalClassOn ⋯ hA)
+KushkuleyBalanov.lemma_3_8_cylinder_protected.{u_1, u_2} {E M V : Type} {G : Type u_1} {ι : Type u_2} [Group G]
+  [Finite G] [Finite ι] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M]
+  [CompactSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (τ : G →* Equiv.Perm M)
+  (hτ : ∀ (g : G), ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ↑⊤ ⇑(τ g)) (ρ : G →* V ≃L[ℝ] V)
+  (hρ : ∀ (g : G) (v : V), ‖(ρ g) v‖ = ‖v‖) (L : ι → Submodule ℝ V) {K : Set (M × ↑unitInterval)} (hc : IsClosed K)
+  (hK : ∀ (g : G), ∀ p ∈ K, ((τ g) p.1, p.2) ∈ K) (hf : ∀ p ∉ K, ∀ (g : G), (τ g) p.1 = p.1 → g = 1) (f : C(↑K, V))
+  (he : ∀ (g : G) (p : ↑K), f ⟨((τ g) (↑p).1, (↑p).2), ⋯⟩ = (ρ g) (f p)) (hb : ∀ (p : ↑K), ‖f p‖ ≤ 1)
+  (hdim : Module.finrank ℝ E + 1 ≤ Module.finrank ℝ V) (hfr : ∀ (p : ↑K), ↑p ∈ frontier K → f p ≠ 0)
+  (D : ι → Set (M × ↑unitInterval)) (hd : ∀ (i : ι), IsClosed (D i))
+  (hn : ∀ (i : ι) (p : ↑K), ↑p ∈ D i → ∀ (g : G), (ρ g⁻¹) (f p) ∉ L i) :
+  ∃ F,
+    (∀ (g : G) (x : M) (t : ↑unitInterval), F ((τ g) x, t) = (ρ g) (F (x, t))) ∧
+      (∀ (p : ↑K), F ↑p = f p) ∧
+        (∀ (p : M × ↑unitInterval), ‖F p‖ ≤ 1) ∧
+          (∀ (i : ι),
+              KushkuleyBalanov.GeneralPositionInDim (Module.finrank ℝ E + 1) (L i)
+                (KushkuleyBalanov.subspaceTrace ρ (L i) (D i) ⇑F)) ∧
+            (⇑F ⁻¹' {0} \ K).Finite ∧
+              (Module.finrank ℝ E + 1 < Module.finrank ℝ V → ⇑F ⁻¹' {0} ⊆ K) ∧
+                ∃ H,
+                  ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) (↑⊤) H ∧
+                    ∀ p ∉ K,
+                      F p = 0 →
+                        ⇑F =ᶠ[nhds p] H ∘ KushkuleyBalanov.cylinderIncl M ∧
+                          TauCeti.IsRegularPoint (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) H
+                            (KushkuleyBalanov.cylinderIncl M p)
+KushkuleyBalanov.lemma_3_8_cylinder_local.{u_1, u_2} {E M V : Type} {G : Type u_1} {ι : Type u_2} [Group G] [Finite G]
+  [Finite ι] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M]
+  [CompactSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (τ : G →* Equiv.Perm M)
+  (hτ : ∀ (g : G), ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ↑⊤ ⇑(τ g)) (ρ : G →* V ≃L[ℝ] V)
+  (hρ : ∀ (g : G) (v : V), ‖(ρ g) v‖ = ‖v‖) (L : ι → Submodule ℝ V) {K : Set (M × ↑unitInterval)} (hc : IsClosed K)
+  (hK : ∀ (g : G), ∀ p ∈ K, ((τ g) p.1, p.2) ∈ K) (hf : ∀ p ∉ K, ∀ (g : G), (τ g) p.1 = p.1 → g = 1)
+  (F : C(M × ↑unitInterval, V)) (hF : ∀ (g : G) (x : M) (t : ↑unitInterval), F ((τ g) x, t) = (ρ g) (F (x, t)))
+  (hFn : ∀ (p : M × ↑unitInterval), ‖F p‖ ≤ 1) (hdim : Module.finrank ℝ E + 1 ≤ Module.finrank ℝ V)
+  {U : Set (M × ↑unitInterval)} (ho : IsOpen U) (hU : ∀ p ∈ K, F p = 0 → p ∈ U) (hz : ∀ p ∈ U, F p = 0 → p ∈ K)
+  (D : ι → Set (M × ↑unitInterval)) (hd : ∀ (i : ι), IsClosed (D i))
+  (hn : ∀ (i : ι), ∀ p ∈ K, p ∈ D i → ∀ (g : G), (ρ g⁻¹) (F p) ∉ L i) :
+  ∃ S,
+    (∀ (g : G) (x : M) (t : ↑unitInterval), S ((τ g) x, t) = (ρ g) (S (x, t))) ∧
+      Set.EqOn (⇑S) (⇑F) K ∧
+        (∀ p ∈ K, ⇑S =ᶠ[nhds p] ⇑F) ∧
+          (∀ (p : M × ↑unitInterval), ‖S p‖ ≤ 1) ∧
+            (∀ (i : ι),
+                KushkuleyBalanov.GeneralPositionInDim (Module.finrank ℝ E + 1) (L i)
+                  (KushkuleyBalanov.subspaceTrace ρ (L i) (D i) ⇑S)) ∧
+              (⇑S ⁻¹' {0} \ K).Finite ∧
+                (Module.finrank ℝ E + 1 < Module.finrank ℝ V → ⇑S ⁻¹' {0} ⊆ K) ∧
+                  ∃ H,
+                    ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) (↑⊤) H ∧
+                      ∀ p ∉ K,
+                        S p = 0 →
+                          ⇑S =ᶠ[nhds p] H ∘ KushkuleyBalanov.cylinderIncl M ∧
+                            TauCeti.IsRegularPoint (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) H
+                              (KushkuleyBalanov.cylinderIncl M p)
+KushkuleyBalanov.mem_subgroupFixed_translate.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal] (g : G) (x : E)
+  (hx : x ∈ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) :
+  (ρ g) x ∈ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)
+KushkuleyBalanov.map_subgroupFixed.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal] (g : G) :
+  Submodule.map (↑(ρ g).toLinearEquiv) (KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) =
+    KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)
+KushkuleyBalanov.fixedQuotient.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal] :
+  G ⧸ H →*
+    ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype)) ≃ₗᵢ[ℝ]
+      ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))
+KushkuleyBalanov.fixedQuotient_apply.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal] (g : G)
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))) :
+  ↑(((KushkuleyBalanov.fixedQuotient ρ H) ↑g) x) = (ρ g) ↑x
+KushkuleyBalanov.mem_fixedQuotient_iff.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal]
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))) :
+  x ∈ KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H) ↔ ↑x ∈ KushkuleyBalanov.sphereFixedSpace ρ
+KushkuleyBalanov.fixedQuotientEquiv.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal] :
+  ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) ≃ₗᵢ[ℝ]
+    ↥(KushkuleyBalanov.sphereFixedSpace ρ)
+KushkuleyBalanov.fixedQuotient_finrank.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal] :
+  Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)) =
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ)
+KushkuleyBalanov.fixedQuotient_semifree.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [hn : H.Normal]
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥) :
+  KushkuleyBalanov.IsSemifreeAction (G ⧸ H) ↑(Metric.sphere 0 1)
+KushkuleyBalanov.free_off_subgroupFixed.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G)
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (x : ↑(Metric.sphere 0 1)) :
+  ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1
+KushkuleyBalanov.normal_of_three_stabilizers.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G)
+  (hs :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      MulAction.stabilizer G x = ⊤ ∨ MulAction.stabilizer G x = H ∨ MulAction.stabilizer G x = ⊥)
+  (hocc : ∃ x, MulAction.stabilizer G x = H) : H.Normal
+KushkuleyBalanov.exists_regular_cylinder_free.{u_1} {E M V : Type} {G : Type u_1} [Group G] [Finite G]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
+  [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M]
+  [CompactSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] (τ : G →* Equiv.Perm M)
+  (hτ : ∀ (g : G), ContMDiff (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ E) ↑⊤ ⇑(τ g)) (ρ : G →* V ≃L[ℝ] V)
+  (hρ : ∀ (g : G) (v : V), ‖(ρ g) v‖ = ‖v‖) (hfree : ∀ (x : M) (g : G), (τ g) x = x → g = 1) (φ ψ : C(M, V))
+  (heφ : ∀ (g : G) (x : M), φ ((τ g) x) = (ρ g) (φ x)) (heψ : ∀ (g : G) (x : M), ψ ((τ g) x) = (ρ g) (ψ x))
+  (hφ : ∀ (x : M), ‖φ x‖ = 1) (hψ : ∀ (x : M), ‖ψ x‖ = 1) (hdim : Module.finrank ℝ E + 1 ≤ Module.finrank ℝ V) :
+  ∃ f,
+    (∀ (g : G) (x : M) (t : ↑unitInterval), f ((τ g) x, t) = (ρ g) (f (x, t))) ∧
+      (∀ (x : M), f (x, 0) = φ x) ∧
+        (∀ (x : M), f (x, 1) = ψ x) ∧
+          (∀ (p : M × ↑unitInterval), ‖f p‖ ≤ 1) ∧
+            (⇑f ⁻¹' {0}).Finite ∧
+              (Module.finrank ℝ E + 1 < Module.finrank ℝ V → ∀ (p : M × ↑unitInterval), f p ≠ 0) ∧
+                ∃ H,
+                  ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) (↑⊤) H ∧
+                    ∀ (p : M × ↑unitInterval),
+                      f p = 0 →
+                        ⇑f =ᶠ[nhds p] H ∘ KushkuleyBalanov.cylinderIncl M ∧
+                          TauCeti.IsRegularPoint (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) H
+                            (KushkuleyBalanov.cylinderIncl M p)
+KushkuleyBalanov.exists_regular_cylinder {E M V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [TopologicalSpace M] [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] [CompactSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V]
+  [FiniteDimensional ℝ V] (φ ψ : C(M, V)) (hφ : ∀ (x : M), ‖φ x‖ = 1) (hψ : ∀ (x : M), ‖ψ x‖ = 1)
+  (hdim : Module.finrank ℝ E + 1 ≤ Module.finrank ℝ V) :
+  ∃ f,
+    (∀ (x : M), f (x, 0) = φ x) ∧
+      (∀ (x : M), f (x, 1) = ψ x) ∧
+        (∀ (p : M × ↑unitInterval), ‖f p‖ ≤ 1) ∧
+          (⇑f ⁻¹' {0}).Finite ∧
+            (Module.finrank ℝ E + 1 < Module.finrank ℝ V → ∀ (p : M × ↑unitInterval), f p ≠ 0) ∧
+              ∃ H,
+                ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) (↑⊤) H ∧
+                  ∀ (p : M × ↑unitInterval),
+                    f p = 0 →
+                      ⇑f =ᶠ[nhds p] H ∘ KushkuleyBalanov.cylinderIncl M ∧
+                        TauCeti.IsRegularPoint (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) H
+                          (KushkuleyBalanov.cylinderIncl M p)
 KushkuleyBalanov.isRegularPoint_comp_iff_sup_ker_eq_top.{u_1, u_2, u_3, u_4} {E : Type u_1} {M : Type u_2}
   {V : Type u_3} {W : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W] {f : M → V} (q : V →L[ℝ] W)
@@ -3778,6 +4992,28 @@ KushkuleyBalanov.lemma_B_avoidance.{u_1, u_2, u_3, u_4, u_5} {E : Type u_1} {M :
         q ((ρ g⁻¹) (f x)) = 0 →
           TauCeti.IsRegularPoint (modelWithCornersSelf ℝ E) (modelWithCornersSelf ℝ W) (fun y => q ((ρ g⁻¹) (f y))) x)
   (hlt : Module.finrank ℝ E < Module.finrank ℝ W) (g : G) (x : M) : x ∈ K → q ((ρ g⁻¹) (f x)) ≠ 0
+KushkuleyBalanov.localIndex_cylinderClamp_of_regular {M E V : Type} [TopologicalSpace M] [T2Space M]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M]
+  [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M] [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+  {n : ℕ} (o : TauCeti.HomologicalOrientation (M × ℝ) (E × ℝ) n) (v : TauCeti.HomologicalOrientation V V n)
+  (he : Module.finrank ℝ E + 1 = n) (hv : Module.finrank ℝ V = n) {F : C(M × ↑unitInterval, V)} {p : M × ↑unitInterval}
+  (h₀ : p.2 ≠ 0) (h₁ : p.2 ≠ 1) {H : M × ℝ → V}
+  (hH : ContMDiff (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) (↑⊤) H)
+  (h : ⇑F =ᶠ[nhds p] H ∘ KushkuleyBalanov.cylinderIncl M)
+  (hr :
+    TauCeti.IsRegularPoint (modelWithCornersSelf ℝ (E × ℝ)) (modelWithCornersSelf ℝ V) H
+      (KushkuleyBalanov.cylinderIncl M p)) :
+  o.localIndex v (F.comp (KushkuleyBalanov.cylinderClamp M)) (KushkuleyBalanov.cylinderIncl M p) = 1 ∨
+    o.localIndex v (F.comp (KushkuleyBalanov.cylinderClamp M)) (KushkuleyBalanov.cylinderIncl M p) = -1
+KushkuleyBalanov.RegularCylinderOff.localIndex {M E V : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {F : C(M × ↑unitInterval, V)} {p : M × ↑unitInterval}
+  {N : Set M} (hr : KushkuleyBalanov.RegularCylinderOff E N F) (hd : Module.finrank ℝ E + 1 = Module.finrank ℝ V)
+  (s : TauCeti.HomologicalOrientation (M × ℝ) (E × ℝ) (Module.finrank ℝ V))
+  (w : TauCeti.HomologicalOrientation V V (Module.finrank ℝ V)) (hN : p.1 ∉ N) (hz : F p = 0) (h₀ : p.2 ≠ 0)
+  (h₁ : p.2 ≠ 1) :
+  s.localIndex w (F.comp (KushkuleyBalanov.cylinderClamp M)) (KushkuleyBalanov.cylinderIncl M p) = 1 ∨
+    s.localIndex w (F.comp (KushkuleyBalanov.cylinderClamp M)) (KushkuleyBalanov.cylinderIncl M p) = -1
 KushkuleyBalanov.lemma_B_relative.{u_1, u_2} {E M V : Type} {G : Type u_1} {ι : Type u_2} [Group G] [Finite G]
   [Finite ι] [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [TopologicalSpace M]
   [TopologicalSpace.MetrizableSpace M] [ChartedSpace E M] [IsManifold (modelWithCornersSelf ℝ E) (↑⊤) M]
@@ -3793,6 +5029,82 @@ KushkuleyBalanov.lemma_B_relative.{u_1, u_2} {E M V : Type} {G : Type u_1} {ι :
       (∀ (x : ↑K), F ↑x = f x) ∧
         (∀ (x : M), ‖F x‖ ≤ 1) ∧
           ∀ (i : ι), KushkuleyBalanov.GeneralPositionBound k (L i) (KushkuleyBalanov.subspaceTrace ρ (L i) Set.univ ⇑F)
+KushkuleyBalanov.ambientFixedSphereEquiv.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] :
+  ↑(Metric.sphere 0 1) ≃ₜ ↑(Metric.sphere 0 1)
+KushkuleyBalanov.fixedSphereIncl_ambientFixedSphereEquiv.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal]
+  (x : ↑(Metric.sphere 0 1)) :
+  (KushkuleyBalanov.fixedSphereIncl ρ) ((KushkuleyBalanov.ambientFixedSphereEquiv ρ H) x) =
+    (KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype))
+      ((KushkuleyBalanov.fixedSphereIncl (KushkuleyBalanov.fixedQuotient ρ H)) x)
+KushkuleyBalanov.ambientFixedMap.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval,
+      ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H)))) :
+  C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))
+KushkuleyBalanov.ambientFixedMap_apply.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.ambientFixedMap ρ μ H d) ((KushkuleyBalanov.ambientFixedSphereEquiv ρ H) x, t) =
+    (KushkuleyBalanov.fixedQuotientEquiv μ H) (d (x, t))
+KushkuleyBalanov.ambientFixedMap_eq_zero_iff.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.ambientFixedMap ρ μ H d) ((KushkuleyBalanov.ambientFixedSphereEquiv ρ H) x, t) = 0 ↔ d (x, t) = 0
+KushkuleyBalanov.ambientFixedMap_norm_le.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) (p : ↑(Metric.sphere 0 1) × ↑unitInterval) :
+  ‖(KushkuleyBalanov.ambientFixedMap ρ μ H d) p‖ ≤ 1
+KushkuleyBalanov.fixedQuotient_project.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))) :
+  (KushkuleyBalanov.sphereFixedSpace ρ).orthogonalProjectionOnto ↑x =
+    (KushkuleyBalanov.fixedQuotientEquiv ρ H)
+      ((KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H)).orthogonalProjectionOnto x)
+KushkuleyBalanov.fixedModel_restrict.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  [FiniteDimensional ℝ E] (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1) (x : ↑(Metric.sphere 0 1))
+  (t : ↑unitInterval) :
+  (KushkuleyBalanov.fixedModel ρ μ (KushkuleyBalanov.ambientFixedMap ρ μ H d) ⋯)
+      ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x, t) =
+    ↑((KushkuleyBalanov.fixedModel (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb)
+        (x, t))
+KushkuleyBalanov.fixedQuotient_normalProject.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (x : ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))) :
+  (KushkuleyBalanov.sphereFixedSpace ρ)ᗮ.orthogonalProjectionOnto ↑x =
+    (KushkuleyBalanov.subgroupNormalIncl ρ H)
+      ((KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient ρ H))ᗮ.orthogonalProjectionOnto x)
+KushkuleyBalanov.normalModel_restrict.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal]
+  (d :
+    C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (KushkuleyBalanov.fixedQuotient μ H))))
+  [FiniteDimensional ℝ E] (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖d p‖ ≤ 1)
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (v : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (huv :
+    ∀ (y : ↑(Metric.sphere 0 1)),
+      v ((KushkuleyBalanov.subgroupNormalSphereIncl ρ H) y) = (KushkuleyBalanov.subgroupNormalSphereIncl μ H) (u y))
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.normalModel ρ μ (KushkuleyBalanov.ambientFixedMap ρ μ H d) ⋯ v)
+      ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x, t) =
+    ↑((KushkuleyBalanov.normalModel (KushkuleyBalanov.fixedQuotient ρ H) (KushkuleyBalanov.fixedQuotient μ H) d hb u)
+        (x, t))
 KushkuleyBalanov.exists_normal_sphere_map.{u_1} {b : ℕ} {G : Type u_1} [Group G] [Finite G]
   (σ : G →* EuclideanSpace ℝ (Fin (b + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (b + 1)))
   (hs : ∀ (k : G) (v : EuclideanSpace ℝ (Fin (b + 1))), ‖(σ k) v‖ = ‖v‖)
@@ -3895,6 +5207,147 @@ KushkuleyBalanov.theorem_3_1_semifree.{u_1} {a b : ℕ} {G : Type u_1} [Group G]
                 (∀ (x : TopComb.Examples.Sphere a),
                     ψ ((KushkuleyBalanov.joinFace a y) x) = (KushkuleyBalanov.joinFace a y) (g x)) ∧
                   o.degree o ⋯ f - o.degree o ⋯ g = d ∧ q.degree q ⋯ φ - q.degree q ⋯ ψ = c * ↑(Nat.card G) + α * d
+KushkuleyBalanov.IsSemifreeCylinder.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)] (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)) : Prop
+KushkuleyBalanov.exists_cylinder_of_subaction_model.{u_1, u_2} {G : Type u_1} [Group G] [Finite G] {E V : Type}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1) {J : Type u_2}
+  [Group J] (ι : J →* G)
+  (hi :
+    ∀ (g : G),
+      ∀ x ∈ KushkuleyBalanov.sphereFixedSpace (ρ.comp ι), (ρ g) x ∈ KushkuleyBalanov.sphereFixedSpace (ρ.comp ι))
+  (hf :
+    ∀ (x : ↑(Metric.sphere 0 1)), ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp ι) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1)
+  (d : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp ι))))
+  (hleft : ∀ (x : ↑(Metric.sphere 0 1)), ↑(d (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp ι)) x))
+  (hright : ∀ (x : ↑(Metric.sphere 0 1)), ↑(d (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp ι)) x))
+  (A : C(↑(Metric.sphere 0 1) × ↑unitInterval, V))
+  (he :
+    ∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      A (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (A (x, t)))
+  (ha : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖A p‖ ≤ 1)
+  (hh :
+    ∀ (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      A ((KushkuleyBalanov.fixedSphereIncl (ρ.comp ι)) x, t) = ↑(d (x, t)))
+  (hz :
+    ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+      p.1 ∈ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl (ρ.comp ι)) →
+        A p = 0 →
+          ∀ᶠ (q : ↑(Metric.sphere 0 1) × ↑unitInterval) in nhds p,
+            A q = 0 → q.1 ∈ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl (ρ.comp ι))) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      KushkuleyBalanov.IsSemifreeCylinder (ρ.comp ι) (μ.comp ι) φ ψ d F ∧
+        ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+          d p = 0 → ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl (ρ.comp ι)) p.1, p.2)] ⇑A
+KushkuleyBalanov.exists_semifreeCylinder_of_model.{u_1} {G : Type u_1} [Group G] [Finite G] {E V : Type}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hs : KushkuleyBalanov.IsSemifreeAction G ↑(Metric.sphere 0 1)) (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V)
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (h₀ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl ρ) x))
+  (h₁ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl ρ) x))
+  (A : C(↑(Metric.sphere 0 1) × ↑unitInterval, V))
+  (he :
+    ∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      A (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (A (x, t)))
+  (ha : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖A p‖ ≤ 1)
+  (hh : ∀ (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval), A ((KushkuleyBalanov.fixedSphereIncl ρ) x, t) = ↑(f (x, t)))
+  (hz :
+    ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+      p.1 ∈ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl ρ) →
+        A p = 0 →
+          ∀ᶠ (q : ↑(Metric.sphere 0 1) × ↑unitInterval) in nhds p,
+            A q = 0 → q.1 ∈ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl ρ)) :
+  ∃ F,
+    KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F ∧
+      ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+        f p = 0 → ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) p.1, p.2)] ⇑A
+KushkuleyBalanov.lemma_3_8_semifree_prescribed.{u_1} {G : Type u_1} [Group G] [Finite G] {E V : Type}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hs : KushkuleyBalanov.IsSemifreeAction G ↑(Metric.sphere 0 1)) (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V)
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (h₀ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl ρ) x))
+  (h₁ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl ρ) x))
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hu : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y)) :
+  ∃ F,
+    KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F ∧
+      ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+        f p = 0 → ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl ρ) p.1, p.2)] ⇑(KushkuleyBalanov.normalModel ρ μ f hb u)
+KushkuleyBalanov.IsSemifreeCylinder.zeroSet.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)] (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (h : KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F) :
+  ⇑F ⁻¹' {0} =
+    Prod.map (⇑(KushkuleyBalanov.fixedSphereIncl ρ)) id '' ⇑f ⁻¹' {0} ∪
+      {p | p.1 ∉ Set.range ⇑(KushkuleyBalanov.fixedSphereIncl ρ) ∧ F p = 0}
+KushkuleyBalanov.IsSemifreeCylinder.finite.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)] (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (h : KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F)
+  (hf : (⇑f ⁻¹' {0}).Finite) : (⇑F ⁻¹' {0}).Finite
+KushkuleyBalanov.IsSemifreeCylinder.zeroSet_of_lt.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {n : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)] (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)} (h : KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F)
+  (hlt : Module.finrank ℝ E < Module.finrank ℝ V) :
+  ⇑F ⁻¹' {0} = Prod.map (⇑(KushkuleyBalanov.fixedSphereIncl ρ)) id '' ⇑f ⁻¹' {0}
+KushkuleyBalanov.fixedEnd.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  (φ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x)) :
+  C(↑(Metric.sphere 0 1), ↥(KushkuleyBalanov.sphereFixedSpace μ))
+KushkuleyBalanov.HasNormalGerms.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ)))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)) : Prop
+KushkuleyBalanov.HasNormalGerms.eventually_mem_fixed_iff.{u_1} {G : Type u_1} [Group G] {E V : Type}
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+  [FiniteDimensional ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V)
+  {f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace μ))}
+  {hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1} {F : C(↑(Metric.sphere 0 1) × ↑unitInterval, V)}
+  (h : KushkuleyBalanov.HasNormalGerms ρ μ f hb F) (p : ↑(Metric.sphere 0 1) × ↑unitInterval) (hp : f p = 0) :
+  ∀ᶠ (q : ↑(Metric.sphere 0 1) × ↑unitInterval) in nhds ((KushkuleyBalanov.fixedSphereIncl ρ) p.1, p.2),
+    F q ∈ KushkuleyBalanov.sphereFixedSpace μ ↔ ↑q.1 ∈ KushkuleyBalanov.sphereFixedSpace ρ
+KushkuleyBalanov.lemma_3_8_semifree.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+  (ρ : G →* E ≃ₗᵢ[ℝ] E) (μ : G →* V ≃ₗᵢ[ℝ] V) [Finite G] {n m : ℕ} [hd : Fact (Module.finrank ℝ E = n + 1)]
+  [hp : Fact (Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) = m + 1)]
+  (hs : KushkuleyBalanov.IsSemifreeAction G ↑(Metric.sphere 0 1)) (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V)
+  (hfix :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace ρ) ≤ Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace μ))
+  (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1) :
+  ∃ F f,
+    ∃ (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1),
+      KushkuleyBalanov.IsSemifreeCylinder ρ μ φ ψ f F ∧
+        (⇑F ⁻¹' {0}).Finite ∧
+          KushkuleyBalanov.RegularCylinderOff (EuclideanSpace ℝ (Fin m)) ∅ f ∧
+            KushkuleyBalanov.HasNormalGerms ρ μ f hb F
 KushkuleyBalanov.sphereFixedSpace.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) : Submodule ℝ E
 KushkuleyBalanov.nonprincipal_iff_mem_fixed.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
@@ -3977,6 +5430,131 @@ KushkuleyBalanov.sphereTube_strong_deformation.{u_1, u_2} {G : Type u_1} {E : Ty
               ↑↑(H (t, x)) =
                 TopComb.SphereTube.arc (KushkuleyBalanov.sphereFixedSpace ρ) (↑↑x)
                   ((1 - ↑t) * TopComb.SphereTube.radius (KushkuleyBalanov.sphereFixedSpace ρ) ↑↑x)
+KushkuleyBalanov.weyl_free_of_outside_stage.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X]
+  {H : Subgroup G} {D : Set X} (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D) (x : ↥(TopComb.fixedSubMulAction H X))
+  (hx : ↑x ∉ D) (q : KushkuleyBalanov.WeylGroup H) (hq : q • x = x) : q = 1
+KushkuleyBalanov.weyl_invariant_trace.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X] {D : Set X}
+  (hi : ∀ (g : G), ∀ x ∈ D, g • x ∈ D) (H : Subgroup G) (q : KushkuleyBalanov.WeylGroup H)
+  (x : ↥(TopComb.fixedSubMulAction H X)) (hx : ↑x ∈ D) : ↑(q • x) ∈ D
+KushkuleyBalanov.cylinder_orbitTypes.{u_2, u_4} {X : Type u_2} (G : Type u_4) [Group G] [MulAction G X] (A : Set X) :
+  TopComb.orbitTypeOf G '' (TopComb.cylinderDataSet A)ᶜ = TopComb.orbitTypeOf G '' Aᶜ
+KushkuleyBalanov.fixedCylinderHomeomorph.{u_1, u_4} {G : Type u_1} [Group G] (H : Subgroup G) (X : Type u_4)
+  [TopologicalSpace X] [MulAction G X] :
+  ↥(TopComb.fixedSubMulAction H (X × ↑unitInterval)) ≃ₜ ↥(TopComb.fixedSubMulAction H X) × ↑unitInterval
+KushkuleyBalanov.fixedCylinderHomeomorph_smul.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X]
+  {H : Subgroup G} [TopologicalSpace X] (q : KushkuleyBalanov.WeylGroup H)
+  (p : ↥(TopComb.fixedSubMulAction H (X × ↑unitInterval))) :
+  (KushkuleyBalanov.fixedCylinderHomeomorph H X) (q • p) = q • (KushkuleyBalanov.fixedCylinderHomeomorph H X) p
+KushkuleyBalanov.fixedCylinderMap.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G] [MulAction G X]
+  [MulAction G Y] {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y]
+  (u : C(↥(TopComb.fixedSubMulAction H X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction H Y))) :
+  C(↥(TopComb.fixedSubMulAction H (X × ↑unitInterval)), ↥(TopComb.fixedSubMulAction H Y))
+KushkuleyBalanov.fixedCylinderZeroOrbits.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y] (D : Set X)
+  (u : C(↥(TopComb.fixedSubMulAction H X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction H Y))) :
+  Set (MulAction.orbitRel.Quotient (KushkuleyBalanov.WeylGroup H) (↥(TopComb.fixedSubMulAction H X) × ↑unitInterval))
+KushkuleyBalanov.fixedCylinderZeroOrbits_ncard.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y] (D : Set X)
+  (u : C(↥(TopComb.fixedSubMulAction H X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction H Y))) :
+  (KushkuleyBalanov.fixedCylinderZeroOrbits D u).ncard =
+    (KushkuleyBalanov.fixedTraceOrbits (TopComb.cylinderDataSet D) (KushkuleyBalanov.fixedCylinderMap u) {0}).ncard
+KushkuleyBalanov.onFixedCylinder.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G] [MulAction G X]
+  [MulAction G Y] [TopologicalSpace X] [TopologicalSpace Y]
+  (R :
+    (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop)
+  (H : Subgroup G) (v : C(↥(TopComb.fixedSubMulAction H (X × ↑unitInterval)), ↥(TopComb.fixedSubMulAction H Y))) :
+  ℕ → Prop
+KushkuleyBalanov.HasFixedCylinderSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y]
+  (f : C(↑(TopComb.cylinderDataSet A), Y))
+  (R :
+    (K : Subgroup G) →
+      C(↥(TopComb.fixedSubMulAction K X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop) :
+  Prop
+KushkuleyBalanov.HasFixedCylinderSteps.typeModelSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [Group G] [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y]
+  {R :
+    (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop}
+  {f : C(↑(TopComb.cylinderDataSet A), Y)} (hs : KushkuleyBalanov.HasFixedCylinderSteps f R) :
+  KushkuleyBalanov.HasTypeModelSteps f {0} (KushkuleyBalanov.onFixedCylinder R)
+KushkuleyBalanov.lemma_3_8_cylinder_fixedModels.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y]
+  {R :
+    (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop}
+  {f : C(↑(TopComb.cylinderDataSet A), Y)} [Finite G] [T2Space X] [ContinuousConstSMul G X] [ContinuousConstSMul G Y]
+  (ha : IsClosed A) (hi : ∀ (g : G), ∀ x ∈ A, g • x ∈ A)
+  (hf : ∀ (g : G) (x y : ↑(TopComb.cylinderDataSet A)), ↑y = g • ↑x → f y = g • f x) (h0 : ∀ (g : G), g • 0 = 0)
+  (hs : KushkuleyBalanov.HasFixedCylinderSteps f R) :
+  ∃ F,
+    (∀ (g : G) (x : X) (t : ↑unitInterval), F (g • x, t) = g • F (x, t)) ∧
+      (∀ (p : ↑(TopComb.cylinderDataSet A)), F ↑p = f p) ∧
+        (⇑F ⁻¹' {0} \ TopComb.cylinderDataSet A).Finite ∧
+          ∀ T ∈ TopComb.orbitTypeOf G '' Aᶜ,
+            ∃ K u,
+              OrbitType.mk K = T ∧
+                (∀ (q : KushkuleyBalanov.WeylGroup K) (x : ↥(TopComb.fixedSubMulAction K X)) (t : ↑unitInterval),
+                    u (q • x, t) = q • u (x, t)) ∧
+                  (∀ (x : ↥(TopComb.fixedSubMulAction K X)) (t : ↑unitInterval), F (↑x, t) = ↑(u (x, t))) ∧
+                    R K u (KushkuleyBalanov.traceOrbitsOfType (TopComb.cylinderDataSet A) T (⇑F ⁻¹' {0})).ncard
+KushkuleyBalanov.CylinderGermCondition.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] [TopologicalSpace X] [TopologicalSpace Y] [Zero Y] (A : Set X) (B : Set Y)
+  (allowed : Set (OrbitType G))
+  (M :
+    (K : Subgroup G) →
+      ↥(TopComb.fixedSubMulAction K X) × ↑unitInterval → Set (↥(TopComb.fixedSubMulAction K X) × ↑unitInterval → Y))
+  (K : Subgroup G) (u : C(↥(TopComb.fixedSubMulAction K X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction K Y))) (n : ℕ) :
+  Prop
+KushkuleyBalanov.cylinderGermCondition_of_outside_stage.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [Group G] [MulAction G X] [MulAction G Y] {H : Subgroup G} {A D : Set X} [TopologicalSpace X] [TopologicalSpace Y]
+  [Zero Y] (hs : KushkuleyBalanov.StratumStageFrom G A D) (hm : H ∈ MulAction.stabilizer G '' Dᶜ) {B : Set Y}
+  {allowed : Set (OrbitType G)}
+  {M :
+    (K : Subgroup G) →
+      ↥(TopComb.fixedSubMulAction K X) × ↑unitInterval → Set (↥(TopComb.fixedSubMulAction K X) × ↑unitInterval → Y)}
+  {u : C(↥(TopComb.fixedSubMulAction H X) × ↑unitInterval, ↥(TopComb.fixedSubMulAction H Y))}
+  (hb : ∀ (p : ↥(TopComb.fixedSubMulAction H X) × ↑unitInterval), ↑(u p) ∈ B)
+  (hg :
+    ∀ (y : ↥(TopComb.fixedSubMulAction H X)) (t : ↑unitInterval),
+      ↑y ∉ D →
+        ↑(u (y, t)) = 0 →
+          OrbitType.mk H ∈ allowed ∧
+            ∃ m ∈ M H (y, t), ∀ᶠ (q : ↥(TopComb.fixedSubMulAction H X) × ↑unitInterval) in nhds (y, t), ↑(u q) = m q) :
+  KushkuleyBalanov.CylinderGermCondition A B allowed M H u (KushkuleyBalanov.fixedCylinderZeroOrbits D u).ncard
+KushkuleyBalanov.lemma_3_8_cylinder_zeroGerms.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Zero Y] [Finite G] [T2Space X]
+  [ContinuousConstSMul G X] [ContinuousConstSMul G Y] (ha : IsClosed A) (hi : ∀ (g : G), ∀ x ∈ A, g • x ∈ A)
+  (h0 : ∀ (g : G), g • 0 = 0) {B : Set Y} (hb : ∀ (g : G), ∀ y ∈ B, g • y ∈ B) (allowed : Set (OrbitType G))
+  (M :
+    (K : Subgroup G) →
+      ↥(TopComb.fixedSubMulAction K X) × ↑unitInterval → Set (↥(TopComb.fixedSubMulAction K X) × ↑unitInterval → Y))
+  (φ ψ : C(X, Y)) (hφ : ∀ (g : G) (x : X), φ (g • x) = g • φ x) (hψ : ∀ (g : G) (x : X), ψ (g • x) = g • ψ x)
+  (hφb : ∀ (x : X), φ x ∈ B \ {0}) (hψb : ∀ (x : X), ψ x ∈ B \ {0}) (v : C(↑A × ↑unitInterval, Y))
+  (hv : ∀ (g : G) (a : ↑A) (t : ↑unitInterval), v (⟨g • ↑a, ⋯⟩, t) = g • v (a, t)) (hv₀ : ∀ (a : ↑A), v (a, 0) = φ ↑a)
+  (hv₁ : ∀ (a : ↑A), v (a, 1) = ψ ↑a) (hvb : ∀ (p : ↑A × ↑unitInterval), v p ∈ B \ {0})
+  (hs :
+    ∀ (f : C(↑(TopComb.cylinderDataSet A), Y)),
+      (∀ (g : G) (p : ↑(TopComb.cylinderDataSet A)), f ⟨(g • (↑p).1, (↑p).2), ⋯⟩ = g • f p) →
+        (∀ (x : X), f ⟨(x, 0), ⋯⟩ = φ x) →
+          (∀ (x : X), f ⟨(x, 1), ⋯⟩ = ψ x) →
+            (∀ (a : ↑A) (t : ↑unitInterval), f ⟨(↑a, t), ⋯⟩ = v (a, t)) →
+              KushkuleyBalanov.HasFixedCylinderSteps f (KushkuleyBalanov.CylinderGermCondition A B allowed M)) :
+  ∃ F,
+    (∀ (g : G) (x : X) (t : ↑unitInterval), F (g • x, t) = g • F (x, t)) ∧
+      (∀ (x : X), F (x, 0) = φ x) ∧
+        (∀ (x : X), F (x, 1) = ψ x) ∧
+          (∀ (a : ↑A) (t : ↑unitInterval), F (↑a, t) = v (a, t)) ∧
+            (∀ (p : X × ↑unitInterval), F p ∈ B) ∧
+              (⇑F ⁻¹' {0}).Finite ∧
+                Disjoint (⇑F ⁻¹' {0}) (TopComb.cylinderDataSet A) ∧
+                  ∀ (x : X) (t : ↑unitInterval),
+                    F (x, t) = 0 →
+                      TopComb.orbitTypeOf G x ∈ allowed ∧
+                        ∃ K y g,
+                          MulAction.stabilizer G ↑y = K ∧
+                            g • ↑y = x ∧
+                              ∃ m ∈ M K (y, t),
+                                ∀ᶠ (q : ↥(TopComb.fixedSubMulAction K X) × ↑unitInterval) in nhds (y, t),
+                                  F (g • ↑q.1, q.2) = g • m q
 KushkuleyBalanov.stratumStage.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X] (A : Set X)
   (H : Subgroup G) : Set X
 KushkuleyBalanov.stratumStage_invariant.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X] {A : Set X}
@@ -4099,8 +5677,18 @@ KushkuleyBalanov.IsStratumExtension.comm.{u_1, u_2, u_3} {G : Type u_1} {X : Typ
   (hl : KushkuleyBalanov.IsStratumExtension F v L) (hl' : KushkuleyBalanov.IsStratumExtension F' u L')
   (x : ↑(KushkuleyBalanov.stratumStage (KushkuleyBalanov.stratumStage A H) K))
   (y : ↑(KushkuleyBalanov.stratumStage (KushkuleyBalanov.stratumStage A K) H)) (he : ↑x = ↑y) : L x = L' y
+KushkuleyBalanov.HasStratumSteps.{u_2, u_3, u_4} {X : Type u_2} {Y : Type u_3} {A : Set X} [TopologicalSpace X]
+  [TopologicalSpace Y] (G : Type u_4) [Group G] [MulAction G X] [MulAction G Y] (f : C(↑A, Y))
+  (P : (D : Set X) → C(↑D, Y) → Prop) : Prop
 KushkuleyBalanov.HasFiniteTraceSteps.{u_2, u_3, u_4} {X : Type u_2} {Y : Type u_3} {A : Set X} [TopologicalSpace X]
   [TopologicalSpace Y] (G : Type u_4) [Group G] [MulAction G X] [MulAction G Y] (f : C(↑A, Y)) (Z : Set Y) : Prop
+KushkuleyBalanov.exists_extension_of_stratumSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Finite G] [T2Space X]
+  [ContinuousConstSMul G X] [ContinuousConstSMul G Y] (ha : IsClosed A) (hi : ∀ (g : G), ∀ x ∈ A, g • x ∈ A)
+  (f : C(↑A, Y)) (hf : ∀ (g : G) (x y : ↑A), ↑y = g • ↑x → f y = g • f x) {P : (D : Set X) → C(↑D, Y) → Prop}
+  (hp : P A f) (hs : KushkuleyBalanov.HasStratumSteps G f P) :
+  ∃ F,
+    (∀ (g : G) (x : X), F (g • x) = g • F x) ∧ (∀ (x : ↑A), F ↑x = f x) ∧ P Set.univ (ContinuousMap.restrict Set.univ F)
 KushkuleyBalanov.exists_extension_of_finiteTraceSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3}
   [Group G] [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Finite G] [T2Space X]
   [ContinuousConstSMul G X] [ContinuousConstSMul G Y] (ha : IsClosed A) (hi : ∀ (g : G), ∀ x ∈ A, g • x ∈ A)
@@ -4134,6 +5722,133 @@ KushkuleyBalanov.lemma_3_8_cylinder_of_finiteTraceSteps.{u_1, u_2, u_3} {G : Typ
         (∀ (x : X), F (x, 1) = ψ x) ∧
           (∀ (a : ↑A) (t : ↑unitInterval), F (↑a, t) = v (a, t)) ∧
             (⇑F ⁻¹' {0}).Finite ∧ Disjoint (⇑F ⁻¹' {0}) (TopComb.cylinderDataSet A)
+KushkuleyBalanov.StratumStageFrom.mem_of_orbitType.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X]
+  {A D : Set X} (hs : KushkuleyBalanov.StratumStageFrom G A D) {x y : X} (hx : x ∈ D \ A)
+  (he : TopComb.orbitTypeOf G y = TopComb.orbitTypeOf G x) : y ∈ D
+KushkuleyBalanov.StratumStageFrom.not_mem_of_stabilizer.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G]
+  [MulAction G X] {A D : Set X} {H : Subgroup G} (hs : KushkuleyBalanov.StratumStageFrom G A D)
+  (hm : H ∈ MulAction.stabilizer G '' Dᶜ) {x : X} (hx : x ∈ D \ A) : TopComb.orbitTypeOf G x ≠ OrbitType.mk H
+KushkuleyBalanov.traceOfType.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X] (A : Set X)
+  (T : OrbitType G) (B : Set X) : Set X
+KushkuleyBalanov.traceOrbitsOfType.{u_1, u_2} {G : Type u_1} {X : Type u_2} [Group G] [MulAction G X] (A : Set X)
+  (T : OrbitType G) (B : Set X) : Set (MulAction.orbitRel.Quotient G X)
+KushkuleyBalanov.newFixedTrace_eq_exact.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A D : Set X} {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y]
+  (hs : KushkuleyBalanov.StratumStageFrom G A D) (had : A ⊆ D) (hm : H ∈ MulAction.stabilizer G '' Dᶜ)
+  (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D)
+  (u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))) (Z : Set Y) :
+  KushkuleyBalanov.newFixedTrace D u Z = {x | ↑x ∉ A ∧ MulAction.stabilizer G ↑x = H ∧ ↑(u x) ∈ Z}
+KushkuleyBalanov.traceOfType_eq_sdiff.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] {A D : Set X} {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y]
+  (hi : ∀ (g : G), ∀ x ∈ D, g • x ∈ D) (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D)
+  (L : C(↑(KushkuleyBalanov.stratumStage D H), Y)) (hs : KushkuleyBalanov.StratumStageFrom G A D) (had : A ⊆ D)
+  (hm : H ∈ MulAction.stabilizer G '' Dᶜ) (Z : Set Y) :
+  KushkuleyBalanov.traceOfType A (OrbitType.mk H) (KushkuleyBalanov.partialMapTrace L Z) =
+    KushkuleyBalanov.partialMapTrace L Z \ D
+KushkuleyBalanov.IsStratumExtension.traceOfType_eq_of_ne.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [Group G] [MulAction G X] [MulAction G Y] {D : Set X} {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y]
+  {d : C(↑D, Y)} {u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))}
+  {L : C(↑(KushkuleyBalanov.stratumStage D H), Y)} (hi : ∀ (g : G), ∀ x ∈ D, g • x ∈ D)
+  (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D) (h : KushkuleyBalanov.IsStratumExtension d u L) (A : Set X)
+  {T : OrbitType G} (hne : T ≠ OrbitType.mk H) (Z : Set Y) :
+  KushkuleyBalanov.traceOfType A T (KushkuleyBalanov.partialMapTrace L Z) =
+    KushkuleyBalanov.traceOfType A T (KushkuleyBalanov.partialMapTrace d Z)
+KushkuleyBalanov.IsStratumExtension.bijOn_traceOfType.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3}
+  [Group G] [MulAction G X] [MulAction G Y] {A D : Set X} {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y]
+  {Z : Set Y} {d : C(↑D, Y)} {u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))}
+  {L : C(↑(KushkuleyBalanov.stratumStage D H), Y)} (hi : ∀ (g : G), ∀ x ∈ D, g • x ∈ D)
+  (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D) (h : KushkuleyBalanov.IsStratumExtension d u L)
+  (hs : KushkuleyBalanov.StratumStageFrom G A D) (had : A ⊆ D) (hm : H ∈ MulAction.stabilizer G '' Dᶜ)
+  (hz : ∀ (g : G), ∀ y ∈ Z, g • y ∈ Z) :
+  Set.BijOn (KushkuleyBalanov.fixedOrbitInclusion H X)
+    (Quotient.mk (MulAction.orbitRel (KushkuleyBalanov.WeylGroup H) ↥(TopComb.fixedSubMulAction H X)) ''
+      KushkuleyBalanov.newFixedTrace D u Z)
+    (KushkuleyBalanov.traceOrbitsOfType A (OrbitType.mk H) (KushkuleyBalanov.partialMapTrace L Z))
+KushkuleyBalanov.fixedTraceOrbits.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G] [MulAction G X]
+  [MulAction G Y] {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y] (D : Set X)
+  (u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))) (Z : Set Y) :
+  Set (MulAction.orbitRel.Quotient (KushkuleyBalanov.WeylGroup H) ↥(TopComb.fixedSubMulAction H X))
+KushkuleyBalanov.exactTraceOrbits.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G] [MulAction G X]
+  [MulAction G Y] {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y] (A : Set X)
+  (u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))) (Z : Set Y) :
+  Set (MulAction.orbitRel.Quotient (KushkuleyBalanov.WeylGroup H) ↥(TopComb.fixedSubMulAction H X))
+KushkuleyBalanov.HasTypeModels.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G] [MulAction G X]
+  [MulAction G Y] [TopologicalSpace X] [TopologicalSpace Y] (A : Set X) (Z : Set Y)
+  (R : (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X), ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop) (D : Set X)
+  (d : C(↑D, Y)) : Prop
+KushkuleyBalanov.HasTypeModelSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] (f : C(↑A, Y)) (Z : Set Y)
+  (R : (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X), ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop) : Prop
+KushkuleyBalanov.IsStratumExtension.hasTypeModels.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A D : Set X} {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y] {Z : Set Y}
+  {d : C(↑D, Y)} {u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))}
+  {L : C(↑(KushkuleyBalanov.stratumStage D H), Y)} (hi : ∀ (g : G), ∀ x ∈ D, g • x ∈ D)
+  (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D)
+  {R : (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X), ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop} [Finite G]
+  (h : KushkuleyBalanov.IsStratumExtension d u L) (hs : KushkuleyBalanov.StratumStageFrom G A D) (had : A ⊆ D)
+  (hm : H ∈ MulAction.stabilizer G '' Dᶜ) (hz : ∀ (g : G), ∀ y ∈ Z, g • y ∈ Z)
+  (hd : KushkuleyBalanov.HasTypeModels A Z R D d)
+  (he : ∀ (q : KushkuleyBalanov.WeylGroup H) (x : ↥(TopComb.fixedSubMulAction H X)), u (q • x) = q • u x)
+  (hu : (KushkuleyBalanov.newFixedTrace D u Z).Finite) (hr : R H u (KushkuleyBalanov.fixedTraceOrbits D u Z).ncard) :
+  KushkuleyBalanov.HasTypeModels A Z R (KushkuleyBalanov.stratumStage D H) L
+KushkuleyBalanov.partialMapTrace_restrict_univ.{u_2, u_3} {X : Type u_2} {Y : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] (F : C(X, Y)) (Z : Set Y) :
+  KushkuleyBalanov.partialMapTrace (ContinuousMap.restrict Set.univ F) Z = ⇑F ⁻¹' Z
+KushkuleyBalanov.HasTypeModelSteps.stratumSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] {Z : Set Y} [Finite G]
+  {f : C(↑A, Y)}
+  {R : (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X), ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop}
+  (hs : KushkuleyBalanov.HasTypeModelSteps f Z R) (hz : ∀ (g : G), ∀ y ∈ Z, g • y ∈ Z) :
+  KushkuleyBalanov.HasStratumSteps G f (KushkuleyBalanov.HasTypeModels A Z R)
+KushkuleyBalanov.lemma_3_8_of_typeModelSteps.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] {Z : Set Y} [Finite G]
+  {R : (K : Subgroup G) → C(↥(TopComb.fixedSubMulAction K X), ↥(TopComb.fixedSubMulAction K Y)) → ℕ → Prop} [T2Space X]
+  [ContinuousConstSMul G X] [ContinuousConstSMul G Y] (ha : IsClosed A) (hi : ∀ (g : G), ∀ x ∈ A, g • x ∈ A)
+  (f : C(↑A, Y)) (hf : ∀ (g : G) (x y : ↑A), ↑y = g • ↑x → f y = g • f x) (hz : ∀ (g : G), ∀ y ∈ Z, g • y ∈ Z)
+  (hs : KushkuleyBalanov.HasTypeModelSteps f Z R) :
+  ∃ F,
+    (∀ (g : G) (x : X), F (g • x) = g • F x) ∧
+      (∀ (x : ↑A), F ↑x = f x) ∧
+        (⇑F ⁻¹' Z \ A).Finite ∧
+          ∀ T ∈ TopComb.orbitTypeOf G '' Aᶜ,
+            ∃ K v,
+              OrbitType.mk K = T ∧
+                (∀ (q : KushkuleyBalanov.WeylGroup K) (x : ↥(TopComb.fixedSubMulAction K X)), v (q • x) = q • v x) ∧
+                  (∀ (x : ↥(TopComb.fixedSubMulAction K X)), F ↑x = ↑(v x)) ∧
+                    Set.BijOn (KushkuleyBalanov.fixedOrbitInclusion K X) (KushkuleyBalanov.exactTraceOrbits A v Z)
+                        (KushkuleyBalanov.traceOrbitsOfType A T (⇑F ⁻¹' Z)) ∧
+                      R K v (KushkuleyBalanov.traceOrbitsOfType A T (⇑F ⁻¹' Z)).ncard
+KushkuleyBalanov.ZeroGermCondition.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] [TopologicalSpace X] [TopologicalSpace Y] [Zero Y] (A : Set X)
+  (allowed : Set (OrbitType G))
+  (M : (K : Subgroup G) → ↥(TopComb.fixedSubMulAction K X) → Set (↥(TopComb.fixedSubMulAction K X) → Y))
+  (H : Subgroup G) (v : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))) (n : ℕ) : Prop
+KushkuleyBalanov.zeroGermCondition_iff.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A D : Set X} {H : Subgroup G} [TopologicalSpace X] [TopologicalSpace Y]
+  {u : C(↥(TopComb.fixedSubMulAction H X), ↥(TopComb.fixedSubMulAction H Y))} [Zero Y] (allowed : Set (OrbitType G))
+  (M : (K : Subgroup G) → ↥(TopComb.fixedSubMulAction K X) → Set (↥(TopComb.fixedSubMulAction K X) → Y))
+  (hs : KushkuleyBalanov.StratumStageFrom G A D) (had : A ⊆ D) (hm : H ∈ MulAction.stabilizer G '' Dᶜ)
+  (hh : KushkuleyBalanov.higherIsotropy X H ⊆ D) (hu : (KushkuleyBalanov.newFixedTrace D u {0}).Finite) :
+  KushkuleyBalanov.ZeroGermCondition A allowed M H u (KushkuleyBalanov.fixedTraceOrbits D u {0}).ncard ↔
+    ∀ x ∈ KushkuleyBalanov.newFixedTrace D u {0},
+      OrbitType.mk H ∈ allowed ∧ ∃ m ∈ M H x, ∀ᶠ (y : ↥(TopComb.fixedSubMulAction H X)) in nhds x, ↑(u y) = m y
+KushkuleyBalanov.lemma_3_8_zeroGerms.{u_1, u_2, u_3} {G : Type u_1} {X : Type u_2} {Y : Type u_3} [Group G]
+  [MulAction G X] [MulAction G Y] {A : Set X} [TopologicalSpace X] [TopologicalSpace Y] [Finite G] [T2Space X]
+  [ContinuousConstSMul G X] [ContinuousConstSMul G Y] [Zero Y] (allowed : Set (OrbitType G))
+  (M : (K : Subgroup G) → ↥(TopComb.fixedSubMulAction K X) → Set (↥(TopComb.fixedSubMulAction K X) → Y))
+  (ha : IsClosed A) (hi : ∀ (g : G), ∀ x ∈ A, g • x ∈ A) (f : C(↑A, Y))
+  (hf : ∀ (g : G) (x y : ↑A), ↑y = g • ↑x → f y = g • f x) (h0 : ∀ (g : G), g • 0 = 0)
+  (hs : KushkuleyBalanov.HasTypeModelSteps f {0} (KushkuleyBalanov.ZeroGermCondition A allowed M)) :
+  ∃ F,
+    (∀ (g : G) (x : X), F (g • x) = g • F x) ∧
+      (∀ (x : ↑A), F ↑x = f x) ∧
+        (⇑F ⁻¹' {0} \ A).Finite ∧
+          ∀ x ∉ A,
+            F x = 0 →
+              TopComb.orbitTypeOf G x ∈ allowed ∧
+                ∃ K y g,
+                  MulAction.stabilizer G ↑y = K ∧
+                    g • ↑y = x ∧ ∃ m ∈ M K y, ∀ᶠ (z : ↥(TopComb.fixedSubMulAction K X)) in nhds y, F (g • ↑z) = g • m z
 KushkuleyBalanov.orthogonalLinearRep.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
   [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) : G →* E ≃L[ℝ] E
 KushkuleyBalanov.orthogonalFixed.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
@@ -4227,6 +5942,124 @@ KushkuleyBalanov.exists_stratumProduct_neighborhood.{u_1, u_2} {G : Type u_1} {E
                               IsManifold (modelWithCornersSelf ℝ (Fin (n - 1) → ℝ)) ↑⊤ ↑A ∧
                                 Manifold.IsSmoothEmbedding (modelWithCornersSelf ℝ (Fin (n - 1) → ℝ))
                                   (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (↑⊤) Subtype.val
+KushkuleyBalanov.lemma_3_8_subgroup_prescribed.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hfree :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (hf :
+    ∀ (q : G ⧸ H) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (KushkuleyBalanov.orthogonalSphereMap (KushkuleyBalanov.fixedQuotient ρ H) q x, t) =
+        ((KushkuleyBalanov.fixedQuotient μ H) q) (f (x, t)))
+  (h₀ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (h₁ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (w : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hw : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(w x) = ↑↑(w y)) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      KushkuleyBalanov.IsSemifreeCylinder (ρ.comp H.subtype) (μ.comp H.subtype) φ ψ f F ∧
+        ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval),
+          f p = 0 →
+            ⇑F =ᶠ[nhds ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) p.1, p.2)]
+              ⇑(KushkuleyBalanov.normalModel (ρ.comp H.subtype) (μ.comp H.subtype) f hb w)
+KushkuleyBalanov.exists_subgroupCylinder_of_nonzero.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hfree :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (hf :
+    ∀ (q : G ⧸ H) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (KushkuleyBalanov.orthogonalSphereMap (KushkuleyBalanov.fixedQuotient ρ H) q x, t) =
+        ((KushkuleyBalanov.fixedQuotient μ H) q) (f (x, t)))
+  (h₀ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (h₁ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (hno : ¬∃ p, f p = 0) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      KushkuleyBalanov.IsSemifreeCylinder (ρ.comp H.subtype) (μ.comp H.subtype) φ ψ f F
+KushkuleyBalanov.lemma_3_8_subgroup.{u_1} {G : Type u_1} [Group G] {E V : Type} [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [Finite G] [FiniteDimensional ℝ V] {n : ℕ}
+  [hd : Fact (Module.finrank ℝ E = n + 1)]
+  (hfree :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1)
+  (hdim : Module.finrank ℝ E ≤ Module.finrank ℝ V) (φ ψ : C(↑(Metric.sphere 0 1), V))
+  (hφ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), φ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (φ x))
+  (hψ : ∀ (g : G) (x : ↑(Metric.sphere 0 1)), ψ (KushkuleyBalanov.orthogonalSphereMap ρ g x) = (μ g) (ψ x))
+  (hbφ : ∀ (x : ↑(Metric.sphere 0 1)), ‖φ x‖ = 1) (hbψ : ∀ (x : ↑(Metric.sphere 0 1)), ‖ψ x‖ = 1)
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (hf :
+    ∀ (q : G ⧸ H) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+      f (KushkuleyBalanov.orthogonalSphereMap (KushkuleyBalanov.fixedQuotient ρ H) q x, t) =
+        ((KushkuleyBalanov.fixedQuotient μ H) q) (f (x, t)))
+  (h₀ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 0)) = φ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (h₁ : ∀ (x : ↑(Metric.sphere 0 1)), ↑(f (x, 1)) = ψ ((KushkuleyBalanov.fixedSphereIncl (ρ.comp H.subtype)) x))
+  (hn :
+    (∃ p, f p = 0) →
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ ≤
+        Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ) :
+  ∃ F,
+    (∀ (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval),
+        F (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) = (μ g) (F (x, t))) ∧
+      KushkuleyBalanov.IsSemifreeCylinder (ρ.comp H.subtype) (μ.comp H.subtype) φ ψ f F ∧
+        KushkuleyBalanov.HasNormalGerms (ρ.comp H.subtype) (μ.comp H.subtype) f hb F
+KushkuleyBalanov.map_subgroupNormal.{u_1, u_2} {G : Type u_1} {E : Type u_2} [Group G] [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E] (ρ : G →* E ≃ₗᵢ[ℝ] E) (H : Subgroup G) [H.Normal] (g : G) :
+  Submodule.map (↑(ρ g).toLinearEquiv) (KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ =
+    (KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ
+KushkuleyBalanov.subgroupFixedModel_equivariant.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1)
+  (hf :
+    ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → ∀ (t : ↑unitInterval), (μ g) ↑(f (x, t)) = ↑(f (y, t)))
+  (g : G) (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.fixedModel (ρ.comp H.subtype) (μ.comp H.subtype) f hb)
+      (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) =
+    (μ g) ((KushkuleyBalanov.fixedModel (ρ.comp H.subtype) (μ.comp H.subtype) f hb) (x, t))
+KushkuleyBalanov.subgroupNormalModel_equivariant.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E]
+  (f : C(↑(Metric.sphere 0 1) × ↑unitInterval, ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))))
+  (hb : ∀ (p : ↑(Metric.sphere 0 1) × ↑unitInterval), ‖f p‖ ≤ 1) (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hf :
+    ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → ∀ (t : ↑unitInterval), (μ g) ↑(f (x, t)) = ↑(f (y, t)))
+  (hu : ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y)) (g : G)
+  (x : ↑(Metric.sphere 0 1)) (t : ↑unitInterval) :
+  (KushkuleyBalanov.normalModel (ρ.comp H.subtype) (μ.comp H.subtype) f hb u)
+      (KushkuleyBalanov.orthogonalSphereMap ρ g x, t) =
+    (μ g) ((KushkuleyBalanov.normalModel (ρ.comp H.subtype) (μ.comp H.subtype) f hb u) (x, t))
+KushkuleyBalanov.exists_subgroupDirection.{u_1, u_2, u_3} {G : Type u_1} {E : Type u_2} {V : Type u_3} [Group G]
+  [NormedAddCommGroup E] [InnerProductSpace ℝ E] [NormedAddCommGroup V] [InnerProductSpace ℝ V] (ρ : G →* E ≃ₗᵢ[ℝ] E)
+  (μ : G →* V ≃ₗᵢ[ℝ] V) (H : Subgroup G) [H.Normal] [FiniteDimensional ℝ E] [Finite G] [FiniteDimensional ℝ V]
+  (hf :
+    ∀ (x : ↑(Metric.sphere 0 1)),
+      ↑x ∉ KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype) → ∀ (g : G), (ρ g) ↑x = ↑x → g = 1)
+  (hd :
+    Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (ρ.comp H.subtype))ᗮ ≤
+      Module.finrank ℝ ↥(KushkuleyBalanov.sphereFixedSpace (μ.comp H.subtype))ᗮ) :
+  ∃ u, ∀ (g : G) (x y : ↑(Metric.sphere 0 1)), (ρ g) ↑↑x = ↑↑y → (μ g) ↑↑(u x) = ↑↑(u y)
 KushkuleyBalanov.NormalFirstAt.{u_1} {N E F : Type} [TopologicalSpace N] [T2Space N] [NormedAddCommGroup E]
   [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E N] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [FiniteDimensional ℝ F] {Z : N → Type} [TopologicalSpace (Bundle.TotalSpace F Z)] [(b : N) → AddCommMonoid (Z b)]
@@ -4689,6 +6522,29 @@ TopComb.EquivHopf.exists_equivariant_cone_extension.{u_1, u_2, u_3} {G : Type u_
   ∃ F,
     (∀ (g : G) (x : X), F (g • x) = (TopComb.EquivHopf.radialHomeomorph (Homeomorph.smul g)) (F x)) ∧
       (∀ (x : X), ‖F x‖ ≤ 1) ∧ (∀ (x : ↑A), F ↑x = ↑(f (Set.inclusion hs x))) ∧ ∀ x ∉ U, F x = 0
+TopComb.EquivHopf.sphereBoundaryOrientation {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {m : ℕ} [hE : Fact (Module.finrank ℝ E = m + 1 + 1)]
+  (oE : TauCeti.HomologicalOrientation E E (m + 1 + 1)) :
+  TauCeti.HomologicalOrientation (↑(Metric.sphere 0 1)) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)
+TopComb.EquivHopf.fundamentalClass_sphereBoundaryOrientation {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] {m : ℕ} [hE : Fact (Module.finrank ℝ E = m + 1 + 1)]
+  (oE : TauCeti.HomologicalOrientation E E (m + 1 + 1)) :
+  (TopComb.EquivHopf.sphereBoundaryOrientation oE).fundamentalClass ⋯ = TopComb.BoundaryDegree.sphereClass oE
+TopComb.EquivHopf.map_sphereClass_normalCone {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] {m : ℕ}
+  [hE : Fact (Module.finrank ℝ E = m + 1 + 1)] [hV : Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (oE : TauCeti.HomologicalOrientation E E (m + 1 + 1)) (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) :
+  (CategoryTheory.ConcreteCategory.hom ((TopComb.EquivHopf.intHomology (m + 1)).map (TopCat.ofHom u)))
+      (TopComb.BoundaryDegree.sphereClass oE) =
+    oE.localIndex oV (TopComb.EquivHopf.normalCone u) 0 • TopComb.BoundaryDegree.sphereClass oV
+TopComb.EquivHopf.localIndex_normalCone {E V : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] {m : ℕ}
+  [hE : Fact (Module.finrank ℝ E = m + 1 + 1)] [hV : Fact (Module.finrank ℝ V = m + 1 + 1)]
+  (oE : TauCeti.HomologicalOrientation E E (m + 1 + 1)) (oV : TauCeti.HomologicalOrientation V V (m + 1 + 1))
+  (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) :
+  oE.localIndex oV (TopComb.EquivHopf.normalCone u) 0 =
+    (TopComb.EquivHopf.sphereBoundaryOrientation oE).degree (TopComb.EquivHopf.sphereBoundaryOrientation oV) ⋯ u
 TopComb.EquivHopf.CupOriented {M N : Type} [TopologicalSpace M] [T2Space M] [TopologicalSpace N] [T2Space N] {p q n : ℕ}
   (h : p + q = n) {x : M} {y : N} (s : TauCeti.LocalOrientation M x p) (t : TauCeti.LocalOrientation N y q)
   (w : TauCeti.LocalOrientation (M × N) (x, y) n) : Prop
@@ -4803,6 +6659,23 @@ TopComb.EquivHopf.degree_prodMap_id_ioo {M E : Type} [TopologicalSpace M] [T2Spa
   (p : TauCeti.HomologicalOrientation (M × ↥TopComb.EquivHopf.ioo) (E × ℝ) (n + 1))
   (hP : Module.finrank ℝ (E × ℝ) = n + 1) (f : C(M, M)) :
   p.degree p hP (f.prodMap (ContinuousMap.id ↥TopComb.EquivHopf.ioo)) = o.degree o hE f
+TopComb.EquivHopf.changeOrientationModel {M E : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] {n : ℕ} (F : Type) [NormedAddCommGroup F]
+  [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F M] (s : TauCeti.HomologicalOrientation M E n)
+  (h : Module.finrank ℝ E = Module.finrank ℝ F) : TauCeti.HomologicalOrientation M F n
+TopComb.EquivHopf.changeOrientationModel_apply {M E F : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [ChartedSpace F M] {n : ℕ} (s : TauCeti.HomologicalOrientation M E n)
+  (h : Module.finrank ℝ E = Module.finrank ℝ F) (x : M) : (TopComb.EquivHopf.changeOrientationModel F s h) x = s x
+TopComb.EquivHopf.localIndex_changeOrientationModel {M E F : Type} [TopologicalSpace M] [T2Space M]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup F]
+  [NormedSpace ℝ F] [FiniteDimensional ℝ F] [ChartedSpace F M] {n : ℕ} {N A B : Type} [TopologicalSpace N] [T2Space N]
+  [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [ChartedSpace A N] [NormedAddCommGroup B]
+  [NormedSpace ℝ B] [FiniteDimensional ℝ B] [ChartedSpace B N] (s : TauCeti.HomologicalOrientation M E n)
+  (t : TauCeti.HomologicalOrientation N A n) (h : Module.finrank ℝ E = Module.finrank ℝ F)
+  (k : Module.finrank ℝ A = Module.finrank ℝ B) (ha : Module.finrank ℝ A = n) (f : C(M, N)) (x : M) :
+  (TopComb.EquivHopf.changeOrientationModel F s h).localIndex (TopComb.EquivHopf.changeOrientationModel B t k) f x =
+    s.localIndex t f x
 TopComb.EquivHopf.intBundleThom.{u_1} {N : Type} [TopologicalSpace N] {F : Type} [NormedAddCommGroup F]
   [NormedSpace ℝ F] [FiniteDimensional ℝ F] {Z : N → Type} [TopologicalSpace (Bundle.TotalSpace F Z)]
   [(x : N) → AddCommMonoid (Z x)] [(x : N) → Module ℝ (Z x)] [(x : N) → TopologicalSpace (Z x)] [FiberBundle F Z]
@@ -4829,6 +6702,40 @@ TopComb.EquivHopf.intBundleThom_restrict.{u_1} {N : Type} [TopologicalSpace N] {
         (TopPair.singularCohomologyMap (TopComb.EquivHopf.normalChartFibre j hu) (Module.finrank ℝ F)))
       (TopComb.EquivHopf.intBundleThom o hι ω a) =
     a
+TopComb.EquivHopf.normalCone_eq_linearIsometry_of_nonconstant {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1)))
+  (hE : Module.finrank ℝ E = 1) (hV : Module.finrank ℝ V = 1) (hu : ∃ x y, u x ≠ u y) :
+  ∃ e, ∀ (z : E), (TopComb.EquivHopf.normalCone u) z = e z
+TopComb.EquivHopf.isProperMap_normalCone {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ E] :
+  IsProperMap ⇑(TopComb.EquivHopf.normalCone u)
+TopComb.EquivHopf.localIndex_normalCone_eq_degree {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ V] {n : ℕ} (s : TauCeti.HomologicalOrientation E E n) (b : TauCeti.HomologicalOrientation V V n)
+  (hE : Module.finrank ℝ E = n) (hV : Module.finrank ℝ V = n) :
+  s.localIndex b (TopComb.EquivHopf.normalCone u) 0 = s.degree b hE (TopComb.EquivHopf.normalCone u)
+TopComb.EquivHopf.localIndex_normalCone_of_not_surjective {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ V] {n : ℕ} (s : TauCeti.HomologicalOrientation E E n) (b : TauCeti.HomologicalOrientation V V n)
+  (hE : Module.finrank ℝ E = n) (hV : Module.finrank ℝ V = n) (hu : ¬Function.Surjective ⇑u) :
+  s.localIndex b (TopComb.EquivHopf.normalCone u) 0 = 0
+TopComb.EquivHopf.localIndex_normalCone_eq_one_iff {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ V] {n : ℕ} (s : TauCeti.HomologicalOrientation E E n) (b : TauCeti.HomologicalOrientation V V n)
+  (hE : Module.finrank ℝ E = n) (hV : Module.finrank ℝ V = n)
+  (h : Topology.IsOpenEmbedding ⇑(TopComb.EquivHopf.normalCone u)) :
+  s.localIndex b (TopComb.EquivHopf.normalCone u) 0 = 1 ↔
+    (h.localOrientationEquiv 0 n) (s 0) = b ((TopComb.EquivHopf.normalCone u) 0)
+TopComb.EquivHopf.localIndex_normalCone_of_nonconstant {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ V] (o : TauCeti.HomologicalOrientation E E 1) (v : TauCeti.HomologicalOrientation V V 1)
+  (he : Module.finrank ℝ E = 1) (hv : Module.finrank ℝ V = 1) (hu : ∃ x y, u x ≠ u y) :
+  o.localIndex v (TopComb.EquivHopf.normalCone u) 0 = 1 ∨ o.localIndex v (TopComb.EquivHopf.normalCone u) 0 = -1
+TopComb.EquivHopf.localIndex_normalCone_eq_zero_iff {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) [FiniteDimensional ℝ E]
+  [FiniteDimensional ℝ V] (o : TauCeti.HomologicalOrientation E E 1) (v : TauCeti.HomologicalOrientation V V 1)
+  (he : Module.finrank ℝ E = 1) (hv : Module.finrank ℝ V = 1) :
+  o.localIndex v (TopComb.EquivHopf.normalCone u) 0 = 0 ↔ ∀ (x y : ↑(Metric.sphere 0 1)), u x = u y
 TopComb.EquivHopf.intMul :
   CategoryTheory.MonoidalCategoryStruct.tensorObj TopComb.EquivHopf.intCoeff TopComb.EquivHopf.intCoeff ≅
     TopComb.EquivHopf.intCoeff
@@ -5427,6 +7334,22 @@ TopComb.EquivHopf.normalChart_restrict_of_fibre {F E M : Type} [NormedAddCommGro
         (TopPair.singularCohomologyMap (TopPair.ofSubsetMap (CategoryTheory.SemiCartesianMonoidalCategory.fst ↧F ↧E) ⋯)
           p))
       a
+TopComb.EquivHopf.normalCone {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) : C(E, V)
+TopComb.EquivHopf.normalCone_norm {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : E) :
+  ‖(TopComb.EquivHopf.normalCone u) x‖ = ‖x‖
+TopComb.EquivHopf.normalCone_eq_zero_iff {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (x : E) :
+  (TopComb.EquivHopf.normalCone u) x = 0 ↔ x = 0
+TopComb.EquivHopf.normalCone_zero {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) : (TopComb.EquivHopf.normalCone u) 0 = 0
+TopComb.EquivHopf.normalCone_coe {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) (z : ↑(Metric.sphere 0 1)) :
+  (TopComb.EquivHopf.normalCone u) ↑z = ↑(u z)
+TopComb.EquivHopf.normalCone_smul_coe {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+  [NormedSpace ℝ V] (u : C(↑(Metric.sphere 0 1), ↑(Metric.sphere 0 1))) {r : ℝ} (hr : 0 ≤ r)
+  (z : ↑(Metric.sphere 0 1)) : (TopComb.EquivHopf.normalCone u) (r • ↑z) = r • ↑(u z)
 TopComb.EquivHopf.isZero_singularCohomology_inner_normalSupport.{u, u_1} {k : Type u_1} [CommRing k] (R M : ModuleCat k)
   [Module.Projective k ↑R] {B E : Type u} [TopologicalSpace B] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {U : Set ↑↧(B × E)} (hu : IsOpen U) (hs : {x | x.2 ≠ 0} ⊆ U) {n : ℕ}
@@ -5662,6 +7585,85 @@ TopComb.EquivHopf.productCap_restrict {p q n : ℕ} {N : Type} [TopologicalSpace
         ((CategoryTheory.ConcreteCategory.hom (TopComb.EquivHopf.productCap hA h a)) z)) =
     TopComb.EquivHopf.pointCapProj h x a
       ((CategoryTheory.ConcreteCategory.hom (TauCeti.localHomologyRestriction TopComb.EquivHopf.intCoeff ⋯ n)) z)
+TopComb.EquivHopf.pointFibreMap {M X : Type} [TopologicalSpace M] [TopologicalSpace X] {f : C(M, X)} {x : M}
+  (hf : ⇑f ⁻¹' {f x} ⊆ {x}) : TopComb.EquivHopf.pointPair x ⟶ TopComb.EquivHopf.pointPair (f x)
+TopComb.EquivHopf.prodMap_point_fibre {M N X Y : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace X]
+  [TopologicalSpace Y] {f : C(M, X)} {g : C(N, Y)} {x : M} {y : N} (hf : ⇑f ⁻¹' {f x} ⊆ {x}) (hg : ⇑g ⁻¹' {g y} ⊆ {y}) :
+  ⇑(f.prodMap g) ⁻¹' {(f.prodMap g) (x, y)} ⊆ {(x, y)}
+TopComb.EquivHopf.pointCup_naturality {M N X Y : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace X]
+  [TopologicalSpace Y] {p q n : ℕ} {f : C(M, X)} {g : C(N, Y)} {x : M} {y : N} [T1Space M] [T1Space N] [T1Space X]
+  [T1Space Y] (hf : ⇑f ⁻¹' {f x} ⊆ {x}) (hg : ⇑g ⁻¹' {g y} ⊆ {y}) (h : p + q = n)
+  (a : ↑(TopComb.EquivHopf.PointClass (f x) p)) (b : ↑(TopComb.EquivHopf.PointClass (g y) q)) :
+  (CategoryTheory.ConcreteCategory.hom (TopPair.singularCohomologyMap (TopComb.EquivHopf.pointFibreMap ⋯) n))
+      (TopComb.EquivHopf.pointCup h a b) =
+    TopComb.EquivHopf.pointCup h
+      ((CategoryTheory.ConcreteCategory.hom (TopPair.singularCohomologyMap (TopComb.EquivHopf.pointFibreMap hf) p)) a)
+      ((CategoryTheory.ConcreteCategory.hom (TopPair.singularCohomologyMap (TopComb.EquivHopf.pointFibreMap hg) q)) b)
+TopComb.EquivHopf.pointCup_zsmul {M N : Type} [TopologicalSpace M] [TopologicalSpace N] {p q n : ℕ} {x : M} {y : N}
+  [T1Space M] [T1Space N] (h : p + q = n) (a : ↑(TopComb.EquivHopf.PointClass x p))
+  (b : ↑(TopComb.EquivHopf.PointClass y q)) (i j : ℤ) :
+  TopComb.EquivHopf.pointCup h (i • a) (j • b) = (i * j) • TopComb.EquivHopf.pointCup h a b
+TopComb.EquivHopf.pointFibreMap_localIndex {M X : Type} [TopologicalSpace M] [TopologicalSpace X] {p : ℕ} {f : C(M, X)}
+  {x : M} [T2Space M] [T2Space X] {E A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [ChartedSpace E M] [ChartedSpace A X]
+  (s : TauCeti.HomologicalOrientation M E p) (u : TauCeti.HomologicalOrientation X A p) (he : Module.finrank ℝ E = p)
+  (ha : Module.finrank ℝ A = p) (hf : ⇑f ⁻¹' {f x} ⊆ {x}) :
+  (CategoryTheory.ConcreteCategory.hom
+        (TopPair.singularHomologyMap (TopComb.EquivHopf.pointFibreMap hf) TopComb.EquivHopf.intCoeff p))
+      ↑(s x) =
+    s.localIndex u f x • ↑(u (f x))
+TopComb.EquivHopf.pointFibreMap_kronecker {M X : Type} [TopologicalSpace M] [TopologicalSpace X] {p : ℕ} {f : C(M, X)}
+  {x : M} [T2Space M] [T2Space X] {E A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [ChartedSpace E M] [ChartedSpace A X]
+  (s : TauCeti.HomologicalOrientation M E p) (u : TauCeti.HomologicalOrientation X A p) (he : Module.finrank ℝ E = p)
+  (ha : Module.finrank ℝ A = p) (hf : ⇑f ⁻¹' {f x} ⊆ {x}) (a : ↑(TopComb.EquivHopf.PointClass (f x) p))
+  (h :
+    (CategoryTheory.ConcreteCategory.hom (((TopComb.EquivHopf.pointPair (f x)).singularKronecker ℤ p) a)) ↑(u (f x)) =
+      1) :
+  (CategoryTheory.ConcreteCategory.hom
+        (((TopComb.EquivHopf.pointPair x).singularKronecker ℤ p)
+          ((CategoryTheory.ConcreteCategory.hom (TopPair.singularCohomologyMap (TopComb.EquivHopf.pointFibreMap hf) p))
+            a)))
+      ↑(s x) =
+    s.localIndex u f x • 1
+TopComb.EquivHopf.pointFibreMap_dual {M X : Type} [TopologicalSpace M] [TopologicalSpace X] {p : ℕ} {f : C(M, X)}
+  {x : M} [T2Space M] [T2Space X] {E A : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [ChartedSpace E M] [ChartedSpace A X]
+  (s : TauCeti.HomologicalOrientation M E p) (u : TauCeti.HomologicalOrientation X A p) (he : Module.finrank ℝ E = p)
+  (ha : Module.finrank ℝ A = p) (hf : ⇑f ⁻¹' {f x} ⊆ {x}) (a : ↑(TopComb.EquivHopf.PointClass (f x) p))
+  (b : ↑(TopComb.EquivHopf.PointClass x p))
+  (h :
+    (CategoryTheory.ConcreteCategory.hom (((TopComb.EquivHopf.pointPair (f x)).singularKronecker ℤ p) a)) ↑(u (f x)) =
+      1)
+  (k : (CategoryTheory.ConcreteCategory.hom (((TopComb.EquivHopf.pointPair x).singularKronecker ℤ p) b)) ↑(s x) = 1) :
+  (CategoryTheory.ConcreteCategory.hom (TopPair.singularCohomologyMap (TopComb.EquivHopf.pointFibreMap hf) p)) a =
+    s.localIndex u f x • b
+TopComb.EquivHopf.localIndex_prodMap_of_singleton {M N X Y : Type} [TopologicalSpace M] [TopologicalSpace N]
+  [TopologicalSpace X] [TopologicalSpace Y] {p q n : ℕ} [T2Space M] [T2Space N] [T2Space X] [T2Space Y] {E F A B : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B]
+  [NormedSpace ℝ B] [FiniteDimensional ℝ B] [ChartedSpace E M] [ChartedSpace F N] [ChartedSpace A X] [ChartedSpace B Y]
+  (s : TauCeti.HomologicalOrientation M E p) (t : TauCeti.HomologicalOrientation N F q)
+  (u : TauCeti.HomologicalOrientation X A p) (v : TauCeti.HomologicalOrientation Y B q)
+  (w : TauCeti.HomologicalOrientation (M × N) (E × F) n) (z : TauCeti.HomologicalOrientation (X × Y) (A × B) n)
+  (he : Module.finrank ℝ E = p) (hf : Module.finrank ℝ F = q) (ha : Module.finrank ℝ A = p)
+  (hb : Module.finrank ℝ B = q) (h : p + q = n) (f : C(M, X)) (g : C(N, Y)) (x : M) (y : N)
+  (hw : TopComb.EquivHopf.CupOriented h (s x) (t y) (w (x, y)))
+  (hz : TopComb.EquivHopf.CupOriented h (u (f x)) (v (g y)) (z (f x, g y))) (hfib : ⇑f ⁻¹' {f x} ⊆ {x})
+  (hgib : ⇑g ⁻¹' {g y} ⊆ {y}) : w.localIndex z (f.prodMap g) (x, y) = s.localIndex u f x * t.localIndex v g y
+TopComb.EquivHopf.localIndex_prodMap {M N X Y : Type} [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace X]
+  [TopologicalSpace Y] {p q n : ℕ} [T2Space M] [T2Space N] [T2Space X] [T2Space Y] {E F A B : Type}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [FiniteDimensional ℝ F] [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B]
+  [NormedSpace ℝ B] [FiniteDimensional ℝ B] [ChartedSpace E M] [ChartedSpace F N] [ChartedSpace A X] [ChartedSpace B Y]
+  (s : TauCeti.HomologicalOrientation M E p) (t : TauCeti.HomologicalOrientation N F q)
+  (u : TauCeti.HomologicalOrientation X A p) (v : TauCeti.HomologicalOrientation Y B q)
+  (w : TauCeti.HomologicalOrientation (M × N) (E × F) n) (z : TauCeti.HomologicalOrientation (X × Y) (A × B) n)
+  (he : Module.finrank ℝ E = p) (hf : Module.finrank ℝ F = q) (ha : Module.finrank ℝ A = p)
+  (hb : Module.finrank ℝ B = q) (h : p + q = n) (f : C(M, X)) (g : C(N, Y)) (x : M) (y : N)
+  (hw : TopComb.EquivHopf.CupOriented h (s x) (t y) (w (x, y)))
+  (hz : TopComb.EquivHopf.CupOriented h (u (f x)) (v (g y)) (z (f x, g y))) :
+  w.localIndex z (f.prodMap g) (x, y) = s.localIndex u f x * t.localIndex v g y
 TopComb.EquivHopf.intCoeff : ModuleCat ℤ
 TopComb.EquivHopf.intHomology (n : ℕ) : CategoryTheory.Functor TopCat (ModuleCat ℤ)
 TopComb.EquivHopf.orientationOfFundamentalClass {M : Type} [TopologicalSpace M] [T2Space M] (E : Type)
@@ -5889,6 +7891,25 @@ TopComb.EquivHopf.project_retractCap_point {M N : Type} [TopologicalSpace M] [To
         ((CategoryTheory.ConcreteCategory.hom (TopComb.EquivHopf.retractCap π i hi hA h a)) z)) =
     TopComb.EquivHopf.retractPointCapProj π i hi x h a
       ((CategoryTheory.ConcreteCategory.hom (TauCeti.localHomologyRestriction TopComb.EquivHopf.intCoeff ⋯ n)) z)
+TopComb.EquivHopf.localIndex_eq_of_homotopy_fibre {M X E A : Type} [TopologicalSpace M] [T2Space M]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup A]
+  [NormedSpace ℝ A] [FiniteDimensional ℝ A] {p : ℕ} [TopologicalSpace X] [T2Space X] [ChartedSpace A X]
+  (s : TauCeti.HomologicalOrientation M E p) (u : TauCeti.HomologicalOrientation X A p) (he : Module.finrank ℝ E = p)
+  (ha : Module.finrank ℝ A = p) {f g : C(M, X)} (H : f.Homotopy g) (x : M)
+  (h : ∀ᶠ (z : M) in nhds x, ∀ (t : ↑unitInterval), H (t, z) = f x ↔ f z = f x) :
+  s.localIndex u f x = s.localIndex u g x
+TopComb.EquivHopf.localIndex_eq_of_eventually_pos_smul {M X E A : Type} [TopologicalSpace M] [T2Space M]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup A]
+  [NormedSpace ℝ A] [FiniteDimensional ℝ A] {p : ℕ} [NormedAddCommGroup X] [NormedSpace ℝ X] [ChartedSpace A X]
+  (s : TauCeti.HomologicalOrientation M E p) (u : TauCeti.HomologicalOrientation X A p) (he : Module.finrank ℝ E = p)
+  (ha : Module.finrank ℝ A = p) (f g : C(M, X)) (x : M) (hfx : f x = 0)
+  (h : ∀ᶠ (y : M) in nhds x, ∃ r, 0 < r ∧ g y = r • f y) : s.localIndex u g x = s.localIndex u f x
+TopComb.EquivHopf.localIndex_smul_of_pos {M X E A : Type} [TopologicalSpace M] [T2Space M] [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [FiniteDimensional ℝ E] [ChartedSpace E M] [NormedAddCommGroup A] [NormedSpace ℝ A]
+  [FiniteDimensional ℝ A] {p : ℕ} [NormedAddCommGroup X] [NormedSpace ℝ X] [ChartedSpace A X]
+  (s : TauCeti.HomologicalOrientation M E p) (u : TauCeti.HomologicalOrientation X A p) (he : Module.finrank ℝ E = p)
+  (ha : Module.finrank ℝ A = p) (c : C(M, ℝ)) (hc : ∀ (y : M), 0 < c y) (f : C(M, X)) (x : M) (hfx : f x = 0) :
+  s.localIndex u (c • f) x = s.localIndex u f x
 TopComb.EquivHopf.joinedParameters {a b : ℕ} (f : C(TopComb.Examples.Sphere a, TopComb.Examples.Sphere a))
   (g : C(TopComb.Examples.Sphere b, TopComb.Examples.Sphere b)) :
   C(TopComb.SphereJoin.Domain a b, TopComb.Examples.Sphere (a + b + 1))
@@ -7121,6 +9142,32 @@ TopComb.contMDiff_sphereActionHom.{u_1, u_2} {G : Type u_1} {V : Type u_2} [Grou
   [Fact (Module.finrank ℝ V = n + 1)] (g : G) :
   ContMDiff (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin n))) ↑⊤
     ⇑((TopComb.sphereActionHom ρ hρ) g)
+TopComb.SphereTube.orthogonal_sum_ne_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) (u : ↑(Metric.sphere 0 1)) (y : ↥Pᗮ) : ↑↑u + ↑y ≠ 0
+TopComb.SphereTube.normalChart.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) : C(↑(Metric.sphere 0 1) × ↥Pᗮ, ↑(Metric.sphere 0 1))
+TopComb.SphereTube.normalChart_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) (u : ↑(Metric.sphere 0 1)) :
+  ↑((TopComb.SphereTube.normalChart P) (u, 0)) = ↑↑u
+TopComb.SphereTube.normalChart_fst.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) (u : ↑(Metric.sphere 0 1)) (y : ↥Pᗮ) :
+  P.orthogonalProjectionOnto ↑((TopComb.SphereTube.normalChart P) (u, y)) = ‖↑↑u + ↑y‖⁻¹ • ↑u
+TopComb.SphereTube.normalChart_snd.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) (u : ↑(Metric.sphere 0 1)) (y : ↥Pᗮ) :
+  Pᗮ.orthogonalProjectionOnto ↑((TopComb.SphereTube.normalChart P) (u, y)) = ‖↑↑u + ↑y‖⁻¹ • y
+TopComb.SphereTube.normalChart_projection_ne_zero.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) (p : ↑(Metric.sphere 0 1) × ↥Pᗮ) :
+  P.orthogonalProjectionOnto ↑((TopComb.SphereTube.normalChart P) p) ≠ 0
+TopComb.SphereTube.normalChartIn.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) :
+  C(↑(Metric.sphere 0 1) × ↥Pᗮ, { x // P.orthogonalProjectionOnto ↑x ≠ 0 })
+TopComb.SphereTube.normalChartInv.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) :
+  C({ x // P.orthogonalProjectionOnto ↑x ≠ 0 }, ↑(Metric.sphere 0 1) × ↥Pᗮ)
+TopComb.SphereTube.normalChartHomeomorph.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) : ↑(Metric.sphere 0 1) × ↥Pᗮ ≃ₜ { x // P.orthogonalProjectionOnto ↑x ≠ 0 }
+TopComb.SphereTube.isOpenEmbedding_normalChart.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+  [FiniteDimensional ℝ E] (P : Submodule ℝ E) : Topology.IsOpenEmbedding ⇑(TopComb.SphereTube.normalChart P)
 TopComb.SphereTube.radius.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   (F : Submodule ℝ E) (x : E) : ℝ
 TopComb.SphereTube.base.{u_1} {E : Type u_1} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -7299,100 +9346,129 @@ replaying KushkuleyBalanov.Chapter1.Ball
 replaying KushkuleyBalanov.Chapter1.Degree
 replaying KushkuleyBalanov.Chapter1.Borsuk
 replaying KushkuleyBalanov.Chapter1.Dimension
-replaying KushkuleyBalanov.Chapter1.DomainDimension
 replaying KushkuleyBalanov.Chapter1.Extendability
+replaying KushkuleyBalanov.Chapter1.DomainDimension
 replaying KushkuleyBalanov.Chapter1.Filtration
 replaying KushkuleyBalanov.Chapter1.FixedExtension
-replaying KushkuleyBalanov.Chapter1.FreeOrbitDimension
 replaying KushkuleyBalanov.Chapter1.Free
+replaying KushkuleyBalanov.Chapter1.FreeOrbitDimension
 replaying KushkuleyBalanov.Chapter1.FundamentalDomain
 replaying KushkuleyBalanov.Chapter1.Gleason
-replaying KushkuleyBalanov.Chapter1.HomotopyExtension
 replaying KushkuleyBalanov.Chapter1.Homotopy
+replaying KushkuleyBalanov.Chapter1.HomotopyExtension
 replaying KushkuleyBalanov.Chapter1.InvariantManifold
-replaying KushkuleyBalanov.Chapter1.IteratedDomains
 replaying KushkuleyBalanov.Chapter1.InvariantStrata
-replaying KushkuleyBalanov.Chapter1.Jaworowski
+replaying KushkuleyBalanov.Chapter1.IteratedDomains
 replaying KushkuleyBalanov.Chapter1.Join
-replaying KushkuleyBalanov.Chapter1.Kuratowski
+replaying KushkuleyBalanov.Chapter1.Jaworowski
 replaying KushkuleyBalanov.Chapter1.MetricFrontier
+replaying KushkuleyBalanov.Chapter1.Kuratowski
 replaying KushkuleyBalanov.Chapter1.Morita
 replaying KushkuleyBalanov.Chapter1.Neighborhood
 replaying KushkuleyBalanov.Chapter1.RegularCut
 replaying KushkuleyBalanov.Chapter1.Section2
 replaying KushkuleyBalanov.Chapter1.Section3
 replaying KushkuleyBalanov.Chapter1.SmallFrontier
-replaying KushkuleyBalanov.Chapter1.Sphere
 replaying KushkuleyBalanov.Chapter1.SphereUnion
+replaying KushkuleyBalanov.Chapter1.Sphere
 replaying KushkuleyBalanov.Chapter1.TopologicalSphere
 replaying KushkuleyBalanov.Chapter2.BallExtension
 replaying KushkuleyBalanov.Chapter2.Extension
 replaying KushkuleyBalanov.Chapter2.FreePartition
-replaying KushkuleyBalanov.Chapter2.Mixed
 replaying KushkuleyBalanov.Chapter2.MixedApplications
+replaying KushkuleyBalanov.Chapter2.Mixed
 replaying KushkuleyBalanov.Chapter2.OrbitModulus
 replaying KushkuleyBalanov.Chapter2.MixedPartition
 replaying KushkuleyBalanov.Chapter2.OrbitPieces
 replaying KushkuleyBalanov.Chapter2.Orthogonal
-replaying KushkuleyBalanov.Chapter2.Principal
 replaying KushkuleyBalanov.Chapter2.Reflection
+replaying KushkuleyBalanov.Chapter2.Principal
 replaying KushkuleyBalanov.Chapter2.PrincipalTopological
 replaying KushkuleyBalanov.Chapter2.Reverse
 replaying KushkuleyBalanov.Chapter2.Section1
 replaying KushkuleyBalanov.Chapter2.Section2
-replaying KushkuleyBalanov.Chapter2.SubgroupComparison
 replaying KushkuleyBalanov.Chapter2.Subgroups
-replaying KushkuleyBalanov.Chapter2.Topological
+replaying KushkuleyBalanov.Chapter2.SubgroupComparison
 replaying KushkuleyBalanov.Chapter2.Torus
-replaying KushkuleyBalanov.Chapter2.TorusComparison
+replaying KushkuleyBalanov.Chapter2.Topological
 replaying KushkuleyBalanov.Chapter2.Translation
-replaying KushkuleyBalanov.Chapter3.ArrangementPosition
+replaying KushkuleyBalanov.Chapter2.TorusComparison
 replaying KushkuleyBalanov.Chapter3.ArrangementTube
+replaying KushkuleyBalanov.Chapter3.ArrangementPosition
 replaying KushkuleyBalanov.Chapter3.Cap
 replaying KushkuleyBalanov.Chapter3.Chain
-replaying KushkuleyBalanov.Chapter3.CylinderPosition
+replaying KushkuleyBalanov.Chapter3.ChainContribution
+replaying KushkuleyBalanov.Chapter3.ChainDirection
+replaying KushkuleyBalanov.Chapter3.ChainCylinder
+replaying KushkuleyBalanov.Chapter3.ChainZeros
+replaying KushkuleyBalanov.Chapter3.CylinderClamp
 replaying KushkuleyBalanov.Chapter3.Comparison
+replaying KushkuleyBalanov.Chapter3.CylinderEnds
+replaying KushkuleyBalanov.Chapter3.CylinderLift
+replaying KushkuleyBalanov.Chapter3.CylinderModel
+replaying KushkuleyBalanov.Chapter3.CylinderPosition
 replaying KushkuleyBalanov.Chapter3.EqualTypes
 replaying KushkuleyBalanov.Chapter3.Euler
 replaying KushkuleyBalanov.Chapter3.FreeComplement
 replaying KushkuleyBalanov.Chapter3.GeneralPosition
 replaying KushkuleyBalanov.Chapter3.JoinComparison
-replaying KushkuleyBalanov.Chapter3.LinearThom
+replaying KushkuleyBalanov.Chapter3.LineContribution
 replaying KushkuleyBalanov.Chapter3.LocalTubeCap
+replaying KushkuleyBalanov.Chapter3.NestedCone
+replaying KushkuleyBalanov.Chapter3.LinearThom
+replaying KushkuleyBalanov.Chapter3.NestedModel
+replaying KushkuleyBalanov.Chapter3.NestedProjection
+replaying KushkuleyBalanov.Chapter3.NormalContribution
+replaying KushkuleyBalanov.Chapter3.NormalCoordinates
 replaying KushkuleyBalanov.Chapter3.NormalDegree
+replaying KushkuleyBalanov.Chapter3.NormalDirection
 replaying KushkuleyBalanov.Chapter3.NormalDisc
+replaying KushkuleyBalanov.Chapter3.NormalIndex
+replaying KushkuleyBalanov.Chapter3.NormalModel
 replaying KushkuleyBalanov.Chapter3.Normalizer
-replaying KushkuleyBalanov.Chapter3.Product
 replaying KushkuleyBalanov.Chapter3.ProductCap
+replaying KushkuleyBalanov.Chapter3.Product
+replaying KushkuleyBalanov.Chapter3.ProtectedCylinder
+replaying KushkuleyBalanov.Chapter3.RegularCylinder
+replaying KushkuleyBalanov.Chapter3.QuotientSphere
 replaying KushkuleyBalanov.Chapter3.RegularDimension
 replaying KushkuleyBalanov.Chapter3.RelativePosition
+replaying KushkuleyBalanov.Chapter3.RegularIndex
+replaying KushkuleyBalanov.Chapter3.RestrictModel
 replaying KushkuleyBalanov.Chapter3.Semifree
+replaying KushkuleyBalanov.Chapter3.SemifreeCylinder
+replaying KushkuleyBalanov.Chapter3.SemifreeExtension
 replaying KushkuleyBalanov.Chapter3.SphereTube
+replaying KushkuleyBalanov.Chapter3.StratumCylinder
 replaying KushkuleyBalanov.Chapter3.StratumExtension
+replaying KushkuleyBalanov.Chapter3.StratumInduction
 replaying KushkuleyBalanov.Chapter3.StratumProduct
+replaying KushkuleyBalanov.Chapter3.SubgroupCylinder
+replaying KushkuleyBalanov.Chapter3.SubgroupModel
 replaying KushkuleyBalanov.Chapter3.ThomBundle
 replaying KushkuleyBalanov.Chapter3.ThomProduct
 replaying KushkuleyBalanov.Chapter3.ThomTube
 replaying KushkuleyBalanov.Chapter3.Torus
-replaying KushkuleyBalanov.Chapter3.TubeCap
 replaying KushkuleyBalanov.Chapter3.TubeDimension
+replaying KushkuleyBalanov.Chapter3.TubeCap
 replaying TopComb.Dimension.CechSeparation
 replaying TopComb.Dimension.CompactFrontier
 replaying TopComb.Dimension.DisjointRefinement
-replaying TopComb.Dimension.FiniteOrbit
-replaying TopComb.Dimension.FiniteSections
 replaying TopComb.Dimension.EmptyInterior
+replaying TopComb.Dimension.FiniteSections
+replaying TopComb.Dimension.FiniteOrbit
 replaying TopComb.Dimension.FreeTarget
 replaying TopComb.Dimension.InductiveEquality
 replaying TopComb.Dimension.Hausdorff
-replaying TopComb.Dimension.RegularImage
 replaying TopComb.Dimension.Morita
+replaying TopComb.Dimension.RegularImage
 replaying TopComb.Dimension.RegularLevel
+replaying TopComb.Dimension.RelativeExtension
 replaying TopComb.Dimension.SeparableFrontier
 replaying TopComb.Dimension.SimultaneousFrontier
-replaying TopComb.Dimension.RelativeExtension
-replaying TopComb.Dimension.Sphere
+replaying KushkuleyBalanov.Chapter3.NormalSlice
 replaying TopComb.Dimension.SmallFrontier
+replaying TopComb.Dimension.Sphere
 replaying TopComb.Dimension.StratifiedFrontier
 replaying TopComb.Dimension.ZeroMesh
 replaying TopComb.Index.EquivHopf.Additivity
@@ -7402,53 +9478,58 @@ replaying TopComb.Index.EquivHopf.BundleThom
 replaying TopComb.Index.EquivHopf.CapNormalization
 replaying TopComb.Index.EquivHopf.CircleDegree
 replaying TopComb.Index.EquivHopf.ConeExtension
-replaying KushkuleyBalanov.Chapter3.NormalSlice
-replaying TopComb.Index.EquivHopf.CupOrientation
+replaying TopComb.Index.EquivHopf.ConeIndex
 replaying TopComb.Index.EquivHopf.CylinderDegree
+replaying TopComb.Index.EquivHopf.CupOrientation
+replaying TopComb.Index.EquivHopf.IndexModel
 replaying TopComb.Index.EquivHopf.ManifoldApprox
+replaying TopComb.Index.EquivHopf.LineIndex
 replaying TopComb.Index.EquivHopf.IntBundleThom
-replaying TopComb.Index.EquivHopf.ManifoldAvoid
 replaying TopComb.Index.EquivHopf.ManifoldBall
-replaying TopComb.Index.EquivHopf.LocalProduct
+replaying TopComb.Index.EquivHopf.ManifoldAvoid
 replaying TopComb.Index.EquivHopf.ManifoldComparison
-replaying TopComb.Index.EquivHopf.ManifoldCutoff
+replaying TopComb.Index.EquivHopf.LocalProduct
 replaying TopComb.Index.EquivHopf.ManifoldEmbedding
+replaying TopComb.Index.EquivHopf.ManifoldCutoff
 replaying TopComb.Index.EquivHopf.ManifoldExtension
 replaying TopComb.Index.EquivHopf.ManifoldFamily
-replaying TopComb.Index.EquivHopf.ManifoldLocalDegree
 replaying TopComb.Index.EquivHopf.ManifoldOpen
+replaying TopComb.Index.EquivHopf.ManifoldLocalDegree
 replaying TopComb.Index.EquivHopf.ManifoldOrientation
 replaying TopComb.Index.EquivHopf.ManifoldPerturb
-replaying TopComb.Index.EquivHopf.ManifoldRetraction
 replaying TopComb.Index.EquivHopf.ManifoldTransverse
+replaying TopComb.Index.EquivHopf.ManifoldRetraction
+replaying TopComb.Index.EquivHopf.NormalCone
 replaying TopComb.Index.EquivHopf.NormalChart
 replaying TopComb.Index.EquivHopf.OrbitIndex
-replaying TopComb.Index.EquivHopf.NormalSupport
 replaying TopComb.Index.EquivHopf.OrbitPieces
+replaying TopComb.Index.EquivHopf.NormalSupport
 replaying TopComb.Index.EquivHopf.OrderedProduct
 replaying TopComb.Index.EquivHopf.ProductCap
 replaying TopComb.Index.EquivHopf.ProductCapSupport
-replaying TopComb.Index.EquivHopf.Products
-replaying TopComb.Index.EquivHopf.OrientationGlue
+replaying TopComb.Index.EquivHopf.ProductIndex
 replaying TopComb.Index.EquivHopf.RadialAction
+replaying TopComb.Index.EquivHopf.OrientationGlue
+replaying TopComb.Index.EquivHopf.Products
 replaying TopComb.Index.EquivHopf.Relative
+replaying TopComb.Index.EquivHopf.ScaleIndex
 replaying TopComb.Index.EquivHopf.RetractCap
-replaying TopComb.Index.EquivHopf.SupportedCap
 replaying TopComb.Index.EquivHopf.SphereJoin
 replaying TopComb.Index.EquivHopf.TriadCap
-replaying TopComb.Index.EquivHopf.TriadPairing
-replaying TopComb.TransformationGroups.ArrangementDimension
+replaying TopComb.Index.EquivHopf.SupportedCap
 replaying TopComb.Index.EquivHopf.TubeClass
+replaying TopComb.Index.EquivHopf.TriadPairing
 replaying TopComb.TransformationGroups.ArrangementTube
+replaying TopComb.TransformationGroups.ArrangementDimension
 replaying TopComb.TransformationGroups.CircleTranslation
 replaying TopComb.TransformationGroups.CountableStrata
+replaying TopComb.TransformationGroups.DenseSection
 replaying TopComb.TransformationGroups.CylinderData
 replaying TopComb.TransformationGroups.DenseChains
-replaying TopComb.TransformationGroups.DenseSection
-replaying TopComb.TransformationGroups.FiniteOrbitSlice
 replaying TopComb.TransformationGroups.FiniteManifold
-replaying TopComb.TransformationGroups.FinitePrincipal
+replaying TopComb.TransformationGroups.FiniteOrbitSlice
 replaying TopComb.TransformationGroups.FiniteSubgroupModulus
+replaying TopComb.TransformationGroups.FinitePrincipal
 replaying TopComb.TransformationGroups.FreeCover
 replaying TopComb.TransformationGroups.FreePieces
 replaying TopComb.TransformationGroups.FreeOrbitDimension
@@ -7456,14 +9537,14 @@ replaying TopComb.TransformationGroups.GENRExtension
 replaying TopComb.TransformationGroups.HomotopyDimension
 replaying TopComb.TransformationGroups.InvariantFrontier
 replaying TopComb.TransformationGroups.HomotopyExpansion
-replaying TopComb.TransformationGroups.MixedCover
 replaying TopComb.TransformationGroups.LargeFiniteSubgroups
+replaying TopComb.TransformationGroups.MixedCover
 replaying TopComb.TransformationGroups.MixedPieces
 replaying TopComb.TransformationGroups.NormSqProduct
 replaying TopComb.TransformationGroups.OrbitDivisor
-replaying TopComb.TransformationGroups.OrbitTypeInduction
 replaying TopComb.TransformationGroups.PadicAction
 replaying TopComb.TransformationGroups.PartitionTrivialization
+replaying TopComb.TransformationGroups.OrbitTypeInduction
 replaying TopComb.TransformationGroups.PrincipalPreimage
 replaying TopComb.TransformationGroups.RationalDual
 replaying TopComb.TransformationGroups.RegularSphereProduct
@@ -7472,6 +9553,7 @@ replaying TopComb.TransformationGroups.SaturationGlue
 replaying TopComb.TransformationGroups.SectionFrontier
 replaying TopComb.TransformationGroups.SectionDimension
 replaying TopComb.TransformationGroups.SphereAction
+replaying TopComb.TransformationGroups.SphereNormalChart
 replaying TopComb.TransformationGroups.SphereTube
 replaying TopComb.TransformationGroups.TorusPrimeSubgroups
 replaying TopComb.TransformationGroups.StratumSections

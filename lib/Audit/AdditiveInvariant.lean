@@ -76,3 +76,19 @@ info: 'TopComb.GSpaceCat.isGHomotopyEquiv_id' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.GSpaceCat.isGHomotopyEquiv_id
+
+#check @TopComb.GSpaceCat.Admissible
+/--
+info: 'TopComb.GSpaceCat.Admissible' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.GSpaceCat.Admissible
+
+#check @TopComb.FunctorialAdditiveInvariant
+/--
+info: 'TopComb.FunctorialAdditiveInvariant' depends on axioms:
+[propext, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.FunctorialAdditiveInvariant

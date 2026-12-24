@@ -21,7 +21,15 @@
 | 61 | General position for a finite family of subspaces | [RegularDimension](RegularDimension.lean), [GeneralPosition](GeneralPosition.lean), `lemma_B_dimension_of_transverse`, `lemma_B_approx`, `lemma_B` |
 | 61 | General position with prescribed values | [RelativePosition](RelativePosition.lean), [FreeComplement](FreeComplement.lean), `lemma_B_relative`, `lemma_B_free_complement` |
 | 62–70 | Ingredient of Lemma 3.8 (not formalized): relative cylinder construction with free complement | [CylinderPosition](CylinderPosition.lean), `lemma_3_8_cylinder_regions`, `lemma_3_8_cylinder_ends` |
-| 62–70 | Ingredients of Lemma 3.8 (not formalized): gluing over translates, and induction from assumed fixed-set extensions | [StratumExtension](StratumExtension.lean), `existsUnique_stratumExtension`, `IsStratumExtension.bijOn_newTrace`, `lemma_3_8_cylinder_of_finiteTraceSteps` |
+| 62–70 | Lemma 3.8, case or ingredient: Preservation of local models at prescribed zeros | [ProtectedCylinder](ProtectedCylinder.lean), `lemma_3_8_cylinder_local`, [CylinderModel](CylinderModel.lean), `lemma_3_8_cylinder_model` |
+| 62–70 | Lemma 3.8, case or ingredient: Semifree representation spheres | [SemifreeCylinder](SemifreeCylinder.lean), `lemma_3_8_semifree_prescribed`, [SemifreeExtension](SemifreeExtension.lean), `lemma_3_8_semifree` |
+| 62–70 | Lemma 3.8, case or ingredient: Local contributions in the semifree case | [RegularIndex](RegularIndex.lean), [NormalIndex](NormalIndex.lean), [NormalContribution](NormalContribution.lean), `HasNormalGerms.fixedContribution` |
+| 62–70 | Lemma 3.8, case or ingredient: Normal lines | [LineContribution](LineContribution.lean), `normalLine_isometry`, `HasNormalGerms.lineContribution` |
+| 62–70 | Lemma 3.8, case or ingredient: Extension from a normal subgroup | [SubgroupModel](SubgroupModel.lean), [SubgroupCylinder](SubgroupCylinder.lean), `lemma_3_8_subgroup` |
+| 62–70 | Lemma 3.8, case or ingredient: Compatible models for three stabilizers | [ChainCylinder](ChainCylinder.lean), `lemma_3_8_chain_deficit`, `lemma_3_8_chain_relative`, `lemma_3_8_three_stabilizers` |
+| 62–70 | Lemma 3.8, case or ingredient: Zero types, including empty fixed spheres | [ChainZeros](ChainZeros.lean), `lemma_3_8_three_zeros`, `EqualZeroRanks` |
+| 62–70 | Lemma 3.8, case or ingredient: The two successive normal factors | [ChainContribution](ChainContribution.lean), `HasNormalGerms.chainContribution` |
+| 62–70 | Ingredients of Lemma 3.8 (not formalized): gluing over translates, and induction from assumed fixed-set extensions | [StratumExtension](StratumExtension.lean), `existsUnique_stratumExtension`, `IsStratumExtension.bijOn_newTrace`, `lemma_3_8_cylinder_of_finiteTraceSteps`, [StratumInduction](StratumInduction.lean), `lemma_3_8_of_typeModelSteps`, [StratumCylinder](StratumCylinder.lean), `lemma_3_8_cylinder_fixedModels`, `lemma_3_8_cylinder_zeroGerms` |
 | 72 | Counting torus-fixed cosets, Euler characteristic of homogeneous spaces | [Normalizer](Normalizer.lean), [Euler](Euler.lean), `lemma_3_9_fixed_cosets`, `lemma_3_9_of_le_normalizer`, `lemma_3_9_of_finiteIndex`, `lemma_3_9_iff_multiplicativity` |
 
 ## The simultaneous degree formula
@@ -226,6 +234,112 @@ homotopy on a closed invariant subspace containing the nonfree points. In this c
 or for a free action, the nonfree part of the cylinder carries no zeros, and the
 conditions of Lemma 3.8 on zeros in nonfree strata do not arise.
 
+The data on K can also have zeros. In `lemma_3_8_cylinder_local` the input
+is a ball-valued map on the cylinder with an open set containing its zeros
+on K and no zeros outside K in that open set. The perturbation agrees with
+the map near every point of K. For cylinder dimension at most the target
+dimension the zeros off K are finite and regular. In strict inequality there
+are none. [CylinderEnds](CylinderEnds.lean) adjusts both ends of a model
+while preserving its germs at zeros on the prescribed side.
+
+### Semifree representation spheres
+
+Let E and V be finite-dimensional real orthogonal representations. Write
+P and Q for their fixed subspaces. Suppose `0 < dim P ≤ dim Q`,
+`dim E ≤ dim V` and the action on the sphere of E is free outside the sphere
+of P. The target action is arbitrary. Given two equivariant sphere-valued ends,
+`lemma_3_8_semifree` constructs an equivariant map F from the cylinder to the
+closed ball in V. Its restriction f to the fixed cylinder takes values in Q.
+Both f and the restriction of F to the free part have finitely many zeros.
+On each part the zeros are regular for equal dimensions and absent for strict
+inequality in the corresponding dimension bound.
+
+A fixed zero forces `dim P = dim Q`. The ambient bound then gives
+`dim Pᗮ ≤ dim Qᗮ`, and [NormalDirection](NormalDirection.lean) constructs
+an equivariant map u from the sphere of Pᗮ to the sphere of Qᗮ. The same
+u works at every fixed zero. [NormalModel](NormalModel.lean) and
+[NormalCoordinates](NormalCoordinates.lean) give a germ which, in the product
+chart, is a positive multiple of the product of f with the cone on u.
+Locally the preimage of Q is precisely the fixed cylinder. The version
+`lemma_3_8_semifree_prescribed` accepts specified f and u.
+
+In equal fixed and ambient dimensions, the chart puts the fixed cylinder
+first and the normal directions second. For compatible orientations,
+`splitCylinder_localIndex` computes the product of the two indices.
+`splitCylinder_localIndex_comap` identifies the chart index with the ambient
+index using the orientations pulled back by the chart and the target splitting.
+At an interior regular zero the fixed index is ±1. In normal rank at least two
+the cone index equals the homological degree of u with the boundary orientations.
+Thus for any finite set A of fixed zeros, `HasNormalGerms.fixedContribution` gives
+
+```
+∑ (ambient index at x) = deg(u) · ∑ (fixed index at x),   x ∈ A.
+```
+
+For arbitrary normal rank `HasNormalGerms.coneContribution` gives the formula
+with the vertex index of the normal cone. In rank one the moving sphere consists
+of two points. An equivariant map to the other moving sphere cannot be constant,
+since a constant value would give a nonzero fixed vector in the moving summand.
+Thus its cone is an equivariant linear isometry. In
+`HasNormalGerms.lineContribution` the common index is the degree of this
+isometry, hence ±1.
+
+### Three stabilizers
+
+Let the stabilizer of each point of the source sphere be one of `1, H, G`.
+Assume `dim Eᴷ ≤ dim Vᴷ` for these three subgroups K. In
+`lemma_3_8_three_zeros` the equivariant extension F of the two sphere-valued
+ends takes values in the closed unit ball. It has finitely many zeros. If
+`F(x,t) = 0`, equality holds in the dimension bound for the stabilizer of x.
+There is no positivity hypothesis on the ranks. If H occurs, the stabilizer
+condition forces H to be normal. If H does not occur the action is semifree.
+
+For example, let G be cyclic of order four and H its subgroup of order two.
+Every orthogonal action of G satisfies the condition on stabilizers. If
+`dim Eᴴ < dim Vᴴ` and the other two bounds hold, the cylinder has no zero
+whose stabilizer is exactly H. Zeros at G-fixed points are possible when
+`dim Eᴳ = dim Vᴳ`.
+
+For normal H and positive source fixed ranks, `lemma_3_8_three_stabilizers`
+gives the extension together with the maps on the two fixed cylinders.
+[QuotientSphere](QuotientSphere.lean) identifies the fixed space of the
+quotient action on Eᴴ with Eᴳ. The action of G/H on the sphere of Eᴴ is
+semifree. Write d for the map on the G-fixed cylinder and f for the map on the
+H-fixed cylinder. The zero set splits into the zeros of d, the zeros of f
+outside the G-fixed cylinder and the zeros of F outside the H-fixed cylinder.
+The respective restrictions have regular zeros on these parts.
+
+* When `dim Eᴴ = dim Vᴴ`, the bound on ambient dimensions gives the rank
+  inequality between the orthogonal complements of Eᴴ and Vᴴ. The action on
+  the source normal sphere is free. A single equivariant normal map works
+  at every zero of f. At zeros of d, [NestedProjection](NestedProjection.lean),
+  [NestedCone](NestedCone.lean) and [NestedModel](NestedModel.lean) combine
+  the two successive cones into a single cone on the orthogonal complement of
+  Eᴳ. Its direction map extends the direction on the smaller normal sphere.
+* When `dim Eᴴ < dim Vᴴ`, all zeros of f belong to d. At such a zero,
+  `dim Eᴳ = dim Vᴳ`. [ChainDirection](ChainDirection.lean) extends the normal
+  direction of the quotient action over the ambient normal sphere by
+  Corollary 1.4. [RestrictModel](RestrictModel.lean) identifies the restriction
+  of the resulting model with the model for f near its zeros.
+  [CylinderLift](CylinderLift.lean) corrects the restriction elsewhere by the
+  difference of two homogeneous extensions and radial retraction. No inequality
+  on the ranks of the orthogonal complements of Eᴴ and Vᴴ is needed here.
+
+Suppose equality holds at all three subgroups and the orientations agree with
+the product charts. Write i₁ and i₂ for the cone indices of the two successive
+normal maps. For every zero of d, `HasNormalGerms.chainContribution` gives
+
+```
+ambient index = index on the G-fixed cylinder · i₁ · i₂.
+```
+
+The same factor applies to a sum over any finite family of these zeros.
+Changing the model vector space on the middle cylinder transports the
+orientation and preserves its index. No regularity of f at the zeros of d
+is required.
+
+### Induction over stabilizers
+
 For a finite group, a compatible Weyl map on the H-fixed set extends uniquely
 over its translates once the domain contains all points with stabilizer
 strictly larger than H in that fixed set. The zero orbits outside the old domain
@@ -238,15 +352,30 @@ stabilizer, including stages where the old map already has zeros. The book's
 construction allows zero sets with finitely many connected components (Case I on
 p. 69), so the finite-trace hypothesis is a restriction. Lean does not discharge it.
 
+The induction `exists_extension_of_stratumSteps` allows a predicate on the
+intermediate maps. In `lemma_3_8_cylinder_fixedModels` this predicate records
+conditions on fixed-cylinder restrictions and counts of zero orbits of each
+exact type. The relative hypothesis `HasFixedCylinderSteps` only concerns
+extensions over a fixed cylinder with free Weyl complement. In
+`lemma_3_8_cylinder_zeroGerms` the conditions specify an invariant target
+set, allowed orbit types and admissible germs on the fixed cylinders.
+The resulting map preserves the two ends and the given nonvanishing side
+homotopy. Each zero lies off the prescribed set and has a translated germ
+of the required kind on its stabilizer’s fixed cylinder.
+
 ## Not formalized
 
-Lemma 3.8 (pp. 62–70), with its conditions (i)–(vi), is not formalized.
+Lemma 3.8 (pp. 62–70) is formalized only in the cases above. For semifree actions and
+for three stabilizers on representation spheres, the maps have the product form of
+condition (iii) at the zeros and satisfy condition (v). Conditions (i), (ii), (iv) and
+(vi) are not stated, and the normal index is not identified with the coefficient `α`.
 The extendable normal sphere pairs defining `O_**` and the general coefficient `α`
 require compatible choices along the strata. This also affects Proposition 3.1(b).
-The geometric proof of Lemma 3.8 requires simultaneous control of the local
-models on intersecting strata. The cylinder construction with nonzero data
-requires separate fixed-set extensions near old zeros. The treatment of
-spurious orbit types and the local-degree coefficients are open. Other
+Beyond the chain of three stabilizers on representation spheres, Lemma 3.8 requires
+compatible relative Weyl maps near the zeros of earlier stages, especially where the
+fixed sets of incomparable subgroups meet. The treatment of
+spurious orbit types and the identification of the general local-degree coefficients
+are open. Other
 open cases include Lemma 3.2 with general nested ambient supports, Lemma 3.5(a),
 the nested hypotheses of Lemma 3.5(b) beyond trivial tubes and the smooth foliation for
 intersecting strata in Lemma A and Remarks 3.2–3.4. Lemma B on an independent

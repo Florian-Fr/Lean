@@ -372,14 +372,6 @@ info: 'TopComb.BorelFormula.PolynomialPart' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BorelFormula.PolynomialPart
 
-#check @TopComb.BorelFormula.GysinKernel
-/--
-info: 'TopComb.BorelFormula.GysinKernel' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.GysinKernel
-
 #check @TopComb.BorelFormula.PolynomialPart.of_product
 /--
 info: 'TopComb.BorelFormula.PolynomialPart.of_product' depends on axioms:
@@ -395,14 +387,6 @@ info: 'TopComb.BorelFormula.PolynomialPart.of_powers' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BorelFormula.PolynomialPart.of_powers
-
-#check @TopComb.BorelFormula.GysinKernel.dvd
-/--
-info: 'TopComb.BorelFormula.GysinKernel.dvd' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.GysinKernel.dvd
 
 #check @TopComb.BorelFormula.PolynomialPart.local_factor
 /--
@@ -451,30 +435,6 @@ info: 'TopComb.BorelFormula.vanishes_after_denominator' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BorelFormula.vanishes_after_denominator
-
-#check @TopComb.BorelFormula.global_of_gysin
-/--
-info: 'TopComb.BorelFormula.global_of_gysin' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.global_of_gysin
-
-#check @TopComb.BorelFormula.local_of_gysin
-/--
-info: 'TopComb.BorelFormula.local_of_gysin' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.local_of_gysin
-
-#check @TopComb.BorelFormula.formula_of_gysin
-/--
-info: 'TopComb.BorelFormula.formula_of_gysin' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.formula_of_gysin
 
 #check @TopComb.BorelFormula.Hyperplane
 /--
@@ -732,22 +692,6 @@ info: 'TopComb.BorelFormula.Extends' depends on axioms:
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BorelFormula.Extends
 
-#check @TopComb.BorelFormula.EulerImage
-/--
-info: 'TopComb.BorelFormula.EulerImage' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.EulerImage
-
-#check @TopComb.BorelFormula.EulerImage.dvd
-/--
-info: 'TopComb.BorelFormula.EulerImage.dvd' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.EulerImage.dvd
-
 #check @TopComb.BorelFormula.Extends.restrict
 /--
 info: 'TopComb.BorelFormula.Extends.restrict' depends on axioms:
@@ -779,14 +723,6 @@ info: 'TopComb.BorelFormula.exists_fixed_power_extension' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BorelFormula.exists_fixed_power_extension
-
-#check @TopComb.BorelFormula.formula_of_restriction
-/--
-info: 'TopComb.BorelFormula.formula_of_restriction' depends on axioms:
-[propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in
-#print axioms TopComb.BorelFormula.formula_of_restriction
 
 #check @TopComb.BorelFormula.surjective_of_not_le
 /--

@@ -23,7 +23,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find MetricReconstruction -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules for metric thickenings of simplicial complexes, `r`-thickenings, the gluing
 # along a correspondence, the barycentric map from weak realizations, moving mass between two
@@ -136,5 +136,5 @@ echo "Shared declarations and transitive axioms (DualitySmallChains audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/DualitySmallChains.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

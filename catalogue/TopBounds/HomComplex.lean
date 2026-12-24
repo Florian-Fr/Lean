@@ -3,6 +3,7 @@ module
 public import TopBounds.Attr
 public import TopComb.Index.HomComplex
 public import TopComb.Index.HomComplexConn
+public import TopComb.Index.HomOddCycle
 
 @[expose] public section
 
@@ -23,10 +24,12 @@ vertices `0` and `1` of `K_{m+2}`; a graph homomorphism `G → G'` induces an eq
   Theorem 19.10). An odd map to `S^{n-m}` comes from the moment map of `x₀ - x₁`, which has at
   most `n - m + 2` nonzero coordinates and sums to zero; an odd map from `S^{n-m}` puts the
   positive and negative parts of `(z₀, …, z_{n-m}, -∑ zᵢ)` on the vertices `0` and `1`.
-* `hom-complex.chromatic` (partial): Babson–Kozlov's bound for complete graphs (Theorem 1.7 of
+* `hom-complex.chromatic`: Babson–Kozlov's bound for complete graphs (Theorem 1.7 of
   arXiv:math/0310056; Kozlov, Theorem 19.12), `w₁^k(Hom(K_m, G)) ≠ 0 ⇒ χ(G) ≥ k + m`; a colouring
   with `n` colours maps `Hom(K_m, G)` equivariantly to `Hom(K_m, K_n)`, whose index is `n - m`.
-  The theorem for odd cycles (the Lovász conjecture) is not formalized.
+  For odd cycles (the Lovász conjecture; Kozlov, Theorem 19.15), the map
+  `Hom(C_{2r+1}, G) → Hom(K₂, G)` given by the edge that the reflection flips is homotopic to a map
+  that is invariant under the reflection, so `ht Hom(C_{2r+1}, G) + 1 ≤ ht Hom(K₂, G) ≤ χ(G) - 2`.
 * `hom-complex.conn` (partial): `conn Hom(K_m, K_n) ≥ n - m - 1` for `n ≥ m ≥ 1`, with equality
   for `n ≥ m ≥ 2` (Proposition 4.5 of arXiv:math/0310056; Kozlov, Theorem 19.10).
   `Hom(K_m, K_n)` is the deleted product `(Δ_{n-1})^{×m}_Δ` (Remark 4.4 of arXiv:math/0310056;
@@ -101,6 +104,28 @@ arXiv:math/0310056). -/
 theorem le_chromaticNumber_of_coindexGE {W : Type} [Fintype W] {G : SimpleGraph W} {m k : ℕ}
     (h : Z2.CoindexGE (HomK m G) k) : ((k + m + 2 : ℕ) : ℕ∞) ≤ G.chromaticNumber :=
   HomK.le_chromaticNumber_of_coindexGE h
+
+/-- **The Lovász conjecture for odd cycles** (Babson–Kozlov, Theorem 1.3 of arXiv:math/0402395;
+Kozlov, Theorem 19.15): if `Hom(C_{2r+1}, G)` is `k`-connected, `r ≥ 1` and `k ≥ -1`, then
+`χ(G) ≥ k + 4`. -/
+@[topbounds "hom-complex.chromatic"]
+theorem oddCycle_le_chromaticNumber {W : Type} [Fintype W] {G : SimpleGraph W} {r : ℕ}
+    (hr : 1 ≤ r) {k : ℤ} (hk : -1 ≤ k)
+    (h : ConnGE (HomSp (SimpleGraph.cycleGraph (2 * r + 1)).Adj G.Adj) k) :
+    (((k + 4).toNat : ℕ) : ℕ∞) ≤ G.chromaticNumber :=
+  have : NeZero r := ⟨by omega⟩
+  oddCycle_add_four_le_chromaticNumber r hk h
+
+/-- **`χ(G) ≥ ht Hom(C_{2r+1}, G) + 3`** for `r ≥ 1` and the reflection of the cycle (Babson–Kozlov;
+Kozlov, Theorem 19.13 and Corollary 19.4). -/
+@[topbounds "hom-complex.chromatic"]
+theorem oddCycle_ht_add_three_le {W : Type} [Fintype W] (G : SimpleGraph W) {r : ℕ} (hr : 1 ≤ r) :
+    Z2.ht (HomInv (oddCycleInvolution r) G.Adj) + 3 ≤ (G.chromaticNumber : WithBot ℕ∞) := by
+  have : NeZero r := ⟨by omega⟩
+  obtain ⟨hχ, hT⟩ := isStiefelWhitneyTestGraph_oddCycle r
+  have h := hT.ht_add_le_chromaticNumber G
+  rw [hχ] at h
+  exact_mod_cast h
 
 /-- **`Hom(K_m, K_n)` is the deleted product of the simplex**: tuples of probability vectors on
 `V` indexed by `C` with pairwise disjoint supports (Remark 4.4 of arXiv:math/0310056; Kozlov,

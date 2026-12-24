@@ -16,7 +16,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find EuclideanRips -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 # Library modules of Section 5: the fiber and nerve lemmas, contractibility from compact subsets
 # and Hausmann's theorem, and the Dranishnikov–Repovš theorem for Theorem III. The fiber and nerve
@@ -39,5 +39,5 @@ echo "Shared declarations and transitive axioms (Dranishnikov–Repovš audit)"
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/PresentationR4.lean
 echo "Replaying the shared modules through Lean's kernel"
 printf '%s\n' "${shared_modules[@]}" |
-  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 echo "Paper verification passed."

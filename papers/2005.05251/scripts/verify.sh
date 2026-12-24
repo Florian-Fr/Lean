@@ -53,5 +53,5 @@ modules=(
 # The root module contains imports only. Each declaration-bearing module is replayed separately.
 printf '%s\n' "${modules[@]}" |
   lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" \
-    sh -c 'BEYOND_PRIME_POWERS_REPLAY_MODULE="$1" lean KernelReplay.lean' _
+    sh -c 'if [ -n "${LEANCHECKER:-}" ]; then exec "$LEANCHECKER" -v "$1"; fi; BEYOND_PRIME_POWERS_REPLAY_MODULE="$1" lean KernelReplay.lean' _
 echo "arXiv:2005.05251 verification passed."

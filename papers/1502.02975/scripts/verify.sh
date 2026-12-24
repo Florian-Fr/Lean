@@ -9,7 +9,7 @@ export LAKE_CONFIG="$PWD/../../scripts/lake-cache.toml"
 export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 # Replay each module in its own process. Use the same concurrency limit as for paper modules.
 replay_library_modules() {
-  printf '%s\n' "$@" | lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  printf '%s\n' "$@" | lake env xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 }
 echo "Toolchain"
 lake env lean --version
@@ -23,7 +23,7 @@ echo "Replaying the paper's modules through Lean's kernel"
 lake env bash -eu -c '
   find GHRTopology -name "*.lean" |
     sed -e "s/\.lean$//" -e "s|/|.|g" | sort |
-    xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+    xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Library modules for this package (W_k scheme, reductions, equivariant extension, bisectors)"
 # Build the library modules of this package, run their audit and replay them through the kernel

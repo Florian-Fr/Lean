@@ -16,7 +16,7 @@ lake env lean -DwarningAsError=true Audit.lean
 # Each invocation checks one module and limits peak memory. Dependencies are
 # kernel-checked at their own package boundary; no native_decide is used here.
 while IFS= read -r module; do
-  lake env leanchecker -v "$module"
+  lake env "${LEANCHECKER:-leanchecker}" -v "$module"
 done < <(
   find NonlinearLL -name '*.lean' | sed -e 's/\.lean$//' -e 's|/|.|g' | sort
   find ../../lib/TopComb/MotionPlanning ../../lib/TopComb/HobbyRice -name '*.lean' |

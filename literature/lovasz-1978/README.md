@@ -43,7 +43,7 @@ Notation: the paper's KG_{n,k} is the Kneser graph of the n-subsets of a (2n+k)-
 is SimpleGraph.kneserGraph (Fin (2n+k)) n in Lean. The neighbourhood complex N(G) has as faces the
 nonempty sets of vertices with a common neighbour.
 
-In the hypothesis of Theorem 2 we read “(k + 2)-connected” as “(k − 2)-connected”, the form used in
+In the hypothesis of Theorem 2 “(k + 2)-connected” is read as “(k − 2)-connected”, the form used in
 the abstract, the proof and the deduction of Theorem 1; that is the form formalized. The Lean proof
 goes through the box complex B₀(G) and its coindex.
 

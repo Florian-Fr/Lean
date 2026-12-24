@@ -447,6 +447,11 @@ Run with `lake env lean -DwarningAsError=true Audit/CechQuotientVanishing.lean`.
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Cech.eq_zero_of_prime_smul_eq_zero_of_subsingleton
 
+#check TopComb.Cech.subsingleton_quotient_cohomology_int_of_pSubgroups_of_le
+/-- info: 'TopComb.Cech.subsingleton_quotient_cohomology_int_of_pSubgroups_of_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Cech.subsingleton_quotient_cohomology_int_of_pSubgroups_of_le
+
 #check TopComb.Cech.subsingleton_quotient_cohomology_int_of_pSubgroups
 /-- info: 'TopComb.Cech.subsingleton_quotient_cohomology_int_of_pSubgroups' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in

@@ -9,7 +9,7 @@ export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-2}"
 echo "Toolchain"
 lake env lean --version
 targets=(TopComb)
-for vendor in PaperLib Cslib CslibFrontier TopCombDG; do
+for vendor in PaperLib Cslib CslibFrontier TopCombDG DifferentialGeometry; do
   if [[ -d "Vendor/$vendor" ]]; then
     targets+=("$vendor")
   fi
@@ -29,7 +29,7 @@ modules=$(
   { find TopComb -name "*.lean";
     if [ -d Vendor ]; then
       (cd Vendor
-       for vendor in PaperLib Cslib CslibFrontier TopCombDG; do
+       for vendor in PaperLib Cslib CslibFrontier TopCombDG DifferentialGeometry; do
          if [ -d "$vendor" ]; then
            find "$vendor" -name "*.lean"
          fi

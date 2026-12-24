@@ -26,6 +26,6 @@ lake env bash -eu -c '
     echo TopComb.Index.Joined
     echo TopComb.Index.Products.HeightGE
     echo TopComb.Cohomology.ModTwo.CrossDetection
-  } | sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" leanchecker -v
+  } | sort | xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '
 echo "Paper and shared module verification passed."
