@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(2.7) Exercise 5, cell structure · Transformation groups (tom Dieck) · TopComb</title>
+<meta name="description" content="Exercise (2.7).5, cell structure (p. 189): the infinite sphere S^∞ with the action of the group G of the m-th roots of unity is a G-complex with one free cell in every dimension, and its …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/transformation-groups/d-bc6b82c1843a8815/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="(2.7) Exercise 5, cell structure · Transformation groups (tom Dieck)">
+<meta property="og:description" content="Exercise (2.7).5, cell structure (p. 189): the infinite sphere S^∞ with the action of the group G of the m-th roots of unity is a G-complex with one free cell in every dimension, and its …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/transformation-groups/d-bc6b82c1843a8815/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="(2.7) Exercise 5, cell structure · Transformation groups (tom Dieck)">
+<meta name="twitter:description" content="Exercise (2.7).5, cell structure (p. 189): the infinite sphere S^∞ with the action of the group G of the m-th roots of unity is a G-complex with one free cell in every dimension, and its …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/transformation-groups/">Transformation groups (tom Dieck)</a><span aria-hidden="true">/</span><span class="here" aria-current="page">(2.7) Exercise 5, cell structure</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>(2.7) Exercise 5, cell structure</h1>
+<p class="subtitle"><a href="../../../books/transformation-groups/#row-1070">Chapter III · Transformation Groups · ISBN 3-11-009745-1</a></p><p class="lean-name"><code>TomDieck.exercise_III_2_7_5_cells</code></p>
+<div class="chips"><a href="../../../topics/transformation-groups/" class="area">Transformation groups</a></div>
+<p class="intro">Exercise (2.7).5, cell structure (p. 189): the infinite sphere <code>S^∞</code> with the action of the group <code>G</code> of the <code>m</code>-th roots of unity is a <code>G</code>-complex with one free cell in every dimension, and its cellular chain complex is the periodic complex: there are isomorphisms <code>ℤG ≅ Cₙ(S^∞)</code> that carry <code>1</code> to the basis vector of a cell, up to sign, and under which the boundary <code>Cₙ → Cₙ₋₁</code> is <code>T = 1 - g</code> for odd <code>n</code> and <code>N = 1 + g + ⋯ + g^{m-1}</code> for even <code>n &gt; 0</code>, <code>g = exp(2πi/m)</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIII.Section2ExercisesPeriodic
+
+#check TomDieck.exercise_III_2_7_5_cells</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/transformation-groups/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem exercise_III_2_7_5_cells (m : ℕ) [NeZero m] :
+    ∃ K : GCWComplex (circleRoots m) (univ : Set InfiniteScalarSphere),
+      (∀ n, Nonempty (Unique (K.cell n)) ∧ ∀ j, K.isotropy n j = ⊥) ∧
+      ∃ φ : ∀ n, (Representation.leftRegular ℤ (circleRoots m)).Equiv ((K.cellularChains ℤ).X n).ρ,
+        (∀ n, ∃ (o : K.OrdCell n) (s : ℤˣ),
+          φ n (MonoidAlgebra.single 1 1) = (s : ℤ) • K.cellularBasis ℤ n o) ∧
+        (∀ j v, ((K.cellularChains ℤ).d (2 * j + 1) (2 * j)).hom.toLinearMap (φ (2 * j + 1) v) =
+          φ (2 * j) (cyclicDifference (Representation.leftRegular ℤ (circleRoots m))
+            (rootGenerator m) v)) ∧
+        ∀ j v, ((K.cellularChains ℤ).d (2 * j + 2) (2 * j + 1)).hom.toLinearMap
+            (φ (2 * j + 2) v) =
+          φ (2 * j + 1) (cyclicNorm (Representation.leftRegular ℤ (circleRoots m))
+            (rootGenerator m) m v)</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-transformation-groups-657">
+<div class="dhead"><h3>Differs from the book · III (2.7), Exercises 1 and 2, p. 189 (encoding)</h3></div>
+<p><code>ℤ/m</code> is the group of <code>m</code>-th roots of unity in <code>S¹</code>, and the spheres are indexed as <code>S(ℂⁿ⁺¹)</code>. The cohomology groups are given up to isomorphism.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (2.7) Exercise 5, cell structure. <a href="../../../books/transformation-groups/#difference-657">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-transformation-groups-658">
+<div class="dhead"><h3>Differs from the book · III (2.7), Exercise 2, p. 189 (encoding)</h3><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span></div>
+<p><code>H⁰(S(ℂⁿ⁺¹)/G; M) ≅ M</code> is stated as an isomorphism of abelian groups.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (2.7) Exercise 5, cell structure. <a href="../../../books/transformation-groups/#difference-658">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-transformation-groups-659">
+<div class="dhead"><h3>Differs from the book · III (2.7), Exercise 2, p. 189 (reading)</h3></div>
+<p>The surjection in cohomology is that of <code>S(ℂⁿ)/G → EG/G</code>.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (2.7) Exercise 5, cell structure. <a href="../../../books/transformation-groups/#difference-659">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-transformation-groups-660">
+<div class="dhead"><h3>Differs from the book · III (2.7), Exercise 3, p. 189 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div>
+<p>The statement holds for every Euler class of the bundle <code>ES³ ×_{S³} ℍ → BS³</code>, oriented by its complex structure.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (2.7) Exercise 5, cell structure. <a href="../../../books/transformation-groups/#difference-660">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-transformation-groups-661">
+<div class="dhead"><h3>Differs from the book · III (2.7), Exercise 4, p. 189 (encoding)</h3></div>
+<p><code>Bℤ/p</code> is Milnor's classifying space; the generators <a class="lean" href="../../../modules/TopComb.Combinatorics.Tuple/#d-f37c0a129e8612aa"><code>s</code></a> and <code>t</code> are arbitrary nonzero classes of the degrees one and two.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (2.7) Exercise 5, cell structure. <a href="../../../books/transformation-groups/#difference-661">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-transformation-groups-662">
+<div class="dhead"><h3>Differs from the book · III (2.7), Exercise 5, p. 189 (encoding)</h3></div>
+<p>The group <code>ℤ/m</code>, <code>m ≥ 1</code>, is the group of <code>m</code>-th roots of unity, acting on <code>S^∞</code>. The cellular chain complex is isomorphic to the periodic complex by isomorphisms <code>ℤG ≅ Cₙ</code> that carry <code>1</code> to the basis vector of a cell up to sign. The characteristic maps are part of a chosen presentation, so the signs are not computed.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (2.7) Exercise 5, cell structure. <a href="../../../books/transformation-groups/#difference-662">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section2ExercisesPeriodic.lean#L31">Lean source ↗</a>
+<a href="../../../modules/TomDieck.ChapterIII.Section2ExercisesPeriodic/#d-bc6b82c1843a8815">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIIISection2ExercisesPeriodic.lean#L19">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../books/transformation-groups/#row-1070"><small>Chapter III · (2.7) Exercise 5, cell structure · ISBN 3-11-009745-1</small><h3>Transformation Groups →</h3><p>Tammo tom Dieck</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section2ExercisesPeriodic.lean#L31">TomDieck.exercise_III_2_7_5_cells ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+TomDieck.exercise_III_2_7_5_cells+transformation-groups&amp;body=Revision+72f71ade0e4fbbeb7e426c1002bf19adf1af895f%0AReference%3A+TomDieck.exercise_III_2_7_5_cells+transformation-groups%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

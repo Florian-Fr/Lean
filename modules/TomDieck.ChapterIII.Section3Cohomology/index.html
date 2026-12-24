@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterIII.Section3Cohomology · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterIII.Section3Cohomology of the formalization of Transformation groups (tom Dieck). Chapter III, Section 3. Stable cohomotopy and the localization; (3.12) for cohomology. T. tom Dieck, *Transformation Groups*, de Gruyter …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section3Cohomology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterIII.Section3Cohomology">
+<meta property="og:description" content="Lean module TomDieck.ChapterIII.Section3Cohomology of the formalization of Transformation groups (tom Dieck). Chapter III, Section 3. Stable cohomotopy and the localization; (3.12) for cohomology. T. tom Dieck, *Transformation Groups*, de Gruyter …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section3Cohomology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterIII.Section3Cohomology">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterIII.Section3Cohomology of the formalization of Transformation groups (tom Dieck). Chapter III, Section 3. Stable cohomotopy and the localization; (3.12) for cohomology. T. tom Dieck, *Transformation Groups*, de Gruyter …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section3Cohomology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter III, Section 3. Stable cohomotopy and the localization; (3.12) for cohomology</h1>
+
+<p>T. tom Dieck, *Transformation Groups*, de Gruyter Studies in Mathematics 8, 1987, pp. 194–195, for a finite group <code>G</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIII.Section3Cohomology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f4fe0b7fc3532e74">
+<h3><a href="#d-f4fe0b7fc3532e74">TomDieck.display_III_3_cohomotopy_action</a></h3>
+<p>The action of stable equivariant cohomotopy on <code>h^*(X)</code>, p. 194. A pointed <code>G</code>-map <code>f : S^V → S^W</code> gives a homomorphism <code>x ↦ f · x</code> with <code>σ^V(f · x) = (f ∧ id)^* σ^W(x)</code>. It raises the degree by <code>W - V</code>, depends only on the homotopy class of <code>f</code>, is natural in <code>X</code> and compatible with composition, and it commutes with the multiplications with Euler classes.</p><pre class="source" tabindex="0"><code>theorem display_III_3_cohomotopy_action (f : SphereMap V W) (X : C.FullSubcategory) :
+    (∀ x, T.susp hC V X (T.sphereOp hC f X x) = T.res (sphereMapHom hC f X) (T.susp hC W X x)) ∧
+      (∀ a (x : (T.h a).obj (.op X)), ∃ y : (T.h (a + T.ρ W.repClass - T.ρ V.repClass)).obj (.op X),
+        T.sphereOp hC f X (.of (fun a ↦ (T.h a).obj (.op X)) a x) =
+          .of (fun a ↦ (T.h a).obj (.op X)) _ y) ∧
+      (∀ f&#39; : SphereMap V W, Homotopic (sphereMapSmash f X.obj) (sphereMapSmash f&#39; X.obj) →
+        T.sphereOp hC f X = T.sphereOp hC f&#39; X) ∧
+      (∀ x, T.sphereOp hC (.id G ∞ : SphereMap V V) X x = x) ∧
+      (∀ (k : SphereMap U V) x,
+        T.sphereOp hC (f.comp k) X x = T.sphereOp hC k X (T.sphereOp hC f X x)) ∧
+      (∀ {Y : C.FullSubcategory} (k : X ⟶ Y) y,
+        T.sphereOp hC f X (T.res k y) = T.res k (T.sphereOp hC f Y y)) ∧
+      ∀ (R : ComplexRep G) x,
+        T.sphereOp hC f X (T.euler hC R X x) = T.euler hC R X (T.sphereOp hC f X x)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-f4fe0b7fc3532e74/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L214">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e62e7cb1e958bad7">
+<h3><a href="#d-e62e7cb1e958bad7">TomDieck.display_III_3_euler_action</a></h3>
+<p>The multiplication with the Euler class of <code>V</code> is a special case of the action, p. 194: it is the operator of the inclusion <code>S⁰ → S^V</code>, where <code>S⁰</code> is the one-point compactification of the representation <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem display_III_3_euler_action (f : SphereMap (.zero G) V)
+    (hf : f.1 ((0 : ComplexRep.zero G) : OnePoint (ComplexRep.zero G)) = ((0 : V) : OnePoint V))
+    (X : C.FullSubcategory) (x : T.Total X) : T.sphereOp hC f X x = T.euler hC V X x</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-e62e7cb1e958bad7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L222">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-97e3a13ed28f0b7c">
+<h3><a href="#d-97e3a13ed28f0b7c">TomDieck.display_III_3_cohomotopy_action_localized</a></h3>
+<p>The action on the localization <code>S⁻¹h^*(X)</code>, p. 194: <code>f · (x / e(V)) = (f · x) / e(V)</code>. The action is natural in <code>X</code> and compatible with composition. For a representation <code>V ∈ S</code> the inclusion <code>S⁰ → S^V</code> acts by an isomorphism.</p><pre class="source" tabindex="0"><code>theorem display_III_3_cohomotopy_action_localized (X : C.FullSubcategory) :
+    (∀ (f : SphereMap V W) x (s : S),
+      T.localizedSphereOp hC S f X ((T.eulerAction hC X).frac x s) =
+        (T.eulerAction hC X).frac (T.sphereOp hC f X x) s) ∧
+      (∀ (f : SphereMap V W) {Y : C.FullSubcategory} (k : X ⟶ Y) z,
+        T.localizedSphereOp hC S f X (T.localizedRes hC S k z) =
+          T.localizedRes hC S k (T.localizedSphereOp hC S f Y z)) ∧
+      (∀ (f : SphereMap V W) (k : SphereMap U V) z, T.localizedSphereOp hC S (f.comp k) X z =
+        T.localizedSphereOp hC S k X (T.localizedSphereOp hC S f X z)) ∧
+      ∀ f : SphereMap (.zero G) V, .mk V ∈ S →
+        f.1 ((0 : ComplexRep.zero G) : OnePoint (ComplexRep.zero G)) = ((0 : V) : OnePoint V) →
+          Function.Bijective (T.localizedSphereOp hC S f X)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-97e3a13ed28f0b7c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L230">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1055697032fb60e1">
+<h3><a href="#d-1055697032fb60e1">TomDieck.display_III_3_localized_module</a></h3>
+<p>The groups <code>(S⁻¹h^*(X))_a</code> are modules over the ring <code>ω₀ᴳ</code>, p. 194. Here <code>h^a(X)</code> has the module structure of (8.13), Exercise 9 (<code>TomDieck.exercise_II_8_13_9_cohomology</code>), and <code>s · (x / e(V)) = (s · x) / e(V)</code>. The canonical maps <code>h^a(X) → (S⁻¹h^*(X))_a</code> and the maps which are induced by pointed <code>G</code>-maps are linear.</p><pre class="source" tabindex="0"><code>theorem display_III_3_localized_module :
+    ∃ M : ∀ (a : A) (X : C.FullSubcategory),
+        Module (StableStem G) (T.localizedPiece hC.suspension S X a),
+      (∀ a X s (d : S) {b : A} (hb : b = a + (T.eulerAction hC.suspension X).deg d)
+          (x : (T.h b).obj (.op X)),
+        (((M a X).smul s ⟨_, (T.eulerAction hC.suspension X).frac_of_mem_piece d hb x⟩ :
+            T.localizedPiece hC.suspension S X a) : T.Localized hC.suspension S X) =
+          (T.eulerAction hC.suspension X).frac
+            (.of (fun a ↦ (T.h a).obj (.op X)) b ((T.stemModule hC b X).smul s x)) d) ∧
+      (∀ a X s x, T.toLocalizedPiece S hC.suspension X a ((T.stemModule hC a X).smul s x) =
+        (M a X).smul s (T.toLocalizedPiece S hC.suspension X a x)) ∧
+      ∀ a {X Y : C.FullSubcategory} (f : X ⟶ Y) s z,
+        T.localizedPieceMap S hC.suspension f a ((M a Y).smul s z) =
+          (M a X).smul s (T.localizedPieceMap S hC.suspension f a z)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-1055697032fb60e1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L238">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c56b9e4046b0f9c">
+<h3><a href="#d-4c56b9e4046b0f9c">TomDieck.display_III_3_euler_linear</a></h3>
+<p>The multiplications with Euler classes <code>e(V) : h^a(X) → h^{a+V}(X)</code> are linear over <code>ω₀ᴳ</code>.</p><pre class="source" tabindex="0"><code>theorem display_III_3_euler_linear (V : ComplexRep G) (a : A) (X : C.FullSubcategory)
+    (s : StableStem G) (x : (T.h a).obj (.op X)) :
+    T.eulerMap hC.suspension V a X ((T.stemModule hC a X).smul s x) =
+      (T.stemModule hC (a + T.ρ V.repClass) X).smul s (T.eulerMap hC.suspension V a X x)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-4c56b9e4046b0f9c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L246">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-763183b48f024e34">
+<h3><a href="#d-763183b48f024e34">TomDieck.display_III_3_gysin</a></h3>
+<p>The Gysin sequence of the unit sphere <code>S(V)</code>, p. 195: <code>h^a(X) → h^{a+V}(X) → h^{a+V}(S(V)⁺ ∧ X) → h^{a+1}(X) → h^{a+1+V}(X)</code> is exact. The first and the last map are the multiplications with the Euler class of <code>V</code>, and the second one is induced by the projection.</p><pre class="source" tabindex="0"><code>theorem display_III_3_gysin (V : ComplexRep G) (X : C.FullSubcategory) (a : A) :
+    ∃ δ : (T.h (a + T.ρ V.repClass)).obj (.op (sphereObj hC V X)) →+
+        (T.h (a + T.ι 1)).obj (.op X),
+      Function.Exact (T.eulerMap hC.suspension V a X)
+          ((T.h (a + T.ρ V.repClass)).map (sphereProj hC V X).op) ∧
+        Function.Exact ((T.h (a + T.ρ V.repClass)).map (sphereProj hC V X).op) δ ∧
+        Function.Exact δ (T.eulerMap hC.suspension V (a + T.ι 1) X)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-763183b48f024e34/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L254">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-330db36195839529">
+<h3><a href="#d-330db36195839529">TomDieck.limit_III_3_12_gysin</a></h3>
+<p>The Gysin homomorphisms <code>h^b(S(V)⁺ ∧ X) → h^{b+W}(S(V ⊕ W)⁺ ∧ X)</code> of the direct system, p. 195: the composite of the suspension isomorphism <code>σ^W</code> and the map induced by the collapse <code>S(V ⊕ W)⁺ ∧ X → S^W ∧ S(V)⁺ ∧ X</code> of the tubular neighbourhood of <code>S(V)</code>. In the direct system <code>V = V_i</code>, <code>W = W_i</code>; the degrees <code>a + V_i + W_i</code> and <code>a + V_{i+1}</code> are equal, but not by definition, so that the equation is stated in the direct sum of the groups.</p><pre class="source" tabindex="0"><code>theorem limit_III_3_12_gysin (a : A) (X : C.FullSubcategory) (i : ℕ)
+    (x : (T.h (a + T.ρ (c.V i).repClass)).obj (.op (sphereObj hC (c.V i) X))) :
+    DirectSum.of (fun a ↦ (T.h a).obj (.op (sphereObj hC (c.V (i + 1)) X))) _
+        (T.gysinStep hC c a X i x) =
+      T.res (collapseHom hC (c.isoSwap i) (c.isoSwap_smul i) X)
+        (T.susp hC.suspension (c.W i) (sphereObj hC (c.V i) X)
+          (.of (fun a ↦ (T.h a).obj (.op (sphereObj hC (c.V i) X))) _ x))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-330db36195839529/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L262">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ff6e13ded9c2a5a0">
+<h3><a href="#d-ff6e13ded9c2a5a0">TomDieck.remark_III_3_12_cohomology</a></h3>
+<p>The exact triangle for the cohomology map <code>h^*(X) → S⁻¹h^*(X)</code>, (3.12), p. 195. Let <code>L^a(X)</code> be the direct limit of the groups <code>h^{a+V_i}(S(V_i)⁺ ∧ X)</code> over the Gysin homomorphisms. There are homomorphisms <code>π : (S⁻¹h^*(X))_a → L^a(X)</code> and <code>δ : L^a(X) → h^{a+1}(X)</code>, natural in <code>X</code>, such that <code>h^a(X) → (S⁻¹h^*(X))_a → L^a(X) → h^{a+1}(X) → (S⁻¹h^*(X))_{a+1}</code> is exact. The homomorphism <code>π</code> maps <code>x / e(V_i)</code> to the class of the image of <code>x</code> under the projection <code>S(V_i)⁺ ∧ X → X</code>, and <code>δ</code> is given by the homomorphisms of the Gysin sequences.</p><pre class="source" tabindex="0"><code>theorem remark_III_3_12_cohomology :
+    ∃ (π : ∀ (X : C.FullSubcategory) (a : A),
+        T.localizedPiece hC.suspension S X a →+ T.SphereLimit hC c a X)
+      (δ : ∀ (X : C.FullSubcategory) (a : A),
+        T.SphereLimit hC c a X →+ (T.h (a + T.ι 1)).obj (.op X)),
+      (∀ X a, Function.Exact (T.toLocalizedPiece S hC.suspension X a) (π X a) ∧
+        Function.Exact (π X a) (δ X a) ∧
+        Function.Exact (δ X a) (T.toLocalizedPiece S hC.suspension X (a + T.ι 1))) ∧
+      (∀ {X Y : C.FullSubcategory} (f : X ⟶ Y) a,
+        (∀ z, π X a (T.localizedPieceMap S hC.suspension f a z) =
+          T.sphereLimitMap hC c a f (π Y a z)) ∧
+        ∀ z, δ X a (T.sphereLimitMap hC c a f z) = (T.h _).map f.op (δ Y a z)) ∧
+      (∀ X a i (x : (T.h (a + T.ρ (c.V i).repClass)).obj (.op X))
+        (z : T.localizedPiece hC.suspension S X a),
+        (z : T.Localized hC.suspension S X) =
+            (T.eulerAction hC.suspension X).frac (.of (fun a ↦ (T.h a).obj (.op X)) _ x)
+              ⟨.mk (c.V i), c.mem i⟩ →
+          π X a z = AddCommGroup.DirectLimit.of _ _ i
+            ((T.h (a + T.ρ (c.V i).repClass)).map (sphereProj hC (c.V i) X).op x)) ∧
+      ∀ X a i x, δ X a (AddCommGroup.DirectLimit.of _ _ i x) = T.gysinBoundary hC (c.V i) X a x</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-ff6e13ded9c2a5a0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Cohomology.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditStableCohomology.lean#L270">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TomDieck.ChapterIII.Section3Families/">TomDieck.ChapterIII.Section3Families</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableCohomotopy.CohomologyTriangle/">TopComb.EquivariantHomotopy.StableCohomotopy.CohomologyTriangle</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableCohomotopy.LocalizedAction/">TopComb.EquivariantHomotopy.StableCohomotopy.LocalizedAction</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.FractionalChromatic · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.FractionalChromatic of TopComb. The fractional chromatic number. A graph homomorphism from G to the Kneser graph KG(n, k) (SimpleGraph.kneserGraph (Fin n) k) gives every vertex k of n colours, with disjoint sets of colours …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.FractionalChromatic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.FractionalChromatic">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.FractionalChromatic of TopComb. The fractional chromatic number. A graph homomorphism from G to the Kneser graph KG(n, k) (SimpleGraph.kneserGraph (Fin n) k) gives every vertex k of n colours, with disjoint sets of colours …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.FractionalChromatic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.FractionalChromatic">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.FractionalChromatic of TopComb. The fractional chromatic number. A graph homomorphism from G to the Kneser graph KG(n, k) (SimpleGraph.kneserGraph (Fin n) k) gives every vertex k of n colours, with disjoint sets of colours …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FractionalChromatic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The fractional chromatic number</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A graph homomorphism from <code>G</code> to the Kneser graph <code>KG(n, k)</code> (<code>SimpleGraph.kneserGraph (Fin n) k</code>) gives every vertex <code>k</code> of <code>n</code> colours, with disjoint sets of colours at adjacent vertices. The fractional chromatic number <code>χ_f(G)</code> (<code>TopComb.fractionalChromaticNumber G</code>) is the infimum of the quotients <code>n / k</code> over all such homomorphisms with <code>k ≥ 1</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.FractionalChromatic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9f1f6980ac0ca3db">
+<h3><a href="#d-9f1f6980ac0ca3db">TopComb.homKneserEquiv</a></h3>
+<p>Homomorphisms <code>G → KG(n, k)</code> correspond to the families of <code>n</code> independent sets of <code>G</code> that cover every vertex exactly <code>k</code> times: the <code>i</code>-th set consists of the vertices whose set of colours contains <code>i</code>.</p><pre class="source" tabindex="0"><code>def homKneserEquiv (G : SimpleGraph V) (n : ℕ) {k : ℕ} (hk : 1 ≤ k) :
+    (G →g kneserGraph (Fin n) k) ≃
+      {I : Fin n → Set V // (∀ i, G.IsIndepSet (I i)) ∧ ∀ v, {i | v ∈ I i}.ncard = k} where
+  toFun φ := ⟨fun i =&gt; {v | i ∈ (φ v).1}, fun _ _ hv _ hw _ h =&gt;
+      Finset.disjoint_left.1 (φ.map_rel h).2 hv hw, fun v =&gt; by
+        rw [show {i | v ∈ {v | i ∈ (φ v).1}} = ((φ v).1 : Set (Fin n)) from rfl,
+          Set.ncard_coe_finset, (φ v).2]⟩
+  invFun I := ⟨fun v =&gt; ⟨(Set.toFinite {i | v ∈ I.1 i}).toFinset, by
+      rw [← Set.ncard_eq_toFinset_card, I.2.2]⟩, fun {v w} h =&gt;
+      (kneserGraph_adj_iff_disjoint hk _ _).2 &lt;| Finset.disjoint_left.2 fun i hv hw =&gt;
+        I.2.1 i (by simpa using hv) (by simpa using hw) h.ne h⟩
+  left_inv φ := by ext v; simp
+  right_inv I := by ext i; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L20">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cf62922f5cc78722">
+<h3><a href="#d-cf62922f5cc78722">TopComb.homKneserEquiv_apply</a></h3>
+<p>A vertex <code>v</code> lies in the <code>i</code>-th independent set of <code>φ</code> if and only if <code>i ∈ φ v</code>.</p><pre class="source" tabindex="0"><code>@[simp] theorem homKneserEquiv_apply (hk : 1 ≤ k) (φ : G →g kneserGraph (Fin n) k) (i : Fin n) :
+    (homKneserEquiv G n hk φ).1 i = {v | i ∈ (φ v).1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1c048897b0fe3d95">
+<h3><a href="#d-1c048897b0fe3d95">TopComb.nonempty_hom_kneserGraph_of_cover</a></h3>
+<p>A finite family of independent sets, indexed by a set with <code>n</code> elements, that covers every vertex at least <code>k</code> times gives a homomorphism to <code>KG(n, k)</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_hom_kneserGraph_of_cover {ι : Type*} [Finite ι] (hn : Nat.card ι = n) (hk : 1 ≤ k)
+    {I : ι → Set V} (hI : ∀ i, G.IsIndepSet (I i)) (hc : ∀ v, k ≤ {i | v ∈ I i}.ncard) :
+    Nonempty (G →g kneserGraph (Fin n) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02fdfc7ba29b23a2">
+<h3><a href="#d-02fdfc7ba29b23a2">TopComb.nonempty_hom_kneserGraph_iff</a></h3>
+<p>There is a homomorphism <code>G → KG(n, k)</code> if and only if <code>n</code> independent sets of <code>G</code> cover every vertex at least <code>k</code> times.</p><pre class="source" tabindex="0"><code>theorem nonempty_hom_kneserGraph_iff (hk : 1 ≤ k) : Nonempty (G →g kneserGraph (Fin n) k) ↔
+    ∃ I : Fin n → Set V, (∀ i, G.IsIndepSet (I i)) ∧ ∀ v, k ≤ {i | v ∈ I i}.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8d6f89e9175836d">
+<h3><a href="#d-c8d6f89e9175836d">TopComb.two_mul_le_of_hom_kneserGraph</a></h3>
+<p>If a graph with an edge has a homomorphism to <code>KG(n, k)</code>, then <code>n ≥ 2k</code>.</p><pre class="source" tabindex="0"><code>theorem two_mul_le_of_hom_kneserGraph (φ : G →g kneserGraph (Fin n) k) {v w : V}
+    (h : G.Adj v w) : 2 * k ≤ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc72e1d226cf0f29">
+<h3><a href="#d-bc72e1d226cf0f29">TopComb.nonempty_hom_kneserGraph_one_iff</a></h3>
+<p>A colouring with <code>n</code> colours is a homomorphism to <code>KG(n, 1)</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_hom_kneserGraph_one_iff :
+    Nonempty (G →g kneserGraph (Fin n) 1) ↔ G.Colorable n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L122">Source · L122 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L60">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-540395170d734124">
+<h3><a href="#d-540395170d734124">TopComb.kneserRatios</a></h3>
+<p>The quotients <code>n / k</code> for the homomorphisms <code>G → KG(n, k)</code> with <code>k ≥ 1</code>.</p><pre class="source" tabindex="0"><code>def kneserRatios (G : SimpleGraph V) : Set ℝ :=
+  {x | ∃ n k : ℕ, 1 ≤ k ∧ Nonempty (G →g kneserGraph (Fin n) k) ∧ x = n / k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L68">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b72b5006956801ee">
+<h3><a href="#d-b72b5006956801ee">TopComb.fractionalChromaticNumber</a></h3>
+<p>The fractional chromatic number <code>χ_f(G)</code>: the infimum of <code>n / k</code> over all homomorphisms <code>G → KG(n, k)</code>, <code>k ≥ 1</code>. If there are none, which happens only for infinite chromatic number, the value is <code>0</code>.</p><pre class="source" tabindex="0"><code>def fractionalChromaticNumber (G : SimpleGraph V) : ℝ := sInf (kneserRatios G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L76">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f93de230c3898ca1">
+<h3><a href="#d-f93de230c3898ca1">TopComb.bddBelow_kneserRatios</a></h3>
+<p>The ratios <code>n / k</code> are bounded below by <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem bddBelow_kneserRatios (G : SimpleGraph V) : BddBelow (kneserRatios G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L84">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c0e1c15c5b4a55fd">
+<h3><a href="#d-c0e1c15c5b4a55fd">TopComb.fractionalChromaticNumber_nonneg</a></h3>
+<p>The fractional chromatic number is nonnegative.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_nonneg (G : SimpleGraph V) : 0 ≤ fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L92">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b5ae3cfac410cd90">
+<h3><a href="#d-b5ae3cfac410cd90">TopComb.fractionalChromaticNumber_le</a></h3>
+<p><code>χ_f(G) ≤ n / k</code> for a homomorphism <code>G → KG(n, k)</code>.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_le (hk : 1 ≤ k) (φ : G →g kneserGraph (Fin n) k) :
+    fractionalChromaticNumber G ≤ n / k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c218b70dcb420430">
+<h3><a href="#d-c218b70dcb420430">TopComb.fractionalChromaticNumber_le_of_colorable</a></h3>
+<p><code>χ_f(G) ≤ n</code> for a graph with a colouring by <code>n</code> colours.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_le_of_colorable (h : G.Colorable n) :
+    fractionalChromaticNumber G ≤ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d617ef38ada36e0">
+<h3><a href="#d-0d617ef38ada36e0">TopComb.kneserRatios_nonempty</a></h3>
+<p>A graph with a colouring by finitely many colours has a homomorphism to a Kneser graph.</p><pre class="source" tabindex="0"><code>theorem kneserRatios_nonempty (h : G.Colorable n) : (kneserRatios G).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d1f790420ac48c2c">
+<h3><a href="#d-d1f790420ac48c2c">TopComb.kneserRatios_nonempty_of_finite</a></h3>
+<p>A finite graph has a homomorphism to a Kneser graph.</p><pre class="source" tabindex="0"><code>theorem kneserRatios_nonempty_of_finite [Finite V] (G : SimpleGraph V) :
+    (kneserRatios G).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b51678b5fc42262a">
+<h3><a href="#d-b51678b5fc42262a">TopComb.fractionalChromaticNumber_le_of_hom</a></h3>
+<p>The fractional chromatic number is monotone under homomorphisms to graphs with finite chromatic number.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_le_of_hom (φ : G →g H) (h : H.Colorable n) :
+    fractionalChromaticNumber G ≤ fractionalChromaticNumber H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L132">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c45c099f636b7c37">
+<h3><a href="#d-c45c099f636b7c37">TopComb.fractionalChromaticNumber_congr</a></h3>
+<p>Isomorphic graphs have the same fractional chromatic number.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_congr (e : G ≃g H) :
+    fractionalChromaticNumber G = fractionalChromaticNumber H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L140">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-94b2e80b72370018">
+<h3><a href="#d-94b2e80b72370018">TopComb.fractionalChromaticNumber_eq_sInf_two_mul_le</a></h3>
+<p>For a graph with an edge, the infimum may be taken over the pairs with <code>n ≥ 2k</code>.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_eq_sInf_two_mul_le (h : G ≠ ⊥) :
+    fractionalChromaticNumber G = sInf {x : ℝ | ∃ n k : ℕ, 1 ≤ k ∧ 2 * k ≤ n ∧
+      Nonempty (G →g kneserGraph (Fin n) k) ∧ x = n / k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e4b2d9d2c4387cec">
+<h3><a href="#d-e4b2d9d2c4387cec">TopComb.fractionalChromaticNumber_eq_sInf_cover</a></h3>
+<p><code>χ_f(G)</code> is the infimum of <code>n / k</code> over the families of <code>n</code> independent sets that cover every vertex at least <code>k</code> times.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_eq_sInf_cover (G : SimpleGraph V) :
+    fractionalChromaticNumber G = sInf {x : ℝ | ∃ n k : ℕ, 1 ≤ k ∧ (∃ I : Fin n → Set V,
+      (∀ i, G.IsIndepSet (I i)) ∧ ∀ v, k ≤ {i | v ∈ I i}.ncard) ∧ x = n / k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-353055078f978a9e">
+<h3><a href="#d-353055078f978a9e">TopComb.IndepSets</a></h3>
+<p>The finite independent sets of a graph.</p><pre class="source" tabindex="0"><code>abbrev IndepSets (G : SimpleGraph V) : Type _ := {I : Finset V // G.IsIndepSet (I : Set V)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L164">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9ad7945c9339b033">
+<h3><a href="#d-9ad7945c9339b033">TopComb.IsFractionalColoring</a></h3>
+<p>A fractional colouring of a finite graph: nonnegative weights on the independent sets such that at every vertex the sum of the weights of the sets that contain it is at least <code>1</code>.</p><pre class="source" tabindex="0"><code>structure IsFractionalColoring (G : SimpleGraph V) (f : IndepSets G → ℝ) : Prop where
+  nonneg : ∀ I, 0 ≤ f I
+  one_le : ∀ v, 1 ≤ ∑ I with v ∈ I.1, f I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L220">Source · L220 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L172">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0156ce5e664a8997">
+<h3><a href="#d-0156ce5e664a8997">TopComb.fractionalWeight</a></h3>
+<p>The weight of a fractional colouring: the sum of its values.</p><pre class="source" tabindex="0"><code>def fractionalWeight (f : IndepSets G → ℝ) : ℝ := ∑ I, f I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L225">Source · L225 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L180">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ed81d5d86785bb70">
+<h3><a href="#d-ed81d5d86785bb70">TopComb.IsFractionalColoring.weight_nonneg</a></h3>
+<p>The weight of a fractional colouring is nonnegative.</p><pre class="source" tabindex="0"><code>theorem IsFractionalColoring.weight_nonneg {f : IndepSets G → ℝ} (hf : IsFractionalColoring G f) :
+    0 ≤ fractionalWeight f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L228">Source · L228 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3a19abfd00df2772">
+<h3><a href="#d-3a19abfd00df2772">TopComb.IsFractionalColoring.card_le_sum</a></h3>
+<p>Double counting: for <code>s ⊆ V</code> the numbers <code>|I ∩ s| f(I)</code> have sum at least <code>|s|</code>.</p><pre class="source" tabindex="0"><code>theorem IsFractionalColoring.card_le_sum {f : IndepSets G → ℝ} (hf : IsFractionalColoring G f)
+    (s : Finset V) : (s.card : ℝ) ≤ ∑ I : IndepSets G, (I.1 ∩ s).card * f I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L196">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4fa7f5e12e026e01">
+<h3><a href="#d-4fa7f5e12e026e01">TopComb.exists_isFractionalColoring_of_cover</a></h3>
+<p>A family of <code>n</code> independent sets that covers every vertex at least <code>k</code> times gives a fractional colouring of weight <code>n / k</code>: the value at <code>I</code> is the number of times that <code>I</code> occurs, divided by <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isFractionalColoring_of_cover (hk : 1 ≤ k) {I : Fin n → Set V}
+    (hI : ∀ i, G.IsIndepSet (I i)) (hc : ∀ v, k ≤ {i | v ∈ I i}.ncard) :
+    ∃ f : IndepSets G → ℝ, IsFractionalColoring G f ∧ fractionalWeight f = n / k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L204">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c9db117c31377810">
+<h3><a href="#d-c9db117c31377810">TopComb.nonempty_hom_kneserGraph_of_multiplicity</a></h3>
+<p>Multiplicities <code>g(I)</code> of independent sets that cover every vertex at least <code>k</code> times give a homomorphism to <code>KG(n, k)</code>, where <code>n</code> is the sum of the multiplicities.</p><pre class="source" tabindex="0"><code>theorem nonempty_hom_kneserGraph_of_multiplicity (hk : 1 ≤ k) (g : IndepSets G → ℕ)
+    (hg : ∀ v, k ≤ ∑ I with v ∈ I.1, g I) :
+    Nonempty (G →g kneserGraph (Fin (∑ I, g I)) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L275">Source · L275 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L212">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-43593a22163b3989">
+<h3><a href="#d-43593a22163b3989">TopComb.IsFractionalColoring.fractionalChromaticNumber_le</a></h3>
+<p>A fractional colouring of weight <code>w</code> bounds the fractional chromatic number, <code>χ_f(G) ≤ w</code>.</p><pre class="source" tabindex="0"><code>theorem IsFractionalColoring.fractionalChromaticNumber_le {f : IndepSets G → ℝ}
+    (hf : IsFractionalColoring G f) : fractionalChromaticNumber G ≤ fractionalWeight f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L287">Source · L287 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L220">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-42514eb11246a937">
+<h3><a href="#d-42514eb11246a937">TopComb.fractionalChromaticNumber_eq_sInf_weight</a></h3>
+<p>The fractional chromatic number of a finite graph is the infimum of the weights of its fractional colourings.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_eq_sInf_weight (G : SimpleGraph V) :
+    fractionalChromaticNumber G =
+      sInf {x | ∃ f : IndepSets G → ℝ, IsFractionalColoring G f ∧ fractionalWeight f = x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L315">Source · L315 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ee2d005737dde227">
+<h3><a href="#d-ee2d005737dde227">TopComb.le_fractionalChromaticNumber</a></h3>
+<p>To bound <code>χ_f(G)</code> from below it is enough to bound the weights of the fractional colourings.</p><pre class="source" tabindex="0"><code>theorem le_fractionalChromaticNumber {x : ℝ}
+    (h : ∀ f : IndepSets G → ℝ, IsFractionalColoring G f → x ≤ fractionalWeight f) :
+    x ≤ fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L236">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-26b17cce92dc10f6">
+<h3><a href="#d-26b17cce92dc10f6">TopComb.card_le_indepNum_mul_fractionalChromaticNumber</a></h3>
+<p><code>|V| ≤ α(G) χ_f(G)</code>.</p><pre class="source" tabindex="0"><code>theorem card_le_indepNum_mul_fractionalChromaticNumber (G : SimpleGraph V) :
+    (Fintype.card V : ℝ) ≤ G.indepNum * fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L343">Source · L343 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L244">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e189bd229d83c845">
+<h3><a href="#d-e189bd229d83c845">TopComb.card_le_fractionalChromaticNumber_of_isClique</a></h3>
+<p>A clique with <code>m</code> vertices gives <code>m ≤ χ_f(G)</code>.</p><pre class="source" tabindex="0"><code>theorem card_le_fractionalChromaticNumber_of_isClique {s : Finset V} (hs : G.IsClique (s : Set V)) :
+    (s.card : ℝ) ≤ fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L362">Source · L362 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L252">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-805af0191f2d493f">
+<h3><a href="#d-805af0191f2d493f">TopComb.cliqueNum_le_fractionalChromaticNumber</a></h3>
+<p><code>ω(G) ≤ χ_f(G)</code>.</p><pre class="source" tabindex="0"><code>theorem cliqueNum_le_fractionalChromaticNumber (G : SimpleGraph V) :
+    (G.cliqueNum : ℝ) ≤ fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L375">Source · L375 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L260">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a6bad3c54455cfc">
+<h3><a href="#d-7a6bad3c54455cfc">TopComb.fractionalChromaticNumber_top</a></h3>
+<p><code>χ_f(K_n) = n</code>.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_top (n : ℕ) :
+    fractionalChromaticNumber (⊤ : SimpleGraph (Fin n)) = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L382">Source · L382 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L268">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7bc41f82191f0674">
+<h3><a href="#d-7bc41f82191f0674">TopComb.indepNum_mul_fractionalChromaticNumber_of_transitive</a></h3>
+<p>For a vertex-transitive graph, <code>α(G) χ_f(G) = |V|</code>: the translates of a largest independent set cover all vertices equally often.</p><pre class="source" tabindex="0"><code>theorem indepNum_mul_fractionalChromaticNumber_of_transitive
+    (hG : ∀ v w : V, ∃ e : G ≃g G, e v = w) :
+    G.indepNum * fractionalChromaticNumber G = Fintype.card V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L393">Source · L393 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L276">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f271f72b940a3487">
+<h3><a href="#d-f271f72b940a3487">TopComb.exists_ratLinearMap_near</a></h3>
+<p>Real numbers can be approximated by a <code>ℚ</code>-linear map with rational values: given a finite set <code>F</code>, <code>ε &gt; 0</code> and a linearly independent set <code>s</code> over <code>ℚ</code> with <code>1 ∈ s</code>, there is a <code>ℚ</code>-linear <code>ψ : ℝ → ℚ</code> with <code>ψ 1 = 1</code> that moves the elements of <code>F</code> by less than <code>ε</code> and decreases the elements of <code>s</code> other than <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_ratLinearMap_near {s : Set ℝ} (hs : LinearIndepOn ℚ id s) (h1 : (1 : ℝ) ∈ s)
+    (F : Finset ℝ) {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ ψ : ℝ →ₗ[ℚ] ℚ, ψ 1 = 1 ∧ (∀ x ∈ F, |(ψ x : ℝ) - x| &lt; ε) ∧ ∀ x ∈ s, x ≠ 1 → (ψ x : ℝ) &lt; x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L453">Source · L453 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L284">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b232dd2390e6e75">
+<h3><a href="#d-3b232dd2390e6e75">TopComb.exists_isFractionalColoring_weight_eq</a></h3>
+<p>The weights of the fractional colourings have a minimum.</p><pre class="source" tabindex="0"><code>theorem exists_isFractionalColoring_weight_eq (G : SimpleGraph V) :
+    ∃ f : IndepSets G → ℝ, IsFractionalColoring G f ∧
+      fractionalWeight f = fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L520">Source · L520 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L292">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8c51d6fde5d01266">
+<h3><a href="#d-8c51d6fde5d01266">TopComb.exists_rat_isFractionalColoring</a></h3>
+<p>The infimum of the weights is attained by a fractional colouring with rational values.</p><pre class="source" tabindex="0"><code>theorem exists_rat_isFractionalColoring (G : SimpleGraph V) :
+    ∃ g : IndepSets G → ℚ, IsFractionalColoring G (fun I =&gt; (g I : ℝ)) ∧
+      fractionalWeight (fun I =&gt; (g I : ℝ)) = fractionalChromaticNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L557">Source · L557 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L300">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7c56b75796d218c3">
+<h3><a href="#d-7c56b75796d218c3">TopComb.exists_hom_kneserGraph_eq</a></h3>
+<p>The infimum in the definition of <code>χ_f(G)</code> is a minimum: <code>χ_f(G) = n / k</code> for some homomorphism <code>G → KG(n, k)</code> with <code>k ≥ 1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_hom_kneserGraph_eq (G : SimpleGraph V) : ∃ n k : ℕ, 1 ≤ k ∧
+    Nonempty (G →g kneserGraph (Fin n) k) ∧ fractionalChromaticNumber G = n / k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L617">Source · L617 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L308">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cc9411b42bb4f33b">
+<h3><a href="#d-cc9411b42bb4f33b">TopComb.fractionalChromaticNumber_kneserGraph</a></h3>
+<p>The fractional chromatic number of the Kneser graphs: <code>χ_f(KG(n, k)) = n / k</code> for <code>n ≥ 2k ≥ 2</code>. The lower bound is the Erdős–Ko–Rado theorem.</p><pre class="source" tabindex="0"><code>theorem fractionalChromaticNumber_kneserGraph (hk : 1 ≤ k) (hn : 2 * k ≤ n) :
+    fractionalChromaticNumber (kneserGraph (Fin n) k) = n / k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/FractionalChromatic.lean#L654">Source · L654 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ChromaticNumbers.lean#L316">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (16)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.Order.Archimedean.Real.Basic</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex</span><span class="ref muted">Mathlib.Algebra.Algebra.Rat</span><span class="ref muted">Mathlib.Basic.Real.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.LinearIndependent.Defs</span><a class="ref" href="../../modules/PaperLib.Combinatorics.SimpleGraph.Kneser/">PaperLib.Combinatorics.SimpleGraph.Kneser</a><span class="ref muted">Mathlib.Algebra.BigOperators.Field</span><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Group.Finset</span><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Ring.Finset</span><span class="ref muted">Mathlib.LinearAlgebra.Basis.VectorSpace</span><span class="ref muted">Mathlib.LinearAlgebra.LinearIndependent.Lemmas</span><span class="ref muted">Mathlib.Topology.Order.Compact</span><span class="ref muted">Mathlib.Topology.Algebra.Monoid</span><span class="ref muted">Mathlib.Topology.Instances.Real.Lemmas</span><span class="ref muted">Mathlib.Tactic.FieldSimp</span><span class="ref muted">Mathlib.Tactic.Positivity</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.CircularChromatic/">TopComb.Combinatorics.CircularChromatic</a><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter17.Section2/">CombinatorialAlgebraicTopology.Chapter17.Section2</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

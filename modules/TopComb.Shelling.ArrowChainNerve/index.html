@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Shelling.ArrowChainNerve · TopComb</title>
+<meta name="description" content="Lean module TopComb.Shelling.ArrowChainNerve of TopComb. Chains of arrows and simplices of the nerve. Let C be an acyclic category with an initial object s and a terminal object t, and let C ∖ {s, t} be the full subcategory of the other objects.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Shelling.ArrowChainNerve/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Shelling.ArrowChainNerve">
+<meta property="og:description" content="Lean module TopComb.Shelling.ArrowChainNerve of TopComb. Chains of arrows and simplices of the nerve. Let C be an acyclic category with an initial object s and a terminal object t, and let C ∖ {s, t} be the full subcategory of the other objects.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Shelling.ArrowChainNerve/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Shelling.ArrowChainNerve">
+<meta name="twitter:description" content="Lean module TopComb.Shelling.ArrowChainNerve of TopComb. Chains of arrows and simplices of the nerve. Let C be an acyclic category with an initial object s and a terminal object t, and let C ∖ {s, t} be the full subcategory of the other objects.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ArrowChainNerve</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Chains of arrows and simplices of the nerve</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>C</code> be an acyclic category with an initial object <code>s</code> and a terminal object <code>t</code>, and let <code>C ∖ {s, t}</code> be the full subcategory of the other objects. A nondegenerate simplex <code>x₀ ⟶ ⋯ ⟶ xₙ</code> of the nerve of <code>C ∖ {s, t}</code> is the same as the chain <code>s ⟶ x₀ ⟶ ⋯ ⟶ xₙ ⟶ t</code> of <code>n + 2</code> arrows (<code>TopComb.AcyclicCat.nerveChain</code>), and the faces of a simplex correspond to the coarsenings of the chain (<code>TopComb.AcyclicCat.refines_nerveChain_iff</code>). The maximal simplices correspond to the saturated chains from…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Shelling.ArrowChainNerve</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e7560848dd9c238e">
+<h3><a href="#d-e7560848dd9c238e">TopComb.AcyclicCat.toChain</a></h3>
+<p>The chain <code>G₀ ⟶ ⋯ ⟶ Gₙ ⟶ t</code> of a sequence <code>G</code> of composable arrows and an arrow <code>f</code> from its last object to <code>t</code>.</p><pre class="source" tabindex="0"><code>def toChain : (n : ℕ) → (G : ComposableArrows C n) →
+    (∀ i : Fin n, G.obj i.castSucc ≠ G.obj i.succ) →
+    (f : G.obj (Fin.last n) ⟶ t) → G.obj (Fin.last n) ≠ t → ArrowChain (G.obj 0) t
+  | 0, _, _, f, hf =&gt; single f hf
+  | n + 1, G, hG, f, hf =&gt; cons (G.map (homOfLE (Fin.zero_le (Fin.succ 0)))) (hG 0)
+      (toChain n (Fin.succFunctor (n + 1) ⋙ G) (fun i =&gt; hG i.succ) f hf)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c27a583f7bc369f3">
+<h3><a href="#d-c27a583f7bc369f3">TopComb.AcyclicCat.mem_objs_toChain</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_objs_toChain {n : ℕ} {G : ComposableArrows C n}
+    {hG : ∀ i : Fin n, G.obj i.castSucc ≠ G.obj i.succ} {f : G.obj (Fin.last n) ⟶ t}
+    {hf : G.obj (Fin.last n) ≠ t} {y : C} :
+    y ∈ (toChain n G hG f hf).objs ↔ (∃ i : Fin n, G.obj i.succ = y) ∨ y = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d2dc7e615270ef1">
+<h3><a href="#d-1d2dc7e615270ef1">TopComb.AcyclicCat.length_toChain</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_toChain {n : ℕ} {G : ComposableArrows C n}
+    {hG : ∀ i : Fin n, G.obj i.castSucc ≠ G.obj i.succ} {f : G.obj (Fin.last n) ⟶ t}
+    {hf : G.obj (Fin.last n) ≠ t} : (toChain n G hG f hf).length = n + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-528b6e41b9cd65d0">
+<h3><a href="#d-528b6e41b9cd65d0">TopComb.AcyclicCat.exists_toChain_eq</a></h3>
+<p>Every chain to <code>t</code> arises from a functor.</p><pre class="source" tabindex="0"><code>theorem exists_toChain_eq [IsAcyclicCat C] {x : C} (hx : x ≠ t) (p : ArrowChain x t) :
+    ∃ (n : ℕ) (G : ComposableArrows C n) (hG : ∀ i : Fin n, G.obj i.castSucc ≠ G.obj i.succ)
+      (f : G.obj (Fin.last n) ⟶ t) (hf : G.obj (Fin.last n) ≠ t),
+      (⟨x, p⟩ : Σ x, ArrowChain x t) = ⟨G.obj 0, toChain n G hG f hf⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-766782f88c041e57">
+<h3><a href="#d-766782f88c041e57">TopComb.AcyclicCat.toChain_injective</a></h3>
+<p>The functor is determined by the chain.</p><pre class="source" tabindex="0"><code>theorem toChain_injective {n m : ℕ} {G : ComposableArrows C n} {H : ComposableArrows C m}
+    {hG : ∀ i : Fin n, G.obj i.castSucc ≠ G.obj i.succ}
+    {hH : ∀ i : Fin m, H.obj i.castSucc ≠ H.obj i.succ}
+    {f : G.obj (Fin.last n) ⟶ t} {hf : G.obj (Fin.last n) ≠ t}
+    {g : H.obj (Fin.last m) ⟶ t} {hg : H.obj (Fin.last m) ≠ t}
+    (h : (⟨G.obj 0, toChain n G hG f hf⟩ : Σ x, ArrowChain x t) = ⟨H.obj 0, toChain m H hH g hg⟩) :
+    (⟨n, G⟩ : Σ n, ComposableArrows C n) = ⟨m, H⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad1fa5e598b6d04e">
+<h3><a href="#d-ad1fa5e598b6d04e">TopComb.AcyclicCat.exists_toChain_refines</a></h3>
+<p>Restriction to a face: if <code>H</code> arises from <code>G</code> along the strictly monotone map <code>φ</code>, the chain of <code>G</code> is refined by the chain of <code>H</code>, up to the part before <code>φ 0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_toChain_refines (ht : Limits.IsTerminal t) {n m : ℕ} {G : ComposableArrows C n}
+    {hG : ∀ i : Fin n, G.obj i.castSucc ≠ G.obj i.succ} {f : G.obj (Fin.last n) ⟶ t}
+    {hf : G.obj (Fin.last n) ≠ t} {φ : Fin (m + 1) → Fin (n + 1)} (hφ : StrictMono φ)
+    {hH : ∀ i : Fin m, (hφ.monotone.functor ⋙ G).obj i.castSucc ≠
+      (hφ.monotone.functor ⋙ G).obj i.succ}
+    {g : (hφ.monotone.functor ⋙ G).obj (Fin.last m) ⟶ t}
+    {hg : (hφ.monotone.functor ⋙ G).obj (Fin.last m) ≠ t} :
+    ∃ (a : ArrowChain (G.obj 0) (G.obj (φ 0))) (b : ArrowChain (G.obj (φ 0)) t),
+      toChain n G hG f hf = a ++ b ∧ a.comp = G.map (homOfLE (Fin.zero_le _)) ∧
+        b.Refines (toChain m (hφ.monotone.functor ⋙ G) hH g hg)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fea6c5d67606bc0a">
+<h3><a href="#d-fea6c5d67606bc0a">TopComb.AcyclicCat.innerFunctor</a></h3>
+<p>The objects of a simplex of the nerve of <code>C ∖ {s, t}</code>, as a functor to <code>C</code>.</p><pre class="source" tabindex="0"><code>def innerFunctor (x : (nerve (Deletion C {s, t})).N) : ComposableArrows C x.dim :=
+  (x.simplex : Fin (x.dim + 1) ⥤ Deletion C {s, t}) ⋙ ObjectProperty.ι _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-282431408f8a725a">
+<h3><a href="#d-282431408f8a725a">TopComb.AcyclicCat.innerFunctor_obj_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem innerFunctor_obj_ne (x : (nerve (Deletion C {s, t})).N) (i : Fin (x.dim + 1)) :
+    (innerFunctor x).obj i ≠ s ∧ (innerFunctor x).obj i ≠ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04885de023133692">
+<h3><a href="#d-04885de023133692">TopComb.AcyclicCat.innerFunctor_succ_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem innerFunctor_succ_ne (x : (nerve (Deletion C {s, t})).N) (i : Fin x.dim) :
+    (innerFunctor x).obj i.castSucc ≠ (innerFunctor x).obj i.succ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c36531c57357f351">
+<h3><a href="#d-c36531c57357f351">TopComb.AcyclicCat.nerveChain</a></h3>
+<p>The chain <code>s ⟶ x₀ ⟶ ⋯ ⟶ xₙ ⟶ t</code> of a nondegenerate simplex <code>x₀ ⟶ ⋯ ⟶ xₙ</code> of the nerve of <code>C ∖ {s, t}</code>.</p><pre class="source" tabindex="0"><code>def nerveChain (x : (nerve (Deletion C {s, t})).N) : ArrowChain s t :=
+  cons (hs.to _) (innerFunctor_obj_ne x 0).1.symm (toChain x.dim (innerFunctor x)
+    (innerFunctor_succ_ne x) (ht.from _) (innerFunctor_obj_ne x _).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e093dea7fd616389">
+<h3><a href="#d-e093dea7fd616389">TopComb.AcyclicCat.mem_objs_nerveChain</a></h3>
+<p>The objects of the chain of a simplex are the vertices of the simplex and <code>t</code>.</p><pre class="source" tabindex="0"><code>theorem mem_objs_nerveChain {x : (nerve (Deletion C {s, t})).N} {y : C} :
+    y ∈ (nerveChain hs ht x).objs ↔ (∃ i, (innerFunctor x).obj i = y) ∨ y = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e757f8ee5067ba5f">
+<h3><a href="#d-e757f8ee5067ba5f">TopComb.AcyclicCat.length_nerveChain</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_nerveChain (x : (nerve (Deletion C {s, t})).N) :
+    (nerveChain hs ht x).length = x.dim + 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e6a415de50df9b2">
+<h3><a href="#d-1e6a415de50df9b2">TopComb.AcyclicCat.mem_vert_iff_mem_objs</a></h3>
+<p>The vertices of a simplex, as objects of the chain.</p><pre class="source" tabindex="0"><code>theorem mem_vert_iff_mem_objs {x : (nerve (Deletion C {s, t})).N}
+    {c : (nerve (Deletion C {s, t})) _⦋0⦌} :
+    c ∈ (nFaceLabeling (nerve (Deletion C {s, t}))).vert x ↔
+      (c.obj 0).obj ∈ (nerveChain hs ht x).objs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9a147c97d78c352">
+<h3><a href="#d-d9a147c97d78c352">TopComb.AcyclicCat.nerveChain_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem nerveChain_injective : Function.Injective (nerveChain hs ht)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0215f9db237917f3">
+<h3><a href="#d-0215f9db237917f3">TopComb.AcyclicCat.exists_nerveChain_eq</a></h3>
+<p>A chain of at least two arrows from <code>s</code> to <code>t</code> is the chain of a simplex.</p><pre class="source" tabindex="0"><code>theorem exists_nerveChain_eq {c : ArrowChain s t} (hc : 2 ≤ c.length) :
+    ∃ x, nerveChain hs ht x = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-579490cdcc69544e">
+<h3><a href="#d-579490cdcc69544e">TopComb.AcyclicCat.refines_nerveChain_iff</a></h3>
+<p>Faces and coarsenings. A simplex <code>x</code> is a face of <code>y</code> if and only if the chain of <code>y</code> refines the chain of <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem refines_nerveChain_iff {x y : (nerve (Deletion C {s, t})).N} :
+    (nerveChain hs ht y).Refines (nerveChain hs ht x) ↔ x ≤ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/ArrowChainNerve.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AcyclicCat.Stack/">TopComb.AcyclicCat.Stack</a><a class="ref" href="../../modules/TopComb.Shelling.ArrowChain/">TopComb.Shelling.ArrowChain</a><a class="ref" href="../../modules/TopComb.Shelling.RankSelection/">TopComb.Shelling.RankSelection</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Shelling.Lexicographic/">TopComb.Shelling.Lexicographic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

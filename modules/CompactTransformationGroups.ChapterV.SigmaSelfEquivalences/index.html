@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterV.SigmaSelfEquivalences · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterV.SigmaSelfEquivalences of the formalization of Compact transformation groups. Example V.7.5: the self-equivalences of Σ_k^{2n-1}. Statements of G. E. Bredon, *Introduction to Compact Transformation …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.SigmaSelfEquivalences/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterV.SigmaSelfEquivalences">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterV.SigmaSelfEquivalences of the formalization of Compact transformation groups. Example V.7.5: the self-equivalences of Σ_k^{2n-1}. Statements of G. E. Bredon, *Introduction to Compact Transformation …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.SigmaSelfEquivalences/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterV.SigmaSelfEquivalences">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterV.SigmaSelfEquivalences of the formalization of Compact transformation groups. Example V.7.5: the self-equivalences of Σ_k^{2n-1}. Statements of G. E. Bredon, *Introduction to Compact Transformation …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SigmaSelfEquivalences</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Example V.7.5: the self-equivalences of <code>Σ_k^{2n-1}</code></h1>
+
+<p>Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Example V.7.5 (p. 266), <code>n ≥ 2</code>, <code>k ≠ 0</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterV.SigmaSelfEquivalences</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SigmaSelfEquivalences.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-838d3e1839013551">
+<h3><a href="#d-838d3e1839013551">CompactTransformationGroups.example_V_7_5_overDisk</a></h3>
+<p>Example V.7.5, the self-equivalences over <code>D²</code> (Bredon, *Introduction to Compact Transformation Groups*, Example V.7.5, p. 266). For <code>n ≥ 2</code> and <code>k ≠ 0</code> there is, up to homotopy, exactly one nontrivial self-equivalence of <code>Σ_k^{2n-1}</code> over <code>D²</code>. It is given by <code>(x, y) ↦ (-x, -y)</code> on both copies of <code>S^{n-1} × Dⁿ</code>, and it is the right translation <code>g · p ↦ g R(π) · p</code>, <code>R(π) = diag(-1, -1) ∈ O(2)</code>, on the orbits of the points <code>p</code> of the canonical cross section.</p><pre class="source" tabindex="0"><code>theorem example_V_7_5_overDisk {n : ℕ} (hn : 2 ≤ n) {k : ℤ} (hk : k ≠ 0) :
+    ∃ ν : C(SigmaSpace n k, SigmaSpace n k),
+      (sigmaSpaceOver hn k).IsSelfEquivalence ν ∧
+      (∀ p q : SigmaPiece n, q.fst = -p.fst → q.snd = -p.snd →
+        ν (SigmaSpace.inl p) = SigmaSpace.inl q ∧ ν (SigmaSpace.inr p) = SigmaSpace.inr q) ∧
+      (∀ (g : orthogonalGroup (Fin n) ℝ) (z : ℂ) (hz : z ∈ halfDisk),
+        ν (g • SigmaSpace.inl (sigmaCrossSection hn z hz.1)) =
+            (g * planeRotation hn Real.pi) • SigmaSpace.inl (sigmaCrossSection hn z hz.1) ∧
+          ν (g • SigmaSpace.inr (sigmaCrossSection hn z hz.1)) =
+            (g * planeRotation hn Real.pi) • SigmaSpace.inr (sigmaCrossSection hn z hz.1)) ∧
+      ¬ ContinuousMap.HomotopicWith (ContinuousMap.id _) ν
+        (sigmaSpaceOver hn k).IsSelfEquivalence ∧
+      (∀ f : C(SigmaSpace n k, SigmaSpace n k), (sigmaSpaceOver hn k).IsSelfEquivalence f →
+        ContinuousMap.HomotopicWith f (ContinuousMap.id _)
+            (sigmaSpaceOver hn k).IsSelfEquivalence ∨
+          ContinuousMap.HomotopicWith f ν (sigmaSpaceOver hn k).IsSelfEquivalence) ∧
+      Nat.card (sigmaSpaceOver hn k).SelfEquivalenceClasses = 2</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-838d3e1839013551/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SigmaSelfEquivalences.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSigmaSelfEquivalences.lean#L12">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0d30e3626b87f73">
+<h3><a href="#d-e0d30e3626b87f73">CompactTransformationGroups.example_V_7_5_reflection</a></h3>
+<p>Example V.7.5, self-equivalences and homeomorphisms of <code>D²</code> (Bredon, *Introduction to Compact Transformation Groups*, Example V.7.5, p. 266). For <code>n ≥ 2</code>: 1. a homeomorphism of <code>D²</code> restricts to a homeomorphism of <code>S¹</code> of degree <code>1</code> or <code>-1</code>, and if the degree is <code>1</code>, then it is isotopic to the identity; 2. a self-equivalence of <code>Σ_k^{2n-1}</code> that covers a homeomorphism of <code>D²</code> of degree <code>1</code> is isotopic, through self-equivalences, to a self-equivalence over the identity; 3. <code>ψ(x, y) = (x, θ_x(y))</code>, together with the interchange of the two copies of <code>S^{n-1} × Dⁿ</code>, is a self-equivalence <code>E</code> of <code>Σ_k^{2n-1}</code> that covers a reflection of <code>D²</code>, <code>z ↦ z̄</code>; 4. if <code>k ≠ 0</code>, every self-equivalence that covers a homeomorphism of <code>D²</code> of degree <code>-1</code> is isotopic, through self-equivalences, to <code>E</code> or to the composite of <code>E</code> with <code>ν : (x, y) ↦ (-x, -y)</code>.</p><pre class="source" tabindex="0"><code>theorem example_V_7_5_reflection {n : ℕ} (hn : 2 ≤ n) (k : ℤ) :
+    (∀ h : closedBall (0 : ℂ) 1 ≃ₜ closedBall (0 : ℂ) 1,
+      ((diskBoundary h : C(Circle, Circle)).circleDegree = 1 ∨
+        (diskBoundary h : C(Circle, Circle)).circleDegree = -1) ∧
+      ((diskBoundary h : C(Circle, Circle)).circleDegree = 1 →
+        ContinuousMap.HomotopicWith (h : C(closedBall (0 : ℂ) 1, closedBall (0 : ℂ) 1))
+          (ContinuousMap.id _) IsDiskHomeomorph)) ∧
+    (∀ θ : EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ) (SigmaSpace n k) (SigmaSpace n k),
+      (diskBoundary ((sigmaSpaceOver hn k).inducedHomeomorph θ) :
+        C(Circle, Circle)).circleDegree = 1 →
+      ∃ g : C(SigmaSpace n k, SigmaSpace n k), (sigmaSpaceOver hn k).IsSelfEquivalence g ∧
+        ContinuousMap.HomotopicWith ⟨θ, θ.continuous⟩ g
+          (IsEquivariantSelfHomeomorph (orthogonalGroup (Fin n) ℝ))) ∧
+    ∃ E : EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ) (SigmaSpace n k) (SigmaSpace n k),
+      (∀ p q : SigmaPiece n, q.fst = p.fst → q.snd = sigmaTheta p.fst p.snd →
+        E (SigmaSpace.inl p) = SigmaSpace.inr q ∧ E (SigmaSpace.inr p) = SigmaSpace.inl q) ∧
+      (∀ w, (((sigmaSpaceOver hn k).proj (E w) : closedBall (0 : ℂ) 1) : ℂ) =
+        starRingEnd ℂ ((sigmaSpaceOver hn k).proj w : closedBall (0 : ℂ) 1)) ∧
+      (k ≠ 0 → ∀ θ : EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ)
+          (SigmaSpace n k) (SigmaSpace n k),
+        (diskBoundary ((sigmaSpaceOver hn k).inducedHomeomorph θ) :
+          C(Circle, Circle)).circleDegree = -1 →
+        ContinuousMap.HomotopicWith ⟨θ, θ.continuous⟩ ⟨E, E.continuous⟩
+            (IsEquivariantSelfHomeomorph (orthogonalGroup (Fin n) ℝ)) ∨
+          ContinuousMap.HomotopicWith ⟨θ, θ.continuous⟩
+            ((⟨E, E.continuous⟩ : C(SigmaSpace n k, SigmaSpace n k)).comp (sigmaNeg hn k))
+            (IsEquivariantSelfHomeomorph (orthogonalGroup (Fin n) ℝ)))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-e0d30e3626b87f73/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SigmaSelfEquivalences.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSigmaSelfEquivalences.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a0c6aecd70830198">
+<h3><a href="#d-a0c6aecd70830198">CompactTransformationGroups.example_V_7_5_orientation</a></h3>
+<p>Example V.7.5, orientation (Bredon, *Introduction to Compact Transformation Groups*, Example V.7.5, p. 266). For <code>n ≥ 2</code> and <code>k ≠ 0</code>, <code>Σ_k^{2n-1}</code> is a connected orientable compact manifold of dimension <code>2n - 1</code>, so that a homeomorphism acts on its top cohomology group by at most one integer, and 1. every self-equivalence over <code>D²</code> preserves orientation, <code>(x, y) ↦ (-x, -y)</code> in particular; 2. the self-equivalence <code>E</code> over a reflection of <code>D²</code> given by <code>ψ</code> and the interchange of the two copies acts by <code>(-1)ⁿ</code>: it preserves orientation if and only if <code>n</code> is even; 3. a self-equivalence of <code>Σ_k^{2n-1}</code> that reverses orientation exists if and only if <code>n</code> is odd.</p><pre class="source" tabindex="0"><code>theorem example_V_7_5_orientation {n : ℕ} (hn : 2 ≤ n) {k : ℤ} (hk : k ≠ 0) :
+    (ConnectedSpace (SigmaSpace n k) ∧ CompactSpace (SigmaSpace n k) ∧ T2Space (SigmaSpace n k) ∧
+      SecondCountableTopology (SigmaSpace n k) ∧
+      Cech.IsLocallyEuclidean (2 * n - 1) (SigmaSpace n k) ∧
+      Cech.IsOrientable ℤ (2 * n - 1) (SigmaSpace n k) ∧
+      ∀ (σ : SigmaSpace n k ≃ₜ SigmaSpace n k) (a b : ℤ),
+        Cech.ActsBy (2 * n - 1) a σ → Cech.ActsBy (2 * n - 1) b σ → a = b) ∧
+    (∀ θ : EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ) (SigmaSpace n k) (SigmaSpace n k),
+      (sigmaSpaceOver hn k).IsSelfEquivalence ⟨θ, θ.continuous⟩ →
+        Cech.ActsBy (2 * n - 1) 1 θ.toHomeomorph) ∧
+    Cech.ActsBy (2 * n - 1) ((-1) ^ n) (sigmaReflection n k).toHomeomorph ∧
+    (Cech.ActsBy (2 * n - 1) 1 (sigmaReflection n k).toHomeomorph ↔ Even n) ∧
+    ((∃ θ : EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ) (SigmaSpace n k) (SigmaSpace n k),
+      Cech.ActsBy (2 * n - 1) (-1) θ.toHomeomorph) ↔ Odd n)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a0c6aecd70830198/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SigmaSelfEquivalences.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSigmaSelfEquivalences.lean#L22">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SigmaSelfEquivalenceOrientation/">TopComb.TransformationGroups.SigmaSelfEquivalenceOrientation</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

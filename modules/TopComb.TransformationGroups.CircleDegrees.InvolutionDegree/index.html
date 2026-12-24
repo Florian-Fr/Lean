@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.CircleDegrees.InvolutionDegree · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.CircleDegrees.InvolutionDegree of TopComb. Maps from the sphere of U ⊕ W to the sphere of W. Let U ≠ 0 and W be finite-dimensional real vector spaces with one-point compactifications S^{U ⊕ W} and S^W.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.CircleDegrees.InvolutionDegree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.CircleDegrees.InvolutionDegree">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.CircleDegrees.InvolutionDegree of TopComb. Maps from the sphere of U ⊕ W to the sphere of W. Let U ≠ 0 and W be finite-dimensional real vector spaces with one-point compactifications S^{U ⊕ W} and S^W.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.CircleDegrees.InvolutionDegree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.CircleDegrees.InvolutionDegree">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.CircleDegrees.InvolutionDegree of TopComb. Maps from the sphere of U ⊕ W to the sphere of W. Let U ≠ 0 and W be finite-dimensional real vector spaces with one-point compactifications S^{U ⊕ W} and S^W.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">InvolutionDegree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Maps from the sphere of <code>U ⊕ W</code> to the sphere of <code>W</code></h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>U ≠ 0</code> and <code>W</code> be finite-dimensional real vector spaces with one-point compactifications <code>S^{U ⊕ W}</code> and <code>S^W</code>. The inclusion <code>S^W ⊆ S^{U ⊕ W}</code> is not surjective, hence null-homotopic. So the restriction <code>S^W → S^W</code> of any map <code>S^{U ⊕ W} → S^W</code> has degree zero. If the group of order two acts on <code>U</code> by the antipodal map and trivially on <code>W</code>, then this restriction is the map of the fixed point sets (T. tom Dieck, *Transformation Groups*, II(5.12)).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.CircleDegrees.InvolutionDegree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/CircleDegrees/InvolutionDegree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-63ea739174b84d18">
+<h3><a href="#d-63ea739174b84d18">TopComb.onePointInr</a></h3>
+<p>The inclusion <code>S^W → S^{U ⊕ W}</code> of one-point compactifications, <code>w ↦ (0, w)</code>.</p><pre class="source" tabindex="0"><code>def onePointInr (U W : Type*) [AddCommGroup U] [TopologicalSpace U] [T2Space U]
+    [TopologicalSpace W] [T2Space W] : C(OnePoint W, OnePoint (U × W)) where
+  toFun := OnePoint.map fun w ↦ (0, w)
+  continuous_toFun := OnePoint.continuous_map (Continuous.prodMk_right 0) (by
+    rw [Filter.coclosedCompact_eq_cocompact, Filter.coclosedCompact_eq_cocompact]
+    exact (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
+        (Continuous.prodMk_right 0) (Prod.mk_right_injective 0) (by
+          intro s hs
+          rw [show (fun w : W ↦ ((0 : U), w)) &#39;&#39; s = {0} ×ˢ s by
+            ext ⟨u, w⟩
+            simp [eq_comm, and_comm]]
+          exact isClosed_singleton.prod hs)).tendsto_cocompact)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/CircleDegrees/InvolutionDegree.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleDegrees.lean#L495">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5904730749080e7c">
+<h3><a href="#d-5904730749080e7c">TopComb.nullhomotopic_onePointInr</a></h3>
+<p>For <code>U ≠ 0</code> the inclusion <code>S^W → S^{U ⊕ W}</code> is null-homotopic.</p><pre class="source" tabindex="0"><code>theorem nullhomotopic_onePointInr [Nontrivial U] : (onePointInr U W).Nullhomotopic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/CircleDegrees/InvolutionDegree.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleDegrees.lean#L503">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b1e3b7ab1094a014">
+<h3><a href="#d-b1e3b7ab1094a014">TopComb.sphereDegree_comp_onePointInr_eq_zero</a></h3>
+<p>Maps <code>S^{U ⊕ W} → S^W</code>. For <code>U ≠ 0</code> the restriction <code>S^W → S^W</code> of a map <code>f : S^{U ⊕ W} → S^W</code> has degree zero. The degree is taken after an identification <code>h</code> of <code>S^W</code> with the unit sphere of a Euclidean space.</p><pre class="source" tabindex="0"><code>theorem sphereDegree_comp_onePointInr_eq_zero [Nontrivial U] {X : Type} [NormedAddCommGroup X]
+    [InnerProductSpace ℝ X] [FiniteDimensional ℝ X] [Nontrivial X]
+    (h : OnePoint W ≃ₜ sphere (0 : X) 1) (f : C(OnePoint (U × W), OnePoint W)) :
+    (((h : C(OnePoint W, sphere (0 : X) 1)).comp (f.comp (onePointInr U W))).comp
+      (h.symm : C(sphere (0 : X) 1, OnePoint W))).sphereDegree = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/CircleDegrees/InvolutionDegree.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleDegrees.lean#L511">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Sphere.Degree/">PaperLib.AlgebraicTopology.Sphere.Degree</a><span class="ref muted">Mathlib.Topology.Compactification.OnePoint.Sphere</span><span class="ref muted">Mathlib.Topology.Compactification.OnePoint.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterII.Section5Circle/">TomDieck.ChapterII.Section5Circle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

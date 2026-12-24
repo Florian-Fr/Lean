@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Manifold.TopologicalSurface.Word · TopComb</title>
+<meta name="description" content="Lean module TopComb.Manifold.TopologicalSurface.Word of TopComb. Polygons with some of their sides glued in pairs. A TopComb.Surface.Word describes a closed disc whose boundary circle is divided into N sides, some of which are glued in pairs; the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Manifold.TopologicalSurface.Word/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Manifold.TopologicalSurface.Word">
+<meta property="og:description" content="Lean module TopComb.Manifold.TopologicalSurface.Word of TopComb. Polygons with some of their sides glued in pairs. A TopComb.Surface.Word describes a closed disc whose boundary circle is divided into N sides, some of which are glued in pairs; the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Manifold.TopologicalSurface.Word/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Manifold.TopologicalSurface.Word">
+<meta name="twitter:description" content="Lean module TopComb.Manifold.TopologicalSurface.Word of TopComb. Polygons with some of their sides glued in pairs. A TopComb.Surface.Word describes a closed disc whose boundary circle is divided into N sides, some of which are glued in pairs; the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Word</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Polygons with some of their sides glued in pairs</h1>
+<div class="chips"><a href="../../topics/manifold-topology/" class="method">Manifolds and Morse theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A <code>TopComb.Surface.Word</code> describes a closed disc whose boundary circle is divided into <code>N</code> sides, some of which are glued in pairs; the other sides are free. If all double covers of the quotient <code>TopComb.Surface.Word.Space</code> are trivial, then paired sides are glued with opposite directions, two pairs of sides are not linked on the circle (<code>TopComb.Surface.Word.unlinked</code>), and a pair of sides does not separate two free sides (<code>TopComb.Surface.Word.not_separates</code>). So two consecutive sides are…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Manifold.TopologicalSurface.Word</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c10994e795ea685b">
+<h3><a href="#d-c10994e795ea685b">TopComb.Surface.Word</a></h3>
+<p>A disc with <code>N</code> sides on its boundary circle, with a pairing of some of the sides. The sides are numbered by <code>k &lt; N</code>; the side <code>k</code> is free if <code>pair k = k</code>, and otherwise it is glued to the side <code>pair k</code>, with reversed direction if <code>inv k</code>.</p><pre class="source" tabindex="0"><code>structure Word where
+   
+  N : ℕ
+  pos : 0 &lt; N
+   
+  pair : ℕ → ℕ
+   
+  inv : ℕ → Bool
+  pair_lt : ∀ k &lt; N, pair k &lt; N
+  pair_pair : ∀ k &lt; N, pair (pair k) = k
+  inv_pair : ∀ k &lt; N, inv (pair k) = inv k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a87061ab8a3257eb">
+<h3><a href="#d-a87061ab8a3257eb">TopComb.Surface.Word.Rel</a></h3>
+<p>The gluing of the paired sides.</p><pre class="source" tabindex="0"><code>def Rel (a b : Disk) : Prop :=
+  ∃ k &lt; W.N, W.pair k ≠ k ∧ ∃ τ ∈ Icc (0 : ℝ) 1, a = edgeDisk W.N k τ ∧
+    b = edgeDisk W.N (W.pair k) (flipParam (W.inv k) τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6181e8bdee545b9b">
+<h3><a href="#d-6181e8bdee545b9b">TopComb.Surface.Word.Space</a></h3>
+<p>The disc with its paired sides glued.</p><pre class="source" tabindex="0"><code>def Space : Type := Quot W.Rel</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17f2545949b81f7a">
+<h3><a href="#d-17f2545949b81f7a">TopComb.Surface.Word.Rel.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem Rel.symm {a b : Disk} (h : W.Rel a b) : W.Rel b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dab21878c5204829">
+<h3><a href="#d-dab21878c5204829">TopComb.Surface.Word.edgeDisk_eq_cases</a></h3>
+<p>Two descriptions of a point of the boundary circle agree up to the choice of the side at a corner.</p><pre class="source" tabindex="0"><code>theorem edgeDisk_eq_cases {m k k&#39; : ℕ} (hk : k &lt; m) (hk&#39; : k&#39; &lt; m) {σ τ : ℝ}
+    (hσ : σ ∈ Icc (0 : ℝ) 1) (hτ : τ ∈ Icc (0 : ℝ) 1) (h : edgeDisk m k σ = edgeDisk m k&#39; τ) :
+    k = k&#39; ∧ σ = τ ∨ σ = 0 ∧ τ = 1 ∨ σ = 1 ∧ τ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e790173ab466696">
+<h3><a href="#d-7e790173ab466696">TopComb.Surface.Word.finite_class</a></h3>
+<p>The classes of the gluing are finite.</p><pre class="source" tabindex="0"><code>theorem finite_class (a : Disk) : {b | Relation.EqvGen W.Rel a b}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11b30ed8f6555290">
+<h3><a href="#d-11b30ed8f6555290">TopComb.Surface.Word.sideVal</a></h3>
+<p>The value on the open side <code>k</code> of the function on the disc made from the function <code>v</code> on the corners.</p><pre class="source" tabindex="0"><code>def sideVal (W : Word) (v : ℕ → ZMod 2) (k : ℕ) : ZMod 2 :=
+  if k &lt; W.pair k then v k else if W.inv k then v (k + 1) else v k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40ad1ef1f5913621">
+<h3><a href="#d-40ad1ef1f5913621">TopComb.Surface.Word.exists_cornerFun</a></h3>
+<p>A function on the disc with the values <code>v</code> at the corners.</p><pre class="source" tabindex="0"><code>theorem exists_cornerFun (W : Word) (v : ℕ → ZMod 2) (hv : v W.N = v 0) : ∃ w : Disk → ZMod 2,
+    ∀ k &lt; W.N, w (edgeDisk W.N k 0) = v k ∧ w (edgeDisk W.N k 1) = v (k + 1) ∧
+      ∀ τ ∈ Ioo (0 : ℝ) 1, w (edgeDisk W.N k τ) = W.sideVal v k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a8f3cbe9f9a261d">
+<h3><a href="#d-0a8f3cbe9f9a261d">TopComb.Surface.Word.dist_edgeDisk</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_edgeDisk (m k k&#39; : ℕ) (b : Bool) (σ τ : ℝ) :
+    dist (edgeDisk m k (flipParam b σ)) (edgeDisk m k (flipParam b τ)) =
+      dist (edgeDisk m k&#39; σ) (edgeDisk m k&#39; τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc6036de520823da">
+<h3><a href="#d-fc6036de520823da">TopComb.Surface.Word.corner_eq</a></h3>
+<p>Functions on the corners of a polygon without double covers. Let <code>v</code> be a function on the corners with values in <code>ℤ₂</code> such that <code>v c + v c'</code> is the same for both pairs of glued end points <code>c</code>, <code>c'</code> of any two paired sides. If the space of the word has only trivial double covers, then <code>v</code> has the same value at glued end points.</p><pre class="source" tabindex="0"><code>theorem corner_eq (hT : Cech.TrivialDoubleCoversOn (univ : Set W.Space)) (v : ℕ → ZMod 2)
+    (hv : v W.N = v 0)
+    (hc : ∀ k &lt; W.N, W.pair k ≠ k →
+      if W.inv k then v k + v (W.pair k + 1) = v (k + 1) + v (W.pair k)
+      else v k + v (W.pair k) = v (k + 1) + v (W.pair k + 1)) {k : ℕ} (hk : k &lt; W.N)
+    (hne : W.pair k ≠ k) : v k = if W.inv k then v (W.pair k + 1) else v (W.pair k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TopologicalSurfaces.lean#L209">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9cd05601517f544">
+<h3><a href="#d-d9cd05601517f544">TopComb.Surface.Word.unlinked</a></h3>
+<p>Paired sides are glued with opposite directions, and pairs of sides are not linked.</p><pre class="source" tabindex="0"><code>theorem unlinked {a m : ℕ} (ham : a &lt; m) (hm : m &lt; W.N) (h : W.pair a = m) :
+    W.inv a = true ∧ ∀ k ∈ Ioo a m, W.pair k ∈ Ioo a m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce65ba6618c17fdf">
+<h3><a href="#d-ce65ba6618c17fdf">TopComb.Surface.Word.not_separates</a></h3>
+<p>A pair of sides does not separate two free sides.</p><pre class="source" tabindex="0"><code>theorem not_separates {a m f f&#39; : ℕ} (h : W.pair a = m) (h1 : a &lt; f) (h2 : f &lt; m) (h3 : m &lt; f&#39;)
+    (h4 : f&#39; &lt; W.N) (hf : W.pair f = f) (hf&#39; : W.pair f&#39; = f&#39;) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L364">Source · L364 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61166ba57e5a510e">
+<h3><a href="#d-61166ba57e5a510e">TopComb.Surface.Word.exists_free_or_adjacent</a></h3>
+<p>An interval of sides that is closed under the pairing contains a free side or two consecutive sides glued to each other.</p><pre class="source" tabindex="0"><code>theorem exists_free_or_adjacent (n : ℕ) : ∀ a b : ℕ, b - a = n → a &lt; b → b ≤ W.N →
+    (∀ k, a ≤ k → k &lt; b → a ≤ W.pair k ∧ W.pair k &lt; b) →
+      (∃ f, a ≤ f ∧ f &lt; b ∧ W.pair f = f) ∨ ∃ k, a ≤ k ∧ k + 1 &lt; b ∧ W.pair k = k + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b803c4691d0e7f5">
+<h3><a href="#d-8b803c4691d0e7f5">TopComb.Surface.Word.exists_consecutive</a></h3>
+<p>If the side <code>0</code> is glued to another side, then there are two consecutive sides that are glued to each other.</p><pre class="source" tabindex="0"><code>theorem exists_consecutive (h : W.pair 0 ≠ 0) :
+    (∃ k, k + 1 &lt; W.N ∧ W.pair k = k + 1) ∨ W.pair 0 + 1 = W.N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Manifold/TopologicalSurface/Word.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Manifold.TopologicalSurface.QuotientSheets/">TopComb.Manifold.TopologicalSurface.QuotientSheets</a><a class="ref" href="../../modules/TopComb.Manifold.Surface.A3Disks/">TopComb.Manifold.Surface.A3Disks</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Manifold.TopologicalSurface.WordMoves/">TopComb.Manifold.TopologicalSurface.WordMoves</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

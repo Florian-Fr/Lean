@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Hom.Composition · TopComb</title>
+<meta name="description" content="Lean module TopComb.Hom.Composition of TopComb. Composition of Hom complexes. For relations r on V, s on W and t on U, the composition of homomorphisms extends to the complexes.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Hom.Composition/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Hom.Composition">
+<meta property="og:description" content="Lean module TopComb.Hom.Composition of TopComb. Composition of Hom complexes. For relations r on V, s on W and t on U, the composition of homomorphisms extends to the complexes.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Hom.Composition/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Hom.Composition">
+<meta name="twitter:description" content="Lean module TopComb.Hom.Composition of TopComb. Composition of Hom complexes. For relations r on V, s on W and t on U, the composition of homomorphisms extends to the complexes.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Composition</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Composition of Hom complexes</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For relations <code>r</code> on <code>V</code>, <code>s</code> on <code>W</code> and <code>t</code> on <code>U</code>, the composition of homomorphisms extends to the complexes:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Hom.Composition</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-139f256326675fc3">
+<h3><a href="#d-139f256326675fc3">TopComb.HomCell.comp</a></h3>
+<p>Composition of cells: the set at <code>v</code> is the union of the sets <code>β w</code> for <code>w ∈ α v</code>.</p><pre class="source" tabindex="0"><code>def comp [DecidableEq U] : HomCell r s × HomCell s t →o HomCell r t where
+  toFun p := ⟨fun v =&gt; ⟨(p.1.1 v).1.biUnion fun w =&gt; (p.2.1 w).1,
+      (p.1.1 v).2.biUnion fun w _ =&gt; (p.2.1 w).2⟩, fun a b hab u hu w hw =&gt; by
+    obtain ⟨u&#39;, hu&#39;, hu⟩ := mem_biUnion.1 hu
+    obtain ⟨w&#39;, hw&#39;, hw⟩ := mem_biUnion.1 hw
+    exact p.2.2 u&#39; w&#39; (p.1.2 a b hab u&#39; hu&#39; w&#39; hw&#39;) u hu w hw⟩
+  monotone&#39; _ _ h v := biUnion_subset_biUnion_of_subset_left _ (h.1 v) |&gt;.trans
+    (biUnion_mono fun w _ =&gt; h.2 w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2a2ec95c0cfe9d87">
+<h3><a href="#d-2a2ec95c0cfe9d87">TopComb.HomCell.comp_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_apply [DecidableEq U] (α : HomCell r s) (β : HomCell s t) (v : V) :
+    ((comp (α, β)).1 v).1 = (α.1 v).1.biUnion fun w =&gt; (β.1 w).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d2c4dfa7b242ed3">
+<h3><a href="#d-1d2c4dfa7b242ed3">TopComb.HomCell.mem_comp</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_comp [DecidableEq U] {α : HomCell r s} {β : HomCell s t} {v : V} {u : U} :
+    u ∈ ((comp (α, β)).1 v).1 ↔ ∃ w ∈ (α.1 v).1, u ∈ (β.1 w).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb453f16861e1691">
+<h3><a href="#d-eb453f16861e1691">TopComb.HomCell.comp_comp</a></h3>
+<p>Composition of cells is associative.</p><pre class="source" tabindex="0"><code>theorem comp_comp [DecidableEq U] [DecidableEq X] (α : HomCell r s) (β : HomCell s t)
+    (γ : HomCell t q) : comp (comp (α, β), γ) = comp (α, comp (β, γ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1151">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1180c20e73484fc8">
+<h3><a href="#d-1180c20e73484fc8">TopComb.HomCell.comp_ofHom</a></h3>
+<p>Composition with a homomorphism on the right is the map of cells induced by it.</p><pre class="source" tabindex="0"><code>@[simp] theorem comp_ofHom [DecidableEq U] (α : HomCell r s) (g : s →r t) :
+    comp (α, ofHom g) = map g α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8314fbf16b265d99">
+<h3><a href="#d-8314fbf16b265d99">TopComb.HomCell.ofHom_comp</a></h3>
+<p>Composition with a homomorphism on the left is the map of cells induced by it.</p><pre class="source" tabindex="0"><code>@[simp] theorem ofHom_comp [DecidableEq U] (f : r →r s) (β : HomCell s t) :
+    comp (ofHom f, β) = comap f β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1167">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c35e194018db856d">
+<h3><a href="#d-c35e194018db856d">TopComb.HomComplex.HomSp.sum_mul_ne_zero_iff</a></h3>
+<p>An entry of the composite of two points is nonzero if and only if one of the products is.</p><pre class="source" tabindex="0"><code>theorem sum_mul_ne_zero_iff {x : HomSp r s} {y : HomSp s t} {v : V} {u : U} :
+    ∑ w, x.pt v w * y.pt w u ≠ 0 ↔ ∃ w, x.pt v w ≠ 0 ∧ y.pt w u ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1175">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-04788da925f35591">
+<h3><a href="#d-04788da925f35591">TopComb.HomComplex.HomSp.comp</a></h3>
+<p>Composition <code>Hom(r, s) × Hom(s, t) → Hom(r, t)</code> of points: <code>(x · y)_v (u) = ∑_w x_v (w) y_w (u)</code>.</p><pre class="source" tabindex="0"><code>def comp : C(HomSp r s × HomSp s t, HomSp r t) where
+  toFun p := mk (fun v u =&gt; ∑ w, p.1.pt v w * p.2.pt w u)
+    ⟨fun v u =&gt; sum_nonneg fun w _ =&gt; mul_nonneg (p.1.pt_nonneg v w) (p.2.pt_nonneg w u),
+      fun v =&gt; by
+        rw [sum_comm]
+        simp only [← mul_sum, sum_pt, mul_one],
+      fun a b hab u u&#39; hu hu&#39; =&gt; by
+        obtain ⟨w, hw, hu⟩ := sum_mul_ne_zero_iff.1 hu
+        obtain ⟨w&#39;, hw&#39;, hu&#39;⟩ := sum_mul_ne_zero_iff.1 hu&#39;
+        exact p.2.rel (p.1.rel hab hw hw&#39;) hu hu&#39;⟩
+  continuous_toFun := continuous_of_continuous_pt &lt;| continuous_pi fun v =&gt; continuous_pi fun u =&gt;
+    continuous_finsetSum _ fun w _ =&gt;
+      ((continuous_apply w).comp ((continuous_pt_apply v).comp continuous_fst)).mul
+        ((continuous_apply u).comp ((continuous_pt_apply w).comp continuous_snd))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-07a6a257df5a5497">
+<h3><a href="#d-07a6a257df5a5497">TopComb.HomComplex.HomSp.pt_comp</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem pt_comp (x : HomSp r s) (y : HomSp s t) (v : V) (u : U) :
+    (comp (x, y)).pt v u = ∑ w, x.pt v w * y.pt w u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1191">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7cbb4e6fbe7ee509">
+<h3><a href="#d-7cbb4e6fbe7ee509">TopComb.HomComplex.HomSp.cell_comp</a></h3>
+<p>The cell of a composite is the composite of the cells.</p><pre class="source" tabindex="0"><code>theorem cell_comp [DecidableEq U] (x : HomSp r s) (y : HomSp s t) :
+    (comp (x, y)).cell = HomCell.comp (x.cell, y.cell)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1199">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f83266525817266c">
+<h3><a href="#d-f83266525817266c">TopComb.HomComplex.HomSp.comp_comp</a></h3>
+<p>Composition of points is associative.</p><pre class="source" tabindex="0"><code>theorem comp_comp (x : HomSp r s) (y : HomSp s t) (z : HomSp t q) :
+    comp (comp (x, y), z) = comp (x, comp (y, z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-23524f0fe8cb73ee">
+<h3><a href="#d-23524f0fe8cb73ee">TopComb.HomComplex.HomSp.compRealization</a></h3>
+<p>The map <code>Hom(r, s) × Hom(s, t) → Hom(r, t)</code> that corresponds to the simplicial map of order complexes induced by the composition of cells.</p><pre class="source" tabindex="0"><code>def compRealization : C(HomSp r s × HomSp s t, HomSp r t) :=
+  ((ofRealization r t).comp
+      (orderComplexMap (HomCell.comp (r := r) (s := s) (t := t))).realizationMap).comp
+    (((Nerve.orderComplexProdHomeomorph (HomCell r s) (HomCell s t)).trans
+      ((realizationHomeomorph r s).prodCongr (realizationHomeomorph s t))).symm : C(_, _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ee647b6113ad8ccf">
+<h3><a href="#d-ee647b6113ad8ccf">TopComb.HomComplex.HomSp.compRealization_apply</a></h3>
+<p>The defining property of <code>compRealization</code> in terms of points of the order complex of the product.</p><pre class="source" tabindex="0"><code>theorem compRealization_apply (z : (orderComplex (HomCell r s × HomCell s t)).Realization) :
+    compRealization r s t
+        (ofRealization r s ((orderComplexMap
+            (OrderHom.fst (α := HomCell r s) (β := HomCell s t))).realizationMap z),
+          ofRealization s t ((orderComplexMap
+            (OrderHom.snd (α := HomCell r s) (β := HomCell s t))).realizationMap z)) =
+      ofRealization r t ((orderComplexMap HomCell.comp).realizationMap z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a8b75bdf5c6682d">
+<h3><a href="#d-6a8b75bdf5c6682d">TopComb.HomComplex.HomSp.cell_ofRealization_orderComplexMap</a></h3>
+<p>The cell of the image of a point <code>z</code> under the simplicial map induced by a monotone map <code>f</code> to the poset of cells is the image of the largest element of the support of <code>z</code>.</p><pre class="source" tabindex="0"><code>theorem cell_ofRealization_orderComplexMap {P : Type*} [PartialOrder P] (f : P →o HomCell r t)
+    (z : (orderComplex P).Realization) {p : P} (hp : IsGreatest (z.1.support : Set P) p) :
+    (ofRealization r t ((orderComplexMap f).realizationMap z)).cell = f p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd584f5516189a58">
+<h3><a href="#d-dd584f5516189a58">TopComb.HomComplex.HomSp.compRealization_homotopic_comp</a></h3>
+<p>The two descriptions of the composition are homotopic: the map given by the simplicial map of the order complexes, and the map <code>(x · y)_v (u) = ∑_w x_v (w) y_w (u)</code>.</p><pre class="source" tabindex="0"><code>theorem compRealization_homotopic_comp : (compRealization r s t).Homotopic comp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Composition.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomSpaces.lean#L1231">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Hom.Action/">TopComb.Hom.Action</a><a class="ref" href="../../modules/TopComb.Nerve.OrderComplexProduct/">TopComb.Nerve.OrderComplexProduct</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter18.Section4/">CombinatorialAlgebraicTopology.Chapter18.Section4</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

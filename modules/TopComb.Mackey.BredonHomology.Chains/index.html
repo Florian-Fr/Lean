@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.BredonHomology.Chains · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.BredonHomology.Chains of TopComb. Bredon homology and cohomology with coefficients in a Mackey functor. For a finite group G, a Mackey functor M on finite G-sets and a pair (X, A) of G-spaces, the chain complex …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.BredonHomology.Chains/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.BredonHomology.Chains">
+<meta property="og:description" content="Lean module TopComb.Mackey.BredonHomology.Chains of TopComb. Bredon homology and cohomology with coefficients in a Mackey functor. For a finite group G, a Mackey functor M on finite G-sets and a pair (X, A) of G-spaces, the chain complex …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.BredonHomology.Chains/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.BredonHomology.Chains">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.BredonHomology.Chains of TopComb. Bredon homology and cohomology with coefficients in a Mackey functor. For a finite group G, a Mackey functor M on finite G-sets and a pair (X, A) of G-spaces, the chain complex …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chains</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Bredon homology and cohomology with coefficients in a Mackey functor</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a finite group <code>G</code>, a Mackey functor <code>M</code> on finite <code>G</code>-sets and a pair <code>(X, A)</code> of <code>G</code>-spaces, the chain complex <code>C_*(Hom_G(?, X), Hom_G(?, A)) ⊗ M_*(?)</code> and the cochain complex <code>Hom(C_*(Hom_G(?, X), Hom_G(?, A)), M^*(?))</code> of T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II (9.4) and (9.5), where <code>C_*</code> are relative singular chains and the tensor product and the group of homomorphisms are taken over the category of finite <code>G</code>-sets.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.BredonHomology.Chains</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5b05bed1986a2546">
+<h3><a href="#d-5b05bed1986a2546">TopComb.complexOfFunctor</a></h3>
+<p>A functor with values in complexes, as a complex of functors.</p><pre class="source" tabindex="0"><code>def complexOfFunctor {J V ι : Type*} [Category* J] [Category* V] [HasZeroMorphisms V]
+    (c : ComplexShape ι) :
+    (J ⥤ HomologicalComplex V c) ⥤ HomologicalComplex (J ⥤ V) c where
+  obj F :=
+    { X := fun i =&gt; F ⋙ HomologicalComplex.eval V c i
+      d := fun i j =&gt;
+        { app := fun x =&gt; (F.obj x).d i j
+          naturality := fun _ _ f =&gt; (F.map f).comm i j }
+      shape := fun i j h =&gt; NatTrans.ext (funext fun x =&gt; (F.obj x).shape i j h)
+      d_comp_d&#39; := fun i j k _ _ =&gt; NatTrans.ext (funext fun x =&gt; (F.obj x).d_comp_d i j k) }
+  map φ :=
+    { f := fun i =&gt; Functor.whiskerRight φ _
+      comm&#39; := fun i j _ =&gt; NatTrans.ext (funext fun x =&gt; (φ.app x).comm i j) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ab209fa988f2c3e">
+<h3><a href="#d-6ab209fa988f2c3e">TopComb.bredonSystem</a></h3>
+<p>The chain complex of contravariant functors <code>S ↦ C_*(Hom_G(S, X), Hom_G(S, A))</code> on finite <code>G</code>-sets, for a pair <code>(X, A)</code> of <code>G</code>-spaces: relative singular chains of the fixed point pairs.</p><pre class="source" tabindex="0"><code>def bredonSystem :
+    GSpacePair G ⥤ ChainComplex ((Action FintypeCat.{u} G)ᵒᵖ ⥤ ModuleCat.{u} ℤ) ℕ :=
+  GSpacePair.fixedPair ⋙ (Functor.whiskeringRight _ _ _).obj
+    (TopPair.toSSetPair ⋙ (SSetPair.chainComplexFunctor (ModuleCat.{u} ℤ)).obj
+      TopPair.intCoeff.{u}) ⋙ complexOfFunctor _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L119">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5913110ec5ec3eb2">
+<h3><a href="#d-5913110ec5ec3eb2">TopComb.bredonSystem_eval</a></h3>
+<p>The value of <code>bredonSystem</code> at <code>S</code> is the relative singular chain complex of the pair <code>(Hom_G(S, X), Hom_G(S, A))</code>.</p><pre class="source" tabindex="0"><code>theorem bredonSystem_eval (P : GSpacePair G) (S : (Action FintypeCat.{u} G)ᵒᵖ) :
+    (((evaluation _ _).obj S).mapHomologicalComplex _).obj ((bredonSystem G).obj P) =
+      (GSpacePair.fixedPairObj S.unop P).singularChainComplex TopPair.intCoeff.{u}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-952f8ed63f5126e5">
+<h3><a href="#d-952f8ed63f5126e5">TopComb.MackeyFunctor.bredonChains</a></h3>
+<p>The chain complex <code>C_*(Hom_G(?, X), Hom_G(?, A)) ⊗ M_*(?)</code> (tom Dieck, *Transformation Groups*, II (9.4)), as a functor of the pair <code>(X, A)</code> of <code>G</code>-spaces.</p><pre class="source" tabindex="0"><code>def bredonChains : GSpacePair G ⥤ ChainComplex (ModuleCat.{u + 1} ℤ) ℕ :=
+  bredonSystem G ⋙ (functorTensor M.covariantModule).mapHomologicalComplex _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L127">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-87678ee006de275a">
+<h3><a href="#d-87678ee006de275a">TopComb.MackeyFunctor.bredonCochains</a></h3>
+<p>The cochain complex <code>Hom(C_*(Hom_G(?, X), Hom_G(?, A)), M^*(?))</code> (tom Dieck, *Transformation Groups*, II (9.5)), as a contravariant functor of the pair <code>(X, A)</code>.</p><pre class="source" tabindex="0"><code>def bredonCochains : (GSpacePair G)ᵒᵖ ⥤ CochainComplex (ModuleCat.{u + 1} ℤ) ℕ :=
+  (bredonSystem G).op ⋙ TauCeti.ChainComplex.linearYonedaFunctor ℤ M.contravariantModule</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-32f0f430a8393d3b">
+<h3><a href="#d-32f0f430a8393d3b">TopComb.MackeyFunctor.bredonHomology</a></h3>
+<p>The Bredon homology <code>H_n(X, A; M)</code> with coefficients in a Mackey functor.</p><pre class="source" tabindex="0"><code>def bredonHomology (n : ℕ) : GSpacePair G ⥤ ModuleCat.{u + 1} ℤ :=
+  M.bredonChains ⋙ HomologicalComplex.homologyFunctor _ _ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e670340233fa1a6c">
+<h3><a href="#d-e670340233fa1a6c">TopComb.MackeyFunctor.bredonCohomology</a></h3>
+<p>The Bredon cohomology <code>H^n(X, A; M)</code> with coefficients in a Mackey functor.</p><pre class="source" tabindex="0"><code>def bredonCohomology (n : ℕ) : (GSpacePair G)ᵒᵖ ⥤ ModuleCat.{u + 1} ℤ :=
+  M.bredonCochains ⋙ HomologicalComplex.homologyFunctor _ _ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L151">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8f607187c55bba00">
+<h3><a href="#d-8f607187c55bba00">TopComb.GSpacePair.Simplex</a></h3>
+<p>The singular <code>n</code>-simplices of the space <code>X</code> of a pair, with the action of <code>G</code>.</p><pre class="source" tabindex="0"><code>abbrev Simplex (P : GSpacePair G) (n : ℕ) : Type u :=
+  C(StdSimplex ℝ (Fin (n + 1)), P.carrier)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c91aba80ac5aa4a6">
+<h3><a href="#d-c91aba80ac5aa4a6">TopComb.GSpacePair.simplexSub</a></h3>
+<p>The singular simplices of the subspace <code>A</code>.</p><pre class="source" tabindex="0"><code>def simplexSub (P : GSpacePair G) (n : ℕ) : Set (P.Simplex n) :=
+  {σ | ∀ z, σ z ∈ P.sub}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e09f719b1d31c54">
+<h3><a href="#d-2e09f719b1d31c54">TopComb.GSpacePair.smul_mem_simplexSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_mem_simplexSub {P : GSpacePair G} {n : ℕ} (g : G) {σ : P.Simplex n}
+    (h : σ ∈ P.simplexSub n) : g • σ ∈ P.simplexSub n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c181e2ba0af3ab9e">
+<h3><a href="#d-c181e2ba0af3ab9e">TopComb.GSpacePair.face</a></h3>
+<p>The faces of a singular simplex, as <code>G</code>-maps.</p><pre class="source" tabindex="0"><code>def face (P : GSpacePair G) (n : ℕ) (i : Fin (n + 2)) : P.Simplex (n + 1) →[G] P.Simplex n where
+  toFun σ := σ.comp ⟨StdSimplex.map i.succAbove, by fun_prop⟩
+  map_smul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6940ea7383950c49">
+<h3><a href="#d-6940ea7383950c49">TopComb.GSpacePair.face_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem face_apply (P : GSpacePair G) (n : ℕ) (i : Fin (n + 2)) (σ : P.Simplex (n + 1)) (z) :
+    P.face n i σ z = σ (StdSimplex.map i.succAbove z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49055eb9d5349816">
+<h3><a href="#d-49055eb9d5349816">TopComb.GSpacePair.simplexMap</a></h3>
+<p>The map on singular simplices induced by a <code>G</code>-map.</p><pre class="source" tabindex="0"><code>def simplexMap {P Q : GSpacePair G} (h : P ⟶ Q) (n : ℕ) : P.Simplex n →[G] Q.Simplex n where
+  toFun σ := h.toMap.comp σ
+  map_smul&#39; g σ := ContinuousMap.ext fun z =&gt; h.map_smul g (σ z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-168efc6064acc3a7">
+<h3><a href="#d-168efc6064acc3a7">TopComb.GSpacePair.simplexMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexMap_apply {P Q : GSpacePair G} (h : P ⟶ Q) (n : ℕ) (σ : P.Simplex n) (z) :
+    simplexMap h n σ z = h.toMap (σ z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-761bad97ab7d1a87">
+<h3><a href="#d-761bad97ab7d1a87">TopComb.GSpacePair.simplexMap_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexMap_mem {P Q : GSpacePair G} (h : P ⟶ Q) (n : ℕ) {σ : P.Simplex n}
+    (hσ : σ ∈ P.simplexSub n) : simplexMap h n σ ∈ Q.simplexSub n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1be4ee419ae0f6e0">
+<h3><a href="#d-1be4ee419ae0f6e0">TopComb.GSpacePair.homSimplexEquiv</a></h3>
+<p><code>G</code>-maps from <code>S</code> to the simplices of <code>X</code> are the singular simplices of <code>Hom_G(S, X)</code>.</p><pre class="source" tabindex="0"><code>def homSimplexEquiv (S : Action FintypeCat.{u} G) (P : GSpacePair G) (n : ℕ) :
+    (S.V →[G] P.Simplex n) ≃ (fixedPairObj S P).Simplices n :=
+  Equiv.trans
+    { toFun := fun α =&gt; ⟨fun z =&gt; ⟨fun s =&gt; α s z, fun g s =&gt; by rw [map_smul]; rfl⟩,
+        continuous_hom_iff.2 fun s =&gt; (α s).continuous⟩
+      invFun := fun σ =&gt; ⟨fun s =&gt; ⟨fun z =&gt; σ z s, (continuous_eval_hom s).comp σ.continuous⟩,
+        fun g s =&gt; ContinuousMap.ext fun z =&gt; map_smul (σ z) g s⟩
+      left_inv := fun _ =&gt; rfl
+      right_inv := fun _ =&gt; rfl }
+    ((TopCat.of (S.V →[G] P.carrier)).toSSetObjEquiv (op ⦋n⦌)).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e16ce2514414de70">
+<h3><a href="#d-e16ce2514414de70">TopComb.GSpacePair.homSimplexEquiv_mem_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem homSimplexEquiv_mem_range {S : Action FintypeCat.{u} G} {P : GSpacePair G} {n : ℕ}
+    (α : S.V →[G] P.Simplex n) :
+    homSimplexEquiv S P n α ∈ Set.range
+      ((TopCat.toSSet.map (fixedPairObj S P).map).app (op ⦋n⦌)) ↔ ∀ s, α s ∈ P.simplexSub n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57b56444af8bd14c">
+<h3><a href="#d-57b56444af8bd14c">TopComb.bredonGen</a></h3>
+<p>The generator of <code>C_n(Hom_G(S, X), Hom_G(S, A))</code> given by a <code>G</code>-map from <code>S</code> to the singular <code>n</code>-simplices of <code>X</code>.</p><pre class="source" tabindex="0"><code>def bredonGen (S : Action FintypeCat.{u} G) (α : S.V →[G] P.Simplex n) :
+    (((bredonSystem G).obj P).X n).obj (op S) :=
+  (fixedPairObj S P).simplexClass n (homSimplexEquiv S P n α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b31822a04cff3480">
+<h3><a href="#d-b31822a04cff3480">TopComb.bredonGen_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem bredonGen_eq_zero {α : S.V →[G] P.Simplex n} (h : ∀ s, α s ∈ P.simplexSub n) :
+    bredonGen P n S α = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4a2fc453a1ffa81">
+<h3><a href="#d-e4a2fc453a1ffa81">TopComb.bredonGen_map</a></h3>
+<p>The generators are natural in the <code>G</code>-set.</p><pre class="source" tabindex="0"><code>theorem bredonGen_map (f : S ⟶ T) (α : T.V →[G] P.Simplex n) :
+    (((bredonSystem G).obj P).X n).map f.op (bredonGen P n T α) =
+      bredonGen P n S (α.comp (BurnsideCat.toHom f))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-894186c1f098b003">
+<h3><a href="#d-894186c1f098b003">TopComb.bredonGen_mapPair</a></h3>
+<p>The generators are natural in the pair.</p><pre class="source" tabindex="0"><code>theorem bredonGen_mapPair (h : P ⟶ Q) (α : S.V →[G] P.Simplex n) :
+    (((bredonSystem G).map h).f n).app (op S) (bredonGen P n S α) =
+      bredonGen Q n S ((simplexMap h n).comp α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d64c189afaa607d">
+<h3><a href="#d-2d64c189afaa607d">TopComb.bredonGen_d</a></h3>
+<p>The boundary of a generator.</p><pre class="source" tabindex="0"><code>theorem bredonGen_d (α : S.V →[G] P.Simplex (n + 1)) :
+    (((bredonSystem G).obj P).d (n + 1) n).app (op S) (bredonGen P (n + 1) S α) =
+      ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • bredonGen P n S ((P.face n i).comp α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L175">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c919743ede57348b">
+<h3><a href="#d-c919743ede57348b">TopComb.bredonLift</a></h3>
+<p>The universal property of the chain functors: the homomorphism <code>C_n(Hom_G(S, X), Hom_G(S, A)) → B</code> with prescribed values on the generators, for a function vanishing on the maps into the simplices of <code>A</code>.</p><pre class="source" tabindex="0"><code>def bredonLift {B : Type*} [AddCommGroup B] (φ : (S.V →[G] P.Simplex n) → B)
+    (hφ : ∀ α, (∀ s, α s ∈ P.simplexSub n) → φ α = 0) :
+    (((bredonSystem G).obj P).X n).obj (op S) →+ B :=
+  TopPair.simplexLift (fun σ =&gt; φ ((homSimplexEquiv S P n).symm σ)) fun σ hσ =&gt; hφ _
+    ((homSimplexEquiv_mem_range _).1 (by
+      have h := Equiv.apply_symm_apply (homSimplexEquiv S P n) σ
+      exact Set.mem_of_eq_of_mem h hσ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a64abfdb0f659a6">
+<h3><a href="#d-7a64abfdb0f659a6">TopComb.bredonLift_gen</a></h3>
+<pre class="source" tabindex="0"><code>theorem bredonLift_gen {B : Type*} [AddCommGroup B] (φ : (S.V →[G] P.Simplex n) → B)
+    (hφ : ∀ α, (∀ s, α s ∈ P.simplexSub n) → φ α = 0) (α : S.V →[G] P.Simplex n) :
+    bredonLift φ hφ (bredonGen P n S α) = φ α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7bb9dea851f9f26e">
+<h3><a href="#d-7bb9dea851f9f26e">TopComb.bredon_hom_ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem bredon_hom_ext {B : Type*} [AddCommGroup B]
+    {φ ψ : (((bredonSystem G).obj P).X n).obj (op S) →+ B}
+    (h : ∀ α, φ (bredonGen P n S α) = ψ (bredonGen P n S α)) : φ = ψ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Chains.lean#L219">Source · L219 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L167">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.Pairs/">TopComb.Mackey.BredonHomology.Pairs</a><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.SimplexGenerators/">TopComb.Mackey.BredonHomology.SimplexGenerators</a><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.OrbitRestriction/">TopComb.Mackey.BredonHomology.OrbitRestriction</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialSet.TopAdj</span><span class="ref muted">TauCeti.Algebra.Homology.LinearYoneda</span><span class="ref muted">Mathlib.Algebra.Homology.Functor</span><span class="ref muted">Mathlib.Topology.ContinuousMap.Algebra</span><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Abelian</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.ProductSimplices/">TopComb.Mackey.BredonHomology.ProductSimplices</a><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.Projective/">TopComb.Mackey.BredonHomology.Projective</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

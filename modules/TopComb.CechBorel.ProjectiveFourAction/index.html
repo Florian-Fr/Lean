@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CechBorel.ProjectiveFourAction · TopComb</title>
+<meta name="description" content="Lean module TopComb.CechBorel.ProjectiveFourAction of TopComb. The action of an involution on Ȟⁿ(X; ℤ₄) for a cohomology projective space X. Theorem VII.3.3 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CechBorel.ProjectiveFourAction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CechBorel.ProjectiveFourAction">
+<meta property="og:description" content="Lean module TopComb.CechBorel.ProjectiveFourAction of TopComb. The action of an involution on Ȟⁿ(X; ℤ₄) for a cohomology projective space X. Theorem VII.3.3 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CechBorel.ProjectiveFourAction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CechBorel.ProjectiveFourAction">
+<meta name="twitter:description" content="Lean module TopComb.CechBorel.ProjectiveFourAction of TopComb. The action of an involution on Ȟⁿ(X; ℤ₄) for a cohomology projective space X. Theorem VII.3.3 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProjectiveFourAction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The action of an involution on <code>Ȟⁿ(X; ℤ₄)</code> for a cohomology projective space <code>X</code></h1>
+<div class="chips"><a href="../../topics/smith-theory/" class="method">Smith theory and Čech cohomology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Theorem VII.3.3 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 384: let an involution act with a fixed point on the finitistic space <code>X ∼₂ Pʰ(n)</code>, <code>h ≥ 2</code>, <code>n ≥ 2</code>. Then <code>Ȟⁿ(X; ℤ₄) ≅ ℤ₄</code>, and the involution acts on this group by <code>-1</code> if the fixed set has type <code>Pʰ(1)</code> and trivially otherwise (<code>CechBorel.smulCohomologyMap_four</code>). The first case occurs only for <code>n = 2</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CechBorel.ProjectiveFourAction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CechBorel/ProjectiveFourAction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-53bbf68dd595fcb3">
+<h3><a href="#d-53bbf68dd595fcb3">TopComb.CechBorel.involutionSign</a></h3>
+<p>The homomorphisms <code>G → {1, -1}</code> of a group of order two with a given value on the element that is not the unit.</p><pre class="source" tabindex="0"><code>def involutionSign {G : Type} [Group G] (hG : Nat.card G = 2) (s : ℤˣ) : G →* ℤˣ := by
+  classical
+  exact
+  { toFun g := if g = 1 then 1 else s
+    map_one&#39; := ite_eq_left rfl
+    map_mul&#39; g g&#39; := by
+      by_cases h : g = 1
+      · rw [h, one_mul, ite_eq_left rfl, one_mul]
+      by_cases h&#39; : g&#39; = 1
+      · rw [h&#39;, mul_one, ite_eq_left rfl, mul_one]
+      obtain ⟨T, -, hT⟩ := (Nat.card_eq_two_iff&#39; (1 : G)).1 hG
+      have h1 : g * g&#39; = 1 := by
+        rw [hT g h, ← hT g&#39;⁻¹ (inv_ne_one.2 h&#39;), inv_mul_cancel]
+      rw [ite_eq_right h, ite_eq_right h&#39;, ite_eq_left h1]
+      exact (Int.units_mul_self s).symm }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CechBorel/ProjectiveFourAction.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1882">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d4972b6a6d6485e4">
+<h3><a href="#d-d4972b6a6d6485e4">TopComb.CechBorel.involutionSign_apply</a></h3>
+<p>The value of <code>involutionSign</code> on the element that is not the unit.</p><pre class="source" tabindex="0"><code>theorem involutionSign_apply {G : Type} [Group G] (hG : Nat.card G = 2) (s : ℤˣ) {g : G}
+    (hg : g ≠ 1) : involutionSign hG s g = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CechBorel/ProjectiveFourAction.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1887">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0204272c30642e42">
+<h3><a href="#d-0204272c30642e42">TopComb.CechBorel.eq_of_two_smul_ne_zero</a></h3>
+<p>In a group isomorphic to <code>ℤ₄</code> two additive maps that agree on an element <code>y</code> with <code>2 y ≠ 0</code> agree.</p><pre class="source" tabindex="0"><code>theorem eq_of_two_smul_ne_zero {E : Type*} [AddCommGroup E] [Module ℤ E] (e : E ≃+ ZMod 4) {y : E}
+    (hy : (2 : ℤ) • y ≠ 0) {f g : E →ₗ[ℤ] E} (h : f y = g y) : f = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CechBorel/ProjectiveFourAction.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1892">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-16fab3d571f30c78">
+<h3><a href="#d-16fab3d571f30c78">TopComb.CechBorel.smulCohomologyMap_four</a></h3>
+<p>The action of an involution on <code>Ȟⁿ(X; ℤ₄)</code> (Bredon, *Introduction to Compact Transformation Groups*, Theorem VII.3.3, p. 384): let the group <code>G</code> of order two act with a fixed point on the finitistic space <code>X ∼₂ Pʰ(n)</code>, <code>h ≥ 2</code>, <code>n ≥ 2</code>. Either <code>n = 2</code>, the fixed set has type <code>Pʰ(1)</code> and the generator of <code>G</code> acts on <code>Ȟⁿ(X; ℤ₄) ≅ ℤ₄</code> as <code>-1 ≠ 1</code>, or the fixed set does not have type <code>Pʰ(1)</code> and <code>G</code> acts trivially on <code>Ȟⁿ(X; ℤ₄)</code>.</p><pre class="source" tabindex="0"><code>theorem smulCohomologyMap_four (hG : Nat.card G = 2) (hX : Cech.Finitistic X) {h n : ℕ}
+    (hh : 2 ≤ h) (hn : 2 ≤ n) (hP : Cech.IsCohomologyProjectiveSpace (ZMod 2) X h n)
+    (hF : (MulAction.fixedPoints G X).Nonempty) :
+    (n = 2 ∧ Cech.IsCohomologyProjectiveSpace (ZMod 2) (MulAction.fixedPoints G X) h 1 ∧
+      ∀ g : G, g ≠ 1 →
+        (smulCohomologyMap (fourCoeff.{u}) n (A := (∅ : Set X)) smul_empty_subset g).hom =
+          -LinearMap.id ∧
+        smulCohomologyMap (fourCoeff.{u}) n (A := (∅ : Set X)) smul_empty_subset g ≠ 𝟙 _) ∨
+    (¬ Cech.IsCohomologyProjectiveSpace (ZMod 2) (MulAction.fixedPoints G X) h 1 ∧
+      ∀ g : G, smulCohomologyMap (fourCoeff.{u}) n (A := (∅ : Set X)) smul_empty_subset g =
+        𝟙 _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CechBorel/ProjectiveFourAction.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1897">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CechBorel.ProjectiveFirstSquare/">TopComb.CechBorel.ProjectiveFirstSquare</a><a class="ref" href="../../modules/TopComb.CechBorel.ProjectiveFourFibre/">TopComb.CechBorel.ProjectiveFourFibre</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CechBorel.LensSpaceActions.SphereProductInvolutions/">TopComb.CechBorel.LensSpaceActions.SphereProductInvolutions</a><a class="ref" href="../../modules/CompactTransformationGroups.ChapterVII.ProjectiveSpaces/">CompactTransformationGroups.ChapterVII.ProjectiveSpaces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

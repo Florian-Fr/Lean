@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.BundleExercises.ActingSubgroups · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.BundleExercises.ActingSubgroups of TopComb. Bundles under a change of the acting group. Let Γ be a compact Lie group, Λ a closed subgroup and G a Hausdorff topological group.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BundleExercises.ActingSubgroups/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.BundleExercises.ActingSubgroups">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.BundleExercises.ActingSubgroups of TopComb. Bundles under a change of the acting group. Let Γ be a compact Lie group, Λ a closed subgroup and G a Hausdorff topological group.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BundleExercises.ActingSubgroups/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.BundleExercises.ActingSubgroups">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.BundleExercises.ActingSubgroups of TopComb. Bundles under a change of the acting group. Let Γ be a compact Lie group, Λ a closed subgroup and G a Hausdorff topological group.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ActingSubgroups</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Bundles under a change of the acting group</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>Γ</code> be a compact Lie group, <code>Λ</code> a closed subgroup and <code>G</code> a Hausdorff topological group. As in (8.22), Exercises 5 and 6, of Chapter I of T. tom Dieck, *Transformation Groups* (de Gruyter, 1987):</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.BundleExercises.ActingSubgroups</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-612041c516029e7b">
+<h3><a href="#d-612041c516029e7b">TopComb.twistedProductStructureAction</a></h3>
+<p>An action of <code>G</code> on <code>E</code> which commutes with <code>Λ</code> gives the action <code>g [γ, x] = [γ, g x]</code> on <code>Γ ×_Λ E</code>.</p><pre class="source" tabindex="0"><code>abbrev twistedProductStructureAction (Λ : Subgroup Γ) {E : Type*} [MulAction G E] [MulAction Λ E]
+    (hc : ∀ (a : Λ) (g : G) (x : E), a • (g • x) = g • (a • x)) :
+    MulAction G (TwistedProduct Λ E) where
+  smul g := TwistedProduct.map (g • ·) fun a x =&gt; (hc a g x).symm
+  one_smul z := by
+    obtain ⟨γ, x, rfl⟩ := z.mk_surjective
+    exact (TwistedProduct.map_mk _ _ γ x).trans (congrArg _ (one_smul G x))
+  mul_smul g h z := by
+    obtain ⟨γ, x, rfl⟩ := z.mk_surjective
+    refine (TwistedProduct.map_mk _ _ γ x).trans (Eq.trans ?_ (congrArg
+      (TwistedProduct.map (g • ·) fun a x =&gt; (hc a g x).symm)
+        (TwistedProduct.map_mk (h • ·) (fun a x =&gt; (hc a h x).symm) γ x)).symm)
+    exact (congrArg (TwistedProduct.mk (H := Λ) γ) (mul_smul g h x)).trans
+      (TwistedProduct.map_mk _ _ γ _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L323">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59561418311062b0">
+<h3><a href="#d-59561418311062b0">TopComb.twistedProduct_structure_smul_mk</a></h3>
+<p>The formula <code>g [γ, x] = [γ, g x]</code>.</p><pre class="source" tabindex="0"><code>theorem twistedProduct_structure_smul_mk {E : Type*} [MulAction G E] [MulAction Λ E]
+    (hc : ∀ (a : Λ) (g : G) (x : E), a • (g • x) = g • (a • x)) (g : G) (γ : Γ) (x : E) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L331">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-52fd396f8c66ac1d">
+<h3><a href="#d-52fd396f8c66ac1d">TopComb.isNumerable_twistedProduct</a></h3>
+<p>Induction of bundles (tom Dieck, *Transformation Groups*, (8.22), Exercise 5). Let <code>Λ</code> be a closed subgroup of the compact Lie group <code>Γ</code>. If <code>E → B</code> is a numerable <code>(Λ, G)</code>-bundle, then <code>Γ ×_Λ E → Γ ×_Λ B</code> is a numerable <code>(Γ, G)</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem isNumerable_twistedProduct (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ)
+    (hΛ : IsClosed (Λ : Set Γ)) (h : IsTwistedBundle (1 : Λ →* MulAut G) p)
+    (hn : h.IsNumerable) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L339">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eba63d2780f7c3fe">
+<h3><a href="#d-eba63d2780f7c3fe">TopComb.IsTwistedBundle.restrictActing</a></h3>
+<p>The restriction of a <code>(Γ, α, G)</code>-bundle to a subgroup <code>Λ</code> of <code>Γ</code> is a <code>(Λ, α|Λ, G)</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem IsTwistedBundle.restrictActing (h : IsTwistedBundle α p) (Λ : Subgroup Γ) :
+    IsTwistedBundle (α.comp Λ.subtype) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L347">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54b0c23b2b080106">
+<h3><a href="#d-54b0c23b2b080106">TopComb.TwistedCocycle.isFamilyNumerable_restrictActing</a></h3>
+<p>The restriction to a closed subgroup <code>Λ</code> of the local object of a crossed map <code>t : Λ' → G</code>, <code>Λ' ≤ Γ</code>, is numerable.</p><pre class="source" tabindex="0"><code>theorem TwistedCocycle.isFamilyNumerable_restrictActing
+    (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ) (hΛ : IsClosed (Λ : Set Γ))
+    {Λ&#39; : Subgroup Γ} (hΛ&#39; : IsClosed (Λ&#39; : Set Γ))
+    (t : TwistedCocycle (1 : Γ →* MulAut G) Λ&#39;) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L355">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f15bb4e50524fde">
+<h3><a href="#d-2f15bb4e50524fde">TopComb.isFamilyNumerable_restrictActing</a></h3>
+<p>Restriction to a closed subgroup. A numerable <code>(Γ, G)</code>-space is numerable for the closed subgroup <code>Λ ≤ Γ</code>.</p><pre class="source" tabindex="0"><code>theorem isFamilyNumerable_restrictActing (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ)
+    (hΛ : IsClosed (Λ : Set Γ)) {X : Type*} [TopologicalSpace X]
+    [MulAction (G ⋊[(1 : Γ →* MulAut G)] Γ) X]
+    (hX : IsFamilyNumerable (graphFamily (1 : Γ →* MulAut G)) X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L246">Source · L246 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L363">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-63a91ae9ef6bfd0a">
+<h3><a href="#d-63a91ae9ef6bfd0a">TopComb.IsTwistedBundle.IsNumerable.restrictActing</a></h3>
+<p>The restriction of a numerable <code>(Γ, G)</code>-bundle to a closed subgroup <code>Λ</code> of <code>Γ</code> is a numerable <code>(Λ, G)</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem IsTwistedBundle.IsNumerable.restrictActing (hn : h.IsNumerable)
+    (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ) (hΛ : IsClosed (Λ : Set Γ)) :
+    (show IsTwistedBundle (1 : Λ →* MulAut G) p from h.restrictActing Λ).IsNumerable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L271">Source · L271 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L371">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-201609fa280270d4">
+<h3><a href="#d-201609fa280270d4">TopComb.IsTwistedBundle.IsUniversal.restrictActing</a></h3>
+<p>Restriction of universal bundles (tom Dieck, *Transformation Groups*, (8.22), Exercise 6). The restriction of a universal <code>(Γ, G)</code>-bundle to a closed subgroup <code>Λ</code> of the compact Lie group <code>Γ</code> is a universal <code>(Λ, G)</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem IsTwistedBundle.IsUniversal.restrictActing (hu : h.IsUniversal)
+    (hΓ : TopologicalGroup.IsFiniteDimRealLieGroup Γ) (hΛ : IsClosed (Λ : Set Γ)) :
+    (show IsTwistedBundle (1 : Λ →* MulAut G) p from h.restrictActing Λ).IsUniversal</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/ActingSubgroups.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L379">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BundleExercises.StructureExtension/">TopComb.TransformationGroups.BundleExercises.StructureExtension</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.UnionModels/">TopComb.EquivariantHomotopy.FamilyHomology.UnionModels</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.ParacompactNumerable/">TopComb.EquivariantHomotopy.FamilyHomology.ParacompactNumerable</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BundleExercises.OrbitClassifyingMaps/">TopComb.TransformationGroups.BundleExercises.OrbitClassifyingMaps</a><a class="ref" href="../../modules/TopComb.TransformationGroups.QuotientGroupBundles.Universal/">TopComb.TransformationGroups.QuotientGroupBundles.Universal</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SmoothBundles.PrincipalFrameBundle/">TopComb.TransformationGroups.SmoothBundles.PrincipalFrameBundle</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section8ExercisesMaps/">TomDieck.ChapterI.Section8ExercisesMaps</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

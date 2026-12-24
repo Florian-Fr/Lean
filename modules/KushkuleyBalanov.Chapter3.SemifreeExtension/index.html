@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KushkuleyBalanov.Chapter3.SemifreeExtension · TopComb</title>
+<meta name="description" content="Lean module KushkuleyBalanov.Chapter3.SemifreeExtension of the formalization of Degree theory for equivariant maps. Chapter 3. Cylinder extension for semifree orthogonal actions. First extend on the fixed sphere.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.SemifreeExtension/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KushkuleyBalanov.Chapter3.SemifreeExtension">
+<meta property="og:description" content="Lean module KushkuleyBalanov.Chapter3.SemifreeExtension of the formalization of Degree theory for equivariant maps. Chapter 3. Cylinder extension for semifree orthogonal actions. First extend on the fixed sphere.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.SemifreeExtension/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KushkuleyBalanov.Chapter3.SemifreeExtension">
+<meta name="twitter:description" content="Lean module KushkuleyBalanov.Chapter3.SemifreeExtension of the formalization of Degree theory for equivariant maps. Chapter 3. Cylinder extension for semifree orthogonal actions. First extend on the fixed sphere.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/KushkuleyBalanov/">KushkuleyBalanov</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SemifreeExtension</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Degree theory for equivariant maps &nbsp; / &nbsp; Module</span>
+<h1>Chapter 3. Cylinder extension for semifree orthogonal actions</h1>
+
+<p>First extend on the fixed sphere. If the fixed dimension inequality is strict the fixed cylinder has no zeros. Otherwise the normal rank inequality follows from the ambient one. A single equivariant map of normal spheres then prescribes the germ at every fixed zero.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import KushkuleyBalanov.Chapter3.SemifreeExtension</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeExtension.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-c7d0534faf14b920">
+<h3><a href="#d-c7d0534faf14b920">KushkuleyBalanov.fixedEnd</a></h3>
+<p>Restriction to the fixed sphere with values in the fixed vector space.</p><pre class="source" tabindex="0"><code>def fixedEnd (φ : C(S, V)) (hφ : ∀ g x, φ (orthogonalSphereMap ρ g x) = μ g (φ x)) :
+    C(B, Q) :=
+  ⟨fun x =&gt; ⟨φ (fixedSphereIncl ρ x), fun g =&gt;
+    (hφ g (fixedSphereIncl ρ x)).symm.trans
+      (congrArg φ (Subtype.ext (x.val.property g)))⟩,
+    (φ.continuous.comp (fixedSphereIncl ρ).continuous).subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeExtension.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cd2b7950b3f8ad3">
+<h3><a href="#d-4cd2b7950b3f8ad3">KushkuleyBalanov.HasNormalGerms</a></h3>
+<p>One common normal map determines the germ at each fixed zero, if any.</p><pre class="source" tabindex="0"><code>def HasNormalGerms (f : C(B × I, Q)) (hb : ∀ p, ‖f p‖ ≤ 1) (F : C(S × I, V)) : Prop :=
+  (∃ p, f p = 0) → ∃ u : C(D, T),
+    (∀ (g : G) (x y : D), ρ g x.val.val = y.val.val → μ g (u x).val.val = (u y).val.val) ∧
+    ∀ p : B × I, f p = 0 →
+      F =ᶠ[𝓝 (fixedSphereIncl ρ p.1, p.2)] normalModel ρ μ f hb u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeExtension.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b7fe15b8dfc9eeb">
+<h3><a href="#d-8b7fe15b8dfc9eeb">KushkuleyBalanov.HasNormalGerms.eventually_mem_fixed_iff</a></h3>
+<p>Near each fixed zero the inverse image of the fixed target is exactly the fixed cylinder. This is the local inverse image condition of Lemma 3.5.</p><pre class="source" tabindex="0"><code>theorem HasNormalGerms.eventually_mem_fixed_iff
+    {f : C(B × I, Q)} {hb : ∀ p, ‖f p‖ ≤ 1} {F : C(S × I, V)}
+    (h : HasNormalGerms ρ μ f hb F) (p : B × I) (hp : f p = 0) :
+    ∀ᶠ q in 𝓝 (fixedSphereIncl ρ p.1, p.2), F q ∈ Q ↔ q.1.val ∈ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeExtension.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1480">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6714ddd0b421b803">
+<h3><a href="#d-6714ddd0b421b803">KushkuleyBalanov.lemma_3_8_semifree</a></h3>
+<p>Case of Lemma 3.8, semifree representation spheres. Given equivariant sphere-valued ends, the two dimension bounds suffice for a finite zero set, regularity on each of the two strata, avoidance in strict deficit and compatible normal germs at all fixed zeros. The target action is arbitrary.</p><pre class="source" tabindex="0"><code>theorem lemma_3_8_semifree
+    (hs : letI := orthogonalSphereMulAction ρ
+          IsSemifreeAction G S)
+    (hdim : finrank ℝ E ≤ finrank ℝ V) (hfix : finrank ℝ P ≤ finrank ℝ Q)
+    (φ ψ : C(S, V)) (hφ : ∀ g x, φ (orthogonalSphereMap ρ g x) = μ g (φ x))
+    (hψ : ∀ g x, ψ (orthogonalSphereMap ρ g x) = μ g (ψ x))
+    (hbφ : ∀ x, ‖φ x‖ = 1) (hbψ : ∀ x, ‖ψ x‖ = 1) :
+    ∃ (F : C(S × I, V)) (f : C(B × I, Q)) (hb : ∀ p, ‖f p‖ ≤ 1),
+      IsSemifreeCylinder (n := n) ρ μ φ ψ f F ∧ (F ⁻¹&#39; {0}).Finite ∧
+      RegularCylinderOff (EuclideanSpace ℝ (Fin m)) ∅ f ∧ HasNormalGerms ρ μ f hb F</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-6714ddd0b421b803/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeExtension.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1485">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.SemifreeCylinder/">KushkuleyBalanov.Chapter3.SemifreeCylinder</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.NormalDirection/">KushkuleyBalanov.Chapter3.NormalDirection</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.RegularCylinder/">KushkuleyBalanov.Chapter3.RegularCylinder</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.CylinderLift/">KushkuleyBalanov.Chapter3.CylinderLift</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.NormalIndex/">KushkuleyBalanov.Chapter3.NormalIndex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

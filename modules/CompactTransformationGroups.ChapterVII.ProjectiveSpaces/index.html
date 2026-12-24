@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterVII.ProjectiveSpaces · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterVII.ProjectiveSpaces of the formalization of Compact transformation groups. Chapter VII, Sections 2, 3 and 5: fixed point sets on cohomology projective spaces. Bredon, *Introduction to Compact …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterVII.ProjectiveSpaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterVII.ProjectiveSpaces">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterVII.ProjectiveSpaces of the formalization of Compact transformation groups. Chapter VII, Sections 2, 3 and 5: fixed point sets on cohomology projective spaces. Bredon, *Introduction to Compact …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterVII.ProjectiveSpaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterVII.ProjectiveSpaces">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterVII.ProjectiveSpaces of the formalization of Compact transformation groups. Chapter VII, Sections 2, 3 and 5: fixed point sets on cohomology projective spaces. Bredon, *Introduction to Compact …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProjectiveSpaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Chapter VII, Sections 2, 3 and 5: fixed point sets on cohomology projective spaces</h1>
+
+<p>Bredon, *Introduction to Compact Transformation Groups*, Theorem VII.2.1 (p. 375), Theorem VII.3.1 (p. 378), Theorem VII.3.2 (pp. 382–383), Theorem VII.3.3 (p. 384) and Theorem VII.5.1 (p. 393). Spaces with a group action are paracompact Hausdorff, and "finitistic" is <code>TopComb.Cech.Finitistic X</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterVII.ProjectiveSpaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f69ed1b5d9ab4a3a">
+<h3><a href="#d-f69ed1b5d9ab4a3a">CompactTransformationGroups.theorem_VII_2_1</a></h3>
+<p>Theorem VII.2.1 (p. 375). Let <code>p</code> be an odd prime and let <code>G = ℤ_p</code> act on the finitistic space <code>X</code> with <code>A ⊆ X</code> closed and invariant. Assume that <code>∑ rk Ȟⁱ(X, A; ℤ_p) &lt; ∞</code> and that <code>(X, A)</code> is totally nonhomologous to zero in <code>(X_G, A_G)</code> mod <code>p</code>. Then, for each <code>k</code>, <code>∑_{i ≥ 0} rk Ȟ^{k+2i}(F, F ∩ A; ℤ_p) ≤ ∑_{i ≥ 0} rk Ȟ^{k+2i}(X, A; ℤ_p)</code>. In particular, if <code>Ȟ^*(X, A; ℤ_p)</code> vanishes in odd degrees, then so does <code>Ȟ^*(F, F ∩ A; ℤ_p)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_2_1 (hp : p ≠ 2) (hG : Nat.card G = p) (hX : Finitistic X) {A : Set X}
+    (hA : IsClosed A) (hA&#39; : ∀ g : G, g • A ⊆ A)
+    (hfin : ∑&#39; i, rankENat (ZMod p)
+      (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) i) &lt; ⊤)
+    (hT : TotallyNonhomologous (G := G) p A) :
+    (∀ k, ∑&#39; i, rankENat (ZMod p) (cohomology PUnit.{1} (fixedPoints G X) (Subtype.val ⁻¹&#39; A)
+        (Smith.fieldCoeff.{0, u} (ZMod p)) (k + 2 * i)) ≤
+      ∑&#39; i, rankENat (ZMod p)
+        (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) (k + 2 * i))) ∧
+    ((∀ i, Odd i →
+        Subsingleton (cohomology PUnit.{1} X A (Smith.fieldCoeff.{0, u} (ZMod p)) i)) →
+      ∀ i, Odd i → Subsingleton (cohomology PUnit.{1} (fixedPoints G X) (Subtype.val ⁻¹&#39; A)
+        (Smith.fieldCoeff.{0, u} (ZMod p)) i))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-f69ed1b5d9ab4a3a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIProjectiveSpaces.lean#L16">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-71d67c00f963fecc">
+<h3><a href="#d-71d67c00f963fecc">CompactTransformationGroups.theorem_VII_3_1</a></h3>
+<p>Theorem VII.3.1 (p. 378). Let <code>p</code> be a prime and let <code>G = ℤ_p</code> act on the finitistic space <code>X ∼_p Pʰ(n)</code>, <code>n ≥ 1</code>. Then either <code>F</code> is empty or <code>F</code> is the disjoint union of components <code>C</code>, each open and closed in <code>F</code>, with <code>C ∼_p P^{h_C}(n_C)</code>, <code>h + 1 = ∑ (h_C + 1)</code> and <code>n_C ≤ n</code>. The number of components is at most <code>p</code>. For <code>p</code> odd and <code>h ≥ 2</code>, <code>n</code> and the <code>n_C</code> are all even. Moreover, if <code>n_C = n</code> and <code>h_C ≥ 1</code> for some <code>C</code>, then the restriction <code>Ȟⁿ(X; ℤ_p) → Ȟⁿ(C; ℤ_p)</code> is an isomorphism. For <code>h_C = 0</code> the ring <code>ℤ_p[a]/(a)</code> does not determine the degree <code>n_C</code> of its generator; the last statement is about the components with <code>h_C ≥ 1</code>, as in Theorem VII.5.1.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_1 (hG : Nat.card G = p) (hX : Finitistic X) {h n : ℕ} (hn : 1 ≤ n)
+    (hP : IsCohomologyProjectiveSpace (ZMod p) X h n) :
+    fixedPoints G X = ∅ ∨
+      Finite (ConnectedComponents (fixedPoints G X)) ∧
+      Nat.card (ConnectedComponents (fixedPoints G X)) ≤ p ∧
+      (∀ C : ConnectedComponents (fixedPoints G X), IsClopen (componentSet C)) ∧
+      ∃ h&#39; n&#39; : ConnectedComponents (fixedPoints G X) → ℕ,
+        (∀ C, IsCohomologyProjectiveSpace (ZMod p) (componentSet C) (h&#39; C) (n&#39; C)) ∧
+        h + 1 = ∑ᶠ C, (h&#39; C + 1) ∧ (∀ C, n&#39; C ≤ n) ∧
+        (p ≠ 2 → 2 ≤ h → Even n ∧ ∀ C, Even (n&#39; C)) ∧
+        ∀ C, 1 ≤ h&#39; C → n&#39; C = n → Function.Bijective (groupMap (R := ZMod p)
+          (continuous_subtype_val.comp continuous_subtype_val : Continuous
+            ((Subtype.val : fixedPoints G X → X) ∘
+              (Subtype.val : componentSet C → fixedPoints G X))) n)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-71d67c00f963fecc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIProjectiveSpaces.lean#L24">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-da907deda1a4e12b">
+<h3><a href="#d-da907deda1a4e12b">CompactTransformationGroups.theorem_VII_3_3_group</a></h3>
+<p>Theorem VII.3.3, first statement (p. 384), for spaces without an action: if <code>X ∼₂ Pʰ(n)</code> with <code>h ≥ 1</code> and <code>n ≥ 2</code>, then <code>Ȟⁿ(X; ℤ₄) ≅ ℤ₄</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_3_group {X : Type u} [TopologicalSpace X] {h n : ℕ} (hh : 1 ≤ h)
+    (hn : 2 ≤ n) (hP : IsCohomologyProjectiveSpace (ZMod 2) X h n) :
+    Nonempty (cohomology PUnit.{1} X ∅ (ModuleCat.of ℤ (ULift.{u} (ZMod 4))) n ≃+ ZMod 4)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-da907deda1a4e12b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIProjectiveSpaces.lean#L48">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9a82800ff8cfd36e">
+<h3><a href="#d-9a82800ff8cfd36e">CompactTransformationGroups.theorem_VII_3_2</a></h3>
+<p>Theorem VII.3.2 (pp. 382–383). Suppose that <code>G = ℤ₂</code> acts on the finitistic space <code>X ∼₂ Pʰ(n)</code>, <code>h ≥ 2</code>, <code>n ≥ 1</code>. Then one of the following possibilities must hold: 1. <code>F = ∅</code> and <code>h</code> is odd. 2. <code>F</code> is connected and <code>F ∼₂ Pʰ(m)</code>, where <code>n = m</code> or <code>n = 2m</code>. In this case the restriction <code>Ȟⁿ(X; ℤ₂) → Ȟⁿ(F; ℤ₂)</code> is an isomorphism. 3. <code>F</code> has two components <code>F₁</code> and <code>F₂</code>, where <code>Fᵢ ∼₂ P^{hᵢ}(n)</code> and <code>h = h₁ + h₂ + 1</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_2 (hG : Nat.card G = 2) (hX : Finitistic X) {h n : ℕ} (hh : 2 ≤ h)
+    (hn : 1 ≤ n) (hP : IsCohomologyProjectiveSpace (ZMod 2) X h n) :
+    (fixedPoints G X = ∅ ∧ Odd h) ∨
+      (ConnectedSpace (fixedPoints G X) ∧
+        (∃ m, (n = m ∨ n = 2 * m) ∧ IsCohomologyProjectiveSpace (ZMod 2) (fixedPoints G X) h m) ∧
+        Function.Bijective (groupMap (R := ZMod 2) (continuous_subtype_val :
+          Continuous (Subtype.val : fixedPoints G X → X)) n)) ∨
+      ∃ F₁ F₂ : ConnectedComponents (fixedPoints G X), F₁ ≠ F₂ ∧ (∀ C, C = F₁ ∨ C = F₂) ∧
+        ∃ h₁ h₂, IsCohomologyProjectiveSpace (ZMod 2) (componentSet F₁) h₁ n ∧
+          IsCohomologyProjectiveSpace (ZMod 2) (componentSet F₂) h₂ n ∧ h = h₁ + h₂ + 1</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-9a82800ff8cfd36e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIProjectiveSpaces.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d1e4468d9cf7b8e9">
+<h3><a href="#d-d1e4468d9cf7b8e9">CompactTransformationGroups.theorem_VII_3_3</a></h3>
+<p>Theorem VII.3.3 (p. 384). Suppose that <code>G = ℤ₂</code> acts on the finitistic space <code>X ∼₂ Pʰ(n)</code> with <code>h ≥ 2</code>, <code>n ≥ 2</code> and <code>F ≠ ∅</code>. Then <code>Ȟⁿ(X; ℤ₄) ≅ ℤ₄</code>. If <code>n &gt; 2</code>, then <code>G</code> acts trivially on <code>Ȟⁿ(X; ℤ₄)</code>. If <code>n = 2</code>, then <code>G</code> acts nontrivially on <code>Ȟ²(X; ℤ₄)</code> if and only if <code>F ∼₂ RPʰ</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_3 (hG : Nat.card G = 2) (hX : Finitistic X) {h n : ℕ} (hh : 2 ≤ h)
+    (hn : 2 ≤ n) (hP : IsCohomologyProjectiveSpace (ZMod 2) X h n)
+    (hF : (fixedPoints G X).Nonempty) :
+    Nonempty (cohomology PUnit.{1} X ∅ (ModuleCat.of ℤ (ULift.{u} (ZMod 4))) n ≃+ ZMod 4) ∧
+      (2 &lt; n → ∀ g : G, smulCohomologyMap (ModuleCat.of ℤ (ULift.{u} (ZMod 4))) n
+        (A := (∅ : Set X)) CechBorel.smul_empty_subset g = 𝟙 _) ∧
+      (n = 2 → ((∃ g : G, smulCohomologyMap (ModuleCat.of ℤ (ULift.{u} (ZMod 4))) n
+        (A := (∅ : Set X)) CechBorel.smul_empty_subset g ≠ 𝟙 _) ↔
+          IsCohomologyProjectiveSpace (ZMod 2) (fixedPoints G X) h 1))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-d1e4468d9cf7b8e9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIProjectiveSpaces.lean#L40">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b1b3946d6d2efbe9">
+<h3><a href="#d-b1b3946d6d2efbe9">CompactTransformationGroups.theorem_VII_5_1</a></h3>
+<p>Theorem VII.5.1 (p. 393). Let <code>X ∼_ℤ Pʰ(n)</code>, <code>n ≥ 1</code> even, and assume that <code>S¹</code> acts on <code>X</code> with finitely many orbit types and with <code>X</code> and <code>X/S¹</code> finitistic. Then <code>F = X^{S¹}</code> is nonempty and consists of finitely many components <code>C</code>, each open and closed in <code>F</code>, with <code>C ∼_ℤ P^{h_C}(n_C)</code>, where <code>n_C ≤ n</code> is even and <code>h + 1 = ∑ (h_C + 1)</code>. The restriction <code>Ȟⁿ(X; ℤ) → Ȟⁿ(C; ℤ)</code> is an isomorphism if <code>n_C = n</code> and <code>h_C ≥ 1</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_5_1 {X : Type u} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    [MulAction Circle X] [ContinuousSMul Circle X] {h n : ℕ} (hn : 1 ≤ n) (hn&#39; : Even n)
+    (hP : IsCohomologyProjectiveSpace ℤ X h n)
+    (hfin : (Set.range fun x : X =&gt; stabilizer Circle x).Finite) (hX : Finitistic X)
+    (hB : Finitistic (orbitRel.Quotient Circle X)) :
+    (fixedPoints Circle X).Nonempty ∧ Finite (ConnectedComponents (fixedPoints Circle X)) ∧
+      (∀ C : ConnectedComponents (fixedPoints Circle X), IsClopen (componentSet C)) ∧
+      ∃ h&#39; n&#39; : ConnectedComponents (fixedPoints Circle X) → ℕ,
+        (∀ C, IsCohomologyProjectiveSpace ℤ (componentSet C) (h&#39; C) (n&#39; C)) ∧
+        (∀ C, 1 ≤ n&#39; C ∧ n&#39; C ≤ n ∧ Even (n&#39; C)) ∧ h + 1 = ∑ᶠ C, (h&#39; C + 1) ∧
+        ∀ C, n&#39; C = n → 1 ≤ h&#39; C → Function.Bijective (groupMap (R := ℤ)
+          (continuous_subtype_val.comp continuous_subtype_val : Continuous
+            ((Subtype.val : fixedPoints Circle X → X) ∘
+              (Subtype.val : componentSet C → fixedPoints Circle X))) n)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-b1b3946d6d2efbe9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIProjectiveSpaces.lean#L56">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CechBorel.ProjectiveCircle/">TopComb.CechBorel.ProjectiveCircle</a><a class="ref" href="../../modules/TopComb.CechBorel.ProjectiveFourAction/">TopComb.CechBorel.ProjectiveFourAction</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

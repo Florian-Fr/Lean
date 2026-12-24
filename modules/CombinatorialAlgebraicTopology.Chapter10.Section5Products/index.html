@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CombinatorialAlgebraicTopology.Chapter10.Section5Products · TopComb</title>
+<meta name="description" content="Lean module CombinatorialAlgebraicTopology.Chapter10.Section5Products of the formalization of Combinatorial algebraic topology. Chapter 10, Section 5: Subdivisions given by the product of two acyclic categories. D. N. Kozlov, *Combinatorial …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CombinatorialAlgebraicTopology.Chapter10.Section5Products/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CombinatorialAlgebraicTopology.Chapter10.Section5Products">
+<meta property="og:description" content="Lean module CombinatorialAlgebraicTopology.Chapter10.Section5Products of the formalization of Combinatorial algebraic topology. Chapter 10, Section 5: Subdivisions given by the product of two acyclic categories. D. N. Kozlov, *Combinatorial …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CombinatorialAlgebraicTopology.Chapter10.Section5Products/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CombinatorialAlgebraicTopology.Chapter10.Section5Products">
+<meta name="twitter:description" content="Lean module CombinatorialAlgebraicTopology.Chapter10.Section5Products of the formalization of Combinatorial algebraic topology. Chapter 10, Section 5: Subdivisions given by the product of two acyclic categories. D. N. Kozlov, *Combinatorial …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CombinatorialAlgebraicTopology/">CombinatorialAlgebraicTopology</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section5Products</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Combinatorial algebraic topology &nbsp; / &nbsp; Module</span>
+<h1>Chapter 10, Section 5: Subdivisions given by the product of two acyclic categories</h1>
+
+<p>D. N. Kozlov, *Combinatorial Algebraic Topology*, Section 10.5, pp. 169–172.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CombinatorialAlgebraicTopology.Chapter10.Section5Products</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f838bb616b64029a">
+<h3><a href="#d-f838bb616b64029a">CombinatorialAlgebraicTopology.theorem_10_21</a></h3>
+<p>Theorem 10.21 with display (10.13) (p. 169), for arbitrary categories <code>C</code> and <code>D</code>. The two projections define a continuous bijection from <code>Δ(C × D)</code> to <code>Δ(C) × Δ(D)</code>: a point on the simplex of a chain <code>F</code> goes to the pair of points with the same weights on the two projections of <code>F</code>. A subset of the product has an open preimage if and only if its preimages under the products of the characteristic maps of all pairs of simplices are open. So the bijection is a homeomorphism if <code>Δ(C) × Δ(D)</code> has the topology of a cell complex with the products of simplices as cells. The preimage of the product of two closed simplices is a union of closed simplices.</p><pre class="source" tabindex="0"><code>theorem theorem_10_21 :
+    ∃ f : |nerve (C × D)| → |nerve C| × |nerve D|, Continuous f ∧ Function.Bijective f ∧
+      (∀ (n : ℕ) (F : Fin (n + 1) ⥤ C × D) (t : StdSimplex ℝ (Fin (n + 1))),
+        f (SSet.toTopObjMk (X := nerve (C × D)) (n := n) F t) =
+          (SSet.toTopObjMk (X := nerve C) (n := n) (F ⋙ CategoryTheory.Prod.fst C D) t,
+            SSet.toTopObjMk (X := nerve D) (n := n) (F ⋙ CategoryTheory.Prod.snd C D) t)) ∧
+      (∀ S : Set (|nerve C| × |nerve D|), IsOpen (f ⁻¹&#39; S) ↔
+        ∀ (m n : ℕ) (x : (nerve C) _⦋m⦌) (y : (nerve D) _⦋n⦌),
+          IsOpen (Prod.map (SSet.toTopObjMk x) (SSet.toTopObjMk y) ⁻¹&#39; S)) ∧
+      ∀ (m n : ℕ) (x : Fin (m + 1) ⥤ C) (y : Fin (n + 1) ⥤ D) (z : |nerve (C × D)|),
+        f z ∈ Set.range (SSet.toTopObjMk (X := nerve C) (n := m) x) ×ˢ
+            Set.range (SSet.toTopObjMk (X := nerve D) (n := n) y) ↔
+          ∃ (k : ℕ) (θ : Fin (k + 1) →o Fin (m + 1)) (τ : Fin (k + 1) →o Fin (n + 1)),
+            z ∈ Set.range (SSet.toTopObjMk (X := nerve (C × D)) (n := k)
+              (Functor.prod&#39; (θ.monotone.functor ⋙ x) (τ.monotone.functor ⋙ y)))</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-f838bb616b64029a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dbcba7f49862fc7d">
+<h3><a href="#d-dbcba7f49862fc7d">CombinatorialAlgebraicTopology.theorem_10_21_locallyCompact</a></h3>
+<p>Theorem 10.21 (p. 169) for the product topology: if one of the spaces <code>Δ(C)</code> and <code>Δ(D)</code> is locally compact, then the bijection of <code>theorem_10_21</code> is a homeomorphism from <code>Δ(C × D)</code> to <code>Δ(C) × Δ(D)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_10_21_locallyCompact
+    (h : LocallyCompactSpace |nerve C| ∨ LocallyCompactSpace |nerve D|) :
+    ∃ e : |nerve (C × D)| ≃ₜ |nerve C| × |nerve D|,
+      ∀ (n : ℕ) (F : Fin (n + 1) ⥤ C × D) (t : StdSimplex ℝ (Fin (n + 1))),
+        e (SSet.toTopObjMk (X := nerve (C × D)) (n := n) F t) =
+          (SSet.toTopObjMk (X := nerve C) (n := n) (F ⋙ CategoryTheory.Prod.fst C D) t,
+            SSet.toTopObjMk (X := nerve D) (n := n) (F ⋙ CategoryTheory.Prod.snd C D) t)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-dbcba7f49862fc7d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b9656fd7836117d">
+<h3><a href="#d-8b9656fd7836117d">CombinatorialAlgebraicTopology.theorem_10_21_finite</a></h3>
+<p>Theorem 10.21 (p. 169) for the product topology, if <code>C</code> is a finite acyclic category and <code>D</code> is an arbitrary category: the space <code>Δ(C × D)</code> is homeomorphic to <code>Δ(C) × Δ(D)</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_10_21_finite [IsAcyclicCat C] [Finite C] [∀ x y : C, Finite (x ⟶ y)] :
+    ∃ e : |nerve (C × D)| ≃ₜ |nerve C| × |nerve D|,
+      ∀ (n : ℕ) (F : Fin (n + 1) ⥤ C × D) (t : StdSimplex ℝ (Fin (n + 1))),
+        e (SSet.toTopObjMk (X := nerve (C × D)) (n := n) F t) =
+          (SSet.toTopObjMk (X := nerve C) (n := n) (F ⋙ CategoryTheory.Prod.fst C D) t,
+            SSet.toTopObjMk (X := nerve D) (n := n) (F ⋙ CategoryTheory.Prod.snd C D) t)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-8b9656fd7836117d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5a9a3ad69c2cd4a9">
+<h3><a href="#d-5a9a3ad69c2cd4a9">CombinatorialAlgebraicTopology.example_10_22_1_product</a></h3>
+<p>Example 10.22 (1) (p. 170), the first display: the poset of the subsets of a set with <code>n</code> elements is a product of <code>n</code> posets with two ordered elements, and its order complex is homeomorphic to the product of the order complexes of the factors. The weight of a member <code>p</code> of the product goes to <code>p i</code> for every <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem example_10_22_1_product (n : ℕ) :
+    (∃ f : Finset (Fin n) ≃o (Fin n → Bool), ∀ S i, f S i = true ↔ i ∈ S) ∧
+    ∃ e : (orderComplex (Fin n → Bool)).Realization ≃ₜ
+        (Fin n → (orderComplex Bool).Realization),
+      ∀ z i, (e z i).1 = z.1.mapDomain fun p =&gt; p i</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-5a9a3ad69c2cd4a9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e065d4fa796a3a81">
+<h3><a href="#d-e065d4fa796a3a81">CombinatorialAlgebraicTopology.example_10_22_1_cube</a></h3>
+<p>Example 10.22 (1) (p. 170): the order complex of the poset of the subsets of a set with <code>n</code> elements is a triangulation of the unit cube <code>Iⁿ</code>. The coordinate <code>i</code> of the image of a point is the sum of the weights of the subsets <code>S</code> with <code>i ∈ S</code>; so the homeomorphism is linear on every closed simplex. No new vertices are introduced: the vertex <code>S</code> goes to the vertex of the cube whose coordinate <code>i</code> is <code>1</code> for <code>i ∈ S</code> and <code>0</code> for <code>i ∉ S</code>.</p><pre class="source" tabindex="0"><code>theorem example_10_22_1_cube (n : ℕ) :
+    ∃ e : (orderComplex (Finset (Fin n))).Realization ≃ₜ (Fin n → unitInterval),
+      (∀ z i, (e z i : ℝ) = z.1.sum fun S r =&gt; if i ∈ S then r else 0) ∧
+      ∀ z S, z.1 = Finsupp.single S 1 → ∀ i, (e z i : ℝ) = if i ∈ S then 1 else 0</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-e065d4fa796a3a81/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2440ac18854c986">
+<h3><a href="#d-d2440ac18854c986">CombinatorialAlgebraicTopology.example_10_22_1_nerve</a></h3>
+<p>Example 10.22 (1) (p. 170) in terms of the nerve: the realization of the nerve of the poset of the subsets of a set with <code>n</code> elements is homeomorphic to the unit cube <code>Iⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem example_10_22_1_nerve (n : ℕ) :
+    Nonempty (|nerve (Finset (Fin n))| ≃ₜ (Fin n → unitInterval))</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-d2440ac18854c986/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d0848ed064b2f4e6">
+<h3><a href="#d-d0848ed064b2f4e6">CombinatorialAlgebraicTopology.example_10_22_1_permutations</a></h3>
+<p>Example 10.22 (1) (p. 170): the maximal simplices of the triangulation of the cube, which are the maximal chains of the poset of subsets, are indexed by the permutations <code>σ</code> of the <code>n</code> elements. The chain of <code>σ</code> consists of the <code>n + 1</code> sets <code>{i | σ i &lt; k}</code> for <code>k = 0, …, n</code>. Its closed simplex consists of the points <code>x</code> of the cube with <code>x j ≤ x i</code> whenever <code>σ i ≤ σ j</code>. So there are <code>n!</code> maximal simplices.</p><pre class="source" tabindex="0"><code>theorem example_10_22_1_permutations (n : ℕ) :
+    (∃ e : Equiv.Perm (Fin n) ≃
+        {c : Finset (Finset (Fin n)) // IsMaxChain (· ≤ ·) (c : Set (Finset (Fin n)))},
+      ∀ σ, (e σ).1 = (Finset.univ.image fun k : Fin (n + 1) =&gt;
+          Finset.univ.filter fun i =&gt; (σ i).castSucc &lt; k) ∧ (e σ).1.card = n + 1 ∧
+        ∀ z : (orderComplex (Finset (Fin n))).Realization, z.1.support ⊆ (e σ).1 ↔
+          ∀ i j, σ i ≤ σ j → cubeHomeomorph (Fin n) z j ≤ cubeHomeomorph (Fin n) z i) ∧
+    Nat.card {c : Finset (Finset (Fin n)) // IsMaxChain (· ≤ ·) (c : Set (Finset (Fin n)))} =
+      n !</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-d0848ed064b2f4e6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-28d42eaa2ee4771f">
+<h3><a href="#d-28d42eaa2ee4771f">CombinatorialAlgebraicTopology.example_10_22_2</a></h3>
+<p>Example 10.22 (2) (p. 170). Let <code>P</code> be a chain with <code>m</code> elements and let <code>Q</code> be a chain with <code>n</code> elements. The order complex of <code>P × Q</code> is a subdivision of the product of the simplices with vertex sets <code>P</code> and <code>Q</code>: the weight of a pair <code>(p, q)</code> goes to <code>p</code> and to <code>q</code>. No new vertices are introduced: the vertex <code>(p, q)</code> goes to the pair of the vertices <code>p</code> and <code>q</code>.</p><pre class="source" tabindex="0"><code>theorem example_10_22_2 (m n : ℕ) :
+    ∃ e : (orderComplex (Fin m × Fin n)).Realization ≃ₜ
+        StdSimplex ℝ (Fin m) × StdSimplex ℝ (Fin n),
+      (∀ z, (e z).1.weights = z.1.mapDomain Prod.fst ∧ (e z).2.weights = z.1.mapDomain Prod.snd) ∧
+      ∀ z p q, z.1 = Finsupp.single (p, q) 1 → e z = (.single p, .single q)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-28d42eaa2ee4771f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-22dda833dd49ee2c">
+<h3><a href="#d-22dda833dd49ee2c">CombinatorialAlgebraicTopology.theorem_10_23_1</a></h3>
+<p>Theorem 10.23 (1) with display (10.14) (p. 171). Let <code>C</code> and <code>D</code> be acyclic categories with terminal objects <code>t</code> and <code>t'</code>. The regular trisp of the category <code>(C × D)_{&gt; (t, t')}</code> is a subdivision of the join of the regular trisps of <code>C_{&gt; t}</code> and <code>D_{&gt; t'}</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_10_23_1 {C D : Type u} [Category.{v} C] [Category.{v} D] [IsAcyclicCat C]
+    [IsAcyclicCat D] {t : C} {t&#39; : D} (ht : IsTerminal t) (ht&#39; : IsTerminal t&#39;) :
+    ∃ e : |nerve (Below ((t, t&#39;) : C × D))| ≃ₜ |join (nerve (Below t)) (nerve (Below t&#39;))|,
+      IsSubdivision e</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-22dda833dd49ee2c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L86">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c44112ec57ecfc63">
+<h3><a href="#d-c44112ec57ecfc63">CombinatorialAlgebraicTopology.theorem_10_23_1_stack</a></h3>
+<p>Theorem 10.23 (1) (p. 171) in terms of the stack, for categories in arbitrary universes. For a terminal object <code>t</code> the category <code>C_{&gt; t}</code> is equivalent to the category <code>C</code> without <code>t</code>, and the nerve of the stack is the join of the nerves (<code>display_10_1</code>). The homeomorphism sends an object <code>(c, d)</code> to the midpoint of <code>c</code> and <code>d</code>, where <code>c</code> is omitted if <code>c = t</code> and <code>d</code> is omitted if <code>d = t'</code>, and it is linear on every closed simplex.</p><pre class="source" tabindex="0"><code>theorem theorem_10_23_1_stack (ht : IsTerminal t) (ht&#39; : IsTerminal t&#39;) :
+    Nonempty (Below t ≌ Deletion C {t}) ∧
+    ∃ e : |nerve (Deletion (C × D) {(t, t&#39;)})| ≃ₜ |nerve (Deletion C {t} ⋆ Deletion D {t&#39;})|,
+      IsSubdivision e ∧
+      ∀ (k : ℕ) (F : Fin (k + 1) ⥤ Deletion (C × D) {(t, t&#39;)})
+        (x : StdSimplex ℝ (Fin (k + 1))),
+        e (SSet.toTopObjMk (X := nerve (Deletion (C × D) {(t, t&#39;)})) (n := k) F x) =
+          nervePoint (joinChain (offChain {t} (fstChain F)) (offChain {t&#39;} (sndChain F)))
+            (StdSimplex.affineMapMk
+              (fun i =&gt; partialMidpoint (offVertex {t} (fstChain F) Sum.inlₗ i)
+                (offVertex {t&#39;} (sndChain F) Sum.inrₗ i)
+                ((fstChain_notMem_or F i).imp (offVertex_ne_none_iff _).2
+                  (offVertex_ne_none_iff _).2)) x)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-c44112ec57ecfc63/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L94">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-14b897b4a7995792">
+<h3><a href="#d-14b897b4a7995792">CombinatorialAlgebraicTopology.theorem_10_23_2_stack</a></h3>
+<p>Theorem 10.23 (2) (p. 171) in terms of the stack, for categories in arbitrary universes. The nerve of the stack <code>(C₀ ⋆ D₀) ⋆ S⁰</code>, where <code>S⁰</code> is the discrete category with two objects, is the suspension of the join of the nerves of <code>C₀</code> and <code>D₀</code>. The homeomorphism sends an object <code>(c, d)</code> to the midpoint of <code>c</code> and <code>d</code>, where <code>c</code> is omitted if <code>c = t</code>, <code>d</code> is omitted if <code>d = t'</code>, and <code>s</code> and <code>s'</code> stand for the two poles, and it is linear on every closed simplex.</p><pre class="source" tabindex="0"><code>theorem theorem_10_23_2_stack (hs : IsInitial s) (ht : IsTerminal t) (hs&#39; : IsInitial s&#39;)
+    (ht&#39; : IsTerminal t&#39;) (hst : s ≠ t) (hst&#39; : s&#39; ≠ t&#39;) :
+    ∃ e : |nerve (Deletion (C × D) {(s, s&#39;), (t, t&#39;)})| ≃ₜ
+        |nerve ((Deletion C {s, t} ⋆ Deletion D {s&#39;, t&#39;}) ⋆ Discrete (Fin 2))|,
+      IsSubdivision e ∧
+      ∀ (k : ℕ) (F : Fin (k + 1) ⥤ ProductDeletion s t s&#39; t&#39;) (x : StdSimplex ℝ (Fin (k + 1))),
+        e (SSet.toTopObjMk (X := nerve (ProductDeletion s t s&#39; t&#39;)) (n := k) F x) =
+          nervePoint (suspChain hs hs&#39; F) (StdSimplex.affineMapMk (fun i =&gt;
+            partialMidpoint (fstVertex F i) (sndVertex F i) (fstVertex_ne_none_or F i)) x)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-14b897b4a7995792/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L110">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e54bc919b2165f50">
+<h3><a href="#d-e54bc919b2165f50">CombinatorialAlgebraicTopology.theorem_10_23_2</a></h3>
+<p>Theorem 10.23 (2) with display (10.15) (p. 171). Let <code>C</code> and <code>D</code> be acyclic categories with initial objects <code>s</code> and <code>s'</code> and terminal objects <code>t</code> and <code>t'</code>, where <code>s ≠ t</code> and <code>s' ≠ t'</code>. The regular trisp of the product <code>C × D</code> without its initial and its terminal object is a subdivision of the suspension of the join of the regular trisps of <code>C₀</code> and <code>D₀</code>, the categories <code>C</code> and <code>D</code> without their initial and terminal objects. The suspension is the join with a simplicial set that has two points.</p><pre class="source" tabindex="0"><code>theorem theorem_10_23_2 {C D : Type u} [SmallCategory C] [SmallCategory D] [IsAcyclicCat C]
+    [IsAcyclicCat D] {s t : C} {s&#39; t&#39; : D} (hs : IsInitial s) (ht : IsTerminal t)
+    (hs&#39; : IsInitial s&#39;) (ht&#39; : IsTerminal t&#39;) (hst : s ≠ t) (hst&#39; : s&#39; ≠ t&#39;) :
+    ∃ e : |nerve (Deletion (C × D) {(s, s&#39;), (t, t&#39;)})| ≃ₜ
+        |join (join (nerve (Deletion C {s, t})) (nerve (Deletion D {s&#39;, t&#39;}))) twoPoints|,
+      IsSubdivision e</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-e54bc919b2165f50/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L215">Source · L215 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L102">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b66914d9e8192727">
+<h3><a href="#d-b66914d9e8192727">CombinatorialAlgebraicTopology.theorem_10_23_2_one_object</a></h3>
+<p>Theorem 10.23 (2) (p. 171): the hypotheses <code>s ≠ t</code> and <code>s' ≠ t'</code> cannot both be omitted. If <code>C</code> and <code>D</code> have one object and one morphism, then the product without its only object is empty, and the suspension of the join of two empty trisps is not empty.</p><pre class="source" tabindex="0"><code>theorem theorem_10_23_2_one_object (s t s&#39; t&#39; : Discrete PUnit.{u + 1}) :
+    IsEmpty |nerve (Deletion (Discrete PUnit.{u + 1} × Discrete PUnit.{u + 1})
+      {(s, s&#39;), (t, t&#39;)})| ∧
+    Nonempty |join (join (nerve (Deletion (Discrete PUnit.{u + 1}) {s, t}))
+      (nerve (Deletion (Discrete PUnit.{u + 1}) {s&#39;, t&#39;}))) twoPoints|</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-b66914d9e8192727/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter10/Section5Products.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter10Subdivision.lean#L118">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AcyclicCat.Product/">TopComb.AcyclicCat.Product</a><a class="ref" href="../../modules/TopComb.AcyclicCat.ProductJoin/">TopComb.AcyclicCat.ProductJoin</a><a class="ref" href="../../modules/TopComb.Nerve.CubeChains/">TopComb.Nerve.CubeChains</a><a class="ref" href="../../modules/TopComb.Trisp.OfComplex/">TopComb.Trisp.OfComplex</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

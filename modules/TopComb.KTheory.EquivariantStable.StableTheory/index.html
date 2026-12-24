@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.EquivariantStable.StableTheory · TopComb</title>
+<meta name="description" content="Lean module TopComb.KTheory.EquivariantStable.StableTheory of TopComb. Equivariant K-theory as a stable equivariant cohomology theory. Let G be a finite group.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.KTheory.EquivariantStable.StableTheory/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.KTheory.EquivariantStable.StableTheory">
+<meta property="og:description" content="Lean module TopComb.KTheory.EquivariantStable.StableTheory of TopComb. Equivariant K-theory as a stable equivariant cohomology theory. Let G be a finite group.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.KTheory.EquivariantStable.StableTheory/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.KTheory.EquivariantStable.StableTheory">
+<meta name="twitter:description" content="Lean module TopComb.KTheory.EquivariantStable.StableTheory of TopComb. Equivariant K-theory as a stable equivariant cohomology theory. Let G be a finite group.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StableTheory</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant K-theory as a stable equivariant cohomology theory</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a finite group. The groups <code>K̃_G^m(X)</code>, <code>m ∈ ℤ</code>, of pointed compact Hausdorff <code>G</code>-spaces form a stable equivariant cohomology theory in the sense of <code>TopComb.StableCohomologyTheory</code>, with the grading group <code>R(G) × ℤ</code>: <code>h^{(r, m)}(X) = K̃_G^m(X) = K̃_G(S^{|m|} ∧ X)</code>. The element <code>V ∈ R(G)</code> of a complex representation has the degree <code>(V, 0)</code>, and the suspension isomorphism <code>h^a(X) ≅ h^{a+V}(S^V ∧ X)</code> is the Thom isomorphism.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.EquivariantStable.StableTheory</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3d0fb0ef755f4f92">
+<h3><a href="#d-3d0fb0ef755f4f92">TopComb.EquivariantStable.suspendedK</a></h3>
+<p>The functor <code>X ↦ K̃_G^{-n}(X) = K̃_G(Sⁿ ∧ X)</code>.</p><pre class="source" tabindex="0"><code>def suspendedK (n : ℕ) : C.FullSubcategoryᵒᵖ ⥤ AddCommGrpCat.{max 1 u v} where
+  obj X := .of (reducedContinuousK ((suspension (TrivialRep G n)).obj X.unop.obj))
+  map f := AddCommGrpCat.ofHom
+    (reducedKMap ((suspension (TrivialRep G n)).map f.unop.hom)).toAddMonoidHom
+  map_id X := by
+    refine AddCommGrpCat.ext fun y ↦ ?_
+    refine (congrArg (reducedKMap · y) ((suspension (TrivialRep G n)).map_id X.unop.obj)).trans ?_
+    exact LinearMap.congr_fun (reducedKMap_id _) y
+  map_comp f g := by
+    refine AddCommGrpCat.ext fun y ↦ ?_
+    refine (congrArg (reducedKMap · y)
+      ((suspension (TrivialRep G n)).map_comp g.unop.hom f.unop.hom)).trans ?_
+    exact LinearMap.congr_fun (reducedKMap_comp _ _) y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L676">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d162ac06a1c9a59d">
+<h3><a href="#d-d162ac06a1c9a59d">TopComb.EquivariantStable.suspendedK_map_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem suspendedK_map_apply (n : ℕ) {X Y : C.FullSubcategory} (f : X ⟶ Y) (y) :
+    (suspendedK C n).map f.op y = reducedKMap ((suspension (TrivialRep G n)).map f.hom) y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc28f319e32ea3cb">
+<h3><a href="#d-bc28f319e32ea3cb">TopComb.EquivariantStable.degreeShift</a></h3>
+<p>The identification of the functors <code>K̃_G^{-n}</code> and <code>K̃_G^{-n'}</code> for <code>n = n'</code>.</p><pre class="source" tabindex="0"><code>def degreeShift {n n&#39; : ℕ} (h : n = n&#39;) : suspendedK C n ⟶ suspendedK C n&#39; :=
+  eqToHom (congrArg (suspendedK C) h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L684">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4e5071ecc60a9329">
+<h3><a href="#d-4e5071ecc60a9329">TopComb.EquivariantStable.degreeShift_rfl</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeShift_rfl (n : ℕ) : degreeShift C (rfl : n = n) = 𝟙 _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c987a71c132f6b8">
+<h3><a href="#d-4c987a71c132f6b8">TopComb.EquivariantStable.degreeShift_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeShift_comp {n n&#39; n&#39;&#39; : ℕ} (h : n = n&#39;) (h&#39; : n&#39; = n&#39;&#39;) :
+    degreeShift C h ≫ degreeShift C h&#39; = degreeShift C (h.trans h&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0266e4b8a2426a9">
+<h3><a href="#d-f0266e4b8a2426a9">TopComb.EquivariantStable.degreeShift_app_comp</a></h3>
+<p>Two identifications of the degrees can be composed.</p><pre class="source" tabindex="0"><code>theorem degreeShift_app_comp {n n&#39; n&#39;&#39; : ℕ} (h : n = n&#39;) (h&#39; : n&#39; = n&#39;&#39;) (X) :
+    (degreeShift C h).app X ≫ (degreeShift C h&#39;).app X = (degreeShift C (h.trans h&#39;)).app X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L692">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-42be7ee247d7d754">
+<h3><a href="#d-42be7ee247d7d754">TopComb.EquivariantStable.lowerHom</a></h3>
+<p>The suspension map <code>K̃_G^{-n-1}(X) → K̃_G^{-n}(S¹ ∧ X)</code>.</p><pre class="source" tabindex="0"><code>def lowerHom (n : ℕ) (X : C.FullSubcategory) (hX : C ((suspension (TrivialRep G 1)).obj X.obj)) :
+    (suspendedK C (n + 1)).obj (.op X) ⟶ (suspendedK C n).obj (.op ⟨_, hX⟩) :=
+  AddCommGrpCat.ofHom (lowerK n X.obj).toLinearMap.toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L700">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e02b147c3b7f4cb">
+<h3><a href="#d-9e02b147c3b7f4cb">TopComb.EquivariantStable.lowerHom_naturality</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowerHom_naturality (n : ℕ) {X Y : C.FullSubcategory} (f : X ⟶ Y) (hX) (hY) :
+    (suspendedK C (n + 1)).map f.op ≫ lowerHom n X hX = lowerHom n Y hY ≫
+      (suspendedK C n).map (Quiver.Hom.op (ObjectProperty.homMk
+        ((suspension (TrivialRep G 1)).map f.hom) : (⟨_, hX⟩ : C.FullSubcategory) ⟶ ⟨_, hY⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc4cc66632d80551">
+<h3><a href="#d-dc4cc66632d80551">TopComb.EquivariantStable.raiseHom</a></h3>
+<p>The suspension map <code>K̃_G^{-n}(X) → K̃_G^{-n-1}(S¹ ∧ X)</code>, the composite with the periodicity isomorphism.</p><pre class="source" tabindex="0"><code>def raiseHom (n : ℕ) (X : C.FullSubcategory) (hX : C ((suspension (TrivialRep G 1)).obj X.obj)) :
+    (suspendedK C n).obj (.op X) ⟶ (suspendedK C (n + 1)).obj (.op ⟨_, hX⟩) :=
+  AddCommGrpCat.ofHom (raiseK n (hC _ X.property)).toLinearMap.toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L708">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e1f9e0e8ef634fb">
+<h3><a href="#d-8e1f9e0e8ef634fb">TopComb.EquivariantStable.raiseHom_naturality</a></h3>
+<pre class="source" tabindex="0"><code>theorem raiseHom_naturality (n : ℕ) {X Y : C.FullSubcategory} (f : X ⟶ Y) (hX) (hY) :
+    (suspendedK C n).map f.op ≫ raiseHom hC n X hX = raiseHom hC n Y hY ≫
+      (suspendedK C (n + 1)).map (Quiver.Hom.op (ObjectProperty.homMk
+        ((suspension (TrivialRep G 1)).map f.hom) : (⟨_, hX⟩ : C.FullSubcategory) ⟶ ⟨_, hY⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b39bc5cdd0c01663">
+<h3><a href="#d-b39bc5cdd0c01663">TopComb.EquivariantStable.thomHom</a></h3>
+<p>The Thom isomorphism <code>K̃_G^{-n}(X) → K̃_G^{-n}(S^V ∧ X)</code>.</p><pre class="source" tabindex="0"><code>def thomHom (V : ComplexRep G) (n : ℕ) (X : C.FullSubcategory)
+    (hX : C ((suspension V).obj X.obj)) :
+    (suspendedK C n).obj (.op X) ⟶ (suspendedK C n).obj (.op ⟨_, hX⟩) :=
+  AddCommGrpCat.ofHom (complexDegreeThom V n (hC _ X.property)).toLinearMap.toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L716">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-085ca1838fa5b56f">
+<h3><a href="#d-085ca1838fa5b56f">TopComb.EquivariantStable.thomHom_naturality</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_naturality (V : ComplexRep G) (n : ℕ) {X Y : C.FullSubcategory} (f : X ⟶ Y) (hX)
+    (hY) : (suspendedK C n).map f.op ≫ thomHom hC V n X hX = thomHom hC V n Y hY ≫
+      (suspendedK C n).map (Quiver.Hom.op (ObjectProperty.homMk ((suspension V).map f.hom) :
+        (⟨_, hX⟩ : C.FullSubcategory) ⟶ ⟨_, hY⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7671bcd4da10eaa">
+<h3><a href="#d-a7671bcd4da10eaa">TopComb.EquivariantStable.thomHom_degreeShift</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_degreeShift (V : ComplexRep G) {n n&#39; : ℕ} (h : n = n&#39;) (X : C.FullSubcategory)
+    (hX) : thomHom hC V n X hX ≫ (degreeShift C h).app _ =
+      (degreeShift C h).app _ ≫ thomHom hC V n&#39; X hX</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6729c2f2bf19e166">
+<h3><a href="#d-6729c2f2bf19e166">TopComb.EquivariantStable.thomHom_prod</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_prod (U V : ComplexRep G) (n : ℕ) (X : C.FullSubcategory) (hV) (hU) (hUV) :
+    thomHom hC V n X hV ≫ thomHom hC U n ⟨_, hV⟩ hU =
+      thomHom hC (U.prod V) n X hUV ≫ (suspendedK C n).map (Quiver.Hom.op
+        (ObjectProperty.homMk (suspensionProd U V X.obj) :
+          (⟨_, hU⟩ : C.FullSubcategory) ⟶ ⟨_, hUV⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d1e7a9b3404fafe">
+<h3><a href="#d-7d1e7a9b3404fafe">TopComb.EquivariantStable.thomHom_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_congr {U V : ComplexRep G} (e : U ≃ₗ[ℂ] V)
+    (he : ∀ (g : G) u, e (g • u) = g • e u) (n : ℕ) (X : C.FullSubcategory) (hU) (hV) :
+    thomHom hC V n X hV ≫ (suspendedK C n).map (Quiver.Hom.op
+      (ObjectProperty.homMk (suspensionCongr e he X.obj) :
+        (⟨_, hU⟩ : C.FullSubcategory) ⟶ ⟨_, hV⟩)) = thomHom hC U n X hU</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2d521d22ab15179">
+<h3><a href="#d-c2d521d22ab15179">TopComb.EquivariantStable.lowerHom_thomHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowerHom_thomHom (V : ComplexRep G) (n : ℕ) (X : C.FullSubcategory) (h1) (hV1) (hV) (h1V) :
+    lowerHom n X h1 ≫ thomHom hC V n ⟨_, h1⟩ hV1 ≫ (suspendedK C n).map (Quiver.Hom.op
+        (ObjectProperty.homMk (suspensionTwist V X.obj) :
+          (⟨_, h1V⟩ : C.FullSubcategory) ⟶ ⟨_, hV1⟩)) =
+      thomHom hC V (n + 1) X hV ≫ lowerHom n ⟨_, hV⟩ h1V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d217a83e3afe670">
+<h3><a href="#d-1d217a83e3afe670">TopComb.EquivariantStable.raiseHom_thomHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem raiseHom_thomHom (V : ComplexRep G) (n : ℕ) (X : C.FullSubcategory) (h1) (hV1) (hV) (h1V) :
+    raiseHom hC n X h1 ≫ thomHom hC V (n + 1) ⟨_, h1⟩ hV1 ≫ (suspendedK C (n + 1)).map
+        (Quiver.Hom.op (ObjectProperty.homMk (suspensionTwist V X.obj) :
+          (⟨_, h1V⟩ : C.FullSubcategory) ⟶ ⟨_, hV1⟩)) =
+      thomHom hC V n X hV ≫ raiseHom hC n ⟨_, hV⟩ h1V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a16b0c6aa21f9e02">
+<h3><a href="#d-a16b0c6aa21f9e02">TopComb.EquivariantStable.integralSuspension</a></h3>
+<p>The suspension map <code>σ : K̃_G^m(X) → K̃_G^{m+1}(S¹ ∧ X)</code>, <code>m ∈ ℤ</code>. For <code>m &lt; 0</code> it comes from the homeomorphism <code>Sⁿ ∧ S¹ ∧ X ≅ Sⁿ⁺¹ ∧ X</code>; for <code>m ≥ 0</code> it also contains the periodicity isomorphism.</p><pre class="source" tabindex="0"><code>def integralSuspension : ∀ (m : ℤ) (X : C.FullSubcategory)
+    (hX : C ((suspension (TrivialRep G 1)).obj X.obj)),
+    (suspendedK C m.natAbs).obj (.op X) ⟶ (suspendedK C (m + 1).natAbs).obj (.op ⟨_, hX⟩)
+  | .ofNat n, X, hX =&gt; raiseHom hC n X hX
+  | .negSucc n, X, hX =&gt; lowerHom n X hX ≫ (degreeShift C (by omega)).app _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L174">Source · L174 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L724">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0a512739abcbd4eb">
+<h3><a href="#d-0a512739abcbd4eb">TopComb.EquivariantStable.isIso_integralSuspension</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_integralSuspension (m : ℤ) (X : C.FullSubcategory) (hX) :
+    IsIso (integralSuspension hC m X hX)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-077540bdce245aed">
+<h3><a href="#d-077540bdce245aed">TopComb.EquivariantStable.integralSuspension_naturality</a></h3>
+<pre class="source" tabindex="0"><code>theorem integralSuspension_naturality (m : ℤ) {X Y : C.FullSubcategory} (f : X ⟶ Y) (hX) (hY) :
+    (suspendedK C m.natAbs).map f.op ≫ integralSuspension hC m X hX =
+      integralSuspension hC m Y hY ≫ (suspendedK C (m + 1).natAbs).map
+        (Quiver.Hom.op (ObjectProperty.homMk ((suspension (TrivialRep G 1)).map f.hom) :
+          (⟨_, hX⟩ : C.FullSubcategory) ⟶ ⟨_, hY⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a605cfa3cd4e3d0">
+<h3><a href="#d-8a605cfa3cd4e3d0">TopComb.EquivariantStable.integralSuspension_thomHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem integralSuspension_thomHom (V : ComplexRep G) (m : ℤ) (X : C.FullSubcategory) (h1) (hV1)
+    (hV) (h1V) :
+    integralSuspension hC m X h1 ≫ thomHom hC V (m + 1).natAbs ⟨_, h1⟩ hV1 ≫
+        (suspendedK C (m + 1).natAbs).map (Quiver.Hom.op
+          (ObjectProperty.homMk (suspensionTwist V X.obj) :
+            (⟨_, h1V⟩ : C.FullSubcategory) ⟶ ⟨_, hV1⟩)) =
+      thomHom hC V m.natAbs X hV ≫ integralSuspension hC m ⟨_, hV⟩ h1V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19e64c5f177c9059">
+<h3><a href="#d-19e64c5f177c9059">TopComb.EquivariantStable.thomHom_naturality_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_naturality_shift (V : ComplexRep G) {n n₁ : ℕ} (e₁ : n = n₁)
+    {X Y : C.FullSubcategory}
+    (f : X ⟶ Y) (hX) (hY) :
+    (suspendedK C n).map f.op ≫ thomHom hC V n X hX ≫ (degreeShift C e₁).app _ =
+      (thomHom hC V n Y hY ≫ (degreeShift C e₁).app _) ≫ (suspendedK C n₁).map (Quiver.Hom.op
+        (ObjectProperty.homMk ((suspension V).map f.hom) :
+          (⟨_, hX⟩ : C.FullSubcategory) ⟶ ⟨_, hY⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c290392b2f4c6a85">
+<h3><a href="#d-c290392b2f4c6a85">TopComb.EquivariantStable.isIso_thomHom_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_thomHom_shift (V : ComplexRep G) {n n₁ : ℕ} (e₁ : n = n₁) (X : C.FullSubcategory)
+    (hX) : IsIso (thomHom hC V n X hX ≫ (degreeShift C e₁).app _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L233">Source · L233 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6152fac32849ea32">
+<h3><a href="#d-6152fac32849ea32">TopComb.EquivariantStable.thomHom_prod_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_prod_shift (U V : ComplexRep G) {n n₁ n₂ n₃ : ℕ} (e₁ : n = n₁) (e₂ : n₁ = n₂)
+    (e₃ : n₂ = n₃) (X : C.FullSubcategory) (hV) (hU) (hUV) :
+    (thomHom hC V n X hV ≫ (degreeShift C e₁).app _) ≫
+        (thomHom hC U n₁ ⟨_, hV⟩ hU ≫ (degreeShift C e₂).app _) ≫ (degreeShift C e₃).app _ =
+      (thomHom hC (U.prod V) n X hUV ≫ (degreeShift C ((e₁.trans e₂).trans e₃)).app _) ≫
+        (suspendedK C n₃).map (Quiver.Hom.op (ObjectProperty.homMk (suspensionProd U V X.obj) :
+          (⟨_, hU⟩ : C.FullSubcategory) ⟶ ⟨_, hUV⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-713b8ce33bc33b81">
+<h3><a href="#d-713b8ce33bc33b81">TopComb.EquivariantStable.thomHom_congr_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem thomHom_congr_shift {U V : ComplexRep G} (e : U ≃ₗ[ℂ] V)
+    (he : ∀ (g : G) u, e (g • u) = g • e u) {n n₁ n₂ : ℕ} (e₁ : n = n₁) (e₂ : n₁ = n₂)
+    (X : C.FullSubcategory) (hU) (hV) :
+    (thomHom hC V n X hV ≫ (degreeShift C e₁).app _) ≫ (suspendedK C n₁).map (Quiver.Hom.op
+        (ObjectProperty.homMk (suspensionCongr e he X.obj) :
+          (⟨_, hU⟩ : C.FullSubcategory) ⟶ ⟨_, hV⟩)) ≫ (degreeShift C e₂).app _ =
+      thomHom hC U n X hU ≫ (degreeShift C (e₁.trans e₂)).app _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b45e241b3a95a8a">
+<h3><a href="#d-1b45e241b3a95a8a">TopComb.EquivariantStable.integralSuspension_thomHom_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem integralSuspension_thomHom_shift (V : ComplexRep G) {m m₁ : ℤ} (e₁ : m = m₁) {n : ℕ}
+    (e₂ : (m + 1).natAbs = n) (e₃ : n = (m₁ + 1).natAbs) (X : C.FullSubcategory) (h1) (hV1) (hV)
+    (h1V) :
+    integralSuspension hC m X h1 ≫
+        (thomHom hC V (m + 1).natAbs ⟨_, h1⟩ hV1 ≫ (degreeShift C e₂).app _) ≫
+          (suspendedK C n).map (Quiver.Hom.op (ObjectProperty.homMk (suspensionTwist V X.obj) :
+            (⟨_, h1V⟩ : C.FullSubcategory) ⟶ ⟨_, hV1⟩)) ≫ (degreeShift C e₃).app _ =
+      (thomHom hC V m.natAbs X hV ≫ (degreeShift C (congrArg Int.natAbs e₁)).app _) ≫
+        integralSuspension hC m₁ ⟨_, hV⟩ h1V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L258">Source · L258 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d0313de854cf3ab">
+<h3><a href="#d-8d0313de854cf3ab">TopComb.EquivariantStable.stableK</a></h3>
+<p>Equivariant K-theory is a stable equivariant cohomology theory (T. tom Dieck, *Transformation Groups*, p. 291). For a finite group <code>G</code> and a class <code>C</code> of pointed compact Hausdorff <code>G</code>-spaces, the groups <code>h^{(r, m)}(X) = K̃_G^m(X) = K̃_G(S^{|m|} ∧ X)</code>, with the Thom isomorphisms as the suspension isomorphisms <code>σ^V : h^a(X) ≅ h^{a+V}(S^V ∧ X)</code>, form a stable equivariant cohomology theory which is graded over <code>R(G) × ℤ</code>.</p><pre class="source" tabindex="0"><code>def stableK : StableCohomologyTheory.{v, u, max 1 u v} C (repRing ℂ G × ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/EquivariantStable/StableTheory.lean#L284">Source · L284 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantStable.lean#L732">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableLocalization.CohomologyTheory/">TopComb.EquivariantHomotopy.StableLocalization.CohomologyTheory</a><a class="ref" href="../../modules/TopComb.KTheory.EquivariantStable.DegreeSuspensions/">TopComb.KTheory.EquivariantStable.DegreeSuspensions</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.EquivariantProducts.StableTransfer/">TopComb.KTheory.EquivariantProducts.StableTransfer</a><a class="ref" href="../../modules/TopComb.KTheory.EquivariantStable.CompactSpaces/">TopComb.KTheory.EquivariantStable.CompactSpaces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

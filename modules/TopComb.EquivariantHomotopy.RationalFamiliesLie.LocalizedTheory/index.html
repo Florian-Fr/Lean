@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory of TopComb. Localization of an equivariant homology theory. Let h be an equivariant homology theory for the topological group G and D a multiplicative set of integers.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory of TopComb. Localization of an equivariant homology theory. Let h be an equivariant homology theory for the topological group G and D a multiplicative set of integers.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory of TopComb. Localization of an equivariant homology theory. Let h be an equivariant homology theory for the topological group G and D a multiplicative set of integers.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalizedTheory</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Localization of an equivariant homology theory</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>h</code> be an equivariant homology theory for the topological group <code>G</code> and <code>D</code> a multiplicative set of integers. Since localization is exact, the groups <code>D⁻¹h_q(X, A)</code> form a homology theory <code>h.localize D</code>; for the integers prime to a prime number <code>p</code> it is the theory <code>h_(p)</code> of T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), Section IV.10, p. 286.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.RationalFamiliesLie.LocalizedTheory</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cf4a6c2d5e1e9951">
+<h3><a href="#d-cf4a6c2d5e1e9951">TopComb.notDvdSubmonoid</a></h3>
+<p>The integers which are not divisible by <code>p</code>, for a prime number <code>p</code> or <code>p = 0</code>.</p><pre class="source" tabindex="0"><code>def notDvdSubmonoid (p : ℕ) (hp : p.Prime ∨ p = 0) : Submonoid ℤ where
+  carrier := {n | ¬ (p : ℤ) ∣ n}
+  one_mem&#39; := by
+    rcases hp with hp | rfl
+    · exact fun h =&gt; hp.one_lt.ne&#39; (by exact_mod_cast Int.eq_one_of_dvd_one p.cast_nonneg h)
+    · simp
+  mul_mem&#39; {a b} ha hb := by
+    rcases hp with hp | rfl
+    · exact fun h =&gt; ((Nat.prime_iff_prime_int.1 hp).dvd_or_dvd h).elim ha hb
+    · simp only [Nat.cast_zero, zero_dvd_iff, mem_ofPred_eq] at ha hb ⊢
+      exact mul_ne_zero ha hb</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L303">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a738c545e0dafd2">
+<h3><a href="#d-4a738c545e0dafd2">TopComb.mem_notDvdSubmonoid</a></h3>
+<p>The elements of <code>notDvdSubmonoid p hp</code> are the integers which are not divisible by <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem mem_notDvdSubmonoid {p : ℕ} {hp : p.Prime ∨ p = 0} {n : ℤ} :
+    n ∈ notDvdSubmonoid p hp ↔ ¬ (p : ℤ) ∣ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-920aa404e0e62cd9">
+<h3><a href="#d-920aa404e0e62cd9">TopComb.neg_mem_notDvdSubmonoid</a></h3>
+<p>If <code>p</code> does not divide <code>n</code>, then <code>p</code> does not divide <code>-n</code>.</p><pre class="source" tabindex="0"><code>theorem neg_mem_notDvdSubmonoid {p : ℕ} {hp : p.Prime ∨ p = 0} {n : ℤ}
+    (hn : n ∈ notDvdSubmonoid p hp) : -n ∈ notDvdSubmonoid p hp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L319">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b80eabacbc4905c6">
+<h3><a href="#d-b80eabacbc4905c6">TopComb.localizeHom</a></h3>
+<p>The homomorphism <code>D⁻¹A → D⁻¹B</code> induced by a homomorphism <code>A → B</code> of abelian groups.</p><pre class="source" tabindex="0"><code>def localizeHom (f : A →+ B) : LocalizedModule D A →+ LocalizedModule D B :=
+  (LocalizedModule.map D f.toIntLinearMap).toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L327">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-398fc35c7ef28ab1">
+<h3><a href="#d-398fc35c7ef28ab1">TopComb.localizeHom_mk</a></h3>
+<p><code>D⁻¹f</code> maps the fraction <code>x / d</code> to <code>f(x) / d</code>.</p><pre class="source" tabindex="0"><code>theorem localizeHom_mk (f : A →+ B) (x : A) (d : D) :
+    localizeHom D f (LocalizedModule.mk x d) = LocalizedModule.mk (f x) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L335">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc76b060dbbe16f9">
+<h3><a href="#d-bc76b060dbbe16f9">TopComb.localizeHom_id</a></h3>
+<p><code>D⁻¹id = id</code>.</p><pre class="source" tabindex="0"><code>theorem localizeHom_id (x : LocalizedModule D A) :
+    localizeHom D (AddMonoidHom.id A) x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L343">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d337cfe7c42e851">
+<h3><a href="#d-7d337cfe7c42e851">TopComb.localizeHom_comp</a></h3>
+<p><code>D⁻¹(g ∘ f) = D⁻¹g ∘ D⁻¹f</code>.</p><pre class="source" tabindex="0"><code>theorem localizeHom_comp (f : A →+ B) (g : B →+ C) (x : LocalizedModule D A) :
+    localizeHom D (g.comp f) x = localizeHom D g (localizeHom D f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L351">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-45bdd30ad7d75134">
+<h3><a href="#d-45bdd30ad7d75134">TopComb.localizeHom_square</a></h3>
+<p>Localization of a commutative square of abelian groups.</p><pre class="source" tabindex="0"><code>theorem localizeHom_square {B&#39; : Type v} [AddCommGroup B&#39;] {f : A →+ B} {g : B →+ C}
+    {f&#39; : A →+ B&#39;} {g&#39; : B&#39; →+ C} (h : ∀ x, g (f x) = g&#39; (f&#39; x)) (x : LocalizedModule D A) :
+    localizeHom D g (localizeHom D f x) = localizeHom D g&#39; (localizeHom D f&#39; x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L359">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f1a7dcf175c4252e">
+<h3><a href="#d-f1a7dcf175c4252e">TopComb.exact_localizeHom</a></h3>
+<p>Localization is exact.</p><pre class="source" tabindex="0"><code>theorem exact_localizeHom {f : A →+ B} {g : B →+ C} (hfg : Exact f g) :
+    Exact (localizeHom D f) (localizeHom D g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L367">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7815820d9032d0e5">
+<h3><a href="#d-7815820d9032d0e5">TopComb.bijective_localizeHom</a></h3>
+<p>The localization of an isomorphism is an isomorphism.</p><pre class="source" tabindex="0"><code>theorem bijective_localizeHom {f : A →+ B} (hf : Bijective f) : Bijective (localizeHom D f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L375">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3036f96847665e8d">
+<h3><a href="#d-3036f96847665e8d">TopComb.bijective_localizeHom_of_torsion</a></h3>
+<p>An endomorphism <code>f</code> of <code>A</code> such that <code>f w = w f</code> is multiplication by an element of <code>D</code> up to <code>D</code>-torsion is an isomorphism after localization.</p><pre class="source" tabindex="0"><code>theorem bijective_localizeHom_of_torsion {f w : A →+ A} (hfw : ∀ x, f (w x) = w (f x)) {m : ℤ}
+    (hm : m ∈ D) (h : ∀ x, ∃ d ∈ D, d • f (w x) = d • m • x) : Bijective (localizeHom D f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L383">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e5f7f6ff2fe51315">
+<h3><a href="#d-e5f7f6ff2fe51315">TopComb.DividesUpToTorsion</a></h3>
+<p>Every element of <code>S</code> divides an element of <code>D</code> up to <code>D</code>-torsion of <code>M</code>.</p><pre class="source" tabindex="0"><code>def DividesUpToTorsion (D : Submonoid ℤ) (S : Submonoid R) (M : Type*) [AddCommGroup M]
+    [Module R M] : Prop :=
+  ∀ s ∈ S, ∃ w : R, ∃ m ∈ D, ∀ x : M, ∃ d ∈ D, d • s • w • x = d • m • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L390">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-201265a1e6e4f950">
+<h3><a href="#d-201265a1e6e4f950">TopComb.localizedToLocalized</a></h3>
+<p>The canonical map <code>D⁻¹M → S⁻¹M</code>, <code>x / d ↦ x / d</code>, for a multiplicative set <code>S</code> which contains the integers of <code>D</code>.</p><pre class="source" tabindex="0"><code>def localizedToLocalized (hDS : ∀ d ∈ D, ((d : ℤ) : R) ∈ S) :
+    LocalizedModule D M →+ LocalizedModule S M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L397">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ff1d948dc8b02d7e">
+<h3><a href="#d-ff1d948dc8b02d7e">TopComb.localizedToLocalized_mk</a></h3>
+<p>The canonical map <code>D⁻¹M → S⁻¹M</code> maps <code>x / d</code> to <code>x / d</code>.</p><pre class="source" tabindex="0"><code>theorem localizedToLocalized_mk (hDS : ∀ d ∈ D, ((d : ℤ) : R) ∈ S) (x : M) (d : D) :
+    localizedToLocalized hDS (LocalizedModule.mk x d) =
+      LocalizedModule.mk x ⟨((d : ℤ) : R), hDS _ d.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L404">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0c7544684e5dcac">
+<h3><a href="#d-e0c7544684e5dcac">TopComb.bijective_localizedToLocalized</a></h3>
+<p>Two localizations which agree. Let <code>S ⊆ R</code> contain the integers of <code>D</code>, and let every element of <code>S</code> divide an element of <code>D</code> up to <code>D</code>-torsion of <code>M</code>. Then the canonical map <code>D⁻¹M → S⁻¹M</code> is an isomorphism.</p><pre class="source" tabindex="0"><code>theorem bijective_localizedToLocalized (hDS : ∀ d ∈ D, ((d : ℤ) : R) ∈ S)
+    (h : DividesUpToTorsion D S M) :
+    Bijective (localizedToLocalized hDS : LocalizedModule D M →+ LocalizedModule S M)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L411">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-555f6b5706aca860">
+<h3><a href="#d-555f6b5706aca860">TopComb.GHomologyTheory.localize</a></h3>
+<p>The localization of a homology theory at a multiplicative set <code>D</code> of integers: <code>(X, A) ↦ D⁻¹h_q(X, A)</code>.</p><pre class="source" tabindex="0"><code>def localize (h : GHomologyTheory.{v} G) (D : Submonoid ℤ) : GHomologyTheory.{v} G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L419">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3e08bc549a4a0324">
+<h3><a href="#d-3e08bc549a4a0324">TopComb.GHomologyTheory.Hom.localize</a></h3>
+<p>The transformation <code>D⁻¹h → D⁻¹k</code> induced by a transformation <code>h → k</code> of homology theories.</p><pre class="source" tabindex="0"><code>def Hom.localize {h k : GHomologyTheory.{v} G} (t : Hom h k) (D : Submonoid ℤ) :
+    Hom (h.localize D) (k.localize D) where
+  app q :=
+    { app := fun P =&gt; AddCommGrpCat.ofHom (localizeHom D ((t.app q).app P).hom)
+      naturality := fun P Q f =&gt; by
+        ext x
+        exact localizeHom_square D (t.app_map q f) x }
+  comm q P := by
+    ext x
+    exact localizeHom_square D (fun z =&gt; ConcreteCategory.congr_hom (t.comm q P) z) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L248">Source · L248 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L427">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cf3ff7dac571abbe">
+<h3><a href="#d-cf3ff7dac571abbe">TopComb.GHomologyTheory.Hom.localize_app_mk</a></h3>
+<p>The transformation <code>D⁻¹t</code> on fractions.</p><pre class="source" tabindex="0"><code>theorem Hom.localize_app_mk {h k : GHomologyTheory.{v} G} (t : Hom h k) (D : Submonoid ℤ) (q : ℤ)
+    (P : GTopPair G) (x : (h.h q).obj P) (d : D) :
+    ((t.localize D).app q).app P (LocalizedModule.mk x d) =
+      LocalizedModule.mk ((t.app q).app P x) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/RationalFamiliesLie/LocalizedTheory.lean#L260">Source · L260 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/RationalFamiliesLie.lean#L435">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.RationalFamiliesLie.TorsionTransformations/">TopComb.EquivariantHomotopy.RationalFamiliesLie.TorsionTransformations</a><span class="ref muted">Mathlib.Algebra.Module.LocalizedModule.Exact</span><span class="ref muted">Mathlib.Algebra.Module.LocalizedModule.Submodule</span><span class="ref muted">Mathlib.Data.Nat.Prime.Int</span><span class="ref muted">Mathlib.Algebra.Module.LocalizedModule.Int</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.RationalFamiliesLie.OrbitTransfers/">TopComb.EquivariantHomotopy.RationalFamiliesLie.OrbitTransfers</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

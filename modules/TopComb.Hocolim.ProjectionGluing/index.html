@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Hocolim.ProjectionGluing · TopComb</title>
+<meta name="description" content="Lean module TopComb.Hocolim.ProjectionGluing of TopComb. The gluing lemma by homotopy colimits. Let U be a covering of X and V a covering of Y with the same index set, and let f : X → Y be a map with f (U i) ⊆ V i.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Hocolim.ProjectionGluing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Hocolim.ProjectionGluing">
+<meta property="og:description" content="Lean module TopComb.Hocolim.ProjectionGluing of TopComb. The gluing lemma by homotopy colimits. Let U be a covering of X and V a covering of Y with the same index set, and let f : X → Y be a map with f (U i) ⊆ V i.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Hocolim.ProjectionGluing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Hocolim.ProjectionGluing">
+<meta name="twitter:description" content="Lean module TopComb.Hocolim.ProjectionGluing of TopComb. The gluing lemma by homotopy colimits. Let U be a covering of X and V a covering of Y with the same index set, and let f : X → Y be a map with f (U i) ⊆ V i.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProjectionGluing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The gluing lemma by homotopy colimits</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>U</code> be a covering of <code>X</code> and <code>V</code> a covering of <code>Y</code> with the same index set, and let <code>f : X → Y</code> be a map with <code>f (U i) ⊆ V i</code>. The restrictions of <code>f</code> to the intersections <code>⋂ i ∈ S, U i</code> form a map of nerve diagrams, <code>TopComb.nerveDiagramMap</code>. If they are homotopy equivalences, then the map of homotopy colimits is a homotopy equivalence. The square of this map, of <code>f</code> and of the two projections commutes, so <code>f</code> is a homotopy equivalence as soon as the projections are (…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Hocolim.ProjectionGluing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9b4d4193cbe7e0cf">
+<h3><a href="#d-9b4d4193cbe7e0cf">TopComb.nerveDiagramMap</a></h3>
+<p>The map of nerve diagrams given by a map <code>f</code> with <code>f (U i) ⊆ V i</code>: the restrictions of <code>f</code> to the intersections <code>⋂ i ∈ S, U i</code>.</p><pre class="source" tabindex="0"><code>def nerveDiagramMap (hf : ∀ i, MapsTo f (U i) (V i)) : nerveDiagram K U ⟶ nerveDiagram K V where
+  app v := TopCat.ofHom ⟨fun x =&gt; (⟨f (subspaceDiagramVal (hA := antitone_faceInter K U) x),
+      mem_faceInter.mpr fun i hi =&gt; hf i (mem_faceInter.mp (subspaceDiagramVal_mem x) i hi)⟩ :
+        faceInter K V (Chain.obj v 0)),
+    (f.continuous.comp continuous_subspaceDiagramVal).subtype_mk _⟩
+  naturality e := by
+    ext x
+    refine subspaceDiagramVal_injective (hA := antitone_faceInter K V) ?_
+    refine Eq.trans ?_ (subspaceDiagram_map_val (antitone_faceInter K V) e _).symm
+    exact congrArg f (subspaceDiagram_map_val (antitone_faceInter K U) e x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L971">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c092b8295a190c82">
+<h3><a href="#d-c092b8295a190c82">TopComb.nerveProj_hocolimMap</a></h3>
+<p>The projections are natural: the square of <code>f</code>, of the map of homotopy colimits, and of the projections commutes.</p><pre class="source" tabindex="0"><code>theorem nerveProj_hocolimMap (hf : ∀ i, MapsTo f (U i) (V i)) (z : hocolim (nerveDiagram K U)) :
+    nerveProj K V (hocolimMap (nerveDiagramMap K hf) z) = f (nerveProj K U z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L978">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2123873973e31bcd">
+<h3><a href="#d-2123873973e31bcd">TopComb.exists_homotopyEquiv_hocolimMap_nerveDiagramMap</a></h3>
+<p>If the restrictions of <code>f</code> to the intersections <code>⋂ i ∈ S, U i → ⋂ i ∈ S, V i</code> for the faces <code>S</code> of <code>K</code> are homotopy equivalences, then the map of the homotopy colimits of the nerve diagrams is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_hocolimMap_nerveDiagramMap (hf : ∀ i, MapsTo f (U i) (V i))
+    (h : ∀ S ∈ K, IsHomotopyEquivOn f (⋂ i ∈ S, U i) (⋂ i ∈ S, V i)) :
+    ∃ e : hocolim (nerveDiagram K U) ≃ₕ hocolim (nerveDiagram K V),
+      e.toFun = (hocolimMap (nerveDiagramMap K hf)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L986">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-304f7b127865e7e7">
+<h3><a href="#d-304f7b127865e7e7">TopComb.exists_homotopyEquiv_of_nerveProj</a></h3>
+<p>The gluing lemma, general form. Let the restrictions of <code>f</code> to the intersections <code>⋂ i ∈ S, U i → ⋂ i ∈ S, V i</code> for the faces <code>S</code> of <code>K</code> be homotopy equivalences. If the projections of the homotopy colimits of the nerve diagrams of <code>U</code> and <code>V</code> to <code>X</code> and to <code>Y</code> are homotopy equivalences, then <code>f</code> is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_of_nerveProj
+    (h : ∀ S ∈ K, IsHomotopyEquivOn f (⋂ i ∈ S, U i) (⋂ i ∈ S, V i))
+    (hX : ∃ e : hocolim (nerveDiagram K U) ≃ₕ X, e.toFun = nerveProj K U)
+    (hY : ∃ e : hocolim (nerveDiagram K V) ≃ₕ Y, e.toFun = nerveProj K V) :
+    ∃ e : X ≃ₕ Y, e.toFun = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L994">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4bbf8d5ed4815e5d">
+<h3><a href="#d-4bbf8d5ed4815e5d">TopComb.nerveProj_hocolimMap_segalMap</a></h3>
+<p>The map as a composition: <code>f</code> is the composition of the Segal map of <code>X</code>, of the map of the homotopy colimits of the nerve diagrams, and of the projection to <code>Y</code>.</p><pre class="source" tabindex="0"><code>theorem nerveProj_hocolimMap_segalMap (hf : ∀ i, MapsTo f (U i) (V i)) (φ : PartitionOfUnity ι X)
+    (hU : ∀ i, IsOpen (U i)) (hφ : φ.IsSubordinate U)
+    (hK : ∀ S : Finset ι, S.Nonempty → (⋂ i ∈ S, U i).Nonempty → S ∈ K) :
+    ((nerveProj K V).comp (hocolimMap (nerveDiagramMap K hf)).hom).comp
+      (segalMap φ hU hφ (.id X) (fun i =&gt; mapsTo_id (U i)) hK) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L1002">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba860909a8275018">
+<h3><a href="#d-ba860909a8275018">TopComb.exists_homotopyEquiv_of_isOpen_iUnion</a></h3>
+<p>The gluing lemma for open coverings of paracompact Hausdorff spaces. Let <code>U</code> and <code>V</code> be open coverings of the paracompact Hausdorff spaces <code>X</code> and <code>Y</code> with the same index set, which may be infinite. If <code>f : X → Y</code> restricts to homotopy equivalences <code>⋂ i ∈ S, U i → ⋂ i ∈ S, V i</code> for all nonempty finite sets <code>S</code>, then <code>f</code> is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_of_isOpen_iUnion [ParacompactSpace X] [T2Space X] [ParacompactSpace Y]
+    [T2Space Y] (hU : ∀ i, IsOpen (U i)) (hV : ∀ i, IsOpen (V i)) (hX : ⋃ i, U i = univ)
+    (hY : ⋃ i, V i = univ)
+    (h : ∀ S : Finset ι, S.Nonempty → IsHomotopyEquivOn f (⋂ i ∈ S, U i) (⋂ i ∈ S, V i)) :
+    ∃ e : X ≃ₕ Y, e.toFun = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L1010">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9664e5f70eeb5efb">
+<h3><a href="#d-9664e5f70eeb5efb">TopComb.exists_homotopyEquiv_of_locallyFinite_iUnion</a></h3>
+<p>The gluing lemma for locally finite open coverings of normal spaces.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_of_locallyFinite_iUnion [NormalSpace X] [NormalSpace Y]
+    (hUf : LocallyFinite U) (hVf : LocallyFinite V) (hU : ∀ i, IsOpen (U i))
+    (hV : ∀ i, IsOpen (V i)) (hX : ⋃ i, U i = univ) (hY : ⋃ i, V i = univ)
+    (h : ∀ S : Finset ι, S.Nonempty → IsHomotopyEquivOn f (⋂ i ∈ S, U i) (⋂ i ∈ S, V i)) :
+    ∃ e : X ≃ₕ Y, e.toFun = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L1018">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c18051717659e403">
+<h3><a href="#d-c18051717659e403">TopComb.exists_homotopyEquiv_of_iUnion_subcomplex</a></h3>
+<p>The gluing lemma for coverings of CW complexes by subcomplexes. Let <code>A</code> and <code>C</code> be coverings of the CW complexes <code>X</code> and <code>Y</code> by subcomplexes with the same index set. The coverings may be infinite and need not be locally finite. If <code>f : X → Y</code> restricts to homotopy equivalences <code>⋂ i ∈ S, A i → ⋂ i ∈ S, C i</code> for all nonempty finite sets <code>S</code>, then <code>f</code> is a homotopy equivalence. The map need not be cellular.</p><pre class="source" tabindex="0"><code>theorem exists_homotopyEquiv_of_iUnion_subcomplex [T2Space X] [T2Space Y]
+    [CWComplex (univ : Set X)] [CWComplex (univ : Set Y)] {A : ι → Subcomplex (univ : Set X)}
+    {C : ι → Subcomplex (univ : Set Y)} (hX : ⋃ i, (A i : Set X) = univ)
+    (hY : ⋃ i, (C i : Set Y) = univ)
+    (h : ∀ S : Finset ι, S.Nonempty →
+      IsHomotopyEquivOn f (⋂ i ∈ S, (A i : Set X)) (⋂ i ∈ S, (C i : Set Y))) :
+    ∃ e : X ≃ₕ Y, e.toFun = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hocolim/ProjectionGluing.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NerveDiagrams.lean#L1026">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Hocolim.HomotopyLemma/">TopComb.Hocolim.HomotopyLemma</a><a class="ref" href="../../modules/TopComb.Hocolim.Projection/">TopComb.Hocolim.Projection</a><a class="ref" href="../../modules/TopComb.Hocolim.ProjectionCW/">TopComb.Hocolim.ProjectionCW</a><a class="ref" href="../../modules/TopComb.Nerve.TwoOutOfThree/">TopComb.Nerve.TwoOutOfThree</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter15.Section4NerveDiagram/">CombinatorialAlgebraicTopology.Chapter15.Section4NerveDiagram</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

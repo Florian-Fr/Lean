@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Arrangement.CochainPairing · TopComb</title>
+<meta name="description" content="Lean module TopComb.Arrangement.CochainPairing of TopComb. Chains as homomorphisms from cochains. Let X be a simplicial set with finitely many nondegenerate simplices, R a ring and N an R-module.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Arrangement.CochainPairing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Arrangement.CochainPairing">
+<meta property="og:description" content="Lean module TopComb.Arrangement.CochainPairing of TopComb. Chains as homomorphisms from cochains. Let X be a simplicial set with finitely many nondegenerate simplices, R a ring and N an R-module.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Arrangement.CochainPairing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Arrangement.CochainPairing">
+<meta name="twitter:description" content="Lean module TopComb.Arrangement.CochainPairing of TopComb. Chains as homomorphisms from cochains. Let X be a simplicial set with finitely many nondegenerate simplices, R a ring and N an R-module.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CochainPairing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Chains as homomorphisms from cochains</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>X</code> be a simplicial set with finitely many nondegenerate simplices, <code>R</code> a ring and <code>N</code> an <code>R</code>-module. The evaluation of cochains on chains identifies the augmented chain complex of <code>X</code> with coefficients in <code>N</code> with the complex of the homomorphisms from the augmented integral cochains to <code>N</code> (<code>TopComb.bijective_chainPairing</code>, <code>TopComb.chainPairing_d</code>). The complex of the augmented integral cochains, read backwards from a degree <code>c</code>, is a chain complex of free abelian groups (…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Arrangement.CochainPairing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9bd8be71fbeb4ad6">
+<h3><a href="#d-9bd8be71fbeb4ad6">TopComb.evalCochain</a></h3>
+<p>The evaluation of integral cochains at the chain <code>y σ</code>.</p><pre class="source" tabindex="0"><code>def evalCochain {n : ℕ} (σ : X _⦋n⦌) : N →ₗ[R] (cellFunctions ℤ ℤ X ⊥ n →+ N) where
+  toFun y :=
+    { toFun := fun c =&gt; c.1 σ • y
+      map_zero&#39; := zero_smul ℤ y
+      map_add&#39; := fun c c&#39; =&gt; add_smul (c.1 σ) (c&#39;.1 σ) y }
+  map_add&#39; y y&#39; := AddMonoidHom.ext fun c =&gt; smul_add (c.1 σ) y y&#39;
+  map_smul&#39; r y := AddMonoidHom.ext fun c =&gt; smul_comm (c.1 σ) r y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f9c9193ab3063aa">
+<h3><a href="#d-6f9c9193ab3063aa">TopComb.chainPairing</a></h3>
+<p>The evaluation of integral cochains on chains with coefficients in <code>N</code>, for the augmented complexes.</p><pre class="source" tabindex="0"><code>def chainPairing (n : ℕ) :
+    (augCellChains R N X).X n →ₗ[R] ((augCellCochains ℤ ℤ X).X n →+ N) :=
+  match n with
+  | 0 =&gt;
+    { toFun := fun y =&gt;
+        { toFun := fun c =&gt; (show ℤ from c PUnit.unit) • (show N from y)
+          map_zero&#39; := zero_smul ℤ (show N from y)
+          map_add&#39; := fun c c&#39; =&gt; add_smul (c PUnit.unit) (c&#39; PUnit.unit) (show N from y) }
+      map_add&#39; := fun y y&#39; =&gt; AddMonoidHom.ext fun c =&gt;
+        smul_add (show ℤ from c PUnit.unit) (show N from y) (show N from y&#39;)
+      map_smul&#39; := fun r y =&gt; AddMonoidHom.ext fun c =&gt;
+        smul_comm (show ℤ from c PUnit.unit) r (show N from y) }
+  | n + 1 =&gt; cellChainsLift R N X n fun σ =&gt; evalCochain R N X σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b19815e28f53930">
+<h3><a href="#d-7b19815e28f53930">TopComb.chainPairing_cellChain</a></h3>
+<p>The value of the pairing on a chain given by one simplex is the evaluation at this simplex.</p><pre class="source" tabindex="0"><code>theorem chainPairing_cellChain {n : ℕ} (σ : X _⦋n⦌) (y : N) :
+    chainPairing R N X (n + 1) (cellChain R N X σ y) = evalCochain R N X σ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5b072a5fda47b65">
+<h3><a href="#d-f5b072a5fda47b65">TopComb.chainPairing_d</a></h3>
+<p>The evaluation is compatible with the boundary and the coboundary.</p><pre class="source" tabindex="0"><code>theorem chainPairing_d (n : ℕ) (x : (augCellChains R N X).X (n + 1)) :
+    chainPairing R N X n ((augCellChains R N X).d (n + 1) n x) =
+      (chainPairing R N X (n + 1) x).comp
+        ((augCellCochains ℤ ℤ X).d n (n + 1)).hom.toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96362ec1460d89dd">
+<h3><a href="#d-96362ec1460d89dd">TopComb.cellIndicator</a></h3>
+<p>The integral cochain with the value <code>1</code> on a nondegenerate simplex and <code>0</code> on the others.</p><pre class="source" tabindex="0"><code>def cellIndicator {n : ℕ} (σ : X.nonDegenerate n) : cellFunctions ℤ ℤ X ⊥ n :=
+  open Classical in
+  ⟨fun τ =&gt; if τ = σ.1 then 1 else 0, fun _ hτ =&gt; ite_eq_right fun h : _ = σ.1 =&gt;
+    (mem_nonDegenerate_iff_notMem_degenerate _ _).1 σ.2 (h ▸ hτ),
+    fun τ hτ =&gt; absurd hτ (Set.notMem_empty τ)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d43922fa5d328c4">
+<h3><a href="#d-6d43922fa5d328c4">TopComb.bijective_chainPairing</a></h3>
+<p>Chains are homomorphisms from the integral cochains of a simplicial set with finitely many nondegenerate simplices.</p><pre class="source" tabindex="0"><code>theorem bijective_chainPairing [X.Finite] (n : ℕ) :
+    Function.Bijective (chainPairing R N X n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Arrangement.lean#L124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6ba0710c00392fe3">
+<h3><a href="#d-6ba0710c00392fe3">TopComb.chainsInt</a></h3>
+<p>The augmented chains with coefficients in <code>N</code> as a complex indexed by <code>ℤ</code>: the <code>d</code>-chains are in degree <code>-(d + 1)</code>.</p><pre class="source" tabindex="0"><code>abbrev chainsInt : CochainComplex (ModuleCat.{0} R) ℤ :=
+  (augCellChains R N X).extend ComplexShape.embeddingDownNat</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15268daaf42b4251">
+<h3><a href="#d-15268daaf42b4251">TopComb.cochainsInt</a></h3>
+<p>The augmented integral cochains as a complex indexed by <code>ℤ</code>: the <code>d</code>-cochains are in degree <code>d + 1</code>.</p><pre class="source" tabindex="0"><code>abbrev cochainsInt : CochainComplex (ModuleCat.{0} ℤ) ℤ :=
+  (augCellCochains ℤ ℤ X).extend ComplexShape.embeddingUpNat</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8387f4e429cdcdb6">
+<h3><a href="#d-8387f4e429cdcdb6">TopComb.pairingAt</a></h3>
+<p>The evaluation of cochains on chains in the degree <code>n</code>, written for the complexes indexed by <code>ℤ</code>.</p><pre class="source" tabindex="0"><code>def pairingAt {a b : ℤ} {n : ℕ} (ha : ComplexShape.embeddingDownNat.f n = a)
+    (hb : ComplexShape.embeddingUpNat.f n = b) :
+    (chainsInt R N X).X a →ₗ[R] ((cochainsInt X).X b →+ N) :=
+  precompHom R N ((augCellCochains ℤ ℤ X).extendXIso ComplexShape.embeddingUpNat hb).hom ∘ₗ
+    chainPairing R N X n ∘ₗ
+      ((augCellChains R N X).extendXIso ComplexShape.embeddingDownNat ha).hom.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ca8ccf37fca9a7a">
+<h3><a href="#d-1ca8ccf37fca9a7a">TopComb.exists_pairingInt</a></h3>
+<p>For <code>a + b = 0</code> the chains in degree <code>a</code> are the homomorphisms from the cochains in degree <code>b</code> to <code>N</code>, compatibly with the differentials.</p><pre class="source" tabindex="0"><code>theorem exists_pairingInt [X.Finite] :
+    ∃ e : ∀ a b : ℤ, a + b = 0 → ((chainsInt R N X).X a ≃ₗ[R] ((cochainsInt X).X b →+ N)),
+      ∀ (a a&#39; b b&#39; : ℤ) (h : a + b = 0) (h&#39; : a&#39; + b&#39; = 0), a + 1 = a&#39; →
+        ∀ x, e a&#39; b&#39; h&#39; ((chainsInt R N X).d a a&#39; x) =
+          precompHom R N ((cochainsInt X).d b&#39; b) (e a b h x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59a7741f1dd5697d">
+<h3><a href="#d-59a7741f1dd5697d">TopComb.reversedCochains</a></h3>
+<p>The integral cochains read backwards from the degree <code>c</code> of the augmented complex: the chain complex with the <code>(c - q - 1)</code>-cochains of <code>X</code> in degree <code>q</code>.</p><pre class="source" tabindex="0"><code>def reversedCochains (c : ℤ) : ChainComplex (ModuleCat.{0} ℤ) ℕ :=
+  (cochainsInt X).restriction (ComplexShape.embeddingUpIntLE c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d83a9b6e1881f78e">
+<h3><a href="#d-d83a9b6e1881f78e">TopComb.nonempty_reversedCochains_homology_equiv</a></h3>
+<p>The homology of the reversed complex in degree <code>q + 1</code> is the reduced cohomology of <code>X</code> in degree <code>c - q - 2</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_reversedCochains_homology_equiv (c : ℤ) (q : ℕ) :
+    Nonempty ((reversedCochains X c).homology (q + 1) ≃ₗ[ℤ]
+      augCellCohomology ℤ ℤ X (c - q - 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-add21ede92397dbe">
+<h3><a href="#d-add21ede92397dbe">TopComb.nonempty_homComplex_reversedCochains_equiv</a></h3>
+<p>Duality for the reversed complex: the cohomology with coefficients in <code>N</code> of the reversed complex of integral cochains, in degree <code>q + 1</code>, is the reduced homology <code>H̃_{c-q-2}(X; N)</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homComplex_reversedCochains_equiv [X.Finite] (c : ℤ) (q : ℕ) :
+    Nonempty ((homComplex R N (reversedCochains X c)).homology (q + 1) ≃ₗ[R]
+      augCellHomology R N X (c - q - 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/CochainPairing.lean#L349">Source · L349 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Arrangement.lean#L132">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.Homology.Embedding.RestrictionHomology</span><a class="ref" href="../../modules/TopComb.Arrangement.HomComplex/">TopComb.Arrangement.HomComplex</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Arrangement.ProductComplex/">TopComb.Arrangement.ProductComplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

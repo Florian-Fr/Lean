@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BurnsideRing.PowerOperations.PowerQuotient · TopComb</title>
+<meta name="description" content="Lean module TopComb.BurnsideRing.PowerOperations.PowerQuotient of TopComb. The operations (M, X) ↦ (M × X^ι)/K on Burnside rings. Let K be a finite group acting on a finite set ι through ρ : K → Sym(ι), let M be a finite K-set and X a finite G-set.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BurnsideRing.PowerOperations.PowerQuotient/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BurnsideRing.PowerOperations.PowerQuotient">
+<meta property="og:description" content="Lean module TopComb.BurnsideRing.PowerOperations.PowerQuotient of TopComb. The operations (M, X) ↦ (M × X^ι)/K on Burnside rings. Let K be a finite group acting on a finite set ι through ρ : K → Sym(ι), let M be a finite K-set and X a finite G-set.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BurnsideRing.PowerOperations.PowerQuotient/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BurnsideRing.PowerOperations.PowerQuotient">
+<meta name="twitter:description" content="Lean module TopComb.BurnsideRing.PowerOperations.PowerQuotient of TopComb. The operations (M, X) ↦ (M × X^ι)/K on Burnside rings. Let K be a finite group acting on a finite set ι through ρ : K → Sym(ι), let M be a finite K-set and X a finite G-set.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PowerQuotient</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The operations <code>(M, X) ↦ (M × X^ι)/K</code> on Burnside rings</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>K</code> be a finite group acting on a finite set <code>ι</code> through <code>ρ : K → Sym(ι)</code>, let <code>M</code> be a finite <code>K</code>-set and <code>X</code> a finite <code>G</code>-set. Then <code>K</code> acts on <code>M × X^ι</code> by <code>k (m, z) = (k m, z ∘ ρ(k)⁻¹)</code>, and the quotient <code>PowerQuotient ρ M X</code> is a <code>G</code>-set. For <code>K = S_r</code>, <code>ι = {1, …, r}</code> this is the <code>G</code>-space <code>(M × X^r)/S_r</code> of T. tom Dieck, *Transformation Groups*, de Gruyter 1987, IV (2.19).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BurnsideRing.PowerOperations.PowerQuotient</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5f6673014a4b8139">
+<h3><a href="#d-5f6673014a4b8139">TopComb.powerSetoid</a></h3>
+<p>The orbit relation of <code>k (m, z) = (k m, z ∘ ρ(k)⁻¹)</code> on <code>M × X^ι</code>.</p><pre class="source" tabindex="0"><code>def powerSetoid : Setoid (M × (ι → X)) where
+  r p q := ∃ k : K, q.1 = k • p.1 ∧ ∀ i, q.2 (ρ k i) = p.2 i
+  iseqv :=
+    { refl := fun p =&gt; ⟨1, by simp, by simp⟩
+      symm := fun {p q} ⟨k, h1, h2⟩ =&gt; ⟨k⁻¹, by simp [h1], fun i =&gt; by
+        rw [← h2, ← Equiv.Perm.mul_apply, ← map_mul, mul_inv_cancel, map_one]
+        rfl⟩
+      trans := fun ⟨k, h1, h2⟩ ⟨l, k1, k2⟩ =&gt; ⟨l * k, by simp [k1, h1, mul_smul], fun i =&gt; by
+        rw [map_mul, Equiv.Perm.mul_apply, k2, h2]⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L555">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3e9eb500ef6183f7">
+<h3><a href="#d-3e9eb500ef6183f7">TopComb.PowerQuotient</a></h3>
+<p>The quotient <code>(M × X^ι)/K</code>.</p><pre class="source" tabindex="0"><code>def PowerQuotient : Type _ := Quotient (powerSetoid ρ M X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L563">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-00a52569f36b8e89">
+<h3><a href="#d-00a52569f36b8e89">TopComb.PowerQuotient.mk</a></h3>
+<p>The class <code>[m, z]</code>.</p><pre class="source" tabindex="0"><code>def mk (m : M) (z : ι → X) : PowerQuotient ρ M X := Quotient.mk (powerSetoid ρ M X) (m, z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L571">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a6906c552f849ad">
+<h3><a href="#d-8a6906c552f849ad">TopComb.PowerQuotient.mk_surjective</a></h3>
+<p>Every element of <code>(M × X^ι)/K</code> is of the form <code>[m, z]</code>.</p><pre class="source" tabindex="0"><code>lemma mk_surjective (y : PowerQuotient ρ M X) : ∃ m z, (mk m z : PowerQuotient ρ M X) = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L579">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5dfd4e9a730937cd">
+<h3><a href="#d-5dfd4e9a730937cd">TopComb.PowerQuotient.mk_eq_mk</a></h3>
+<p><code>[m, z] = [m', z']</code> if and only if <code>m' = k m</code> and <code>z' ∘ ρ(k) = z</code> for some <code>k ∈ K</code>.</p><pre class="source" tabindex="0"><code>lemma mk_eq_mk {m m&#39; : M} {z z&#39; : ι → X} : (mk m z : PowerQuotient ρ M X) = mk m&#39; z&#39; ↔
+    ∃ k : K, m&#39; = k • m ∧ ∀ i, z&#39; (ρ k i) = z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L587">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ba4f5c661f0c4cb">
+<h3><a href="#d-4ba4f5c661f0c4cb">TopComb.PowerQuotient.mk_smul</a></h3>
+<p><code>[k m, z] = [m, z ∘ ρ(k)]</code>.</p><pre class="source" tabindex="0"><code>lemma mk_smul (k : K) (m : M) (z : ι → X) :
+    (mk (k • m) z : PowerQuotient ρ M X) = mk m (z ∘ ρ k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L595">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a575841ac38d242">
+<h3><a href="#d-7a575841ac38d242">TopComb.PowerQuotient.smul_mk</a></h3>
+<p><code>g [m, z] = [m, g z]</code>.</p><pre class="source" tabindex="0"><code>lemma smul_mk (g : G) (m : M) (z : ι → X) :
+    g • (mk m z : PowerQuotient ρ M X) = mk m (g • z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L603">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-92cdccab10fd60e5">
+<h3><a href="#d-92cdccab10fd60e5">TopComb.diagWreath</a></h3>
+<p>The homomorphism <code>K × G → G ≀ Sym(ι)</code>, <code>(k, g) ↦ ((g, …, g), ρ(k))</code>.</p><pre class="source" tabindex="0"><code>def diagWreath {G : Type*} [Group G] : K × G →* WreathProduct G ι where
+  toFun p := ⟨fun _ =&gt; p.2, ρ p.1⟩
+  map_one&#39; := SemidirectProduct.ext rfl (map_one ρ)
+  map_mul&#39; p q := SemidirectProduct.ext (funext fun i =&gt; by simp) (by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L611">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fc2b9e2eb8e4ad1b">
+<h3><a href="#d-fc2b9e2eb8e4ad1b">TopComb.powerQuotientEquiv</a></h3>
+<p><code>(M × X^ι)/K</code> as the orbit set of the <code>(K × G)</code>-set <code>M × X^ι</code>.</p><pre class="source" tabindex="0"><code>def powerQuotientEquiv {G : Type*} [Group G] [MulAction G X] :
+    GSetEquiv G (FirstOrbits K G (ResGSet (MonoidHom.fst K G) M ×
+      ResGSet (diagWreath (G := G) ρ) (ι → X))) (PowerQuotient ρ M X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L619">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2b0929067a160b9e">
+<h3><a href="#d-2b0929067a160b9e">TopComb.BurnsideRing.powerQuotient</a></h3>
+<p>The operation <code>A(K) × A(G) → A(G)</code> induced by <code>(M, X) ↦ (M × X^ι)/K</code>, additive in the first variable.</p><pre class="source" tabindex="0"><code>def powerQuotient (a : BurnsideRing K) (b : BurnsideRing G) : BurnsideRing G :=
+  alongHom (MonoidHom.snd K G)
+    (res (MonoidHom.fst K G) a * res (diagWreath ρ) (wreathPower ι b))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L627">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a116c43fb5186b13">
+<h3><a href="#d-a116c43fb5186b13">TopComb.BurnsideRing.powerQuotient_classOf</a></h3>
+<p><code>powerQuotient ρ [M] [X] = [(M × X^ι)/K]</code>.</p><pre class="source" tabindex="0"><code>theorem powerQuotient_classOf (M : Type*) [MulAction K M] [Finite M] (X : Type*) [MulAction G X]
+    [Finite X] :
+    powerQuotient ρ (classOf M) (classOf X : BurnsideRing G) = classOf (PowerQuotient ρ M X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L635">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e4f35ca4cd89a79b">
+<h3><a href="#d-e4f35ca4cd89a79b">TopComb.BurnsideRing.powerQuotient_add</a></h3>
+<p><code>powerQuotient</code> is additive in the first variable.</p><pre class="source" tabindex="0"><code>theorem powerQuotient_add (a a&#39; : BurnsideRing K) (b : BurnsideRing G) :
+    powerQuotient ρ (a + a&#39;) b = powerQuotient ρ a b + powerQuotient ρ a&#39; b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L643">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ac2edc6d5f5183b4">
+<h3><a href="#d-ac2edc6d5f5183b4">TopComb.BurnsideRing.powerQuotient_zero</a></h3>
+<p><code>powerQuotient</code> vanishes for the element <code>0</code> in the first variable.</p><pre class="source" tabindex="0"><code>theorem powerQuotient_zero (b : BurnsideRing G) : powerQuotient ρ 0 b = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L161">Source · L161 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L651">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e43b170472c3aa2">
+<h3><a href="#d-9e43b170472c3aa2">TopComb.BurnsideRing.isPolynomialMap_powerQuotient</a></h3>
+<p>The operation is polynomial in the second variable.</p><pre class="source" tabindex="0"><code>theorem isPolynomialMap_powerQuotient (a : BurnsideRing K) :
+    IsPolynomialMap (powerQuotient ρ a : BurnsideRing G → BurnsideRing G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L659">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60fd71f2aa14fe82">
+<h3><a href="#d-60fd71f2aa14fe82">TopComb.BurnsideRing.powerQuotient_unique</a></h3>
+<p>Uniqueness: a map <code>A(K) × A(G) → A(G)</code> which is additive in the first variable, polynomial in the second variable and sends <code>([M], [X])</code> to <code>[(M × X^ι)/K]</code> is <code>powerQuotient ρ</code>.</p><pre class="source" tabindex="0"><code>theorem powerQuotient_unique (F : BurnsideRing K → BurnsideRing G → BurnsideRing G)
+    (hadd : ∀ a a&#39; b, F (a + a&#39;) b = F a b + F a&#39; b) (hpol : ∀ a, IsPolynomialMap (F a))
+    (hF : ∀ (c : OrbitType K → ℕ) (d : OrbitType G → ℕ), F (classOf (realization c))
+      (classOf (realization d)) = classOf (PowerQuotient ρ (realization c) (realization d))) :
+    F = powerQuotient ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/PowerOperations/PowerQuotient.lean#L174">Source · L174 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingOperations.lean#L667">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRing.PowerOperations.Along/">TopComb.BurnsideRing.PowerOperations.Along</a><a class="ref" href="../../modules/TopComb.BurnsideRing.PowerOperations.WreathPower/">TopComb.BurnsideRing.PowerOperations.WreathPower</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRing.PowerOperations.SymmetricGroups/">TopComb.BurnsideRing.PowerOperations.SymmetricGroups</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

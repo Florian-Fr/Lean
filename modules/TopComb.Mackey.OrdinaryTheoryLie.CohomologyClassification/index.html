@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification of TopComb. Ordinary cohomology theories of finite G-complexes are determined by their coefficients. Let G be a topological group, for example a compact Lie group, and let E and F …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification">
+<meta property="og:description" content="Lean module TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification of TopComb. Ordinary cohomology theories of finite G-complexes are determined by their coefficients. Let G be a topological group, for example a compact Lie group, and let E and F …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification of TopComb. Ordinary cohomology theories of finite G-complexes are determined by their coefficients. Let G be a topological group, for example a compact Lie group, and let E and F …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CohomologyClassification</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Ordinary cohomology theories of finite <code>G</code>-complexes are determined by their coefficients</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a topological group, for example a compact Lie group, and let <code>E</code> and <code>F</code> be ordinary equivariant cohomology theories. Their coefficient systems are the contravariant functors <code>H ↦ E^0(G/H)</code>, <code>F^0(G/H)</code> on the orbit category of <code>G</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.OrdinaryTheoryLie.CohomologyClassification</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d34f2c3c9e4ae4f8">
+<h3><a href="#d-d34f2c3c9e4ae4f8">TopComb.GCohomologyTheory.TransformationOn</a></h3>
+<p>A natural transformation of cohomology theories <code>E → F</code> on the pairs of <code>G</code>-spaces in the class <code>C</code>: homomorphisms <code>E^q(X, A) → F^q(X, A)</code> for <code>(X, A)</code> in <code>C</code>, natural for the <code>G</code>-maps between pairs in <code>C</code>, which commute with the connecting homomorphism of <code>(X, A)</code> whenever <code>(X, A)</code> and <code>(A, ∅)</code> belong to <code>C</code>.</p><pre class="source" tabindex="0"><code>structure TransformationOn (E F : GCohomologyTheory.{u, v} G) (C : GTopPair G → Prop) where
+   
+  app : ∀ (q : ℤ) (P : GTopPair G), C P → ((E.h q).obj (op P) →+ (F.h q).obj (op P))
+  naturality : ∀ (q : ℤ) {P Q : GTopPair G} (f : P ⟶ Q) (hP : C P) (hQ : C Q)
+    (x : (E.h q).obj (op Q)), app q P hP (E.map q f x) = F.map q f (app q Q hQ x)
+  app_d : ∀ (q : ℤ) (P : GTopPair G) (hP : C P) (hA : C (ofSpace P.sub))
+    (x : (E.h q).obj (op (ofSpace P.sub))),
+    app (q + 1) P hP (E.d q P x) = F.d q P (app q (ofSpace P.sub) hA x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-709605b2f05bacb0">
+<h3><a href="#d-709605b2f05bacb0">TopComb.GCohomologyTheory.TransformationOn.id</a></h3>
+<p>The identity transformation.</p><pre class="source" tabindex="0"><code>def id (E : GCohomologyTheory.{u, v} G) (C : GTopPair G → Prop) : TransformationOn E E C where
+  app _ _ _ := AddMonoidHom.id _
+  naturality _ _ _ _ _ _ _ := rfl
+  app_d _ _ _ _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6639ffc5873cefb9">
+<h3><a href="#d-6639ffc5873cefb9">TopComb.GCohomologyTheory.TransformationOn.comp</a></h3>
+<p>The composition of transformations.</p><pre class="source" tabindex="0"><code>def comp (t : TransformationOn F L C) (s : TransformationOn E F C) : TransformationOn E L C where
+  app q P hP := (t.app q P hP).comp (s.app q P hP)
+  naturality q _ _ f hP hQ x :=
+    (congrArg _ (s.naturality q f hP hQ x)).trans (t.naturality q f hP hQ _)
+  app_d q P hP hA x := (congrArg _ (s.app_d q P hP hA x)).trans (t.app_d q P hP hA _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac027346260027ac">
+<h3><a href="#d-ac027346260027ac">TopComb.GCohomologyTheory.TransformationOn.dual</a></h3>
+<p>The transformation <code>Hom(F^*, I) → Hom(E^*, I)</code> of the dual homology theories.</p><pre class="source" tabindex="0"><code>def dual (t : TransformationOn E F C) (I : AddCommGrpCat.{v}) [Injective I] :
+    GHomologyTheory.TransformationOn (F.dual I) (E.dual I) C where
+  app q P hP := AddMonoidHom.compHom&#39; (t.app q P hP)
+  naturality q _ _ f hP hQ x := AddMonoidHom.ext fun y =&gt;
+    congrArg (F.dualHom I x) (t.naturality q f hP hQ y).symm
+  app_d q P hP hA x := AddMonoidHom.ext fun y =&gt;
+    congrArg (F.dualHom I x) (t.app_d q P hP hA y).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61b6af4bbca84480">
+<h3><a href="#d-61b6af4bbca84480">TopComb.GCohomologyTheory.dualPush</a></h3>
+<p>A homomorphism <code>I → J</code> of injective abelian groups induces a transformation <code>Hom(E^*, I) → Hom(E^*, J)</code> of homology theories.</p><pre class="source" tabindex="0"><code>def dualPush (E : GCohomologyTheory.{u, v} G) {I J : AddCommGrpCat.{v}} [Injective I] [Injective J]
+    (α : I →+ J) (C : GTopPair G → Prop) :
+    GHomologyTheory.TransformationOn (E.dual I) (E.dual J) C where
+  app q P _ := AddMonoidHom.compHom (M := (E.h q).obj (op P)) α
+  naturality _ _ _ _ _ _ _ := rfl
+  app_d _ _ _ _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3f8c00ceb27ee1b">
+<h3><a href="#d-c3f8c00ceb27ee1b">TopComb.GCohomologyTheory.coefficients</a></h3>
+<p>The coefficient system <code>G/H ↦ E^0(G/H)</code> of an equivariant cohomology theory, a contravariant functor on the orbit category.</p><pre class="source" tabindex="0"><code>def coefficients (E : GCohomologyTheory.{u, v} G) : (OrbitCat G)ᵒᵖ ⥤ AddCommGrpCat.{v} :=
+  (orbitSpaces G).op ⋙ E.h 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryLie.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-88858431e3d83a89">
+<h3><a href="#d-88858431e3d83a89">TopComb.GCohomologyTheory.coefficientMap</a></h3>
+<p>The homomorphism <code>E^0(G/H) → F^0(G/H)</code> of a homomorphism of coefficient systems.</p><pre class="source" tabindex="0"><code>def coefficientMap (φ : E.coefficients ⟶ F.coefficients) (H : OrbitCat G) :
+    (E.h 0).obj (op (ofSpace (G ⧸ H.sub))) →+ (F.h 0).obj (op (ofSpace (G ⧸ H.sub))) :=
+  (φ.app (op H)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d8565d63e88396f">
+<h3><a href="#d-6d8565d63e88396f">TopComb.GCohomologyTheory.dualCoefficients</a></h3>
+<p>The homomorphism of the coefficient systems of the dual homology theories.</p><pre class="source" tabindex="0"><code>def dualCoefficients (φ : E.coefficients ⟶ F.coefficients) (I : AddCommGrpCat.{v}) [Injective I] :
+    (F.dual I).coefficients ⟶ (E.dual I).coefficients where
+  app H := AddCommGrpCat.ofHom (AddMonoidHom.compHom&#39; (coefficientMap φ H))
+  naturality H K f := by
+    refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun x =&gt; AddMonoidHom.ext fun y =&gt; ?_)
+    exact congrArg (F.dualHom I x) (ConcreteCategory.congr_hom (φ.naturality f.op) y).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7112d4c2a2d4836">
+<h3><a href="#d-d7112d4c2a2d4836">TopComb.GCohomologyTheory.TransformationOn.eq_of_orbit</a></h3>
+<p>Uniqueness. Two transformations of ordinary cohomology theories on the finite <code>G</code>-complexes with a subcomplex, or on the finite relative <code>G</code>-complexes, are equal if they agree on <code>E^0(G/H)</code> for all closed subgroups <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem TransformationOn.eq_of_orbit {t t&#39; : TransformationOn E F C}
+    (H : ∀ (H : OrbitCat G) (x : (E.h 0).obj (op (ofSpace (G ⧸ H.sub)))),
+      t.app 0 _ (hC.orbit H) x = t&#39;.app 0 _ (hC.orbit H) x) : t = t&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryLie.lean#L211">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ca903274e49da170">
+<h3><a href="#d-ca903274e49da170">TopComb.GCohomologyTheory.existsUnique_transformationOn</a></h3>
+<p>Ordinary cohomology theories are determined by their coefficients (tom Dieck II §9 for a topological group). Every homomorphism <code>φ</code> from the coefficient system <code>G/H ↦ E^0(G/H)</code> to the coefficient system <code>G/H ↦ F^0(G/H)</code> extends uniquely to a natural transformation <code>E → F</code> on the pairs of finite <code>G</code>-complexes and subcomplexes (<code>isCellularClass_isSubcomplexPair</code>), and on the finite relative <code>G</code>-complexes (<code>isCellularClass_isComplexPair</code>).</p><pre class="source" tabindex="0"><code>theorem existsUnique_transformationOn (φ : E.coefficients ⟶ F.coefficients) :
+    ∃! t : TransformationOn E F C,
+      ∀ (H : OrbitCat G) (x : (E.h 0).obj (op (ofSpace (G ⧸ H.sub)))),
+        t.app 0 _ (hC.orbit H) x = coefficientMap φ H x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryLie.lean#L219">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ff2b7e4b68b15d0">
+<h3><a href="#d-4ff2b7e4b68b15d0">TopComb.GCohomologyTheory.TransformationOn.coefficientHom</a></h3>
+<p>The homomorphism of coefficient systems given by a transformation on a cellular class.</p><pre class="source" tabindex="0"><code>def TransformationOn.coefficientHom (t : TransformationOn E F C) :
+    E.coefficients ⟶ F.coefficients where
+  app H := AddCommGrpCat.ofHom (t.app 0 _ (hC.orbit H.unop))
+  naturality _ _ f := by
+    ext x
+    exact t.naturality 0 _ _ _ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac95ad78527719b4">
+<h3><a href="#d-ac95ad78527719b4">TopComb.GCohomologyTheory.transformationOnEquiv</a></h3>
+<p>The transformations <code>E → F</code> on the finite <code>G</code>-complexes correspond bijectively to the homomorphisms of the coefficient systems.</p><pre class="source" tabindex="0"><code>def transformationOnEquiv : TransformationOn E F C ≃ (E.coefficients ⟶ F.coefficients) where
+  toFun t := t.coefficientHom hC
+  invFun φ := (existsUnique_transformationOn hC hE hF φ).choose
+  left_inv t := ((existsUnique_transformationOn hC hE hF (t.coefficientHom hC)).choose_spec.2
+    t fun _ _ =&gt; rfl).symm
+  right_inv φ := by
+    ext H x
+    exact (existsUnique_transformationOn hC hE hF φ).choose_spec.1 H.unop x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryLie.lean#L227">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-17687daca430f6ea">
+<h3><a href="#d-17687daca430f6ea">TopComb.GCohomologyTheory.existsUnique_equiv</a></h3>
+<p>Isomorphisms of coefficient systems extend to isomorphisms of cohomology theories. If <code>φ</code> is an isomorphism, a transformation which extends <code>φ</code> is an isomorphism on all pairs in the class, and its inverse is the extension of the inverse of <code>φ</code>.</p><pre class="source" tabindex="0"><code>theorem existsUnique_equiv (φ : E.coefficients ≅ F.coefficients) :
+    ∃! t : TransformationOn E F C × TransformationOn F E C,
+      (∀ (H : OrbitCat G) x, t.1.app 0 _ (hC.orbit H) x = coefficientMap φ.hom H x) ∧
+        (∀ q P hP x, t.2.app q P hP (t.1.app q P hP x) = x) ∧
+          ∀ q P hP x, t.1.app q P hP (t.2.app q P hP x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryLie.lean#L235">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-24cabe78f3c9f0ef">
+<h3><a href="#d-24cabe78f3c9f0ef">TopComb.GCohomologyTheory.TransformationOn.bijective_of_orbit</a></h3>
+<p>A transformation which extends an isomorphism of coefficient systems is bijective.</p><pre class="source" tabindex="0"><code>theorem TransformationOn.bijective_of_orbit (t : TransformationOn E F C)
+    (ht : ∀ H : OrbitCat G, Bijective (t.app 0 _ (hC.orbit H))) (q : ℤ) (P : GTopPair G)
+    (hP : C P) : Bijective (t.app q P hP)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheoryLie/CohomologyClassification.lean#L234">Source · L234 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryLie.lean#L243">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.OrdinaryTheoryLie.Classification/">TopComb.Mackey.OrdinaryTheoryLie.Classification</a><a class="ref" href="../../modules/TopComb.Mackey.OrdinaryTheoryLie.CohomologyTheories/">TopComb.Mackey.OrdinaryTheoryLie.CohomologyTheories</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Mackey.OrdinaryTheoryLie.FiniteGroupsCohomology/">TopComb.Mackey.OrdinaryTheoryLie.FiniteGroupsCohomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

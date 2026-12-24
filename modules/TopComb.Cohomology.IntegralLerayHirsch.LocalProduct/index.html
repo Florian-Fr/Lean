@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.IntegralLerayHirsch.LocalProduct · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cohomology.IntegralLerayHirsch.LocalProduct of TopComb. The Leray–Hirsch theorem for products of pairs over a principal ideal domain. Let k be a principal ideal domain, A a subspace of F such that H_*(F, A; k) is finitely …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.IntegralLerayHirsch.LocalProduct/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cohomology.IntegralLerayHirsch.LocalProduct">
+<meta property="og:description" content="Lean module TopComb.Cohomology.IntegralLerayHirsch.LocalProduct of TopComb. The Leray–Hirsch theorem for products of pairs over a principal ideal domain. Let k be a principal ideal domain, A a subspace of F such that H_*(F, A; k) is finitely …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.IntegralLerayHirsch.LocalProduct/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cohomology.IntegralLerayHirsch.LocalProduct">
+<meta name="twitter:description" content="Lean module TopComb.Cohomology.IntegralLerayHirsch.LocalProduct of TopComb. The Leray–Hirsch theorem for products of pairs over a principal ideal domain. Let k be a principal ideal domain, A a subspace of F such that H_*(F, A; k) is finitely …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalProduct</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Leray–Hirsch theorem for products of pairs over a principal ideal domain</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>k</code> be a principal ideal domain, <code>A</code> a subspace of <code>F</code> such that <code>H_*(F, A; k)</code> is finitely generated in every degree, and <code>S</code> a space. If finitely many classes <code>c p i ∈ Hᵖ(S × F, S × A; k)</code> in every degree restrict to a basis of <code>Hᵖ(F, A; k)</code> on every fibre, the Leray–Hirsch map <code>∏_{p + q = m} ∏_i H^q(S; k) → Hᵐ(S × F, S × A; k)</code> is bijective (<code>TopComb.IntegralLerayHirsch.bijective_pairLerayHirsch_prodPair</code>), and the same holds for pairs with a product chart (…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.IntegralLerayHirsch.LocalProduct</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-78b1677453f56829">
+<h3><a href="#d-78b1677453f56829">TopComb.IntegralLerayHirsch.absLerayHirsch</a></h3>
+<p>The absolute Leray–Hirsch map of a map <code>g : E ⟶ Y</code> and classes <code>c p i ∈ Hᵖ(E; k)</code> in degree <code>m</code>: <code>(a_{p,q,i}) ↦ ∑ g^*a_{p,q,i} ⌣ c p i</code>.</p><pre class="source" tabindex="0"><code>def absLerayHirsch (E : TopCat.{0}) {Y : TopCat.{0}} (g : E ⟶ Y)
+    (c : ∀ p, ι p → E.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p) (m : ℕ) :
+    LHSource N (ι := ι) Y m →ₗ[k] E.singularCohomology (ModuleCat.of k k) k N m :=
+  ∑ j : LHIndex ι m, (E.singularCup k (λ_ (𝟙_ (ModuleCat.{0} k))).inv (ρ_ N).hom j.1.1.2
+      j.1.1.1 m j.add_eq).flip (c j.1.1.1 j.2) ∘ₗ
+    (TopCat.singularCohomologyMap g j.1.1.2).hom ∘ₗ LinearMap.proj j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4556f71e88be19a">
+<h3><a href="#d-e4556f71e88be19a">TopComb.IntegralLerayHirsch.absLerayHirsch_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem absLerayHirsch_apply (E : TopCat.{0}) {Y : TopCat.{0}} (g : E ⟶ Y)
+    (c : ∀ p, ι p → E.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p) (m : ℕ)
+    (a : LHSource N (ι := ι) Y m) :
+    absLerayHirsch N E g c m a = ∑ j : LHIndex ι m, E.singularCup k (λ_ (𝟙_ (ModuleCat.{0} k))).inv
+      (ρ_ N).hom j.1.1.2 j.1.1.1 m j.add_eq (TopCat.singularCohomologyMap g j.1.1.2 (a j))
+      (c j.1.1.1 j.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbea9e8b56286175">
+<h3><a href="#d-fbea9e8b56286175">TopComb.IntegralLerayHirsch.singularCohomologyπ_pairLerayHirsch</a></h3>
+<p>The Leray–Hirsch map of a pair followed by the map to absolute cohomology is the absolute Leray–Hirsch map of the images of the classes.</p><pre class="source" tabindex="0"><code>theorem singularCohomologyπ_pairLerayHirsch (P : TopPair.{0}) {Y : TopCat.{0}} (g : P.fst ⟶ Y)
+    (c : ∀ p, ι p → P.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p) (m : ℕ)
+    (a : LHSource N (ι := ι) Y m) :
+    P.singularCohomologyπ (ModuleCat.of k k) k N m (pairLerayHirsch N P g c m a) =
+      absLerayHirsch N P.fst g
+        (fun p i ↦ P.singularCohomologyπ (ModuleCat.of k k) k (ModuleCat.of k k) p (c p i)) m
+        a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43efa4153a8f4d02">
+<h3><a href="#d-43efa4153a8f4d02">TopComb.IntegralLerayHirsch.projective_singularHomology</a></h3>
+<p>If <code>H_*(F; k)</code> is finitely generated and <code>H^*(F; k)</code> has a basis in every degree, <code>H_*(F; k)</code> is projective.</p><pre class="source" tabindex="0"><code>theorem projective_singularHomology [IsDomain k] [IsPrincipalIdealRing k] (F : TopCat.{0})
+    (hF : ∀ p, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) p).obj
+      (ModuleCat.of k k)).obj F))
+    (b : ∀ p, ι p → F.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (hb : ∀ p, LinearIndependent k (b p) ∧ ⊤ ≤ Submodule.span k (Set.range (b p))) (p : ℕ) :
+    Projective (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) p).obj
+      (ModuleCat.of k k)).obj F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelDimension.lean#L508">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dbe7171fec00a568">
+<h3><a href="#d-dbe7171fec00a568">TopComb.IntegralLerayHirsch.bijective_absLerayHirsch_prod</a></h3>
+<p>The Leray–Hirsch theorem for a product with fibrewise basis classes, absolute form: TauCeti's <code>TopCat.lerayHirschProdOfClasses_bijective</code> for the map <code>absLerayHirsch</code> of the projection <code>S' × F → S'</code>.</p><pre class="source" tabindex="0"><code>theorem bijective_absLerayHirsch_prod [IsDomain k] [IsPrincipalIdealRing k] (S&#39; F : TopCat.{0})
+    (s₀ : S&#39;)
+    (c : ∀ p, ι p → (S&#39; ⊗ F).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (hF : ∀ p, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) p).obj
+      (ModuleCat.of k k)).obj F))
+    (hc : ∀ (x : S&#39;) (p : ℕ),
+      LinearIndependent k (fun i ↦ TopCat.singularCohomologyMap (prodFiberInclusion S&#39; F x) p
+        (c p i)) ∧
+      ⊤ ≤ Submodule.span k (Set.range fun i ↦
+        TopCat.singularCohomologyMap (prodFiberInclusion S&#39; F x) p (c p i))) (m : ℕ) :
+    Function.Bijective (absLerayHirsch (ModuleCat.of k k) (S&#39; ⊗ F) (fst S&#39; F) c m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelDimension.lean#L516">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f43c11fce61a546c">
+<h3><a href="#d-f43c11fce61a546c">TopComb.IntegralLerayHirsch.exists_singularCohomologyπ_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_singularCohomologyπ_eq {n : ℕ}
+    (y : P.fst.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) n)
+    (hy : TopCat.singularCohomologyMap P.map n y = 0) :
+    ∃ x, P.singularCohomologyπ (ModuleCat.of k k) k (ModuleCat.of k k) n x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08ea8bed1d116dc1">
+<h3><a href="#d-08ea8bed1d116dc1">TopComb.IntegralLerayHirsch.singularCohomologyMap_map_singularCohomologyπ</a></h3>
+<pre class="source" tabindex="0"><code>theorem singularCohomologyMap_map_singularCohomologyπ {n : ℕ}
+    (x : P.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) n) :
+    TopCat.singularCohomologyMap P.map n
+      (P.singularCohomologyπ (ModuleCat.of k k) k (ModuleCat.of k k) n x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc5bfcd1a15d16ca">
+<h3><a href="#d-cc5bfcd1a15d16ca">TopComb.IntegralLerayHirsch.injective_singularCohomologyπ</a></h3>
+<p>If all classes of the subspace extend, then <code>H^*(X, A) → H^*(X)</code> is injective.</p><pre class="source" tabindex="0"><code>theorem injective_singularCohomologyπ (n : ℕ) :
+    Function.Injective (P.singularCohomologyπ (ModuleCat.of k k) k (ModuleCat.of k k) n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd804442aff18ada">
+<h3><a href="#d-bd804442aff18ada">TopComb.IntegralLerayHirsch.WithUnit</a></h3>
+<p>The index set <code>ι</code> with one additional index in degree zero.</p><pre class="source" tabindex="0"><code>abbrev WithUnit (ι : ℕ → Type) (p : ℕ) : Type := ι p ⊕ ULift.{0} (PLift (p = 0))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05f465b578419d25">
+<h3><a href="#d-05f465b578419d25">TopComb.IntegralLerayHirsch.unitClass</a></h3>
+<p>The unit class, in a degree that is zero.</p><pre class="source" tabindex="0"><code>def unitClass (X : TopCat.{0}) {p : ℕ} (h : p = 0) :
+    X.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p :=
+  h ▸ (X.singularCohomologyZeroOne (k := k))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d638f8007b74dc0">
+<h3><a href="#d-5d638f8007b74dc0">TopComb.IntegralLerayHirsch.singularCohomologyMap_unitClass</a></h3>
+<pre class="source" tabindex="0"><code>theorem singularCohomologyMap_unitClass {X Y : TopCat.{0}} (f : X ⟶ Y) {p : ℕ} (h : p = 0) :
+    TopCat.singularCohomologyMap f p (unitClass (k := k) Y h) = unitClass X h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9102aa9f30320893">
+<h3><a href="#d-9102aa9f30320893">TopComb.IntegralLerayHirsch.withUnit</a></h3>
+<p>The images of classes of a pair in absolute cohomology, together with the unit class.</p><pre class="source" tabindex="0"><code>def withUnit (P : TopPair.{0}) {ι : ℕ → Type}
+    (c : ∀ p, ι p → P.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p) (p : ℕ) :
+    WithUnit ι p → P.fst.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p :=
+  Sum.elim (fun i ↦ P.singularCohomologyπ (ModuleCat.of k k) k (ModuleCat.of k k) p (c p i))
+    fun h ↦ unitClass P.fst h.down.down</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-777d66d74cb7b62b">
+<h3><a href="#d-777d66d74cb7b62b">TopComb.IntegralLerayHirsch.basis_withUnit</a></h3>
+<p>For a pair <code>(X, C)</code> with contractible <code>C</code> a basis of <code>Hᵖ(X, C; k)</code> and the unit class form a basis of <code>Hᵖ(X; k)</code>.</p><pre class="source" tabindex="0"><code>theorem basis_withUnit [IsDomain k] {X : TopCat.{0}} (C : Set X) [ContractibleSpace C]
+    {ι : ℕ → Type}
+    (b : ∀ p, ι p → (TopPair.ofSubset C).singularCohomology (ModuleCat.of k k) k
+      (ModuleCat.of k k) p) (p : ℕ)
+    (hb : LinearIndependent k (b p) ∧ ⊤ ≤ Submodule.span k (range (b p))) :
+    LinearIndependent k (withUnit (TopPair.ofSubset C) b p) ∧
+      ⊤ ≤ Submodule.span k (range (withUnit (TopPair.ofSubset C) b p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59a72f5b59f9ebef">
+<h3><a href="#d-59a72f5b59f9ebef">TopComb.IntegralLerayHirsch.prodPairProj</a></h3>
+<p>The projection <code>S × F ⟶ S</code> as a map from the ambient space of <code>S × (F, A)</code>.</p><pre class="source" tabindex="0"><code>abbrev prodPairProj : (prodPair S A).fst ⟶ S := TopCat.ofHom (ContinuousMap.fst : C(S × F, S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80d555a502f9c665">
+<h3><a href="#d-80d555a502f9c665">TopComb.IntegralLerayHirsch.lhSourceMap_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem lhSourceMap_id (Y : TopCat.{0}) (N : ModuleCat.{0} k) (m : ℕ)
+    (a : LHSource N (ι := ι) Y m) : lhSourceMap N (𝟙 Y) m a = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e149d1b961071a1a">
+<h3><a href="#d-e149d1b961071a1a">TopComb.IntegralLerayHirsch.bijective_pairLerayHirsch_iff_of_isIso_map</a></h3>
+<p>The Leray–Hirsch maps of two pairs over the same base related by a map of pairs that induces an isomorphism in cohomology.</p><pre class="source" tabindex="0"><code>theorem bijective_pairLerayHirsch_iff_of_isIso_map (N : ModuleCat.{0} k) {P P&#39; : TopPair.{0}}
+    (φ : P ⟶ P&#39;) {Y : TopCat.{0}} (g : P.fst ⟶ Y) (g&#39; : P&#39;.fst ⟶ Y)
+    (hg : TopPair.Hom.fst φ ≫ g&#39; = g) (m : ℕ)
+    (hφ : IsIso (TopPair.singularCohomologyMap (R := ModuleCat.of k k) (k := k) (M := N) φ m))
+    (c : ∀ p, ι p → P&#39;.singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p) :
+    Function.Bijective (pairLerayHirsch N P g
+        (fun p i ↦ TopPair.singularCohomologyMap φ p (c p i)) m) ↔
+      Function.Bijective (pairLerayHirsch N P&#39; g&#39; c m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-304b464833e45f0b">
+<h3><a href="#d-304b464833e45f0b">TopComb.IntegralLerayHirsch.basis_of_bijective_of_bijective</a></h3>
+<p>Transport of a basis along two bijective linear maps.</p><pre class="source" tabindex="0"><code>theorem basis_of_bijective_of_bijective {V V&#39; W κ : Type*} [AddCommGroup V] [Module k V]
+    [AddCommGroup V&#39;] [Module k V&#39;] [AddCommGroup W] [Module k W] (f : V →ₗ[k] W) (f&#39; : V&#39; →ₗ[k] W)
+    (hf : Function.Bijective f) (hf&#39; : Function.Bijective f&#39;) {v : κ → V} {v&#39; : κ → V&#39;}
+    (h : ∀ i, f (v i) = f&#39; (v&#39; i))
+    (hv : LinearIndependent k v ∧ ⊤ ≤ Submodule.span k (range v)) :
+    LinearIndependent k v&#39; ∧ ⊤ ≤ Submodule.span k (range v&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebc61fb5b77e7c97">
+<h3><a href="#d-ebc61fb5b77e7c97">TopComb.IntegralLerayHirsch.bijective_pairLerayHirsch_prodPair_of_contractible</a></h3>
+<p>The Leray–Hirsch theorem for <code>S × (X, C)</code> with contractible <code>C</code>.</p><pre class="source" tabindex="0"><code>theorem bijective_pairLerayHirsch_prodPair_of_contractible {X : TopCat.{0}} (C : Set X)
+    [ContractibleSpace C] (S : TopCat.{0})
+    (hX : ∀ p, Module.Finite k (((AlgebraicTopology.singularHomologyFunctor (ModuleCat.{0} k) p).obj
+      (ModuleCat.of k k)).obj X))
+    (c : ∀ p, ι p → (prodPair S C).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (hc : ∀ (x : S) (p : ℕ),
+      LinearIndependent k (fun i ↦ TopPair.singularCohomologyMap (fiberIncl x C) p (c p i)) ∧
+        ⊤ ≤ Submodule.span k (range fun i ↦
+          TopPair.singularCohomologyMap (fiberIncl x C) p (c p i))) (m : ℕ) :
+    Function.Bijective (pairLerayHirsch (ModuleCat.of k k) (prodPair S C) (prodPairProj S C) c
+      m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0b601927f528464">
+<h3><a href="#d-c0b601927f528464">TopComb.IntegralLerayHirsch.HasFiniteHomology</a></h3>
+<p>The relative homology <code>H_p(F, A; k)</code> is finitely generated in every degree <code>p</code>.</p><pre class="source" tabindex="0"><code>def HasFiniteHomology : Prop :=
+  ∀ p, Module.Finite k ((TopPair.ofSubset A).singularHomology (C := ModuleCat.{0} k)
+    (ModuleCat.of k k) p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L456">Source · L456 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1905c7dcb689a59d">
+<h3><a href="#d-1905c7dcb689a59d">TopComb.IntegralLerayHirsch.bijective_pairLerayHirsch_prodPair</a></h3>
+<p>The relative Leray–Hirsch theorem for a product. Let <code>A</code> be a subspace of <code>F</code> such that <code>H_*(F, A; k)</code> is finitely generated in every degree, and let <code>c p i ∈ Hᵖ(S × F, S × A; k)</code> be finitely many classes in every degree whose restrictions to the fibre pairs <code>{x} × (F, A)</code> form bases of <code>H^*(F, A; k)</code>. Then the Leray–Hirsch map <code>∏_{p + q = m} ∏_i H^q(S; k) → Hᵐ(S × F, S × A; k)</code> is bijective.</p><pre class="source" tabindex="0"><code>theorem bijective_pairLerayHirsch_prodPair (hA : HasFiniteHomology k A)
+    (c : ∀ p, ι p → (prodPair S A).singularCohomology (ModuleCat.of k k) k (ModuleCat.of k k) p)
+    (hc : ∀ (x : S) (p : ℕ),
+      LinearIndependent k (fun i ↦ TopPair.singularCohomologyMap (fiberIncl x A) p (c p i)) ∧
+        ⊤ ≤ Submodule.span k (range fun i ↦
+          TopPair.singularCohomologyMap (fiberIncl x A) p (c p i))) (m : ℕ) :
+    Function.Bijective (pairLerayHirsch (ModuleCat.of k k) (prodPair S A) (prodPairProj S A) c
+      m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L465">Source · L465 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelDimension.lean#L524">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91d118f69898ed42">
+<h3><a href="#d-91d118f69898ed42">TopComb.IntegralLerayHirsch.isIso_singularCohomologyMap_of_isIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_singularCohomologyMap_of_isIso {X Y : TopCat.{0}} (f : X ⟶ Y) [IsIso f] (n : ℕ) :
+    IsIso (TopCat.singularCohomologyMap (R := ModuleCat.of k k) (k := k) (M := ModuleCat.of k k)
+      f n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L511">Source · L511 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-904fe9e9a6da3149">
+<h3><a href="#d-904fe9e9a6da3149">TopComb.IntegralLerayHirsch.isIso_pairMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_pairMap (n : ℕ) : IsIso (TopPair.singularCohomologyMap (R := ModuleCat.of k k)
+    (k := k) (M := ModuleCat.of k k) C.pairMap n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L522">Source · L522 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-913592a0fef865f3">
+<h3><a href="#d-913592a0fef865f3">TopComb.IntegralLerayHirsch.bijective_chart</a></h3>
+<p>The Leray–Hirsch map over the domain of a chart.</p><pre class="source" tabindex="0"><code>theorem bijective_chart (hA : HasFiniteHomology k A)
+    (c : ∀ p, ι p → (TopPair.ofSubset Z).singularCohomology (ModuleCat.of k k) k
+      (ModuleCat.of k k) p)
+    (hc : ∀ (x : C.base) (p : ℕ),
+      LinearIndependent k (fun i ↦ TopPair.singularCohomologyMap (C.fiber x) p (c p i)) ∧
+        ⊤ ≤ Submodule.span k (range fun i ↦
+          TopPair.singularCohomologyMap (C.fiber x) p (c p i))) (q : ℕ) :
+    Function.Bijective (lerayHirschRestrict (ModuleCat.of k k) π Z T c q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/IntegralLerayHirsch/LocalProduct.lean#L534">Source · L534 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelDimension.lean#L532">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.IntegralLerayHirsch.FreeHomology/">TopComb.Cohomology.IntegralLerayHirsch.FreeHomology</a><a class="ref" href="../../modules/TopComb.RelativeLerayHirsch.LocalProduct/">TopComb.RelativeLerayHirsch.LocalProduct</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.IntegralLerayHirsch.Borel/">TopComb.Cohomology.IntegralLerayHirsch.Borel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

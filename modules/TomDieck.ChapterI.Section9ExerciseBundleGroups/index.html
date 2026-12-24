@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterI.Section9ExerciseBundleGroups · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterI.Section9ExerciseBundleGroups of the formalization of Transformation groups (tom Dieck). Chapter I, Section 9: the group K_G(X) of free and of trivial G-spaces. Exercise 1 of (9.10) of Chapter I of T. tom Dieck, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section9ExerciseBundleGroups/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterI.Section9ExerciseBundleGroups">
+<meta property="og:description" content="Lean module TomDieck.ChapterI.Section9ExerciseBundleGroups of the formalization of Transformation groups (tom Dieck). Chapter I, Section 9: the group K_G(X) of free and of trivial G-spaces. Exercise 1 of (9.10) of Chapter I of T. tom Dieck, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section9ExerciseBundleGroups/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterI.Section9ExerciseBundleGroups">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterI.Section9ExerciseBundleGroups of the formalization of Transformation groups (tom Dieck). Chapter I, Section 9: the group K_G(X) of free and of trivial G-spaces. Exercise 1 of (9.10) of Chapter I of T. tom Dieck, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section9ExerciseBundleGroups</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter I, Section 9: the group <code>K_G(X)</code> of free and of trivial <code>G</code>-spaces</h1>
+
+<p>Exercise 1 of (9.10) of Chapter I of T. tom Dieck, *Transformation Groups* (p. 71). <code>K_G(X)</code> is <code>EquivariantVectorBundle.KGroup ℂ G X</code>, the Grothendieck group of the monoid of the isomorphism classes of complex <code>G</code>-vector bundles over <code>X</code> with the Whitney sum, and <code>K(X/G)</code> is <code>TopVectorBundle.KGroup ℂ (X/G)</code>. The representation ring is <code>R(G) = K_G(point)</code>. The first part, on free <code>G</code>-spaces, holds for arbitrary spaces. In the second part, on trivial <code>G</code>-spaces, <code>G</code> is a compact group; the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterI.Section9ExerciseBundleGroups</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d695f5c33de3709d">
+<h3><a href="#d-d695f5c33de3709d">TomDieck.exercise_I_9_10_1_free</a></h3>
+<p>Exercise I.(9.10) 1, free <code>G</code>-spaces (p. 71). For a locally trivial free <code>G</code>-space <code>X</code>, <code>[E] ↦ [E/G]</code> is an isomorphism <code>K_G(X) ≅ K(X/G)</code>. Its inverse sends <code>[D]</code> to <code>[q*D]</code>, where <code>q : X → X/G</code> is the orbit map.</p><pre class="source" tabindex="0"><code>theorem exercise_I_9_10_1_free
+    (h : HasEquivariantCharts G (Quotient.mk _ : X → orbitRel.Quotient G X)) :
+    ∃ Φ : EquivariantVectorBundle.KGroup.{u, v, 0, t} ℂ G X ≃+
+        TopVectorBundle.KGroup.{u, v, 0} ℂ (orbitRel.Quotient G X),
+      (∀ E : EquivariantVectorBundle.{u, v, 0, t} ℂ G X,
+        Φ (GrothendieckAddGroup.of E.cls) = GrothendieckAddGroup.of (E.orbitBundle h).cls) ∧
+      ∀ D : TopVectorBundle.{u, v, 0} ℂ (orbitRel.Quotient G X),
+        Φ.symm (GrothendieckAddGroup.of D.cls) = GrothendieckAddGroup.of
+          (D.invariantPullback (G := G) ⟨Quotient.mk _, h.continuous_proj⟩ h.proj_smul).cls</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-d695f5c33de3709d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection5Exercises.lean#L104">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0e7c62f93a3b68c4">
+<h3><a href="#d-0e7c62f93a3b68c4">TomDieck.exercise_I_9_10_1_free_natural</a></h3>
+<p>Exercise I.(9.10) 1, naturality for free <code>G</code>-spaces (p. 71). The isomorphism <code>K_G(X) ≅ K(X/G)</code> is natural: for an equivariant map <code>f : Y → X</code> of locally trivial free <code>G</code>-spaces and the induced map <code>f' : Y/G → X/G</code> it is compatible with the homomorphisms <code>[E] ↦ [f*E]</code> and <code>[D] ↦ [f'*D]</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_9_10_1_free_natural
+    (h : HasEquivariantCharts G (Quotient.mk _ : X → orbitRel.Quotient G X))
+    (h&#39; : HasEquivariantCharts G (Quotient.mk _ : Y → orbitRel.Quotient G Y))
+    (f : C(Y, X)) (hf : ∀ (g : G) (y : Y), f (g • y) = g • f y)
+    (f&#39; : C(orbitRel.Quotient G Y, orbitRel.Quotient G X))
+    (hff&#39; : ∀ y : Y, f&#39; (Quotient.mk _ y) = Quotient.mk _ (f y))
+    (a : EquivariantVectorBundle.KGroup.{u, v, 0, t} ℂ G X) :
+    kGroupEquivOfFree ℂ h&#39; (mapGroup (EquivariantVectorBundle.pullbackClasses f hf) a) =
+      mapGroup (TopVectorBundle.pullbackClasses f&#39;) (kGroupEquivOfFree ℂ h a)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-0e7c62f93a3b68c4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection5Exercises.lean#L112">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c326c9d6dade4338">
+<h3><a href="#d-c326c9d6dade4338">TomDieck.exercise_I_9_10_1_trivial</a></h3>
+<p>Exercise I.(9.10) 1, trivial <code>G</code>-spaces (p. 71). For a compact group <code>G</code> and a compact space <code>X</code> with the trivial action of <code>G</code> there is an isomorphism <code>K_G(X) ≅ R(G) ⊗ K(X)</code>, where <code>R(G) = K_G(point)</code>. Its inverse sends <code>[V] ⊗ [F]</code> to <code>[F ⊗ V]</code>; the bundle <code>F ⊗ V</code> has the fibres <code>F_x ⊗ V</code>, and <code>G</code> acts on <code>V</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_9_10_1_trivial [CompactSpace X] (hX : ∀ (g : G) (x : X), g • x = x) :
+    ∃ Φ : EquivariantVectorBundle.KGroup.{u, v, 0, t} ℂ G X ≃+
+        EquivariantVectorBundle.KGroup.{0, v, 0, t} ℂ G PUnit ⊗[ℤ]
+          TopVectorBundle.KGroup.{u, v, 0} ℂ X,
+      ∀ (V : EquivariantVectorBundle.{0, v, 0, t} ℂ G PUnit) (F : TopVectorBundle.{u, v, 0} ℂ X),
+        Φ.symm (GrothendieckAddGroup.of V.cls ⊗ₜ GrothendieckAddGroup.of F.cls) =
+          GrothendieckAddGroup.of (tensorPoint hX F V).cls</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c326c9d6dade4338/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection5Exercises.lean#L120">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e85fcb95c13e612">
+<h3><a href="#d-9e85fcb95c13e612">TomDieck.exercise_I_9_10_1_trivial_natural</a></h3>
+<p>Exercise I.(9.10) 1, naturality for trivial <code>G</code>-spaces (p. 71). For a map <code>f : Y → X</code> of compact trivial <code>G</code>-spaces the isomorphisms <code>R(G) ⊗ K(X) ≅ K_G(X)</code> and <code>R(G) ⊗ K(Y) ≅ K_G(Y)</code> are compatible with the homomorphisms <code>[E] ↦ [f*E]</code> and <code>[V] ⊗ [F] ↦ [V] ⊗ [f*F]</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_9_10_1_trivial_natural [CompactSpace X] [CompactSpace Y]
+    (hX : ∀ (g : G) (x : X), g • x = x) (hY : ∀ (g : G) (y : Y), g • y = y) (f : C(Y, X))
+    (hf : ∀ (g : G) (y : Y), f (g • y) = g • f y)
+    (a : EquivariantVectorBundle.KGroup.{0, v, 0, t} ℂ G PUnit ⊗[ℤ]
+      TopVectorBundle.KGroup.{u, v, 0} ℂ X) :
+    mapGroup (EquivariantVectorBundle.pullbackClasses f hf) (tensorGroupEquiv hX a) =
+      tensorGroupEquiv hY (TensorProduct.map .id
+        (mapGroup (TopVectorBundle.pullbackClasses f)).toIntLinearMap a)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-9e85fcb95c13e612/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection5Exercises.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-368f8c50f6b79c67">
+<h3><a href="#d-368f8c50f6b79c67">TomDieck.exercise_I_9_10_1_trivial_injective</a></h3>
+<p>Exercise I.(9.10) 1, trivial <code>G</code>-spaces, injectivity (p. 71). For an arbitrary trivial <code>G</code>-space <code>X</code> the homomorphism <code>R(G) ⊗ K(X) → K_G(X)</code>, <code>[V] ⊗ [F] ↦ [F ⊗ V]</code>, is injective.</p><pre class="source" tabindex="0"><code>theorem exercise_I_9_10_1_trivial_injective (hX : ∀ (g : G) (x : X), g • x = x) :
+    Function.Injective (tensorGroup.{u, v, 0, t} (𝕜 := ℂ) hX)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-368f8c50f6b79c67/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection5Exercises.lean#L136">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5fe4d2646447111e">
+<h3><a href="#d-5fe4d2646447111e">TomDieck.exercise_I_9_10_1_trivial_infinite</a></h3>
+<p>The compactness of <code>X</code> in <code>exercise_I_9_10_1_trivial</code>. For an infinite discrete space <code>X</code> with the trivial action of the circle group the homomorphism <code>R(S¹) ⊗ K(X) → K_{S¹}(X)</code> is not surjective: there is an <code>S¹</code>-vector bundle over <code>X</code> in which infinitely many irreducible representations occur.</p><pre class="source" tabindex="0"><code>theorem exercise_I_9_10_1_trivial_infinite {X : Type u} [TopologicalSpace X] [DiscreteTopology X]
+    [Infinite X] [MulAction Circle X] [ContinuousSMul Circle X]
+    (hX : ∀ (z : Circle) (x : X), z • x = x) :
+    ¬ Function.Surjective (tensorGroup.{u, 0, 0, 0} (𝕜 := ℂ) hX)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-5fe4d2646447111e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section9ExerciseBundleGroups.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection5Exercises.lean#L144">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BundleGrothendieckGroup.CircleCharacters/">TopComb.TransformationGroups.BundleGrothendieckGroup.CircleCharacters</a><a class="ref" href="../../modules/TopComb.TransformationGroups.BundleGrothendieckGroup.FreeAction/">TopComb.TransformationGroups.BundleGrothendieckGroup.FreeAction</a><span class="ref muted">Mathlib.Analysis.Complex.Basic</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

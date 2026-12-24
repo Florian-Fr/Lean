@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres of the formalization of Compact transformation groups. Spheres with one orbit type: Section IV.6 and Theorem IV.7.3. Statements of G. E. Bredon, *Introduction to Compact …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres of the formalization of Compact transformation groups. Spheres with one orbit type: Section IV.6 and Theorem IV.7.3. Statements of G. E. Bredon, *Introduction to Compact …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres of the formalization of Compact transformation groups. Spheres with one orbit type: Section IV.6 and Theorem IV.7.3. Statements of G. E. Bredon, *Introduction to Compact …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OneOrbitTypeSpheres</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Spheres with one orbit type: Section IV.6 and Theorem IV.7.3</h1>
+
+<p>Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972): Theorem IV.6.1 (p. 196), Theorem IV.6.2 (p. 198), Corollary IV.6.3 (p. 200) and Theorem IV.7.3 (p. 202).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterIV.OneOrbitTypeSpheres</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/OneOrbitTypeSpheres.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a4861096fe599ddd">
+<h3><a href="#d-a4861096fe599ddd">CompactTransformationGroups.theorem_IV_6_1</a></h3>
+<p>Theorem IV.6.1 (p. 196). Let <code>G</code> be a compact connected Lie group, <code>G ≠ 1</code>, acting effectively and locally smoothly on an <code>n</code>-manifold <code>M</code> which is a simply connected rational homology <code>n</code>-sphere. Assume that there is precisely one orbit type. Then <code>G</code> is either transitive on <code>M</code>, or <code>G</code> is the circle group <code>S¹</code>, the 3-sphere group <code>S³</code>, or <code>SO(3)</code> and acts freely on <code>M</code>. If <code>M</code> is also a mod 2 homology <code>n</code>-sphere, then <code>G ≠ SO(3)</code> in the nontransitive case.</p><pre class="source" tabindex="0"><code>theorem theorem_IV_6_1 [ConnectedSpace G] [Nontrivial G] {n : ℕ} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [SecondCountableTopology M]
+    [SimplyConnectedSpace M] [MulAction G M] [ContinuousSMul G M] [FaithfulSMul G M]
+    (hM : IsLocallySmooth G M) (hS : Cech.IsRatCohomologySphere M n) {K : Subgroup G}
+    (hK : ∀ x : M, IsOrbitOfType (orbit G x) K) :
+    (∀ x : M, orbit G x = univ) ∨
+      ((∀ (g : G) (x : M), g • x = x → g = 1) ∧
+        (Nonempty (G ≃ₜ* Circle) ∨ Nonempty (G ≃ₜ* unitary ℍ[ℝ]) ∨
+          (Nonempty (G ≃ₜ* Matrix.specialOrthogonalGroup (Fin 3) ℝ) ∧
+            ¬ Cech.IsModCohomologySphere 2 M n)))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a4861096fe599ddd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/OneOrbitTypeSpheres.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterIVOneOrbitTypeSpheres.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ff1add31600b3b80">
+<h3><a href="#d-ff1add31600b3b80">CompactTransformationGroups.theorem_IV_6_2</a></h3>
+<p>Theorem IV.6.2 (p. 198). Let the compact Lie group <code>G</code> (possibly disconnected) act effectively and locally smoothly on <code>Sⁿ</code>. Assume that <code>dim G &gt; 0</code> and that there is precisely one orbit type. Then either <code>G</code> is transitive on <code>Sⁿ</code> or <code>G</code> acts freely on <code>Sⁿ</code>. Hence, in the latter case, <code>G</code> is either <code>S¹</code>, <code>S³</code>, or the normalizer <code>N(S¹)</code> of <code>S¹</code> in <code>S³</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_IV_6_2 (hdim : 0 &lt; finrank ℝ E) {n : ℕ}
+    [MulAction G (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
+    [ContinuousSMul G (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
+    [FaithfulSMul G (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)]
+    (hS : IsLocallySmooth G (sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1)) {K : Subgroup G}
+    (hK : ∀ x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, IsOrbitOfType (orbit G x) K) :
+    (∀ x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, orbit G x = univ) ∨
+      ((∀ (g : G) (x : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1), g • x = x → g = 1) ∧
+        (Nonempty (G ≃ₜ* circleSubgroup) ∨ Nonempty (G ≃ₜ* unitary ℍ[ℝ]) ∨
+          Nonempty (G ≃ₜ* normalizerCircle)))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-ff1add31600b3b80/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/OneOrbitTypeSpheres.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterIVOneOrbitTypeSpheres.lean#L19">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4d33b597543072f9">
+<h3><a href="#d-4d33b597543072f9">CompactTransformationGroups.corollary_IV_6_3</a></h3>
+<p>Corollary IV.6.3 (p. 200). Let <code>G</code> be a compact Lie group acting locally smoothly on <code>M</code>, with <code>M*</code> connected. Let <code>x ∈ M</code> and assume that there are precisely two types of orbits in some neighborhood of <code>G(x)</code>. Let <code>y</code> be a point on a principal orbit in a linear slice <code>V</code> at <code>x</code>. Put <code>K = G_x</code> and <code>H = G_y</code>. Then one of the following possibilities must occur: (i) <code>K</code> is transitive on the unit sphere (homeomorphic to <code>K/H</code>) in the orthogonal complement to <code>V^K</code> in <code>V</code>, and <code>M*</code> is a manifold with boundary <code>M*_(K)</code> near <code>x*</code>; (ii) <code>H</code> is normal in <code>K</code> and is the ineffective part of <code>K</code> on <code>V</code>; also <code>K/H</code> is either finite, <code>S¹</code>, <code>S³</code>, or the normalizer of <code>S¹</code> in <code>S³</code>. Moreover, the set of points <code>x</code> in <code>M</code> which satisfy the hypothesis is open and dense in <code>B ∪ E</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_IV_6_3 {M : Type*} [TopologicalSpace M] [T2Space M] [MulAction G M]
+    [ContinuousSMul G M] (hM : IsLocallySmooth G M) [PreconnectedSpace (orbitRel.Quotient G M)] :
+    (∀ (x : M) (S : Set M) (_ : IsSlice G x S) (m : ℕ)
+        (ρ : stabilizer G x →* Matrix.orthogonalGroup (Fin m) ℝ)
+        (e : S ≃ₜ EuclideanSpace ℝ (Fin m)),
+        Continuous ρ →
+        (∀ (k : stabilizer G x) (v : EuclideanSpace ℝ (Fin m)),
+          ((e.symm (orthogonalOp ρ k v) : S) : M) = (k : G) • (e.symm v : M)) →
+        HasTwoOrbitTypesNear G x → ∀ y ∈ S, IsPrincipalOrbit G y →
+        ((∀ u ∈ (orthogonalFixed ρ)ᗮ, ∀ w ∈ (orthogonalFixed ρ)ᗮ, ‖u‖ = 1 → ‖w‖ = 1 →
+            ∃ k : stabilizer G x, orthogonalOp ρ k u = w) ∧
+          Nonempty (stabilizer G x ⧸ (stabilizer G y).subgroupOf (stabilizer G x) ≃ₜ
+            {w : EuclideanSpace ℝ (Fin m) | w ∈ (orthogonalFixed ρ)ᗮ ∧ ‖w‖ = 1}) ∧
+          ∃ O : Set (orbitRel.Quotient G M), IsOpen O ∧ Quotient.mk _ x ∈ O ∧
+            IsManifoldWithBoundaryOfDim O (finrank ℝ (orthogonalFixed ρ)) ∧
+            ∀ q : O, q ∈ manifoldBoundary O (finrank ℝ (orthogonalFixed ρ)) ↔
+              (q : orbitRel.Quotient G M) ∈ quotientPointsOfType G (stabilizer G x)) ∨
+        ∃ _ : ((stabilizer G y).subgroupOf (stabilizer G x)).Normal,
+          (∀ k : stabilizer G x, k ∈ (stabilizer G y).subgroupOf (stabilizer G x) ↔
+            ∀ v, orthogonalOp ρ k v = v) ∧
+          (Finite (stabilizer G x ⧸ (stabilizer G y).subgroupOf (stabilizer G x)) ∨
+            Nonempty (stabilizer G x ⧸ (stabilizer G y).subgroupOf (stabilizer G x) ≃ₜ*
+              circleSubgroup) ∨
+            Nonempty (stabilizer G x ⧸ (stabilizer G y).subgroupOf (stabilizer G x) ≃ₜ*
+              normalizerCircle) ∨
+            Nonempty (stabilizer G x ⧸ (stabilizer G y).subgroupOf (stabilizer G x) ≃ₜ*
+              unitary ℍ[ℝ]))) ∧
+      (∃ O : Set M, IsOpen O ∧ {x : M | HasTwoOrbitTypesNear G x} =
+        O ∩ {x : M | IsSingularOrbit G x ∨ IsExceptionalOrbit G x}) ∧
+      {x : M | IsSingularOrbit G x ∨ IsExceptionalOrbit G x} ⊆
+        closure {x : M | HasTwoOrbitTypesNear G x}</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-4d33b597543072f9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/OneOrbitTypeSpheres.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterIVOneOrbitTypeSpheres.lean#L24">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f8bc63e8088e3655">
+<h3><a href="#d-f8bc63e8088e3655">CompactTransformationGroups.theorem_IV_7_3</a></h3>
+<p>Theorem IV.7.3 (p. 202). Let the compact Lie group <code>G</code> act locally smoothly on the <code>n</code>-manifold <code>M</code>, with principal isotropy group <code>K</code> and <code>d = dim G/K</code>. Let <code>M</code> be acyclic over the integers and suppose that <code>d &lt; n - 1</code>. Let <code>C</code> be a compact component of <code>B ∪ E</code> and <code>x ∈ C</code>. Then <code>C</code> consists of exactly one orbit <code>G(x)</code>, that is <code>C ⊆ G(x)</code>, with <code>C = G(x)</code> when <code>G</code> is connected (in general <code>C</code> is the orbit of <code>x</code> under the identity component of <code>G</code>), and <code>rank G_x = rank G</code>. If <code>G(x)</code> is singular (e.g., if <code>G</code> has larger rank than that of the principal isotropy group), then <code>x</code> is a stationary point, so that <code>C = {x}</code>, and, assuming that <code>G</code> acts effectively, <code>G</code> acts freely outside <code>x</code> and is isomorphic to <code>S¹</code>, to <code>S³</code>, or to the normalizer of <code>S¹</code> in <code>S³</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_IV_7_3 {n : ℕ} {M : Type*} [TopologicalSpace M]
+    [ChartedSpace (EuclideanSpace ℝ (Fin n)) M] [T2Space M] [SecondCountableTopology M]
+    [MulAction G M] [ContinuousSMul G M] (hM : IsLocallySmooth G M) (hacyc : Cech.IsAcyclic M)
+    {K : Subgroup G} (hK : IsPrincipalIsotropy G M K) {d : ℕ} (hd : coveringDim (G ⧸ K) = d)
+    (hdn : d + 1 &lt; n) {C : Set M} {x : M}
+    (hCx : C = connectedComponentIn {x : M | IsSingularOrbit G x ∨ IsExceptionalOrbit G x} x)
+    (hC : IsCompact C) (hx : x ∈ C) :
+    (C ⊆ orbit G x ∧ (ConnectedSpace G → C = orbit G x) ∧
+        C = (fun g : G =&gt; g • x) &#39;&#39; connectedComponent (1 : G)) ∧
+      lieRank (stabilizer G x) = lieRank (⊤ : Subgroup G) ∧
+      (lieRank K &lt; lieRank (⊤ : Subgroup G) → IsSingularOrbit G x) ∧
+      (IsSingularOrbit G x → (∀ g : G, g • x = x) ∧ C = {x} ∧
+        (FaithfulSMul G M → (∀ (g : G) (y : M), y ≠ x → g • y = y → g = 1) ∧
+          (Nonempty (G ≃ₜ* circleSubgroup) ∨ Nonempty (G ≃ₜ* unitary ℍ[ℝ]) ∨
+            Nonempty (G ≃ₜ* normalizerCircle))))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-f8bc63e8088e3655/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterIV/OneOrbitTypeSpheres.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterIVOneOrbitTypeSpheres.lean#L29">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CompactLie.LieBridge/">TopComb.CompactLie.LieBridge</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OneOrbitTypeSphereCompactness/">TopComb.TransformationGroups.OneOrbitTypeSphereCompactness</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OneOrbitTypeSphereEffective/">TopComb.TransformationGroups.OneOrbitTypeSphereEffective</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OneOrbitTypeSphereRound/">TopComb.TransformationGroups.OneOrbitTypeSphereRound</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SmoothActions.OrbitDimension/">TopComb.TransformationGroups.SmoothActions.OrbitDimension</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

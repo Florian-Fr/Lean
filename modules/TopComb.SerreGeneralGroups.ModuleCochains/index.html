@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SerreGeneralGroups.ModuleCochains · TopComb</title>
+<meta name="description" content="Lean module TopComb.SerreGeneralGroups.ModuleCochains of TopComb. Normalized cochains with values in a module. Let B be a simplicial set, k a commutative ring and M a k-module.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SerreGeneralGroups.ModuleCochains/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SerreGeneralGroups.ModuleCochains">
+<meta property="og:description" content="Lean module TopComb.SerreGeneralGroups.ModuleCochains of TopComb. Normalized cochains with values in a module. Let B be a simplicial set, k a commutative ring and M a k-module.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SerreGeneralGroups.ModuleCochains/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SerreGeneralGroups.ModuleCochains">
+<meta name="twitter:description" content="Lean module TopComb.SerreGeneralGroups.ModuleCochains of TopComb. Normalized cochains with values in a module. Let B be a simplicial set, k a commutative ring and M a k-module.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ModuleCochains</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Normalized cochains with values in a module</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>B</code> be a simplicial set, <code>k</code> a commutative ring and <code>M</code> a <code>k</code>-module. The cohomology <code>Hᵖ(B; M)</code> of the cochains with values in <code>M</code> is the quotient of the normalized cocycles of degree <code>p</code> by the coboundaries of the normalized cochains (<code>TopComb.surjective_normalizedClass</code>, <code>TopComb.normalizedClass_eq_zero_iff</code>). Cochains are functions on the simplices.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SerreGeneralGroups.ModuleCochains</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f211e8fb16d5a876">
+<h3><a href="#d-f211e8fb16d5a876">TopComb.moduleCochains</a></h3>
+<p>The complex of cochains of <code>B</code> with values in <code>M</code>.</p><pre class="source" tabindex="0"><code>abbrev moduleCochains : CochainComplex (ModuleCat.{0} k) ℕ :=
+  (B.chainComplex kk).linearYonedaObj k M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1239">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-55dd703c9d06badd">
+<h3><a href="#d-55dd703c9d06badd">TopComb.moduleCobd</a></h3>
+<p>The coboundary of a function on the simplices with values in a module.</p><pre class="source" tabindex="0"><code>def moduleCobd (B : SSet.{0}) (M : ModuleCat.{0} k) (p : ℕ) :
+    (B _⦋p⦌ → M) →ₗ[k] (B _⦋p + 1⦌ → M) where
+  toFun a σ := ∑ i : Fin (p + 2), (-1 : ℤ) ^ (i : ℕ) • a (B.δ i σ)
+  map_add&#39; a b := by
+    funext σ
+    simp only [Pi.add_apply, smul_add, Finset.sum_add_distrib]
+  map_smul&#39; r a := by
+    funext σ
+    simp only [Pi.smul_apply, RingHom.id_apply, Finset.smul_sum]
+    exact Finset.sum_congr rfl fun i _ ↦ smul_comm _ _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1247">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78a0548166e1f767">
+<h3><a href="#d-78a0548166e1f767">TopComb.moduleCobd_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem moduleCobd_apply (a : B _⦋p⦌ → M) (σ : B _⦋p + 1⦌) :
+    moduleCobd B M p a σ = ∑ i : Fin (p + 2), (-1 : ℤ) ^ (i : ℕ) • a (B.δ i σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1255">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8c1b16c4e062b0e7">
+<h3><a href="#d-8c1b16c4e062b0e7">TopComb.moduleValues</a></h3>
+<p>The functions of values of the cochains.</p><pre class="source" tabindex="0"><code>def moduleValues (B : SSet.{0}) (M : ModuleCat.{0} k) (p : ℕ) :
+    (moduleCochains B M).X p ≃ₗ[k] (B _⦋p⦌ → M) :=
+  cochainValuesLinearEquiv k M B p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1263">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0f2fd96747b9273e">
+<h3><a href="#d-0f2fd96747b9273e">TopComb.moduleValues_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem moduleValues_eq (x : (moduleCochains B M).X p) :
+    moduleValues B M p x = cochainValuesEquiv k M B p x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1271">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3920fe8cadd65e3a">
+<h3><a href="#d-3920fe8cadd65e3a">TopComb.moduleValues_d</a></h3>
+<pre class="source" tabindex="0"><code>theorem moduleValues_d (x : (moduleCochains B M).X p) :
+    moduleValues B M (p + 1) ((moduleCochains B M).d p (p + 1) x) =
+      moduleCobd B M p (moduleValues B M p x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1279">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0425ba4d130f1397">
+<h3><a href="#d-0425ba4d130f1397">TopComb.IsNormalizedValue</a></h3>
+<p>A function vanishes on the degenerate simplices.</p><pre class="source" tabindex="0"><code>def IsNormalizedValue (a : B _⦋p⦌ → M) : Prop := ∀ σ ∈ B.degenerate p, a σ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1287">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c630e513b1d1eeb3">
+<h3><a href="#d-c630e513b1d1eeb3">TopComb.normalizeModuleCochain</a></h3>
+<p>The normalization of a cochain.</p><pre class="source" tabindex="0"><code>def normalizeModuleCochain (x : (B.chainComplex kk).X p ⟶ M) : (moduleCochains B M).X p :=
+  (normalizationMap k B).f p ≫ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1295">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2b00b63b2dd6c9f">
+<h3><a href="#d-c2b00b63b2dd6c9f">TopComb.isNormalizedValue_normalize</a></h3>
+<pre class="source" tabindex="0"><code>theorem isNormalizedValue_normalize (x : (B.chainComplex kk).X p ⟶ M) :
+    IsNormalizedValue (moduleValues B M p (normalizeModuleCochain x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1303">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-57c2cf756954524a">
+<h3><a href="#d-57c2cf756954524a">TopComb.normalizeModuleCochain_eq</a></h3>
+<p>A normalized cochain is its own normalization.</p><pre class="source" tabindex="0"><code>theorem normalizeModuleCochain_eq {x : (B.chainComplex kk).X p ⟶ M}
+    (hx : IsNormalizedValue (moduleValues B M p x)) : normalizeModuleCochain x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-df16512bb337a3b3">
+<h3><a href="#d-df16512bb337a3b3">TopComb.d_normalizeModuleCochain</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_normalizeModuleCochain (x : (B.chainComplex kk).X p ⟶ M) :
+    (moduleCochains B M).d p (p + 1) (normalizeModuleCochain x) =
+      normalizeModuleCochain ((B.chainComplex kk).d (p + 1) p ≫ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1319">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-69312d796d27e76d">
+<h3><a href="#d-69312d796d27e76d">TopComb.exists_d_eq_normalize_sub</a></h3>
+<p>The normalization of a cocycle differs from the cocycle by a coboundary.</p><pre class="source" tabindex="0"><code>theorem exists_d_eq_normalize_sub {x : (B.chainComplex kk).X p ⟶ M}
+    (hx : (B.chainComplex kk).d (p + 1) p ≫ x = 0) :
+    ∃ w : (moduleCochains B M).X (p - 1),
+      (moduleCochains B M).d (p - 1) p w =
+        normalizeModuleCochain x - (show (moduleCochains B M).X p from x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1327">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-83602cb4851c89d1">
+<h3><a href="#d-83602cb4851c89d1">TopComb.normalizedCocycles</a></h3>
+<p>The normalized cocycles with values in a module.</p><pre class="source" tabindex="0"><code>def normalizedCocycles (p : ℕ) : Submodule k (B _⦋p⦌ → M) where
+  carrier := {a | IsNormalizedValue a ∧ moduleCobd B M p a = 0}
+  add_mem&#39; h h&#39; := ⟨fun σ hσ ↦ by rw [Pi.add_apply, h.1 σ hσ, h&#39;.1 σ hσ, add_zero],
+    by rw [map_add, h.2, h&#39;.2, add_zero]⟩
+  zero_mem&#39; := ⟨fun _ _ ↦ rfl, map_zero _⟩
+  smul_mem&#39; r a h := ⟨fun σ hσ ↦ by rw [Pi.smul_apply, h.1 σ hσ, smul_zero],
+    by rw [map_smul, h.2, smul_zero]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1335">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-18f0282c68838ae5">
+<h3><a href="#d-18f0282c68838ae5">TopComb.d_moduleValues_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_moduleValues_symm {a : B _⦋p⦌ → M} (ha : moduleCobd B M p a = 0) :
+    (moduleCochains B M).d p (p + 1) ((moduleValues B M p).symm a) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1343">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b6d693b367b9cf4d">
+<h3><a href="#d-b6d693b367b9cf4d">TopComb.normalizedClass</a></h3>
+<p>The cohomology class of a normalized cocycle.</p><pre class="source" tabindex="0"><code>def normalizedClass (p : ℕ) : normalizedCocycles B M p →ₗ[k] (moduleCochains B M).homology p where
+  toFun a := kerClass ((moduleValues B M p).symm a.1) (d_moduleValues_symm a.2.2)
+  map_add&#39; a b := by
+    have h : (moduleValues B M p).symm (a + b).1 =
+        (moduleValues B M p).symm a.1 + (moduleValues B M p).symm b.1 := map_add _ _ _
+    rw [← kerClass_add (d_moduleValues_symm a.2.2) (d_moduleValues_symm b.2.2)
+      (h ▸ d_moduleValues_symm (a + b).2.2)]
+    exact kerClass_congr h _
+  map_smul&#39; r a := by
+    have h : (moduleValues B M p).symm (r • a).1 = r • (moduleValues B M p).symm a.1 :=
+      map_smul _ _ _
+    rw [RingHom.id_apply, ← kerClass_smul r (d_moduleValues_symm a.2.2)
+      (h ▸ d_moduleValues_symm (r • a).2.2)]
+    exact kerClass_congr h _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1351">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-99bfa22365cf2a8f">
+<h3><a href="#d-99bfa22365cf2a8f">TopComb.surjective_normalizedClass</a></h3>
+<p>Every class is the class of a normalized cocycle.</p><pre class="source" tabindex="0"><code>theorem surjective_normalizedClass : Function.Surjective (normalizedClass B M p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1359">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b957acbad03308c5">
+<h3><a href="#d-b957acbad03308c5">TopComb.normalizedClass_eq_zero_iff</a></h3>
+<p>The class of a normalized cocycle is zero if and only if the cocycle is the coboundary of a normalized cochain; in degree zero, if and only if it is zero.</p><pre class="source" tabindex="0"><code>theorem normalizedClass_eq_zero_iff (a : normalizedCocycles B M (p + 1)) :
+    normalizedClass B M (p + 1) a = 0 ↔
+      ∃ b : B _⦋p⦌ → M, IsNormalizedValue b ∧ moduleCobd B M p b = a.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L181">Source · L181 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1367">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b03a53de997a9bf5">
+<h3><a href="#d-b03a53de997a9bf5">TopComb.normalizedClass_zero_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalizedClass_zero_eq_zero_iff (a : normalizedCocycles B M 0) :
+    normalizedClass B M 0 a = 0 ↔ a = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/ModuleCochains.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L1375">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SerreGeneralGroups.NormalizedCochains/">TopComb.SerreGeneralGroups.NormalizedCochains</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SerreGeneralGroups.SecondPage/">TopComb.SerreGeneralGroups.SecondPage</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

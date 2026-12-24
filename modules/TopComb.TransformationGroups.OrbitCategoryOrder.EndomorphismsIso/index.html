@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso of TopComb. Orbit categories: endomorphisms, automorphism groups and the order on isomorphism classes. For a compact group G and a G-space X, as in (10.14), Exercises 6 and …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso of TopComb. Orbit categories: endomorphisms, automorphism groups and the order on isomorphism classes. For a compact group G and a G-space X, as in (10.14), Exercises 6 and …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso of TopComb. Orbit categories: endomorphisms, automorphism groups and the order on isomorphism classes. For a compact group G and a G-space X, as in (10.14), Exercises 6 and …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EndomorphismsIso</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Orbit categories: endomorphisms, automorphism groups and the order on isomorphism classes</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a compact group <code>G</code> and a <code>G</code>-space <code>X</code>, as in (10.14), Exercises 6 and 7, of Chapter I of T. tom Dieck, *Transformation Groups* (de Gruyter, 1987):</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.OrbitCategoryOrder.EndomorphismsIso</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cb34f86b6a30f8c3">
+<h3><a href="#d-cb34f86b6a30f8c3">TopComb.isoClassPartialOrder</a></h3>
+<p>The order on the isomorphism classes of an EI-category: <code>[x] ≤ [y]</code> if there is a morphism <code>x → y</code>.</p><pre class="source" tabindex="0"><code>def isoClassPartialOrder [IsEICategory C] : PartialOrder (Quotient (isIsomorphicSetoid C)) where
+  le := Quotient.lift₂ (fun x y =&gt; Nonempty (x ⟶ y)) (by
+    rintro x y x&#39; y&#39; ⟨e⟩ ⟨d⟩
+    exact propext ⟨fun ⟨f⟩ =&gt; ⟨e.inv ≫ f ≫ d.hom⟩, fun ⟨f⟩ =&gt; ⟨e.hom ≫ f ≫ d.inv⟩⟩)
+  le_refl := by
+    rintro ⟨x⟩
+    exact ⟨𝟙 x⟩
+  le_trans := by
+    rintro ⟨x⟩ ⟨y⟩ ⟨z⟩ ⟨f⟩ ⟨g⟩
+    exact ⟨f ≫ g⟩
+  le_antisymm := by
+    rintro ⟨x⟩ ⟨y⟩ ⟨f⟩ ⟨g⟩
+    have : IsIso (f ≫ g) := IsEICategory.isIso_of_endo _
+    have : IsIso f := IsEICategory.isIso_of_isIso_comp f g this
+    exact Quotient.sound ⟨asIso f⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L42">Source · L42 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1200">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1535de7e0dfc2051">
+<h3><a href="#d-1535de7e0dfc2051">TopComb.isoClassPartialOrder_le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isoClassPartialOrder_le_iff [IsEICategory C] (x y : C) :
+    (isoClassPartialOrder C).le (Quotient.mk _ x) (Quotient.mk _ y) ↔ Nonempty (x ⟶ y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1208">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6dbc8a80da706152">
+<h3><a href="#d-6dbc8a80da706152">TopComb.ComponentTransport.isIso_of_mem_normalizer</a></h3>
+<p>An endomorphism <code>g</code> in <code>Tr₀(G, X)</code> of an object with subgroup <code>H</code> is an isomorphism if <code>g</code> normalizes <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem ComponentTransport.isIso_of_mem_normalizer {x : ComponentTransport G X} (g : x ⟶ x)
+    (hg : g.1 ∈ Subgroup.normalizer (OrbitComponent.sub x : Set G)) : IsIso g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1248">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5a633194a1fd2951">
+<h3><a href="#d-5a633194a1fd2951">TopComb.ComponentQuotient.exists_map_eq</a></h3>
+<p>The morphisms of <code>Q₀(G, X)</code> are the images of the morphisms of <code>Tr₀(G, X)</code>.</p><pre class="source" tabindex="0"><code>theorem ComponentQuotient.exists_map_eq {x y : ComponentTransport G X}
+    (φ : ComponentQuotient.ofComponentTransport.obj x ⟶
+      ComponentQuotient.ofComponentTransport.obj y) :
+    ∃ g : x ⟶ y, ComponentQuotient.ofComponentTransport.map g = φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1264">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a12bdd1a8439a9c6">
+<h3><a href="#d-a12bdd1a8439a9c6">TopComb.OrbitComponent.nonempty_hom_mk_iff</a></h3>
+<p>The order for <code>π₀(G, X)</code>: for <code>G</code>-maps <code>x : G/H → X</code> and <code>y : G/K → X</code>, let <code>c</code> be the path component of <code>x(eH)</code> in <code>X^H</code> and <code>d</code> the path component of <code>y(eK)</code> in <code>X^K</code>. There is a morphism <code>[x] → [y]</code> in <code>π₀(G, X)</code> if and only if there is <code>g ∈ G</code> with <code>g H g⁻¹ ⊆ K</code> and <code>g⁻¹ d ⊆ c</code>.</p><pre class="source" tabindex="0"><code>theorem OrbitComponent.nonempty_hom_mk_iff {H K : Subgroup G} (hH : IsClosed (H : Set G))
+    (hK : IsClosed (K : Set G)) (x : EquivariantMap G (G ⧸ H) X) (y : EquivariantMap G (G ⧸ K) X) :
+    Nonempty ((⟨H, hH, EquivariantHomotopyClasses.mk x⟩ : OrbitComponent G X) ⟶
+      ⟨K, hK, EquivariantHomotopyClasses.mk y⟩) ↔
+    ∃ g : G, (∀ h ∈ H, g * h * g⁻¹ ∈ K) ∧ ∀ b : {a : X // ∀ k ∈ K, k • a = a},
+      Joined b (fixedPointEquiv K y) →
+        ∃ a : {a : X // ∀ h ∈ H, h • a = a}, (a : X) = g⁻¹ • (b : X) ∧
+          Joined a (fixedPointEquiv H x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1280">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2a3cdd6ed7f0035">
+<h3><a href="#d-e2a3cdd6ed7f0035">TopComb.Transport.autEquiv</a></h3>
+<p>Automorphisms in <code>Tr(G, X)</code>: the automorphism group of <code>x : G/H → X</code> is the isotropy group of the point <code>x(eH)</code> in <code>N(H)</code>.</p><pre class="source" tabindex="0"><code>def Transport.autEquiv (x : Transport G X) :
+    Aut x ≃* (Subgroup.normalizer (OrbitOver.sub x : Set G) ⊓
+      stabilizer G (OrbitOver.map x ((1 : G) : G ⧸ OrbitOver.sub x)) : Subgroup G) where
+  toFun e := ⟨e.asIso.hom.1, (Transport.isIso_iff e.asIso.hom).1 inferInstance⟩
+  invFun g :=
+    have hn := conj_mem_of_mem_normalizer _ g.2.1
+    let f : x ⟶ x := ⟨g, hn,
+      (OrbitOver.comp_homogeneousMap_eq_iff (G := G) (X := X) x g hn).2 g.2.2⟩
+    .of (@asIso _ _ _ _ f ((Transport.isIso_iff f).2 g.2))
+  left_inv _ := Aut.ext (Iso.ext rfl)
+  right_inv _ := rfl
+  map_mul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1288">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9fd11e4f54f42e73">
+<h3><a href="#d-9fd11e4f54f42e73">TopComb.ComponentTransport.componentStabilizer</a></h3>
+<p>The subgroup of <code>N(H)</code> of the elements <code>g</code> which preserve the component of <code>x(eH)</code> in <code>X^H</code>: those <code>g</code> which define an endomorphism in <code>Tr₀(G, X)</code> of the object <code>x</code>.</p><pre class="source" tabindex="0"><code>def ComponentTransport.componentStabilizer (x : ComponentTransport G X) : Subgroup G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1296">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59bf54f87680b991">
+<h3><a href="#d-59bf54f87680b991">TopComb.ComponentTransport.autEquiv</a></h3>
+<p>Automorphisms in <code>Tr₀(G, X)</code>: the automorphism group of <code>(H, c)</code> consists of the elements of <code>N(H)</code> which preserve the component <code>c</code> of <code>X^H</code>.</p><pre class="source" tabindex="0"><code>def ComponentTransport.autEquiv (x : ComponentTransport G X) :
+    Aut x ≃* ComponentTransport.componentStabilizer x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L230">Source · L230 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1304">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-00009719a4f0910a">
+<h3><a href="#d-00009719a4f0910a">TopComb.ComponentTransport.autEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem ComponentTransport.autEquiv_apply (x : ComponentTransport G X) (e : Aut x) :
+    (ComponentTransport.autEquiv x e : G) = e.asIso.hom.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1312">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7df61d6c0f36d8b7">
+<h3><a href="#d-7df61d6c0f36d8b7">TopComb.ComponentTransport.mem_componentStabilizer_iff</a></h3>
+<p>For <code>x : G/H → X</code>, an element <code>g ∈ N(H)</code> preserves the component of <code>x(eH)</code> in <code>X^H</code> if and only if <code>g x(eH)</code> lies in this component.</p><pre class="source" tabindex="0"><code>theorem ComponentTransport.mem_componentStabilizer_iff [ContinuousSMul G X] {H : Subgroup G}
+    (hH : IsClosed (H : Set G)) (x : EquivariantMap G (G ⧸ H) X) (g : G) :
+    g ∈ ComponentTransport.componentStabilizer (G := G) (X := X)
+      (⟨H, hH, EquivariantHomotopyClasses.mk x⟩ : OrbitComponent G X) ↔
+    g ∈ Subgroup.normalizer (H : Set G) ∧ ∃ a : {a : X // ∀ h ∈ H, h • a = a},
+      (a : X) = g • x ((1 : G) : G ⧸ H) ∧ Joined a (fixedPointEquiv H x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1320">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f0184f649f0571a7">
+<h3><a href="#d-f0184f649f0571a7">TopComb.ComponentQuotient.autHom</a></h3>
+<p>The homomorphism <code>Aut_{Tr₀}(H, c) → Aut_{Q₀}(H, c)</code>.</p><pre class="source" tabindex="0"><code>def ComponentQuotient.autHom (x : ComponentTransport G X) :
+    ComponentTransport.componentStabilizer x →*
+      Aut (ComponentQuotient.ofComponentTransport.obj x) :=
+  (ComponentQuotient.ofComponentTransport.mapAut x).comp
+    (ComponentTransport.autEquiv x).symm.toMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L274">Source · L274 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1328">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dc7c1480aa37a540">
+<h3><a href="#d-dc7c1480aa37a540">TopComb.ComponentQuotient.autHom_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem ComponentQuotient.autHom_surjective (x : ComponentTransport G X) :
+    Function.Surjective (ComponentQuotient.autHom x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L280">Source · L280 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1336">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b5ffc76d47cbdbf">
+<h3><a href="#d-3b5ffc76d47cbdbf">TopComb.ComponentQuotient.mem_ker_autHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem ComponentQuotient.mem_ker_autHom (x : ComponentTransport G X)
+    (g : ComponentTransport.componentStabilizer x) :
+    g ∈ (ComponentQuotient.autHom x).ker ↔
+      (g : G) ∈ Subgroup.centralizer (OrbitComponent.sub x : Set G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L302">Source · L302 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1344">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-53373d7c7f338cd2">
+<h3><a href="#d-53373d7c7f338cd2">TopComb.ComponentQuotient.autEquiv</a></h3>
+<p>Automorphisms in <code>Q₀(G, X)</code>: the automorphism group of <code>(H, c)</code> is the quotient of the group of the elements of <code>N(H)</code> which preserve <code>c</code> by its intersection with the centralizer of <code>H</code>.</p><pre class="source" tabindex="0"><code>def ComponentQuotient.autEquiv (x : ComponentTransport G X) :
+    ComponentTransport.componentStabilizer x ⧸
+      (Subgroup.centralizer (OrbitComponent.sub x : Set G)).subgroupOf
+        (ComponentTransport.componentStabilizer x) ≃*
+      Aut (ComponentQuotient.ofComponentTransport.obj x) :=
+  have h : (Subgroup.centralizer (OrbitComponent.sub x : Set G)).subgroupOf
+      (ComponentTransport.componentStabilizer x) = (ComponentQuotient.autHom x).ker :=
+    Subgroup.ext fun g =&gt; (ComponentQuotient.mem_ker_autHom x g).symm
+  (QuotientGroup.quotientMulEquivOfEq h).trans
+    (QuotientGroup.quotientKerEquivOfSurjective _ (ComponentQuotient.autHom_surjective x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/OrbitCategoryOrder/EndomorphismsIso.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L1360">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.FundamentalOrbit/">TopComb.TransformationGroups.FundamentalOrbit</a><a class="ref" href="../../modules/TopComb.TransformationGroups.TopologicalGroup/">TopComb.TransformationGroups.TopologicalGroup</a><span class="ref muted">Mathlib.CategoryTheory.IsomorphismClasses</span><span class="ref muted">Mathlib.CategoryTheory.Endomorphism</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleProducts.BurnsideComparison/">TopComb.Algebra.CategoryModuleProducts.BurnsideComparison</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section10Exercises/">TomDieck.ChapterI.Section10Exercises</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

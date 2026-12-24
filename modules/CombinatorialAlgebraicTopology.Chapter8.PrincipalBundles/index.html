@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles · TopComb</title>
+<meta name="description" content="Lean module CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles of the formalization of Combinatorial algebraic topology. Chapter 8, Sections 8.1 and 8.2: Principal bundles and classifying spaces. D. N. Kozlov, *Combinatorial Algebraic …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles">
+<meta property="og:description" content="Lean module CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles of the formalization of Combinatorial algebraic topology. Chapter 8, Sections 8.1 and 8.2: Principal bundles and classifying spaces. D. N. Kozlov, *Combinatorial Algebraic …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles">
+<meta name="twitter:description" content="Lean module CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles of the formalization of Combinatorial algebraic topology. Chapter 8, Sections 8.1 and 8.2: Principal bundles and classifying spaces. D. N. Kozlov, *Combinatorial Algebraic …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CombinatorialAlgebraicTopology/">CombinatorialAlgebraicTopology</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PrincipalBundles</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Combinatorial algebraic topology &nbsp; / &nbsp; Module</span>
+<h1>Chapter 8, Sections 8.1 and 8.2: Principal bundles and classifying spaces</h1>
+
+<p>D. N. Kozlov, *Combinatorial Algebraic Topology*, pp. 114–119: 8.7–8.18.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CombinatorialAlgebraicTopology.Chapter8.PrincipalBundles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d78bf7051a032766">
+<h3><a href="#d-d78bf7051a032766">CombinatorialAlgebraicTopology.proposition_8_7</a></h3>
+<p>Proposition 8.7 (p. 114). Let <code>(f_E, f_B)</code> be a bundle map between fibre bundles <code>p₁ : E₁ → B₁</code> and <code>p₂ : E₂ → B₂</code>: the diagram commutes, and <code>f_E</code> maps each fibre homeomorphically to a fibre. Then <code>e ↦ (p₁(e), f_E(e))</code> is an isomorphism from <code>p₁</code> to the pullback of <code>p₂</code> along <code>f_B</code>. Here the fibre of <code>p₁</code> is a locally compact, locally connected Hausdorff space, for instance a locally finite CW complex.</p><pre class="source" tabindex="0"><code>theorem proposition_8_7 [T2Space F₁] [LocallyCompactSpace F₁] [LocallyConnectedSpace F₁]
+    {p₁ : E₁ → B₁} {p₂ : E₂ → B₂} (hp₁ : Continuous p₁)
+    (h₁ : ∀ b, ∃ τ : Trivialization F₁ p₁, b ∈ τ.baseSet)
+    (h₂ : ∀ b, ∃ τ : Trivialization F₂ p₂, b ∈ τ.baseSet) {fE : E₁ → E₂} {fB : B₁ → B₂}
+    (hfE : Continuous fE) (hfB : Continuous fB) (h : ∀ e, p₂ (fE e) = fB (p₁ e))
+    (hfib : ∀ b, IsHomeomorph (MapsTo.restrict fE (p₁ ⁻¹&#39; {b}) (p₂ ⁻¹&#39; {fB b})
+      fun e he ↦ (h e).trans (congrArg fB he))) :
+    ∃ Φ : E₁ ≃ₜ InducedBundle p₂ fB, ∀ e, (Φ e).proj = p₁ e ∧ (Φ e).toTotal = fE e</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-d78bf7051a032766/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a975bc8b039edc11">
+<h3><a href="#d-a975bc8b039edc11">CombinatorialAlgebraicTopology.theorem_8_8</a></h3>
+<p>Theorem 8.8 (p. 114). Let <code>p : E → B</code> be a fibre bundle, and let <code>f, g : B₁ → B</code> be homotopic maps. Then the pullbacks <code>f^*E</code> and <code>g^*E</code> are isomorphic. The space <code>B₁</code> is a paracompact Hausdorff space, for instance a CW complex; no condition on the fibre is needed.</p><pre class="source" tabindex="0"><code>theorem theorem_8_8 [T2Space B₁] [ParacompactSpace B₁] {p : E → B}
+    (h : ∀ b, ∃ τ : Trivialization F p, b ∈ τ.baseSet) {f g : C(B₁, B)} (H : f.Homotopic g) :
+    ∃ Φ : InducedBundle p f ≃ₜ InducedBundle p g, ∀ z, (Φ z).proj = z.proj</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-a975bc8b039edc11/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-709f961b8c458435">
+<h3><a href="#d-709f961b8c458435">CombinatorialAlgebraicTopology.theorem_8_9</a></h3>
+<p>Theorem 8.9 (p. 114). Every fibre bundle over a contractible paracompact Hausdorff space is trivial.</p><pre class="source" tabindex="0"><code>theorem theorem_8_9 [T2Space B] [ParacompactSpace B] [ContractibleSpace B] {p : E → B}
+    (hp : Continuous p) (h : ∀ b, ∃ τ : Trivialization F p, b ∈ τ.baseSet) :
+    ∃ Φ : E ≃ₜ B × F, ∀ e, (Φ e).1 = p e</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-709f961b8c458435/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2aa51f5098b8e432">
+<h3><a href="#d-2aa51f5098b8e432">CombinatorialAlgebraicTopology.theorem_8_8_paracompact</a></h3>
+<p>CW complexes are paracompact, so Theorems 8.8 and 8.9 hold for all CW complexes.</p><pre class="source" tabindex="0"><code>theorem theorem_8_8_paracompact {X : Type*} [TopologicalSpace X] [T2Space X]
+    [CWComplex (univ : Set X)] : ParacompactSpace X</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-2aa51f5098b8e432/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-452598a4a8b32cd2">
+<h3><a href="#d-452598a4a8b32cd2">CombinatorialAlgebraicTopology.definition_8_10</a></h3>
+<p>Definition 8.10 (p. 114). A continuous map <code>p : E → B</code> from a space with an action of the topological group <code>Γ</code> is a principal <code>Γ</code>-bundle if (1) <code>p(g e) = p(e)</code> for all <code>e</code> and <code>g</code>, and (2) each point of <code>B</code> has an open neighbourhood <code>U</code> with a <code>Γ</code>-homeomorphism <code>h : p⁻¹(U) → U × Γ</code> over <code>U</code>, where <code>Γ</code> acts on <code>U × Γ</code> by multiplication of the second term.</p><pre class="source" tabindex="0"><code>theorem definition_8_10 {p : E → B} :
+    HasEquivariantCharts Γ p ↔ Continuous p ∧ (∀ (g : Γ) e, p (g • e) = p e) ∧
+      ∀ b, ∃ U : Set B, IsOpen U ∧ b ∈ U ∧ ∃ h : p ⁻¹&#39; U ≃ₜ U × Γ,
+        (∀ e, ((h e).1 : B) = p e) ∧
+          ∀ (g : Γ) (e e&#39; : p ⁻¹&#39; U), (e&#39; : E) = g • (e : E) → (h e&#39;).2 = g * (h e).2</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-452598a4a8b32cd2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0663c7ea5af01861">
+<h3><a href="#d-0663c7ea5af01861">CombinatorialAlgebraicTopology.definition_8_10_covering</a></h3>
+<p>Definition 8.10 for a discrete group (p. 114): a principal <code>Γ</code>-bundle is the same as a covering map whose fibres are the orbits of an action of <code>Γ</code> such that each point has a neighbourhood which is disjoint from its translates.</p><pre class="source" tabindex="0"><code>theorem definition_8_10_covering [DiscreteTopology Γ] {p : E → B} :
+    HasEquivariantCharts Γ p ↔ IsQuotientCoveringMap p Γ</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-0663c7ea5af01861/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5928497f2524ff92">
+<h3><a href="#d-5928497f2524ff92">CombinatorialAlgebraicTopology.definition_8_11</a></h3>
+<p>Definition 8.11 (p. 114). A principal <code>Γ</code>-bundle map between principal <code>Γ</code>-bundles <code>p₁ : E₁ → B₁</code> and <code>p₂ : E₂ → B₂</code> is an equivariant map <code>f_E : E₁ → E₂</code> over a map <code>f_B : B₁ → B₂</code>. Such a map restricts to homeomorphisms between the fibres, so it is a bundle map.</p><pre class="source" tabindex="0"><code>theorem definition_8_11 [IsTopologicalGroup Γ] {p₁ : E₁ → B₁} {p₂ : E₂ → B₂}
+    (h₁ : HasEquivariantCharts Γ p₁) (h₂ : HasEquivariantCharts Γ p₂) (fE : EquivariantMap Γ E₁ E₂)
+    (fB : C(B₁, B₂)) (h : ∀ e, p₂ (fE e) = fB (p₁ e)) (b : B₁) :
+    IsHomeomorph (MapsTo.restrict fE (p₁ ⁻¹&#39; {b}) (p₂ ⁻¹&#39; {fB b})
+      fun e he ↦ (h e).trans (congrArg fB he))</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-5928497f2524ff92/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3c90ac8aab93a83">
+<h3><a href="#d-a3c90ac8aab93a83">CombinatorialAlgebraicTopology.proposition_8_7_principal</a></h3>
+<p>Proposition 8.7 for principal bundles (p. 114). Let <code>(f_E, f_B)</code> be a principal <code>Γ</code>-bundle map. Then <code>e ↦ (p₁(e), f_E(e))</code> is an isomorphism from <code>p₁</code> to the pullback of <code>p₂</code> along <code>f_B</code>. The topological group <code>Γ</code> and the base spaces are arbitrary.</p><pre class="source" tabindex="0"><code>theorem proposition_8_7_principal [IsTopologicalGroup Γ] {p₁ : E₁ → B₁} {p₂ : E₂ → B₂}
+    (h₁ : HasEquivariantCharts Γ p₁) (h₂ : HasEquivariantCharts Γ p₂) (fE : EquivariantMap Γ E₁ E₂)
+    (fB : C(B₁, B₂)) (h : ∀ e, p₂ (fE e) = fB (p₁ e)) :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-a3c90ac8aab93a83/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ca3eb3b0606ab2d1">
+<h3><a href="#d-ca3eb3b0606ab2d1">CombinatorialAlgebraicTopology.theorem_8_8_principal</a></h3>
+<p>Theorem 8.8 for principal bundles (p. 114). The pullbacks of a principal <code>Γ</code>-bundle along homotopic maps <code>f, g : B₁ → B</code> are isomorphic as principal <code>Γ</code>-bundles, if <code>B₁</code> is a paracompact Hausdorff space.</p><pre class="source" tabindex="0"><code>theorem theorem_8_8_principal [IsTopologicalGroup Γ] [T2Space B₁] [ParacompactSpace B₁] {p : E → B}
+    (h : HasEquivariantCharts Γ p) {f g : C(B₁, B)} (H : f.Homotopic g) :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-ca3eb3b0606ab2d1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c871d35182955ea4">
+<h3><a href="#d-c871d35182955ea4">CombinatorialAlgebraicTopology.theorem_8_8_discrete</a></h3>
+<p>Theorem 8.8 for principal bundles of discrete groups (p. 114): the pullbacks along homotopic maps are isomorphic, without a condition on the spaces.</p><pre class="source" tabindex="0"><code>theorem theorem_8_8_discrete [IsTopologicalGroup Γ] [DiscreteTopology Γ] {p : E → B}
+    (h : HasEquivariantCharts Γ p) {f g : C(B₁, B)} (H : f.Homotopic g) :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-c871d35182955ea4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bf70b01ea3154ed1">
+<h3><a href="#d-bf70b01ea3154ed1">CombinatorialAlgebraicTopology.theorem_8_9_discrete</a></h3>
+<p>Theorem 8.9 for principal bundles of discrete groups (p. 114): a principal <code>Γ</code>-bundle over a contractible space <code>B</code> is isomorphic to <code>B × Γ</code>, without a further condition on <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_8_9_discrete [DiscreteTopology Γ] [ContractibleSpace B] {p : E → B}
+    (h : HasEquivariantCharts Γ p) :
+    ∃ Φ : E ≃ₜ B × Γ, (∀ e, (Φ e).1 = p e) ∧ ∀ (g : Γ) e, Φ (g • e) = (p e, g * (Φ e).2)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-bf70b01ea3154ed1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L190">Source · L190 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-07e2ede05b2b51b7">
+<h3><a href="#d-07e2ede05b2b51b7">CombinatorialAlgebraicTopology.definition_8_12</a></h3>
+<p>Definition 8.12 (p. 115). A <code>Γ</code>-space is a space with a free action of <code>Γ</code>: if <code>γ ≠ 1</code>, then <code>γ x ≠ x</code> for all <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem definition_8_12 : IsFreeAction Γ X ↔ ∀ (x : X) (γ : Γ), γ ≠ 1 → γ • x ≠ x</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-07e2ede05b2b51b7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-021d3833f901ce89">
+<h3><a href="#d-021d3833f901ce89">CombinatorialAlgebraicTopology.definition_8_12_map</a></h3>
+<p>Definition 8.12, <code>Γ</code>-maps (p. 115): a <code>Γ</code>-map is a continuous map which commutes with the actions.</p><pre class="source" tabindex="0"><code>theorem definition_8_12_map (f : C(X, Y)) :
+    (∃ F : EquivariantMap Γ X Y, ⇑F = f) ↔ ∀ (γ : Γ) x, f (γ • x) = γ • f x</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-021d3833f901ce89/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L212">Source · L212 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-40a400d763e18807">
+<h3><a href="#d-40a400d763e18807">CombinatorialAlgebraicTopology.definition_8_12_finite</a></h3>
+<p>Free actions of finite groups (pp. 114–115): the orbit map of a free action of a finite group on a Hausdorff space is a principal bundle.</p><pre class="source" tabindex="0"><code>theorem definition_8_12_finite [TopologicalSpace Γ] [DiscreteTopology Γ] [Finite Γ] [T2Space X]
+    [ContinuousConstSMul Γ X] (h : IsFreeAction Γ X) :
+    HasEquivariantCharts Γ (Quotient.mk (orbitRel Γ X))</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-40a400d763e18807/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L218">Source · L218 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1322a3944b8fe736">
+<h3><a href="#d-1322a3944b8fe736">CombinatorialAlgebraicTopology.definition_8_12_cellular</a></h3>
+<p>Free cellular actions (pp. 114–115): the orbit map of a free cellular action of a discrete group on a CW complex is a principal bundle. The hypothesis on the action is that each group element maps each skeleton to itself.</p><pre class="source" tabindex="0"><code>theorem definition_8_12_cellular {Γ : Type} [Group Γ] [TopologicalSpace Γ] [DiscreteTopology Γ]
+    {X : Type*} [TopologicalSpace X] [MulAction Γ X] [T2Space X] [ContinuousSMul Γ X]
+    [CWComplex (univ : Set X)] (h : IsFreeAction Γ X)
+    (hsk : ∀ (g : Γ) (n : ℕ), ∀ x ∈ (skeletonLT (univ : Set X) n : Set X),
+      g • x ∈ (skeletonLT (univ : Set X) n : Set X)) :
+    HasEquivariantCharts Γ (Quotient.mk (orbitRel Γ X))</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-1322a3944b8fe736/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L226">Source · L226 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13b84d39c33dc3f7">
+<h3><a href="#d-13b84d39c33dc3f7">CombinatorialAlgebraicTopology.definition_8_13</a></h3>
+<p>Definition 8.13 (p. 116). The classifying space <code>𝐁Γ</code> is the quotient space <code>𝐄Γ / Γ</code>.</p><pre class="source" tabindex="0"><code>theorem definition_8_13 :
+    ∃ e : orbitRel.Quotient Γ (universalGSpace Γ) ≃ₜ classifyingSpace Γ,
+      ∀ x, e (Quotient.mk _ x) = classifyingSpaceProj Γ x</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-13b84d39c33dc3f7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L243">Source · L243 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L132">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12c99d9addb24578">
+<h3><a href="#d-12c99d9addb24578">CombinatorialAlgebraicTopology.section_8_2_2_universal_bundle</a></h3>
+<p>The universal bundle (p. 116): the group <code>Γ</code> acts freely on <code>𝐄Γ</code>, and <code>𝐄Γ → 𝐁Γ</code> is a principal <code>Γ</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem section_8_2_2_universal_bundle (Γ : Type) [Group Γ] [TopologicalSpace Γ]
+    [DiscreteTopology Γ] :
+    IsFreeAction Γ (universalGSpace Γ) ∧ HasEquivariantCharts Γ (classifyingSpaceProj Γ)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-12c99d9addb24578/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L140">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bff25e22a70bb097">
+<h3><a href="#d-bff25e22a70bb097">CombinatorialAlgebraicTopology.section_8_2_2_eilenberg_maclane</a></h3>
+<p>The classifying space is a <code>K(Γ, 1)</code>-space (p. 116).</p><pre class="source" tabindex="0"><code>theorem section_8_2_2_eilenberg_maclane (Γ : Type) [Group Γ] :
+    IsEilenbergMacLaneSpaceOne Γ (classifyingSpace Γ) (classifyingSpaceBasepoint Γ)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-bff25e22a70bb097/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L259">Source · L259 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cb567d1a3839caf6">
+<h3><a href="#d-cb567d1a3839caf6">CombinatorialAlgebraicTopology.display_8_1</a></h3>
+<p>Milnor's construction and display (8.1) (p. 116). The space <code>𝐄Γ</code> is the colimit of the finite joins <code>Γ ↪ Γ * Γ ↪ Γ * Γ * Γ ↪ ⋯</code>: the join of <code>n + 1</code> copies of <code>Γ</code> is homeomorphic to a closed subspace <code>joinStage Γ n</code> which is invariant under the group, these subspaces are increasing with union <code>𝐄Γ</code>, and a subset of <code>𝐄Γ</code> is closed if its intersections with them are closed.</p><pre class="source" tabindex="0"><code>theorem display_8_1 :
+    (∀ n, Nonempty ((TauCeti.indexedJoin fun _ : Fin (n + 1) ↦
+        Γ).Realization ≃ₜ joinStage Γ n) ∧ IsClosed (joinStage Γ n : Set (universalGSpace Γ))) ∧
+      (Monotone fun n ↦ (joinStage Γ n : Set (universalGSpace Γ))) ∧
+      ⋃ n, (joinStage Γ n : Set (universalGSpace Γ)) = univ ∧
+      ∀ S : Set (universalGSpace Γ), IsClosed S ↔ ∀ n, IsClosed (S ∩ joinStage Γ n)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-cb567d1a3839caf6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-be568666e19e2dec">
+<h3><a href="#d-be568666e19e2dec">CombinatorialAlgebraicTopology.display_8_1_maps</a></h3>
+<p>Display (8.1), maps (p. 116): a map on <code>𝐄Γ</code> is continuous if its restrictions to the finite joins are continuous.</p><pre class="source" tabindex="0"><code>theorem display_8_1_maps {Z : Type*} [TopologicalSpace Z] {f : universalGSpace Γ → Z} :
+    Continuous f ↔ ∀ n, ContinuousOn f (joinStage Γ n)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-be568666e19e2dec/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L278">Source · L278 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L164">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1f8f4d473383cb49">
+<h3><a href="#d-1f8f4d473383cb49">CombinatorialAlgebraicTopology.proposition_8_14</a></h3>
+<p>Proposition 8.14 (p. 116). The space <code>𝐄Γ</code> obtained by the Milnor construction is contractible.</p><pre class="source" tabindex="0"><code>theorem proposition_8_14 : ContractibleSpace (universalGSpace Γ)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-1f8f4d473383cb49/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L284">Source · L284 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L172">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3f5b3f0e54a55d83">
+<h3><a href="#d-3f5b3f0e54a55d83">CombinatorialAlgebraicTopology.proposition_8_14_connectivity</a></h3>
+<p>Proposition 8.14, connectivity of the finite joins (p. 116): the join of <code>n + 1</code> copies of <code>Γ</code> is nonempty and its homotopy groups in the dimensions less than <code>n</code> are trivial, i.e. it is <code>(n - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem proposition_8_14_connectivity (n : ℕ) : TopologicalSpace.IsConnBelow n (joinStage Γ n)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-3f5b3f0e54a55d83/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L289">Source · L289 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L180">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8698b4bf1feada76">
+<h3><a href="#d-8698b4bf1feada76">CombinatorialAlgebraicTopology.theorem_8_15</a></h3>
+<p>Theorem 8.15 (p. 117). Let <code>E₁</code> and <code>E₂</code> be contractible CW complexes with free cellular actions of <code>Γ</code>. Then there is a <code>Γ</code>-homotopy equivalence between <code>E₁</code> and <code>E₂</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_8_15 [TopologicalSpace Γ] [DiscreteTopology Γ] {E₁ E₂ : Type*}
+    [TopologicalSpace E₁] [TopologicalSpace E₂] [T2Space E₁] [T2Space E₂] [MulAction Γ E₁]
+    [MulAction Γ E₂] [ContinuousSMul Γ E₁] [ContinuousSMul Γ E₂] [CWComplex (univ : Set E₁)]
+    [CWComplex (univ : Set E₂)] [ContractibleSpace E₁] [ContractibleSpace E₂]
+    (h₁ : IsFreeAction Γ E₁) (h₂ : IsFreeAction Γ E₂)
+    (hsk₁ : ∀ (g : Γ) (n : ℕ), ∀ x ∈ (skeletonLT (univ : Set E₁) n : Set E₁),
+      g • x ∈ (skeletonLT (univ : Set E₁) n : Set E₁))
+    (hsk₂ : ∀ (g : Γ) (n : ℕ), ∀ x ∈ (skeletonLT (univ : Set E₂) n : Set E₂),
+      g • x ∈ (skeletonLT (univ : Set E₂) n : Set E₂)) :
+    Nonempty (EquivariantHomotopyEquiv Γ E₁ E₂)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-8698b4bf1feada76/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L302">Source · L302 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b4ea8cb07423a0dc">
+<h3><a href="#d-b4ea8cb07423a0dc">CombinatorialAlgebraicTopology.theorem_8_15_numerable</a></h3>
+<p>Theorem 8.15 for principal bundles (p. 117). Let <code>E₁</code> and <code>E₂</code> be contractible spaces with actions of <code>Γ</code> whose orbit maps are numerable principal <code>Γ</code>-bundles. Then there is a <code>Γ</code>-homotopy equivalence between <code>E₁</code> and <code>E₂</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_8_15_numerable [TopologicalSpace Γ] [DiscreteTopology Γ] {E₁ E₂ : Type*}
+    [TopologicalSpace E₁] [TopologicalSpace E₂] [MulAction Γ E₁] [MulAction Γ E₂]
+    [ContinuousSMul Γ E₁] [ContinuousSMul Γ E₂] [ContractibleSpace E₁] [ContractibleSpace E₂]
+    (h₁ : IsNumerablePrincipal Γ E₁) (h₂ : IsNumerablePrincipal Γ E₂) :
+    Nonempty (EquivariantHomotopyEquiv Γ E₁ E₂)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-b4ea8cb07423a0dc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L317">Source · L317 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L196">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d0dc00179bc03bee">
+<h3><a href="#d-d0dc00179bc03bee">CombinatorialAlgebraicTopology.theorem_8_15_orbit_spaces</a></h3>
+<p>Theorem 8.15, orbit spaces (p. 117): the orbit spaces of <code>Γ</code>-homotopy equivalent spaces are homotopy equivalent.</p><pre class="source" tabindex="0"><code>theorem theorem_8_15_orbit_spaces {E₁ E₂ : Type*} [TopologicalSpace E₁] [TopologicalSpace E₂]
+    [MulAction Γ E₁] [MulAction Γ E₂] (e : EquivariantHomotopyEquiv Γ E₁ E₂) :
+    Nonempty (ContinuousMap.HomotopyEquiv (orbitRel.Quotient Γ E₁) (orbitRel.Quotient Γ E₂))</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-d0dc00179bc03bee/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L326">Source · L326 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L204">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5d577ac5d237ae46">
+<h3><a href="#d-5d577ac5d237ae46">CombinatorialAlgebraicTopology.theorem_8_15_condition</a></h3>
+<p>Theorem 8.15, the condition on the spaces (p. 117). The additive group of the rational numbers acts on the real line by translations. The action is free, each group element acts by a homeomorphism, and the real line is contractible, but there is no equivariant map from the real line to <code>𝐄Γ</code>. So in Theorem 8.15 a condition on the actions is needed, such as the existence of invariant CW structures.</p><pre class="source" tabindex="0"><code>theorem theorem_8_15_condition :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-5d577ac5d237ae46/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L212">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1c380475f98f76d1">
+<h3><a href="#d-1c380475f98f76d1">CombinatorialAlgebraicTopology.proposition_8_16</a></h3>
+<p>Proposition 8.16 (p. 117). Let <code>X</code> be a CW complex with a free cellular action of <code>Γ</code>. Then there is a <code>Γ</code>-map <code>w : X → 𝐄Γ</code> which maps the <code>n</code>-skeleton of <code>X</code> to the join of the first <code>n + 1</code> factors, for all <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_8_16 {Γ X : Type*} [Group Γ] [TopologicalSpace X] [T2Space X] [MulAction Γ X]
+    [ContinuousConstSMul Γ X] [CWComplex (univ : Set X)] (hfree : IsFreeAction Γ X)
+    (hsk : ∀ (g : Γ) (n : ℕ), ∀ x ∈ (skeletonLT (univ : Set X) n : Set X),
+      g • x ∈ (skeletonLT (univ : Set X) n : Set X)) :
+    ∃ w : EquivariantMap Γ X (universalGSpace Γ), ∀ n : ℕ,
+      ∀ x ∈ (skeleton (univ : Set X) n : Set X), w x ∈ joinStage Γ n</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-1c380475f98f76d1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L346">Source · L346 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L220">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-16cecdcfa993d519">
+<h3><a href="#d-16cecdcfa993d519">CombinatorialAlgebraicTopology.proposition_8_16_dimension</a></h3>
+<p>Proposition 8.16, finite dimension (p. 117): if <code>d</code> is the dimension of <code>X</code>, then the image of the map is contained in the first <code>d + 1</code> factors.</p><pre class="source" tabindex="0"><code>theorem proposition_8_16_dimension {Γ X : Type*} [Group Γ] [TopologicalSpace X] [T2Space X]
+    [MulAction Γ X] [ContinuousConstSMul Γ X] [CWComplex (univ : Set X)]
+    (hfree : IsFreeAction Γ X)
+    (hsk : ∀ (g : Γ) (n : ℕ), ∀ x ∈ (skeletonLT (univ : Set X) n : Set X),
+      g • x ∈ (skeletonLT (univ : Set X) n : Set X)) {d : ℕ}
+    (hd : (skeleton (univ : Set X) d : Set X) = univ) :
+    ∃ w : EquivariantMap Γ X (universalGSpace Γ), ∀ x, w x ∈ joinStage Γ d</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-16cecdcfa993d519/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L356">Source · L356 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3d596a9ca19285b7">
+<h3><a href="#d-3d596a9ca19285b7">CombinatorialAlgebraicTopology.proposition_8_16_cells</a></h3>
+<p>Proposition 8.16, the cells (p. 118): a free action whose elements map each skeleton to itself permutes the open cells of each dimension, and only the unit element maps a cell to itself.</p><pre class="source" tabindex="0"><code>theorem proposition_8_16_cells {Γ X : Type*} [Group Γ] [TopologicalSpace X] [T2Space X]
+    [MulAction Γ X] [ContinuousConstSMul Γ X] [CWComplex (univ : Set X)]
+    (hfree : IsFreeAction Γ X)
+    (hsk : ∀ (g : Γ) (n : ℕ), ∀ x ∈ (skeletonLT (univ : Set X) n : Set X),
+      g • x ∈ (skeletonLT (univ : Set X) n : Set X)) (g : Γ) (n : ℕ)
+    (i : cell (univ : Set X) n) :
+    (∃ j : cell (univ : Set X) n, (g • ·) &#39;&#39; openCell n i = openCell n j) ∧
+      ((g • ·) &#39;&#39; openCell n i = openCell n i → g = 1)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-3d596a9ca19285b7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L368">Source · L368 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L236">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d0714412a4d96c1">
+<h3><a href="#d-7d0714412a4d96c1">CombinatorialAlgebraicTopology.theorem_8_17</a></h3>
+<p>Theorem 8.17 (p. 118). For every space <code>X</code> with an action of <code>Γ</code>, any two <code>Γ</code>-maps <code>f, g : X → 𝐄Γ</code> are <code>Γ</code>-homotopic.</p><pre class="source" tabindex="0"><code>theorem theorem_8_17 {X : Type*} [TopologicalSpace X] [MulAction Γ X]
+    (f g : EquivariantMap Γ X (universalGSpace Γ)) : EquivariantHomotopic f g</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-7d0714412a4d96c1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L382">Source · L382 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L244">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2473dac21568f76">
+<h3><a href="#d-c2473dac21568f76">CombinatorialAlgebraicTopology.theorem_8_17_orbit_spaces</a></h3>
+<p>Theorem 8.17, orbit spaces (p. 118): the induced maps <code>f/Γ, g/Γ : X/Γ → 𝐁Γ</code> are homotopic.</p><pre class="source" tabindex="0"><code>theorem theorem_8_17_orbit_spaces {X : Type*} [TopologicalSpace X] [MulAction Γ X]
+    (f g : EquivariantMap Γ X (universalGSpace Γ)) : f.orbitMap.Homotopic g.orbitMap</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-c2473dac21568f76/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L388">Source · L388 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L252">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-39f2bb97027c8ff5">
+<h3><a href="#d-39f2bb97027c8ff5">CombinatorialAlgebraicTopology.theorem_8_18</a></h3>
+<p>Theorem 8.18, the classification of principal bundles (p. 119). For a CW complex <code>X</code> and a discrete group <code>Γ</code>, the function <code>P</code> from the set <code>[X, 𝐁Γ]</code> of homotopy classes to the set of isomorphism classes of principal <code>Γ</code>-bundles over <code>X</code>, which maps the class of <code>f</code> to the class of the pullback of the universal bundle along <code>f</code>, is a bijection.</p><pre class="source" tabindex="0"><code>theorem theorem_8_18 (Γ : Type) [Group Γ] [TopologicalSpace Γ] [DiscreteTopology Γ] (X : Type)
+    [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)] :
+    Bijective (pullbackClass Γ X)</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-39f2bb97027c8ff5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L400">Source · L400 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L260">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e469644f50cdec65">
+<h3><a href="#d-e469644f50cdec65">CombinatorialAlgebraicTopology.theorem_8_18_classes</a></h3>
+<p>Theorem 8.18, the classes of principal bundles (p. 119). For a paracompact Hausdorff space <code>X</code>, for instance a CW complex, each principal <code>Γ</code>-bundle over <code>X</code> in the sense of Definition 8.10 has a class, and two principal <code>Γ</code>-bundles have the same class if and only if they are isomorphic.</p><pre class="source" tabindex="0"><code>theorem theorem_8_18_classes {X : Type} [TopologicalSpace X] [T2Space X] [ParacompactSpace X]
+    {E E&#39; : Type} [TopologicalSpace E] [TopologicalSpace E&#39;] [MulAction Γ E] [MulAction Γ E&#39;]
+    {p : E → X} {p&#39; : E&#39; → X} (h : HasEquivariantCharts Γ p) (h&#39; : HasEquivariantCharts Γ p&#39;) :
+    PrincipalBundleClasses.mk (NumerablePrincipalBundle.ofCharts h) =
+      PrincipalBundleClasses.mk (NumerablePrincipalBundle.ofCharts h&#39;) ↔ BundlesIso Γ p p&#39;</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-e469644f50cdec65/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L409">Source · L409 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L268">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-342f8ce4f5822e14">
+<h3><a href="#d-342f8ce4f5822e14">CombinatorialAlgebraicTopology.theorem_8_18_maps</a></h3>
+<p>Theorem 8.18 in terms of maps (p. 119). Each principal <code>Γ</code>-bundle over a CW complex <code>X</code> is isomorphic to the pullback of the universal bundle along a map <code>f : X → 𝐁Γ</code>, and <code>f</code> is unique up to homotopy.</p><pre class="source" tabindex="0"><code>theorem theorem_8_18_maps {X : Type*} [TopologicalSpace X] [T2Space X] [CWComplex (univ : Set X)]
+    {E : Type*} [TopologicalSpace E] [MulAction Γ E] {p : E → X} (h : HasEquivariantCharts Γ p) :
+    ∃ f : C(X, classifyingSpace Γ), BundlesIso Γ p (universalPullbackProj f) ∧
+      ∀ g : C(X, classifyingSpace Γ), BundlesIso Γ p (universalPullbackProj g) → f.Homotopic g</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-342f8ce4f5822e14/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L419">Source · L419 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L276">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e62a28012879a91f">
+<h3><a href="#d-e62a28012879a91f">CombinatorialAlgebraicTopology.theorem_8_18_naturality</a></h3>
+<p>Theorem 8.18, naturality (p. 119): the bijection is compatible with the maps given by a continuous map <code>φ : Y → X</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_8_18_naturality {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    (φ : C(Y, X)) (a : ContinuousMap.Homotopic.Quotient X (classifyingSpace Γ)) :
+    pullbackClass Γ Y (a.compLeft φ) = (pullbackClass Γ X a).pullback φ</code></pre>
+<div class="actions">
+<a href="../../results/combinatorial-algebraic-topology/d-e62a28012879a91f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/CombinatorialAlgebraicTopology/Chapter8/PrincipalBundles.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/combinatorial-algebraic-topology/AuditChapter8PrincipalBundles.lean#L284">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Covering.ClassifyingCW/">TopComb.Covering.ClassifyingCW</a><a class="ref" href="../../modules/TopComb.Covering.ContractibleFreeExample/">TopComb.Covering.ContractibleFreeExample</a><a class="ref" href="../../modules/TopComb.Covering.FiberBundleHomotopy/">TopComb.Covering.FiberBundleHomotopy</a><a class="ref" href="../../modules/TopComb.Covering.FiberBundleMaps/">TopComb.Covering.FiberBundleMaps</a><a class="ref" href="../../modules/TopComb.Covering.FreeCellularAction/">TopComb.Covering.FreeCellularAction</a><span class="ref muted">TauCeti.AlgebraicTopology.ClassifyingSpace.EilenbergMacLane</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

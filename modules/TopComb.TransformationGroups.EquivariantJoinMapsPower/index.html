@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.EquivariantJoinMapsPower · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.EquivariantJoinMapsPower of TopComb. Power maps and elements of finite order in homotopy groups. * TopComb.sphereDegree_sphereRestrict_prod_real: the degree of f ⊕ id on the unit sphere of E ⊕ ℝ is the degree …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.EquivariantJoinMapsPower/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.EquivariantJoinMapsPower">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.EquivariantJoinMapsPower of TopComb. Power maps and elements of finite order in homotopy groups. * TopComb.sphereDegree_sphereRestrict_prod_real: the degree of f ⊕ id on the unit sphere of E ⊕ ℝ is the degree …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.EquivariantJoinMapsPower/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.EquivariantJoinMapsPower">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.EquivariantJoinMapsPower of TopComb. Power maps and elements of finite order in homotopy groups. * TopComb.sphereDegree_sphereRestrict_prod_real: the degree of f ⊕ id on the unit sphere of E ⊕ ℝ is the degree …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EquivariantJoinMapsPower</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Power maps and elements of finite order in homotopy groups</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.sphereDegree_sphereRestrict_prod_real</code>: the degree of <code>f ⊕ id</code> on the unit sphere of <code>E ⊕ ℝ</code> is the degree of <code>f</code> on the unit sphere of <code>E</code>, for a norm-preserving and positively homogeneous map <code>f</code> of <code>E</code>, <code>dim E ≥ 2</code>. * <code>TopComb.nullhomotopic_comp_of_pow_eq_one</code>: let <code>f : S → M</code> be a map on a sphere of dimension <code>N ≥ 1</code> and <code>r : S → S</code> a map of degree <code>d</code>. If <code>aᵈ = 1</code> for all <code>a ∈ π_N(M)</code>, then <code>f ∘ r</code> is null-homotopic. * <code>TopComb.cylinderPow</code>: the power map <code>(v, s) ↦ (v⁽ᵠ⁾, s)</code> of…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.EquivariantJoinMapsPower</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bcf8c2030dfe6781">
+<h3><a href="#d-bcf8c2030dfe6781">TopComb.prodMapL2</a></h3>
+<p>The map <code>f ⊕ g</code> on the <code>L²</code>-product.</p><pre class="source" tabindex="0"><code>def prodMapL2 {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedAddCommGroup E₂] (f : C(E₁, E₁))
+    (g : C(E₂, E₂)) : C(WithLp 2 (E₁ × E₂), WithLp 2 (E₁ × E₂)) :=
+  ⟨fun x =&gt; toLp 2 (f x.fst, g x.snd), (prod_continuous_toLp 2 _ _).comp
+    ((f.continuous.comp (WithLp.continuous_fst 2 _ _)).prodMk
+      (g.continuous.comp (WithLp.continuous_snd 2 _ _)))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L272">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b68b0a7e2bc08ae6">
+<h3><a href="#d-b68b0a7e2bc08ae6">TopComb.norm_prodMapL2</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_prodMapL2 {E₁ E₂ : Type} [NormedAddCommGroup E₁] [NormedAddCommGroup E₂]
+    {f : C(E₁, E₁)} {g : C(E₂, E₂)} (hf : ∀ x, ‖f x‖ = ‖x‖) (hg : ∀ x, ‖g x‖ = ‖x‖)
+    (x : WithLp 2 (E₁ × E₂)) : ‖prodMapL2 f g x‖ = ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L277">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-80ff727252a0da72">
+<h3><a href="#d-80ff727252a0da72">TopComb.assocIsometry</a></h3>
+<p>The isometry <code>(E ⊕ ℝ) ⊕ ℂ = E ⊕ (ℝ ⊕ ℂ)</code>.</p><pre class="source" tabindex="0"><code>def assocIsometry (E : Type) [NormedAddCommGroup E] [InnerProductSpace ℝ E] :
+    WithLp 2 (WithLp 2 (E × ℝ) × ℂ) ≃ₗᵢ[ℝ] WithLp 2 (E × WithLp 2 (ℝ × ℂ)) where
+  toFun x := toLp 2 (x.fst.fst, toLp 2 (x.fst.snd, x.snd))
+  invFun y := toLp 2 (toLp 2 (y.fst, y.snd.fst), y.snd.snd)
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
+  norm_map&#39; x := by
+    refine (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 ?_
+    rw [WithLp.prod_norm_sq_eq_of_L2 x, WithLp.prod_norm_sq_eq_of_L2 x.fst]
+    refine (WithLp.prod_norm_sq_eq_of_L2 _).trans ?_
+    refine (congrArg (‖x.fst.fst‖ ^ 2 + ·) (WithLp.prod_norm_sq_eq_of_L2 _)).trans ?_
+    exact (add_assoc _ _ _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L282">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2ade48b3f8534b87">
+<h3><a href="#d-2ade48b3f8534b87">TopComb.sphereDegree_sphereRestrict_prod_real</a></h3>
+<p>The degree of <code>f ⊕ id</code> on the unit sphere of <code>E ⊕ ℝ</code> is the degree of <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem sphereDegree_sphereRestrict_prod_real [Nontrivial E] (hE : 2 ≤ finrank ℝ E) {f : C(E, E)}
+    (hf : ∀ x, ‖f x‖ = ‖x‖) (hs : ∀ c : ℝ, 0 ≤ c → ∀ x, f (c • x) = c • f x) :
+    (sphereRestrict (prodMapL2 f (.id ℝ)) (norm_prodMapL2 hf fun _ =&gt; rfl)).sphereDegree =
+      (sphereRestrict f hf).sphereDegree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L287">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe2b7563cb8a34eb">
+<h3><a href="#d-fe2b7563cb8a34eb">TopComb.nullhomotopic_comp_sphereDegreeMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem nullhomotopic_comp_sphereDegreeMap {m : ℕ} {d : ℤ}
+    (f : C(sphere (0 : EuclideanSpace ℝ (Fin (m + 2))) 1, M))
+    (h : ∀ a : HomotopyGroup (Fin (m + 1)) M (f (sphereNorthPole (m + 1))), a ^ d = 1) :
+    (f.comp (sphereDegreeMap (m + 1) d)).Nullhomotopic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L292">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-968c6ccaa4045f2e">
+<h3><a href="#d-968c6ccaa4045f2e">TopComb.nullhomotopic_comp_of_pow_eq_one</a></h3>
+<p>Composition with a map whose degree annihilates the homotopy group. Let <code>f</code> be a map on a sphere of dimension <code>N ≥ 1</code> and <code>r</code> a self-map of the sphere of degree <code>d</code>. If <code>aᵈ = 1</code> for all elements of the groups <code>π_N(M, z)</code>, then <code>f ∘ r</code> is null-homotopic: its class is <code>f_*(d ι)</code> for the class <code>ι</code> of the identity.</p><pre class="source" tabindex="0"><code>theorem nullhomotopic_comp_of_pow_eq_one {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [Nontrivial E] {m : ℕ} (hE : finrank ℝ E = m + 2)
+    (f : C(sphere (0 : E) 1, M)) (r : C(sphere (0 : E) 1, sphere (0 : E) 1))
+    (h : ∀ z : M, ∀ a : HomotopyGroup (Fin (m + 1)) M z, a ^ r.sphereDegree = 1) :
+    (f.comp r).Nullhomotopic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L297">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e296b20429a25d56">
+<h3><a href="#d-e296b20429a25d56">TopComb.cylinderPowFun</a></h3>
+<p>The power map <code>(v, s) ↦ (v⁽ᵠ⁾, s)</code> of <code>ℂⁿ × ℝ</code>.</p><pre class="source" tabindex="0"><code>def cylinderPowFun (n q : ℕ) :
+    C(EuclideanSpace ℂ (Fin n) × ℝ, EuclideanSpace ℂ (Fin n) × ℝ) :=
+  (coordPow fun _ =&gt; (q : ℤ)).prodMap (.id ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L302">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f0d6e60a3b2c0da">
+<h3><a href="#d-2f0d6e60a3b2c0da">TopComb.norm_cylinderPowFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_cylinderPowFun (n q : ℕ) (x : EuclideanSpace ℂ (Fin n) × ℝ) :
+    ‖cylinderPowFun n q x‖ = ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L307">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-379caac0abc28141">
+<h3><a href="#d-379caac0abc28141">TopComb.cylinderPow</a></h3>
+<p>The power map <code>(v, s) ↦ (v⁽ᵠ⁾, s)</code> of the boundary of the cylinder <code>D(n) × [-1, 1]</code>.</p><pre class="source" tabindex="0"><code>def cylinderPow (n q : ℕ) : C(CylinderBoundary n, CylinderBoundary n) :=
+  sphereRestrict (cylinderPowFun n q) (norm_cylinderPowFun n q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L312">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-784f1e5c2f2cf41a">
+<h3><a href="#d-784f1e5c2f2cf41a">TopComb.cylinderEquivL2</a></h3>
+<p>The linear isomorphism from <code>ℂⁿ × ℝ</code> with the maximum norm to the <code>L²</code>-product.</p><pre class="source" tabindex="0"><code>def cylinderEquivL2 (n : ℕ) :
+    (EuclideanSpace ℂ (Fin n) × ℝ) ≃L[ℝ] WithLp 2 (EuclideanSpace ℂ (Fin n) × ℝ) :=
+  (WithLp.prodContinuousLinearEquiv 2 ℝ _ _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L317">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab235253ad1a485d">
+<h3><a href="#d-ab235253ad1a485d">TopComb.sphereDegree_cylinderPow</a></h3>
+<p>The degree of the power map of the boundary of the cylinder is <code>qⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem sphereDegree_cylinderPow (q : ℕ) :
+    (cylinderPow (n + 1) q).sphereDegree = (q : ℤ) ^ (n + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L174">Source · L174 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L322">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bcf1e90ab2200da2">
+<h3><a href="#d-bcf1e90ab2200da2">TopComb.spherePow_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem spherePow_smul (q : ℕ) (c : UnitC) (v : CSphere n) :
+    spherePow (fun _ =&gt; (q : ℤ)) (c • v) = c ^ q • spherePow (fun _ =&gt; (q : ℤ)) v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L327">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3d73147e300ab457">
+<h3><a href="#d-3d73147e300ab457">TopComb.JoinedOverSphere.exists_joinedOverDisk_pow</a></h3>
+<p>Elements of finite order do not obstruct after a change of the action. Let <code>x</code> and <code>y</code> be joined over the sphere <code>S(n)</code>, <code>n ≥ 1</code>, where the circle acts on <code>M</code> by <code>a</code>. If <code>π_{2n}(M)</code> is finite, then there is <code>q ≥ 1</code> such that <code>x</code> and <code>y</code> are joined over the disk <code>D(n)</code> for the action <code>c ↦ a(c^q)</code> (G. E. Bredon, *Introduction to Compact Transformation Groups*, p. 364).</p><pre class="source" tabindex="0"><code>theorem JoinedOverSphere.exists_joinedOverDisk_pow {a : UnitC → M → M}
+    (h : JoinedOverSphere (fun c : UnitC =&gt; c) a (n + 1) x y)
+    (hM : ∃ q : ℕ, 0 &lt; q ∧ ∀ z : M, ∀ b : HomotopyGroup (Fin (2 * n + 1 + 1)) M z, b ^ q = 1) :
+    ∃ q : ℕ, 0 &lt; q ∧ JoinedOverDisk (fun c : UnitC =&gt; c) (fun c =&gt; a (c ^ q)) (n + 1) x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/EquivariantJoinMapsPower.lean#L220">Source · L220 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EquivariantJoinMaps.lean#L332">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.EquivariantJoinMapsBasic/">TopComb.TransformationGroups.EquivariantJoinMapsBasic</a><a class="ref" href="../../modules/TopComb.LensSpace.JoinDegree/">TopComb.LensSpace.JoinDegree</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.EquivariantJoinMapsCircleFinite/">TopComb.TransformationGroups.EquivariantJoinMapsCircleFinite</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

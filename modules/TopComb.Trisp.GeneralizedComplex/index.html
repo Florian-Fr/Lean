@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Trisp.GeneralizedComplex · TopComb</title>
+<meta name="description" content="Lean module TopComb.Trisp.GeneralizedComplex of TopComb. Generalized simplicial complexes. A *generalized simplicial complex* is a polyhedral complex whose cells are simplices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Trisp.GeneralizedComplex/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Trisp.GeneralizedComplex">
+<meta property="og:description" content="Lean module TopComb.Trisp.GeneralizedComplex of TopComb. Generalized simplicial complexes. A *generalized simplicial complex* is a polyhedral complex whose cells are simplices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Trisp.GeneralizedComplex/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Trisp.GeneralizedComplex">
+<meta name="twitter:description" content="Lean module TopComb.Trisp.GeneralizedComplex of TopComb. Generalized simplicial complexes. A *generalized simplicial complex* is a polyhedral complex whose cells are simplices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GeneralizedComplex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Generalized simplicial complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A *generalized simplicial complex* is a polyhedral complex whose cells are simplices. The attaching map of each cell is an isomorphism of the boundary of a simplex onto its image, so the vertices of a cell are distinct, and the complex is described by its set of cells with the relation of being a face and the vertex sets of the cells: every nonempty subset of the vertices of a cell spans exactly one face of that cell. In contrast to an abstract simplicial complex, several cells may have the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Trisp.GeneralizedComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1dbe2fe1640f5ab4">
+<h3><a href="#d-1dbe2fe1640f5ab4">TopComb.GeneralizedComplex</a></h3>
+<p>A generalized simplicial complex with vertex set <code>V</code>: cells with a face relation, each cell with a finite set of vertices, such that every nonempty set of vertices of a cell spans exactly one face of the cell, and every element of <code>V</code> is a vertex.</p><pre class="source" tabindex="0"><code>structure GeneralizedComplex (V : Type u) where
+   
+  Cell : Type u
+   
+  [order : PartialOrder Cell]
+   
+  vert : Cell → Finset V
+  vert_nonempty (σ : Cell) : (vert σ).Nonempty
+  vert_mono {σ τ : Cell} : σ ≤ τ → vert σ ⊆ vert τ
+  existsUnique_face (τ : Cell) (s : Finset V) (hs : s.Nonempty) (h : s ⊆ vert τ) :
+    ∃! σ : Cell, σ ≤ τ ∧ vert σ = s
+  existsUnique_vertex (v : V) : ∃! σ : Cell, vert σ = {v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76a56dabbe9dace2">
+<h3><a href="#d-76a56dabbe9dace2">TopComb.GeneralizedComplex.eq_of_vert_eq</a></h3>
+<p>Faces of a cell with the same vertices are equal.</p><pre class="source" tabindex="0"><code>theorem eq_of_vert_eq {σ σ&#39; τ : K.Cell} (h : σ ≤ τ) (h&#39; : σ&#39; ≤ τ) (hv : K.vert σ = K.vert σ&#39;) :
+    σ = σ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27dacac5349c1e5b">
+<h3><a href="#d-27dacac5349c1e5b">TopComb.GeneralizedComplex.le_iff_vert_subset</a></h3>
+<p>Among the faces of one cell, the face relation is the inclusion of the vertex sets.</p><pre class="source" tabindex="0"><code>theorem le_iff_vert_subset {σ σ&#39; τ : K.Cell} (h : σ ≤ τ) (h&#39; : σ&#39; ≤ τ) :
+    σ ≤ σ&#39; ↔ K.vert σ ⊆ K.vert σ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f357457bd2304e7d">
+<h3><a href="#d-f357457bd2304e7d">TopComb.GeneralizedComplex.facesOrderIso</a></h3>
+<p>The faces of a cell form the set of nonempty subsets of its vertices.</p><pre class="source" tabindex="0"><code>def facesOrderIso (τ : K.Cell) : Set.Iic τ ≃o {s : Finset V // s.Nonempty ∧ s ⊆ K.vert τ} where
+  toEquiv := Equiv.ofBijective
+    (fun σ =&gt; ⟨K.vert σ.1, K.vert_nonempty _, K.vert_mono σ.2⟩)
+    ⟨fun σ σ&#39; h =&gt; Subtype.ext (eq_of_vert_eq σ.2 σ&#39;.2 (congrArg Subtype.val h)),
+      fun ⟨s, hs, h⟩ =&gt;
+        let ⟨σ, h&#39;, _⟩ := K.existsUnique_face τ s hs h
+        ⟨⟨σ, h&#39;.1⟩, Subtype.ext h&#39;.2⟩⟩
+  map_rel_iff&#39; {σ σ&#39;} := (le_iff_vert_subset σ.2 σ&#39;.2).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L286">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65e0f4048f55d02e">
+<h3><a href="#d-65e0f4048f55d02e">TopComb.GeneralizedComplex.ofComplex</a></h3>
+<p>An abstract simplicial complex is a generalized simplicial complex.</p><pre class="source" tabindex="0"><code>def ofComplex (L : AbstractSimplicialComplex V) : GeneralizedComplex V where
+  Cell := {s : Finset V // s ∈ L}
+  vert s := s.1
+  vert_nonempty s := L.isRelLowerSet_faces.prop_of_mem s.2
+  vert_mono h := h
+  existsUnique_face τ s hs h :=
+    ⟨⟨s, L.isRelLowerSet_faces.mem_of_le τ.2 h hs⟩, ⟨h, rfl⟩, fun _ h&#39; =&gt; Subtype.ext h&#39;.2⟩
+  existsUnique_vertex v := ⟨⟨{v}, L.singleton_mem v⟩, rfl, fun _ h&#39; =&gt; Subtype.ext h&#39;⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd93590c9aaad556">
+<h3><a href="#d-fd93590c9aaad556">TopComb.GeneralizedComplex.CellOfDim</a></h3>
+<p>The cells of dimension <code>n</code>.</p><pre class="source" tabindex="0"><code>abbrev CellOfDim (n : ℕ) : Type u := {σ : K.Cell // (K.vert σ).card = n + 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50bd03026802cf5c">
+<h3><a href="#d-50bd03026802cf5c">TopComb.GeneralizedComplex.enum</a></h3>
+<p>The increasing enumeration of the vertices of a cell.</p><pre class="source" tabindex="0"><code>def enum (σ : K.CellOfDim n) : Fin (n + 1) ↪o V := (K.vert σ.1).orderEmbOfFin σ.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3ca09456a86124a">
+<h3><a href="#d-b3ca09456a86124a">TopComb.GeneralizedComplex.range_enum</a></h3>
+<pre class="source" tabindex="0"><code>theorem range_enum (σ : K.CellOfDim n) : Set.range (enum σ) = K.vert σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-926292520701d5c5">
+<h3><a href="#d-926292520701d5c5">TopComb.GeneralizedComplex.enum_unique</a></h3>
+<pre class="source" tabindex="0"><code>theorem enum_unique (σ : K.CellOfDim n) {v : Fin (n + 1) → V} (hv : StrictMono v)
+    (h : Set.range v = K.vert σ.1) : v = enum σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b06986d71170728">
+<h3><a href="#d-5b06986d71170728">TopComb.GeneralizedComplex.exists_faceCell</a></h3>
+<p>The set of vertices of the face <code>B_f σ</code>.</p><pre class="source" tabindex="0"><code>theorem exists_faceCell {m : ℕ} (f : Fin (m + 1) ↪o Fin (n + 1)) (σ : K.CellOfDim n) :
+    ∃ ρ : K.CellOfDim m, ρ.1 ≤ σ.1 ∧ (enum ρ : Fin (m + 1) → V) = enum σ ∘ f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42e60789f7337f6c">
+<h3><a href="#d-42e60789f7337f6c">TopComb.GeneralizedComplex.faceCell</a></h3>
+<p>The face of <code>σ</code> spanned by the vertices with numbers in the image of <code>f</code>.</p><pre class="source" tabindex="0"><code>def faceCell {m : ℕ} (f : Fin (m + 1) ↪o Fin (n + 1)) (σ : K.CellOfDim n) : K.CellOfDim m :=
+  (exists_faceCell f σ).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60f01c94884500b5">
+<h3><a href="#d-60f01c94884500b5">TopComb.GeneralizedComplex.faceCell_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceCell_le {m : ℕ} (f : Fin (m + 1) ↪o Fin (n + 1)) (σ : K.CellOfDim n) :
+    (faceCell f σ).1 ≤ σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5437bdcbea09fabf">
+<h3><a href="#d-5437bdcbea09fabf">TopComb.GeneralizedComplex.enum_faceCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem enum_faceCell {m : ℕ} (f : Fin (m + 1) ↪o Fin (n + 1)) (σ : K.CellOfDim n) :
+    (enum (faceCell f σ) : Fin (m + 1) → V) = enum σ ∘ f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4dcc493ab51edb1">
+<h3><a href="#d-d4dcc493ab51edb1">TopComb.GeneralizedComplex.faceCell_unique</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceCell_unique {m : ℕ} {f : Fin (m + 1) ↪o Fin (n + 1)} {σ : K.CellOfDim n}
+    {ρ : K.CellOfDim m} (h : ρ.1 ≤ σ.1) (h&#39; : (enum ρ : Fin (m + 1) → V) = enum σ ∘ f) :
+    faceCell f σ = ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f8908a23a05d955">
+<h3><a href="#d-3f8908a23a05d955">TopComb.GeneralizedComplex.faceCell_faceCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceCell_faceCell {k m : ℕ} (g : Fin (k + 1) ↪o Fin (m + 1))
+    (f : Fin (m + 1) ↪o Fin (n + 1)) (σ : K.CellOfDim n) :
+    faceCell g (faceCell f σ) = faceCell (g.trans f) σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-106503924af109c3">
+<h3><a href="#d-106503924af109c3">TopComb.GeneralizedComplex.gluing</a></h3>
+<p>The trisp of a generalized simplicial complex with ordered vertices: the <code>n</code>-simplices are the <code>n</code>-dimensional cells, and <code>B_f σ</code> is the face of <code>σ</code> spanned by the vertices with numbers in the image of <code>f</code>.</p><pre class="source" tabindex="0"><code>def gluing : GluingData.{u} where
+  obj n := K.CellOfDim n.unop.len
+  map f := ↾(faceCell (SemiSimplexCategory.homEquiv f.unop))
+  map_id n := by
+    ext σ
+    exact congrArg Subtype.val (faceCell_unique le_rfl rfl)
+  map_comp f g := by
+    ext σ
+    have h := faceCell_faceCell (SemiSimplexCategory.homEquiv g.unop)
+      (SemiSimplexCategory.homEquiv f.unop) σ
+    rw [← SemiSimplexCategory.homEquiv_comp] at h
+    exact congrArg Subtype.val h.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L294">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9a23aa818d47e402">
+<h3><a href="#d-9a23aa818d47e402">TopComb.GeneralizedComplex.cell</a></h3>
+<p>The cell given by a simplex of the trisp.</p><pre class="source" tabindex="0"><code>def cell (s : K.gluing.Simplex n) : K.CellOfDim n := s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24db752e1e0e2952">
+<h3><a href="#d-24db752e1e0e2952">TopComb.GeneralizedComplex.ofCell</a></h3>
+<p>The simplex of the trisp given by a cell.</p><pre class="source" tabindex="0"><code>def ofCell (σ : K.CellOfDim n) : K.gluing.Simplex n := σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5239481b42a56908">
+<h3><a href="#d-5239481b42a56908">TopComb.GeneralizedComplex.face_eq_faceCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem face_eq_faceCell {m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) [Mono f] (s : K.gluing.Simplex n) :
+    cell (face f s) = faceCell (SemiSimplexCategory.homEquiv (faceHom f)) (cell s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11c71d6f04a1d98a">
+<h3><a href="#d-11c71d6f04a1d98a">TopComb.GeneralizedComplex.enum_face</a></h3>
+<pre class="source" tabindex="0"><code>theorem enum_face {m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) [Mono f] (s : K.gluing.Simplex n) :
+    (enum (cell (face f s)) : Fin (m + 1) → V) = enum (cell s) ∘ f.toOrderHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-001afb40990a43b2">
+<h3><a href="#d-001afb40990a43b2">TopComb.GeneralizedComplex.face_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem face_le {m : ℕ} (f : ⦋m⦌ ⟶ ⦋n⦌) [Mono f] (s : K.gluing.Simplex n) :
+    (cell (face f s)).1 ≤ (cell s).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e0f055115b36426">
+<h3><a href="#d-9e0f055115b36426">TopComb.GeneralizedComplex.enum_vertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem enum_vertex (s : K.gluing.Simplex n) (i : Fin (n + 1)) :
+    enum (cell (vertex s i)) 0 = enum (cell s) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d2396287d1ff738">
+<h3><a href="#d-7d2396287d1ff738">TopComb.GeneralizedComplex.gluing_isRegular</a></h3>
+<p>The trisp of a generalized simplicial complex with ordered vertices is regular.</p><pre class="source" tabindex="0"><code>theorem gluing_isRegular : K.gluing.IsRegular</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L302">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2b66326f0ba01b6e">
+<h3><a href="#d-2b66326f0ba01b6e">TopComb.GeneralizedComplex.le_iff_exists_face</a></h3>
+<p>A cell is a face of another cell exactly when it is one of its faces in the trisp.</p><pre class="source" tabindex="0"><code>theorem le_iff_exists_face {m : ℕ} (s : K.gluing.Simplex m) (t : K.gluing.Simplex n) :
+    (cell s).1 ≤ (cell t).1 ↔ ∃ (f : ⦋m⦌ ⟶ ⦋n⦌) (_ : Mono f), face f t = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L310">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b822ce7787830e04">
+<h3><a href="#d-b822ce7787830e04">TopComb.GeneralizedComplex.cellEquivSigma</a></h3>
+<p>The cells are the simplices of the trisp.</p><pre class="source" tabindex="0"><code>def cellEquivSigma : K.Cell ≃ Σ n : ℕ, K.gluing.Simplex n where
+  toFun σ := ⟨(K.vert σ).card - 1, ofCell ⟨σ, by
+    have := Finset.card_pos.mpr (K.vert_nonempty σ); omega⟩⟩
+  invFun s := (cell s.2).1
+  left_inv _ := rfl
+  right_inv := by
+    rintro ⟨n, ⟨σ, h⟩⟩
+    obtain rfl : n = (K.vert σ).card - 1 := by
+      have h : (K.vert σ).card = n + 1 := h
+      omega
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5294005da316f4f">
+<h3><a href="#d-b5294005da316f4f">TopComb.GluingData.Simplices</a></h3>
+<p>The set of all simplices of gluing data.</p><pre class="source" tabindex="0"><code>def Simplices : Type u := Σ n : ℕ, S.Simplex n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da235d37714d7f63">
+<h3><a href="#d-da235d37714d7f63">TopComb.GluingData.Simplices.le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem Simplices.le_iff {x y : S.Simplices} :
+    x ≤ y ↔ ∃ (f : ⦋x.1⦌ ⟶ ⦋y.1⦌) (_ : Mono f), face f y.2 = x.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82d89d9790614483">
+<h3><a href="#d-82d89d9790614483">TopComb.GluingData.Simplices.mk</a></h3>
+<p>A simplex as an element of the set of all simplices.</p><pre class="source" tabindex="0"><code>def Simplices.mk {n : ℕ} (x : S.Simplex n) : S.Simplices := ⟨n, x⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9307a092e108e1b7">
+<h3><a href="#d-9307a092e108e1b7">TopComb.GluingData.Simplices.mk_le_mk_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem Simplices.mk_le_mk_iff {m n : ℕ} {x : S.Simplex m} {y : S.Simplex n} :
+    Simplices.mk x ≤ Simplices.mk y ↔ ∃ (f : ⦋m⦌ ⟶ ⦋n⦌) (_ : Mono f), face f y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f193c8412ab24d3">
+<h3><a href="#d-7f193c8412ab24d3">TopComb.GluingData.vertex_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertex_zero (s : S.Simplex 0) : vertex s 0 = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e40ed56c9bf43e8d">
+<h3><a href="#d-e40ed56c9bf43e8d">TopComb.GluingData.IsRegular.forget</a></h3>
+<p>The generalized simplicial complex of a regular trisp, obtained by forgetting the order of the vertices in each simplex.</p><pre class="source" tabindex="0"><code>def IsRegular.forget (hS : S.IsRegular) : GeneralizedComplex (S.Simplex 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L278">Source · L278 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L318">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8419f638c78eafa">
+<h3><a href="#d-d8419f638c78eafa">TopComb.GeneralizedComplex.Iso</a></h3>
+<p>An isomorphism of generalized simplicial complexes: bijections of the vertices and of the cells that respect faces and vertex sets.</p><pre class="source" tabindex="0"><code>structure Iso {V W : Type u} (K : GeneralizedComplex V) (L : GeneralizedComplex W) where
+   
+  vertexEquiv : V ≃ W
+   
+  cellIso : K.Cell ≃o L.Cell
+  vert_cellIso (σ : K.Cell) : L.vert (cellIso σ) = (K.vert σ).map vertexEquiv.toEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L344">Source · L344 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9df4ddeeab6a1616">
+<h3><a href="#d-9df4ddeeab6a1616">TopComb.GeneralizedComplex.vertexCell</a></h3>
+<p>The cell of a vertex.</p><pre class="source" tabindex="0"><code>def vertexCell (v : V) : K.CellOfDim 0 :=
+  ⟨(K.existsUnique_vertex v).choose, by rw [(K.existsUnique_vertex v).choose_spec.1]; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d4acb8f94bdccb0">
+<h3><a href="#d-1d4acb8f94bdccb0">TopComb.GeneralizedComplex.vert_vertexCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem vert_vertexCell (v : V) : K.vert (K.vertexCell v).1 = {v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L359">Source · L359 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-342ae3d0796f7a61">
+<h3><a href="#d-342ae3d0796f7a61">TopComb.GeneralizedComplex.enum_vertexCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem enum_vertexCell (v : V) (i : Fin 1) : enum (K.vertexCell v) i = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77528077df748562">
+<h3><a href="#d-77528077df748562">TopComb.GeneralizedComplex.vertexEquivSimplexZero</a></h3>
+<p>The vertices of the trisp are the vertices of the complex.</p><pre class="source" tabindex="0"><code>def vertexEquivSimplexZero : V ≃ K.gluing.Simplex 0 where
+  toFun v := ofCell (K.vertexCell v)
+  invFun s := enum (cell s) 0
+  left_inv v := K.enum_vertexCell v 0
+  right_inv s := by
+    refine Subtype.ext ((K.existsUnique_vertex _).choose_spec.2 _ ?_).symm
+    refine Finset.coe_injective ((range_enum (cell s)).symm.trans ?_)
+    rw [Finset.coe_singleton]
+    exact Set.range_unique (ι := Fin 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-177fe3e66025ea8f">
+<h3><a href="#d-177fe3e66025ea8f">TopComb.GeneralizedComplex.cellOrderIso</a></h3>
+<p>The cells with the face relation are the simplices of the trisp with the face relation.</p><pre class="source" tabindex="0"><code>def cellOrderIso : K.Cell ≃o K.gluing.Simplices where
+  toEquiv := K.cellEquivSigma
+  map_rel_iff&#39; {σ τ} :=
+    (le_iff_exists_face (K.cellEquivSigma σ).2 (K.cellEquivSigma τ).2).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-687bb28407cc3562">
+<h3><a href="#d-687bb28407cc3562">TopComb.GeneralizedComplex.forgetGluingIso</a></h3>
+<p>If the vertices of a generalized simplicial complex are ordered and the orders are forgotten in the resulting trisp, the result is the original complex.</p><pre class="source" tabindex="0"><code>def forgetGluingIso : K.Iso (gluing_isRegular (K := K)).forget where
+  vertexEquiv := K.vertexEquivSimplexZero
+  cellIso := K.cellOrderIso
+  vert_cellIso σ := by
+    let x : K.gluing.Simplex _ := (K.cellEquivSigma σ).2
+    have h : Set.range (enum (cell x)) = (K.vert σ : Set V) := range_enum (cell x)
+    refine Finset.coe_injective ?_
+    rw [Finset.coe_map, ← h, ← Set.range_comp]
+    refine (Finset.coe_map _ _).trans ?_
+    rw [Finset.coe_univ, Set.image_univ]
+    refine congrArg Set.range (funext fun i =&gt; ?_)
+    refine (K.vertexEquivSimplexZero.apply_symm_apply _).symm.trans ?_
+    exact congrArg K.vertexEquivSimplexZero (enum_vertex x i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L387">Source · L387 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L326">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ff1d62331114e63">
+<h3><a href="#d-7ff1d62331114e63">TopComb.GeneralizedComplex.TwoEdgesCell</a></h3>
+<p>The cells of the complex with two vertices and two edges that connect them.</p><pre class="source" tabindex="0"><code>inductive TwoEdgesCell : Type
+   
+  | vertex (v : Bool)
+   
+  | edge (e : Bool)
+  deriving DecidableEq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08c0767cc845670e">
+<h3><a href="#d-08c0767cc845670e">TopComb.GeneralizedComplex.univ_bool_ne_singleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem univ_bool_ne_singleton (v : Bool) : (Finset.univ : Finset Bool) ≠ {v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99f1646d85629010">
+<h3><a href="#d-99f1646d85629010">TopComb.GeneralizedComplex.twoEdges</a></h3>
+<p>The generalized simplicial complex with two vertices and two edges that connect them.</p><pre class="source" tabindex="0"><code>def twoEdges : GeneralizedComplex Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26759dd59d6ddc27">
+<h3><a href="#d-26759dd59d6ddc27">TopComb.GeneralizedComplex.Iso.injective_vert</a></h3>
+<p>In a complex isomorphic to an abstract simplicial complex, the cells are determined by their vertices.</p><pre class="source" tabindex="0"><code>theorem Iso.injective_vert {V W : Type u} {K : GeneralizedComplex V}
+    {L : AbstractSimplicialComplex W} (e : K.Iso (ofComplex L)) : Function.Injective K.vert</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L469">Source · L469 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6955aec37c23bf43">
+<h3><a href="#d-6955aec37c23bf43">TopComb.GeneralizedComplex.isEmpty_iso_twoEdges</a></h3>
+<p>The complex with two vertices and two edges is not isomorphic to an abstract simplicial complex.</p><pre class="source" tabindex="0"><code>theorem isEmpty_iso_twoEdges {W : Type} (L : AbstractSimplicialComplex W) :
+    IsEmpty (twoEdges.Iso (ofComplex L))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Trisp/GeneralizedComplex.lean#L478">Source · L478 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Trisp.lean#L334">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.AlgebraicTopology.SimplicialComplex.Basic</span><span class="ref muted">Mathlib.Order.WellFounded</span><a class="ref" href="../../modules/TopComb.Trisp.Cells/">TopComb.Trisp.Cells</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Shelling.SimplicialComplex/">TopComb.Shelling.SimplicialComplex</a><a class="ref" href="../../modules/TopComb.Trisp.GeneralizedSpace/">TopComb.Trisp.GeneralizedSpace</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

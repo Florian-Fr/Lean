@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterI.Section11Unreduced · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterI.Section11Unreduced of the formalization of Transformation groups (tom Dieck). Chapter I, Section 11: the groups K₁(RΓ) and Wh(RΓ). The groups K₁(RΓ) and Wh(RΓ) of (11.26) and (11.27) of Chapter I of T. tom Dieck, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section11Unreduced/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterI.Section11Unreduced">
+<meta property="og:description" content="Lean module TomDieck.ChapterI.Section11Unreduced of the formalization of Transformation groups (tom Dieck). Chapter I, Section 11: the groups K₁(RΓ) and Wh(RΓ). The groups K₁(RΓ) and Wh(RΓ) of (11.26) and (11.27) of Chapter I of T. tom Dieck, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section11Unreduced/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterI.Section11Unreduced">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterI.Section11Unreduced of the formalization of Transformation groups (tom Dieck). Chapter I, Section 11: the groups K₁(RΓ) and Wh(RΓ). The groups K₁(RΓ) and Wh(RΓ) of (11.26) and (11.27) of Chapter I of T. tom Dieck, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section11Unreduced</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter I, Section 11: the groups <code>K₁(RΓ)</code> and <code>Wh(RΓ)</code></h1>
+
+<p>The groups <code>K₁(RΓ)</code> and <code>Wh(RΓ)</code> of (11.26) and (11.27) of Chapter I of T. tom Dieck, *Transformation Groups* (pp. 85–93), with the printed relations. The relation (11.26)(i) contains the class <code>[id F]</code>, which need not vanish: <code>K₁(RΓ)</code> is the direct sum of <code>K̃₁(RΓ)</code> and <code>K₀(RΓ, free)</code>, and in the same way for <code>Wh(RΓ)</code>. The groups <code>categoryKOne</code> and <code>categoryWhitehead</code> of <code>Section11KTheory</code> are <code>K̃₁(RΓ)</code> and <code>W̃h(RΓ)</code>. In the statements below <code>w</code> stands for one of the two cases:…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterI.Section11Unreduced</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-dac965cb77dc4bd8">
+<h3><a href="#d-dac965cb77dc4bd8">TomDieck.definition_I_11_26_unreduced</a></h3>
+<p>Definition I.(11.26) (p. 85), with the printed relations. The group <code>K₁(RΓ)</code> is universal for functions <code>[f]</code> of automorphisms <code>f</code> of finitely generated free <code>RΓ</code>-modules with (i) <code>[g f] - [f] - [g] + [id F] = 0</code> for automorphisms <code>f</code> and <code>g</code> of <code>F</code>, and (ii) <code>[f₁] - [f] + [f₂] = 0</code> for each short exact sequence <code>0 → F₁ → F → F₂ → 0</code> on which <code>f₁</code>, <code>f</code> and <code>f₂</code> form an automorphism.</p><pre class="source" tabindex="0"><code>theorem definition_I_11_26_unreduced {G : Type*} [AddCommGroup G] (c : EIKGenerator .one R Γ → G)
+    (hc : ∀ (A : EIKGenerator .one R Γ) (g : A.obj ≅ A.obj),
+      c (A.withAut trivial (A.aut ≪≫ g)) - c A - c (A.withAut trivial g) +
+        c (A.withAut trivial (Iso.refl _)) = 0)
+    (he : ∀ (A B C : EIKGenerator .one R Γ) (i : A.obj ⟶ B.obj) (p : B.obj ⟶ C.obj)
+      (hip : i ≫ p = 0), (ShortComplex.mk i p hip).ShortExact →
+      A.aut.hom ≫ i = i ≫ B.aut.hom → B.aut.hom ≫ p = p ≫ C.aut.hom → c A - c B + c C = 0) :
+    ∃! φ : categoryUnreducedKOne R Γ →+ G,
+      ∀ A : EIKGenerator .one R Γ, φ (UnreducedKGroup.cls (w := .one) A) = c A</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-dac965cb77dc4bd8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b72a70a73e6806d">
+<h3><a href="#d-4b72a70a73e6806d">TomDieck.definition_I_11_27_unreduced</a></h3>
+<p>Definition I.(11.27) (p. 85), with the printed relations. The group <code>Wh(RΓ)</code> is the quotient of <code>K₁(RΓ)</code> by the subgroup generated by the elements <code>[± R Hom(?, a)] - [id(R Hom(?, x))]</code> for the automorphisms <code>a</code> of the objects <code>x</code> of <code>Γ</code>, where <code>± R Hom(?, a)</code> maps <code>g</code> to <code>± a g</code>.</p><pre class="source" tabindex="0"><code>theorem definition_I_11_27_unreduced :
+    (∀ (ε : ℤˣ) (x : Γ) (a : x ≅ x), (signedYonedaAuto R ε a).hom =
+      (ε : ℤ) • (freeYonedaFunctor R Γ).map a.hom) ∧
+    ∃ e : categoryUnreducedKOne R Γ ⧸ AddSubgroup.closure
+        {z : categoryUnreducedKOne R Γ | ∃ (x : Γ) (ε : ℤˣ) (a : x ≅ x),
+          z = UnreducedKGroup.cls (w := .one)
+              (EIKGroup.singleGen x .one trivial (signedYonedaAuto R ε a)) -
+            UnreducedKGroup.cls (w := .one) (EIKGroup.singleGen x .one trivial (Iso.refl _))} ≃+
+        categoryUnreducedWhitehead R Γ,
+      ∀ A : EIKGenerator .one R Γ,
+        e (QuotientAddGroup.mk (UnreducedKGroup.cls (w := .one) A)) =
+          UnreducedKGroup.cls (UnreducedKGroup.reindexGen (w := .one) .whitehead A)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-4b72a70a73e6806d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-488104475c88786d">
+<h3><a href="#d-488104475c88786d">TomDieck.definition_I_11_28_unreduced</a></h3>
+<p>Definition I.(11.28) (pp. 85–86), with the printed relations. The quotients of <code>K₁(RΓ)</code> and <code>Wh(RΓ)</code> by the subgroup generated by the classes <code>[id F]</code> of finitely generated free modules <code>F</code> are the groups <code>K̃₁(RΓ)</code> and <code>W̃h(RΓ)</code>.</p><pre class="source" tabindex="0"><code>theorem definition_I_11_28_unreduced (w : UnreducedKind) :
+    ∃ e : UnreducedKGroup w R Γ ⧸ AddSubgroup.closure
+        (Set.range fun F : EIKGenerator .free R Γ =&gt;
+          (UnreducedKGroup.cls (F.identityGen w.toKind) : UnreducedKGroup w R Γ)) ≃+
+        EIKGroup w.toKind R Γ,
+      ∀ A : EIKGenerator w.toKind R Γ,
+        e (QuotientAddGroup.mk (UnreducedKGroup.cls A)) = EIKGroup.cls A</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-488104475c88786d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54e7b9f96910ff27">
+<h3><a href="#d-54e7b9f96910ff27">TomDieck.display_I_11_28_sum</a></h3>
+<p>On (11.26)–(11.28) (pp. 85–86). There are isomorphisms <code>K₁(RΓ) ≅ K̃₁(RΓ) ⊕ K₀(RΓ, free)</code> and <code>Wh(RΓ) ≅ W̃h(RΓ) ⊕ K₀(RΓ, free)</code> which map the class of an automorphism <code>f</code> of <code>F</code> to <code>([f], [F])</code>. In particular <code>[F] ↦ [id F]</code> is an injective homomorphism on <code>K₀(RΓ, free)</code>.</p><pre class="source" tabindex="0"><code>theorem display_I_11_28_sum (w : UnreducedKind) :
+    ∃ e : UnreducedKGroup w R Γ ≃+ EIKGroup w.toKind R Γ × categoryFreeKZero R Γ,
+      (∀ A : EIKGenerator w.toKind R Γ, e (UnreducedKGroup.cls A) =
+        (EIKGroup.cls A, EIKGroup.cls (A.baseGen w.requiresFree_toKind))) ∧
+      ∀ F : EIKGenerator .free R Γ,
+        e.symm (0, EIKGroup.cls F) = UnreducedKGroup.cls (F.identityGen w.toKind)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-54e7b9f96910ff27/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-430110c3e4a55ee2">
+<h3><a href="#d-430110c3e4a55ee2">TomDieck.proposition_I_11_29_unreduced</a></h3>
+<p>Proposition I.(11.29) (p. 86), for <code>K₁(RΓ)</code> and <code>Wh(RΓ)</code>. For an EI-category <code>Γ</code> the extension and splitting functors induce inverse isomorphisms of the direct sum over the isomorphism classes of objects and the group of <code>RΓ</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_I_11_29_unreduced [IsEICategory Γ] (w : UnreducedKind) {ι : Type u}
+    [DecidableEq ι] (v : ι → Γ) (unique : ∀ i j, Nonempty (v i ≅ v j) → i = j)
+    (covers : ∀ z : Γ, ∃ i, Nonempty (v i ≅ z)) :
+    ∃ e : UnreducedKGroup.pointSum w R v ≃+ UnreducedKGroup w R Γ,
+      (∀ i a, e (DirectSum.of (fun j =&gt; UnreducedKGroup w R (PointCat (v j))) i a) =
+        UnreducedKGroup.extension w R (v i) a) ∧
+      (∀ a i, e.symm a i = UnreducedKGroup.splitAt w R (v i) a)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-430110c3e4a55ee2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-82bd6cbf677e6f80">
+<h3><a href="#d-82bd6cbf677e6f80">TomDieck.display_I_11_33_unreduced</a></h3>
+<p>Display I.(11.33) (p. 88), for <code>K₁</code> and <code>Wh</code>. Induction along <code>F</code> commutes with the extension at a point.</p><pre class="source" tabindex="0"><code>theorem display_I_11_33_unreduced (w : UnreducedKind) (F : Γ ⥤ Λ) {x : Γ} {y : Λ}
+    (e : F.obj x ≅ y) (a : UnreducedKGroup w R (PointCat x)) :
+    UnreducedKGroup.inductionMap w R F (UnreducedKGroup.extension w R x a) =
+      UnreducedKGroup.extension w R y
+        (UnreducedKGroup.inductionMap w R (pointFunctor F e) a)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-82bd6cbf677e6f80/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12984064f587ebec">
+<h3><a href="#d-12984064f587ebec">TomDieck.display_I_11_34_unreduced</a></h3>
+<p>Display I.(11.34) (p. 88), for <code>K₁</code> and <code>Wh</code>. The component at <code>y</code> of the induction of an element from the summand of <code>x</code> is the induction along <code>Aut x → Aut y</code> if <code>F x</code> is isomorphic to <code>y</code>, and zero otherwise.</p><pre class="source" tabindex="0"><code>theorem display_I_11_34_unreduced [IsEICategory Λ] (w : UnreducedKind) (F : Γ ⥤ Λ) (x : Γ) (y : Λ)
+    (a : UnreducedKGroup w R (PointCat x)) :
+    (∀ e : F.obj x ≅ y, UnreducedKGroup.splitAt w R y
+      (UnreducedKGroup.inductionMap w R F (UnreducedKGroup.extension w R x a)) =
+        UnreducedKGroup.inductionMap w R (pointFunctor F e) a) ∧
+    (IsEmpty (F.obj x ≅ y) → UnreducedKGroup.splitAt w R y
+      (UnreducedKGroup.inductionMap w R F (UnreducedKGroup.extension w R x a)) = 0)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-12984064f587ebec/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65263546f82ed9d3">
+<h3><a href="#d-65263546f82ed9d3">TomDieck.display_I_11_41_unreduced</a></h3>
+<p>Display I.(11.41) (p. 91), for <code>K₁</code> and <code>Wh</code>. Induction along a functor defines homomorphisms of these groups.</p><pre class="source" tabindex="0"><code>theorem display_I_11_41_unreduced (w : UnreducedKind) (F : Γ ⥤ Λ) :
+    ∃! f : UnreducedKGroup w R Γ →+ UnreducedKGroup w R Λ, ∀ A, f (UnreducedKGroup.cls A) =
+      UnreducedKGroup.cls (A.map (induction_preservesFreeGenerators R F))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-65263546f82ed9d3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ea8161b96aaf1aa9">
+<h3><a href="#d-ea8161b96aaf1aa9">TomDieck.display_I_11_42_unreduced</a></h3>
+<p>Display I.(11.42) (p. 91), for <code>K₁</code> and <code>Wh</code>. Restriction along a <code>K</code>-admissible functor defines homomorphisms of these groups.</p><pre class="source" tabindex="0"><code>theorem display_I_11_42_unreduced (w : UnreducedKind) [IsEICategory Γ] [IsEICategory Λ]
+    {F : Γ ⥤ Λ} (h : KAdmissible F) :
+    ∃! f : UnreducedKGroup w R Λ →+ UnreducedKGroup w R Γ,
+      ∀ A, f (UnreducedKGroup.cls A) = UnreducedKGroup.cls (A.restrict h)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-ea8161b96aaf1aa9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f6fafbe854472d71">
+<h3><a href="#d-f6fafbe854472d71">TomDieck.proposition_I_11_43_unreduced_induction</a></h3>
+<p>Proposition I.(11.43) (p. 91), induction, for <code>K₁</code> and <code>Wh</code>. Under the splittings the induction homomorphism is given by the matrix whose column <code>i</code> is the induction along <code>F</code> at <code>v i</code>, in row <code>d i</code>.</p><pre class="source" tabindex="0"><code>theorem proposition_I_11_43_unreduced_induction [IsEICategory Γ] [IsEICategory Λ]
+    {w : UnreducedKind} {ι κ : Type u} [DecidableEq ι] [DecidableEq κ] (F : Γ ⥤ Λ)
+    (v : ι → Γ) (z : κ → Λ) (d : ι → κ) (e : ∀ i, F.obj (v i) ≅ z (d i))
+    (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) (sv : ∀ x : Γ, ∃ i, Nonempty (v i ≅ x))
+    (hz : ∀ i j, Nonempty (z i ≅ z j) → i = j) (sz : ∀ y : Λ, ∃ i, Nonempty (z i ≅ y)) :
+    (∀ a, (UnreducedKGroup.extensionEquiv w R z hz sz).symm (UnreducedKGroup.inductionMap w R F a) =
+      UnreducedKGroup.inductionMatrix w R F v z d e
+        ((UnreducedKGroup.extensionEquiv w R v hv sv).symm a)) ∧
+    ∀ i a, UnreducedKGroup.inductionMatrix w R F v z d e
+        (DirectSum.of (fun j =&gt; UnreducedKGroup w R (PointCat (v j))) i a) =
+      DirectSum.of (fun j =&gt; UnreducedKGroup w R (PointCat (z j))) (d i)
+        (UnreducedKGroup.inductionMap w R (pointFunctor F (e i)) a)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-f6fafbe854472d71/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d505f76eddd51eb">
+<h3><a href="#d-6d505f76eddd51eb">TomDieck.proposition_I_11_43_unreduced_restriction</a></h3>
+<p>Proposition I.(11.43) (p. 91), restriction, for <code>K₁</code> and <code>Wh</code>. Under the splittings the restriction homomorphism is given by a matrix. Its entry at <code>(x, y)</code> is the tensor product with the bimodule of the irreducible arrows, with the automorphism acting on the first factor.</p><pre class="source" tabindex="0"><code>theorem proposition_I_11_43_unreduced_restriction [IsEICategory Γ] [IsEICategory Λ]
+    {w : UnreducedKind} {F : Γ ⥤ Λ} (h : KAdmissible F) {ι κ : Type u} [DecidableEq ι]
+    [DecidableEq κ] (v : ι → Γ) (z : κ → Λ)
+    (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) (sv : ∀ x : Γ, ∃ i, Nonempty (v i ≅ x))
+    (hz : ∀ i j, Nonempty (z i ≅ z j) → i = j) (sz : ∀ y : Λ, ∃ i, Nonempty (z i ≅ y)) :
+    (∀ a, (UnreducedKGroup.extensionEquiv w R v hv sv).symm
+        (UnreducedKGroup.restrictionMap w R h a) =
+      UnreducedKGroup.restrictionMatrix w R h v z hv sv
+        ((UnreducedKGroup.extensionEquiv w R z hz sz).symm a)) ∧
+    (∀ i j b, UnreducedKGroup.restrictionMatrix w R h v z hv sv
+        (DirectSum.of (fun l =&gt; UnreducedKGroup w R (PointCat (z l))) j b) i =
+      UnreducedKGroup.restrictionEntry w R h (v i) (z j) b) ∧
+    ∀ (x : Γ) (y : Λ) (A : EIKGenerator w.toKind R (PointCat y)),
+      ∃ (B : EIKGenerator w.toKind R (PointCat x))
+        (e : B.obj ≅ CatTensor.bimodule A.obj (irreducibleBimodule R F x y)),
+        UnreducedKGroup.restrictionEntry w R h x y (UnreducedKGroup.cls A) =
+          UnreducedKGroup.cls B ∧
+        B.aut.hom ≫ e.hom =
+          e.hom ≫ CatTensor.bimoduleMapLeft A.obj (irreducibleBimodule R F x y) A.aut.hom</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-6d505f76eddd51eb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9b6fdc3a990c7916">
+<h3><a href="#d-9b6fdc3a990c7916">TomDieck.exercise_I_11_44_4</a></h3>
+<p>Exercise I.(11.44) 4 (p. 92), the details of (11.40). Let <code>H</code> be a subgroup of the compact Lie group <code>G</code> of the same dimension, let <code>α : H/K → X</code> and <code>β : G/L → X</code> be objects, and let <code>f : G/K → G/L</code> be a map which represents a morphism from the object induced by <code>α</code> to <code>β</code>. * The morphism is irreducible if and only if the restriction <code>H/K → G/L</code> of <code>f</code> is injective, and this holds if and only if <code>f(eK)</code> has the isotropy group <code>K</code> in <code>H</code>. * The functor is <code>K</code>-admissible, and <code>index(α, β)</code> is the number of the <code>H</code>-orbits of <code>G/L</code> which contain a point with isotropy group <code>K</code> whose image in <code>X^K</code> can be joined to <code>α(eK)</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_4 (hdim : Module.finrank ℝ E = Module.finrank ℝ F) :
+    (∀ (α : DiscreteFundamental H X) (β : DiscreteFundamental G X)
+      (f : Arrow ((manifoldChange X H hdim).obj α) β),
+      (arrow f ∈ irreducibleArrows (manifoldChange X H hdim) α β ↔
+        Function.Injective ((DiscreteSubgroup.expand (X := β.Orb) α.sub).symm f.base)) ∧
+      (arrow f ∈ irreducibleArrows (manifoldChange X H hdim) α β ↔
+        stabilizer H (f.base ((manifoldChange X H hdim).obj α).basePt) = α.sub)) ∧
+    KAdmissible (manifoldChange X H hdim) ∧
+    ∀ (α : DiscreteFundamental H X) (β : DiscreteFundamental G X),
+      irreducibleIndex (manifoldChange X H hdim) α β =
+        Cardinal.mk {i : Pieces H β // ∃ t : β.Orb, piece H t = i ∧ stabilizer H t = α.sub ∧
+          ∃ p : {a : X // ∀ h ∈ α.sub, h • a = a},
+            p.val = β.map t ∧ Joined (fixedPointEquiv α.sub α.map) p}</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-9b6fdc3a990c7916/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L234">Source · L234 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-419b6ee7f71b5409">
+<h3><a href="#d-419b6ee7f71b5409">TomDieck.exercise_I_11_44_7_unreduced</a></h3>
+<p>Exercise I.(11.44) 7 (p. 92), for the triples <code>(K₁, K₁, K₁)</code> and <code>(Wh, Wh, Wh)</code>. The tensor product over <code>R</code> induces pairings <code>K₁(RΓ) ⊗ K₁(RΛ) → K₁(R(Γ × Λ))</code> and <code>Wh(RΓ) ⊗ Wh(RΛ) → Wh(R(Γ × Λ))</code>. They map <code>[f] ⊗ [g]</code> to <code>[f ⊗_R g]</code> and are determined by this property.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_7_unreduced (w : UnreducedKind) :
+    ∃! φ : UnreducedKGroup w R Γ ⊗[ℤ] UnreducedKGroup w R Λ →+ UnreducedKGroup w R (Γ × Λ),
+      ∀ (A : EIKGenerator w.toKind R Γ) (B : EIKGenerator w.toKind R Λ),
+        φ (UnreducedKGroup.cls A ⊗ₜ[ℤ] UnreducedKGroup.cls B) =
+          UnreducedKGroup.cls (A.tensorAut w.degreeOne_toKind B)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-419b6ee7f71b5409/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L265">Source · L265 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-357bae0e9bc2b49e">
+<h3><a href="#d-357bae0e9bc2b49e">TomDieck.exercise_I_11_44_7_unreduced_free</a></h3>
+<p>Exercise I.(11.44) 7 (p. 92), for the triples <code>(K₀(free), K₁, K₁)</code> and <code>(K₀(free), Wh, Wh)</code>. The tensor product over <code>R</code> induces pairings <code>K₀(RΓ, free) ⊗ K₁(RΛ) → K₁(R(Γ × Λ))</code> and <code>K₀(RΓ, free) ⊗ Wh(RΛ) → Wh(R(Γ × Λ))</code>. They map <code>[F] ⊗ [g]</code> to <code>[id F ⊗_R g]</code>, are determined by this property, and are the restrictions of the pairings of <code>exercise_I_11_44_7_unreduced</code> along <code>[F] ↦ [id F]</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_7_unreduced_free (w : UnreducedKind) :
+    ∃! φ : categoryFreeKZero R Γ ⊗[ℤ] UnreducedKGroup w R Λ →+ UnreducedKGroup w R (Γ × Λ),
+      ∀ (F : EIKGenerator .free R Γ) (B : EIKGenerator w.toKind R Λ),
+        φ (EIKGroup.cls F ⊗ₜ[ℤ] UnreducedKGroup.cls B) = UnreducedKGroup.cls (F.tensorLeft B)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-357bae0e9bc2b49e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L290">Source · L290 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-265dbc9624d3ca07">
+<h3><a href="#d-265dbc9624d3ca07">TomDieck.exercise_I_11_44_7_unreduced_components</a></h3>
+<p>Exercise I.(11.44) 7 (p. 92), the pairings of <code>exercise_I_11_44_7_unreduced</code> in terms of the decompositions <code>K₁ ≅ K̃₁ ⊕ K₀(free)</code> and <code>Wh ≅ W̃h ⊕ K₀(free)</code> of <code>display_I_11_28_sum</code>: the product of <code>(a, m)</code> and <code>(b, n)</code> is <code>(a n + m b, m n)</code>. In particular the product of two elements of <code>K̃₁</code> is zero.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_7_unreduced_components (w : UnreducedKind)
+    (a : UnreducedKGroup w R Γ) (b : UnreducedKGroup w R Λ) :
+    UnreducedKGroup.prodReduced w R (Γ × Λ) (UnreducedKGroup.pairing w R Γ Λ a b) =
+      (EIKGroup.tensorPairingRight w.toKind R Γ Λ (UnreducedKGroup.prodReduced w R Γ a).1
+          (UnreducedKGroup.prodReduced w R Λ b).2 +
+        EIKGroup.tensorPairing w.toKind R Γ Λ (UnreducedKGroup.prodReduced w R Γ a).2
+          (UnreducedKGroup.prodReduced w R Λ b).1,
+      EIKGroup.tensorPairing .free R Γ Λ (UnreducedKGroup.prodReduced w R Γ a).2
+        (UnreducedKGroup.prodReduced w R Λ b).2)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-265dbc9624d3ca07/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L314">Source · L314 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b17404c8e3bf9eaf">
+<h3><a href="#d-b17404c8e3bf9eaf">TomDieck.exercise_I_11_44_7_unreduced_splitting</a></h3>
+<p>Exercise I.(11.44) 7 (p. 92), compatibility of the pairings of <code>exercise_I_11_44_7_unreduced</code> with the splittings. Let <code>Γ</code> and <code>Λ</code> be EI-categories, and write <code>a b</code> for the value of the pairing on <code>a ⊗ b</code>. * By (11.31) <code>S_{(x, y)}(a b) = S_x(a) S_y(b)</code>. * By (11.30) <code>E_{(x, y)}(a b) = E_x(a) E_y(b)</code>. * Let <code>v</code> and <code>z</code> be representatives of the isomorphism classes of objects of <code>Γ</code> and <code>Λ</code>. Then the pairs <code>(v i, z j)</code> are representatives for <code>Γ × Λ</code>, and under the splittings of (11.29) the component of <code>a b</code> at <code>(i, j)</code> is the product of the components of <code>a</code> at <code>i</code> and of <code>b</code> at <code>j</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_7_unreduced_splitting [IsEICategory Γ] [IsEICategory Λ]
+    (w : UnreducedKind) :
+    (∀ (x : Γ) (y : Λ) (a : UnreducedKGroup w R Γ) (b : UnreducedKGroup w R Λ),
+      UnreducedKGroup.splitAt w R (x, y) (UnreducedKGroup.pairing w R Γ Λ a b) =
+        UnreducedKGroup.pointPairing w R x y (UnreducedKGroup.splitAt w R x a)
+          (UnreducedKGroup.splitAt w R y b)) ∧
+    (∀ (x : Γ) (y : Λ) (a : UnreducedKGroup w R (PointCat x))
+        (b : UnreducedKGroup w R (PointCat y)),
+      UnreducedKGroup.extension w R (x, y) (UnreducedKGroup.pointPairing w R x y a b) =
+        UnreducedKGroup.pairing w R Γ Λ (UnreducedKGroup.extension w R x a)
+          (UnreducedKGroup.extension w R y b)) ∧
+    ∀ {ι κ : Type u} [DecidableEq ι] [DecidableEq κ] (v : ι → Γ) (z : κ → Λ)
+      (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) (sv : ∀ x : Γ, ∃ i, Nonempty (v i ≅ x))
+      (hz : ∀ i j, Nonempty (z i ≅ z j) → i = j) (sz : ∀ y : Λ, ∃ i, Nonempty (z i ≅ y)),
+      ∃ (hvz : ∀ p q : ι × κ, Nonempty ((v p.1, z p.2) ≅ (v q.1, z q.2)) → p = q)
+        (svz : ∀ x : Γ × Λ, ∃ p : ι × κ, Nonempty ((v p.1, z p.2) ≅ x)),
+        ∀ (a : UnreducedKGroup w R Γ) (b : UnreducedKGroup w R Λ) (p : ι × κ),
+          (UnreducedKGroup.extensionEquiv w R (fun p : ι × κ =&gt; (v p.1, z p.2)) hvz svz).symm
+              (UnreducedKGroup.pairing w R Γ Λ a b) p =
+            UnreducedKGroup.pointPairing w R (v p.1) (z p.2)
+              ((UnreducedKGroup.extensionEquiv w R v hv sv).symm a p.1)
+              ((UnreducedKGroup.extensionEquiv w R z hz sz).symm b p.2)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-b17404c8e3bf9eaf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4bbfe525de3dc234">
+<h3><a href="#d-4bbfe525de3dc234">TomDieck.exercise_I_11_44_7_unreduced_free_splitting</a></h3>
+<p>Exercise I.(11.44) 7 (p. 92), compatibility of the pairings of <code>exercise_I_11_44_7_unreduced_free</code> with the splittings. The pairing with <code>K₀(RΓ, free)</code> is the restriction of the pairing of <code>exercise_I_11_44_7_unreduced</code> along the homomorphism <code>[F] ↦ [id F]</code>, and this homomorphism commutes with the splitting and extension homomorphisms. The formulas of <code>exercise_I_11_44_7_unreduced_splitting</code> therefore hold for these pairings; we state the first two.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_7_unreduced_free_splitting [IsEICategory Γ] [IsEICategory Λ]
+    (w : UnreducedKind) :
+    (∀ (a : categoryFreeKZero R Γ) (b : UnreducedKGroup w R Λ),
+      UnreducedKGroup.freePairing w R Γ Λ a b =
+        UnreducedKGroup.pairing w R Γ Λ (UnreducedKGroup.ofFree w R Γ a) b) ∧
+    (∀ (x : Γ) (y : Λ) (a : categoryFreeKZero R Γ) (b : UnreducedKGroup w R Λ),
+      UnreducedKGroup.splitAt w R (x, y) (UnreducedKGroup.freePairing w R Γ Λ a b) =
+        UnreducedKGroup.pointPairing w R x y
+          (UnreducedKGroup.ofFree w R (PointCat x) (EIKGroup.splitAt .free R x a))
+          (UnreducedKGroup.splitAt w R y b)) ∧
+    ∀ (x : Γ) (y : Λ) (a : categoryFreeKZero R (PointCat x)) (b : UnreducedKGroup w R (PointCat y)),
+      UnreducedKGroup.extension w R (x, y) (UnreducedKGroup.pointPairing w R x y
+          (UnreducedKGroup.ofFree w R (PointCat x) a) b) =
+        UnreducedKGroup.freePairing w R Γ Λ (EIKGroup.extension .free R x a)
+          (UnreducedKGroup.extension w R y b)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-4bbfe525de3dc234/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L368">Source · L368 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66a477e1782251d9">
+<h3><a href="#d-66a477e1782251d9">TomDieck.exercise_I_11_44_9</a></h3>
+<p>Exercise I.(11.44) 9 (p. 93), the end of the proof of (11.29). Let <code>x</code> and <code>y</code> be objects of an EI-category and <code>M</code> an <code>RΓ</code>-module. If <code>y</code> is isomorphic to <code>x</code>, then <code>S_y(Cok_x M) = 0</code>. If <code>y</code> is not isomorphic to <code>x</code>, then the projection <code>M → Cok_x M</code> induces an isomorphism <code>S_y M ≅ S_y(Cok_x M)</code>. (The second statement is printed with <code>Cok_x M</code> in place of <code>S_y M</code>.)</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_9 [IsEICategory Γ] (x y : Γ) (M : Γᵒᵖ ⥤ ModuleCat.{u} R) :
+    (Nonempty (x ≅ y) → IsZero ((splitting R y).obj ((pointCokernel R x).obj M))) ∧
+    (IsEmpty (x ≅ y) → IsIso ((splitting R y).map ((pointQuotient R x).app M)))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-66a477e1782251d9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L395">Source · L395 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c941cb3fc1de7d55">
+<h3><a href="#d-c941cb3fc1de7d55">TomDieck.exercise_I_11_44_10_zero</a></h3>
+<p>Exercise I.(11.44) 10 (p. 93), first part. Let <code>x</code> be an object of an EI-category. The group <code>K₀(R[x])</code> is the <code>K₀</code>-group of the group ring <code>R[Aut x]</code>, that is, the Grothendieck group of the finitely generated projective right modules. The isomorphism maps the class of a module <code>P</code> to the class of the right module <code>P(x)</code>, on which <code>r g</code> acts by <code>m ↦ r P(g)(m)</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_10_zero [IsEICategory Γ] (x : Γ) :
+    ∃ e : categoryKZero R (PointCat x) ≃+ TauCeti.KZero (MonoidAlgebra R (Aut x)),
+      ∀ P : EIKGenerator .projective R (PointCat x),
+        (∃ (N : TauCeti.FiniteProjectiveRight (MonoidAlgebra R (Aut x)))
+          (φ : P.obj.obj (op (pointObj x)) ≃+ N.obj), IsGroupRingModule P.obj N φ) ∧
+        ∀ (N : TauCeti.FiniteProjectiveRight (MonoidAlgebra R (Aut x)))
+          (φ : P.obj.obj (op (pointObj x)) ≃+ N.obj), IsGroupRingModule P.obj N φ →
+            e (EIKGroup.cls P) = TauCeti.SplitK0.of N</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c941cb3fc1de7d55/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L406">Source · L406 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L157">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-044e840532837686">
+<h3><a href="#d-044e840532837686">TomDieck.exercise_I_11_44_10_one</a></h3>
+<p>Exercise I.(11.44) 10 (p. 93), second part. Let <code>x</code> be an object of an EI-category. The group <code>K̃₁(R[x])</code> is the <code>K₁</code>-group <code>GL(S)/[GL(S), GL(S)]</code> of the group ring <code>S = R[Aut x]</code>, where <code>GL(S)</code> is the direct limit of the groups <code>GL(n, S)</code>. The isomorphism maps the class of an automorphism <code>f</code> of a free module <code>F ≅ R[x]ⁿ</code> to the class of the matrix of <code>f</code>; here <code>S</code> is identified with the endomorphism ring of <code>R[x]</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_10_one [IsEICategory Γ] (x : Γ) :
+    ∃ e : categoryKOne R (PointCat x) ≃+ KOneOfRing (MonoidAlgebra R (Aut x)),
+      ∀ (A : EIKGenerator .one R (PointCat x)) (n : ℕ)
+        (φ : ObjectFrame (freeYoneda R (pointObj x)) A.obj (Fin n)),
+        e (EIKGroup.cls A) = KOneOfRing.cls
+          (Units.map (groupAlgebraEndEquiv R x).symm.toRingHom.mapMatrix.toMonoidHom
+            (φ.matrixUnit A.aut))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-044e840532837686/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L423">Source · L423 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b453a03a8d987b1">
+<h3><a href="#d-7b453a03a8d987b1">TomDieck.exercise_I_11_44_10_unreduced</a></h3>
+<p>Exercise I.(11.44) 10 (p. 93), on the group <code>K₁(R[x])</code> of (11.26). It is the direct sum of the <code>K₁</code>-group of the group ring <code>R[Aut x]</code> and of <code>K₀(R[x], free)</code>; the second summand consists of the classes of the identities.</p><pre class="source" tabindex="0"><code>theorem exercise_I_11_44_10_unreduced [IsEICategory Γ] (x : Γ) :
+    ∃ e : categoryUnreducedKOne R (PointCat x) ≃+
+        KOneOfRing (MonoidAlgebra R (Aut x)) × categoryFreeKZero R (PointCat x),
+      ∀ a, e a = (pointKOneEquiv R x (UnreducedKGroup.toReduced .one R (PointCat x) a),
+        UnreducedKGroup.toFree .one R (PointCat x) a)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-7b453a03a8d987b1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Unreduced.lean#L436">Source · L436 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection11Unreduced.lean#L173">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TomDieck.ChapterI.Section11Admissible/">TomDieck.ChapterI.Section11Admissible</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section11KTheory/">TomDieck.ChapterI.Section11KTheory</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section11Restriction/">TomDieck.ChapterI.Section11Restriction</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleK.CokernelSplitting/">TopComb.Algebra.CategoryModuleK.CokernelSplitting</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleK.GroupRingModules/">TopComb.Algebra.CategoryModuleK.GroupRingModules</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleK.IrreducibleChange/">TopComb.Algebra.CategoryModuleK.IrreducibleChange</a><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleK.UnreducedPairing/">TopComb.Algebra.CategoryModuleK.UnreducedPairing</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

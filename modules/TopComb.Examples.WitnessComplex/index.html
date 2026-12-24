@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Examples.WitnessComplex · TopComb</title>
+<meta name="description" content="Lean module TopComb.Examples.WitnessComplex of TopComb. Witness complexes. Let A (data points) and B (landmark points) be subsets of a metric space.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Examples.WitnessComplex/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Examples.WitnessComplex">
+<meta property="og:description" content="Lean module TopComb.Examples.WitnessComplex of TopComb. Witness complexes. Let A (data points) and B (landmark points) be subsets of a metric space.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Examples.WitnessComplex/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Examples.WitnessComplex">
+<meta name="twitter:description" content="Lean module TopComb.Examples.WitnessComplex of TopComb. Witness complexes. Let A (data points) and B (landmark points) be subsets of a metric space.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">WitnessComplex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Witness complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>A</code> (data points) and <code>B</code> (landmark points) be subsets of a metric space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Examples.WitnessComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ba210a6b4a948afe">
+<h3><a href="#d-ba210a6b4a948afe">TopComb.Witnesses</a></h3>
+<p>The point <code>w</code> witnesses the set <code>τ</code> among the landmark points <code>B</code>: every point of <code>τ</code> is closer to <code>w</code> than every point of <code>B ∖ τ</code>.</p><pre class="source" tabindex="0"><code>def Witnesses (B : Set M) (w : M) (τ : Finset M) : Prop :=
+  ∀ y ∈ τ, ∀ z ∈ B, z ∉ τ → dist w y &lt; dist w z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L268">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5901010fe5a29709">
+<h3><a href="#d-5901010fe5a29709">TopComb.witnessComplex</a></h3>
+<p>The witness complex with the data points <code>A</code> and the landmark points <code>B</code>: its simplices are the nonempty finite subsets <code>σ</code> of <code>B</code> such that every nonempty subset of <code>σ</code> has a witness in <code>A</code>.</p><pre class="source" tabindex="0"><code>def witnessComplex (A B : Set M) : PreAbstractSimplicialComplex M where
+  faces := {σ | σ.Nonempty ∧ (σ : Set M) ⊆ B ∧ ∀ τ ⊆ σ, τ.Nonempty → ∃ w ∈ A, Witnesses B w τ}
+  isRelLowerSet_faces := fun _ hσ =&gt; ⟨hσ.1, fun _ hτσ hτ =&gt;
+    ⟨hτ, (Finset.coe_subset.2 hτσ).trans hσ.2.1, fun ρ hρ =&gt; hσ.2.2 ρ (hρ.trans hτσ)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L276">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de95168950c07b60">
+<h3><a href="#d-de95168950c07b60">TopComb.mem_witnessComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_witnessComplex {σ : Finset M} : σ ∈ witnessComplex A B ↔
+    σ.Nonempty ∧ (σ : Set M) ⊆ B ∧ ∀ τ ⊆ σ, τ.Nonempty → ∃ w ∈ A, Witnesses B w τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc8dee7d6c6d4652">
+<h3><a href="#d-bc8dee7d6c6d4652">TopComb.mem_witnessComplex_iff_forall_subset</a></h3>
+<p>The condition for the empty subset says only that there is a data point, so it can be added in the description of the nonempty simplices.</p><pre class="source" tabindex="0"><code>theorem mem_witnessComplex_iff_forall_subset {σ : Finset M} : σ ∈ witnessComplex A B ↔
+    σ.Nonempty ∧ (σ : Set M) ⊆ B ∧ ∀ τ ⊆ σ, ∃ w ∈ A, Witnesses B w τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L284">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-06dc6b7013015706">
+<h3><a href="#d-06dc6b7013015706">TopComb.singleton_mem_witnessComplex</a></h3>
+<p>A landmark point is a vertex of the witness complex if and only if it is the closest landmark point of some data point.</p><pre class="source" tabindex="0"><code>theorem singleton_mem_witnessComplex {b : M} : {b} ∈ witnessComplex A B ↔
+    b ∈ B ∧ ∃ w ∈ A, ∀ z ∈ B, z ≠ b → dist w b &lt; dist w z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L292">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31fe1aea390dfbee">
+<h3><a href="#d-31fe1aea390dfbee">TopComb.witnessComplex_mono</a></h3>
+<p>The witness complex increases with the set of the data points.</p><pre class="source" tabindex="0"><code>theorem witnessComplex_mono {A&#39; : Set M} (h : A ⊆ A&#39;) : witnessComplex A B ≤ witnessComplex A&#39; B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L300">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba952ac105b99c29">
+<h3><a href="#d-ba952ac105b99c29">TopComb.Witnesses.subset_or_subset</a></h3>
+<p>The sets that are witnessed by one point form a chain.</p><pre class="source" tabindex="0"><code>theorem Witnesses.subset_or_subset {w : M} {σ τ : Finset M} (hσ : Witnesses B w σ)
+    (hτ : Witnesses B w τ) (hσB : (σ : Set M) ⊆ B) (hτB : (τ : Set M) ⊆ B) : σ ⊆ τ ∨ τ ⊆ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L308">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-85963cd628b3a243">
+<h3><a href="#d-85963cd628b3a243">TopComb.existsUnique_witnesses_card_eq</a></h3>
+<p>The path of a data point. If the distances from <code>w</code> to the points of the finite set <code>B</code> are different, then for every <code>k ≤ |B|</code> the point <code>w</code> witnesses exactly one subset of <code>B</code> with <code>k</code> elements, the set of the <code>k</code> closest points.</p><pre class="source" tabindex="0"><code>theorem existsUnique_witnesses_card_eq {B : Finset M} {w : M}
+    (hw : Set.InjOn (dist w) (B : Set M)) {k : ℕ} (hk : k ≤ B.card) :
+    ∃! τ : Finset M, τ ⊆ B ∧ τ.card = k ∧ Witnesses (B : Set M) w τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L316">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5285ce55bb8111db">
+<h3><a href="#d-5285ce55bb8111db">TopComb.isGreatest_witnessComplex</a></h3>
+<p>The witness complex is the largest simplicial complex whose simplices all lie on the paths of the data points, that is, are subsets of <code>B</code> witnessed by data points.</p><pre class="source" tabindex="0"><code>theorem isGreatest_witnessComplex (A B : Set M) :
+    IsGreatest {K : PreAbstractSimplicialComplex M |
+      ∀ σ ∈ K, (σ : Set M) ⊆ B ∧ ∃ w ∈ A, Witnesses B w σ} (witnessComplex A B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Examples/WitnessComplex.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BallComplexes.lean#L324">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.MetricSpace.Pseudo.Defs</span><span class="ref muted">Mathlib.AlgebraicTopology.SimplicialComplex.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter9.Section1Metric/">CombinatorialAlgebraicTopology.Chapter9.Section1Metric</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

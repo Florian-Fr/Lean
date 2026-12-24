@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.BorelDimension.PolynomialPart · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cohomology.BorelDimension.PolynomialPart of TopComb. The polynomial part of the cohomology of an elementary abelian group. Let p be a prime and G ≅ (ℤ/p)ⁿ.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.BorelDimension.PolynomialPart/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cohomology.BorelDimension.PolynomialPart">
+<meta property="og:description" content="Lean module TopComb.Cohomology.BorelDimension.PolynomialPart of TopComb. The polynomial part of the cohomology of an elementary abelian group. Let p be a prime and G ≅ (ℤ/p)ⁿ.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.BorelDimension.PolynomialPart/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cohomology.BorelDimension.PolynomialPart">
+<meta name="twitter:description" content="Lean module TopComb.Cohomology.BorelDimension.PolynomialPart of TopComb. The polynomial part of the cohomology of an elementary abelian group. Let p be a prime and G ≅ (ℤ/p)ⁿ.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PolynomialPart</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The polynomial part of the cohomology of an elementary abelian group</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>p</code> be a prime and <code>G ≅ (ℤ/p)ⁿ</code>. The cohomology ring <code>H^*(BG; 𝔽_p)</code> is <code>𝔽_p[t₁, …, tₙ] ⊗ Λ[s₁, …, sₙ]</code> for odd <code>p</code> and <code>𝔽₂[s₁, …, sₙ]</code> for <code>p = 2</code>. Dividing by the exterior generators gives a ring homomorphism onto a polynomial ring in <code>n</code> variables of degree <code>d = 2</code>, respectively <code>d = 1</code>. It multiplies the degree by <code>d</code>, and it takes the class of a character <code>χ</code> to the linear form of <code>χ</code>. This is the polynomial projection that is used in the proof of Borel's formula; see T. tom Dieck,…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.BorelDimension.PolynomialPart</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-21b5d58b37031f4c">
+<h3><a href="#d-21b5d58b37031f4c">TopComb.BorelDimension.degreeMap</a></h3>
+<p>The map <code>H^*(X) → H^*(X)[T]</code> that multiplies a class of degree <code>k</code> by <code>Tᵏ</code>.</p><pre class="source" tabindex="0"><code>def degreeMap (K : Type) [Field K] (X : TopCat.{0}) :
+    CohomologyRing K X →ₐ[K] Polynomial (CohomologyRing K X) :=
+  DirectSum.toAlgebra K (CohomologyGroup K X)
+    (fun k ↦ (Polynomial.monomial k).restrictScalars K ∘ₗ cohomologyOf k)
+    (by
+      change Polynomial.monomial 0 (cohomologyOf 0 cohomologyOne) = 1
+      rw [cohomologyOf_one]
+      rfl)
+    (fun {i j} a b ↦ by
+      change Polynomial.monomial (i + j) (cohomologyOf (i + j) (cohomologyCup rfl a b)) =
+        Polynomial.monomial i (cohomologyOf i a) * Polynomial.monomial j (cohomologyOf j b)
+      rw [Polynomial.monomial_mul_monomial, cohomologyOf_mul rfl])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5d9133ac460ec9a">
+<h3><a href="#d-b5d9133ac460ec9a">TopComb.BorelDimension.degreeMap_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeMap_of (k : ℕ) (a : CohomologyGroup K X k) :
+    degreeMap K X (cohomologyOf k a) = Polynomial.monomial k (cohomologyOf k a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c553dea7c4083f3">
+<h3><a href="#d-4c553dea7c4083f3">TopComb.BorelDimension.weightMap</a></h3>
+<p>The substitution <code>Xᵢ ↦ Tᵈ Xᵢ</code>.</p><pre class="source" tabindex="0"><code>def weightMap (K : Type) [Field K] (n d : ℕ) :
+    MvPolynomial (Fin n) K →ₐ[K] Polynomial (MvPolynomial (Fin n) K) :=
+  MvPolynomial.aeval fun i ↦ Polynomial.monomial d (MvPolynomial.X i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bedec93eeb1b07bd">
+<h3><a href="#d-bedec93eeb1b07bd">TopComb.BorelDimension.weightMap_monomial</a></h3>
+<pre class="source" tabindex="0"><code>theorem weightMap_monomial (m : Fin n →₀ ℕ) (c : K) :
+    weightMap K n d (MvPolynomial.monomial m c) =
+      Polynomial.monomial (d * m.degree) (MvPolynomial.monomial m c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a65a08e95a69b69e">
+<h3><a href="#d-a65a08e95a69b69e">TopComb.BorelDimension.coeff_weightMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem coeff_weightMap (q : MvPolynomial (Fin n) K) (m : Fin n →₀ ℕ) (hm : q.coeff m ≠ 0) :
+    ((weightMap K n d q).coeff (d * m.degree)).coeff m = q.coeff m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55df696edccb7086">
+<h3><a href="#d-55df696edccb7086">TopComb.BorelDimension.degree_of_generators</a></h3>
+<p>A ring homomorphism to a polynomial ring that takes each of a set of homogeneous generators of <code>H^*(X)</code> to a variable of weight <code>d</code>, or to zero, respects the gradings.</p><pre class="source" tabindex="0"><code>theorem degree_of_generators {ι : Type*} {D : ι → ℕ} {g : ∀ i, CohomologyGroup K X (D i)}
+    (hg : Algebra.adjoin K (Set.range fun i ↦ cohomologyOf (D i) (g i)) = ⊤)
+    (Φ : CohomologyRing K X →ₐ[K] MvPolynomial (Fin n) K)
+    (hΦ : ∀ i, (∃ j, D i = d ∧ Φ (cohomologyOf (D i) (g i)) = MvPolynomial.X j) ∨
+      Φ (cohomologyOf (D i) (g i)) = 0)
+    {k : ℕ} (a : CohomologyGroup K X k) (m : Fin n →₀ ℕ)
+    (hm : (Φ (cohomologyOf k a)).coeff m ≠ 0) : k = d * m.degree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbf3e357ef65047e">
+<h3><a href="#d-fbf3e357ef65047e">TopComb.BorelDimension.killExterior</a></h3>
+<p>The quotient of <code>K[t₁, …, tₙ] ⊗ Λ[s₁, …, sₙ]</code> by the exterior generators.</p><pre class="source" tabindex="0"><code>def killExterior (K : Type) [Field K] (n : ℕ) :
+    PolynomialTensorExterior K n →ₐ[K] MvPolynomial (Fin n) K :=
+  Algebra.TensorProduct.lift (AlgHom.id K _)
+    ((Algebra.ofId K (MvPolynomial (Fin n) K)).comp ExteriorAlgebra.algebraMapInv)
+    fun _ _ ↦ Commute.all _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-427c154e8fd410dc">
+<h3><a href="#d-427c154e8fd410dc">TopComb.BorelDimension.killExterior_polynomial</a></h3>
+<pre class="source" tabindex="0"><code>theorem killExterior_polynomial (K : Type) [Field K] {n : ℕ} (i : Fin n) :
+    killExterior K n (polynomialGenerator K i) = MvPolynomial.X i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36f7eb222b30b7bd">
+<h3><a href="#d-36f7eb222b30b7bd">TopComb.BorelDimension.killExterior_exterior</a></h3>
+<pre class="source" tabindex="0"><code>theorem killExterior_exterior (K : Type) [Field K] {n : ℕ} (i : Fin n) :
+    killExterior K n (exteriorGenerator K i) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d10c78880f47a938">
+<h3><a href="#d-d10c78880f47a938">TopComb.BorelDimension.exists_projection_power</a></h3>
+<p>The polynomial part of <code>H^*((Bℤ/p)ⁿ; 𝔽_p)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_projection_power (n : ℕ) {d : ℕ} (hd : (p = 2 ∧ d = 1) ∨ (p ≠ 2 ∧ d = 2))
+    {t : CohomologyGroup (ZMod p) (TopCat.of (classifyingSpace Cₚ)) d} (ht : t ≠ 0) :
+    ∃ Φ : CohomologyRing (ZMod p) (TopCat.of (Fin n → classifyingSpace Cₚ)) →ₐ[ZMod p]
+        MvPolynomial (Fin n) (ZMod p),
+      (∀ i, Φ (cohomologyOf d (cohomologyMap
+        (TopCat.ofHom (powerProj _ i)) d t)) = MvPolynomial.X i) ∧
+      ∀ (k : ℕ) (a : CohomologyGroup (ZMod p) (TopCat.of (Fin n → classifyingSpace Cₚ)) k)
+        (m : Fin n →₀ ℕ), (Φ (cohomologyOf k a)).coeff m ≠ 0 → k = d * m.degree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d601c43ca79dcfb">
+<h3><a href="#d-2d601c43ca79dcfb">TopComb.BorelDimension.exists_projection</a></h3>
+<p>The polynomial part of <code>H^*(BG; 𝔽_p)</code> for <code>G ≅ (ℤ/p)ⁿ</code>: a ring homomorphism to a polynomial ring that takes the class of the <code>i</code>-th coordinate character to the <code>i</code>-th variable, and that divides degrees by <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem exists_projection {G : Type} [Group G] {n : ℕ} (φ : G ≃* (Fin n → Cₚ)) {d : ℕ}
+    (hd : (p = 2 ∧ d = 1) ∨ (p ≠ 2 ∧ d = 2))
+    {t : CohomologyGroup (ZMod p) (TopCat.of (classifyingSpace Cₚ)) d} (ht : t ≠ 0) :
+    ∃ Φ : CohomologyRing (ZMod p) (TopCat.of (classifyingSpace G)) →ₐ[ZMod p]
+        MvPolynomial (Fin n) (ZMod p),
+      (∀ i, Φ (cohomologyOf d (classMap p
+        ((Pi.evalMonoidHom (fun _ : Fin n ↦ Cₚ) i).comp φ.toMonoidHom) d t)) =
+          MvPolynomial.X i) ∧
+      ∀ (k : ℕ) (a : CohomologyGroup (ZMod p) (TopCat.of (classifyingSpace G)) k)
+        (m : Fin n →₀ ℕ), (Φ (cohomologyOf k a)).coeff m ≠ 0 → k = d * m.degree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L211">Source · L211 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelDimension.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe09adfbec1c8c20">
+<h3><a href="#d-fe09adfbec1c8c20">TopComb.BorelDimension.coordinates</a></h3>
+<p>The coordinates of <code>G ≅ (ℤ/p)^σ</code>, numbered by <code>Fin n</code>.</p><pre class="source" tabindex="0"><code>def coordinates : G ≃* (Fin (Fintype.card σ) → Cₚ) where
+  toFun g i := Multiplicative.ofAdd (Multiplicative.toAdd (b g) ((Fintype.equivFin σ).symm i))
+  invFun x := b.symm (Multiplicative.ofAdd fun j ↦ Multiplicative.toAdd (x (Fintype.equivFin σ j)))
+  left_inv g := by
+    rw [MulEquiv.symm_apply_eq]
+    refine congrArg Multiplicative.ofAdd (funext fun j ↦ ?_)
+    rw [toAdd_ofAdd, Equiv.symm_apply_apply]
+    rfl
+  right_inv x := funext fun i ↦ by
+    beta_reduce
+    rw [MulEquiv.apply_symm_apply, toAdd_ofAdd, Equiv.apply_symm_apply, ofAdd_toAdd]
+  map_mul&#39; g h := funext fun i ↦ by rw [map_mul]; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32db5298c55c2404">
+<h3><a href="#d-32db5298c55c2404">TopComb.BorelDimension.coordinate</a></h3>
+<p>The <code>j</code>-th coordinate character of <code>G ≅ (ℤ/p)^σ</code>.</p><pre class="source" tabindex="0"><code>def coordinate (j : σ) : G →* Cₚ :=
+  (AddMonoidHom.toMultiplicative (Pi.evalAddMonoidHom (fun _ : σ ↦ ZMod p) j)).comp b.toMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-904c723d0f078189">
+<h3><a href="#d-904c723d0f078189">TopComb.BorelDimension.coordinate_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coordinate_apply (j : σ) (g : G) :
+    coordinate b j g = Multiplicative.ofAdd (Multiplicative.toAdd (b g) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-403adc9f49d28194">
+<h3><a href="#d-403adc9f49d28194">TopComb.BorelDimension.character_eq_prod</a></h3>
+<p>Every character is the product of powers of the coordinate characters, with the coefficients of its linear form.</p><pre class="source" tabindex="0"><code>theorem character_eq_prod (χ : G →* Cₚ) :
+    χ = ∏ j, coordinate b j ^
+      (BorelFormula.functional b χ (Pi.basisFun (ZMod p) σ j)).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bed5a2439f16346">
+<h3><a href="#d-0bed5a2439f16346">TopComb.BorelDimension.exists_coordinate_projection</a></h3>
+<p>There is a ring homomorphism <code>H^*(BG; 𝔽_p) → 𝔽_p[X_j | j ∈ σ]</code> that takes the class of a character to its linear form and divides degrees by the degree of the periodicity class.</p><pre class="source" tabindex="0"><code>theorem exists_coordinate_projection :
+    ∃ Φ : CohomologyRing (ZMod p) (TopCat.of (classifyingSpace G)) →ₐ[ZMod p]
+        MvPolynomial σ (ZMod p),
+      (∀ χ : G →* Cₚ, Φ (cohomologyOf (Volovikov.periodicityDegree p)
+        (ElementaryLocalization.linear χ).2) = BorelFormula.form b χ) ∧
+      ∀ (k : ℕ) (a : CohomologyGroup (ZMod p) (TopCat.of (classifyingSpace G)) k)
+        (m : σ →₀ ℕ), (Φ (cohomologyOf k a)).coeff m ≠ 0 →
+          k = Volovikov.periodicityDegree p * m.degree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L299">Source · L299 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bb632f465bee96b">
+<h3><a href="#d-8bb632f465bee96b">TopComb.BorelDimension.polynomialPart</a></h3>
+<p>The polynomial projection of <code>H^*(BG; 𝔽_p)</code> for a finite elementary abelian <code>p</code>-group <code>G</code> with coordinates <code>G ≅ (ℤ/p)^σ</code>, on homogeneous classes.</p><pre class="source" tabindex="0"><code>def polynomialPart : BorelFormula.PolynomialPart b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/BorelDimension/PolynomialPart.lean#L339">Source · L339 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelDimension.lean#L156">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.BorelDimension.PowerModel/">TopComb.Cohomology.BorelDimension.PowerModel</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelDimension.CharacterSums/">TopComb.Cohomology.BorelDimension.CharacterSums</a><a class="ref" href="../../modules/TopComb.Cohomology.BorelFormulaGysin/">TopComb.Cohomology.BorelFormulaGysin</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.BorelDimension.ElementaryFormula/">TopComb.Cohomology.BorelDimension.ElementaryFormula</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

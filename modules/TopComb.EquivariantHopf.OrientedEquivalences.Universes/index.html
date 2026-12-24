@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHopf.OrientedEquivalences.Universes · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHopf.OrientedEquivalences.Universes of TopComb. Cancellation for representations in arbitrary universes. The theorem on oriented homotopy equivalences of representation spheres of a finite group in …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.OrientedEquivalences.Universes/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHopf.OrientedEquivalences.Universes">
+<meta property="og:description" content="Lean module TopComb.EquivariantHopf.OrientedEquivalences.Universes of TopComb. Cancellation for representations in arbitrary universes. The theorem on oriented homotopy equivalences of representation spheres of a finite group in …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.OrientedEquivalences.Universes/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHopf.OrientedEquivalences.Universes">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHopf.OrientedEquivalences.Universes of TopComb. Cancellation for representations in arbitrary universes. The theorem on oriented homotopy equivalences of representation spheres of a finite group in …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Universes</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cancellation for representations in arbitrary universes</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>The theorem on oriented homotopy equivalences of representation spheres of a finite group in <code>TopComb.EquivariantHopf.OrientedEquivalences.Cancellation</code> is proved for groups and representations in the lowest universe, as required by the equivariant Hopf theorem. Here the restriction is removed by an isomorphism of the group with one in the lowest universe and by coordinates <code>V ≅ ℂⁿ</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHopf.OrientedEquivalences.Universes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8173f3dd0ff20247">
+<h3><a href="#d-8173f3dd0ff20247">TopComb.UnitaryRep.fixedTransport</a></h3>
+<p>An isometry which is equivariant along an isomorphism <code>c : G' → G</code> restricts to an isometry of the fixed spaces of <code>c(H)</code> and <code>H</code>.</p><pre class="source" tabindex="0"><code>def fixedTransport (c : G&#39; ≃* G) (a : V ≃ₗᵢ[ℂ] V&#39;) (ha : ∀ g v, a (ρ (c g) v) = ρ&#39; g (a v))
+    (H : Subgroup G&#39;) : fixed ρ (H.map c.toMonoidHom) ≃ₗᵢ[ℂ] fixed ρ&#39; H where
+  toFun v := ⟨a v, fun h hh ↦ by rw [← ha]; exact congrArg a (v.2 _ ⟨h, hh, rfl⟩)⟩
+  invFun v := ⟨a.symm v, by
+    rintro _ ⟨h, hh, rfl⟩
+    refine a.injective ((ha h _).trans ?_)
+    rw [a.apply_symm_apply]
+    exact v.2 h hh⟩
+  map_add&#39; v w := Subtype.ext (map_add a (v : V) w)
+  map_smul&#39; z v := Subtype.ext (map_smul a z (v : V))
+  left_inv v := Subtype.ext (a.symm_apply_apply v)
+  right_inv v := Subtype.ext (a.apply_symm_apply v)
+  norm_map&#39; v := a.norm_map v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba83fb722defd384">
+<h3><a href="#d-ba83fb722defd384">TopComb.UnitaryRep.exists_transport</a></h3>
+<p>Transport of maps. Isomorphisms of the group and of the representations carry a <code>G</code>-map <code>S(V) → S(W)</code> to a <code>G'</code>-map <code>S(V') → S(W')</code> with the corresponding degrees.</p><pre class="source" tabindex="0"><code>theorem exists_transport (c : G&#39; ≃* G) (a : V ≃ₗᵢ[ℂ] V&#39;) (b : W ≃ₗᵢ[ℂ] W&#39;)
+    (ha : ∀ g v, a (ρ (c g) v) = ρ&#39; g (a v)) (hb : ∀ g w, b (σ (c g) w) = σ&#39; g (b w))
+    (f : EquivariantMap G (Sphere ρ) (Sphere σ)) :
+    ∃ f&#39; : EquivariantMap G&#39; (Sphere ρ&#39;) (Sphere σ&#39;),
+      ∀ H, fixedDegree f&#39; H = fixedDegree f (H.map c.toMonoidHom)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrientedEquivalences.lean#L189">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c3cedac2c264278c">
+<h3><a href="#d-c3cedac2c264278c">TopComb.UnitaryRep.coordRep</a></h3>
+<p>The representation in the coordinates given by an isometry, as a representation of an isomorphic group.</p><pre class="source" tabindex="0"><code>def coordRep (ρ : G →* (V ≃ₗᵢ[ℂ] V)) (c : G&#39; ≃* G) (a : V ≃ₗᵢ[ℂ] V&#39;) : G&#39; →* (V&#39; ≃ₗᵢ[ℂ] V&#39;) where
+  toFun g := (a.symm.trans (ρ (c g))).trans a
+  map_one&#39; := LinearIsometryEquiv.ext fun v ↦ by
+    change a (ρ (c 1) (a.symm v)) = v
+    rw [map_one, map_one]
+    exact a.apply_symm_apply v
+  map_mul&#39; g h := LinearIsometryEquiv.ext fun v ↦ by
+    change a (ρ (c (g * h)) (a.symm v)) = a (ρ (c g) (a.symm (a (ρ (c h) (a.symm v)))))
+    rw [map_mul, map_mul, a.symm_apply_apply]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-925a9343a7484941">
+<h3><a href="#d-925a9343a7484941">TopComb.UnitaryRep.coordRep_apply</a></h3>
+<p>The isometry is equivariant for the representation in coordinates.</p><pre class="source" tabindex="0"><code>theorem coordRep_apply (c : G&#39; ≃* G) (a : V ≃ₗᵢ[ℂ] V&#39;) (g : G&#39;) (v : V) :
+    a (ρ (c g) v) = coordRep ρ c a g (a v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrientedEquivalences.lean#L196">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-773af60591776b20">
+<h3><a href="#d-773af60591776b20">TopComb.UnitaryRep.coordRep_symm_apply</a></h3>
+<p>The inverse isometry is equivariant for the representation in coordinates.</p><pre class="source" tabindex="0"><code>theorem coordRep_symm_apply (c : G&#39; ≃* G) (a : V ≃ₗᵢ[ℂ] V&#39;) (g : G) (v : V&#39;) :
+    a.symm (coordRep ρ c a (c.symm g) v) = ρ g (a.symm v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrientedEquivalences.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-acdf4832033bcfff">
+<h3><a href="#d-acdf4832033bcfff">TopComb.UnitaryRep.sumRep_coordRep</a></h3>
+<p>The sum of two isometries is equivariant for the sum of the representations in coordinates.</p><pre class="source" tabindex="0"><code>theorem sumRep_coordRep (c : G&#39; ≃* G) (a : V ≃ₗᵢ[ℂ] V&#39;) (b : W ≃ₗᵢ[ℂ] W&#39;) (g : G&#39;)
+    (v : WithLp 2 (V × W)) : LinearIsometryEquiv.withLpProdCongr 2 a b (sumRep ρ σ (c g) v) =
+      sumRep (coordRep ρ c a) (coordRep σ c b) g (LinearIsometryEquiv.withLpProdCongr 2 a b v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrientedEquivalences.lean#L210">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0e820c982a27685d">
+<h3><a href="#d-0e820c982a27685d">TopComb.UnitaryRep.fixedDegree_joinMap_idMap</a></h3>
+<p>If <code>S(V)</code> and <code>S(W)</code> are oriented homotopy equivalent, so are <code>S(V ⊕ U)</code> and <code>S(W ⊕ U)</code>: take the join with the identity of <code>S(U)</code>.</p><pre class="source" tabindex="0"><code>theorem fixedDegree_joinMap_idMap {g : EquivariantMap G (Sphere ρ) (Sphere σ)}
+    (hg : ∀ H, fixedDegree g H = 1) (H : Subgroup G) :
+    fixedDegree (joinMap g (idMap τ)) H = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L122">Source · L122 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrientedEquivalences.lean#L217">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c882afe2db340d23">
+<h3><a href="#d-c882afe2db340d23">TopComb.UnitaryRep.exists_oriented_of_sum</a></h3>
+<p>Cancellation of a summand. Let <code>V</code>, <code>W</code>, <code>U</code> be unitary representations of a finite group <code>G</code>. If there is a <code>G</code>-map <code>f : S(V ⊕ U) → S(W ⊕ U)</code> with <code>d(f^H) = 1</code> for all subgroups <code>H</code>, then there is a <code>G</code>-map <code>g : S(V) → S(W)</code> with <code>d(g^H) = 1</code> for all <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem exists_oriented_of_sum
+    (f : EquivariantMap G (Sphere (sumRep ρ τ)) (Sphere (sumRep σ τ)))
+    (hf : ∀ H, fixedDegree f H = 1) :
+    ∃ g : EquivariantMap G (Sphere ρ) (Sphere σ), ∀ H, fixedDegree g H = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/OrientedEquivalences/Universes.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrientedEquivalences.lean#L224">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.OrientedEquivalences.Cancellation/">TopComb.EquivariantHopf.OrientedEquivalences.Cancellation</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.DegreeCongruences.DegreeRealization/">TopComb.EquivariantHomotopy.DegreeCongruences.DegreeRealization</a><a class="ref" href="../../modules/TomDieck.ChapterII.Section5Oriented/">TomDieck.ChapterII.Section5Oriented</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

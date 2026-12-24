@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage of TopComb. The degree homomorphism from the stable stem to the Burnside ring of a compact Lie group. Let G be a compact Lie group.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage of TopComb. The degree homomorphism from the stable stem to the Burnside ring of a compact Lie group. Let G be a compact Lie group.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage of TopComb. The degree homomorphism from the stable stem to the Burnside ring of a compact Lie group. Let G be a compact Lie group.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BurnsideImage</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The degree homomorphism from the stable stem to the Burnside ring of a compact Lie group</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a compact Lie group. The Burnside ring <code>A(G)</code> consists of the locally constant functions on the space <code>ψ(G)</code> of conjugacy classes of closed subgroups which satisfy a congruence at each class <code>(H)</code> with finite <code>NH/H</code> and which take the same value at <code>(H)</code> and <code>(K)</code> if <code>K/H</code> is a torus (T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, IV.(5.7)). The degrees of a stable self-map <code>z ∈ ω₀ᴳ</code> of <code>S⁰</code> have these properties. This gives the homomorphism of rings <code>ω₀ᴳ → A(G)</code> with…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.StableStemLie.BurnsideImage</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemLie/BurnsideImage.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5e60675916ed3dff">
+<h3><a href="#d-5e60675916ed3dff">TopComb.stemClassFunction</a></h3>
+<p>The degree homomorphism <code>ω₀ᴳ → C(ψ(G); ℤ)</code>, <code>z ↦ ((H) ↦ d_H(z))</code>, to the ring of locally constant functions on the space of the conjugacy classes of closed subgroups of a compact Lie group (T. tom Dieck, *Transformation Groups*, p. 156).</p><pre class="source" tabindex="0"><code>def stemClassFunction :
+    StableStemOver (continuous G) →+* LocallyConstant (SubgroupClassSpace G) ℤ where
+  toFun z := ⟨classStemDegree z, isLocallyConstant_classStemDegree hG.out z⟩
+  map_one&#39; := LocallyConstant.ext fun c ↦ by
+    induction c using SubgroupClassSpace.ind with | h H =&gt; exact map_one (stemDegreeOver _ _)
+  map_zero&#39; := LocallyConstant.ext fun c ↦ by
+    induction c using SubgroupClassSpace.ind with | h H =&gt; exact map_zero (stemDegreeOver _ _)
+  map_mul&#39; z w := LocallyConstant.ext fun c ↦ by
+    induction c using SubgroupClassSpace.ind with | h H =&gt; exact map_mul (stemDegreeOver _ _) z w
+  map_add&#39; z w := LocallyConstant.ext fun c ↦ by
+    induction c using SubgroupClassSpace.ind with | h H =&gt; exact map_add (stemDegreeOver _ _) z w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemLie/BurnsideImage.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemLie.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-25830cfa0937cc60">
+<h3><a href="#d-25830cfa0937cc60">TopComb.stemClassFunction_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem stemClassFunction_mk (z : StableStemOver (continuous G)) (H : SubgroupSpace G) :
+    stemClassFunction G z (.mk H) = stemDegreeOver (continuous G) H.toSubgroup z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemLie/BurnsideImage.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemLie.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e997ae5bc8db2fe">
+<h3><a href="#d-5e997ae5bc8db2fe">TopComb.stemClassFunction_mem_burnsideSubring</a></h3>
+<p>The degrees satisfy the congruences for the Burnside ring: for <code>z ∈ ω₀ᴳ</code> the function <code>(H) ↦ d_H(z)</code> belongs to <code>A(G)</code>.</p><pre class="source" tabindex="0"><code>theorem stemClassFunction_mem_burnsideSubring (z : StableStemOver (continuous G)) :
+    stemClassFunction G z ∈ burnsideSubring G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemLie/BurnsideImage.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemLie.lean#L44">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-864925f722dd1bb3">
+<h3><a href="#d-864925f722dd1bb3">TopComb.stemToBurnside</a></h3>
+<p>The homomorphism <code>ω₀ᴳ → A(G)</code> which assigns to a stable self-map <code>z</code> of <code>S⁰</code> the element with the marks <code>d_H(z)</code> (T. tom Dieck, *Transformation Groups*, II.(8.4)).</p><pre class="source" tabindex="0"><code>def stemToBurnside : StableStemOver (continuous G) →+* LieBurnsideRing G :=
+  (stemClassFunction G).codRestrict (burnsideSubring G) stemClassFunction_mem_burnsideSubring</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemLie/BurnsideImage.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemLie.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-137b9b5157abdbf7">
+<h3><a href="#d-137b9b5157abdbf7">TopComb.mark_stemToBurnside</a></h3>
+<p>The marks of the image of <code>z ∈ ω₀ᴳ</code> in <code>A(G)</code> are the degrees <code>d_H(z)</code>.</p><pre class="source" tabindex="0"><code>theorem mark_stemToBurnside (H : SubgroupSpace G) (z : StableStemOver (continuous G)) :
+    LieBurnsideRing.mark H (stemToBurnside G z) =
+      stemDegreeOver (continuous G) H.toSubgroup z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemLie/BurnsideImage.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemLie.lean#L60">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRingLie.Congruences/">TopComb.BurnsideRingLie.Congruences</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemLie.DegreeContinuity/">TopComb.EquivariantHomotopy.StableStemLie.DegreeContinuity</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemLie.FiniteIndexDegrees/">TopComb.EquivariantHomotopy.StableStemLie.FiniteIndexDegrees</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemLie.IndexClass/">TopComb.EquivariantHomotopy.StableStemLie.IndexClass</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemLie.Injectivity/">TopComb.EquivariantHomotopy.StableStemLie.Injectivity</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemLie.OperationDegrees/">TopComb.EquivariantHomotopy.StableStemLie.OperationDegrees</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterVII.QuaternionicSpaces · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterVII.QuaternionicSpaces of the formalization of Compact transformation groups. Chapter VII, Sections 3 and 5: spaces of quaternionic type and the reduced power P¹. Bredon, *Introduction to Compact …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterVII.QuaternionicSpaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterVII.QuaternionicSpaces">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterVII.QuaternionicSpaces of the formalization of Compact transformation groups. Chapter VII, Sections 3 and 5: spaces of quaternionic type and the reduced power P¹. Bredon, *Introduction to Compact …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterVII.QuaternionicSpaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterVII.QuaternionicSpaces">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterVII.QuaternionicSpaces of the formalization of Compact transformation groups. Chapter VII, Sections 3 and 5: spaces of quaternionic type and the reduced power P¹. Bredon, *Introduction to Compact …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">QuaternionicSpaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Chapter VII, Sections 3 and 5: spaces of quaternionic type and the reduced power <code>P¹</code></h1>
+
+<p>Bredon, *Introduction to Compact Transformation Groups*, Theorem VII.3.4 (p. 385), Theorem VII.3.5 (p. 386), Theorem VII.3.6 (p. 387), Corollary VII.3.7 (p. 387) and Theorem VII.5.2 (p. 394). Spaces with a group action are paracompact Hausdorff, and "finitistic" is <code>TopComb.Cech.Finitistic X</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterVII.QuaternionicSpaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a194357c0c6d1582">
+<h3><a href="#d-a194357c0c6d1582">CompactTransformationGroups.theorem_VII_3_4</a></h3>
+<p>Theorem VII.3.4 (p. 385). Let <code>p</code> be an odd prime and let <code>G = ℤ_p</code> act on the finitistic space <code>X ∼_p ℚPʰ</code>. Assume either that <code>h ≥ p</code>, or that <code>X = ℚPʰ</code>, or, more generally, that <code>P¹(a) = ± 2 a^{(p+1)/2}</code> for some generator <code>a</code> of <code>Ȟ⁴(X; ℤ_p)</code>. Then <code>F</code> has at most <code>(p + 1) / 2</code> components.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_4 {G : Type} [Group G] {p : ℕ} [Fact p.Prime] {X : Type u}
+    [TopologicalSpace X] [T2Space X] [ParacompactSpace X] [MulAction G X] [ContinuousConstSMul G X]
+    (hp : p ≠ 2) (hG : Nat.card G = p) (hX : Finitistic X) {h : ℕ}
+    (hP : IsCohomologyProjectiveSpace (ZMod p) X h 4)
+    (H : p ≤ h ∨ Nonempty (X ≃ₜ TauCeti.QuaternionicProjectiveSpace h) ∨
+      ∃ a : CohomologyGroup (ZMod p) X 4,
+        IsTruncatedGenerator (ZMod p) h (DirectSum.of (CohomologyGroup (ZMod p) X) 4 a) ∧
+          (Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod p) X) 4 a) =
+              (2 : ZMod p) • DirectSum.of (CohomologyGroup (ZMod p) X) 4 a ^ ((p + 1) / 2) ∨
+            Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod p) X) 4 a) =
+              (-2 : ZMod p) • DirectSum.of (CohomologyGroup (ZMod p) X) 4 a ^ ((p + 1) / 2))) :
+    Finite (ConnectedComponents (fixedPoints G X)) ∧
+      Nat.card (ConnectedComponents (fixedPoints G X)) ≤ (p + 1) / 2</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a194357c0c6d1582/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L16">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-67f5c33644fc912f">
+<h3><a href="#d-67f5c33644fc912f">CompactTransformationGroups.theorem_VII_3_5</a></h3>
+<p>Theorem VII.3.5 (p. 386). Let <code>G = ℤ₃</code> act on the finitistic space <code>X ∼₃ ℚPʰ</code>. Then there is at most one component <code>F₀</code> of <code>F</code> with <code>F₀ ∼₃ ℚPᵏ</code>, <code>k ≥ 1</code>; all other components have <code>ℂP</code>-type <code>C ∼₃ ℂPᵏ</code> (or are acyclic, <code>k = 0</code>).</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_5 (hG : Nat.card G = 3) (hX : Finitistic X) {h : ℕ}
+    (hP : IsCohomologyProjectiveSpace (ZMod 3) X h 4) :
+    (∀ (C C&#39; : ConnectedComponents (fixedPoints G X)) (k k&#39; : ℕ), 1 ≤ k → 1 ≤ k&#39; →
+      IsCohomologyProjectiveSpace (ZMod 3) (componentSet C) k 4 →
+      IsCohomologyProjectiveSpace (ZMod 3) (componentSet C&#39;) k&#39; 4 → C = C&#39;) ∧
+    ∀ C : ConnectedComponents (fixedPoints G X), ∃ k,
+      (1 ≤ k ∧ IsCohomologyProjectiveSpace (ZMod 3) (componentSet C) k 4) ∨
+        IsCohomologyProjectiveSpace (ZMod 3) (componentSet C) k 2</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-67f5c33644fc912f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L24">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-429a17391ff86767">
+<h3><a href="#d-429a17391ff86767">CompactTransformationGroups.theorem_VII_3_6</a></h3>
+<p>Theorem VII.3.6 (p. 387). Let <code>ℤ₃</code> act on the finitistic space <code>X ∼₃ ℚPʰ</code> with <code>h ≥ 3</code>, or with <code>h = 2</code> and <code>P¹(a) = ± 2 a²</code> for a generator <code>a</code> of <code>Ȟ⁴(X; ℤ₃)</code>. Suppose that <code>F₀</code> is a component of <code>F</code> with <code>F₀ ∼₃ ℂPᵏ</code>, <code>k ≥ 2</code>. Then <code>Ȟ⁴(X; ℤ₃) → Ȟ⁴(F₀; ℤ₃)</code> is an isomorphism.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_6 (hG : Nat.card G = 3) (hX : Finitistic X) {h : ℕ}
+    (hP : IsCohomologyProjectiveSpace (ZMod 3) X h 4)
+    (H : 3 ≤ h ∨ h = 2 ∧ ∃ a : CohomologyGroup (ZMod 3) X 4,
+      IsTruncatedGenerator (ZMod 3) h (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) ∧
+        (Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+            (2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2 ∨
+          Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+            (-2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2))
+    (F₀ : ConnectedComponents (fixedPoints G X)) {k : ℕ} (hk : 2 ≤ k)
+    (hF : IsCohomologyProjectiveSpace (ZMod 3) (componentSet F₀) k 2) :
+    Function.Bijective (groupMap (R := ZMod 3)
+      (continuous_subtype_val.comp continuous_subtype_val : Continuous
+        ((Subtype.val : fixedPoints G X → X) ∘
+          (Subtype.val : componentSet F₀ → fixedPoints G X))) 4)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-429a17391ff86767/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-514cd22ac808d491">
+<h3><a href="#d-514cd22ac808d491">CompactTransformationGroups.theorem_VII_3_6_projective_plane</a></h3>
+<p>Theorem VII.3.6, the example <code>X = ℚP²</code> (p. 387): <code>P¹(a) = ± 2 a²</code> for every generator <code>a</code> of <code>Ȟ⁴(ℚP²; ℤ₃)</code>. The type <code>X ∼₃ ℚP²</code> is a hypothesis, as in the theorem.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_3_6_projective_plane {X : Type u} [TopologicalSpace X]
+    (e : X ≃ₜ TauCeti.QuaternionicProjectiveSpace 2) {a : CohomologyGroup (ZMod 3) X 4}
+    (ha : IsTruncatedGenerator (ZMod 3) 2 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a)) :
+    Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+        (2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2 ∨
+      Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+        (-2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-514cd22ac808d491/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L40">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e7fa34d4778aa1f">
+<h3><a href="#d-5e7fa34d4778aa1f">CompactTransformationGroups.corollary_VII_3_7</a></h3>
+<p>Corollary VII.3.7 (p. 387). Suppose that <code>G</code> is a finite group with order a power of <code>3</code> and that <code>G</code> acts on the finitistic space <code>X ∼₃ ℚPʰ</code>. Then there is at most one component of <code>F = X^G</code> of <code>ℚP</code>-type. Moreover, if <code>h ≥ 3</code>, or <code>h = 2</code> and <code>P¹(a) = ± 2 a²</code> for a generator <code>a</code> of <code>Ȟ⁴(X; ℤ₃)</code>, and <code>F₀</code> is any component of <code>F</code> with <code>F₀ ∼₃ ℂPᵏ</code>, <code>k ≥ 2</code>, then the restriction <code>Ȟ⁴(X; ℤ₃) → Ȟ⁴(F₀; ℤ₃)</code> is an isomorphism. The first statement holds without the condition on <code>h</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_VII_3_7 {r : ℕ} (hG : Nat.card G = 3 ^ r) (hX : Finitistic X) {h : ℕ}
+    (hP : IsCohomologyProjectiveSpace (ZMod 3) X h 4) :
+    (∀ (C C&#39; : ConnectedComponents (fixedPoints G X)) (k k&#39; : ℕ), 1 ≤ k → 1 ≤ k&#39; →
+      IsCohomologyProjectiveSpace (ZMod 3) (componentSet C) k 4 →
+      IsCohomologyProjectiveSpace (ZMod 3) (componentSet C&#39;) k&#39; 4 → C = C&#39;) ∧
+    ((3 ≤ h ∨ h = 2 ∧ ∃ a : CohomologyGroup (ZMod 3) X 4,
+      IsTruncatedGenerator (ZMod 3) h (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) ∧
+        (Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+            (2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2 ∨
+          Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+            (-2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2)) →
+      ∀ (F₀ : ConnectedComponents (fixedPoints G X)) (k : ℕ), 2 ≤ k →
+        IsCohomologyProjectiveSpace (ZMod 3) (componentSet F₀) k 2 →
+          Function.Bijective (groupMap (R := ZMod 3)
+            (continuous_subtype_val.comp continuous_subtype_val : Continuous
+              ((Subtype.val : fixedPoints G X → X) ∘
+                (Subtype.val : componentSet F₀ → fixedPoints G X))) 4))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-5e7fa34d4778aa1f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L48">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f817556e7da0582a">
+<h3><a href="#d-f817556e7da0582a">CompactTransformationGroups.theorem_VII_5_2_quaternionic_type</a></h3>
+<p>Theorem VII.5.2, the components of <code>ℚP</code>-type (p. 394). Suppose that <code>X ∼_ℤ ℚPʰ</code> and that <code>S¹</code> acts on <code>X</code> with finitely many orbit types and with <code>X</code> and <code>X/S¹</code> finitistic. Then at most one component <code>F₀</code> of <code>F</code> has <code>F₀ ∼_ℤ ℚPᵏ</code>, <code>k ≥ 1</code>, the remainder being of <code>ℂP</code>-type (or acyclic). If <code>F₀ ∼_ℤ ℚPᵏ</code>, <code>k ≥ 1</code>, then <code>Ȟ⁴(X; ℤ) → Ȟ⁴(F₀; ℤ)</code> is an isomorphism. The book has the hypothesis <code>h ≥ 2</code>, which these statements do not need.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_5_2_quaternionic_type {X : Type u} [TopologicalSpace X] [T2Space X]
+    [ParacompactSpace X] [MulAction Circle X] [ContinuousSMul Circle X] {h : ℕ}
+    (hP : IsCohomologyProjectiveSpace ℤ X h 4)
+    (hfin : (Set.range fun x : X =&gt; stabilizer Circle x).Finite) (hX : Finitistic X)
+    (hB : Finitistic (orbitRel.Quotient Circle X)) :
+    (∀ (C C&#39; : ConnectedComponents (fixedPoints Circle X)) (k k&#39; : ℕ), 1 ≤ k → 1 ≤ k&#39; →
+      IsCohomologyProjectiveSpace ℤ (componentSet C) k 4 →
+      IsCohomologyProjectiveSpace ℤ (componentSet C&#39;) k&#39; 4 → C = C&#39;) ∧
+    (∀ C : ConnectedComponents (fixedPoints Circle X), ∃ k,
+      (1 ≤ k ∧ IsCohomologyProjectiveSpace ℤ (componentSet C) k 4) ∨
+        IsCohomologyProjectiveSpace ℤ (componentSet C) k 2) ∧
+    ∀ (F₀ : ConnectedComponents (fixedPoints Circle X)) (k : ℕ), 1 ≤ k →
+      IsCohomologyProjectiveSpace ℤ (componentSet F₀) k 4 →
+        Function.Bijective (groupMap (R := ℤ)
+          (continuous_subtype_val.comp continuous_subtype_val : Continuous
+            ((Subtype.val : fixedPoints Circle X → X) ∘
+              (Subtype.val : componentSet F₀ → fixedPoints Circle X))) 4)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-f817556e7da0582a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b0cc22cf16fe971">
+<h3><a href="#d-3b0cc22cf16fe971">CompactTransformationGroups.theorem_VII_5_2_cokernel</a></h3>
+<p>Theorem VII.5.2, the components of <code>ℂP</code>-type (p. 394). Suppose that <code>X ∼_ℤ ℚPʰ</code> and that <code>S¹</code> acts on <code>X</code> with finitely many orbit types and with <code>X</code> finitistic. Let <code>h ≥ 3</code>, or <code>h = 2</code> and <code>P¹(a) = ± 2 a²</code> for a generator <code>a</code> of <code>Ȟ⁴(X; ℤ₃)</code>. If <code>F₁</code> is a component of <code>F</code> with <code>F₁ ∼_ℤ ℂPᵏ</code>, <code>k ≥ 2</code>, then the cokernel of the restriction <code>Ȟ⁴(X; ℤ) → Ȟ⁴(F₁; ℤ)</code> is finite of order prime to <code>6</code>. The book has the hypothesis <code>h ≥ 2</code>; the hypothesis for <code>h = 2</code> is that of Corollary VII.3.7. The book also assumes that <code>X/S¹</code> is finitistic, which this statement does not need.</p><pre class="source" tabindex="0"><code>theorem theorem_VII_5_2_cokernel {X : Type u} [TopologicalSpace X] [T2Space X]
+    [ParacompactSpace X] [MulAction Circle X] [ContinuousSMul Circle X] {h : ℕ}
+    (hP : IsCohomologyProjectiveSpace ℤ X h 4)
+    (hfin : (Set.range fun x : X =&gt; stabilizer Circle x).Finite) (hX : Finitistic X)
+    (H : 3 ≤ h ∨ h = 2 ∧ ∃ a : CohomologyGroup (ZMod 3) X 4,
+      IsTruncatedGenerator (ZMod 3) h (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) ∧
+        (Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+            (2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2 ∨
+          Cech.ringPower 1 (DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a) =
+            (-2 : ZMod 3) • DirectSum.of (CohomologyGroup (ZMod 3) X) 4 a ^ 2))
+    (F₁ : ConnectedComponents (fixedPoints Circle X)) {k : ℕ} (hk : 2 ≤ k)
+    (hF : IsCohomologyProjectiveSpace ℤ (componentSet F₁) k 2) :
+    Finite (CohomologyGroup ℤ (componentSet F₁) 4 ⧸ LinearMap.range (groupMap (R := ℤ)
+      (continuous_subtype_val.comp continuous_subtype_val : Continuous
+        ((Subtype.val : fixedPoints Circle X → X) ∘
+          (Subtype.val : componentSet F₁ → fixedPoints Circle X))) 4)) ∧
+      (Nat.card (CohomologyGroup ℤ (componentSet F₁) 4 ⧸ LinearMap.range (groupMap (R := ℤ)
+        (continuous_subtype_val.comp continuous_subtype_val : Continuous
+          ((Subtype.val : fixedPoints Circle X → X) ∘
+            (Subtype.val : componentSet F₁ → fixedPoints Circle X))) 4))).Coprime 6</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-3b0cc22cf16fe971/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVIIQuaternionicSpaces.lean#L64">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CechBorel.QuaternionicCircle/">TopComb.CechBorel.QuaternionicCircle</a><a class="ref" href="../../modules/TopComb.CechBorel.QuaternionicCokernel/">TopComb.CechBorel.QuaternionicCokernel</a><a class="ref" href="../../modules/TopComb.CechBorel.QuaternionicLinear/">TopComb.CechBorel.QuaternionicLinear</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Simplicial.CategoricalProduct · TopComb</title>
+<meta name="description" content="Lean module TopComb.Simplicial.CategoricalProduct of TopComb. The category of abstract simplicial complexes and its products. * TopComb.SimplicialComplexCat: the category of abstract simplicial complexes and simplicial maps.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Simplicial.CategoricalProduct/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Simplicial.CategoricalProduct">
+<meta property="og:description" content="Lean module TopComb.Simplicial.CategoricalProduct of TopComb. The category of abstract simplicial complexes and its products. * TopComb.SimplicialComplexCat: the category of abstract simplicial complexes and simplicial maps.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Simplicial.CategoricalProduct/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Simplicial.CategoricalProduct">
+<meta name="twitter:description" content="Lean module TopComb.Simplicial.CategoricalProduct of TopComb. The category of abstract simplicial complexes and its products. * TopComb.SimplicialComplexCat: the category of abstract simplicial complexes and simplicial maps.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CategoricalProduct</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The category of abstract simplicial complexes and its products</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.SimplicialComplexCat</code>: the category of abstract simplicial complexes and simplicial maps. The vertices of a complex are the elements of its vertex type (Mathlib's <code>AbstractSimplicialComplex</code>). * <code>SimplicialComplexCat.nonempty_iso_iff</code>: two complexes are isomorphic in the category if and only if there is a bijection of the vertices that preserves and reflects faces. * <code>categoricalProduct K L</code>: the complex on <code>V × W</code> whose faces are the finite sets with both projections faces; it is…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Simplicial.CategoricalProduct</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b310b337e050dd25">
+<h3><a href="#d-b310b337e050dd25">TopComb.categoricalProduct</a></h3>
+<p>The categorical product of two abstract simplicial complexes: the vertices are the pairs of vertices, and a finite set of pairs is a face if both projections are faces.</p><pre class="source" tabindex="0"><code>def categoricalProduct [DecidableEq V] [DecidableEq W] (K : AbstractSimplicialComplex V)
+    (L : AbstractSimplicialComplex W) : AbstractSimplicialComplex (V × W) where
+  toPreAbstractSimplicialComplex :=
+    K.toPreAbstractSimplicialComplex.categoricalProd L.toPreAbstractSimplicialComplex
+  singleton_mem p := by
+    change Finset.image Prod.fst {p} ∈ K.faces ∧ Finset.image Prod.snd {p} ∈ L.faces
+    rw [Finset.image_singleton, Finset.image_singleton]
+    exact ⟨K.singleton_mem _, L.singleton_mem _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ae4c17e4c998a85">
+<h3><a href="#d-6ae4c17e4c998a85">TopComb.mem_categoricalProduct</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_categoricalProduct [DecidableEq V] [DecidableEq W]
+    {K : AbstractSimplicialComplex V} {L : AbstractSimplicialComplex W} {σ : Finset (V × W)} :
+    σ ∈ categoricalProduct K L ↔ σ.image Prod.fst ∈ K ∧ σ.image Prod.snd ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94c3dab6c65dac14">
+<h3><a href="#d-94c3dab6c65dac14">TopComb.categoricalProduct_top</a></h3>
+<p>The categorical product of two full simplices is a full simplex.</p><pre class="source" tabindex="0"><code>theorem categoricalProduct_top [DecidableEq V] [DecidableEq W] :
+    categoricalProduct (⊤ : AbstractSimplicialComplex V) (⊤ : AbstractSimplicialComplex W) = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1225">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-82220eac87a16c01">
+<h3><a href="#d-82220eac87a16c01">TopComb.existsUnique_simplicialMap_prod</a></h3>
+<p>The universal property of the categorical product: for simplicial maps <code>q₁ : M → K</code> and <code>q₂ : M → L</code> there is exactly one simplicial map <code>q</code> to the product with <code>p₁ ∘ q = q₁</code> and <code>p₂ ∘ q = q₂</code>.</p><pre class="source" tabindex="0"><code>theorem existsUnique_simplicialMap_prod [DecidableEq V] [DecidableEq W]
+    {K : PreAbstractSimplicialComplex V} {L : PreAbstractSimplicialComplex W}
+    {M : PreAbstractSimplicialComplex X} (q₁ : SimplicialMap M K) (q₂ : SimplicialMap M L) :
+    ∃! q : SimplicialMap M (K.categoricalProd L),
+      (SimplicialMap.fst K L).comp q = q₁ ∧ (SimplicialMap.snd K L).comp q = q₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1233">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8865839c744c0add">
+<h3><a href="#d-8865839c744c0add">TopComb.SimplicialComplexCat</a></h3>
+<p>The category of abstract simplicial complexes, with simplicial maps as morphisms.</p><pre class="source" tabindex="0"><code>structure SimplicialComplexCat : Type (u + 1) where
+   
+  of ::
+   
+  carrier : Type u
+   
+  complex : AbstractSimplicialComplex carrier</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2a4aad75991c43d">
+<h3><a href="#d-d2a4aad75991c43d">TopComb.SimplicialComplexCat.Map</a></h3>
+<p>The simplicial maps between two complexes. The definition of a simplicial map uses decidable equality of the vertices of the target, which is taken from classical logic here; <code>ofMap</code> and <code>image_mem</code> serve for every choice.</p><pre class="source" tabindex="0"><code>abbrev Map (X Y : SimplicialComplexCat.{u}) : Type u :=
+  @SimplicialMap X.carrier Y.carrier (Classical.decEq _) X.complex.toPreAbstractSimplicialComplex
+    Y.complex.toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d2a4fc2e8f4aadd">
+<h3><a href="#d-4d2a4fc2e8f4aadd">TopComb.SimplicialComplexCat.Map.toFun</a></h3>
+<p>The map of vertices underlying a simplicial map.</p><pre class="source" tabindex="0"><code>def Map.toFun {X Y : SimplicialComplexCat.{u}} (f : Map X Y) : X.carrier → Y.carrier :=
+  @SimplicialMap.toFun _ _ (Classical.decEq _) _ _ f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-114fe9c81792f255">
+<h3><a href="#d-114fe9c81792f255">TopComb.SimplicialComplexCat.Map.image_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem Map.image_mem {X Y : SimplicialComplexCat.{u}} [inst : DecidableEq Y.carrier] (f : Map X Y)
+    {σ : Finset X.carrier} (h : σ ∈ X.complex) : σ.image f.toFun ∈ Y.complex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1241">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fac8247d5704d013">
+<h3><a href="#d-fac8247d5704d013">TopComb.SimplicialComplexCat.Map.mk</a></h3>
+<p>A map of the vertices that sends faces to faces is a simplicial map.</p><pre class="source" tabindex="0"><code>def Map.mk {X Y : SimplicialComplexCat.{u}} [inst : DecidableEq Y.carrier]
+    (f : X.carrier → Y.carrier) (hf : ∀ σ ∈ X.complex, σ.image f ∈ Y.complex) : Map X Y :=
+  @SimplicialMap.mk _ _ (Classical.decEq _) _ _ f fun σ hσ =&gt; by
+    obtain rfl : inst = Classical.decEq _ := Subsingleton.elim _ _
+    exact hf σ hσ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8047420bcad01e54">
+<h3><a href="#d-8047420bcad01e54">TopComb.SimplicialComplexCat.vertexMap</a></h3>
+<p>The map of vertices underlying a morphism.</p><pre class="source" tabindex="0"><code>def vertexMap (f : X ⟶ Y) : X.carrier → Y.carrier := Map.toFun f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43c1f08d1823d2ed">
+<h3><a href="#d-43c1f08d1823d2ed">TopComb.SimplicialComplexCat.image_mem</a></h3>
+<p>Morphisms send faces to faces.</p><pre class="source" tabindex="0"><code>theorem image_mem [DecidableEq Y.carrier] (f : X ⟶ Y) {σ : Finset X.carrier} (h : σ ∈ X.complex) :
+    σ.image (vertexMap f) ∈ Y.complex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1249">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ff19832913e20d1">
+<h3><a href="#d-3ff19832913e20d1">TopComb.SimplicialComplexCat.ofMap</a></h3>
+<p>A map of the vertices that sends faces to faces, as a morphism.</p><pre class="source" tabindex="0"><code>def ofMap [DecidableEq Y.carrier] (f : X.carrier → Y.carrier)
+    (hf : ∀ σ ∈ X.complex, σ.image f ∈ Y.complex) : X ⟶ Y := Map.mk f hf</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40bbebdadf4b8c7e">
+<h3><a href="#d-40bbebdadf4b8c7e">TopComb.SimplicialComplexCat.vertexMap_ofMap</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vertexMap_ofMap [DecidableEq Y.carrier] (f : X.carrier → Y.carrier)
+    (hf : ∀ σ ∈ X.complex, σ.image f ∈ Y.complex) : vertexMap (ofMap f hf : X ⟶ Y) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1257">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0f35910b67b6b640">
+<h3><a href="#d-0f35910b67b6b640">TopComb.SimplicialComplexCat.vertexMap_id</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vertexMap_id : vertexMap (𝟙 X) = id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1265">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a15e9fb46fbcf4a">
+<h3><a href="#d-4a15e9fb46fbcf4a">TopComb.SimplicialComplexCat.vertexMap_comp</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vertexMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) :
+    vertexMap (f ≫ g) = vertexMap g ∘ vertexMap f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1273">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3065a8f2dddb9cbe">
+<h3><a href="#d-3065a8f2dddb9cbe">TopComb.SimplicialComplexCat.hom_ext</a></h3>
+<p>Two morphisms that agree on the vertices are equal.</p><pre class="source" tabindex="0"><code>@[ext] theorem hom_ext {f g : X ⟶ Y} (h : ∀ v, vertexMap f v = vertexMap g v) : f = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1281">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e79b5b65d7c8669e">
+<h3><a href="#d-e79b5b65d7c8669e">TopComb.SimplicialComplexCat.isoOfEquiv</a></h3>
+<p>A bijection of the vertices that preserves and reflects faces is an isomorphism.</p><pre class="source" tabindex="0"><code>noncomputable def isoOfEquiv (e : X.carrier ≃ Y.carrier)
+    (he : ∀ σ : Finset X.carrier, σ.map e.toEmbedding ∈ Y.complex ↔ σ ∈ X.complex) : X ≅ Y := by
+  classical
+  exact
+  { hom := ofMap e fun σ hσ =&gt; by
+      have h := (he σ).2 hσ
+      rwa [Finset.map_eq_image] at h
+    inv := ofMap e.symm fun σ hσ =&gt; by
+      refine (he _).1 ?_
+      rw [Finset.map_eq_image, Finset.image_image]
+      simpa using hσ
+    hom_inv_id := hom_ext fun v =&gt; e.symm_apply_apply v
+    inv_hom_id := hom_ext fun v =&gt; e.apply_symm_apply v }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b69ce0b6914543e">
+<h3><a href="#d-6b69ce0b6914543e">TopComb.SimplicialComplexCat.nonempty_iso_iff</a></h3>
+<p>Isomorphisms. Two complexes are isomorphic in the category if and only if there is a bijection between their vertices under which the faces correspond.</p><pre class="source" tabindex="0"><code>theorem nonempty_iso_iff : Nonempty (X ≅ Y) ↔ ∃ e : X.carrier ≃ Y.carrier,
+    ∀ σ : Finset X.carrier, σ.map e.toEmbedding ∈ Y.complex ↔ σ ∈ X.complex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1289">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c9c8efabbc8b0428">
+<h3><a href="#d-c9c8efabbc8b0428">TopComb.SimplicialComplexCat.pointObj</a></h3>
+<p>The complex with one vertex.</p><pre class="source" tabindex="0"><code>def pointObj : SimplicialComplexCat.{u} := of PUnit ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b049803f35639976">
+<h3><a href="#d-b049803f35639976">TopComb.SimplicialComplexCat.isTerminalPoint</a></h3>
+<p>The complex with one vertex is a terminal object.</p><pre class="source" tabindex="0"><code>noncomputable def isTerminalPoint : IsTerminal pointObj.{u} :=
+  IsTerminal.ofUniqueHom (fun X =&gt; ofMap (Y := pointObj) (fun _ =&gt; PUnit.unit) fun σ hσ =&gt; by
+      change Finset.Nonempty _
+      exact Finset.image_nonempty.2 (X.complex.isRelLowerSet_faces hσ).1)
+    fun _ _ =&gt; hom_ext fun _ =&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1297">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78895eebcf574b79">
+<h3><a href="#d-78895eebcf574b79">TopComb.SimplicialComplexCat.emptyObj</a></h3>
+<p>The complex without vertices.</p><pre class="source" tabindex="0"><code>def emptyObj : SimplicialComplexCat.{u} := of PEmpty ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25bd7fced354bb66">
+<h3><a href="#d-25bd7fced354bb66">TopComb.SimplicialComplexCat.isInitialEmpty</a></h3>
+<p>The complex without vertices is an initial object.</p><pre class="source" tabindex="0"><code>noncomputable def isInitialEmpty : IsInitial emptyObj.{u} := by
+  classical
+  exact IsInitial.ofUniqueHom (fun X =&gt; ofMap (fun v =&gt; v.elim) fun σ hσ =&gt; by
+      obtain ⟨v, _⟩ := (emptyObj.complex.isRelLowerSet_faces hσ).1
+      exact v.elim)
+    fun _ _ =&gt; hom_ext fun v =&gt; v.elim</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1305">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b584c3ce91e7555">
+<h3><a href="#d-4b584c3ce91e7555">TopComb.SimplicialComplexCat.prodFan</a></h3>
+<p>The categorical product of two complexes, with its projections.</p><pre class="source" tabindex="0"><code>noncomputable def prodFan (X Y : SimplicialComplexCat.{u}) : BinaryFan X Y :=
+  BinaryFan.mk (P := of (X.carrier × Y.carrier) (categoricalProduct X.complex Y.complex))
+    (ofMap Prod.fst fun _ h =&gt; h.1) (ofMap Prod.snd fun _ h =&gt; h.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-631ff9b1369f840b">
+<h3><a href="#d-631ff9b1369f840b">TopComb.SimplicialComplexCat.isLimitProd</a></h3>
+<p>The categorical product of two simplicial complexes is their product in the category of abstract simplicial complexes.</p><pre class="source" tabindex="0"><code>noncomputable def isLimitProd (X Y : SimplicialComplexCat.{u}) : IsLimit (prodFan X Y) := by
+  classical
+  refine BinaryFan.isLimitMk (fun s =&gt; ofMap (fun v =&gt; (vertexMap s.fst v, vertexMap s.snd v))
+    fun σ hσ =&gt; ?_) (fun _ =&gt; rfl) (fun _ =&gt; rfl) fun s m h₁ h₂ =&gt; hom_ext fun v =&gt; ?_
+  · refine mem_categoricalProduct.2 ?_
+    rw [Finset.image_image, Finset.image_image]
+    exact ⟨image_mem s.fst hσ, image_mem s.snd hσ⟩
+  · exact Prod.ext (congrFun (congrArg vertexMap h₁) v) (congrFun (congrArg vertexMap h₂) v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalProduct.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomCells.lean#L1313">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts</span><span class="ref muted">Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison</span><span class="ref muted">Mathlib.CategoryTheory.Limits.Shapes.IsTerminal</span><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Contiguity/">PaperLib.AlgebraicTopology.SimplicialComplex.Contiguity</a></details>
+<details><summary>Directly imported by (5)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Nerve.CategoricalProduct/">TopComb.Nerve.CategoricalProduct</a><a class="ref" href="../../modules/TopComb.Simplicial.CategoricalCoproduct/">TopComb.Simplicial.CategoricalCoproduct</a><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter4.Section1/">CombinatorialAlgebraicTopology.Chapter4.Section1</a><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter4.Section2/">CombinatorialAlgebraicTopology.Chapter4.Section2</a><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter4.Section3/">CombinatorialAlgebraicTopology.Chapter4.Section3</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SerreGeneralGroups.SimplexCochains · TopComb</title>
+<meta name="description" content="Lean module TopComb.SerreGeneralGroups.SimplexCochains of TopComb. Cochains of simplicial sets as functions on simplices. Let k be a commutative ring.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SerreGeneralGroups.SimplexCochains/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SerreGeneralGroups.SimplexCochains">
+<meta property="og:description" content="Lean module TopComb.SerreGeneralGroups.SimplexCochains of TopComb. Cochains of simplicial sets as functions on simplices. Let k be a commutative ring.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SerreGeneralGroups.SimplexCochains/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SerreGeneralGroups.SimplexCochains">
+<meta name="twitter:description" content="Lean module TopComb.SerreGeneralGroups.SimplexCochains of TopComb. Cochains of simplicial sets as functions on simplices. Let k be a commutative ring.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SimplexCochains</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cochains of simplicial sets as functions on simplices</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>k</code> be a commutative ring. The cochains of degree <code>n</code> of a simplicial set <code>K</code> with values in <code>k</code> are functions on the <code>n</code>-simplices of <code>K</code>, with the coboundary <code>TopComb.simplexCobd</code>, the alternating sum of the values on the faces. The cochains of a pair <code>P</code> of simplicial sets are the functions that vanish on the simplices of the subcomplex (<code>TopComb.relValues</code>, <code>TopComb.exists_relValues_eq</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SerreGeneralGroups.SimplexCochains</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3bbb58e0cbe04e90">
+<h3><a href="#d-3bbb58e0cbe04e90">TopComb.simplexCobd</a></h3>
+<p>The coboundary of a function on the <code>n</code>-simplices: the alternating sum over the faces.</p><pre class="source" tabindex="0"><code>def simplexCobd (K : SSet.{0}) (n : ℕ) : (K _⦋n⦌ → k) →ₗ[k] (K _⦋n + 1⦌ → k) where
+  toFun φ σ := ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • φ (K.δ i σ)
+  map_add&#39; φ ψ := by
+    funext σ
+    simp only [Pi.add_apply, smul_add, Finset.sum_add_distrib]
+  map_smul&#39; a φ := by
+    funext σ
+    simp only [Pi.smul_apply, RingHom.id_apply, Finset.smul_sum]
+    exact Finset.sum_congr rfl fun i _ ↦ smul_comm _ _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-525e37cc37524a7b">
+<h3><a href="#d-525e37cc37524a7b">TopComb.simplexCobd_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexCobd_apply (φ : K _⦋n⦌ → k) (σ : K _⦋n + 1⦌) :
+    simplexCobd K n φ σ = ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • φ (K.δ i σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2191">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0b0644a47e4c4af">
+<h3><a href="#d-e0b0644a47e4c4af">TopComb.simplexCobd_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexCobd_comp (f : K ⟶ L) (φ : L _⦋n⦌ → k) :
+    simplexCobd K n (φ ∘ f.app (op ⦋n⦌)) = simplexCobd L n φ ∘ f.app (op ⦋n + 1⦌)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2199">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c168b15128ca18e2">
+<h3><a href="#d-c168b15128ca18e2">TopComb.chainEval</a></h3>
+<p>The value of a function on simplices on a chain with coefficients in <code>k</code>.</p><pre class="source" tabindex="0"><code>def chainEval (φ : K _⦋n⦌ → k) (c : kk ⟶ (K.chainComplex kk).X n) : k :=
+  (c ≫ (cochainValuesEquiv k kk K n).symm φ) (1 : k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-064c8f968b83681d">
+<h3><a href="#d-064c8f968b83681d">TopComb.chainEval_ι</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_ι (φ : K _⦋n⦌ → k) (σ : K _⦋n⦌) :
+    chainEval φ (K.ιChainComplex σ) = φ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cdd09305813affd7">
+<h3><a href="#d-cdd09305813affd7">TopComb.chainEval_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_add (φ : K _⦋n⦌ → k) (c c&#39; : kk ⟶ (K.chainComplex kk).X n) :
+    chainEval φ (c + c&#39;) = chainEval φ c + chainEval φ c&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bb27ea78f8cad96b">
+<h3><a href="#d-bb27ea78f8cad96b">TopComb.chainEval_zsmul</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_zsmul (φ : K _⦋n⦌ → k) (a : ℤ) (c : kk ⟶ (K.chainComplex kk).X n) :
+    chainEval φ (a • c) = a • chainEval φ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c85b8ee46e00fc70">
+<h3><a href="#d-c85b8ee46e00fc70">TopComb.chainEval_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_sum {ι : Type*} (s : Finset ι) (φ : K _⦋n⦌ → k)
+    (c : ι → (kk ⟶ (K.chainComplex kk).X n)) :
+    chainEval φ (∑ i ∈ s, c i) = ∑ i ∈ s, chainEval φ (c i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2239">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1eb9fcf4aea7a0b5">
+<h3><a href="#d-1eb9fcf4aea7a0b5">TopComb.chainEval_fun_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_fun_add (φ ψ : K _⦋n⦌ → k) (c : kk ⟶ (K.chainComplex kk).X n) :
+    chainEval (φ + ψ) c = chainEval φ c + chainEval ψ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2247">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ed878824f19c12c9">
+<h3><a href="#d-ed878824f19c12c9">TopComb.chainEval_fun_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_fun_smul (a : k) (φ : K _⦋n⦌ → k) (c : kk ⟶ (K.chainComplex kk).X n) :
+    chainEval (a • φ) c = a • chainEval φ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2255">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a350239f56adb643">
+<h3><a href="#d-a350239f56adb643">TopComb.chainEval_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_comp {m : ℕ} (φ : K _⦋n⦌ → k) (ψ : L _⦋m⦌ → k)
+    (g : (L.chainComplex kk).X m ⟶ (K.chainComplex kk).X n)
+    (h : ∀ σ, chainEval φ (L.ιChainComplex σ ≫ g) = ψ σ) (c : kk ⟶ (L.chainComplex kk).X m) :
+    chainEval φ (c ≫ g) = chainEval ψ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2263">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0aca744bb9b1b273">
+<h3><a href="#d-0aca744bb9b1b273">TopComb.chainEval_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_map (f : L ⟶ K) (φ : K _⦋n⦌ → k) (c : kk ⟶ (L.chainComplex kk).X n) :
+    chainEval φ (c ≫ (chainComplexMap f kk).f n) = chainEval (φ ∘ f.app (op ⦋n⦌)) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2271">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-746245d7c97b0d91">
+<h3><a href="#d-746245d7c97b0d91">TopComb.chainEval_d</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_d (φ : K _⦋n⦌ → k) (c : kk ⟶ (K.chainComplex kk).X (n + 1)) :
+    chainEval φ (c ≫ (K.chainComplex kk).d (n + 1) n) = chainEval (simplexCobd K n φ) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2279">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1963c2a6b7afce64">
+<h3><a href="#d-1963c2a6b7afce64">TopComb.chainEval_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainEval_eq_zero {φ : K _⦋n⦌ → k} (h : ∀ σ, φ σ = 0) (c : kk ⟶ (K.chainComplex kk).X n) :
+    chainEval φ c = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2287">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c4940563258d3fea">
+<h3><a href="#d-c4940563258d3fea">TopComb.simplexCobd_simplexCobd</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplexCobd_simplexCobd (φ : K _⦋n⦌ → k) :
+    simplexCobd K (n + 1) (simplexCobd K n φ) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2295">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-86fcaf378f0b54c8">
+<h3><a href="#d-86fcaf378f0b54c8">TopComb.VanishesOn</a></h3>
+<p>The function <code>φ</code> vanishes on the simplices of a subcomplex.</p><pre class="source" tabindex="0"><code>def VanishesOn (S : K.Subcomplex) (φ : K _⦋n⦌ → k) : Prop :=
+  ∀ σ ∈ S.obj (op ⦋n⦌), φ σ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2303">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a319842a844732c1">
+<h3><a href="#d-a319842a844732c1">TopComb.VanishesOn.cobd</a></h3>
+<pre class="source" tabindex="0"><code>theorem VanishesOn.cobd {S : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : VanishesOn S φ) :
+    VanishesOn S (simplexCobd K n φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-62f09859dd31ac7b">
+<h3><a href="#d-62f09859dd31ac7b">TopComb.VanishesOn.add</a></h3>
+<pre class="source" tabindex="0"><code>theorem VanishesOn.add {S : K.Subcomplex} {φ ψ : K _⦋n⦌ → k} (h : VanishesOn S φ)
+    (h&#39; : VanishesOn S ψ) : VanishesOn S (φ + ψ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2319">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d139f993130d8af7">
+<h3><a href="#d-d139f993130d8af7">TopComb.VanishesOn.sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem VanishesOn.sub {S : K.Subcomplex} {φ ψ : K _⦋n⦌ → k} (h : VanishesOn S φ)
+    (h&#39; : VanishesOn S ψ) : VanishesOn S (φ - ψ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2327">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ff01c10228ae561">
+<h3><a href="#d-8ff01c10228ae561">TopComb.VanishesOn.smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem VanishesOn.smul {S : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : VanishesOn S φ) (a : k) :
+    VanishesOn S (a • φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2335">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3f7370799c44db74">
+<h3><a href="#d-3f7370799c44db74">TopComb.VanishesOn.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem VanishesOn.mono {S S&#39; : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : VanishesOn S φ)
+    (hS : S&#39; ≤ S) : VanishesOn S&#39; φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2343">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c227ba6b2de60e2b">
+<h3><a href="#d-c227ba6b2de60e2b">TopComb.IsRelCobd</a></h3>
+<p>The function <code>φ</code> is the coboundary of a function that vanishes on a subcomplex; in degree zero, <code>φ = 0</code>.</p><pre class="source" tabindex="0"><code>def IsRelCobd (S : K.Subcomplex) {n : ℕ} (φ : K _⦋n⦌ → k) : Prop :=
+  match n, φ with
+  | 0, φ =&gt; φ = 0
+  | n + 1, φ =&gt; ∃ w : K _⦋n⦌ → k, VanishesOn S w ∧ simplexCobd K n w = φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2351">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c05ecf1b1f909f8">
+<h3><a href="#d-4c05ecf1b1f909f8">TopComb.isRelCobd_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem isRelCobd_zero (S : K.Subcomplex) : IsRelCobd S (0 : K _⦋n⦌ → k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L177">Source · L177 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2359">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0e0d6a7815026286">
+<h3><a href="#d-0e0d6a7815026286">TopComb.IsRelCobd.add</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.add {S : K.Subcomplex} {φ ψ : K _⦋n⦌ → k} (h : IsRelCobd S φ)
+    (h&#39; : IsRelCobd S ψ) : IsRelCobd S (φ + ψ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2367">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-10783f0116848c13">
+<h3><a href="#d-10783f0116848c13">TopComb.IsRelCobd.smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.smul {S : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : IsRelCobd S φ) (a : k) :
+    IsRelCobd S (a • φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2375">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-afadc7e6544f6a88">
+<h3><a href="#d-afadc7e6544f6a88">TopComb.IsRelCobd.neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.neg {S : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : IsRelCobd S φ) :
+    IsRelCobd S (-φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2383">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af0d5274cd9bb0db">
+<h3><a href="#d-af0d5274cd9bb0db">TopComb.IsRelCobd.sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.sub {S : K.Subcomplex} {φ ψ : K _⦋n⦌ → k} (h : IsRelCobd S φ)
+    (h&#39; : IsRelCobd S ψ) : IsRelCobd S (φ - ψ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L204">Source · L204 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2391">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6abd8b4f97400d3e">
+<h3><a href="#d-6abd8b4f97400d3e">TopComb.IsRelCobd.zsmul</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.zsmul {S : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : IsRelCobd S φ) (a : ℤ) :
+    IsRelCobd S (a • φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2399">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a17afbb8813aec78">
+<h3><a href="#d-a17afbb8813aec78">TopComb.IsRelCobd.vanishesOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.vanishesOn {S : K.Subcomplex} {φ : K _⦋n⦌ → k} (h : IsRelCobd S φ) :
+    VanishesOn S φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2407">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cc880ac95034c3c4">
+<h3><a href="#d-cc880ac95034c3c4">TopComb.IsRelCobd.comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsRelCobd.comp {S : K.Subcomplex} {T : L.Subcomplex} {φ : K _⦋n⦌ → k} (h : IsRelCobd S φ)
+    (f : L ⟶ K) (hf : T ≤ S.preimage f) : IsRelCobd T (φ ∘ f.app (op ⦋n⦌))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L222">Source · L222 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2415">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ec1ba4dd534dff3">
+<h3><a href="#d-1ec1ba4dd534dff3">TopComb.chainEval_homotopy</a></h3>
+<p>The prism operator of a homotopy on functions.</p><pre class="source" tabindex="0"><code>theorem chainEval_homotopy {f g : K ⟶ L} (H : SSet.Homotopy f g) (φ : L _⦋n + 1⦌ → k)
+    (σ : K _⦋n⦌) : chainEval φ (K.ιChainComplex σ ≫ (H.chainComplexMap kk).hom n (n + 1)) =
+      -∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • φ (H.toSimplicialObjectHomotopy.h i σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2423">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fca06b550955d32f">
+<h3><a href="#d-fca06b550955d32f">TopComb.isRelCobd_of_contraction</a></h3>
+<p>Contractions. Let <code>H</code> be a homotopy between a self-map <code>g</code> of <code>K</code> and the identity. If <code>H</code> preserves the subcomplex <code>S</code> and <code>g</code> maps <code>K</code> to <code>S</code>, every cocycle that vanishes on <code>S</code> is the coboundary of a function that vanishes on <code>S</code>.</p><pre class="source" tabindex="0"><code>theorem isRelCobd_of_contraction {S : K.Subcomplex} {g : K ⟶ K} (H : SSet.Homotopy g (𝟙 K))
+    (hg : ∀ (n : ℕ) (σ : K _⦋n⦌), g.app _ σ ∈ S.obj (op ⦋n⦌))
+    (hH : ∀ (n : ℕ) (z : (K ⊗ Δ[1]) _⦋n⦌), z.1 ∈ S.obj (op ⦋n⦌) → H.h.app _ z ∈ S.obj (op ⦋n⦌))
+    {φ : K _⦋n⦌ → k} (hφ : VanishesOn S φ) (hd : simplexCobd K n φ = 0) : IsRelCobd S φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L249">Source · L249 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2431">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fbfa561aff23486c">
+<h3><a href="#d-fbfa561aff23486c">TopComb.relCochains</a></h3>
+<p>The complex of relative cochains of a pair of simplicial sets with values in <code>k</code>.</p><pre class="source" tabindex="0"><code>abbrev relCochains (P : SSetPair.{0}) : CochainComplex (ModuleCat.{0} k) ℕ :=
+  (P.chainComplex kk).linearYonedaObj k kk</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L297">Source · L297 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2439">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7448e72940c7648b">
+<h3><a href="#d-7448e72940c7648b">TopComb.pairSub</a></h3>
+<p>The subcomplex of a pair of simplicial sets.</p><pre class="source" tabindex="0"><code>abbrev pairSub (P : SSetPair.{0}) : P.right.Subcomplex := Subcomplex.range P.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L303">Source · L303 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2447">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f8f104d0790d7307">
+<h3><a href="#d-f8f104d0790d7307">TopComb.mem_pairSub</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_pairSub {σ : P.right _⦋n⦌} :
+    σ ∈ (pairSub P).obj (op ⦋n⦌) ↔ σ ∈ Set.range (P.hom.app (op ⦋n⦌))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L305">Source · L305 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2455">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f1bb0a684a591426">
+<h3><a href="#d-f1bb0a684a591426">TopComb.relValues</a></h3>
+<p>The values of a relative cochain on the simplices of the ambient simplicial set.</p><pre class="source" tabindex="0"><code>def relValues (P : SSetPair.{0}) (n : ℕ) : (relCochains k P).X n →ₗ[k] (P.right _⦋n⦌ → k) where
+  toFun x σ := (simplexGen kk P σ ≫ (show (P.chainComplex kk).X n ⟶ kk from x)) (1 : k)
+  map_add&#39; x y := by
+    funext σ
+    exact congrArg (fun u : kk ⟶ kk ↦ u (1 : k)) (Preadditive.comp_add _ _ _ (simplexGen kk P σ)
+      (show (P.chainComplex kk).X n ⟶ kk from x) (show (P.chainComplex kk).X n ⟶ kk from y))
+  map_smul&#39; a x := by
+    funext σ
+    exact congrArg (fun u : kk ⟶ kk ↦ u (1 : k)) (Linear.comp_smul _ _ _ (simplexGen kk P σ) a
+      (show (P.chainComplex kk).X n ⟶ kk from x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L310">Source · L310 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2463">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4341b76647145371">
+<h3><a href="#d-4341b76647145371">TopComb.relValues_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem relValues_apply (x : (P.chainComplex kk).X n ⟶ kk) (σ : P.right _⦋n⦌) :
+    relValues P n x σ = (simplexGen kk P σ ≫ x) (1 : k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L321">Source · L321 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2471">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eac93cb52cef9995">
+<h3><a href="#d-eac93cb52cef9995">TopComb.relValues_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem relValues_injective : Function.Injective (relValues (k := k) P n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L324">Source · L324 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2479">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9b42fb3dee7c8817">
+<h3><a href="#d-9b42fb3dee7c8817">TopComb.vanishesOn_relValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem vanishesOn_relValues (x : (relCochains k P).X n) :
+    VanishesOn (pairSub P) (relValues P n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L329">Source · L329 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2487">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd22b8fe2844683c">
+<h3><a href="#d-dd22b8fe2844683c">TopComb.exists_relValues_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_relValues_eq {φ : P.right _⦋n⦌ → k} (hφ : VanishesOn (pairSub P) φ) :
+    ∃ x : (relCochains k P).X n, relValues P n x = φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2495">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-256e386a04694531">
+<h3><a href="#d-256e386a04694531">TopComb.relValues_d</a></h3>
+<pre class="source" tabindex="0"><code>theorem relValues_d (x : (relCochains k P).X n) :
+    relValues P (n + 1) ((relCochains k P).d n (n + 1) x) =
+      simplexCobd P.right n (relValues P n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L345">Source · L345 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2503">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d523e2fefd742c31">
+<h3><a href="#d-d523e2fefd742c31">TopComb.relValues_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem relValues_map (f : P ⟶ Q) (x : (relCochains k Q).X n) :
+    relValues P n ((SSetPair.cochainComplexMap f).f n x) =
+      relValues Q n x ∘ f.right.app (op ⦋n⦌)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L361">Source · L361 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2511">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5cb0c430810d5252">
+<h3><a href="#d-5cb0c430810d5252">TopComb.isRelCobd_relValues_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isRelCobd_relValues_iff (x : (relCochains k P).X n) :
+    IsRelCobd (pairSub P) (relValues P n x) ↔
+      ∃ w : (relCochains k P).X (n - 1), (relCochains k P).d (n - 1) n w = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L368">Source · L368 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2519">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6714741499bb8c83">
+<h3><a href="#d-6714741499bb8c83">TopComb.relCocycles</a></h3>
+<p>The functions on the <code>n</code>-simplices of a pair that vanish on the subcomplex and have the coboundary zero.</p><pre class="source" tabindex="0"><code>def relCocycles (P : SSetPair.{0}) (n : ℕ) : Submodule k (P.right _⦋n⦌ → k) where
+  carrier := {φ | VanishesOn (pairSub P) φ ∧ simplexCobd P.right n φ = 0}
+  add_mem&#39; h h&#39; := ⟨h.1.add h&#39;.1, by rw [map_add, h.2, h&#39;.2, add_zero]⟩
+  zero_mem&#39; := ⟨fun _ _ ↦ rfl, map_zero _⟩
+  smul_mem&#39; a _ h := ⟨h.1.smul a, by rw [map_smul, h.2, smul_zero]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L392">Source · L392 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2527">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-172b06b990e6c34f">
+<h3><a href="#d-172b06b990e6c34f">TopComb.mem_relCocycles</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_relCocycles {φ : P.right _⦋n⦌ → k} : φ ∈ relCocycles k P n ↔
+    VanishesOn (pairSub P) φ ∧ simplexCobd P.right n φ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L398">Source · L398 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2535">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2bdcda8580a9fbdf">
+<h3><a href="#d-2bdcda8580a9fbdf">TopComb.relValues_mem_relCocycles_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem relValues_mem_relCocycles_iff (x : (relCochains k P).X n) :
+    relValues P n x ∈ relCocycles k P n ↔ (relCochains k P).d n (n + 1) x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L401">Source · L401 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2543">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3f157e1558481727">
+<h3><a href="#d-3f157e1558481727">TopComb.ofRelValues</a></h3>
+<p>The cochain with given values.</p><pre class="source" tabindex="0"><code>def ofRelValues {φ : P.right _⦋n⦌ → k} (hφ : VanishesOn (pairSub P) φ) : (relCochains k P).X n :=
+  (exists_relValues_eq hφ).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L407">Source · L407 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2551">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-504b4644368f80c2">
+<h3><a href="#d-504b4644368f80c2">TopComb.relValues_ofRelValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem relValues_ofRelValues {φ : P.right _⦋n⦌ → k} (hφ : VanishesOn (pairSub P) φ) :
+    relValues P n (ofRelValues hφ) = φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L411">Source · L411 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2559">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ce507c283b7ab5e">
+<h3><a href="#d-3ce507c283b7ab5e">TopComb.ofRelValues_relValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofRelValues_relValues (x : (relCochains k P).X n) :
+    ofRelValues (vanishesOn_relValues x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L415">Source · L415 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2567">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-197e97600a2ce43a">
+<h3><a href="#d-197e97600a2ce43a">TopComb.d_ofRelValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_ofRelValues (φ : relCocycles k P n) :
+    (relCochains k P).d n (n + 1) (ofRelValues φ.2.1) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L419">Source · L419 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2575">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-27feb0e3dd2bc83d">
+<h3><a href="#d-27feb0e3dd2bc83d">TopComb.relClass</a></h3>
+<p>The cohomology class of a function with coboundary zero that vanishes on the subcomplex.</p><pre class="source" tabindex="0"><code>def relClass (P : SSetPair.{0}) (n : ℕ) :
+    relCocycles k P n →ₗ[k] (relCochains k P).homology n where
+  toFun φ := kerClass (ofRelValues φ.2.1) (d_ofRelValues φ)
+  map_add&#39; φ ψ := by
+    have h : ofRelValues (φ + ψ).2.1 = ofRelValues φ.2.1 + ofRelValues ψ.2.1 :=
+      relValues_injective (by rw [map_add]; simp)
+    rw [← kerClass_add (d_ofRelValues φ) (d_ofRelValues ψ) (h ▸ d_ofRelValues (φ + ψ))]
+    exact kerClass_congr h _
+  map_smul&#39; a φ := by
+    have h : ofRelValues (a • φ).2.1 = a • ofRelValues φ.2.1 :=
+      relValues_injective (by rw [map_smul]; simp)
+    rw [RingHom.id_apply, ← kerClass_smul a (d_ofRelValues φ) (h ▸ d_ofRelValues (a • φ))]
+    exact kerClass_congr h _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L425">Source · L425 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2583">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c47145bdd431aa6e">
+<h3><a href="#d-c47145bdd431aa6e">TopComb.relClass_relValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem relClass_relValues (x : (relCochains k P).X n) (hx : (relCochains k P).d n (n + 1) x = 0) :
+    relClass k P n ⟨relValues P n x, (relValues_mem_relCocycles_iff x).2 hx⟩ = kerClass x hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L439">Source · L439 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2591">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f31fe03ea0dfb3b0">
+<h3><a href="#d-f31fe03ea0dfb3b0">TopComb.surjective_relClass</a></h3>
+<pre class="source" tabindex="0"><code>theorem surjective_relClass : Function.Surjective (relClass k P n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L443">Source · L443 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2599">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-651ea8841fb57f6e">
+<h3><a href="#d-651ea8841fb57f6e">TopComb.relClass_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem relClass_eq_zero_iff (φ : relCocycles k P n) :
+    relClass k P n φ = 0 ↔ IsRelCobd (pairSub P) φ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L448">Source · L448 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2607">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1fc63c586c5f196b">
+<h3><a href="#d-1fc63c586c5f196b">TopComb.relClass_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem relClass_eq_iff (φ ψ : relCocycles k P n) :
+    relClass k P n φ = relClass k P n ψ ↔ IsRelCobd (pairSub P) (φ.1 - ψ.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L453">Source · L453 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2615">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3f4030adcafe1a04">
+<h3><a href="#d-3f4030adcafe1a04">TopComb.comp_mem_relCocycles</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_mem_relCocycles (f : P ⟶ Q) {φ : Q.right _⦋n⦌ → k} (hφ : φ ∈ relCocycles k Q n) :
+    φ ∘ f.right.app (op ⦋n⦌) ∈ relCocycles k P n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L458">Source · L458 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2623">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fbac2bd162d1638a">
+<h3><a href="#d-fbac2bd162d1638a">TopComb.homologyMap_relClass</a></h3>
+<pre class="source" tabindex="0"><code>theorem homologyMap_relClass (f : P ⟶ Q) (φ : relCocycles k Q n) :
+    homologyMap (SSetPair.cochainComplexMap f) n (relClass k Q n φ) =
+      relClass k P n ⟨_, comp_mem_relCocycles f φ.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/SerreGeneralGroups/SimplexCochains.lean#L467">Source · L467 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SerreGeneralGroups.lean#L2631">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialSet.Homotopy</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialSet.Homology.HomotopyInvariance</span><a class="ref" href="../../modules/TopComb.SerreSecondPage.CocycleClasses/">TopComb.SerreSecondPage.CocycleClasses</a><a class="ref" href="../../modules/TopComb.SerreSecondPage.RelativeSimplices/">TopComb.SerreSecondPage.RelativeSimplices</a><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.Relative</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CechBorel.FixedPointModules.RegularCover/">TopComb.CechBorel.FixedPointModules.RegularCover</a><a class="ref" href="../../modules/TopComb.SerreGeneralGroups.ProductSimplices/">TopComb.SerreGeneralGroups.ProductSimplices</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

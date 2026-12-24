@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AcyclicCat.Product · TopComb</title>
+<meta name="description" content="Lean module TopComb.AcyclicCat.Product of TopComb. The nerve of the product of two categories. The two projections of C × D define a map |N(C × D)| → |N C| × |N D| (TopComb.AcyclicCat.nerveProdMap).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.AcyclicCat.Product/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.AcyclicCat.Product">
+<meta property="og:description" content="Lean module TopComb.AcyclicCat.Product of TopComb. The nerve of the product of two categories. The two projections of C × D define a map |N(C × D)| → |N C| × |N D| (TopComb.AcyclicCat.nerveProdMap).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.AcyclicCat.Product/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.AcyclicCat.Product">
+<meta name="twitter:description" content="Lean module TopComb.AcyclicCat.Product of TopComb. The nerve of the product of two categories. The two projections of C × D define a map |N(C × D)| → |N C| × |N D| (TopComb.AcyclicCat.nerveProdMap).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Product</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The nerve of the product of two categories</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The two projections of <code>C × D</code> define a map <code>|N(C × D)| → |N C| × |N D|</code> (<code>TopComb.AcyclicCat.nerveProdMap</code>). For all categories it is a continuous bijection, which is a homeomorphism for the topology of the product that is coherent with the products of closed simplices. It is a homeomorphism for the product topology if <code>|N C|</code> or <code>|N D|</code> is locally compact (<code>TopComb.AcyclicCat.nerveProdHomeomorph</code>), for example if <code>C</code> or <code>D</code> is a finite acyclic category.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AcyclicCat.Product</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bc3ff489e094ea32">
+<h3><a href="#d-bc3ff489e094ea32">TopComb.AcyclicCat.nerveProdIso</a></h3>
+<p>The nerve of a product of categories is the product of the nerves.</p><pre class="source" tabindex="0"><code>def nerveProdIso : nerve (C × D) ≅ simplexProd (nerve C) (nerve D) :=
+  NatIso.ofComponents
+    (fun _ =&gt; Equiv.toIso
+      { toFun := fun F =&gt; (F ⋙ CategoryTheory.Prod.fst C D, F ⋙ CategoryTheory.Prod.snd C D)
+        invFun := fun p =&gt; Functor.prod&#39; p.1 p.2
+        left_inv := fun _ =&gt; rfl
+        right_inv := fun _ =&gt; rfl })
+    fun _ =&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb1035d01d6882f6">
+<h3><a href="#d-fb1035d01d6882f6">TopComb.AcyclicCat.nerveProdMap</a></h3>
+<p>The map <code>|N(C × D)| → |N C| × |N D|</code> that is given by the two projections.</p><pre class="source" tabindex="0"><code>def nerveProdMap (z : |nerve (C × D)|) : |nerve C| × |nerve D| :=
+  prodRealizationMap _ _ (SSet.toTop.map (nerveProdIso C D).hom z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-081b9fda14cc6d7a">
+<h3><a href="#d-081b9fda14cc6d7a">TopComb.AcyclicCat.nerveProdMap_mk</a></h3>
+<p>The values of the map on the closed simplex given by a chain <code>F</code> in <code>C × D</code>: both coordinates have the same weights.</p><pre class="source" tabindex="0"><code>theorem nerveProdMap_mk {n : ℕ} (F : Fin (n + 1) ⥤ C × D) (t : StdSimplex ℝ (Fin (n + 1))) :
+    nerveProdMap C D (SSet.toTopObjMk (X := nerve (C × D)) (n := n) F t) =
+      (SSet.toTopObjMk (X := nerve C) (n := n) (F ⋙ CategoryTheory.Prod.fst C D) t,
+        SSet.toTopObjMk (X := nerve D) (n := n) (F ⋙ CategoryTheory.Prod.snd C D) t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatSubdivision.lean#L157">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-afd24893c47897d9">
+<h3><a href="#d-afd24893c47897d9">TopComb.AcyclicCat.continuous_nerveProdMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_nerveProdMap : Continuous (nerveProdMap C D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f624836606abd9be">
+<h3><a href="#d-f624836606abd9be">TopComb.AcyclicCat.nerveProdMap_bijective</a></h3>
+<p>The map from <code>|N(C × D)|</code> to <code>|N C| × |N D|</code> is a bijection for all categories.</p><pre class="source" tabindex="0"><code>theorem nerveProdMap_bijective : Function.Bijective (nerveProdMap C D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatSubdivision.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-564984170bcb397b">
+<h3><a href="#d-564984170bcb397b">TopComb.AcyclicCat.isOpen_preimage_nerveProdMap</a></h3>
+<p>The space <code>|N(C × D)|</code> carries the topology that is coherent with the products of the closed simplices of <code>|N C|</code> and <code>|N D|</code>.</p><pre class="source" tabindex="0"><code>theorem isOpen_preimage_nerveProdMap (S : Set (|nerve C| × |nerve D|)) :
+    IsOpen (nerveProdMap C D ⁻¹&#39; S) ↔
+      ∀ (m n : ℕ) (x : (nerve C) _⦋m⦌) (y : (nerve D) _⦋n⦌),
+        IsOpen (Prod.map (SSet.toTopObjMk x) (SSet.toTopObjMk y) ⁻¹&#39; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatSubdivision.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eea2c44786e7b7aa">
+<h3><a href="#d-eea2c44786e7b7aa">TopComb.AcyclicCat.nerveProdHomeomorph</a></h3>
+<p>The realization of the nerve of a product. The space <code>|N(C × D)|</code> is homeomorphic to <code>|N C| × |N D|</code> if one of the two factors is locally compact.</p><pre class="source" tabindex="0"><code>def nerveProdHomeomorph (h : LocallyCompactSpace |nerve C| ∨ LocallyCompactSpace |nerve D|) :
+    |nerve (C × D)| ≃ₜ |nerve C| × |nerve D| :=
+  (TopCat.homeoOfIso (SSet.toTop.mapIso (nerveProdIso C D))).trans (prodRealizationHomeomorph _ _ h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatSubdivision.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-389ea51489341b9a">
+<h3><a href="#d-389ea51489341b9a">TopComb.AcyclicCat.nerveProdHomeomorph_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem nerveProdHomeomorph_apply
+    (h : LocallyCompactSpace |nerve C| ∨ LocallyCompactSpace |nerve D|) (z : |nerve (C × D)|) :
+    nerveProdHomeomorph C D h z = nerveProdMap C D z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a8b7169aae6a1ae">
+<h3><a href="#d-5a8b7169aae6a1ae">TopComb.AcyclicCat.compactSpace_nerve</a></h3>
+<p>The realization of the nerve of a finite acyclic category is compact.</p><pre class="source" tabindex="0"><code>theorem compactSpace_nerve [IsAcyclicCat C] [Finite C] [∀ x y : C, Finite (x ⟶ y)] :
+    CompactSpace |nerve C|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8296901b90be0a8d">
+<h3><a href="#d-8296901b90be0a8d">TopComb.AcyclicCat.locallyCompactSpace_nerve</a></h3>
+<p>The realization of the nerve of a finite acyclic category is locally compact.</p><pre class="source" tabindex="0"><code>theorem locallyCompactSpace_nerve [IsAcyclicCat C] [Finite C] [∀ x y : C, Finite (x ⟶ y)] :
+    LocallyCompactSpace |nerve C|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatSubdivision.lean#L189">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-75a4897a900e0ca4">
+<h3><a href="#d-75a4897a900e0ca4">TopComb.AcyclicCat.nerveProdMap_mem_prod_iff</a></h3>
+<p>The preimage of the product of two closed simplices is a union of closed simplices: it consists of the points that are given by weights on a chain in the product of the two linear orders.</p><pre class="source" tabindex="0"><code>theorem nerveProdMap_mem_prod_iff {m n : ℕ} (x : Fin (m + 1) ⥤ C) (y : Fin (n + 1) ⥤ D)
+    (z : |nerve (C × D)|) :
+    nerveProdMap C D z ∈ Set.range (SSet.toTopObjMk (X := nerve C) (n := m) x) ×ˢ
+        Set.range (SSet.toTopObjMk (X := nerve D) (n := n) y) ↔
+      ∃ (k : ℕ) (θ : Fin (k + 1) →o Fin (m + 1)) (τ : Fin (k + 1) →o Fin (n + 1)),
+        z ∈ Set.range (SSet.toTopObjMk (X := nerve (C × D)) (n := k)
+          (Functor.prod&#39; (θ.monotone.functor ⋙ x) (τ.monotone.functor ⋙ y)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/Product.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatSubdivision.lean#L197">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AcyclicCat.HallTheorem/">TopComb.AcyclicCat.HallTheorem</a><a class="ref" href="../../modules/TopComb.AcyclicCat.NervePoint/">TopComb.AcyclicCat.NervePoint</a><a class="ref" href="../../modules/TopComb.Trisp.ProductRealization/">TopComb.Trisp.ProductRealization</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter10.Section5Products/">CombinatorialAlgebraicTopology.Chapter10.Section5Products</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

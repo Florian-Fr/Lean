@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.CategoryModuleProducts.KPairingSplitting · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.CategoryModuleProducts.KPairingSplitting of TopComb. Pairings of K-groups and the splitting of K-groups over EI-categories. Let Γ and Λ be EI-categories.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModuleProducts.KPairingSplitting/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.CategoryModuleProducts.KPairingSplitting">
+<meta property="og:description" content="Lean module TopComb.Algebra.CategoryModuleProducts.KPairingSplitting of TopComb. Pairings of K-groups and the splitting of K-groups over EI-categories. Let Γ and Λ be EI-categories.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.CategoryModuleProducts.KPairingSplitting/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.CategoryModuleProducts.KPairingSplitting">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.CategoryModuleProducts.KPairingSplitting of TopComb. Pairings of K-groups and the splitting of K-groups over EI-categories. Let Γ and Λ be EI-categories.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">KPairingSplitting</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Pairings of K-groups and the splitting of K-groups over EI-categories</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>Γ</code> and <code>Λ</code> be EI-categories. The splitting (11.29) of Chapter I of T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), describes the K-groups of <code>RΓ</code> by the K-groups of the endomorphism rings <code>R[x]</code> of the objects. The isomorphisms (11.30) and (11.31) show that the pairing <code>K₀(RΓ, free) × K(RΛ) → K(R(Γ × Λ))</code> of (11.44), Exercise 7, is compatible with this splitting.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.CategoryModuleProducts.KPairingSplitting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-dc1830c22985559a">
+<h3><a href="#d-dc1830c22985559a">TopComb.restrictionYonedaIso</a></h3>
+<p>For a full and faithful functor <code>F</code> the restriction of <code>R Hom(?, F z)</code> along <code>F</code> is <code>R Hom(?, z)</code>.</p><pre class="source" tabindex="0"><code>def restrictionYonedaIso (z : Γ) :
+    freeYoneda R z ≅ (restrictionFunctor R F).obj (freeYoneda R (F.obj z)) :=
+  NatIso.ofComponents (fun a =&gt; (Finsupp.domLCongr (M := R) (R := R)
+      ((Functor.FullyFaithful.ofFullyFaithful F).homEquiv (X := a.unop) (Y := z))).toModuleIso) (by
+    intro a b f
+    refine ModuleCat.hom_ext (Finsupp.lhom_ext&#39; fun p =&gt; LinearMap.ext_ring ?_)
+    change Finsupp.domLCongr (M := R) (R := R) _ (Finsupp.mapDomain _ (Finsupp.single p 1)) =
+      Finsupp.mapDomain _ (Finsupp.domLCongr (M := R) (R := R) _ (Finsupp.single p 1))
+    rw [Finsupp.mapDomain_single, Finsupp.domLCongr_single, Finsupp.domLCongr_single,
+      Finsupp.mapDomain_single]
+    exact congrArg (Finsupp.single · 1) (F.map_comp f.unop p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1287">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-307af978bfbe17aa">
+<h3><a href="#d-307af978bfbe17aa">TopComb.restrictionYonedaIso_natural</a></h3>
+<p>The isomorphism <code>restrictionYonedaIso</code> is natural in the object <code>z</code>.</p><pre class="source" tabindex="0"><code>theorem restrictionYonedaIso_natural {z z&#39; : Γ} (g : z ⟶ z&#39;) :
+    (freeYonedaFunctor R Γ).map g ≫ (restrictionYonedaIso R F z&#39;).hom =
+      (restrictionYonedaIso R F z).hom ≫
+        (restrictionFunctor R F).map ((freeYonedaFunctor R Λ).map (F.map g))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1295">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21d7605e3a1d9ef9">
+<h3><a href="#d-21d7605e3a1d9ef9">TopComb.restriction_preservesFreeGenerators</a></h3>
+<p>Restriction along an equivalence of categories preserves free, finitely generated and projective modules.</p><pre class="source" tabindex="0"><code>theorem restriction_preservesFreeGenerators :
+    PreservesFreeGenerators (restrictionFunctor R F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1303">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-40578e988f7f1371">
+<h3><a href="#d-40578e988f7f1371">TopComb.restriction_preservesRepresentableAutos</a></h3>
+<p>Restriction along an equivalence of categories maps the automorphisms of the modules <code>R Hom(?, y)</code> which are given by automorphisms of <code>y</code> to automorphisms of the same kind.</p><pre class="source" tabindex="0"><code>theorem restriction_preservesRepresentableAutos :
+    PreservesRepresentableAutos (restrictionFunctor R F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c4847e2460b983e7">
+<h3><a href="#d-c4847e2460b983e7">TopComb.EIKGroup.pointPairing</a></h3>
+<p>The pairing <code>K₀(R[x], free) × K(R[y]) → K(R[(x, y)])</code>, which is given by the tensor product over <code>R</code> and the identification of the endomorphisms of <code>(x, y)</code> with the pairs of endomorphisms of <code>x</code> and <code>y</code>.</p><pre class="source" tabindex="0"><code>def pointPairing (x : Γ) (y : Λ) :
+    categoryFreeKZero R (PointCat x) →+ EIKGroup k R (PointCat y) →+
+      EIKGroup k R (PointCat (x, y)) :=
+  (AddMonoidHom.compHom (map (restriction_preservesFreeGenerators R (pointFactors x y))
+    (restriction_preservesRepresentableAutos R (pointFactors x y)))).comp
+      (tensorPairing k R (PointCat x) (PointCat y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1343">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c0aedca3878e9357">
+<h3><a href="#d-c0aedca3878e9357">TopComb.EIKGroup.pointPairing_cls</a></h3>
+<p>The value of <code>pointPairing</code> on classes of modules.</p><pre class="source" tabindex="0"><code>theorem pointPairing_cls {x : Γ} {y : Λ} (A : EIKGenerator .free R (PointCat x))
+    (B : EIKGenerator k R (PointCat y)) :
+    pointPairing k R x y (cls A) (cls B) = cls ((A.tensorLeft B).map
+      (restriction_preservesFreeGenerators R (pointFactors x y)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1351">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-390693f7e0515935">
+<h3><a href="#d-390693f7e0515935">TopComb.EIKGroup.splitAt_tensorPairing</a></h3>
+<p>The pairing is compatible with the splitting functors: <code>S_{(x, y)}(a b) = S_x(a) S_y(b)</code>, by the isomorphism (11.31).</p><pre class="source" tabindex="0"><code>theorem splitAt_tensorPairing [IsEICategory Γ] [IsEICategory Λ] (x : Γ) (y : Λ)
+    (a : categoryFreeKZero R Γ) (b : EIKGroup k R Λ) :
+    splitAt k R (x, y) (tensorPairing k R Γ Λ a b) =
+      pointPairing k R x y (splitAt .free R x a) (splitAt k R y b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1359">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1cb0745a7c41389b">
+<h3><a href="#d-1cb0745a7c41389b">TopComb.EIKGroup.tensorPairing_extension</a></h3>
+<p>The pairing is compatible with the extension functors: <code>E_x(a) E_y(b) = E_{(x, y)}(a b)</code>, by the isomorphism (11.30).</p><pre class="source" tabindex="0"><code>theorem tensorPairing_extension (x : Γ) (y : Λ) (a : categoryFreeKZero R (PointCat x))
+    (b : EIKGroup k R (PointCat y)) :
+    tensorPairing k R Γ Λ (extension .free R x a) (extension k R y b) =
+      extension k R (x, y) (pointPairing k R x y a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1367">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bf96c1cdf9756b43">
+<h3><a href="#d-bf96c1cdf9756b43">TopComb.EIKGroup.extensionEquiv_symm_tensorPairing</a></h3>
+<p>The pairing in the coordinates of the splitting (11.29). Let <code>v</code> and <code>w</code> be systems of representatives for the isomorphism classes of objects of <code>Γ</code> and <code>Λ</code>. Then the pairs <code>(v i, w j)</code> are representatives for <code>Γ × Λ</code>, and the coordinate of <code>a b</code> at <code>(i, j)</code> is the product of the coordinates of <code>a</code> at <code>i</code> and of <code>b</code> at <code>j</code>.</p><pre class="source" tabindex="0"><code>theorem extensionEquiv_symm_tensorPairing [IsEICategory Γ] [IsEICategory Λ] {ι κ : Type u}
+    [DecidableEq ι] [DecidableEq κ] (v : ι → Γ) (w : κ → Λ)
+    (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) (sv : ∀ z : Γ, ∃ i, Nonempty (v i ≅ z))
+    (hw : ∀ i j, Nonempty (w i ≅ w j) → i = j) (sw : ∀ z : Λ, ∃ i, Nonempty (w i ≅ z)) :
+    ∃ (hvw : ∀ p q : ι × κ, Nonempty ((v p.1, w p.2) ≅ (v q.1, w q.2)) → p = q)
+      (svw : ∀ z : Γ × Λ, ∃ p : ι × κ, Nonempty ((v p.1, w p.2) ≅ z)),
+      ∀ (a : categoryFreeKZero R Γ) (b : EIKGroup k R Λ) (p : ι × κ),
+        (extensionEquiv k R (fun p : ι × κ =&gt; (v p.1, w p.2)) hvw svw).symm
+            (tensorPairing k R Γ Λ a b) p =
+          pointPairing k R (v p.1) (w p.2) ((extensionEquiv .free R v hv sv).symm a p.1)
+            ((extensionEquiv k R w hw sw).symm b p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/CategoryModuleProducts/KPairingSplitting.lean#L206">Source · L206 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleMapExercises.lean#L1375">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleProducts.KPairing/">TopComb.Algebra.CategoryModuleProducts.KPairing</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.CategoryModuleK.UnreducedPairing/">TopComb.Algebra.CategoryModuleK.UnreducedPairing</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section11ExercisesTensor/">TomDieck.ChapterI.Section11ExercisesTensor</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

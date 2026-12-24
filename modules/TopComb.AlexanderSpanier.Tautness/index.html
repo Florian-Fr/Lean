@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AlexanderSpanier.Tautness · TopComb</title>
+<meta name="description" content="Lean module TopComb.AlexanderSpanier.Tautness of TopComb. Tautness in Alexander–Spanier cohomology. A subspace A of a topological space X is taut if colim_N H̄ⁿ(N; M) → H̄ⁿ(A; M) is an isomorphism, the colimit over the open neighbourhoods N of A.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.AlexanderSpanier.Tautness/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.AlexanderSpanier.Tautness">
+<meta property="og:description" content="Lean module TopComb.AlexanderSpanier.Tautness of TopComb. Tautness in Alexander–Spanier cohomology. A subspace A of a topological space X is taut if colim_N H̄ⁿ(N; M) → H̄ⁿ(A; M) is an isomorphism, the colimit over the open neighbourhoods N of A.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.AlexanderSpanier.Tautness/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.AlexanderSpanier.Tautness">
+<meta name="twitter:description" content="Lean module TopComb.AlexanderSpanier.Tautness of TopComb. Tautness in Alexander–Spanier cohomology. A subspace A of a topological space X is taut if colim_N H̄ⁿ(N; M) → H̄ⁿ(A; M) is an isomorphism, the colimit over the open neighbourhoods N of A.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Tautness</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Tautness in Alexander–Spanier cohomology</h1>
+<div class="chips"><a href="../../topics/smith-theory/" class="method">Smith theory and Čech cohomology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A subspace <code>A</code> of a topological space <code>X</code> is taut if <code>colim_N H̄ⁿ(N; M) → H̄ⁿ(A; M)</code> is an isomorphism, the colimit over the open neighbourhoods <code>N</code> of <code>A</code>. In Alexander–Spanier cohomology this follows from the existence of functions <code>f : N → A</code>, in general not continuous, that are the identity on <code>A</code> and move the points of <code>N</code> by a small amount: <code>f</code> sends cocycles of <code>A</code> to cocycles of <code>N</code>, and the prism operator of <code>f</code> and the identity shows that a cocycle of <code>X</code> differs on <code>N</code> from the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AlexanderSpanier.Tautness</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4a914858fef14964">
+<h3><a href="#d-4a914858fef14964">TopComb.AlexanderSpanier.HasSmallRetractions</a></h3>
+<p>Small retractions: for every family <code>S</code> of open sets that covers <code>A</code> there are an open neighbourhood <code>N</code> of <code>A</code> and a function <code>f</code>, not necessarily continuous, that maps <code>N</code> to <code>A</code> and is the identity on <code>A</code>, such that every point of <code>N</code> has a neighbourhood <code>O</code> with <code>O ∪ f(O)</code> contained in a member of <code>S</code>.</p><pre class="source" tabindex="0"><code>def HasSmallRetractions (A : Set X) : Prop :=
+  ∀ S : Set (Set X), (∀ U ∈ S, IsOpen U) → A ⊆ ⋃₀ S →
+    ∃ (N : Set X) (f : X → X), IsOpen N ∧ A ⊆ N ∧ MapsTo f N A ∧ EqOn f id A ∧
+      ∀ x ∈ N, ∃ O, IsOpen O ∧ x ∈ O ∧ O ⊆ N ∧ ∃ U ∈ S, ∀ y ∈ O, y ∈ U ∧ f y ∈ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L628">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6594e3eb4977fd6a">
+<h3><a href="#d-6594e3eb4977fd6a">TopComb.AlexanderSpanier.HasBarycentricRefinements</a></h3>
+<p>Barycentric refinements near <code>A</code>: every family of open sets that covers <code>A</code> has a refinement of the same kind such that the members that contain a given point all lie in one member of the given family.</p><pre class="source" tabindex="0"><code>def HasBarycentricRefinements (A : Set X) : Prop :=
+  ∀ S : Set (Set X), (∀ U ∈ S, IsOpen U) → A ⊆ ⋃₀ S →
+    ∃ W : Set (Set X), (∀ V ∈ W, IsOpen V) ∧ A ⊆ ⋃₀ W ∧
+      ∀ x ∈ ⋃₀ W, ∃ U ∈ S, ∀ V ∈ W, x ∈ V → V ⊆ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L634">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-126670e2065db7ef">
+<h3><a href="#d-126670e2065db7ef">TopComb.AlexanderSpanier.HasBarycentricRefinements.hasSmallRetractions</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasBarycentricRefinements.hasSmallRetractions {A : Set X}
+    (h : HasBarycentricRefinements A) : HasSmallRetractions A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L641">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01c4b8c417797f0a">
+<h3><a href="#d-01c4b8c417797f0a">TopComb.AlexanderSpanier.hasSmallRetractions_of_retraction</a></h3>
+<p>Neighbourhood retracts have small retractions.</p><pre class="source" tabindex="0"><code>theorem hasSmallRetractions_of_retraction {A N : Set X} (hN : IsOpen N) (hA : A ⊆ N) {r : X → X}
+    (hr : ContinuousOn r N) (hrA : MapsTo r N A) (hr&#39; : EqOn r id A) : HasSmallRetractions A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L648">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3db4ad3bc3c1e849">
+<h3><a href="#d-3db4ad3bc3c1e849">TopComb.AlexanderSpanier.exists_barycentric_refinement</a></h3>
+<p>Every open covering of a paracompact Hausdorff space has a barycentric refinement.</p><pre class="source" tabindex="0"><code>theorem exists_barycentric_refinement [ParacompactSpace X] [T2Space X] {ι : Type*}
+    (u : ι → Set X) (hu : ∀ i, IsOpen (u i)) (hc : ⋃ i, u i = univ) :
+    ∃ W : X → Set X, (∀ x, IsOpen (W x)) ∧ (∀ x, x ∈ W x) ∧
+      ∀ y, ∃ i, ∀ x, y ∈ W x → W x ⊆ u i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L655">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1fe446d07e366a2e">
+<h3><a href="#d-1fe446d07e366a2e">TopComb.AlexanderSpanier.hasBarycentricRefinements_of_isClosed</a></h3>
+<p>Closed subspaces of paracompact Hausdorff spaces have barycentric refinements.</p><pre class="source" tabindex="0"><code>theorem hasBarycentricRefinements_of_isClosed [ParacompactSpace X] [T2Space X] {A : Set X}
+    (hA : IsClosed A) : HasBarycentricRefinements A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L662">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eaaeeb6a679331c1">
+<h3><a href="#d-eaaeeb6a679331c1">TopComb.AlexanderSpanier.hasBarycentricRefinements_of_paracompact</a></h3>
+<p>Subspaces with arbitrarily small open neighbourhoods that are paracompact Hausdorff spaces have barycentric refinements.</p><pre class="source" tabindex="0"><code>theorem hasBarycentricRefinements_of_paracompact {A : Set X}
+    (h : ∀ U, IsOpen U → A ⊆ U → ∃ V, IsOpen V ∧ A ⊆ V ∧ V ⊆ U ∧ ParacompactSpace V ∧ T2Space V) :
+    HasBarycentricRefinements A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L669">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6181ef416b27c083">
+<h3><a href="#d-6181ef416b27c083">TopComb.AlexanderSpanier.hasBarycentricRefinements_of_isCompact</a></h3>
+<p>Compact subspaces of Hausdorff spaces have barycentric refinements.</p><pre class="source" tabindex="0"><code>theorem hasBarycentricRefinements_of_isCompact [T2Space X] {A : Set X} (hA : IsCompact A) :
+    HasBarycentricRefinements A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L676">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa536543df2412ef">
+<h3><a href="#d-aa536543df2412ef">TopComb.AlexanderSpanier.hasSmallRetractions_of_isCompact</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasSmallRetractions_of_isCompact [T2Space X] {A : Set X} (hA : IsCompact A) :
+    HasSmallRetractions A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L683">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d39649f7828554f3">
+<h3><a href="#d-d39649f7828554f3">TopComb.AlexanderSpanier.hasSmallRetractions_of_isClosed</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasSmallRetractions_of_isClosed [ParacompactSpace X] [T2Space X] {A : Set X}
+    (hA : IsClosed A) : HasSmallRetractions A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L690">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f0a60d9be82dc2a5">
+<h3><a href="#d-f0a60d9be82dc2a5">TopComb.AlexanderSpanier.hasSmallRetractions_of_paracompact</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasSmallRetractions_of_paracompact {A : Set X}
+    (h : ∀ U, IsOpen U → A ⊆ U → ∃ V, IsOpen V ∧ A ⊆ V ∧ V ⊆ U ∧ ParacompactSpace V ∧ T2Space V) :
+    HasSmallRetractions A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L231">Source · L231 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L697">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c4c063268d73c625">
+<h3><a href="#d-c4c063268d73c625">TopComb.AlexanderSpanier.HasSmallRetractions.preimage</a></h3>
+<p>Small retractions of a subset of an open subspace.</p><pre class="source" tabindex="0"><code>theorem HasSmallRetractions.preimage {V : Type*} [TopologicalSpace V] {e : V → X}
+    (he : IsOpenEmbedding e) {A : Set X} (h : HasSmallRetractions A) (hA : A ⊆ range e) :
+    HasSmallRetractions (e ⁻¹&#39; A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L237">Source · L237 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L704">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7de0f3f250907067">
+<h3><a href="#d-7de0f3f250907067">TopComb.AlexanderSpanier.HasSmallRetractions.image</a></h3>
+<p>Small retractions of a subset of an open subspace, as a subset of the whole space.</p><pre class="source" tabindex="0"><code>theorem HasSmallRetractions.image {V : Type*} [TopologicalSpace V] {e : V → X}
+    (he : IsOpenEmbedding e) {A : Set V} (h : HasSmallRetractions A) :
+    HasSmallRetractions (e &#39;&#39; A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L269">Source · L269 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L711">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7062e6956bfdc522">
+<h3><a href="#d-7062e6956bfdc522">TopComb.AlexanderSpanier.HasSmallRetractions.exists_extension</a></h3>
+<p>Tautness, surjectivity: if the image of an embedding <code>i : A → X</code> has small retractions, then every class of <code>A</code> is the restriction of a class of an open neighbourhood of <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem HasSmallRetractions.exists_extension {i : C(A, X)} (hi : IsEmbedding i)
+    (h : HasSmallRetractions (range i)) (c : Cohomology A M R n) :
+    ∃ (N : Set X) (_ : IsOpen N) (hN : ∀ a, i a ∈ N) (d : Cohomology N M R n),
+      map R (⟨fun a =&gt; ⟨i a, hN a⟩, i.continuous.subtype_mk _⟩ : C(A, N)) d = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L310">Source · L310 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L718">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-29c9a50b681b2cfd">
+<h3><a href="#d-29c9a50b681b2cfd">TopComb.AlexanderSpanier.HasSmallRetractions.exists_restriction_eq_zero</a></h3>
+<p>Tautness, injectivity: if the image of an embedding <code>i : A → X</code> has small retractions, then a class of <code>X</code> that vanishes on <code>A</code> vanishes on an open neighbourhood of <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem HasSmallRetractions.exists_restriction_eq_zero {i : C(A, X)} (hi : IsEmbedding i)
+    (h : HasSmallRetractions (range i)) {c : Cohomology X M R n} (hc : map R i c = 0) :
+    ∃ N : Set X, IsOpen N ∧ (∀ a, i a ∈ N) ∧
+      map R (⟨Subtype.val, continuous_subtype_val⟩ : C(N, X)) c = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AlexanderSpanier/Tautness.lean#L339">Source · L339 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AlexanderSpanier.lean#L725">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AlexanderSpanier.Cohomology/">TopComb.AlexanderSpanier.Cohomology</a><span class="ref muted">Mathlib.Topology.Compactness.Paracompact</span><span class="ref muted">Mathlib.Topology.ShrinkingLemma</span><span class="ref muted">Mathlib.Topology.Metrizable.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AlexanderSpanier.BorelTautness/">TopComb.AlexanderSpanier.BorelTautness</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

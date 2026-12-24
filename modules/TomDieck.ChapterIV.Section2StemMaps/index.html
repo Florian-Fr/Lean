@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterIV.Section2StemMaps · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterIV.Section2StemMaps of the formalization of Transformation groups (tom Dieck). Chapter IV, Section 2: maps between the rings of stable self-maps of S⁰. T. tom Dieck, *Transformation Groups*, IV §2, pp. 244–245, for a finite group G.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIV.Section2StemMaps/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterIV.Section2StemMaps">
+<meta property="og:description" content="Lean module TomDieck.ChapterIV.Section2StemMaps of the formalization of Transformation groups (tom Dieck). Chapter IV, Section 2: maps between the rings of stable self-maps of S⁰. T. tom Dieck, *Transformation Groups*, IV §2, pp. 244–245, for a finite group G.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIV.Section2StemMaps/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterIV.Section2StemMaps">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterIV.Section2StemMaps of the formalization of Transformation groups (tom Dieck). Chapter IV, Section 2: maps between the rings of stable self-maps of S⁰. T. tom Dieck, *Transformation Groups*, IV §2, pp. 244–245, for a finite group G.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section2StemMaps</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter IV, Section 2: maps between the rings of stable self-maps of <code>S⁰</code></h1>
+
+<p>T. tom Dieck, *Transformation Groups*, IV §2, pp. 244–245, for a finite group <code>G</code>. The ring <code>A(G)</code> is the Burnside ring <code>TopComb.BurnsideRing G</code> of finite <code>G</code>-sets, <code>ω₀ᴳ</code> is <code>TopComb.StableStem G</code>, and the isomorphism <code>I_G : A(G) ≅ ω₀ᴳ</code> is <code>TopComb.burnsideStemEquiv G</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIV.Section2StemMaps</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-c1a039a463502368">
+<h3><a href="#d-c1a039a463502368">TomDieck.restriction_index_IV_2_hom</a></h3>
+<p><code>I_G</code> and the restriction (2.12) (p. 244), for a homomorphism <code>α : K → G</code> of finite groups. For a representation <code>V</code> of <code>G</code> let <code>α^*V</code> be the representation of <code>K</code> on <code>V</code> with <code>k v = α(k) v</code>. There is exactly one map <code>α^* : ω₀ᴳ → ω₀ᴷ</code> which sends the class of a pointed <code>G</code>-map <code>f : S^V → S^V</code> to the class of the same map, considered as a <code>K</code>-map of the sphere of <code>α^*V</code>. It is a homomorphism of rings, it satisfies <code>α^*(I_G(x)) = I_K(α^*(x))</code> for <code>x ∈ A(G)</code>, and <code>d_L(α^* z) = d_{α(L)}(z)</code>.</p><pre class="source" tabindex="0"><code>theorem restriction_index_IV_2_hom {G K : Type} [Group G] [Finite G] [Group K] [Finite K]
+    (α : K →* G) :
+    ∃ r : StableStem G →+* StableStem K,
+      (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+        [DistribMulAction G V] [SMulCommClass G ℂ V] (f : SphereSelfMap G V),
+        r (stemClass f) = stemClass (SphereSelfMap.pullback α f)) ∧
+      (∀ x : BurnsideRing G,
+        r (burnsideStemEquiv G x) = burnsideStemEquiv K (BurnsideRing.res α x)) ∧
+      (∀ (L : Subgroup K) (z : StableStem G), stemDegree L (r z) = stemDegree (L.map α) z) ∧
+      ∀ r&#39; : StableStem G → StableStem K,
+        (∀ (M : ComplexModule G) (f : SphereSelfMap G M.Space),
+          r&#39; (stemClass f) = stemClass (SphereSelfMap.pullback α f)) → r&#39; = r</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c1a039a463502368/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c10954f5a2a7859d">
+<h3><a href="#d-c10954f5a2a7859d">TomDieck.fixedPoints_index_IV_2</a></h3>
+<p><code>I_G</code> and the fixed points (2.13) (p. 244), for a subgroup <code>H</code> of a finite group <code>G</code> with Weyl group <code>WH = NH/H</code>. For a representation <code>V</code> of <code>G</code> the group <code>WH</code> acts on <code>V^H</code>; an injective linear map <code>ι : U → V</code> with image <code>V^H</code> and <code>ι(nH · u) = n ι(u)</code>, for <code>n ∈ NH</code>, identifies a representation <code>U</code> of <code>WH</code> with <code>V^H</code> (<code>TopComb.IsFixedRep</code>). There is exactly one map <code>Φ : ω₀ᴳ → ω₀^{WH}</code>, <code>[f] ↦ [f^H]</code>: it sends the class of a pointed <code>G</code>-map <code>f : S^V → S^V</code> to the class of the pointed <code>WH</code>-map <code>f₀ : S^U → S^U</code> with <code>ι f₀ = f ι</code>. Such <code>U</code>, <code>ι</code> and <code>f₀</code> exist for all <code>f</code>. The map <code>Φ</code> is a homomorphism of rings, it satisfies <code>Φ(I_G(x)) = I_{WH}(x^H)</code>, where <code>x ↦ x^H</code> is the homomorphism <code>A(G) → A(WH)</code> of (2.13), and <code>d_L(Φ(z)) = d_{L̃}(z)</code> for a subgroup <code>L</code> of <code>WH</code> with preimage <code>L̃</code> in <code>NH</code>.</p><pre class="source" tabindex="0"><code>theorem fixedPoints_index_IV_2 {G : Type} [Group G] [Finite G] (H : Subgroup G) :
+    ∃ Φ : StableStem G →+* StableStem H.WeylGroup,
+      (∀ (U V : Type) [NormedAddCommGroup U] [NormedSpace ℂ U] [FiniteDimensional ℂ U]
+        [DistribMulAction H.WeylGroup U] [SMulCommClass H.WeylGroup ℂ U] [NormedAddCommGroup V]
+        [NormedSpace ℂ V] [FiniteDimensional ℂ V] [DistribMulAction G V] [SMulCommClass G ℂ V]
+        (ι : U →ₗ[ℂ] V), IsFixedRep H.normalizerQuotientMk ι →
+        ∀ (f : SphereSelfMap G V) (f₀ : SphereSelfMap H.WeylGroup U),
+          (∀ u, OnePoint.map ι (f₀.1 u) = f.1 (OnePoint.map ι u)) →
+            Φ (stemClass f) = stemClass f₀) ∧
+      (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+        [DistribMulAction G V] [SMulCommClass G ℂ V] (f : SphereSelfMap G V),
+        ∃ (M : ComplexModule H.WeylGroup) (ι : M.Space →ₗ[ℂ] V)
+          (f₀ : SphereSelfMap H.WeylGroup M.Space), IsFixedRep H.normalizerQuotientMk ι ∧
+            ∀ u, OnePoint.map ι (f₀.1 u) = f.1 (OnePoint.map ι u)) ∧
+      (∀ x : BurnsideRing G, Φ (burnsideStemEquiv G x) =
+        burnsideStemEquiv H.WeylGroup (BurnsideRing.fixedPointHom H x)) ∧
+      (∀ (L : Subgroup H.WeylGroup) (z : StableStem G),
+        stemDegree L (Φ z) = stemDegree (weylPreimage H L) z) ∧
+      ∀ Φ&#39; : StableStem G → StableStem H.WeylGroup,
+        (∀ (M : ComplexModule G) (N : ComplexModule H.WeylGroup) (ι : N.Space →ₗ[ℂ] M.Space),
+          IsFixedRep H.normalizerQuotientMk ι →
+          ∀ (f : SphereSelfMap G M.Space) (f₀ : SphereSelfMap H.WeylGroup N.Space),
+            (∀ u, OnePoint.map ι (f₀.1 u) = f.1 (OnePoint.map ι u)) →
+              Φ&#39; (stemClass f) = stemClass f₀) → Φ&#39; = Φ</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c10954f5a2a7859d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d9f39ad394f503d">
+<h3><a href="#d-7d9f39ad394f503d">TomDieck.display_IV_2_15</a></h3>
+<p>IV.(2.15) (p. 244) for a subgroup <code>H</code> of a finite group <code>G</code>. The pointed <code>G</code>-space <code>G/H⁺</code> is written <code>G₊ ∧_H S⁰</code>. There is exactly one map <code>ẽ : ω₀ᴴ → ω₀ᴳ</code> with the following property: if <code>z</code> corresponds under the isomorphism <code>ω₀ᴳ(G/H⁺; S⁰) ≅ ω₀ᴴ</code> of II.(6.9) to the class of <code>F : S^V ∧ G/H⁺ → S^V ∧ S⁰</code>, then <code>ẽ z</code> is the class of the composition of the transfer map <code>S^{A ⊕ V} ∧ S⁰ → S^{A ⊕ V} ∧ G/H⁺</code>, <code>A = ℂ^{G/H}</code>, with the suspension <code>id ∧ F</code>. It is a homomorphism of groups, it satisfies <code>I_G(e(x)) = ẽ(I_H(x))</code> for <code>x ∈ A(H)</code>, and <code>d_K(ẽ z) = ∑ d_{g⁻¹Kg}(z)</code>, the sum over the elements <code>gH</code> of <code>(G/H)^K</code>.</p><pre class="source" tabindex="0"><code>theorem display_IV_2_15 {G : Type} [Group G] [Finite G] [TopologicalSpace G] [DiscreteTopology G]
+    (H : Subgroup G) :
+    ∃ e : StableStem H →+ StableStem G,
+      (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+        [DistribMulAction G V] [SMulCommClass G ℂ V] (F : PointedEquivariantMap G
+          (RepSuspension G V (PointedInduced.smul_base (H := H) (x₀ := (∞ : SphereZero G))))
+          (RepSuspension G V (smul_infty_sphereZero G)) Smash.base Smash.base),
+        e ((subgroupStemEquiv H).symm (StableClasses.inducedEquiv (stableClass (.mk F)))) =
+          stableClass (.mk ((stabMap ((LinearEquiv.refl ℂ (OrbitRep H × V)).restrictScalars ℝ)
+            (fun _ _ ↦ rfl) F).comp (orbitTransferMap H V)))) ∧
+      (∀ x : BurnsideRing H,
+        burnsideStemEquiv G (BurnsideRing.ind H x) = e (burnsideStemEquiv H x)) ∧
+      (∀ (K : Subgroup G) (z : StableStem H), stemDegree K (e z) =
+        ∑ᶠ c : fixedPointsSet K (G ⧸ H), stemDegree (conjInter H K c.1) z) ∧
+      ∀ e&#39; : StableStem H → StableStem G,
+        (∀ (M : ComplexModule G) (F : PointedEquivariantMap G
+          (RepSuspension G M.Space (PointedInduced.smul_base (H := H) (x₀ := (∞ : SphereZero G))))
+          (RepSuspension G M.Space (smul_infty_sphereZero G)) Smash.base Smash.base),
+          e&#39; ((subgroupStemEquiv H).symm (StableClasses.inducedEquiv (stableClass (.mk F)))) =
+            stableClass (.mk ((stabMap
+              ((LinearEquiv.refl ℂ (OrbitRep H × M.Space)).restrictScalars ℝ)
+              (fun _ _ ↦ rfl) F).comp (orbitTransferMap H M.Space)))) → e&#39; = e</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-7d9f39ad394f503d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bd64a91eb0bcdb98">
+<h3><a href="#d-bd64a91eb0bcdb98">TomDieck.exercise_I_4_14_8</a></h3>
+<p>I.(4.14), Exercise 8 (p. 37). Let <code>H</code> be a closed subgroup of finite index of a locally compact group <code>G</code>. For a pointed <code>H</code>-space <code>X</code> the smash product <code>⋀_{gH} (gH ×_H X)</code> is the quotient of the space <code>m X = Hom_H(G, X)</code>, which is the product of the spaces <code>gH ×_H X</code>, in which the points with at least one coordinate <code>x₀</code> are identified to one point. The action of <code>G</code> on <code>m X</code> induces a continuous action of <code>G</code> on this quotient, and the base point is fixed. If <code>V^c</code> is the one-point compactification of a representation space <code>V</code> of <code>H</code>, then <code>(m V)^c ≅ ⋀_{gH} (gH ×_H V^c)</code> as pointed <code>G</code>-spaces. A pointed <code>H</code>-map <code>f : X → Y</code> induces a pointed <code>G</code>-map <code>⋀ f</code> with <code>⋀ f [y] = [f ∘ y]</code>, and taking homotopies yields a map <code>[X, Y]⁰_H → [⋀ (gH ×_H X), ⋀ (gH ×_H Y)]⁰_G</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_4_14_8 {G : Type u} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [LocallyCompactSpace G] (H : Subgroup G) [H.FiniteIndex] (hH : IsClosed (H : Set G)) :
+    (∀ (X : Type v) [TopologicalSpace X] [MulAction H X] [ContinuousSMul H X] (x₀ : X),
+      (∀ h : H, h • x₀ = x₀) →
+        ContinuousSMul G (SmashInduced H x₀) ∧
+        (∃ c : Coinduced H X ≃ₜ (Coinduced.RightCosets H → X),
+          IsCollapse (fun z ↦ SmashInduced.mk x₀ (c.symm z)) {z | ∃ q, z q = x₀}
+            (SmashInduced.base H x₀)) ∧
+        (∀ (g : G) (y : Coinduced H X),
+          g • SmashInduced.mk x₀ y = SmashInduced.mk x₀ (g • y)) ∧
+        ∀ g : G, g • SmashInduced.base H x₀ = SmashInduced.base H x₀) ∧
+    (∀ (V : Type v) [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+      [DistribMulAction H V] [SMulCommClass H ℝ V] [ContinuousSMul H V],
+      ∃ e : OnePoint (Coinduced H V) ≃ₜ SmashInduced H (∞ : OnePoint V),
+        e ∞ = SmashInduced.base H ∞ ∧ (∀ (g : G) z, e (g • z) = g • e z) ∧
+        ∀ v : Coinduced H V, e v = SmashInduced.mk ∞ (coindToOnePoint v)) ∧
+    ∀ (X Y : Type v) [TopologicalSpace X] [MulAction H X] [ContinuousSMul H X]
+      [TopologicalSpace Y] [MulAction H Y] [ContinuousSMul H Y] (x₀ : X) (y₀ : Y)
+      (hx₀ : ∀ h : H, h • x₀ = x₀),
+      (∀ (f : PointedEquivariantMap H X Y x₀ y₀) (y : Coinduced H X),
+        (SmashInduced.map hx₀ f).1 (SmashInduced.mk x₀ y) =
+          SmashInduced.mk y₀ (SmashInduced.post f.1 f.1.map_smul y)) ∧
+      ∃ F : PointedEquivariantHomotopyClasses H X Y x₀ y₀ →
+          PointedEquivariantHomotopyClasses G (SmashInduced H x₀) (SmashInduced H y₀)
+            (SmashInduced.base H x₀) (SmashInduced.base H y₀),
+        ∀ f, F (.mk f) = .mk (SmashInduced.map hx₀ f)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-bd64a91eb0bcdb98/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21b26593d9e7c738">
+<h3><a href="#d-21b26593d9e7c738">TomDieck.display_IV_2_17</a></h3>
+<p>(2.17) (p. 245). Let <code>H</code> be a subgroup of a finite group <code>G</code>. For a complex representation <code>V</code> of <code>H</code> let <code>m V = Hom_H(G, V)</code> be the induced representation of <code>G</code>. A pointed <code>H</code>-map <code>f : S^V → S^V</code> induces, by I.(4.14), Exercise 8, the pointed <code>G</code>-map <code>⋀ f</code> of <code>⋀_{gH} (gH ×_H S^V) ≅ S^{m V}</code>; let <code>m f : S^{m V} → S^{m V}</code> be this map. There is exactly one map <code>m̃ : ω₀ᴴ → ω₀ᴳ</code> with <code>m̃[f] = [m f]</code>, and <code>I_G m = m̃ I_H</code>, where <code>m : A(H) → A(G)</code> is the multiplicative induction of (2.16). The map <code>m̃</code> preserves products and the unit, and <code>d_K(m̃ z) = ∏_ω d_{H_ω}(z)</code> for a subgroup <code>K</code> of <code>G</code>, the product over the orbits <code>ω</code> of <code>H</code> on <code>G/K</code>, where <code>H_ω</code> is the stabilizer in <code>H</code> of a point of <code>ω</code>.</p><pre class="source" tabindex="0"><code>theorem display_IV_2_17 {G : Type} [Group G] [Finite G] (H : Subgroup G) :
+    (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+      [DistribMulAction H V] [SMulCommClass H ℂ V],
+      ∃ e : OnePoint (MulIndRep H V) ≃ₜ SmashInduced H (∞ : OnePoint V),
+        e ∞ = SmashInduced.base H ∞ ∧ (∀ (g : G) z, e (g • z) = g • e z) ∧
+        (∀ v : MulIndRep H V, e v = SmashInduced.mk ∞ v.toSphere) ∧
+        ∀ (f : SphereSelfMap H V) (z : OnePoint (MulIndRep H V)),
+          e ((mulIndSphereMap f).1 z) = (SmashInduced.map onePoint_smul_infty f).1 (e z)) ∧
+    ∃ m : StableStem H →* StableStem G,
+      (∀ (V : Type) [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+        [DistribMulAction H V] [SMulCommClass H ℂ V] (f : SphereSelfMap H V),
+        m (stemClass f) = stemClass (mulIndSphereMap f)) ∧
+      (∀ x : BurnsideRing H,
+        burnsideStemEquiv G (BurnsideRing.mulInd H x) = m (burnsideStemEquiv H x)) ∧
+      (∀ (K : Subgroup G) (z : StableStem H), stemDegree K (m z) =
+        ∏ᶠ ω : orbitRel.Quotient H (G ⧸ K), stemDegree (stabilizer H ω.out) z) ∧
+      ∀ m&#39; : StableStem H → StableStem G,
+        (∀ (M : ComplexModule H) (f : SphereSelfMap H M.Space),
+          m&#39; (stemClass f) = stemClass (mulIndSphereMap f)) → m&#39; = m</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-21b26593d9e7c738/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L219">Source · L219 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3fec322a64252efe">
+<h3><a href="#d-3fec322a64252efe">TomDieck.exercise_IV_2_22_7</a></h3>
+<p>(2.22), Exercise 7 (p. 248): the relations (2.15) and (2.17), <code>I_G e = ẽ I_H</code> and <code>I_G m = m̃ I_H</code>, for a subgroup <code>H</code> of a finite group <code>G</code>. The maps <code>ẽ</code> (<code>TopComb.stemInduction</code>) and <code>m̃</code> (<code>TopComb.stemMulInd</code>) are described in <code>TomDieck.display_IV_2_15</code> and <code>TomDieck.display_IV_2_17</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_IV_2_22_7 {G : Type} [Group G] [Finite G] [TopologicalSpace G]
+    [DiscreteTopology G] (H : Subgroup G) (x : BurnsideRing H) :
+    burnsideStemEquiv G (BurnsideRing.ind H x) = stemInduction H (burnsideStemEquiv H x) ∧
+      burnsideStemEquiv G (BurnsideRing.mulInd H x) = stemMulInd H (burnsideStemEquiv H x)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-3fec322a64252efe/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L55">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c3dcde85dfd0a14f">
+<h3><a href="#d-c3dcde85dfd0a14f">TomDieck.exercise_IV_2_22_8</a></h3>
+<p>(2.22), Exercise 8 (p. 248): <code>m_H^G(X) = Hom_H(G, X)</code> is a <code>G</code>-ENR if <code>X</code> is an <code>H</code>-ENR, for a closed subgroup <code>H</code> of finite index of a compact group <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_IV_2_22_8 {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] (H : Subgroup G) [H.FiniteIndex] (hH : IsClosed (H : Set G)) {X : Type*}
+    [TopologicalSpace X] [MulAction H X] (hX : IsGENR H X) : IsGENR G (Coinduced H X)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c3dcde85dfd0a14f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2StemMaps.lean#L261">Source · L261 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIVSection2StemMaps.lean#L63">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemInduction.InductionIndex/">TopComb.EquivariantHomotopy.StableStemInduction.InductionIndex</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemInduction.StemFixedPoints/">TopComb.EquivariantHomotopy.StableStemInduction.StemFixedPoints</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemInduction.StemMulInduction/">TopComb.EquivariantHomotopy.StableStemInduction.StemMulInduction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterIV.Section2TransferLie/">TomDieck.ChapterIV.Section2TransferLie</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

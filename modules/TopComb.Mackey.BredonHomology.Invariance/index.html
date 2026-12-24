@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.BredonHomology.Invariance · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.BredonHomology.Invariance of TopComb. Homotopy invariance and excision for Bredon homology and cohomology. Let G be a finite group and M a Mackey functor.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.BredonHomology.Invariance/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.BredonHomology.Invariance">
+<meta property="og:description" content="Lean module TopComb.Mackey.BredonHomology.Invariance of TopComb. Homotopy invariance and excision for Bredon homology and cohomology. Let G be a finite group and M a Mackey functor.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.BredonHomology.Invariance/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.BredonHomology.Invariance">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.BredonHomology.Invariance of TopComb. Homotopy invariance and excision for Bredon homology and cohomology. Let G be a finite group and M a Mackey functor.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Invariance</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homotopy invariance and excision for Bredon homology and cohomology</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a finite group and <code>M</code> a Mackey functor. If a <code>G</code>-map <code>h : (X, A) → (Y, B)</code> induces isomorphisms on the singular homology of the pairs <code>(Hom_G(S, X), Hom_G(S, A))</code> for all transitive <code>G</code>-sets <code>S</code>, then it induces isomorphisms on Bredon homology and cohomology with coefficients in <code>M</code> (<code>MackeyFunctor.isIso_bredonHomology_map</code>, <code>MackeyFunctor.isIso_bredonCohomology_map</code>): over the orbit category the chain functors are projective, so <code>h</code> is a chain homotopy equivalence. This gives</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.BredonHomology.Invariance</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-dbdad601e7c1c927">
+<h3><a href="#d-dbdad601e7c1c927">TopComb.intModuleIso</a></h3>
+<p>An additive equivalence as an isomorphism of <code>ℤ</code>-modules.</p><pre class="source" tabindex="0"><code>def intModuleIso {A B : ModuleCat.{u + 1} ℤ} (e : A ≃+ B) : A ≅ B where
+  hom := ModuleCat.ofHom (functorIntLinear e.toAddMonoidHom)
+  inv := ModuleCat.ofHom (functorIntLinear e.symm.toAddMonoidHom)
+  hom_inv_id := by ext x; exact e.symm_apply_apply x
+  inv_hom_id := by ext x; exact e.apply_symm_apply x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f54fd431985b7927">
+<h3><a href="#d-f54fd431985b7927">TopComb.isIso_homologyMap_hom</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_homologyMap_hom {C ι : Type*} [Category* C] [Preadditive C] {c : ComplexShape ι}
+    {K L : HomologicalComplex C c} [∀ i, K.HasHomology i] [∀ i, L.HasHomology i]
+    (e : HomotopyEquiv K L) (i : ι) : IsIso (HomologicalComplex.homologyMap e.hom i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e556709584a2b1a9">
+<h3><a href="#d-e556709584a2b1a9">TopComb.map_comp_eq_of_isIso</a></h3>
+<p>A functor which inverts a common retraction of two maps identifies the two maps.</p><pre class="source" tabindex="0"><code>theorem map_comp_eq_of_isIso {C D : Type*} [Category* C] [Category* D] (F : C ⥤ D) {A B Z : C}
+    {i₀ i₁ : A ⟶ B} (p : B ⟶ A) (h₀ : i₀ ≫ p = 𝟙 A) (h₁ : i₁ ≫ p = 𝟙 A) (hp : IsIso (F.map p))
+    (f : B ⟶ Z) : F.map (i₀ ≫ f) = F.map (i₁ ≫ f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f921e313c9009350">
+<h3><a href="#d-f921e313c9009350">TopComb.MackeyFunctor.orbitChains</a></h3>
+<p>The Bredon chain complex formed over the transitive <code>G</code>-sets.</p><pre class="source" tabindex="0"><code>def orbitChains : GSpacePair G ⥤ ChainComplex (ModuleCat.{u + 1} ℤ) ℕ :=
+  orbitSystem G ⋙
+    (functorTensor (orbitInclusion G ⋙ M.covariantModule)).mapHomologicalComplex _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0a72ea8140be942">
+<h3><a href="#d-d0a72ea8140be942">TopComb.MackeyFunctor.orbitCochains</a></h3>
+<p>The Bredon cochain complex formed over the transitive <code>G</code>-sets.</p><pre class="source" tabindex="0"><code>def orbitCochains : (GSpacePair G)ᵒᵖ ⥤ CochainComplex (ModuleCat.{u + 1} ℤ) ℕ :=
+  (orbitSystem G).op ⋙
+    TauCeti.ChainComplex.linearYonedaFunctor ℤ ((orbitInclusion G).op ⋙ M.contravariantModule)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e00c04133dd7eb26">
+<h3><a href="#d-e00c04133dd7eb26">TopComb.MackeyFunctor.orbitChainsIso</a></h3>
+<p>The chain complex (9.4) can be formed over the orbit category.</p><pre class="source" tabindex="0"><code>def orbitChainsIso : M.orbitChains ≅ M.bredonChains :=
+  NatIso.ofComponents (fun P =&gt; HomologicalComplex.Hom.isoOfComponents
+      (fun n =&gt; intModuleIso (M.tensorOrbitEquiv (((bredonSystem G).obj P).X n)))
+      fun i j _ =&gt; ModuleCat.hom_ext (LinearMap.ext fun z =&gt;
+        (M.tensorOrbitEquiv_naturality (((bredonSystem G).obj P).d i j) z).symm))
+    fun h =&gt; HomologicalComplex.hom_ext _ _ fun n =&gt; ModuleCat.hom_ext (LinearMap.ext fun z =&gt;
+      M.tensorOrbitEquiv_naturality (((bredonSystem G).map h).f n) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8c2ccb7f6f6585e">
+<h3><a href="#d-f8c2ccb7f6f6585e">TopComb.MackeyFunctor.orbitCochainsIso</a></h3>
+<p>The cochain complex (9.5) can be formed over the orbit category.</p><pre class="source" tabindex="0"><code>def orbitCochainsIso : M.bredonCochains ≅ M.orbitCochains :=
+  NatIso.ofComponents (fun P =&gt; HomologicalComplex.Hom.isoOfComponents
+      (fun n =&gt; intModuleIso
+        (M.homOrbitEquiv (((bredonSystem G).obj P.unop).X n)).toAddEquiv)
+      fun _ _ _ =&gt; ModuleCat.hom_ext (LinearMap.ext fun _ =&gt; rfl))
+    fun _ =&gt; HomologicalComplex.hom_ext _ _ fun _ =&gt; ModuleCat.hom_ext (LinearMap.ext fun _ =&gt; rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0362d3b7e11c5d7">
+<h3><a href="#d-c0362d3b7e11c5d7">TopComb.MackeyFunctor.quasiIso_orbitSystem_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem quasiIso_orbitSystem_map (hh : ∀ (S : OrbitSets G) (n : ℕ),
+    IsIso (TopPair.singularHomologyMap (fixedPairMap (𝟙 S.obj) h) TopPair.intCoeff.{u} n)) :
+    QuasiIso ((orbitSystem G).map h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ba6c02539e4686d">
+<h3><a href="#d-0ba6c02539e4686d">TopComb.MackeyFunctor.homotopyEquivalences_orbitSystem_map</a></h3>
+<p>A <code>G</code>-map inducing isomorphisms on the homology of all fixed point pairs is a chain homotopy equivalence over the orbit category.</p><pre class="source" tabindex="0"><code>theorem homotopyEquivalences_orbitSystem_map (hh : ∀ (S : OrbitSets G) (n : ℕ),
+    IsIso (TopPair.singularHomologyMap (fixedPairMap (𝟙 S.obj) h) TopPair.intCoeff.{u} n)) :
+    HomologicalComplex.homotopyEquivalences _ _ ((orbitSystem G).map h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-798660ce22d7d38f">
+<h3><a href="#d-798660ce22d7d38f">TopComb.MackeyFunctor.isIso_bredonHomology_map</a></h3>
+<p>A <code>G</code>-map inducing isomorphisms on the homology of all fixed point pairs induces isomorphisms on Bredon homology.</p><pre class="source" tabindex="0"><code>theorem isIso_bredonHomology_map (hh : ∀ (S : OrbitSets G) (n : ℕ),
+    IsIso (TopPair.singularHomologyMap (fixedPairMap (𝟙 S.obj) h) TopPair.intCoeff.{u} n)) (n : ℕ) :
+    IsIso ((M.bredonHomology n).map h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L191">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-11b53a4ec0b1506e">
+<h3><a href="#d-11b53a4ec0b1506e">TopComb.MackeyFunctor.isIso_bredonCohomology_map</a></h3>
+<p>A <code>G</code>-map inducing isomorphisms on the homology of all fixed point pairs induces isomorphisms on Bredon cohomology.</p><pre class="source" tabindex="0"><code>theorem isIso_bredonCohomology_map (hh : ∀ (S : OrbitSets G) (n : ℕ),
+    IsIso (TopPair.singularHomologyMap (fixedPairMap (𝟙 S.obj) h) TopPair.intCoeff.{u} n))
+    (n : ℕ) : IsIso ((M.bredonCohomology n).map h.op)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L199">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f0ab4850f4324873">
+<h3><a href="#d-f0ab4850f4324873">TopComb.MackeyFunctor.cylinderContraction</a></h3>
+<p>The straight-line contraction <code>(x, t) ↦ (x, τ t)</code> on the fixed points of a cylinder.</p><pre class="source" tabindex="0"><code>def cylinderContraction (S : Action FintypeCat.{u} G) :
+    (homMap (𝟙 S) (P.cylinderProj ≫ P.cylinderIncl 0)).hom.Homotopy
+      (homMap (𝟙 S) (𝟙 P.cylinder)).hom where
+  toFun x := ⟨fun s =&gt; ((x.2 s).1, x.1 * (x.2 s).2), fun g s =&gt; by rw [map_smul]; rfl⟩
+  continuous_toFun := continuous_hom_iff.2 fun s =&gt;
+    have h : Continuous fun x : unitInterval × (S.V →[G] P.cylinder.carrier) =&gt; x.2 s :=
+      (continuous_eval_hom s).comp continuous_snd
+    (continuous_fst.comp h).prodMk (continuous_fst.mul (continuous_snd.comp h))
+  map_zero_left _ := MulActionHom.ext fun _ =&gt; Prod.ext rfl (zero_mul _)
+  map_one_left _ := MulActionHom.ext fun _ =&gt; Prod.ext rfl (one_mul _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa3befd64fad25bb">
+<h3><a href="#d-fa3befd64fad25bb">TopComb.MackeyFunctor.cylinderPairContraction</a></h3>
+<p>The contraction of the fixed points of a cylinder, as a homotopy of maps of pairs.</p><pre class="source" tabindex="0"><code>def cylinderPairContraction (S : Action FintypeCat.{u} G) :
+    TopPair.Homotopy (fixedPairMap (𝟙 S) P.cylinderProj ≫ fixedPairMap (𝟙 S) (P.cylinderIncl 0))
+      (𝟙 (fixedPairObj S P.cylinder)) := by
+  rw [fixedPairMap_comp, ← fixedPairMap_id S P.cylinder, Category.id_comp]
+  exact TopPair.ofSubsetHomotopy (B := homSub S P.cylinder) (B&#39; := homSub S P.cylinder)
+    (cylinderContraction P S) fun _ _ hx =&gt; hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0d5572da6a30c5a">
+<h3><a href="#d-a0d5572da6a30c5a">TopComb.MackeyFunctor.isIso_fixedPairMap_cylinderProj</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_fixedPairMap_cylinderProj (P : GSpacePair G) (S : Action FintypeCat.{u} G) (n : ℕ) :
+    IsIso (TopPair.singularHomologyMap (fixedPairMap (𝟙 S) P.cylinderProj)
+      TopPair.intCoeff.{u} n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dca0a3fdf88134c5">
+<h3><a href="#d-dca0a3fdf88134c5">TopComb.MackeyFunctor.bredonHomology_map_eq</a></h3>
+<p>Homotopy invariance of Bredon homology: <code>G</code>-homotopic maps of pairs induce the same homomorphism.</p><pre class="source" tabindex="0"><code>theorem bredonHomology_map_eq {f₀ f₁ : P ⟶ Q} (H : GHomotopic f₀ f₁) (n : ℕ) :
+    (M.bredonHomology n).map f₀ = (M.bredonHomology n).map f₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-34d349cd31f77e91">
+<h3><a href="#d-34d349cd31f77e91">TopComb.MackeyFunctor.bredonCohomology_map_eq</a></h3>
+<p>Homotopy invariance of Bredon cohomology: <code>G</code>-homotopic maps of pairs induce the same homomorphism.</p><pre class="source" tabindex="0"><code>theorem bredonCohomology_map_eq {f₀ f₁ : P ⟶ Q} (H : GHomotopic f₀ f₁) (n : ℕ) :
+    (M.bredonCohomology n).map f₀.op = (M.bredonCohomology n).map f₁.op</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L195">Source · L195 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c539ba279b2aaf08">
+<h3><a href="#d-c539ba279b2aaf08">TopComb.MackeyFunctor.homInto</a></h3>
+<p>The set of <code>G</code>-maps with values in a subset.</p><pre class="source" tabindex="0"><code>def homInto (S : Action FintypeCat.{u} G) (V : Set P.carrier) : Set (S.V →[G] P.carrier) :=
+  {f | ∀ s, f s ∈ V}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6d9fbe03d9dc719">
+<h3><a href="#d-f6d9fbe03d9dc719">TopComb.MackeyFunctor.isOpen_homInto</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_homInto {S : Action FintypeCat.{u} G} {V : Set P.carrier} (hV : IsOpen V) :
+    IsOpen (homInto P S V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b27e288cf3441b7b">
+<h3><a href="#d-b27e288cf3441b7b">TopComb.MackeyFunctor.isInducing_coe_hom</a></h3>
+<pre class="source" tabindex="0"><code>theorem isInducing_coe_hom (S : Action FintypeCat.{u} G) :
+    Topology.IsInducing fun (f : S.V →[G] P.carrier) s =&gt; f s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e320a861a3abc7f">
+<h3><a href="#d-3e320a861a3abc7f">TopComb.MackeyFunctor.isEmbedding_homMap_exciseIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEmbedding_homMap_exciseIncl (S : Action FintypeCat.{u} G) :
+    Topology.IsEmbedding (homMap (𝟙 S) (P.exciseIncl A hA))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bfdd928e4cd38a5">
+<h3><a href="#d-0bfdd928e4cd38a5">TopComb.MackeyFunctor.homInto_union</a></h3>
+<pre class="source" tabindex="0"><code>theorem homInto_union (hAU : closure A ⊆ interior P.sub) (S : OrbitSets G)
+    (f : S.obj.V →[G] P.carrier) :
+    f ∈ homInto P S.obj (interior P.sub) ∨ f ∈ homInto P S.obj (closure A)ᶜ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-634c537f99911ef0">
+<h3><a href="#d-634c537f99911ef0">TopComb.MackeyFunctor.exists_homMap_exciseIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_homMap_exciseIncl {S : Action FintypeCat.{u} G} {f : S.V →[G] P.carrier}
+    (hf : f ∈ homInto P S (closure A)ᶜ) :
+    ∃ α : S.V →[G] (P.excise A hA).carrier, homMap (𝟙 S) (P.exciseIncl A hA) α = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f85fe3a3a17b59e9">
+<h3><a href="#d-f85fe3a3a17b59e9">TopComb.MackeyFunctor.isIso_fixedPairMap_exciseIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIso_fixedPairMap_exciseIncl (hAU : closure A ⊆ interior P.sub) (S : OrbitSets G)
+    (n : ℕ) : IsIso (TopPair.singularHomologyMap (fixedPairMap (𝟙 S.obj) (P.exciseIncl A hA))
+      TopPair.intCoeff.{u} n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4c46bec16c74937">
+<h3><a href="#d-d4c46bec16c74937">TopComb.MackeyFunctor.isIso_bredonHomology_excision</a></h3>
+<p>Excision for Bredon homology: <code>H_n(X ∖ A, U ∖ A; M) ≅ H_n(X, U; M)</code> for an invariant subset <code>A</code> whose closure lies in the interior of <code>U</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_bredonHomology_excision (hAU : closure A ⊆ interior P.sub) (n : ℕ) :
+    IsIso ((M.bredonHomology n).map (P.exciseIncl A hA))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L296">Source · L296 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f2008e04d851daa9">
+<h3><a href="#d-f2008e04d851daa9">TopComb.MackeyFunctor.isIso_bredonCohomology_excision</a></h3>
+<p>Excision for Bredon cohomology: <code>H^n(X, U; M) ≅ H^n(X ∖ A, U ∖ A; M)</code> for an invariant subset <code>A</code> whose closure lies in the interior of <code>U</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_bredonCohomology_excision (hAU : closure A ⊆ interior P.sub) (n : ℕ) :
+    IsIso ((M.bredonCohomology n).map (P.exciseIncl A hA).op)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/BredonHomology/Invariance.lean#L302">Source · L302 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/MackeyBredonHomology.lean#L231">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.Projective/">TopComb.Mackey.BredonHomology.Projective</a><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Excision</span><span class="ref muted">TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance</span><span class="ref muted">Mathlib.Algebra.Homology.DerivedCategory.KProjective</span><span class="ref muted">Mathlib.CategoryTheory.Abelian.Projective.Basic</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GCW.CellularComparison.BredonCochains/">TopComb.GCW.CellularComparison.BredonCochains</a><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.Discrete/">TopComb.Mackey.BredonHomology.Discrete</a><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.PairSequence/">TopComb.Mackey.BredonHomology.PairSequence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

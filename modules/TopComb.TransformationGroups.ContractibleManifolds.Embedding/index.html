@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.ContractibleManifolds.Embedding · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.ContractibleManifolds.Embedding of TopComb. Embeddings in orthogonal actions. The last assertion of Corollary V.2.2 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 232.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.ContractibleManifolds.Embedding/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.ContractibleManifolds.Embedding">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.ContractibleManifolds.Embedding of TopComb. Embeddings in orthogonal actions. The last assertion of Corollary V.2.2 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 232.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.ContractibleManifolds.Embedding/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.ContractibleManifolds.Embedding">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.ContractibleManifolds.Embedding of TopComb. Embeddings in orthogonal actions. The last assertion of Corollary V.2.2 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 232.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Embedding</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Embeddings in orthogonal actions</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The last assertion of Corollary V.2.2 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 232. Let <code>M</code> be a simply connected action of complementary dimension <code>m</code>, for an orthogonal action <code>ρ</code> of <code>G</code> on <code>ℝᵈ⁺¹</code>, and let <code>n = m + d + 1</code> be the dimension of <code>M</code>. If <code>m + 1 = n - d ≥ 5</code>, then <code>M</code> embeds equivariantly in an orthogonal action on <code>Sⁿ⁺¹</code>. By Theorem V.2.1 <code>M</code> is the model <code>{(w, x) ∈ ℝᵈ⁺¹ × X | ‖w‖ = φ(x)}</code> over the orbit space <code>X</code>. It is the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.ContractibleManifolds.Embedding</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4a168b5076b51e4c">
+<h3><a href="#d-4a168b5076b51e4c">TopComb.SumCoordinates</a></h3>
+<p>Orthogonal coordinates of the representation <code>ρ ⊕ 1</code> on <code>ℝᵏ × ℝ</code>: a homomorphism <code>σ : G → O(k + 1)</code> and an isometry <code>L</code> that carries <code>ρ ⊕ 1</code> to <code>σ</code>.</p><pre class="source" tabindex="0"><code>structure SumCoordinates {G : Type} [Group G] [TopologicalSpace G] {k : ℕ}
+    (ρ : G →* Matrix.orthogonalGroup (Fin k) ℝ) where
+   
+  hom : G →* Matrix.orthogonalGroup (Fin (k + 1)) ℝ
+   
+  coord : WithLp 2 (EuclideanSpace ℝ (Fin k) × ℝ) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (k + 1))
+  continuous_hom : Continuous hom
+  coord_apply : ∀ g v, coord (WithLp.toLp 2 (orthogonalOp ρ g v.fst, v.snd)) =
+    orthogonalOp hom g (coord v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L271">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8bda6e8bda065947">
+<h3><a href="#d-8bda6e8bda065947">TopComb.nonempty_sumCoordinates</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonempty_sumCoordinates {G : Type} [Group G] [TopologicalSpace G] {k : ℕ}
+    {ρ : G →* Matrix.orthogonalGroup (Fin k) ℝ} (hρ : Continuous ρ) :
+    Nonempty (SumCoordinates ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L276">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2ab2b00ecb22c92">
+<h3><a href="#d-e2ab2b00ecb22c92">TopComb.JoinModel</a></h3>
+<p>The model for <code>ρ ⊕ 1</code> over <code>X</code>: the space of the <code>(w, t, x)</code> with <code>‖(w, t)‖ = φ(x)</code>.</p><pre class="source" tabindex="0"><code>abbrev JoinModel {G : Type} [Group G] [TopologicalSpace G] {k : ℕ}
+    {ρ : G →* Matrix.orthogonalGroup (Fin k) ℝ} (S : SumCoordinates ρ) {X : Type}
+    (φ : X → ℝ) : Type := ComplementaryModel S.hom φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L281">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e0ef9fd31953346">
+<h3><a href="#d-8e0ef9fd31953346">TopComb.JoinModel.dir</a></h3>
+<p>The coordinate <code>w</code>.</p><pre class="source" tabindex="0"><code>def dir (p : JoinModel S φ) : EuclideanSpace ℝ (Fin k) := (S.coord.symm p.vec).fst</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L286">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9053a2567aa3ba85">
+<h3><a href="#d-9053a2567aa3ba85">TopComb.JoinModel.alt</a></h3>
+<p>The coordinate <code>t</code>.</p><pre class="source" tabindex="0"><code>def alt (p : JoinModel S φ) : ℝ := (S.coord.symm p.vec).snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L291">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fef18711a4b12b28">
+<h3><a href="#d-fef18711a4b12b28">TopComb.JoinModel.coord_dir_alt</a></h3>
+<pre class="source" tabindex="0"><code>theorem coord_dir_alt (p : JoinModel S φ) : S.coord (WithLp.toLp 2 (dir p, alt p)) = p.vec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L296">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bacf6149f060815f">
+<h3><a href="#d-bacf6149f060815f">TopComb.JoinModel.ext_dir_alt</a></h3>
+<pre class="source" tabindex="0"><code>theorem ext_dir_alt {p q : JoinModel S φ} (h₁ : dir p = dir q) (h₂ : alt p = alt q)
+    (h₃ : p.base = q.base) : p = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L301">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ce8ccb2779caab88">
+<h3><a href="#d-ce8ccb2779caab88">TopComb.JoinModel.symm_coord_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem symm_coord_smul (g : G) (p : JoinModel S φ) :
+    S.coord.symm (g • p).vec = WithLp.toLp 2 (orthogonalOp ρ g (dir p), alt p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L306">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f2b562d7a9f6d738">
+<h3><a href="#d-f2b562d7a9f6d738">TopComb.JoinModel.dir_smul</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem dir_smul (g : G) (p : JoinModel S φ) : dir (g • p) = orthogonalOp ρ g (dir p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-756d647831e6874b">
+<h3><a href="#d-756d647831e6874b">TopComb.JoinModel.alt_smul</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem alt_smul (g : G) (p : JoinModel S φ) : alt (g • p) = alt p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L316">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-83809722ddf61b82">
+<h3><a href="#d-83809722ddf61b82">TopComb.JoinModel.norm_dir_alt</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_dir_alt (p : JoinModel S φ) : ‖dir p‖ ^ 2 + alt p ^ 2 = φ p.base ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L321">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b005b38cc91ce574">
+<h3><a href="#d-b005b38cc91ce574">TopComb.JoinModel.ofDirAlt</a></h3>
+<p>The point <code>(w, t, x)</code> of the model.</p><pre class="source" tabindex="0"><code>def ofDirAlt (hφ₀ : ∀ x, 0 ≤ φ x) (w : EuclideanSpace ℝ (Fin k)) (t : ℝ) (x : X)
+    (h : ‖w‖ ^ 2 + t ^ 2 = φ x ^ 2) : JoinModel S φ :=
+  ComplementaryModel.mk (S.coord (WithLp.toLp 2 (w, t))) x (by
+    rw [S.coord.norm_map, ← sq_eq_sq₀ (norm_nonneg _) (hφ₀ x), WithLp.prod_norm_sq_eq_of_L2, ← h,
+      ← sq_abs t]
+    rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L326">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b9e45182aea86a02">
+<h3><a href="#d-b9e45182aea86a02">TopComb.JoinModel.dir_ofDirAlt</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem dir_ofDirAlt : dir (ofDirAlt S hφ₀ w t x h) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L331">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e38579eff8ac0485">
+<h3><a href="#d-e38579eff8ac0485">TopComb.JoinModel.alt_ofDirAlt</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem alt_ofDirAlt : alt (ofDirAlt S hφ₀ w t x h) = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L336">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0794c4412b8a85a1">
+<h3><a href="#d-0794c4412b8a85a1">TopComb.JoinModel.base_ofDirAlt</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem base_ofDirAlt : (ofDirAlt S hφ₀ w t x h).base = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L341">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-796821952fd9c176">
+<h3><a href="#d-796821952fd9c176">TopComb.JoinModel.continuous_dir</a></h3>
+<pre class="source" tabindex="0"><code>@[fun_prop] theorem continuous_dir : Continuous (dir : JoinModel S φ → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L346">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2630550dd6278a1">
+<h3><a href="#d-d2630550dd6278a1">TopComb.JoinModel.continuous_alt</a></h3>
+<pre class="source" tabindex="0"><code>@[fun_prop] theorem continuous_alt : Continuous (alt : JoinModel S φ → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L351">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-88b9bfdf7fe8083c">
+<h3><a href="#d-88b9bfdf7fe8083c">TopComb.JoinModel.continuous_ofDirAlt</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_ofDirAlt (hφ₀ : ∀ x, 0 ≤ φ x) {P : Type*} [TopologicalSpace P]
+    {w : P → EuclideanSpace ℝ (Fin k)} {t : P → ℝ} {x : P → X} (hw : Continuous w)
+    (ht : Continuous t) (hx : Continuous x) (h : ∀ p, ‖w p‖ ^ 2 + t p ^ 2 = φ (x p) ^ 2) :
+    Continuous fun p =&gt; ofDirAlt S hφ₀ (w p) (t p) (x p) (h p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L356">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a7e8bf74280528b4">
+<h3><a href="#d-a7e8bf74280528b4">TopComb.JoinModel.exists_isEmbedding</a></h3>
+<p>The model for <code>ρ</code> in the model for <code>ρ ⊕ 1</code>: the points with <code>t = 0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isEmbedding (hφ₀ : ∀ x, 0 ≤ φ x) :
+    ∃ j : ComplementaryModel ρ φ → JoinModel S φ, IsEmbedding j ∧
+      ∀ (g : G) (p : ComplementaryModel ρ φ), j (g • p) = g • j p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L361">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b3810edcca91911">
+<h3><a href="#d-0b3810edcca91911">TopComb.JoinModel.mem_fixedPoints_iff</a></h3>
+<p>The fixed points are the points with <code>w = 0</code>.</p><pre class="source" tabindex="0"><code>theorem mem_fixedPoints_iff {p : JoinModel S φ} :
+    p ∈ fixedPoints G (JoinModel S φ) ↔ dir p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L366">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d4cd4d0a6dfef88">
+<h3><a href="#d-0d4cd4d0a6dfef88">TopComb.JoinModel.fixedPointsHomeomorph</a></h3>
+<p>The fixed point set is the double of <code>X</code>.</p><pre class="source" tabindex="0"><code>def fixedPointsHomeomorph (hφ₀ : ∀ x, 0 ≤ φ x) :
+    DoubleModel φ ≃ₜ fixedPoints G (JoinModel S φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L371">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-62afec5c54cb5c75">
+<h3><a href="#d-62afec5c54cb5c75">TopComb.JoinModel.exists_orbit_homeomorph</a></h3>
+<p>The nonfixed orbits are equivalent to the unit sphere of <code>ρ</code>.</p><pre class="source" tabindex="0"><code>theorem exists_orbit_homeomorph [CompactSpace G] {p : JoinModel S φ}
+    (hp : p ∉ fixedPoints G (JoinModel S φ)) :
+    ∃ e : orbit G p ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin k)) 1, ∀ (g : G) (y : orbit G p),
+      (e (g • y) : EuclideanSpace ℝ (Fin k)) = orthogonalOp ρ g (e y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L376">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ca6caa9ad1456b7">
+<h3><a href="#d-1ca6caa9ad1456b7">TopComb.JoinModel.isComplementaryAction</a></h3>
+<p>The action on the model for <code>ρ ⊕ 1</code> is an action with fixed point set of complementary dimension <code>m + 1</code> for <code>ρ</code>, if <code>X</code> is a compact acyclic <code>(m + 1)</code>-manifold with boundary <code>φ⁻¹(0)</code>.</p><pre class="source" tabindex="0"><code>theorem JoinModel.isComplementaryAction {G : Type} [Group G] [TopologicalSpace G] [CompactSpace G]
+    {d m : ℕ} {ρ : G →* Matrix.orthogonalGroup (Fin (d + 1)) ℝ} (S : SumCoordinates ρ)
+    {X : Type} [TopologicalSpace X] [T2Space X] [CompactSpace X]
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    (hρt : ∀ u v : EuclideanSpace ℝ (Fin (d + 1)), ‖u‖ = 1 → ‖v‖ = 1 →
+      ∃ g, orthogonalOp ρ g u = v)
+    (hX : IsManifoldWithBoundaryOfDim X m) (hXa : Cech.IsAcyclic X) {φ : X → ℝ} (hφ : Continuous φ)
+    (hφ₀ : ∀ x, 0 ≤ φ x) (hB : ∀ x, φ x = 0 ↔ x ∈ manifoldBoundary X m) :
+    IsComplementaryAction ρ (m + 1) (JoinModel S φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L265">Source · L265 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L381">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-384429abc7e7490d">
+<h3><a href="#d-384429abc7e7490d">TopComb.IsComplementaryAction.exists_isEmbedding</a></h3>
+<p>The last assertion of Corollary V.2.2 (Bredon, *Introduction to Compact Transformation Groups*, Corollary V.2.2, p. 232). A simply connected action of dimension <code>n = m + d + 1</code>, with fixed point set of complementary dimension <code>m</code>, embeds equivariantly in an orthogonal action on <code>Sⁿ⁺¹</code>, if <code>n - d = m + 1 ≥ 5</code>.</p><pre class="source" tabindex="0"><code>theorem IsComplementaryAction.exists_isEmbedding {G : Type} [Group G] [TopologicalSpace G]
+    [CompactSpace G] {d m : ℕ} {ρ : G →* Matrix.orthogonalGroup (Fin (d + 1)) ℝ} {M : Type}
+    [TopologicalSpace M] [T2Space M] [SecondCountableTopology M] [CompactSpace M] [MulAction G M]
+    [ContinuousSMul G M] [SimplyConnectedSpace M] (h : IsComplementaryAction ρ m M)
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) (hρ : Continuous ρ) (hm : 5 ≤ m + 1) :
+    ∃ σ : G →* Matrix.orthogonalGroup (Fin (m + d + 1 + 1 + 1)) ℝ, Continuous σ ∧
+      ∃ j : M → sphere (0 : EuclideanSpace ℝ (Fin (m + d + 1 + 1 + 1))) 1, IsEmbedding j ∧
+        ∀ (g : G) (x : M), (j (g • x) : EuclideanSpace ℝ (Fin (m + d + 1 + 1 + 1))) =
+          orthogonalOp σ g (j x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ContractibleManifolds/Embedding.lean#L290">Source · L290 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ContractibleManifolds.lean#L386">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.ContractibleManifolds.OrthogonalActions/">TopComb.TransformationGroups.ContractibleManifolds.OrthogonalActions</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CompactTransformationGroups.ChapterV.LinearActions/">CompactTransformationGroups.ChapterV.LinearActions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

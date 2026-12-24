@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CompactClassifyingFiltration.FreeStages · TopComb</title>
+<meta name="description" content="Lean module TopComb.CompactClassifyingFiltration.FreeStages of TopComb. Highly connected free complexes of a compact Lie group. Let G be a compact Lie group.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CompactClassifyingFiltration.FreeStages/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CompactClassifyingFiltration.FreeStages">
+<meta property="og:description" content="Lean module TopComb.CompactClassifyingFiltration.FreeStages of TopComb. Highly connected free complexes of a compact Lie group. Let G be a compact Lie group.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CompactClassifyingFiltration.FreeStages/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CompactClassifyingFiltration.FreeStages">
+<meta name="twitter:description" content="Lean module TopComb.CompactClassifyingFiltration.FreeStages of TopComb. Highly connected free complexes of a compact Lie group. Let G be a compact Lie group.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FreeStages</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Highly connected free complexes of a compact Lie group</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>Let <code>G</code> be a compact Lie group. A <code>FreeStage G n</code> is a compact free <code>G</code>-complex <code>X</code> of dimension less than <code>n</code> such that the maps of the boundaries of the cubes of dimension less than <code>n</code> to <code>X</code> are null-homotopic; thus <code>X</code> is <code>(n - 2)</code>-connected.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CompactClassifyingFiltration.FreeStages</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-92777a65809431da">
+<h3><a href="#d-92777a65809431da">TopComb.FreeStage</a></h3>
+<p>A compact free <code>G</code>-complex of dimension less than <code>n</code> such that the maps of the boundaries of the cubes of dimension less than <code>n</code> are null-homotopic.</p><pre class="source" tabindex="0"><code>structure FreeStage (n : ℕ) where
+   
+  carrier : Type u
+  [top : TopologicalSpace carrier]
+  [act : MulAction G carrier]
+  [cts : ContinuousSMul G carrier]
+  [cpt : CompactSpace carrier]
+   
+  complex : GCWComplex G (univ : Set carrier)
+  skeletonLT_eq : complex.skeletonLT n = univ
+  free : ∀ (g : G) (x : carrier), g • x = x → g = 1
+  spheresNull : ∀ k &lt; n, SpheresNull carrier k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d8851e2c1d07bad">
+<h3><a href="#d-8d8851e2c1d07bad">TopComb.FreeStage.Step</a></h3>
+<p>The attachment of finitely many free <code>n</code>-cells to a stage which gives the next stage.</p><pre class="source" tabindex="0"><code>structure FreeStage.Step {n : ℕ} (X : FreeStage G n) (Y : FreeStage G (n + 1)) where
+   
+  incl : C(X.carrier, Y.carrier)
+  isClosedEmbedding_incl : IsClosedEmbedding incl
+  incl_smul : ∀ (g : G) x, incl (g • x) = g • incl x
+   
+  cells : GCellAttachment.{u, u, u} G (range incl) univ n
+  isotropy_eq : ∀ j, cells.isotropy j = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ea50b01c4ae1fe4">
+<h3><a href="#d-6ea50b01c4ae1fe4">TopComb.GCellAttachment.compactSpace_of_finite</a></h3>
+<p>A space obtained from a compact space by attaching finitely many cells is compact.</p><pre class="source" tabindex="0"><code>theorem GCellAttachment.compactSpace_of_finite {X : Type u} [TopologicalSpace X] [MulAction G X]
+    [ContinuousSMul G X] {A : Set X} (hA : IsCompact A) {n : ℕ}
+    (c : GCellAttachment.{u, u, u} G A univ n) [Finite c.ι] : CompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CompactClassifyingFiltration.lean#L423">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01214c65d1398672">
+<h3><a href="#d-01214c65d1398672">TopComb.FreeStage.exists_attach</a></h3>
+<p>Attaching finitely many free <code>n</code>-cells to a compact free <code>G</code>-complex of dimension less than <code>n</code>: the result, with its structure of a <code>G</code>-complex.</p><pre class="source" tabindex="0"><code>theorem FreeStage.exists_attach [T2Space G] {n : ℕ} (X : FreeStage G n) {J : Type u} [Finite J]
+    (ψ : J → C(sphere (0 : Fin n → ℝ) 1, X.carrier)) :
+    ∃ (Z : Type u) (_ : TopologicalSpace Z) (_ : MulAction G Z) (_ : ContinuousSMul G Z)
+      (i : C(X.carrier, Z)) (K : GCWComplex G (univ : Set Z))
+      (c : GCellAttachment.{u, u, u} G (range i) univ n), CompactSpace Z ∧
+      IsClosedEmbedding i ∧ (∀ (g : G) x, i (g • x) = g • i x) ∧ (∀ j, c.isotropy j = ⊥) ∧
+      K.skeletonLT n = range i ∧ K.skeletonLT (n + 1) = univ ∧
+      (∀ (g : G) (z : Z), g • z = z → g = 1) ∧ (∀ j, (i.comp (ψ j)).Nullhomotopic) ∧
+      Nonempty (J ≃ c.ι)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CompactClassifyingFiltration.lean#L430">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b9a3b7fb9cacaf6b">
+<h3><a href="#d-b9a3b7fb9cacaf6b">TopComb.FreeStage.exists_next</a></h3>
+<p>The next stage. For a compact Lie group finitely many free <code>n</code>-cells can be attached to a stage for <code>n</code> such that the result is a stage for <code>n + 1</code>.</p><pre class="source" tabindex="0"><code>theorem FreeStage.exists_next (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) {n : ℕ}
+    (X : FreeStage G n) : ∃ Y : FreeStage G (n + 1), Nonempty (X.Step Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CompactClassifyingFiltration.lean#L437">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d74c01e252cb07e">
+<h3><a href="#d-8d74c01e252cb07e">TopComb.FreeStage.nonempty_zero</a></h3>
+<p>The empty stage.</p><pre class="source" tabindex="0"><code>theorem FreeStage.nonempty_zero : Nonempty (FreeStage G 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/CompactClassifyingFiltration/FreeStages.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CompactClassifyingFiltration.lean#L444">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CompactClassifyingFiltration.FreeContraction/">TopComb.CompactClassifyingFiltration.FreeContraction</a><a class="ref" href="../../modules/TopComb.AdditiveInvariant.PointedClasses.FixedInducedComplexes/">TopComb.AdditiveInvariant.PointedClasses.FixedInducedComplexes</a><a class="ref" href="../../modules/TopComb.FiniteSkeletonModels.CellTransport/">TopComb.FiniteSkeletonModels.CellTransport</a><a class="ref" href="../../modules/TopComb.HomotopyRepresentations.TorusJoins.AttachmentChains/">TopComb.HomotopyRepresentations.TorusJoins.AttachmentChains</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CompactClassifyingFiltration.FreeComplex/">TopComb.CompactClassifyingFiltration.FreeComplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

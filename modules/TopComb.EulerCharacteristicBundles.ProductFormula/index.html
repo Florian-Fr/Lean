@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EulerCharacteristicBundles.ProductFormula · TopComb</title>
+<meta name="description" content="Lean module TopComb.EulerCharacteristicBundles.ProductFormula of TopComb. The product formula for Euler characteristics in every universe. χ(X × Y) = χ(X) χ(Y) for compact Euclidean neighbourhood retracts is proved in …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EulerCharacteristicBundles.ProductFormula/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EulerCharacteristicBundles.ProductFormula">
+<meta property="og:description" content="Lean module TopComb.EulerCharacteristicBundles.ProductFormula of TopComb. The product formula for Euler characteristics in every universe. χ(X × Y) = χ(X) χ(Y) for compact Euclidean neighbourhood retracts is proved in …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EulerCharacteristicBundles.ProductFormula/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EulerCharacteristicBundles.ProductFormula">
+<meta name="twitter:description" content="Lean module TopComb.EulerCharacteristicBundles.ProductFormula of TopComb. The product formula for Euler characteristics in every universe. χ(X × Y) = χ(X) χ(Y) for compact Euclidean neighbourhood retracts is proved in …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProductFormula</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The product formula for Euler characteristics in every universe</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p><code>χ(X × Y) = χ(X) χ(Y)</code> for compact Euclidean neighbourhood retracts is proved in <code>TopComb.EulerCharacteristic.SingularComparison</code> for spaces in the lowest universe, by comparison with singular cohomology. A Euclidean neighbourhood retract is homeomorphic to a subspace of some <code>ℝᴺ</code>, and Čech cohomology does not depend on the universe (<code>Cech.cohomologyEquivOfHomeomorph</code>), so the formula holds for spaces in all universes (<code>IsENR.eulerChar_prod_univ</code>). The version for pairs is…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EulerCharacteristicBundles.ProductFormula</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ddfcfd161546e3bb">
+<h3><a href="#d-ddfcfd161546e3bb">TopComb.Cech.cohomologyEquivOfHomeomorph</a></h3>
+<p>Čech cohomology of homeomorphic pairs, for spaces in any two universes.</p><pre class="source" tabindex="0"><code>def cohomologyEquivOfHomeomorph {M : ModuleCat.{max u v} R} {M&#39; : ModuleCat.{max w v} R}
+    (τ : M ≃ₗ[R] M&#39;) (n : ℕ) :
+    cohomology PUnit.{1} X&#39; B M&#39; n ≃ₗ[R] cohomology PUnit.{1} X A M n :=
+  let N : ModuleCat.{max (max u w) v} R := ModuleCat.of R (ULift.{max u w v} M)
+  let σ : M ≃ₗ[R] N := ULift.moduleEquiv.symm
+  let e₁ : ULift.{max u w} X ≃ₜ X := Homeomorph.ulift
+  let e₂ : ULift.{max u w} X ≃ₜ X&#39; := e₁.trans e.symm
+  have h₂ : e₂ ⁻¹&#39; B = e₁ ⁻¹&#39; A := by
+    subst h
+    exact congrArg (fun f : ULift.{max u w} X → X =&gt; f ⁻¹&#39; A)
+      (funext fun x =&gt; e.apply_symm_apply (e₁ x))
+  (cohomologyEquivOfUniv.{w, v, u} e₂ h₂ (τ.symm.trans σ) n).symm.trans
+    (cohomologyEquivOfUniv.{u, v, w} e₁ rfl σ n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EulerCharacteristicBundles.lean#L75">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d81da44545ec32dd">
+<h3><a href="#d-d81da44545ec32dd">TopComb.Cech.eulerChar_eq_of_homeomorph_univ</a></h3>
+<p>The Euler characteristic does not depend on the universe: homeomorphic pairs have the same Euler characteristic.</p><pre class="source" tabindex="0"><code>theorem eulerChar_eq_of_homeomorph_univ : eulerChar X&#39; B = eulerChar X A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b248c0980c06cd14">
+<h3><a href="#d-b248c0980c06cd14">TopComb.Cech.cohomologyFG_of_homeomorph_univ</a></h3>
+<p>Homeomorphic pairs in any two universes are of finite type together.</p><pre class="source" tabindex="0"><code>theorem cohomologyFG_of_homeomorph_univ (hX : CohomologyFG X A intCoeff.{u}) :
+    CohomologyFG X&#39; B intCoeff.{w}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b4d402ee7b1f45d">
+<h3><a href="#d-5b4d402ee7b1f45d">TopComb.IsENR.exists_homeomorph_type</a></h3>
+<p>A Euclidean neighbourhood retract is homeomorphic to one in the lowest universe.</p><pre class="source" tabindex="0"><code>theorem exists_homeomorph_type {X : Type u} [TopologicalSpace X] (h : IsENR X) :
+    ∃ (Z : Type) (_ : TopologicalSpace Z), IsENR Z ∧ Nonempty (X ≃ₜ Z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe27507624fd6601">
+<h3><a href="#d-fe27507624fd6601">TopComb.IsENR.eulerChar_prod_univ</a></h3>
+<p>The product formula for Euler characteristics: <code>χ(X × Y) = χ(X) χ(Y)</code> for compact Euclidean neighbourhood retracts in any universes.</p><pre class="source" tabindex="0"><code>theorem eulerChar_prod_univ [CompactSpace X] [CompactSpace Y] (hX : IsENR X) (hY : IsENR Y) :
+    eulerChar (X × Y) ∅ = eulerChar X ∅ * eulerChar Y ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EulerCharacteristicBundles.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-38e2a45d3b5d1352">
+<h3><a href="#d-38e2a45d3b5d1352">TopComb.prodUnivHomeomorph</a></h3>
+<p>The product <code>A × Y</code> as a subspace of <code>X × Y</code>.</p><pre class="source" tabindex="0"><code>def _root_.TopComb.prodUnivHomeomorph (A : Set X) (Y : Type w) [TopologicalSpace Y] :
+    ↥(A ×ˢ (univ : Set Y)) ≃ₜ ↥A × Y :=
+  (Homeomorph.Set.prod A univ).trans ((Homeomorph.refl _).prodCongr (Homeomorph.Set.univ Y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8245fa8aed41dc00">
+<h3><a href="#d-8245fa8aed41dc00">TopComb.IsENR.eulerChar_prod_pair</a></h3>
+<p>The product formula for pairs: <code>(X × Y, A × Y)</code> is of finite type and <code>χ(X × Y, A × Y) = χ(X, A) χ(Y)</code> for compact Euclidean neighbourhood retracts <code>X</code>, <code>Y</code> and a closed subspace <code>A</code> which is one as well.</p><pre class="source" tabindex="0"><code>theorem eulerChar_prod_pair [CompactSpace X] [CompactSpace Y] (hX : IsENR X) (hY : IsENR Y)
+    {A : Set X} (hAc : IsClosed A) (hA : IsENR ↥A) :
+    CohomologyFG (X × Y) (A ×ˢ univ) intCoeff ∧
+      eulerChar (X × Y) (A ×ˢ univ) = eulerChar X A * eulerChar Y ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EulerCharacteristicBundles/ProductFormula.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EulerCharacteristicBundles.lean#L91">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EulerCharacteristicBundles.UniverseChange/">TopComb.EulerCharacteristicBundles.UniverseChange</a><a class="ref" href="../../modules/TopComb.EulerCharacteristic.SingularComparison/">TopComb.EulerCharacteristic.SingularComparison</a></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AdditiveInvariant.RetractsOver.TrivialFactors/">TopComb.AdditiveInvariant.RetractsOver.TrivialFactors</a><a class="ref" href="../../modules/TopComb.EulerCharacteristicBundles.TorusTrick/">TopComb.EulerCharacteristicBundles.TorusTrick</a><a class="ref" href="../../modules/TopComb.EulerCharacteristicBundles.WeylAcyclic/">TopComb.EulerCharacteristicBundles.WeylAcyclic</a><a class="ref" href="../../modules/TopComb.EulerCharacteristicFibrations.ProperFibration/">TopComb.EulerCharacteristicFibrations.ProperFibration</a><a class="ref" href="../../modules/TopComb.GCW.LefschetzCompact.UnitSpheres/">TopComb.GCW.LefschetzCompact.UnitSpheres</a><a class="ref" href="../../modules/TomDieck.ChapterII.Section8Bundles/">TomDieck.ChapterII.Section8Bundles</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

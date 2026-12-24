@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts of TopComb. Homotopy extension and lifting controlled by the dimension of the orbit spaces of the strata. Let G be a compact Lie group, (M, A) a pair of compact G-ENRs and f : Y → Z a G-map.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts of TopComb. Homotopy extension and lifting controlled by the dimension of the orbit spaces of the strata. Let G be a compact Lie group, (M, A) a pair of compact G-ENRs and f : Y → Z a G-map.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts of TopComb. Homotopy extension and lifting controlled by the dimension of the orbit spaces of the strata. Let G be a compact Lie group, (M, A) a pair of compact G-ENRs and f : Y → Z a G-map.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StrataLifts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homotopy extension and lifting controlled by the dimension of the orbit spaces of the strata</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a compact Lie group, <code>(M, A)</code> a pair of compact <code>G</code>-ENRs and <code>f : Y → Z</code> a <code>G</code>-map. For a subgroup <code>K</code> let <code>M_(K)</code> be the set of points of orbit type <code>G/K</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.SuspensionLie.StrataLifts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-3db059925851ed07">
+<h3><a href="#d-3db059925851ed07">TopComb.HasExtensionLifting</a></h3>
+<p>The equivariant homotopy extension and lifting property of a pair <code>(C, D)</code> of subsets of a <code>G</code>-space for a map <code>f : Y → Z</code>: a <code>G</code>-homotopy <code>h</code> on <code>C × 0 ∪ D × I</code> with values in <code>Z</code> and a <code>G</code>-map <code>κ : D → Y</code> with <code>f ∘ κ = h(1, ·)</code> extend to a <code>G</code>-homotopy <code>H</code> on <code>C × I</code> and a <code>G</code>-map <code>L : C → Y</code> with <code>f ∘ L = H(1, ·)</code>. (Homotopies are parametrized as <code>I × X</code>.)</p><pre class="source" tabindex="0"><code>def HasExtensionLifting (C D : Set X) (f : C(Y, Z)) : Prop :=
+  ∀ h : I × X → Z, ContinuousOn h ({0} ×ˢ C ∪ univ ×ˢ D) →
+    (∀ (g : G) t x, (t, x) ∈ ({0} ×ˢ C ∪ univ ×ˢ D : Set (I × X)) →
+      h (t, g • x) = g • h (t, x)) →
+    ∀ κ : X → Y, ContinuousOn κ D → (∀ (g : G), ∀ a ∈ D, κ (g • a) = g • κ a) →
+      (∀ a ∈ D, f (κ a) = h (1, a)) →
+      ∃ H : I × X → Z, ∃ L : X → Y, ContinuousOn H (univ ×ˢ C) ∧
+        (∀ (g : G) t, ∀ x ∈ C, H (t, g • x) = g • H (t, x)) ∧
+        (∀ p ∈ ({0} ×ˢ C ∪ univ ×ˢ D : Set (I × X)), H p = h p) ∧
+        ContinuousOn L C ∧ (∀ (g : G), ∀ x ∈ C, L (g • x) = g • L x) ∧ (∀ a ∈ D, L a = κ a) ∧
+        ∀ x ∈ C, f (L x) = H (1, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SuspensionLie.lean#L130">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2ca5220244babb81">
+<h3><a href="#d-2ca5220244babb81">TopComb.RelGCWComplex.hasExtensionLifting</a></h3>
+<p>A relative <code>G</code>-complex <code>(C, D)</code> has the homotopy extension and lifting property for a <code>G</code>-map <code>f</code> if for each <code>n</code>-cell of type <code>G/K</code> the map <code>f^K</code> has the disk lifting property in dimension <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem RelGCWComplex.hasExtensionLifting {G : Type v} [Group G] [TopologicalSpace G] {X : Type u}
+    [TopologicalSpace X] [MulAction G X] [MulAction G Y] [MulAction G Z] [ContinuousSMul G X]
+    [ContinuousSMul G Y] [ContinuousSMul G Z] {C D : Set X} (K : RelGCWComplex G C D) (f : C(Y, Z))
+    (hfG : ∀ (g : G) y, f (g • y) = g • f y)
+    (hf : ∀ n (j : K.cell n), HasDiskLifting (fixedSetMap f hfG (K.isotropy n j)) n) :
+    HasExtensionLifting G C D f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SuspensionLie.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d45d50f3c97da6b4">
+<h3><a href="#d-d45d50f3c97da6b4">TopComb.IsGENR.exists_lift_step</a></h3>
+<p>Extension of lifts over one more orbit type. Let <code>M</code> be a compact <code>G</code>-ENR and <code>B' ⊆ B</code> closed invariant subspaces which are <code>G</code>-ENRs, such that all points of <code>B ∖ B'</code> have type <code>G/K</code> and <code>dim (B ∖ B')/G ≤ n</code>. Let <code>p : E → Z</code> be a <code>G</code>-map with an equivariant lifting function such that <code>p^K</code> has the strict disk lifting property in dimensions at most <code>n</code>. Then every equivariant lift on <code>B'</code> of an equivariant map <code>b : M → Z</code> extends to an equivariant lift on <code>B</code>.</p><pre class="source" tabindex="0"><code>theorem IsGENR.exists_lift_step (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {Λ : EquivariantMap G (mappingPathSub p) C(I, E)}
+    (hΛ : ∀ z, Λ z 0 = z.1.1 ∧ ∀ t, p (Λ z t) = z.1.2 t)
+    (hM : IsGENR G M) {B&#39; B : SubMulAction G M} (hB&#39;B : B&#39; ≤ B) (hB&#39; : IsClosed (B&#39; : Set M))
+    (hB : IsClosed (B : Set M)) (hB&#39;G : IsGENR G B&#39;) (hBG : IsGENR G B) {K : Subgroup G}
+    (htype : ∀ x ∈ B, x ∉ B&#39; → orbitTypeOf G x = OrbitType.mk K) {n : ℕ}
+    (hn : HasCoveringDimLE (Quotient.mk (orbitRel G M) &#39;&#39; ((B : Set M) \ B&#39;) :
+      Set (orbitRel.Quotient G M)) n)
+    (hpK : ∀ q ≤ n, HasStrictDiskLifting (fixedSetMap p.toContinuousMap p.map_smul K) q)
+    (b : C(M, Z)) (hbG : ∀ (g : G) x, b (g • x) = g • b x) {f : M → E} (hf : ContinuousOn f B&#39;)
+    (hfG : ∀ (g : G), ∀ x ∈ B&#39;, f (g • x) = g • f x) (hfb : ∀ x ∈ B&#39;, p (f x) = b x) :
+    ∃ F : M → E, ContinuousOn F B ∧ (∀ (g : G), ∀ x ∈ B, F (g • x) = g • F x) ∧ EqOn F f B&#39; ∧
+      ∀ x ∈ B, p (F x) = b x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SuspensionLie.lean#L146">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1d951660ebe1dd69">
+<h3><a href="#d-1d951660ebe1dd69">TopComb.IsGENR.exists_lift_of_fibration</a></h3>
+<p>Extension of equivariant lifts controlled by the dimension of orbit spaces. Let <code>G</code> be a compact Lie group, <code>M</code> a compact <code>G</code>-ENR, <code>A</code> a closed invariant subspace which is a <code>G</code>-ENR, and <code>p : E → Z</code> a <code>G</code>-map with an equivariant lifting function, that is, a <code>G</code>-fibration. For each isotropy group <code>K</code> of a point of <code>M ∖ A</code> let there be <code>n</code> with <code>dim (M_(K) ∖ A)/G ≤ n</code> such that <code>p^K : E^K → Z^K</code> has the strict disk lifting property in dimensions at most <code>n</code>. Then every equivariant lift on <code>A</code> of an equivariant map <code>b : M → Z</code> extends to an equivariant lift on <code>M</code>. Compare T. tom Dieck, *Transformation Groups*, II (2.5), for <code>G</code>-complexes.</p><pre class="source" tabindex="0"><code>theorem IsGENR.exists_lift_of_fibration (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {Λ : EquivariantMap G (mappingPathSub p) C(I, E)}
+    (hΛ : ∀ z, Λ z 0 = z.1.1 ∧ ∀ t, p (Λ z t) = z.1.2 t)
+    (hM : IsGENR G M) {A : SubMulAction G M} (hA : IsClosed (A : Set M)) (hAG : IsGENR G A)
+    (hp : ∀ x ∉ A, ∃ n : ℕ, HasCoveringDimLE (Quotient.mk (orbitRel G M) &#39;&#39;
+      (TopComb.pointsOfType G (stabilizer G x) \ A) : Set (orbitRel.Quotient G M)) n ∧
+      ∀ q ≤ n, HasStrictDiskLifting (fixedSetMap p.toContinuousMap p.map_smul (stabilizer G x)) q)
+    (b : C(M, Z)) (hbG : ∀ (g : G) x, b (g • x) = g • b x) {f : M → E} (hf : ContinuousOn f A)
+    (hfG : ∀ (g : G), ∀ x ∈ A, f (g • x) = g • f x) (hfb : ∀ x ∈ A, p (f x) = b x) :
+    ∃ F : C(M, E), (∀ (g : G) x, F (g • x) = g • F x) ∧ EqOn F f A ∧ ∀ x, p (F x) = b x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SuspensionLie.lean#L154">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-88777313effabe3c">
+<h3><a href="#d-88777313effabe3c">TopComb.IsGENR.hasExtensionLifting</a></h3>
+<p>The homotopy extension and lifting property controlled by the dimension of orbit spaces. Let <code>G</code> be a compact Lie group, <code>M</code> a compact <code>G</code>-ENR, <code>A</code> a closed invariant subspace which is a <code>G</code>-ENR, and <code>f : Y → Z</code> a <code>G</code>-map. For each isotropy group <code>K</code> of a point of <code>M ∖ A</code> let there be <code>n</code> with <code>dim (M_(K) ∖ A)/G ≤ n</code> such that <code>f^K : Y^K → Z^K</code> has the disk lifting property in dimensions at most <code>n</code>. Then <code>(M, A)</code> has the equivariant homotopy extension and lifting property for <code>f</code>. This is II (2.5) of T. tom Dieck, *Transformation Groups*, with <code>G</code>-ENRs in place of <code>G</code>-complexes.</p><pre class="source" tabindex="0"><code>theorem IsGENR.hasExtensionLifting (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) {M : Type v}
+    [TopologicalSpace M] [CompactSpace M] [MulAction G M] (hM : IsGENR G M) {A : SubMulAction G M}
+    (hA : IsClosed (A : Set M)) (hAG : IsGENR G A) (f : C(Y, Z))
+    (hfG : ∀ (g : G) y, f (g • y) = g • f y)
+    (hf : ∀ x ∉ A, ∃ n : ℕ, HasCoveringDimLE (Quotient.mk (orbitRel G M) &#39;&#39;
+      (TopComb.pointsOfType G (stabilizer G x) \ A) : Set (orbitRel.Quotient G M)) n ∧
+      ∀ q ≤ n, HasDiskLifting (fixedSetMap f hfG (stabilizer G x)) q) :
+    HasExtensionLifting G (univ : Set M) (A : Set M) f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SuspensionLie.lean#L162">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-70a9a522b6c0b75c">
+<h3><a href="#d-70a9a522b6c0b75c">TopComb.hasExtensionLifting_onePoint</a></h3>
+<p>Homotopy extension and lifting on <code>S^V</code>. Let <code>V</code> be a finite-dimensional representation of the compact Lie group <code>G</code>, <code>A</code> a closed invariant subspace of <code>S^V</code> which is a <code>G</code>-ENR, and <code>f : Y → Z</code> a <code>G</code>-map. For the isotropy groups <code>K</code> of the points outside <code>A</code> let <code>f^K</code> have the disk lifting property in dimensions at most <code>dim V^K - dim WK</code>. Then <code>(S^V, A)</code> has the equivariant homotopy extension and lifting property for <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem hasExtensionLifting_onePoint (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {V : Type v} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [DistribMulAction G V] [SMulCommClass G ℝ V] [ContinuousSMul G V]
+    {A : SubMulAction G (OnePoint V)} (hA : IsClosed (A : Set (OnePoint V))) (hAG : IsGENR G A)
+    (f : C(Y, Z)) (hfG : ∀ (g : G) y, f (g • y) = g • f y)
+    (hf : ∀ x ∉ A, ∀ q ≤ finrank ℝ (repFixed V (stabilizer G x)) - weylDim (stabilizer G x),
+      HasDiskLifting (fixedSetMap f hfG (stabilizer G x)) q) :
+    HasExtensionLifting G (univ : Set (OnePoint V)) (A : Set (OnePoint V)) f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/SuspensionLie/StrataLifts.lean#L273">Source · L273 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SuspensionLie.lean#L170">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantRetracts.StrataExtension.SphereExtension/">TopComb.EquivariantRetracts.StrataExtension.SphereExtension</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.SuspensionLie.StratumLifts/">TopComb.EquivariantHomotopy.SuspensionLie.StratumLifts</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.HomotopyRepDegreesLie.CellwiseLifting/">TopComb.EquivariantHomotopy.HomotopyRepDegreesLie.CellwiseLifting</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.HomotopyRepLie.RetractComplexes/">TopComb.EquivariantHomotopy.HomotopyRepLie.RetractComplexes</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.SuspensionLie.LoopLifting/">TopComb.EquivariantHomotopy.SuspensionLie.LoopLifting</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Evasive.OrbitSimplices · TopComb</title>
+<meta name="description" content="Lean module TopComb.Evasive.OrbitSimplices of TopComb. The fixed point set of a simplicial action as a simplicial complex. Let a group G act on a finite simplicial complex K by simplicial maps.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Evasive.OrbitSimplices/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Evasive.OrbitSimplices">
+<meta property="og:description" content="Lean module TopComb.Evasive.OrbitSimplices of TopComb. The fixed point set of a simplicial action as a simplicial complex. Let a group G act on a finite simplicial complex K by simplicial maps.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Evasive.OrbitSimplices/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Evasive.OrbitSimplices">
+<meta name="twitter:description" content="Lean module TopComb.Evasive.OrbitSimplices of TopComb. The fixed point set of a simplicial action as a simplicial complex. Let a group G act on a finite simplicial complex K by simplicial maps.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrbitSimplices</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The fixed point set of a simplicial action as a simplicial complex</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let a group <code>G</code> act on a finite simplicial complex <code>K</code> by simplicial maps. An element of <code>G</code> may map a simplex to itself without fixing its vertices, and then the fixed point set <code>|K|^G</code> is not a subcomplex of <code>K</code>. It is the realization of another complex: its vertices are the orbits of vertices that are simplices of <code>K</code>, and a set of orbits is a simplex if the union of the orbits is a simplex of <code>K</code>. A vertex of this complex corresponds to the barycentre of the orbit.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Evasive.OrbitSimplices</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-41a78b3cfdeca7c3">
+<h3><a href="#d-41a78b3cfdeca7c3">TopComb.invariantFaces</a></h3>
+<p>The simplices of <code>K</code> that are mapped to themselves by all elements of <code>G</code>.</p><pre class="source" tabindex="0"><code>def invariantFaces : Set (Finset V) :=
+  {σ | σ ∈ K ∧ ∀ g : G, ∀ v ∈ σ, g • v ∈ σ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L90">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-667bf0477b8908b0">
+<h3><a href="#d-667bf0477b8908b0">TopComb.orbitSimplices</a></h3>
+<p>The complex of the invariant simplices: a nonempty finite set of orbits is a simplex if the union of the orbits is a simplex of <code>K</code>.</p><pre class="source" tabindex="0"><code>def orbitSimplices : PreAbstractSimplicialComplex (MulAction.orbitRel.Quotient G V) where
+  faces := {T | T.Nonempty ∧ ∃ σ ∈ K, ∀ v, v ∈ σ ↔ orbitQuotMk G v ∈ T}
+  isRelLowerSet_faces := by
+    classical
+    rintro T ⟨hT, σ, hσ, h⟩
+    refine ⟨hT, fun T&#39; hT&#39; hne =&gt; ⟨hne, σ.filter (orbitQuotMk G · ∈ T&#39;), ?_, fun v =&gt; ?_⟩⟩
+    · obtain ⟨o, ho⟩ := hne
+      obtain ⟨v, rfl⟩ := Quotient.exists_rep o
+      exact (K.isRelLowerSet_faces hσ).2 (Finset.filter_subset _ _)
+        ⟨v, Finset.mem_filter.2 ⟨(h v).2 (hT&#39; ho), ho⟩⟩
+    · rw [Finset.mem_filter, h]
+      exact and_iff_right_of_imp fun hv =&gt; hT&#39; hv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L98">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d66cfabb5e45210">
+<h3><a href="#d-6d66cfabb5e45210">TopComb.mem_orbitSimplices</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_orbitSimplices {T : Finset (MulAction.orbitRel.Quotient G V)} :
+    T ∈ orbitSimplices K G ↔ T.Nonempty ∧ ∃ σ ∈ K, ∀ v, v ∈ σ ↔ orbitQuotMk G v ∈ T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L106">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e7c6011c34798e6e">
+<h3><a href="#d-e7c6011c34798e6e">TopComb.orbitSimplices_le_quotient</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitSimplices_le_quotient :
+    orbitSimplices K G ≤ (K.quotient G).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L114">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-93b51f48bae11f89">
+<h3><a href="#d-93b51f48bae11f89">TopComb.mem_fixedPoints_realization_iff</a></h3>
+<p>A point of the realization is fixed if and only if its barycentric coordinates are constant on the orbits.</p><pre class="source" tabindex="0"><code>theorem mem_fixedPoints_realization_iff {x : K.Realization} :
+    x ∈ MulAction.fixedPoints G K.Realization ↔ ∀ (g : G) (v : V), x.1 (g • v) = x.1 v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L122">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a80638eadb50173c">
+<h3><a href="#d-a80638eadb50173c">TopComb.support_mem_invariantFaces</a></h3>
+<p>The simplex that contains a fixed point in its interior is invariant.</p><pre class="source" tabindex="0"><code>theorem support_mem_invariantFaces {x : K.Realization}
+    (hx : x ∈ MulAction.fixedPoints G K.Realization) : x.1.support ∈ invariantFaces K G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L130">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6430faee7d7497b">
+<h3><a href="#d-d6430faee7d7497b">TopComb.realizationOrbitMap_apply_of_mem_fixedPoints</a></h3>
+<p>The coordinates of the image of a fixed point in <code>|K/G|</code>.</p><pre class="source" tabindex="0"><code>theorem realizationOrbitMap_apply_of_mem_fixedPoints [Finite V] {x : K.Realization}
+    (hx : x ∈ MulAction.fixedPoints G K.Realization) (v : V) :
+    (realizationOrbitMap K G x).1 (orbitQuotMk G v) =
+      (Nat.card {w : V // orbitQuotMk G w = orbitQuotMk G v} : ℝ) * x.1 v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b8591e20a68a668">
+<h3><a href="#d-7b8591e20a68a668">TopComb.fixedPointsHomeomorphPolyhedron</a></h3>
+<p>The fixed point set of a simplicial action on a finite complex <code>K</code> is the realization of the complex of the invariant simplices, here as a polyhedron in <code>|K/G|</code>.</p><pre class="source" tabindex="0"><code>def fixedPointsHomeomorphPolyhedron [Finite V] : MulAction.fixedPoints G K.Realization ≃ₜ
+    {y : (K.quotient G).Realization // y.1.support ∈ orbitSimplices K G}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L146">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f97c43b8f2da4c6">
+<h3><a href="#d-2f97c43b8f2da4c6">TopComb.fixedPointsHomeomorphOrbitSimplices</a></h3>
+<p>The fixed point set of a simplicial action on a finite complex <code>K</code> is homeomorphic to the realization of the complex of the invariant simplices (on its set of vertices).</p><pre class="source" tabindex="0"><code>def fixedPointsHomeomorphOrbitSimplices [Finite V] :
+    MulAction.fixedPoints G K.Realization ≃ₜ (orbitSimplices K G).vertexComplex.Realization :=
+  (fixedPointsHomeomorphPolyhedron K G).trans
+    (subcomplexPolyhedronHomeomorph orbitSimplices_le_quotient).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L154">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ae19a0f437d1df56">
+<h3><a href="#d-ae19a0f437d1df56">TopComb.eulerChar_fixedPoints_realization</a></h3>
+<p>The Euler characteristic of the fixed point set of a simplicial action on a finite complex <code>K</code> is the number of the invariant simplices, where a simplex that is the union of <code>m</code> orbits of vertices is counted with the sign <code>(-1)^(m-1)</code>.</p><pre class="source" tabindex="0"><code>theorem eulerChar_fixedPoints_realization [Finite V] :
+    TauCeti.eulerChar (MulAction.fixedPoints G K.Realization) =
+      ∑ᶠ σ ∈ invariantFaces K G, (-1 : ℤ) ^ ((orbitQuotMk G &#39;&#39; (σ : Set V)).ncard + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Evasive/OrbitSimplices.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EvasiveFixedPoints.lean#L170">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Smith.Singular/">TopComb.Smith.Singular</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.ContiguityRealization/">PaperLib.AlgebraicTopology.SimplicialComplex.ContiguityRealization</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.CWComplex.EulerCharacteristic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Evasive.FixedPoints/">TopComb.Evasive.FixedPoints</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

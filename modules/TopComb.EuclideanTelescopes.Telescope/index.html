@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EuclideanTelescopes.Telescope · TopComb</title>
+<meta name="description" content="Lean module TopComb.EuclideanTelescopes.Telescope of TopComb. The telescope of an open embedding. Let e : X → X be an open embedding.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EuclideanTelescopes.Telescope/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EuclideanTelescopes.Telescope">
+<meta property="og:description" content="Lean module TopComb.EuclideanTelescopes.Telescope of TopComb. The telescope of an open embedding. Let e : X → X be an open embedding.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EuclideanTelescopes.Telescope/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EuclideanTelescopes.Telescope">
+<meta name="twitter:description" content="Lean module TopComb.EuclideanTelescopes.Telescope of TopComb. The telescope of an open embedding. Let e : X → X be an open embedding.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Telescope</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The telescope of an open embedding</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>e : X → X</code> be an open embedding. Its *telescope* <code>TopComb.Telescope e</code> is the direct limit of the sequence <code>X → X → X → ⋯</code> with all maps <code>e</code>: the quotient of <code>ℕ × X</code> by the relation <code>(m, x) ∼ (n, y) ↔ eⁿ x = eᵐ y</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EuclideanTelescopes.Telescope</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-528a31a6ff378b24">
+<h3><a href="#d-528a31a6ff378b24">TopComb.telescopeSetoid</a></h3>
+<p>The relation <code>(m, x) ∼ (n, y) ↔ eⁿ x = eᵐ y</code> on <code>ℕ × X</code>, for an injective map <code>e : X → X</code>.</p><pre class="source" tabindex="0"><code>def telescopeSetoid {e : X → X} (he : Injective e) : Setoid (ℕ × X) where
+  r a b := e^[b.1] a.2 = e^[a.1] b.2
+  iseqv :=
+    { refl := fun _ =&gt; rfl
+      symm := fun h =&gt; h.symm
+      trans := fun {a b c} (h₁ : e^[b.1] a.2 = e^[a.1] b.2) (h₂ : e^[c.1] b.2 = e^[b.1] c.2) =&gt; by
+        refine he.iterate b.1 ?_
+        rw [← iterate_add_apply, add_comm, iterate_add_apply, h₁, ← iterate_add_apply, add_comm,
+          iterate_add_apply, h₂, ← iterate_add_apply, add_comm, iterate_add_apply] }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L96">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-276a513eed341c1a">
+<h3><a href="#d-276a513eed341c1a">TopComb.Telescope</a></h3>
+<p>The telescope of an open embedding <code>e : X → X</code>: the direct limit of the sequence <code>X → X → X → ⋯</code> with all maps <code>e</code>.</p><pre class="source" tabindex="0"><code>def Telescope {e : X → X} (he : IsOpenEmbedding e) : Type _ :=
+  Quotient (telescopeSetoid he.injective)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-71728ad289b66e62">
+<h3><a href="#d-71728ad289b66e62">TopComb.Telescope.stage</a></h3>
+<p>The map of the <code>n</code>-th copy of <code>X</code> in the telescope.</p><pre class="source" tabindex="0"><code>def stage (he : IsOpenEmbedding e) (n : ℕ) (x : X) : Telescope he :=
+  Quotient.mk (telescopeSetoid he.injective) (n, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L106">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d109f23e2b33ef55">
+<h3><a href="#d-d109f23e2b33ef55">TopComb.Telescope.stage_eq_stage_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem stage_eq_stage_iff {m n : ℕ} {x y : X} :
+    stage he m x = stage he n y ↔ e^[n] x = e^[m] y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L111">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7f93b909a4698a52">
+<h3><a href="#d-7f93b909a4698a52">TopComb.Telescope.stage_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem stage_add (n k : ℕ) (x : X) : stage he (n + k) (e^[k] x) = stage he n x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f3a1f5200b0286ca">
+<h3><a href="#d-f3a1f5200b0286ca">TopComb.Telescope.stage_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem stage_succ (n : ℕ) (x : X) : stage he (n + 1) (e x) = stage he n x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L121">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-686a31c7f0718f60">
+<h3><a href="#d-686a31c7f0718f60">TopComb.Telescope.exists_stage</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_stage (y : Telescope he) : ∃ n x, stage he n x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L126">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-87c5dd8be8487d60">
+<h3><a href="#d-87c5dd8be8487d60">TopComb.Telescope.stage_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem stage_injective (n : ℕ) : Injective (stage he n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L131">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7cffa5254ed12ea4">
+<h3><a href="#d-7cffa5254ed12ea4">TopComb.Telescope.continuous_stage</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_stage (n : ℕ) : Continuous (stage he n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L136">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-40ce33b408e6a8d6">
+<h3><a href="#d-40ce33b408e6a8d6">TopComb.Telescope.isOpen_iff</a></h3>
+<p>A set is open in the telescope if its preimages in all stages are open.</p><pre class="source" tabindex="0"><code>theorem isOpen_iff {U : Set (Telescope he)} : IsOpen U ↔ ∀ n, IsOpen (stage he n ⁻¹&#39; U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-56fad08d090373bb">
+<h3><a href="#d-56fad08d090373bb">TopComb.Telescope.isOpenEmbedding_iterate</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpenEmbedding_iterate (he : IsOpenEmbedding e) (n : ℕ) : IsOpenEmbedding e^[n]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L146">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7157c1be92ec9271">
+<h3><a href="#d-7157c1be92ec9271">TopComb.Telescope.isOpenEmbedding_stage</a></h3>
+<p>The stages are open embeddings.</p><pre class="source" tabindex="0"><code>theorem isOpenEmbedding_stage (n : ℕ) : IsOpenEmbedding (stage he n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L151">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ff0ca73fbccc5ab6">
+<h3><a href="#d-ff0ca73fbccc5ab6">TopComb.Telescope.monotone_range_stage</a></h3>
+<pre class="source" tabindex="0"><code>theorem monotone_range_stage : Monotone fun n =&gt; range (stage he n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ce444dea75e5806f">
+<h3><a href="#d-ce444dea75e5806f">TopComb.Telescope.iUnion_range_stage</a></h3>
+<pre class="source" tabindex="0"><code>theorem iUnion_range_stage : ⋃ n, range (stage he n) = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L161">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-64b13029bb1bf0df">
+<h3><a href="#d-64b13029bb1bf0df">TopComb.Telescope.exists_subset_range_stage</a></h3>
+<p>Every compact set of the telescope lies in one stage.</p><pre class="source" tabindex="0"><code>theorem exists_subset_range_stage {C : Set (Telescope he)} (hC : IsCompact C) :
+    ∃ n, C ⊆ range (stage he n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L166">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec0c910295f67fdd">
+<h3><a href="#d-ec0c910295f67fdd">TopComb.Telescope.mulAction</a></h3>
+<p>The action on the telescope of a group which acts on <code>X</code> and commutes with <code>e</code>.</p><pre class="source" tabindex="0"><code>@[reducible] def mulAction (h : ∀ (g : G) x, e (g • x) = g • e x) : MulAction G (Telescope he) where
+  smul g := Quotient.map&#39; (s₁ := telescopeSetoid he.injective) (s₂ := telescopeSetoid he.injective)
+    (fun a =&gt; (a.1, g • a.2)) fun a b (hab : e^[b.1] a.2 = e^[a.1] b.2) =&gt; by
+      have h&#39; (n : ℕ) (x : X) : e^[n] (g • x) = g • e^[n] x :=
+        (Function.Commute.iterate_left (f := e) (g := (g • ·)) (h g) n) x
+      change e^[b.1] (g • a.2) = e^[a.1] (g • b.2)
+      rw [h&#39;, h&#39;, hab]
+  one_smul y := by
+    obtain ⟨n, x, rfl⟩ := exists_stage y
+    exact congrArg (stage he n) (one_smul G x)
+  mul_smul g g&#39; y := by
+    obtain ⟨n, x, rfl⟩ := exists_stage y
+    exact congrArg (stage he n) (mul_smul g g&#39; x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L171">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2144e38b65386eac">
+<h3><a href="#d-2144e38b65386eac">TopComb.Telescope.smul_stage</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_stage (h : ∀ (g : G) x, e (g • x) = g • e x) (g : G) (n : ℕ) (x : X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L176">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a04ce678ac34c972">
+<h3><a href="#d-a04ce678ac34c972">TopComb.Telescope.continuousSMul</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousSMul [TopologicalSpace G] [ContinuousSMul G X]
+    (h : ∀ (g : G) x, e (g • x) = g • e x) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f637fe331c8780ef">
+<h3><a href="#d-f637fe331c8780ef">TopComb.Telescope.stage_mem_fixedPoints</a></h3>
+<p>A point <code>stage n x</code> is fixed exactly when <code>x</code> is fixed.</p><pre class="source" tabindex="0"><code>theorem stage_mem_fixedPoints (h : ∀ (g : G) x, e (g • x) = g • e x) {n : ℕ} {x : X} :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EuclideanTelescopes/Telescope.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/EuclideanTelescopes.lean#L186">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.Algebra.ConstMulAction</span><span class="ref muted">Mathlib.Topology.Algebra.MulAction</span><span class="ref muted">Mathlib.Topology.Compactness.SigmaCompact</span><span class="ref muted">Mathlib.Topology.Homeomorph.Defs</span><span class="ref muted">Mathlib.Dynamics.FixedPoints.Basic</span><span class="ref muted">Mathlib.GroupTheory.GroupAction.FixedPoints</span><span class="ref muted">Mathlib.Topology.Maps.OpenQuotient</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EuclideanTelescopes.GraphTubes/">TopComb.EuclideanTelescopes.GraphTubes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

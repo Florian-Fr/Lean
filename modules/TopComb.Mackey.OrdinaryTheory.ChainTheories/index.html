@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.OrdinaryTheory.ChainTheories · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.OrdinaryTheory.ChainTheories of TopComb. Equivariant homology theories from chain complexes. A functor F from pairs of G-spaces to chain complexes of abelian groups, such that the sequences 0 → F(A, ∅) → F(X, ∅) → F(X, A) …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.OrdinaryTheory.ChainTheories/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.OrdinaryTheory.ChainTheories">
+<meta property="og:description" content="Lean module TopComb.Mackey.OrdinaryTheory.ChainTheories of TopComb. Equivariant homology theories from chain complexes. A functor F from pairs of G-spaces to chain complexes of abelian groups, such that the sequences 0 → F(A, ∅) → F(X, ∅) → F(X, A) …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.OrdinaryTheory.ChainTheories/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.OrdinaryTheory.ChainTheories">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.OrdinaryTheory.ChainTheories of TopComb. Equivariant homology theories from chain complexes. A functor F from pairs of G-spaces to chain complexes of abelian groups, such that the sequences 0 → F(A, ∅) → F(X, ∅) → F(X, A) …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ChainTheories</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant homology theories from chain complexes</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A functor <code>F</code> from pairs of <code>G</code>-spaces to chain complexes of abelian groups, such that the sequences <code>0 → F(A, ∅) → F(X, ∅) → F(X, A) → 0</code> are exact, <code>G</code>-homotopic maps induce the same homomorphisms in homology and excisions induce isomorphisms in homology, defines an equivariant homology theory in the sense of T. tom Dieck, *Transformation Groups*, de Gruyter 1987, II (9.1). A natural transformation of such functors defines a natural transformation of theories.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.OrdinaryTheory.ChainTheories</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fa62fce89b2ef7b1">
+<h3><a href="#d-fa62fce89b2ef7b1">TopComb.HomologicalFunctor</a></h3>
+<p>The hypotheses on a functor from pairs of <code>G</code>-spaces to chain complexes under which its homology is an equivariant homology theory.</p><pre class="source" tabindex="0"><code>structure HomologicalFunctor (F : GSpacePair G ⥤ ChainComplex (ModuleCat.{w} ℤ) ℕ) : Prop where
+  comp_zero : ∀ P : GSpacePair G, F.map P.inclMap ≫ F.map P.toPairMap = 0
+   
+  shortExact : ∀ P : GSpacePair G, (ShortComplex.mk _ _ (comp_zero P)).ShortExact
+   
+  homotopy : ∀ {P Q : GSpacePair G} {f₀ f₁ : P ⟶ Q}, GHomotopic f₀ f₁ → ∀ n,
+    HomologicalComplex.homologyMap (F.map f₀) n = HomologicalComplex.homologyMap (F.map f₁) n
+   
+  excision : ∀ (P : GSpacePair G) (A : Set P.carrier) (hA : ∀ (g : G), ∀ x ∈ A, g • x ∈ A),
+    closure A ⊆ interior P.sub → QuasiIso (F.map (P.exciseIncl A hA))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9038051117f3b983">
+<h3><a href="#d-9038051117f3b983">TopComb.HomologicalFunctor.homology</a></h3>
+<p>The homology of <code>F</code> in degree <code>n</code>.</p><pre class="source" tabindex="0"><code>abbrev homology (F : GSpacePair G ⥤ ChainComplex (ModuleCat.{w} ℤ) ℕ) (n : ℕ) :
+    GSpacePair G ⥤ ModuleCat.{w} ℤ :=
+  F ⋙ HomologicalComplex.homologyFunctor _ _ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8dd2c540007e86ea">
+<h3><a href="#d-8dd2c540007e86ea">TopComb.HomologicalFunctor.of_iso</a></h3>
+<p>A functor isomorphic to a homological functor is homological.</p><pre class="source" tabindex="0"><code>theorem of_iso (e : F ≅ F&#39;) : HomologicalFunctor F&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e890f303b3d2d62">
+<h3><a href="#d-5e890f303b3d2d62">TopComb.HomologicalFunctor.ulift</a></h3>
+<p>The composite of a homological functor with the embedding of the category of abelian groups into a larger universe is homological.</p><pre class="source" tabindex="0"><code>theorem ulift : HomologicalFunctor
+    (F ⋙ (ModuleCat.uliftFunctor.{w&#39;, w} ℤ).mapHomologicalComplex (ComplexShape.down ℕ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99a8d880f2f59b58">
+<h3><a href="#d-99a8d880f2f59b58">TopComb.HomologicalFunctor.δ</a></h3>
+<p>The connecting homomorphism <code>δ : H_{n+1}(F(X, A)) → H_n(F(A, ∅))</code>.</p><pre class="source" tabindex="0"><code>def δ (n : ℕ) : homology F (n + 1) ⟶ absSub G ⋙ homology F n where
+  app P := (hF.shortExact P).δ (n + 1) n rfl
+  naturality P Q h := by
+    let φ : ShortComplex.mk _ _ (hF.comp_zero P) ⟶ ShortComplex.mk _ _ (hF.comp_zero Q) :=
+      { τ₁ := F.map ((absSub G).map h)
+        τ₂ := F.map ((absSpace G).map h)
+        τ₃ := F.map h
+        comm₁₂ := map_comp_eq_map_comp F ((subToSpace G).naturality h)
+        comm₂₃ := map_comp_eq_map_comp F ((spaceToPair G).naturality h) }
+    exact (HomologicalComplex.HomologySequence.δ_naturality φ (hF.shortExact P) (hF.shortExact Q)
+      (n + 1) n rfl).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd0c997fd023c9ef">
+<h3><a href="#d-fd0c997fd023c9ef">TopComb.HomologicalFunctor.exact_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem exact_sub (n : ℕ) (P : GSpacePair G) :
+    Function.Exact ((hF.δ n).app P) ((homology F n).map ((subToSpace G).app P))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d34667e1473b26d">
+<h3><a href="#d-6d34667e1473b26d">TopComb.HomologicalFunctor.exact_space</a></h3>
+<pre class="source" tabindex="0"><code>theorem exact_space (n : ℕ) (P : GSpacePair G) :
+    Function.Exact ((homology F n).map ((subToSpace G).app P))
+      ((homology F n).map ((spaceToPair G).app P))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab155b5955832dfc">
+<h3><a href="#d-ab155b5955832dfc">TopComb.HomologicalFunctor.exact_pair</a></h3>
+<pre class="source" tabindex="0"><code>theorem exact_pair (n : ℕ) (P : GSpacePair G) :
+    Function.Exact ((homology F (n + 1)).map ((spaceToPair G).app P)) ((hF.δ n).app P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9986530cf00bd2d8">
+<h3><a href="#d-9986530cf00bd2d8">TopComb.HomologicalFunctor.surjective_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem surjective_zero (P : GSpacePair G) :
+    Function.Surjective ((homology F 0).map ((spaceToPair G).app P))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82876fb55baca464">
+<h3><a href="#d-82876fb55baca464">TopComb.HomologicalFunctor.δInt</a></h3>
+<p>The connecting homomorphisms in all integral degrees.</p><pre class="source" tabindex="0"><code>def δInt : ∀ q : ℤ, extendFunctorsByZero (homology F) (q + 1) ⟶
+    absSub G ⋙ extendFunctorsByZero (homology F) q
+  | Int.ofNat n =&gt; hF.δ n
+  | Int.negSucc _ =&gt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ce6abcde000a918">
+<h3><a href="#d-9ce6abcde000a918">TopComb.EquivariantHomologyTheory.ofChains</a></h3>
+<p>The homology theory of a homological functor, extended by zero to negative degrees.</p><pre class="source" tabindex="0"><code>def ofChains : EquivariantHomologyTheory.{u, w} G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bb14663aa7d967d">
+<h3><a href="#d-1bb14663aa7d967d">TopComb.EquivariantHomologyTheory.Transformation.ofChainsApp</a></h3>
+<p>The homomorphisms on homology induced by a natural transformation, in all degrees.</p><pre class="source" tabindex="0"><code>def ofChainsApp (τ : F ⟶ F&#39;) : ∀ (q : ℤ) (P : GSpacePair G),
+    ((ofChains hF).h q).obj P →+ ((ofChains hF&#39;).h q).obj P
+  | Int.ofNat n, P =&gt; (HomologicalComplex.homologyMap (τ.app P) n).hom.toAddMonoidHom
+  | Int.negSucc _, _ =&gt; AddMonoidHom.id PUnit</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6200f0902790145f">
+<h3><a href="#d-6200f0902790145f">TopComb.EquivariantHomologyTheory.Transformation.ofChains</a></h3>
+<p>The transformation of homology theories induced by a natural transformation of homological functors.</p><pre class="source" tabindex="0"><code>def ofChains (τ : F ⟶ F&#39;) : Transformation (ofChains hF) (ofChains hF&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de337f80c7673062">
+<h3><a href="#d-de337f80c7673062">TopComb.EquivariantHomologyTheory.Transformation.bijective_ofChains_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem bijective_ofChains_iff (τ : F ⟶ F&#39;) (P : GSpacePair G) :
+    (∀ q, Function.Bijective ((ofChains hF hF&#39; τ).app q P)) ↔ QuasiIso (τ.app P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e79c00d4d6d7d3e7">
+<h3><a href="#d-e79c00d4d6d7d3e7">TopComb.HomologicalFunctor.quasiIsoClass</a></h3>
+<p>The pairs on which a natural transformation of homological functors is a quasi-isomorphism form a class closed under homotopy equivalence, excision and exact sequences.</p><pre class="source" tabindex="0"><code>theorem HomologicalFunctor.quasiIsoClass
+    {F F&#39; : GSpacePair G ⥤ ChainComplex (ModuleCat.{w} ℤ) ℕ} (hF : HomologicalFunctor F)
+    (hF&#39; : HomologicalFunctor F&#39;) (τ : F ⟶ F&#39;) : ExcisiveClass fun P =&gt; QuasiIso (τ.app P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L241">Source · L241 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryEquivariantTheories.lean#L71">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50bb3070382b9595">
+<h3><a href="#d-50bb3070382b9595">TopComb.MackeyFunctor.homologicalFunctor_bredonChains</a></h3>
+<p>The Bredon chain complexes form a homological functor.</p><pre class="source" tabindex="0"><code>theorem homologicalFunctor_bredonChains : HomologicalFunctor M.bredonChains</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86e71c8a953104ee">
+<h3><a href="#d-86e71c8a953104ee">TopComb.MackeyFunctor.ofChains_bredonChains</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofChains_bredonChains :
+    EquivariantHomologyTheory.ofChains M.homologicalFunctor_bredonChains =
+      M.bredonHomologyTheory</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/OrdinaryTheory/ChainTheories.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.OrdinaryTheory.HomologyMaps/">TopComb.Mackey.OrdinaryTheory.HomologyMaps</a><a class="ref" href="../../modules/TopComb.Mackey.BredonHomology.BredonTheory/">TopComb.Mackey.BredonHomology.BredonTheory</a><span class="ref muted">Mathlib.Algebra.Homology.HomologySequenceLemmas</span><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Ulift</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Mackey.CoefficientSystems.CoefficientHomology/">TopComb.Mackey.CoefficientSystems.CoefficientHomology</a><a class="ref" href="../../modules/TopComb.Mackey.OrdinaryTheory.AdditiveChainMaps/">TopComb.Mackey.OrdinaryTheory.AdditiveChainMaps</a><a class="ref" href="../../modules/TopComb.Mackey.OrdinaryTheory.OrbitPairs/">TopComb.Mackey.OrdinaryTheory.OrbitPairs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

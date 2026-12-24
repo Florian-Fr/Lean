@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHopf.SimpleDifferences.PrismSphere · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHopf.SimpleDifferences.PrismSphere of TopComb. The boundary of the prism over a disk. T. tom Dieck, *Transformation Groups*, pp. 116–117.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.SimpleDifferences.PrismSphere/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHopf.SimpleDifferences.PrismSphere">
+<meta property="og:description" content="Lean module TopComb.EquivariantHopf.SimpleDifferences.PrismSphere of TopComb. The boundary of the prism over a disk. T. tom Dieck, *Transformation Groups*, pp. 116–117.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.SimpleDifferences.PrismSphere/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHopf.SimpleDifferences.PrismSphere">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHopf.SimpleDifferences.PrismSphere of TopComb. The boundary of the prism over a disk. T. tom Dieck, *Transformation Groups*, pp. 116–117.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PrismSphere</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The boundary of the prism over a disk</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>T. tom Dieck, *Transformation Groups*, pp. 116–117. The value of a difference cochain on an <code>n</code>-cell is the class of a map on <code>∂(I × Dⁿ) = ∂I × Dⁿ ∪ I × Sⁿ⁻¹</code>, which is a sphere of dimension <code>n</code>. We fix, for <code>n = d + 2</code>, a homeomorphism of pairs <code>(Dⁿ⁺¹, Sⁿ) ≅ (I × Dⁿ, ∂(I × Dⁿ))</code> which sends the generator of <code>Hₙ₊₁(Dⁿ⁺¹, Sⁿ)</code> to minus the suspension <code>σ_z</code> of the generator of <code>Hₙ(Dⁿ, Sⁿ⁻¹)</code> (<code>TopComb.SimpleTarget.prismIso</code>). With this orientation of <code>∂(I × Dⁿ)</code> the coboundary formula II(3.14)…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHopf.SimpleDifferences.PrismSphere</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a7993bf2cb090829">
+<h3><a href="#d-a7993bf2cb090829">TopComb.SimpleTarget.subsetIso</a></h3>
+<p>A homeomorphism which carries one subspace onto another is an isomorphism of pairs.</p><pre class="source" tabindex="0"><code>def subsetIso {X Y : TopCat.{0}} (h : X ≃ₜ Y) {S : Set X} {T : Set Y} (hh : ∀ x, h x ∈ T ↔ x ∈ S) :
+    TopPair.ofSubset S ≅ TopPair.ofSubset T where
+  hom := RelativeSuspension.subsetMap (TopCat.ofHom h) fun x hx ↦ (hh x).2 hx
+  inv := RelativeSuspension.subsetMap (TopCat.ofHom h.symm) fun y hy ↦
+    (hh _).1 ((congrArg (· ∈ T) (h.apply_symm_apply y)).mpr hy)
+  hom_inv_id := TopPair.hom_ext_of_fst _ (TopCat.hom_ext (ContinuousMap.ext h.symm_apply_apply))
+  inv_hom_id := TopPair.hom_ext_of_fst _ (TopCat.hom_ext (ContinuousMap.ext h.apply_symm_apply))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L27">Source · L27 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L590">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d4a0779697f8970b">
+<h3><a href="#d-d4a0779697f8970b">TopComb.SimpleTarget.diskRim</a></h3>
+<p>The boundary sphere <code>Sⁿ⁻¹</code> as a subset of the disk <code>Dⁿ</code>, <code>n = d + 2</code>.</p><pre class="source" tabindex="0"><code>abbrev diskRim : Set (TopCat.disk.{0} (d + 2)) := range (diskBoundaryPair.{0} (d + 2)).map</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L597">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b9d6346189b7ac38">
+<h3><a href="#d-b9d6346189b7ac38">TopComb.SimpleTarget.diskPrismHomeomorph</a></h3>
+<p>A homeomorphism <code>Dⁿ⁺¹ ≅ I × Dⁿ</code>.</p><pre class="source" tabindex="0"><code>def diskPrismHomeomorph : TopCat.disk.{0} (d + 3) ≃ₜ TopCat.of (I × TopCat.disk.{0} (d + 2)) :=
+  ((diskHomeomorphCube (d + 3)).trans (cubeSplitHomeomorph (d + 2))).trans
+    ((Homeomorph.refl I).prodCongr (diskHomeomorphCube (d + 2)).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L604">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b3183151c5dc3e77">
+<h3><a href="#d-b3183151c5dc3e77">TopComb.SimpleTarget.diskPrismHomeomorph_mem_base</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskPrismHomeomorph_mem_base (z : TopCat.disk.{0} (d + 3)) :
+    diskPrismHomeomorph d z ∈ RelativeSuspension.base (diskRim d) ↔
+      z ∈ range (diskBoundaryPair.{0} (d + 3)).map</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L611">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-51991b0a57148f7d">
+<h3><a href="#d-51991b0a57148f7d">TopComb.SimpleTarget.diskClass</a></h3>
+<p>The class of the disk <code>Dⁿ</code>, <code>n = d + 2</code>, in <code>Hₙ(Dⁿ, Sⁿ⁻¹)</code>.</p><pre class="source" tabindex="0"><code>def diskClass (m : ℕ) : ((diskBoundaryPair.{0} m).singularHomology (ModuleCat.of ℤ ℤ) m :
+    ModuleCat ℤ) := (singularHomologyDiskBoundaryPairIso (ModuleCat.of ℤ ℤ) m).inv 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L618">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b92715bc6602d3d7">
+<h3><a href="#d-b92715bc6602d3d7">TopComb.SimpleTarget.prismClass</a></h3>
+<p>The suspension of the class of the disk in <code>Hₙ₊₁(I × Dⁿ, ∂(I × Dⁿ))</code>.</p><pre class="source" tabindex="0"><code>def prismClass : ((RelativeSuspension.pair (diskRim d)).singularHomology (ModuleCat.of ℤ ℤ)
+    (d + 3) : ModuleCat ℤ) :=
+  RelativeSuspension.suspension (diskRim d) (ModuleCat.of ℤ ℤ) (d + 2)
+    (TopPair.singularHomologyMap (diskBoundaryPair.{0} (d + 2)).isoOfSubsetRange.hom
+      (ModuleCat.of ℤ ℤ) (d + 2) (diskClass (d + 2)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L625">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc758a8fd5f1c07e">
+<h3><a href="#d-bc758a8fd5f1c07e">TopComb.SimpleTarget.isometryDiskIso</a></h3>
+<p>The isomorphism of <code>(Dᵐ, Sᵐ⁻¹)</code> induced by a linear isometry.</p><pre class="source" tabindex="0"><code>def isometryDiskIso {m : ℕ} (g : EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)) :
+    diskBoundaryPair.{0} m ≅ diskBoundaryPair.{0} m where
+  hom := TopPair.ofHom g.diskMap g.diskBoundaryMap g.diskBoundaryMap_comp_diskBoundaryInclusion
+  inv := TopPair.ofHom g.symm.diskMap g.symm.diskBoundaryMap
+    g.symm.diskBoundaryMap_comp_diskBoundaryInclusion
+  hom_inv_id := TopPair.hom_ext_of_fst _ (by
+    refine TopCat.hom_ext (ContinuousMap.ext fun x ↦ ULift.ext (Subtype.ext ?_))
+    exact (g.symm.coe_diskMap_apply_down _).trans ((congrArg g.symm
+      (g.coe_diskMap_apply_down x)).trans (g.symm_apply_apply _)))
+  inv_hom_id := TopPair.hom_ext_of_fst _ (by
+    refine TopCat.hom_ext (ContinuousMap.ext fun x ↦ ULift.ext (Subtype.ext ?_))
+    exact (g.coe_diskMap_apply_down _).trans ((congrArg g
+      (g.symm.coe_diskMap_apply_down x)).trans (g.apply_symm_apply _)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L632">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-77a583db4d48560c">
+<h3><a href="#d-77a583db4d48560c">TopComb.SimpleTarget.exists_isometry_neg_diskClass</a></h3>
+<p>There is an isometry which changes the sign of the class of the disk.</p><pre class="source" tabindex="0"><code>theorem exists_isometry_neg_diskClass (m : ℕ) :
+    ∃ g : EuclideanSpace ℝ (Fin (m + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (m + 1)),
+      TopPair.singularHomologyMap (isometryDiskIso g).hom (ModuleCat.of ℤ ℤ) (m + 1)
+        (diskClass (m + 1)) = -diskClass (m + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L639">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d1f431edb877ef81">
+<h3><a href="#d-d1f431edb877ef81">TopComb.SimpleTarget.exists_prismIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_prismIso : ∃ Θ : diskBoundaryPair.{0} (d + 3) ≅ RelativeSuspension.pair (diskRim d),
+    TopPair.singularHomologyMap Θ.hom (ModuleCat.of ℤ ℤ) (d + 3) (diskClass (d + 3)) =
+      -prismClass d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L646">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0130e42f4fb00884">
+<h3><a href="#d-0130e42f4fb00884">TopComb.SimpleTarget.prismIso</a></h3>
+<p>The boundary of the prism. A homeomorphism of pairs <code>(Dⁿ⁺¹, Sⁿ) ≅ (I × Dⁿ, ∂(I × Dⁿ))</code>, <code>n = d + 2</code>, which sends the class of <code>Dⁿ⁺¹</code> to minus the suspension of the class of <code>Dⁿ</code>.</p><pre class="source" tabindex="0"><code>def prismIso : diskBoundaryPair.{0} (d + 3) ≅ RelativeSuspension.pair (diskRim d) :=
+  (exists_prismIso d).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L653">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f5e59799c9653a5b">
+<h3><a href="#d-f5e59799c9653a5b">TopComb.SimpleTarget.prismIso_diskClass</a></h3>
+<pre class="source" tabindex="0"><code>theorem prismIso_diskClass :
+    TopPair.singularHomologyMap (prismIso d).hom (ModuleCat.of ℤ ℤ) (d + 3) (diskClass (d + 3)) =
+      -prismClass d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L660">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-973330c649c200b4">
+<h3><a href="#d-973330c649c200b4">TopComb.SimpleTarget.prismSphere</a></h3>
+<p>The homeomorphism <code>Sⁿ ≅ ∂(I × Dⁿ)</code>, <code>n = d + 2</code>, underlying <code>TopComb.SimpleTarget.prismIso</code>.</p><pre class="source" tabindex="0"><code>def prismSphere : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 2 + 1))) 1 ≃ₜ
+    (RelativeSuspension.pair (diskRim d)).snd :=
+  (Homeomorph.ulift.symm : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 2 + 1))) 1 ≃ₜ
+      TopCat.diskBoundary.{0} (d + 3)).trans
+    (TopCat.homeoOfIso (asIso (TopPair.Hom.snd (prismIso d).hom)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L667">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7794ed8ea4edd1fc">
+<h3><a href="#d-7794ed8ea4edd1fc">TopComb.SimpleTarget.prismSphereMap</a></h3>
+<p><code>TopComb.SimpleTarget.prismSphere</code> as a continuous map.</p><pre class="source" tabindex="0"><code>def prismSphereMap : C(Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 2 + 1))) 1,
+    (RelativeSuspension.pair (diskRim d)).snd) := prismSphere d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L674">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9d07a0f75e5e9d83">
+<h3><a href="#d-9d07a0f75e5e9d83">TopComb.SimpleTarget.prismSphere_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem prismSphere_apply (x : Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 2 + 1))) 1) :
+    prismSphere d x = TopPair.Hom.snd (prismIso d).hom (sphereUp (d + 2) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L681">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ae9885808717a8d">
+<h3><a href="#d-8ae9885808717a8d">TopComb.SimpleTarget.pairValue_suspension_disk</a></h3>
+<p>Values on suspensions of disks. Let <code>φ : Hₙ₊₁(I × W, V) → πₙ(Z)</code>, <code>V = ∂I × W ∪ I × Q</code>, be a homomorphism whose value on a map of pairs <code>ς</code> from <code>(Dⁿ⁺¹, Sⁿ)</code> is the class of <code>h ∘ ς</code>, where <code>h : V → Z</code>. On the suspension of the class of a map <code>τ : (Dⁿ, Sⁿ⁻¹) → (W, Q)</code> it is minus the class of <code>h ∘ (id × τ)</code> on the sphere <code>∂(I × Dⁿ)</code>.</p><pre class="source" tabindex="0"><code>theorem pairValue_suspension_disk {Z : Type} [TopologicalSpace Z] [PathConnectedSpace Z]
+    (hZ : TopologicalSpace.IsNSimple (d + 2) Z) (z₀ : Z) {W : TopCat.{0}} {Q : Set W}
+    (h : C((RelativeSuspension.pair Q).snd, Z))
+    (φ : ((RelativeSuspension.pair Q).singularHomology (ModuleCat.of ℤ ℤ) (d + 3) :
+      ModuleCat ℤ) →ₗ[ℤ] Additive (π_ (d + 2) Z z₀))
+    (hφ : ∀ ς : diskBoundaryPair.{0} (d + 3) ⟶ RelativeSuspension.pair Q,
+      φ (TopPair.singularHomologyMap ς (ModuleCat.of ℤ ℤ) (d + 3)
+        ((singularHomologyDiskBoundaryPairIso (ModuleCat.of ℤ ℤ) (d + 3)).inv 1)) =
+      .ofMul (sphereValue hZ z₀ (.mk (h.comp ((TopPair.Hom.snd ς).hom.comp (sphereUp (d + 2)))))))
+    (τ : TopCat.disk.{0} (d + 2) ⟶ W) (hτ : MapsTo τ (diskRim d) Q) :
+    φ (RelativeSuspension.suspension Q (ModuleCat.of ℤ ℤ) (d + 2)
+      (TopPair.singularHomologyMap ((diskBoundaryPair.{0} (d + 2)).isoOfSubsetRange.hom ≫
+        RelativeSuspension.subsetMap τ hτ) (ModuleCat.of ℤ ℤ) (d + 2) (diskClass (d + 2)))) =
+      -.ofMul (sphereValue hZ z₀ (.mk (h.comp
+        ((TopPair.Hom.snd (RelativeSuspension.pairMap τ hτ)).hom.comp (prismSphereMap d)))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/SimpleDifferences/PrismSphere.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleDifferences.lean#L688">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.SimpleDifferences.SphereSuspension/">TopComb.EquivariantHopf.SimpleDifferences.SphereSuspension</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.Sphere.Degree/">PaperLib.AlgebraicTopology.Sphere.Degree</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.SimpleDifferences.DifferenceCochain/">TopComb.EquivariantHopf.SimpleDifferences.DifferenceCochain</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.SimpleDifferences.PrismRelation/">TopComb.EquivariantHopf.SimpleDifferences.PrismRelation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

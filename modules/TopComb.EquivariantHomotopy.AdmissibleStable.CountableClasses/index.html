@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses of TopComb. Countably many continuous representations of a compact group. Let G be a compact topological group with a countable basis, for example a compact Lie group.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses of TopComb. Countably many continuous representations of a compact group. Let G be a compact topological group with a countable basis, for example a compact Lie group.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses of TopComb. Countably many continuous representations of a compact group. Let G be a compact topological group with a countable basis, for example a compact Lie group.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CountableClasses</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Countably many continuous representations of a compact group</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a compact topological group with a countable basis, for example a compact Lie group. The set of isomorphism classes of continuous complex representations of <code>G</code> of finite dimension is countable (<code>TopComb.AdmissibleReps.countable_continuous</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.AdmissibleStable.CountableClasses</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9878d2f0e59a7048">
+<h3><a href="#d-9878d2f0e59a7048">TopComb.ContRep</a></h3>
+<p>Continuous representations of <code>G</code> on <code>ℂⁿ</code>: continuous multiplicative maps from <code>G</code> to the algebra of endomorphisms, as a subspace of <code>C(G, End ℂⁿ)</code>.</p><pre class="source" tabindex="0"><code>abbrev ContRep (G : Type v) [Group G] [TopologicalSpace G] (n : ℕ) : Type v :=
+  {F : C(G, EuclideanSpace ℂ (Fin n) →L[ℂ] EuclideanSpace ℂ (Fin n)) //
+    F 1 = 1 ∧ ∀ g h, F (g * h) = F g * F h}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f106a4c6d5938af5">
+<h3><a href="#d-f106a4c6d5938af5">TopComb.ContRep.toRep</a></h3>
+<p>The representation on <code>ℂⁿ</code> as an element of <code>TopComb.ComplexRep</code>.</p><pre class="source" tabindex="0"><code>def toRep (F : ContRep G n) : ComplexRep G :=
+  letI : DistribMulAction G (EuclideanSpace ℂ (Fin n)) :=
+    { smul := fun g x ↦ F.1 g x
+      one_smul := fun x ↦ congrArg (fun A : _ →L[ℂ] _ ↦ A x) F.2.1
+      mul_smul := fun g h x ↦ congrArg (fun A : _ →L[ℂ] _ ↦ A x) (F.2.2 g h)
+      smul_zero := fun g ↦ map_zero (F.1 g)
+      smul_add := fun g ↦ map_add (F.1 g) }
+  letI : SMulCommClass G ℂ (EuclideanSpace ℂ (Fin n)) := ⟨fun g c x ↦ map_smul (F.1 g) c x⟩
+  ⟨EuclideanSpace ℂ (Fin n)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5e89530181b6aff">
+<h3><a href="#d-f5e89530181b6aff">TopComb.ContRep.exists_isIsomorphic</a></h3>
+<p>Each continuous representation is isomorphic to a representation on <code>ℂⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isIsomorphic (V : ComplexRep G) (hV : V ∈ AdmissibleReps.continuous G) :
+    ∃ (n : ℕ) (F : ContRep G n), F.toRep.IsIsomorphic V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-daa358318a002568">
+<h3><a href="#d-daa358318a002568">TopComb.ContRep.isIsomorphic_of_dist_lt</a></h3>
+<p>Near representations are isomorphic: two continuous representations <code>ρ</code> and <code>σ</code> of a compact group on <code>ℂⁿ</code> are isomorphic if <code>d(σ, ρ) (‖ρ‖ + 1) &lt; 1</code> for the supremum norm.</p><pre class="source" tabindex="0"><code>theorem isIsomorphic_of_dist_lt (ρ σ : ContRep G n) (h : dist σ.1 ρ.1 * (‖ρ.1‖ + 1) &lt; 1) :
+    ρ.toRep.IsIsomorphic σ.toRep</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AdmissibleStable.lean#L432">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-28205ed7f9c93240">
+<h3><a href="#d-28205ed7f9c93240">TopComb.ContRep.isLocallyConstant_mk</a></h3>
+<p>The isomorphism class is a locally constant function on the space of continuous representations on <code>ℂⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem isLocallyConstant_mk :
+    IsLocallyConstant fun F : ContRep G n ↦ ComplexRepClass.mk F.toRep</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c74765edbd2d5790">
+<h3><a href="#d-c74765edbd2d5790">TopComb.ContRep.countable_range_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem countable_range_mk [SecondCountableTopology G] :
+    (range fun F : ContRep G n ↦ ComplexRepClass.mk F.toRep).Countable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04ff176a516532ba">
+<h3><a href="#d-04ff176a516532ba">TopComb.AdmissibleReps.countable_continuous</a></h3>
+<p>The set of isomorphism classes of continuous complex representations of a compact group with a countable basis is countable.</p><pre class="source" tabindex="0"><code>theorem countable_continuous [SecondCountableTopology G] :
+    ((continuous G).toAddSubmonoid : Set (ComplexRepClass G)).Countable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AdmissibleStable.lean#L440">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ef69edd224befd1">
+<h3><a href="#d-3ef69edd224befd1">TopComb.AdmissibleReps.countable_continuous_of_chartedSpace</a></h3>
+<p>The set of isomorphism classes of continuous complex representations of a compact Lie group is countable. Only the charts are used: <code>G</code> is a compact topological group which is locally homeomorphic to a space with a countable basis.</p><pre class="source" tabindex="0"><code>theorem countable_continuous_of_chartedSpace (M : Type*) [TopologicalSpace M]
+    [SecondCountableTopology M] [ChartedSpace M G] :
+    ((continuous G).toAddSubmonoid : Set (ComplexRepClass G)).Countable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/AdmissibleStable/CountableClasses.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AdmissibleStable.lean#L448">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.AdmissibleStable.AdmissibleClasses/">TopComb.EquivariantHomotopy.AdmissibleStable.AdmissibleClasses</a><span class="ref muted">Mathlib.Geometry.Manifold.ChartedSpace</span><span class="ref muted">Mathlib.Topology.ContinuousMap.SecondCountableSpace</span><span class="ref muted">TauCeti.RepresentationTheory.Compact.Averaging</span><span class="ref muted">Mathlib.Analysis.Normed.Ring.Units</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.AdmissibleStable.Cofinal/">TopComb.EquivariantHomotopy.AdmissibleStable.Cofinal</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationLie.LocalizationIso/">TopComb.EquivariantHomotopy.LocalizationLie.LocalizationIso</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

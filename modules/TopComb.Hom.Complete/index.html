@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Hom.Complete · TopComb</title>
+<meta name="description" content="Lean module TopComb.Hom.Complete of TopComb. Hom complexes of complete graphs. Let V and W be finite sets with m and n elements.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Hom.Complete/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Hom.Complete">
+<meta property="og:description" content="Lean module TopComb.Hom.Complete of TopComb. Hom complexes of complete graphs. Let V and W be finite sets with m and n elements.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Hom.Complete/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Hom.Complete">
+<meta name="twitter:description" content="Lean module TopComb.Hom.Complete of TopComb. Hom complexes of complete graphs. Let V and W be finite sets with m and n elements.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Complete</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hom complexes of complete graphs</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>V</code> and <code>W</code> be finite sets with <code>m</code> and <code>n</code> elements. The cells of <code>Hom(K_V, K_W)</code> are the families of pairwise disjoint nonempty subsets of <code>W</code> indexed by <code>V</code>, and <code>Hom(K_V, K_W)</code> is the deleted product of the simplices with vertex set <code>W</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Hom.Complete</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d3b50d40e1b9fbb1">
+<h3><a href="#d-d3b50d40e1b9fbb1">TopComb.deletedProductCells</a></h3>
+<p>The deleted product of a family of simplicial complexes with common set of vertices <code>W</code>: the products of simplices <code>∏ v, σ_v</code> with <code>σ_v ∈ X v</code> such that <code>σ_u ∩ σ_v = ∅</code> for <code>u ≠ v</code>.</p><pre class="source" tabindex="0"><code>def deletedProductCells (X : V → PreAbstractSimplicialComplex W) : ProductComplex V W where
+  carrier := {η | (∀ v, (η v).1 ∈ X v) ∧ ∀ u v, u ≠ v → Disjoint (η u).1 (η v).1}
+  lower&#39; _ θ h hη := ⟨fun v =&gt; ((X v).isRelLowerSet_faces (hη.1 v)).2 (h v) (θ v).2,
+    fun u v huv =&gt; (hη.2 u v huv).mono (h u) (h v)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L423">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-385bc66cabd2d720">
+<h3><a href="#d-385bc66cabd2d720">TopComb.mem_deletedProductCells</a></h3>
+<p>The cells of the deleted product: products of pairwise disjoint simplices.</p><pre class="source" tabindex="0"><code>@[simp] theorem mem_deletedProductCells {X : V → PreAbstractSimplicialComplex W}
+    {η : V → NonemptyFinset W} : η ∈ deletedProductCells X ↔
+      (∀ v, (η v).1 ∈ X v) ∧ ∀ u v, u ≠ v → Disjoint (η u).1 (η v).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L431">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8af7e305f7be3053">
+<h3><a href="#d-8af7e305f7be3053">TopComb.deletedProductCells_const</a></h3>
+<p>The deleted product of equal complexes is the discrete configuration space.</p><pre class="source" tabindex="0"><code>theorem deletedProductCells_const (Δ : PreAbstractSimplicialComplex W) :
+    deletedProductCells (fun _ : V =&gt; Δ) = discreteConfiguration V Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L439">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e38f7abaf7ca19fe">
+<h3><a href="#d-e38f7abaf7ca19fe">TopComb.deletedProductCells_top</a></h3>
+<p><code>Hom(K_V, K_W)</code> is the deleted product of the full simplices with vertex set <code>W</code>, indexed by <code>V</code>.</p><pre class="source" tabindex="0"><code>theorem deletedProductCells_top :
+    deletedProductCells (fun _ : V =&gt; (⊤ : PreAbstractSimplicialComplex W)) =
+      homCells (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L447">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-119c11e832058837">
+<h3><a href="#d-119c11e832058837">TopComb.ProductComplex.dim_add_card</a></h3>
+<p>The dimension of a cell plus the number of its factors is the sum of the numbers of elements of the factors.</p><pre class="source" tabindex="0"><code>theorem dim_add_card {V W : Type*} [Fintype V] (η : V → NonemptyFinset W) :
+    dim η + Fintype.card V = ∑ v, #(η v).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L455">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba05f33923e31599">
+<h3><a href="#d-ba05f33923e31599">TopComb.HomCell.card_biUnion_complete</a></h3>
+<p>The union of the sets of a cell of <code>Hom(K_V, K_W)</code> has <code>dim η + |V|</code> elements.</p><pre class="source" tabindex="0"><code>theorem card_biUnion_complete [DecidableEq W]
+    (η : HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj) :
+    #(univ.biUnion fun v =&gt; (η.1 v).1) = dim η.1 + Fintype.card V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L463">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d57f6fad95dfc164">
+<h3><a href="#d-d57f6fad95dfc164">TopComb.HomCell.dim_add_card_le</a></h3>
+<p>The cells of <code>Hom(K_V, K_W)</code> have dimension at most <code>|W| - |V|</code>.</p><pre class="source" tabindex="0"><code>theorem dim_add_card_le (η : HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj) :
+    dim η.1 + Fintype.card V ≤ Fintype.card W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L471">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-181a24f5ad562df1">
+<h3><a href="#d-181a24f5ad562df1">TopComb.HomCell.ofCoveringMap</a></h3>
+<p>The cell of <code>Hom(K_V, K_W)</code> given by a map <code>g : W → Option V</code> that takes every value <code>some v</code>: the set at <code>v</code> is the fibre of <code>some v</code>.</p><pre class="source" tabindex="0"><code>def ofCoveringMap [DecidableEq V] (g : {g : W → Option V // ∀ v, ∃ w, g w = some v}) :
+    HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj :=
+  ⟨fun v =&gt; ⟨({w | g.1 w = some v} : Finset W),
+      (g.2 v).imp fun _ hw =&gt; mem_filter.2 ⟨mem_univ _, hw⟩⟩,
+    mem_homCells_complete.2 fun _ _ huv =&gt; disjoint_left.2 fun _ hu hv =&gt; huv &lt;|
+      Option.some_injective _ ((mem_filter.1 hu).2.symm.trans (mem_filter.1 hv).2)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L479">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d12a551fa64636a4">
+<h3><a href="#d-d12a551fa64636a4">TopComb.HomCell.mem_ofCoveringMap</a></h3>
+<p>The factor at <code>v</code> of the cell of <code>g</code> is the preimage of <code>some v</code>.</p><pre class="source" tabindex="0"><code>@[simp] theorem mem_ofCoveringMap [DecidableEq V]
+    {g : {g : W → Option V // ∀ v, ∃ w, g w = some v}} {v : V} {w : W} :
+    w ∈ ((ofCoveringMap g).1 v).1 ↔ g.1 w = some v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L122">Source · L122 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L487">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f7390d224664137">
+<h3><a href="#d-4f7390d224664137">TopComb.HomCell.ofCoveringMap_bijective</a></h3>
+<p>Every cell of <code>Hom(K_V, K_W)</code> is the cell of exactly one map <code>g</code>.</p><pre class="source" tabindex="0"><code>theorem ofCoveringMap_bijective [DecidableEq V] :
+    Function.Bijective (ofCoveringMap (V := V) (W := W))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L495">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a540d5034a39b7f4">
+<h3><a href="#d-a540d5034a39b7f4">TopComb.HomCell.dim_ofCoveringMap</a></h3>
+<p>The dimension of the cell given by <code>g</code> is <code>#{w | g w ≠ none} - |V|</code>.</p><pre class="source" tabindex="0"><code>theorem dim_ofCoveringMap [DecidableEq V] (g : {g : W → Option V // ∀ v, ∃ w, g w = some v}) :
+    dim (ofCoveringMap g).1 + Fintype.card V = #{w | g.1 w ≠ none}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L503">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5d4a709de5f60c0a">
+<h3><a href="#d-5d4a709de5f60c0a">TopComb.HomCell.sum_neg_one_pow_dim_complete</a></h3>
+<p>The alternating number of the cells of <code>Hom(K_V, K_W)</code> is the number <code>homCompleteEuler |V| |W|</code>.</p><pre class="source" tabindex="0"><code>theorem sum_neg_one_pow_dim_complete
+    [Fintype (HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj)] :
+    ∑ η : HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj, (-1 : ℤ) ^ dim η.1 =
+      homCompleteEuler (Fintype.card V) (Fintype.card W)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L511">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ccbe021b58bfb9a">
+<h3><a href="#d-3ccbe021b58bfb9a">TopComb.HomCell.dim_eq_zero_of_card_eq</a></h3>
+<p>If <code>|V| = |W|</code>, then all cells of <code>Hom(K_V, K_W)</code> are vertices.</p><pre class="source" tabindex="0"><code>theorem dim_eq_zero_of_card_eq (h : Fintype.card V = Fintype.card W)
+    (η : HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj) : dim η.1 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L181">Source · L181 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L519">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7be328ac22fc5d7f">
+<h3><a href="#d-7be328ac22fc5d7f">TopComb.HomCell.card_of_card_eq</a></h3>
+<p>If <code>|V| = |W| = n</code>, then <code>Hom(K_V, K_W)</code> consists of <code>n!</code> vertices.</p><pre class="source" tabindex="0"><code>theorem card_of_card_eq (h : Fintype.card V = Fintype.card W) :
+    Nat.card (HomCell (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj) = (Fintype.card V)!</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L527">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-25b5cf05331b5c60">
+<h3><a href="#d-25b5cf05331b5c60">TopComb.HomComplex.HomSp.completeHomeomorph</a></h3>
+<p><code>Hom(K_V, K_W)</code> is the deleted product of the simplex on <code>W</code>, as a space.</p><pre class="source" tabindex="0"><code>def completeHomeomorph : HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj ≃ₜ DP W V :=
+  Homeomorph.setCongr homSet_top_completeGraph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L209">Source · L209 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L535">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a8767c9716632b96">
+<h3><a href="#d-a8767c9716632b96">TopComb.HomComplex.HomSp.completeHomeomorph_apply_val</a></h3>
+<p>The homeomorphism with the deleted product does not change the probability vectors.</p><pre class="source" tabindex="0"><code>@[simp] theorem completeHomeomorph_apply_val
+    (x : HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj) :
+    (completeHomeomorph V W x).1 = x.pt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L543">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-062fa0cdc643c0a2">
+<h3><a href="#d-062fa0cdc643c0a2">TopComb.HomComplex.HomSp.connGE_complete</a></h3>
+<p><code>Hom(K_V, K_W)</code> is <code>(|W| - |V| - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem connGE_complete (h : Fintype.card V ≤ Fintype.card W) :
+    ConnGE (HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj)
+      ((Fintype.card W : ℤ) - Fintype.card V - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L219">Source · L219 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L551">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-911be9b6d3d5f4a2">
+<h3><a href="#d-911be9b6d3d5f4a2">TopComb.HomComplex.HomSp.isEmpty_cell_complete</a></h3>
+<p><code>Hom(K_V, K_W)</code> has no cells of dimension greater than <code>|W| - |V|</code>.</p><pre class="source" tabindex="0"><code>theorem isEmpty_cell_complete {k : ℕ} (hk : Fintype.card W - Fintype.card V &lt; k) :
+    IsEmpty (Topology.RelCWComplex.cell
+      (Set.univ : Set (HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj)) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L225">Source · L225 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L559">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1b8c274e7044bc46">
+<h3><a href="#d-1b8c274e7044bc46">TopComb.HomComplex.HomSp.eulerChar_complete</a></h3>
+<p>The Euler characteristic of <code>Hom(K_V, K_W)</code>.</p><pre class="source" tabindex="0"><code>theorem eulerChar_complete :
+    TauCeti.eulerChar (HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj) =
+      homCompleteEuler (Fintype.card V) (Fintype.card W)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L567">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8748947b48a6ba4e">
+<h3><a href="#d-8748947b48a6ba4e">TopComb.HomComplex.HomSp.nonempty_homotopyEquiv_sphereBouquet_complete</a></h3>
+<p>Hom complexes of complete graphs are wedges of spheres. For <code>|V| ≤ |W|</code> the space of <code>Hom(K_V, K_W)</code> is homotopy equivalent to a wedge of <code>homCompleteCount |V| |W|</code> spheres of dimension <code>|W| - |V|</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereBouquet_complete (h : Fintype.card V ≤ Fintype.card W) :
+    Nonempty (HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj ≃ₕ
+      TopCat.sphereBouquet (homCompleteCount (Fintype.card V) (Fintype.card W))
+        (Fintype.card W - Fintype.card V))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L246">Source · L246 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L575">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9a449d1f525569ca">
+<h3><a href="#d-9a449d1f525569ca">TopComb.HomComplex.HomSp.eq_homCompleteCount</a></h3>
+<p>The number of spheres is <code>homCompleteCount |V| |W|</code>: if <code>Hom(K_V, K_W)</code> is homotopy equivalent to a wedge of <code>k</code> spheres of dimension <code>|W| - |V|</code>, then <code>k</code> is this number.</p><pre class="source" tabindex="0"><code>theorem eq_homCompleteCount (h : Fintype.card V ≤ Fintype.card W) {k : ℕ}
+    (e : HomSp (⊤ : SimpleGraph V).Adj (⊤ : SimpleGraph W).Adj ≃ₕ
+      TopCat.sphereBouquet k (Fintype.card W - Fintype.card V)) :
+    k = homCompleteCount (Fintype.card V) (Fintype.card W)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/Complete.lean#L259">Source · L259 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomComplete.lean#L583">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.HomCompleteCount/">TopComb.Combinatorics.HomCompleteCount</a><a class="ref" href="../../modules/TopComb.Connectivity.DeletedProduct/">TopComb.Connectivity.DeletedProduct</a><a class="ref" href="../../modules/TopComb.CW.SphereWedgeCount/">TopComb.CW.SphereWedgeCount</a><a class="ref" href="../../modules/TopComb.Hom.Configuration/">TopComb.Hom.Configuration</a><a class="ref" href="../../modules/TopComb.Hom.EulerCharacteristic/">TopComb.Hom.EulerCharacteristic</a><a class="ref" href="../../modules/TopComb.Index.HomComplexConn/">TopComb.Index.HomComplexConn</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Hom.HomologyTestExamples/">TopComb.Hom.HomologyTestExamples</a><a class="ref" href="../../modules/TopComb.HomPlus.ColoringsOfCycles/">TopComb.HomPlus.ColoringsOfCycles</a><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter19.Section2Complete/">CombinatorialAlgebraicTopology.Chapter19.Section2Complete</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals of TopComb. The diagonal maps of pairs of G-spaces. For a pair (X, A) of G-spaces the diagonal of X defines maps C → X⁺ ∧ C, where C is the mapping cone C(A⁺ → X⁺) or the quotient X/A.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals of TopComb. The diagonal maps of pairs of G-spaces. For a pair (X, A) of G-spaces the diagonal of X defines maps C → X⁺ ∧ C, where C is the mapping cone C(A⁺ → X⁺) or the quotient X/A.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals of TopComb. The diagonal maps of pairs of G-spaces. For a pair (X, A) of G-spaces the diagonal of X defines maps C → X⁺ ∧ C, where C is the mapping cone C(A⁺ → X⁺) or the quotient X/A.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PairDiagonals</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The diagonal maps of pairs of <code>G</code>-spaces</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a pair <code>(X, A)</code> of <code>G</code>-spaces the diagonal of <code>X</code> defines maps <code>C → X⁺ ∧ C</code>, where <code>C</code> is the mapping cone <code>C(A⁺ → X⁺)</code> or the quotient <code>X/A</code>. They define the products <code>h(X, A) × ω(X) → h(X, A)</code> of an equivariant theory with the stable cohomotopy of <code>X</code>. The maps <code>X/(A ∪ B) → X/A ∧ X/B</code> define the relative products (T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, III §3, p. 193).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.CohomotopyProducts.PairDiagonals</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-987d659d1c716262">
+<h3><a href="#d-987d659d1c716262">TopComb.DiagonalMap.suspend</a></h3>
+<p>The suspension <code>S^D ∧ Y → K ∧ (S^D ∧ Y)</code> of a diagonal map <code>Y → K ∧ Y</code>.</p><pre class="source" tabindex="0"><code>def suspend (D : Type) [NormedAddCommGroup D] [NormedSpace ℝ D] [FiniteDimensional ℝ D]
+    [DistribMulAction G D] (Δ : DiagonalMap K Y) : DiagonalMap K ((suspension D).obj Y) where
+  toMap := suspendSmash D Y.smul_pt Δ.toMap
+  exists_eq z := by
+    induction z using Smash.mk_induction with
+    | h d y =&gt;
+      rcases Δ.exists_eq y with rfl | ⟨k, hk, h⟩
+      · exact .inl (Smash.mk_right d)
+      · exact .inr ⟨k, hk, suspendSmash_mk Y.smul_pt h d⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CohomotopyProducts.lean#L218">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e1d477642bdd103a">
+<h3><a href="#d-e1d477642bdd103a">TopComb.DiagonalMap.Compatible</a></h3>
+<p>Two diagonal maps <code>Y → K ∧ Y</code> and <code>Y' → K ∧ Y'</code> are compatible with a map <code>β : Y → Y'</code> and a map <code>α : K → K'</code>.</p><pre class="source" tabindex="0"><code>def Compatible (Δ : DiagonalMap K Y) {Y&#39; : PointedGSpace.{u} G} (Δ&#39; : DiagonalMap K&#39; Y&#39;)
+    (α : K ⟶ K&#39;) (β : Y ⟶ Y&#39;) : Prop :=
+  ∀ y, ∃ k, Δ.toMap.1 y = Smash.mk k y ∧
+    Δ&#39;.toMap.1 ((map β).1 y) = Smash.mk ((map α).1 k) ((map β).1 y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55f8c29380050808">
+<h3><a href="#d-55f8c29380050808">TopComb.GTopPair.coneDiagonalMap</a></h3>
+<p>The map <code>C(A⁺ → X⁺) → X⁺ ∧ C(A⁺ → X⁺)</code>, <code>x ↦ x ∧ x</code> and <code>[a, t] ↦ a ∧ [a, t]</code>.</p><pre class="source" tabindex="0"><code>def coneDiagonalMap : SmashMap (addBasepoint P.carrier) P.coneSpace P.coneSpace</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f656504f65a24373">
+<h3><a href="#d-f656504f65a24373">TopComb.GTopPair.coneDiagonal</a></h3>
+<p>The diagonal map of the mapping cone of a pair <code>(X, A)</code>: the map <code>C(A⁺ → X⁺) → X⁺ ∧ C(A⁺ → X⁺)</code>, <code>x ↦ x ∧ x</code> and <code>[a, t] ↦ a ∧ [a, t]</code>.</p><pre class="source" tabindex="0"><code>def coneDiagonal : DiagonalMap (addBasepoint P.carrier) P.coneSpace where
+  toMap := P.coneDiagonalMap
+  exists_eq z := by
+    refine MappingCone.induction (hx₀ := (addBasepoint P.sub : PointedGSpace.{u} G).smul_pt)
+      (f := map P.plusIncl) (p := fun z ↦ z = P.coneSpace.pt ∨ ∃ k,
+        k ≠ (addBasepoint P.carrier : PointedGSpace.{u} G).pt ∧
+          P.coneDiagonalMap.1 z = Smash.mk k z) ?_ ?_ z
+    · rintro (a | a) t
+      · exact .inr ⟨Sum.inl a.1, Sum.inl_ne_inr, rfl⟩
+      · exact .inl (conePoint_pt P.plusIncl t)
+    · rintro (x | x)
+      · exact .inr ⟨Sum.inl x, Sum.inl_ne_inr, rfl⟩
+      · exact .inl (map (coneIncl P.plusIncl)).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CohomotopyProducts.lean#L226">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f0de42c3f6d94e74">
+<h3><a href="#d-f0de42c3f6d94e74">TopComb.GTopPair.coneDiagonal_conePoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneDiagonal_conePoint (a : AddBasepoint P.sub) (t : unitInterval) :
+    P.coneDiagonal.toMap.1 (conePoint P.plusIncl a t) =
+      Smash.mk ((map P.plusIncl).1 a) (conePoint P.plusIncl a t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f4f8e7c5153908e">
+<h3><a href="#d-4f4f8e7c5153908e">TopComb.GTopPair.coneDiagonal_coneIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneDiagonal_coneIncl (x : AddBasepoint P.carrier) :
+    P.coneDiagonal.toMap.1 ((map (coneIncl P.plusIncl)).1 x) =
+      Smash.mk x ((map (coneIncl P.plusIncl)).1 x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8038012e347591bd">
+<h3><a href="#d-8038012e347591bd">TopComb.GTopPair.quotDiagonal</a></h3>
+<p>The diagonal map of the quotient of a pair <code>(X, A)</code>: the map <code>X/A → X⁺ ∧ X/A</code>, <code>[x] ↦ x ∧ [x]</code>.</p><pre class="source" tabindex="0"><code>def quotDiagonal : DiagonalMap (addBasepoint P.carrier) P.quotSpace where
+  toMap := ⟨Collapse.descendEquivariant (E := P.sub) (y₀ := Smash.base)
+    ⟨⟨fun x ↦ (Smash.mk (Sum.inl x) (Collapse.mk P.sub x) :
+        Smash (addBasepoint P.carrier : PointedGSpace.{u} G).smul_pt P.quotSpace.smul_pt),
+      Collapse.continuous_mk.comp (continuous_inl.prodMk Collapse.continuous_mk)⟩,
+        fun _ _ ↦ rfl⟩ Smash.smul_base fun x hx ↦
+          (congrArg (Smash.mk _) (Collapse.mk_of_mem hx)).trans (Smash.mk_right _), rfl⟩
+  exists_eq z := by
+    induction z using Collapse.induction with
+    | hmk x =&gt; exact .inr ⟨Sum.inl x, Sum.inl_ne_inr, rfl⟩
+    | hpt =&gt; exact .inl rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CohomotopyProducts.lean#L234">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3e96dfec8843a8a1">
+<h3><a href="#d-3e96dfec8843a8a1">TopComb.GTopPair.quotDiagonal_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem quotDiagonal_mk (x : P.carrier) :
+    P.quotDiagonal.toMap.1 (Collapse.mk P.sub x) = Smash.mk (Sum.inl x) (Collapse.mk P.sub x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1db2f930f3c574c">
+<h3><a href="#d-f1db2f930f3c574c">TopComb.GTopPair.subDiagonal</a></h3>
+<p>The map <code>A⁺ → X⁺ ∧ A⁺</code>, <code>a ↦ a ∧ a</code>, of a pair <code>(X, A)</code>.</p><pre class="source" tabindex="0"><code>def subDiagonal : DiagonalMap (addBasepoint P.carrier)
+    (addBasepoint P.sub : PointedGSpace.{u} G) :=
+  .ofHom P.plusIncl fun a ha ↦ by
+    rcases a with a | a
+    exacts [(Sum.inl_ne_inr ha).elim, rfl]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CohomotopyProducts.lean#L242">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c705d8bb75915bd">
+<h3><a href="#d-4c705d8bb75915bd">TopComb.GTopPair.coneDiagonal_compatible</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneDiagonal_compatible (f : P ⟶ Q) :
+    P.coneDiagonal.Compatible Q.coneDiagonal (plusHom f.toMap) (coneSpaceMap f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8c810c6600001b7">
+<h3><a href="#d-e8c810c6600001b7">TopComb.GTopPair.quotDiagonal_compatible</a></h3>
+<pre class="source" tabindex="0"><code>theorem quotDiagonal_compatible (f : P ⟶ Q) :
+    P.quotDiagonal.Compatible Q.quotDiagonal (plusHom f.toMap) (quotSpaceMap f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-420a475ad98ef208">
+<h3><a href="#d-420a475ad98ef208">TopComb.GTopPair.coneToQuot_compatible</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneToQuot_compatible :
+    P.coneDiagonal.Compatible P.quotDiagonal (𝟙 _) P.coneToQuot</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad2499bd0dbedce0">
+<h3><a href="#d-ad2499bd0dbedce0">TopComb.GTopPair.coneIncl_compatible</a></h3>
+<p>The inclusion <code>X⁺ → C(A⁺ → X⁺)</code> is compatible with the diagonal maps.</p><pre class="source" tabindex="0"><code>theorem coneIncl_compatible :
+    (DiagonalMap.self (addBasepoint P.carrier)).Compatible P.coneDiagonal (𝟙 _)
+      (coneIncl P.plusIncl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29bcdad1928536ef">
+<h3><a href="#d-29bcdad1928536ef">TopComb.GTopPair.plusIncl_compatible</a></h3>
+<p>The inclusion <code>A⁺ → X⁺</code> is compatible with the diagonal maps.</p><pre class="source" tabindex="0"><code>theorem plusIncl_compatible :
+    P.subDiagonal.Compatible (DiagonalMap.self (addBasepoint P.carrier)) (𝟙 _) P.plusIncl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a018d5fb3e31261">
+<h3><a href="#d-3a018d5fb3e31261">TopComb.GTopPair.subDiagonal_compatible</a></h3>
+<p>The diagonal of <code>A⁺</code> and the map <code>A⁺ → X⁺ ∧ A⁺</code>.</p><pre class="source" tabindex="0"><code>theorem subDiagonal_compatible :
+    (DiagonalMap.self (addBasepoint P.sub)).Compatible P.subDiagonal P.plusIncl (𝟙 _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebab8f194f5ce384">
+<h3><a href="#d-ebab8f194f5ce384">TopComb.GTopPair.coneToLine_compatible</a></h3>
+<p>The map <code>C(A⁺ → X⁺) → S¹ ∧ A⁺</code> is compatible with the diagonal maps.</p><pre class="source" tabindex="0"><code>theorem coneToLine_compatible : P.coneDiagonal.Compatible (P.subDiagonal.suspend (TrivialRep G 1))
+    (𝟙 _) (coneToLine P.plusIncl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a8ccf92798c2d21">
+<h3><a href="#d-0a8ccf92798c2d21">TopComb.quotientSpace</a></h3>
+<p>The quotient <code>X/A</code> as a pointed <code>G</code>-space.</p><pre class="source" tabindex="0"><code>abbrev quotientSpace : PointedGSpace.{u} G := (⟨X, A⟩ : GTopPair G).quotSpace</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ef4db6a065bb566">
+<h3><a href="#d-1ef4db6a065bb566">TopComb.quotientDiagonal</a></h3>
+<p>The map <code>X/E → X/A ∧ X/B</code>, <code>[x] ↦ [x] ∧ [x]</code>, for <code>G</code>-subspaces with <code>E ⊆ A ∪ B</code>. For <code>E = A ∪ B</code> it defines the relative products.</p><pre class="source" tabindex="0"><code>def quotientDiagonal (h : (E : Set X) ⊆ A ∪ B) :
+    SmashMap (quotientSpace A) (quotientSpace E) (quotientSpace B) :=
+  ⟨Collapse.descendEquivariant (E := E) (y₀ := Smash.base)
+    ⟨⟨fun x ↦ (Smash.mk (Collapse.mk A x) (Collapse.mk B x) :
+        Smash (quotientSpace A).smul_pt (quotientSpace B).smul_pt),
+      Collapse.continuous_mk.comp (Collapse.continuous_mk.prodMk Collapse.continuous_mk)⟩,
+        fun _ _ ↦ rfl⟩ Smash.smul_base fun x hx ↦ by
+          rcases h hx with hx | hx
+          · exact (congrArg (fun z ↦ Smash.mk z _) (Collapse.mk_of_mem hx)).trans (Smash.mk_left _)
+          · exact (congrArg (Smash.mk _) (Collapse.mk_of_mem hx)).trans (Smash.mk_right _), rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CohomotopyProducts.lean#L250">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-236e801ca754ba42">
+<h3><a href="#d-236e801ca754ba42">TopComb.quotientDiagonal_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem quotientDiagonal_mk (h : (E : Set X) ⊆ A ∪ B) (x : X) :
+    (quotientDiagonal h).1 (Collapse.mk E x) = Smash.mk (Collapse.mk A x) (Collapse.mk B x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/CohomotopyProducts/PairDiagonals.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.CohomotopyProducts.SpaceRings/">TopComb.EquivariantHomotopy.CohomotopyProducts.SpaceRings</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.CohomotopyProducts.SuspendedDiagonals/">TopComb.EquivariantHomotopy.CohomotopyProducts.SuspendedDiagonals</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.CohomotopyProducts.TheoryProducts/">TopComb.EquivariantHomotopy.CohomotopyProducts.TheoryProducts</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.CohomotopyProductsLie.TheoryPairs/">TopComb.EquivariantHomotopy.CohomotopyProductsLie.TheoryPairs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

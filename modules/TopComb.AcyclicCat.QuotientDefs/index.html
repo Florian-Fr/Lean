@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AcyclicCat.QuotientDefs · TopComb</title>
+<meta name="description" content="Lean module TopComb.AcyclicCat.QuotientDefs of TopComb. Quotients of categories by group actions. An action of a group G on a category C is a homomorphism ρ : G →* End (Cat.of C).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.AcyclicCat.QuotientDefs/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.AcyclicCat.QuotientDefs">
+<meta property="og:description" content="Lean module TopComb.AcyclicCat.QuotientDefs of TopComb. Quotients of categories by group actions. An action of a group G on a category C is a homomorphism ρ : G →* End (Cat.of C).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.AcyclicCat.QuotientDefs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.AcyclicCat.QuotientDefs">
+<meta name="twitter:description" content="Lean module TopComb.AcyclicCat.QuotientDefs of TopComb. Quotients of categories by group actions. An action of a group G on a category C is a homomorphism ρ : G →* End (Cat.of C).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">QuotientDefs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Quotients of categories by group actions</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>An action of a group <code>G</code> on a category <code>C</code> is a homomorphism <code>ρ : G →* End (Cat.of C)</code>. This is the same as a homomorphism to the automorphism group (<code>TopComb.actionEquivAut</code>) and as a functor from the one-object category of <code>G</code> that sends the object to <code>C</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AcyclicCat.QuotientDefs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0f5a651aef3851de">
+<h3><a href="#d-0f5a651aef3851de">TopComb.actionEquivAut</a></h3>
+<p>An action of a group on an object <code>X</code> of a category by endomorphisms is the same as an action by automorphisms.</p><pre class="source" tabindex="0"><code>def actionEquivAut {G : Type w} [Group G] {A : Type u} [Category.{v} A] (X : A) :
+    (G →* End X) ≃ (G →* Aut X) where
+  toFun ρ := (Aut.unitsEndEquivAut X).toMonoidHom.comp ρ.toHomUnits
+  invFun ρ := (Units.coeHom (End X)).comp ((Aut.unitsEndEquivAut X).symm.toMonoidHom.comp ρ)
+  left_inv ρ := by
+    ext g
+    simp
+  right_inv ρ := by
+    refine MonoidHom.ext fun g =&gt; ?_
+    refine (MulEquiv.eq_symm_apply (Aut.unitsEndEquivAut X)).1 (Units.ext ?_)
+    simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4fa1287444ff16ec">
+<h3><a href="#d-4fa1287444ff16ec">TopComb.AcyclicCat.act</a></h3>
+<p>The functor <code>C ⥤ C</code> by which an element <code>g</code> of the group acts.</p><pre class="source" tabindex="0"><code>abbrev act (g : G) : C ⥤ C := (ρ g).asHom.toFunctor</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1c2dd3a2efdfc4ca">
+<h3><a href="#d-1c2dd3a2efdfc4ca">TopComb.AcyclicCat.act_one</a></h3>
+<p>The unit of the group acts as the identity functor.</p><pre class="source" tabindex="0"><code>theorem act_one : act ρ 1 = 𝟭 C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b7755e69f3c53fe5">
+<h3><a href="#d-b7755e69f3c53fe5">TopComb.AcyclicCat.act_mul</a></h3>
+<p>A product acts as the composition of the functors.</p><pre class="source" tabindex="0"><code>theorem act_mul (g h : G) : act ρ (g * h) = act ρ h ⋙ act ρ g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6f89149b616e777d">
+<h3><a href="#d-6f89149b616e777d">TopComb.AcyclicCat.act_comp_inv</a></h3>
+<p>The functor of <code>g</code> followed by the functor of <code>g⁻¹</code> is the identity.</p><pre class="source" tabindex="0"><code>theorem act_comp_inv (g : G) : act ρ g ⋙ act ρ g⁻¹ = 𝟭 C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-07e713107908b3d6">
+<h3><a href="#d-07e713107908b3d6">TopComb.AcyclicCat.act_inv_comp</a></h3>
+<p>The functor of <code>g⁻¹</code> followed by the functor of <code>g</code> is the identity.</p><pre class="source" tabindex="0"><code>theorem act_inv_comp (g : G) : act ρ g⁻¹ ⋙ act ρ g = 𝟭 C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-618ccacb903675ae">
+<h3><a href="#d-618ccacb903675ae">TopComb.AcyclicCat.functorMulAction</a></h3>
+<p>The action on functors to <code>C</code>, for example on chains of arrows.</p><pre class="source" tabindex="0"><code>def functorMulAction (K : Type u&#39;) [Category.{v&#39;} K] : MulAction G (K ⥤ C) where
+  smul g s := s ⋙ act ρ g
+  one_smul s := by
+    change s ⋙ act ρ 1 = s
+    rw [act_one]
+    rfl
+  mul_smul g h s := by
+    change s ⋙ act ρ (g * h) = (s ⋙ act ρ h) ⋙ act ρ g
+    rw [act_mul]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b1f220c0539848d4">
+<h3><a href="#d-b1f220c0539848d4">TopComb.AcyclicCat.objMulAction</a></h3>
+<p>The action on the objects.</p><pre class="source" tabindex="0"><code>def objMulAction : MulAction G C where
+  smul g x := (act ρ g).obj x
+  one_smul x := by
+    change (act ρ 1).obj x = x
+    rw [act_one]
+    rfl
+  mul_smul g h x := by
+    change (act ρ (g * h)).obj x = (act ρ g).obj ((act ρ h).obj x)
+    rw [act_mul]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13e2195b96d957ac">
+<h3><a href="#d-13e2195b96d957ac">TopComb.AcyclicCat.actArrow</a></h3>
+<p>The action on the arrows.</p><pre class="source" tabindex="0"><code>def actArrow (g : G) (a : Arrow C) : Arrow C := (act ρ g).mapArrow.obj a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ff5af98bafae78c8">
+<h3><a href="#d-ff5af98bafae78c8">TopComb.AcyclicCat.actArrow_mk</a></h3>
+<p>The action on the arrow given by a morphism.</p><pre class="source" tabindex="0"><code>theorem actArrow_mk (g : G) {x y : C} (f : x ⟶ y) :
+    actArrow ρ g (Arrow.mk f) = Arrow.mk ((act ρ g).map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6dd0c5072962ec8">
+<h3><a href="#d-a6dd0c5072962ec8">TopComb.AcyclicCat.actArrow_left</a></h3>
+<p>The source of the image of an arrow.</p><pre class="source" tabindex="0"><code>theorem actArrow_left (g : G) (a : Arrow C) : (actArrow ρ g a).left = (act ρ g).obj a.left</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59455a99691ec821">
+<h3><a href="#d-59455a99691ec821">TopComb.AcyclicCat.actArrow_right</a></h3>
+<p>The target of the image of an arrow.</p><pre class="source" tabindex="0"><code>theorem actArrow_right (g : G) (a : Arrow C) : (actArrow ρ g a).right = (act ρ g).obj a.right</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-facc2f76b731be41">
+<h3><a href="#d-facc2f76b731be41">TopComb.AcyclicCat.actArrow_one</a></h3>
+<p>The unit of the group fixes all arrows.</p><pre class="source" tabindex="0"><code>theorem actArrow_one (a : Arrow C) : actArrow ρ 1 a = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-909f8d9d6fbc66e0">
+<h3><a href="#d-909f8d9d6fbc66e0">TopComb.AcyclicCat.actArrow_mul</a></h3>
+<p>The action of a product on arrows.</p><pre class="source" tabindex="0"><code>theorem actArrow_mul (g h : G) (a : Arrow C) :
+    actArrow ρ (g * h) a = actArrow ρ g (actArrow ρ h a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f638618d727f3751">
+<h3><a href="#d-f638618d727f3751">TopComb.AcyclicCat.actArrow_inv_actArrow</a></h3>
+<p>The action of <code>g⁻¹</code> on arrows is inverse to the action of <code>g</code>.</p><pre class="source" tabindex="0"><code>theorem actArrow_inv_actArrow (g : G) (a : Arrow C) : actArrow ρ g⁻¹ (actArrow ρ g a) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54a1a3c41720dbfe">
+<h3><a href="#d-54a1a3c41720dbfe">TopComb.AcyclicCat.actArrow_actArrow_inv</a></h3>
+<p>The action of <code>g</code> on arrows is inverse to the action of <code>g⁻¹</code>.</p><pre class="source" tabindex="0"><code>theorem actArrow_actArrow_inv (g : G) (a : Arrow C) : actArrow ρ g (actArrow ρ g⁻¹ a) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4593eb25fbfd2a4c">
+<h3><a href="#d-4593eb25fbfd2a4c">TopComb.AcyclicCat.arrowMulAction</a></h3>
+<p>The action on the arrows, as an action of the group on a set.</p><pre class="source" tabindex="0"><code>def arrowMulAction : MulAction G (Arrow C) where
+  smul g a := actArrow ρ g a
+  one_smul := actArrow_one ρ
+  mul_smul := actArrow_mul ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2533304104d662eb">
+<h3><a href="#d-2533304104d662eb">TopComb.AcyclicCat.actArrow_id</a></h3>
+<p>The identity of an object is mapped to the identity of its image.</p><pre class="source" tabindex="0"><code>theorem actArrow_id (g : G) (x : C) :
+    actArrow ρ g (Arrow.mk (𝟙 x)) = Arrow.mk (𝟙 ((act ρ g).obj x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L157">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6fb61a906cabcb5b">
+<h3><a href="#d-6fb61a906cabcb5b">TopComb.AcyclicCat.act_one_obj</a></h3>
+<p>The unit of the group fixes all objects.</p><pre class="source" tabindex="0"><code>theorem act_one_obj (x : C) : (act ρ 1).obj x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2d486561d7b540c7">
+<h3><a href="#d-2d486561d7b540c7">TopComb.AcyclicCat.act_mul_obj</a></h3>
+<p>The action of a product on objects.</p><pre class="source" tabindex="0"><code>theorem act_mul_obj (g h : G) (x : C) :
+    (act ρ (g * h)).obj x = (act ρ g).obj ((act ρ h).obj x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01e614ae641f28f3">
+<h3><a href="#d-01e614ae641f28f3">TopComb.AcyclicCat.act_inv_act_obj</a></h3>
+<p>The action of <code>g⁻¹</code> on objects is inverse to the action of <code>g</code>.</p><pre class="source" tabindex="0"><code>theorem act_inv_act_obj (g : G) (x : C) : (act ρ g⁻¹).obj ((act ρ g).obj x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21a29014752485f5">
+<h3><a href="#d-21a29014752485f5">TopComb.AcyclicCat.act_act_inv_obj</a></h3>
+<p>The action of <code>g</code> on objects is inverse to the action of <code>g⁻¹</code>.</p><pre class="source" tabindex="0"><code>theorem act_act_inv_obj (g : G) (x : C) : (act ρ g).obj ((act ρ g⁻¹).obj x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L189">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d3c9bc2fa57cc32d">
+<h3><a href="#d-d3c9bc2fa57cc32d">TopComb.AcyclicCat.act_obj_injective</a></h3>
+<p>Group elements act injectively on objects.</p><pre class="source" tabindex="0"><code>theorem act_obj_injective (g : G) : Function.Injective (act ρ g).obj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L189">Source · L189 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L197">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3d5c63147cdbf90e">
+<h3><a href="#d-3d5c63147cdbf90e">TopComb.AcyclicCat.actArrow_injective</a></h3>
+<p>Group elements act injectively on arrows.</p><pre class="source" tabindex="0"><code>theorem actArrow_injective (g : G) : Function.Injective (actArrow ρ g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L205">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cbbb8d598fbb15ae">
+<h3><a href="#d-cbbb8d598fbb15ae">TopComb.AcyclicCat.SameObjOrbit</a></h3>
+<p>Two objects lie in the same orbit.</p><pre class="source" tabindex="0"><code>def SameObjOrbit (x y : C) : Prop := ∃ g : G, (act ρ g).obj x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c6d2175146d34fb6">
+<h3><a href="#d-c6d2175146d34fb6">TopComb.AcyclicCat.SameArrowOrbit</a></h3>
+<p>Two arrows lie in the same orbit.</p><pre class="source" tabindex="0"><code>def SameArrowOrbit (a b : Arrow C) : Prop := ∃ g : G, actArrow ρ g a = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L221">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fbf433d09c65aad8">
+<h3><a href="#d-fbf433d09c65aad8">TopComb.AcyclicCat.SameObjOrbit.refl</a></h3>
+<p>Every object lies in its own orbit.</p><pre class="source" tabindex="0"><code>theorem SameObjOrbit.refl (x : C) : SameObjOrbit ρ x x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L229">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ce12bbb2ed799133">
+<h3><a href="#d-ce12bbb2ed799133">TopComb.AcyclicCat.SameObjOrbit.symm</a></h3>
+<p>Lying in the same orbit is a symmetric relation on objects.</p><pre class="source" tabindex="0"><code>theorem SameObjOrbit.symm {x y : C} : SameObjOrbit ρ x y → SameObjOrbit ρ y x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L237">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-22190b517df867e4">
+<h3><a href="#d-22190b517df867e4">TopComb.AcyclicCat.SameObjOrbit.trans</a></h3>
+<p>Lying in the same orbit is a transitive relation on objects.</p><pre class="source" tabindex="0"><code>theorem SameObjOrbit.trans {x y z : C} : SameObjOrbit ρ x y → SameObjOrbit ρ y z →
+    SameObjOrbit ρ x z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L245">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d74c60a931dc035a">
+<h3><a href="#d-d74c60a931dc035a">TopComb.AcyclicCat.SameArrowOrbit.refl</a></h3>
+<p>Every arrow lies in its own orbit.</p><pre class="source" tabindex="0"><code>theorem SameArrowOrbit.refl (a : Arrow C) : SameArrowOrbit ρ a a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L219">Source · L219 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L253">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2a07845dd548f9a7">
+<h3><a href="#d-2a07845dd548f9a7">TopComb.AcyclicCat.SameArrowOrbit.symm</a></h3>
+<p>Lying in the same orbit is a symmetric relation on arrows.</p><pre class="source" tabindex="0"><code>theorem SameArrowOrbit.symm {a b : Arrow C} : SameArrowOrbit ρ a b → SameArrowOrbit ρ b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L222">Source · L222 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L261">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d6abc1f063a30c1">
+<h3><a href="#d-8d6abc1f063a30c1">TopComb.AcyclicCat.SameArrowOrbit.trans</a></h3>
+<p>Lying in the same orbit is a transitive relation on arrows.</p><pre class="source" tabindex="0"><code>theorem SameArrowOrbit.trans {a b c : Arrow C} : SameArrowOrbit ρ a b → SameArrowOrbit ρ b c →
+    SameArrowOrbit ρ a c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L269">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0c338cdfd497e7af">
+<h3><a href="#d-0c338cdfd497e7af">TopComb.AcyclicCat.SameArrowOrbit.left</a></h3>
+<p>The sources of arrows in the same orbit lie in the same orbit.</p><pre class="source" tabindex="0"><code>theorem SameArrowOrbit.left {a b : Arrow C} : SameArrowOrbit ρ a b →
+    SameObjOrbit ρ a.left b.left</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L277">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5bb78e2d5ff7fc57">
+<h3><a href="#d-5bb78e2d5ff7fc57">TopComb.AcyclicCat.SameArrowOrbit.right</a></h3>
+<p>The targets of arrows in the same orbit lie in the same orbit.</p><pre class="source" tabindex="0"><code>theorem SameArrowOrbit.right {a b : Arrow C} : SameArrowOrbit ρ a b →
+    SameObjOrbit ρ a.right b.right</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L239">Source · L239 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L285">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79d75d7a99db7183">
+<h3><a href="#d-79d75d7a99db7183">TopComb.AcyclicCat.sameArrowOrbit_id_iff</a></h3>
+<p>Identities lie in the same orbit if and only if the objects do.</p><pre class="source" tabindex="0"><code>theorem sameArrowOrbit_id_iff {x y : C} :
+    SameArrowOrbit ρ (Arrow.mk (𝟙 x)) (Arrow.mk (𝟙 y)) ↔ SameObjOrbit ρ x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L245">Source · L245 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L293">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-10a0aa4590c4af7b">
+<h3><a href="#d-10a0aa4590c4af7b">TopComb.AcyclicCat.OrbitHomRel</a></h3>
+<p>The congruence generated by a group action: the least equivalence relation on the morphisms of <code>C</code>, with arbitrary sources and targets, such that <code>f</code> is related to <code>g f</code> for all <code>g</code> in the group, and <code>f ≫ k</code> is related to <code>f' ≫ k'</code> if <code>f</code> is related to <code>f'</code> and <code>k</code> to <code>k'</code>.</p><pre class="source" tabindex="0"><code>inductive OrbitHomRel : ∀ {a b a&#39; b&#39; : C}, (a ⟶ b) → (a&#39; ⟶ b&#39;) → Prop
+   
+  | smul (g : G) {a b : C} (f : a ⟶ b) : OrbitHomRel f ((act ρ g).map f)
+   
+  | symm {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} : OrbitHomRel f f&#39; → OrbitHomRel f&#39; f
+   
+  | trans {a b a&#39; b&#39; a&#39;&#39; b&#39;&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} {f&#39;&#39; : a&#39;&#39; ⟶ b&#39;&#39;} :
+      OrbitHomRel f f&#39; → OrbitHomRel f&#39; f&#39;&#39; → OrbitHomRel f f&#39;&#39;
+   
+  | comp {a b c a&#39; b&#39; c&#39; : C} {f : a ⟶ b} {k : b ⟶ c} {f&#39; : a&#39; ⟶ b&#39;} {k&#39; : b&#39; ⟶ c&#39;} :
+      OrbitHomRel f f&#39; → OrbitHomRel k k&#39; → OrbitHomRel (f ≫ k) (f&#39; ≫ k&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L262">Source · L262 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L301">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-34f1781d151157ed">
+<h3><a href="#d-34f1781d151157ed">TopComb.AcyclicCat.OrbitHomRel.refl</a></h3>
+<p>Every morphism is related to itself.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.refl {a b : C} (f : a ⟶ b) : OrbitHomRel ρ f f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L277">Source · L277 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L309">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-22666f27734ae865">
+<h3><a href="#d-22666f27734ae865">TopComb.AcyclicCat.OrbitHomRel.of_eq</a></h3>
+<p>Equal arrows are related.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.of_eq {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;}
+    (h : Arrow.mk f = Arrow.mk f&#39;) : OrbitHomRel ρ f f&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L317">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60cd35abd0158841">
+<h3><a href="#d-60cd35abd0158841">TopComb.AcyclicCat.SameArrowOrbit.homRel</a></h3>
+<p>Arrows in the same orbit are related.</p><pre class="source" tabindex="0"><code>theorem SameArrowOrbit.homRel {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;}
+    (h : SameArrowOrbit ρ (Arrow.mk f) (Arrow.mk f&#39;)) : OrbitHomRel ρ f f&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L288">Source · L288 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L325">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c434aa83e69e00d0">
+<h3><a href="#d-c434aa83e69e00d0">TopComb.AcyclicCat.OrbitHomRel.left</a></h3>
+<p>Related morphisms have sources in the same orbit.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.left {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} (h : OrbitHomRel ρ f f&#39;) :
+    SameObjOrbit ρ a a&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L294">Source · L294 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L333">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a100d359fe5abba">
+<h3><a href="#d-8a100d359fe5abba">TopComb.AcyclicCat.OrbitHomRel.right</a></h3>
+<p>Related morphisms have targets in the same orbit.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.right {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} (h : OrbitHomRel ρ f f&#39;) :
+    SameObjOrbit ρ b b&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L303">Source · L303 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L341">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a96bc69a542ef461">
+<h3><a href="#d-a96bc69a542ef461">TopComb.AcyclicCat.OrbitHomRel.comp_eqToHom</a></h3>
+<p>Composition with a canonical arrow between equal objects in the middle.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.comp_eqToHom {a b c d a&#39; b&#39; c&#39; d&#39; : C} {f : a ⟶ b} {k : c ⟶ d} {f&#39; : a&#39; ⟶ b&#39;}
+    {k&#39; : c&#39; ⟶ d&#39;} (h : b = c) (h&#39; : b&#39; = c&#39;) (hf : OrbitHomRel ρ f f&#39;) (hk : OrbitHomRel ρ k k&#39;) :
+    OrbitHomRel ρ (f ≫ eqToHom h ≫ k) (f&#39; ≫ eqToHom h&#39; ≫ k&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L312">Source · L312 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L349">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c062eab22a03a135">
+<h3><a href="#d-c062eab22a03a135">TopComb.AcyclicCat.OrbitHomRel.map_eq</a></h3>
+<p>The images of related morphisms under an invariant functor agree.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.map_eq {F : C ⥤ D} (hF : ∀ g, act ρ g ⋙ F = F) {a b a&#39; b&#39; : C} {f : a ⟶ b}
+    {f&#39; : a&#39; ⟶ b&#39;} (h : OrbitHomRel ρ f f&#39;) : Arrow.mk (F.map f) = Arrow.mk (F.map f&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L319">Source · L319 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L357">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eea68cbdfd131fa1">
+<h3><a href="#d-eea68cbdfd131fa1">TopComb.AcyclicCat.objSetoid</a></h3>
+<p>The equivalence relation on the objects whose classes are the orbits.</p><pre class="source" tabindex="0"><code>def objSetoid : Setoid C where
+  r := SameObjOrbit ρ
+  iseqv := ⟨.refl, .symm, .trans⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L345">Source · L345 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L365">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2e9cc231a4507de">
+<h3><a href="#d-d2e9cc231a4507de">TopComb.AcyclicCat.QuotientCat</a></h3>
+<p>The quotient <code>C/G</code> of a category by a group action: the objects are the orbits of the objects.</p><pre class="source" tabindex="0"><code>def QuotientCat : Type u := Quotient (objSetoid ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L351">Source · L351 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L373">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9465e213daadf7af">
+<h3><a href="#d-9465e213daadf7af">TopComb.AcyclicCat.QuotientCat.mk</a></h3>
+<p>The orbit of an object, as an object of <code>C/G</code>.</p><pre class="source" tabindex="0"><code>def mk (ρ : G →* End (Cat.of C)) (x : C) : QuotientCat ρ := Quotient.mk (objSetoid ρ) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L358">Source · L358 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L381">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c57409768bd0487">
+<h3><a href="#d-2c57409768bd0487">TopComb.AcyclicCat.QuotientCat.mk_eq_mk_iff</a></h3>
+<p>Two objects have the same class if and only if they lie in the same orbit.</p><pre class="source" tabindex="0"><code>theorem mk_eq_mk_iff {x y : C} : mk ρ x = mk ρ y ↔ SameObjOrbit ρ x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L361">Source · L361 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L389">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-464d68cf57f58c6a">
+<h3><a href="#d-464d68cf57f58c6a">TopComb.AcyclicCat.QuotientCat.mk_surjective</a></h3>
+<p>Every object of the quotient is the class of an object.</p><pre class="source" tabindex="0"><code>theorem mk_surjective : Function.Surjective (mk ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L365">Source · L365 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L397">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b25f19aa47379eed">
+<h3><a href="#d-b25f19aa47379eed">TopComb.AcyclicCat.QuotientCat.mk_act</a></h3>
+<p>The class of <code>g x</code> is the class of <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem mk_act (g : G) (x : C) : mk ρ ((act ρ g).obj x) = mk ρ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L369">Source · L369 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L405">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab3d815bb48386cc">
+<h3><a href="#d-ab3d815bb48386cc">TopComb.AcyclicCat.QuotientCat.PreHom</a></h3>
+<p>A morphism of <code>C</code> whose source lies in the orbit <code>x</code> and whose target lies in the orbit <code>y</code>.</p><pre class="source" tabindex="0"><code>structure PreHom (x y : QuotientCat ρ) where
+   
+  src : C
+   
+  tgt : C
+   
+  hom : src ⟶ tgt
+   
+  src_eq : mk ρ src = x
+   
+  tgt_eq : mk ρ tgt = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L373">Source · L373 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L413">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-516c3361a8b8a070">
+<h3><a href="#d-516c3361a8b8a070">TopComb.AcyclicCat.QuotientCat.preHomSetoid</a></h3>
+<p>The congruence, as an equivalence relation on the morphisms between two orbits.</p><pre class="source" tabindex="0"><code>def preHomSetoid (x y : QuotientCat ρ) : Setoid (PreHom x y) where
+  r p q := OrbitHomRel ρ p.hom q.hom
+  iseqv := ⟨fun p =&gt; .refl p.hom, .symm, .trans⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L387">Source · L387 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L421">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f8b3b5e6942e6ae4">
+<h3><a href="#d-f8b3b5e6942e6ae4">TopComb.AcyclicCat.QuotientCat.Hom</a></h3>
+<p>The morphisms of <code>C/G</code> from the orbit <code>x</code> to the orbit <code>y</code>: the classes of the morphisms of <code>C</code> from an object of <code>x</code> to an object of <code>y</code>.</p><pre class="source" tabindex="0"><code>def Hom (x y : QuotientCat ρ) : Type (max u v) := Quotient (preHomSetoid x y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L393">Source · L393 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L429">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-264eb8fff6553b43">
+<h3><a href="#d-264eb8fff6553b43">TopComb.AcyclicCat.QuotientCat.PreHom.exists_act</a></h3>
+<p>The representatives of two composable morphisms are composable after moving the second one.</p><pre class="source" tabindex="0"><code>theorem PreHom.exists_act {x y z : QuotientCat ρ} (p : PreHom x y) (q : PreHom y z) :
+    ∃ g : G, (act ρ g).obj q.src = p.tgt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L396">Source · L396 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L437">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-985b1762f8ab9514">
+<h3><a href="#d-985b1762f8ab9514">TopComb.AcyclicCat.QuotientCat.PreHom.comp</a></h3>
+<p>The composition of representatives: the second one is moved by a group element such that the composition in <code>C</code> is defined.</p><pre class="source" tabindex="0"><code>noncomputable def PreHom.comp {x y z : QuotientCat ρ} (p : PreHom x y) (q : PreHom y z) :
+    PreHom x z where
+  src := p.src
+  tgt := (act ρ (p.exists_act q).choose).obj q.tgt
+  hom := p.hom ≫ eqToHom (p.exists_act q).choose_spec.symm ≫
+    (act ρ (p.exists_act q).choose).map q.hom
+  src_eq := p.src_eq
+  tgt_eq := (mk_act _ _).trans q.tgt_eq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L402">Source · L402 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L445">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-956865302009d395">
+<h3><a href="#d-956865302009d395">TopComb.AcyclicCat.QuotientCat.PreHom.comp_rel</a></h3>
+<p>The composition of representatives is related to every composition of related morphisms.</p><pre class="source" tabindex="0"><code>theorem PreHom.comp_rel {x y z : QuotientCat ρ} (p : PreHom x y) (q : PreHom y z) {a b c : C}
+    {f : a ⟶ b} {k : b ⟶ c} (hf : OrbitHomRel ρ p.hom f) (hk : OrbitHomRel ρ q.hom k) :
+    OrbitHomRel ρ (p.comp q).hom (f ≫ k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L412">Source · L412 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L453">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5dbdecf439eff68b">
+<h3><a href="#d-5dbdecf439eff68b">TopComb.AcyclicCat.QuotientCat.PreHom.exists_rel</a></h3>
+<p>The second of two morphisms of <code>C/G</code> with a common object has a representative that can be composed with a given representative of the first one.</p><pre class="source" tabindex="0"><code>theorem PreHom.exists_rel {y z : QuotientCat ρ} (q : PreHom y z) {b : C}
+    (h : QuotientCat.mk ρ b = y) :
+    ∃ (c : C) (k : b ⟶ c), OrbitHomRel ρ q.hom k ∧ QuotientCat.mk ρ c = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L421">Source · L421 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L461">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-06b1a776747fd76a">
+<h3><a href="#d-06b1a776747fd76a">TopComb.AcyclicCat.quotientπ</a></h3>
+<p>The projection <code>C ⥤ C/G</code>: an object is mapped to its orbit, and a morphism to its class.</p><pre class="source" tabindex="0"><code>noncomputable def quotientπ : C ⥤ QuotientCat ρ where
+  obj := QuotientCat.mk ρ
+  map f := Quotient.mk (QuotientCat.preHomSetoid _ _) ⟨_, _, f, rfl, rfl⟩
+  map_id _ := Quotient.sound (s := QuotientCat.preHomSetoid _ _)
+    (sameArrowOrbit_id_iff.2 (QuotientCat.mk_eq_mk_iff.1 (Quotient.out_eq _).symm)).homRel
+  map_comp f k := Quotient.sound (s := QuotientCat.preHomSetoid _ _)
+    (QuotientCat.PreHom.comp_rel ⟨_, _, f, rfl, rfl⟩ ⟨_, _, k, rfl, rfl⟩ (.refl f) (.refl k)).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L460">Source · L460 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L469">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f8b5c499e03bcdd9">
+<h3><a href="#d-f8b5c499e03bcdd9">TopComb.AcyclicCat.quotientπ_obj</a></h3>
+<p>The projection maps an object to its orbit.</p><pre class="source" tabindex="0"><code>theorem quotientπ_obj (x : C) : (quotientπ ρ).obj x = QuotientCat.mk ρ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L471">Source · L471 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L477">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-61700b6219f3e114">
+<h3><a href="#d-61700b6219f3e114">TopComb.AcyclicCat.quotientπ_obj_eq_iff</a></h3>
+<p>The objects of <code>C/G</code> are the orbits of the objects of <code>C</code>.</p><pre class="source" tabindex="0"><code>theorem quotientπ_obj_eq_iff {x y : C} :
+    (quotientπ ρ).obj x = (quotientπ ρ).obj y ↔ SameObjOrbit ρ x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L474">Source · L474 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L485">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7177ec6a3c36ec36">
+<h3><a href="#d-7177ec6a3c36ec36">TopComb.AcyclicCat.quotientπ_obj_surjective</a></h3>
+<p>The projection is surjective on objects.</p><pre class="source" tabindex="0"><code>theorem quotientπ_obj_surjective : Function.Surjective (quotientπ ρ).obj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L479">Source · L479 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L493">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-97bbdd52c34d1f74">
+<h3><a href="#d-97bbdd52c34d1f74">TopComb.AcyclicCat.quotient_hom_mk_eq</a></h3>
+<p>The class of a morphism does not depend on the names of the source and the target.</p><pre class="source" tabindex="0"><code>theorem quotient_hom_mk_eq {x y x&#39; y&#39; : QuotientCat ρ} (p : QuotientCat.PreHom x y) (hx : x&#39; = x)
+    (hy : y&#39; = y) :
+    (eqToHom hx ≫ (Quotient.mk (QuotientCat.preHomSetoid x y) p : x ⟶ y) ≫ eqToHom hy.symm :
+      x&#39; ⟶ y&#39;) = Quotient.mk (QuotientCat.preHomSetoid x&#39; y&#39;)
+        ⟨p.src, p.tgt, p.hom, p.src_eq.trans hx.symm, p.tgt_eq.trans hy.symm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L483">Source · L483 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L501">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-89ac769ca8174f1c">
+<h3><a href="#d-89ac769ca8174f1c">TopComb.AcyclicCat.quotientπ_map_eq_iff</a></h3>
+<p>Two morphisms of <code>C</code> have the same class in <code>C/G</code> if and only if they are related by the congruence.</p><pre class="source" tabindex="0"><code>theorem quotientπ_map_eq_iff {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} :
+    Arrow.mk ((quotientπ ρ).map f) = Arrow.mk ((quotientπ ρ).map f&#39;) ↔ OrbitHomRel ρ f f&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L493">Source · L493 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L509">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b599c6a7e3eaaa4d">
+<h3><a href="#d-b599c6a7e3eaaa4d">TopComb.AcyclicCat.exists_quotientπ_map</a></h3>
+<p>Every morphism of <code>C/G</code> is the class of a morphism of <code>C</code>.</p><pre class="source" tabindex="0"><code>theorem exists_quotientπ_map (a : Arrow (QuotientCat ρ)) :
+    ∃ (x y : C) (f : x ⟶ y), a = Arrow.mk ((quotientπ ρ).map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L508">Source · L508 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L517">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-191bd737b8ad0616">
+<h3><a href="#d-191bd737b8ad0616">TopComb.AcyclicCat.exists_quotientπ_map_of_left</a></h3>
+<p>Every morphism of <code>C/G</code> with source the orbit of <code>x</code> is the class of a morphism with source <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem exists_quotientπ_map_of_left {x : C} (a : Arrow (QuotientCat ρ))
+    (h : a.left = (quotientπ ρ).obj x) :
+    ∃ (y : C) (f : x ⟶ y), a = Arrow.mk ((quotientπ ρ).map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L517">Source · L517 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L525">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78184623c6801c60">
+<h3><a href="#d-78184623c6801c60">TopComb.AcyclicCat.exists_quotientπ_map_of_right</a></h3>
+<p>Every morphism of <code>C/G</code> with target the orbit of <code>y</code> is the class of a morphism with target <code>y</code>.</p><pre class="source" tabindex="0"><code>theorem exists_quotientπ_map_of_right {y : C} (a : Arrow (QuotientCat ρ))
+    (h : a.right = (quotientπ ρ).obj y) :
+    ∃ (x : C) (f : x ⟶ y), a = Arrow.mk ((quotientπ ρ).map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L526">Source · L526 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L533">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a4f0c81f5010a32">
+<h3><a href="#d-8a4f0c81f5010a32">TopComb.AcyclicCat.act_comp_quotientπ</a></h3>
+<p>The projection is invariant.</p><pre class="source" tabindex="0"><code>theorem act_comp_quotientπ (g : G) : act ρ g ⋙ quotientπ ρ = quotientπ ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L535">Source · L535 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L541">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b5a39853e5f8e03">
+<h3><a href="#d-4b5a39853e5f8e03">TopComb.AcyclicCat.quotient_functor_ext</a></h3>
+<p>Functors from <code>C/G</code> are determined by their compositions with the projection.</p><pre class="source" tabindex="0"><code>theorem quotient_functor_ext {F F&#39; : QuotientCat ρ ⥤ D}
+    (h : quotientπ ρ ⋙ F = quotientπ ρ ⋙ F&#39;) : F = F&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L540">Source · L540 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L549">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-55b6945924f64ef1">
+<h3><a href="#d-55b6945924f64ef1">TopComb.AcyclicCat.quotientObjDesc</a></h3>
+<p>The map on the objects of <code>C/G</code> that is given by an invariant functor.</p><pre class="source" tabindex="0"><code>def quotientObjDesc (F : C ⥤ D) (hF : ∀ g, act ρ g ⋙ F = F) : QuotientCat ρ → D :=
+  Quotient.lift F.obj fun x y h =&gt; by
+    obtain ⟨g, rfl⟩ := h
+    exact (CategoryTheory.Functor.congr_obj (hF g) x).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L548">Source · L548 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L557">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-42939b342168d902">
+<h3><a href="#d-42939b342168d902">TopComb.AcyclicCat.quotientObjDesc_eq</a></h3>
+<p>The value of the induced functor on the class of an object.</p><pre class="source" tabindex="0"><code>theorem quotientObjDesc_eq (F : C ⥤ D) (hF : ∀ g, act ρ g ⋙ F = F) {a : C} {x : QuotientCat ρ}
+    (h : QuotientCat.mk ρ a = x) : quotientObjDesc F hF x = F.obj a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L554">Source · L554 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L565">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-972cb36271a5a5cf">
+<h3><a href="#d-972cb36271a5a5cf">TopComb.AcyclicCat.quotientDesc</a></h3>
+<p>The functor on <code>C/G</code> given by an invariant functor on <code>C</code>.</p><pre class="source" tabindex="0"><code>def quotientDesc (F : C ⥤ D) (hF : ∀ g, act ρ g ⋙ F = F) : QuotientCat ρ ⥤ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L560">Source · L560 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L573">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-35861e818be17611">
+<h3><a href="#d-35861e818be17611">TopComb.AcyclicCat.quotientπ_comp_desc</a></h3>
+<p>The functor given by an invariant functor, composed with the projection, is this functor.</p><pre class="source" tabindex="0"><code>theorem quotientπ_comp_desc (F : C ⥤ D) (hF : ∀ g, act ρ g ⋙ F = F) :
+    quotientπ ρ ⋙ quotientDesc F hF = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L583">Source · L583 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L581">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7eb628925f855206">
+<h3><a href="#d-7eb628925f855206">TopComb.AcyclicCat.existsUnique_quotientDesc</a></h3>
+<p>The universal property of <code>C/G</code>: a functor on <code>C</code> that is invariant under <code>G</code> factors uniquely through the projection.</p><pre class="source" tabindex="0"><code>theorem existsUnique_quotientDesc (F : C ⥤ D) (hF : ∀ g, act ρ g ⋙ F = F) :
+    ∃! F&#39; : QuotientCat ρ ⥤ D, quotientπ ρ ⋙ F&#39; = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L591">Source · L591 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L589">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-56e4e7115434cd01">
+<h3><a href="#d-56e4e7115434cd01">TopComb.AcyclicCat.HaveOrbitDecomp</a></h3>
+<p>Two morphisms have decompositions of the same positive length such that corresponding factors lie in the same orbits.</p><pre class="source" tabindex="0"><code>inductive HaveOrbitDecomp : ∀ {a b a&#39; b&#39; : C}, (a ⟶ b) → (a&#39; ⟶ b&#39;) → Prop
+   
+  | single {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;}
+      (h : SameArrowOrbit ρ (Arrow.mk f) (Arrow.mk f&#39;)) : HaveOrbitDecomp f f&#39;
+   
+  | cons {a b c a&#39; b&#39; c&#39; : C} {f : a ⟶ b} {k : b ⟶ c} {f&#39; : a&#39; ⟶ b&#39;} {k&#39; : b&#39; ⟶ c&#39;}
+      (h : SameArrowOrbit ρ (Arrow.mk f) (Arrow.mk f&#39;)) (h&#39; : HaveOrbitDecomp k k&#39;) :
+      HaveOrbitDecomp (f ≫ k) (f&#39; ≫ k&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L606">Source · L606 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L597">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d174594ef127e0b8">
+<h3><a href="#d-d174594ef127e0b8">TopComb.AcyclicCat.HaveOrbitDecomp.of_eq</a></h3>
+<p>The relation only depends on the arrows.</p><pre class="source" tabindex="0"><code>theorem HaveOrbitDecomp.of_eq {a b a&#39; b&#39; c d c&#39; d&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} {k : c ⟶ d}
+    {k&#39; : c&#39; ⟶ d&#39;} (h : HaveOrbitDecomp ρ f f&#39;) (hf : Arrow.mk f = Arrow.mk k)
+    (hf&#39; : Arrow.mk f&#39; = Arrow.mk k&#39;) : HaveOrbitDecomp ρ k k&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L618">Source · L618 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L605">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-547b97d42a9ec9fa">
+<h3><a href="#d-547b97d42a9ec9fa">TopComb.AcyclicCat.HaveOrbitDecomp.orbitHomRel</a></h3>
+<p>Morphisms with decompositions into parts in the same orbits are related.</p><pre class="source" tabindex="0"><code>theorem HaveOrbitDecomp.orbitHomRel {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;}
+    (h : HaveOrbitDecomp ρ f f&#39;) : OrbitHomRel ρ f f&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L627">Source · L627 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L613">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b0ba93e45e0e2508">
+<h3><a href="#d-b0ba93e45e0e2508">TopComb.AcyclicCat.HaveOrbitDecomp.symm</a></h3>
+<p>The relation is symmetric.</p><pre class="source" tabindex="0"><code>theorem HaveOrbitDecomp.symm {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;}
+    (h : HaveOrbitDecomp ρ f f&#39;) : HaveOrbitDecomp ρ f&#39; f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L634">Source · L634 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L621">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6c48256cee417cb2">
+<h3><a href="#d-6c48256cee417cb2">TopComb.AcyclicCat.HaveOrbitDecomp.comp</a></h3>
+<p>Decompositions of two composable morphisms can be joined.</p><pre class="source" tabindex="0"><code>theorem HaveOrbitDecomp.comp {a b c a&#39; b&#39; c&#39; : C} {f : a ⟶ b} {k : b ⟶ c} {f&#39; : a&#39; ⟶ b&#39;}
+    {k&#39; : b&#39; ⟶ c&#39;} (h : HaveOrbitDecomp ρ f f&#39;) (h&#39; : HaveOrbitDecomp ρ k k&#39;) :
+    HaveOrbitDecomp ρ (f ≫ k) (f&#39; ≫ k&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L641">Source · L641 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L629">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7095d172fa9a30d2">
+<h3><a href="#d-7095d172fa9a30d2">TopComb.AcyclicCat.orbitDecompRel</a></h3>
+<p>The relation of having decompositions with factors in the same orbits, on the arrows.</p><pre class="source" tabindex="0"><code>def orbitDecompRel (ρ : G →* End (Cat.of C)) (x y : Arrow C) : Prop :=
+  HaveOrbitDecomp ρ x.hom y.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L649">Source · L649 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L637">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1cf9c77023fc0548">
+<h3><a href="#d-1cf9c77023fc0548">TopComb.AcyclicCat.exists_transGen_comp_right</a></h3>
+<p>A morphism that can be composed with the first of two related morphisms can be moved within its orbit such that it can be composed with the second one.</p><pre class="source" tabindex="0"><code>theorem exists_transGen_comp_right {x y : Arrow C}
+    (h : Relation.TransGen (orbitDecompRel ρ) x y) {c : C} (k : x.right ⟶ c) :
+    ∃ (c&#39; : C) (k&#39; : y.right ⟶ c&#39;), SameArrowOrbit ρ (Arrow.mk k) (Arrow.mk k&#39;) ∧
+      Relation.TransGen (orbitDecompRel ρ) (Arrow.mk (x.hom ≫ k)) (Arrow.mk (y.hom ≫ k&#39;))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L654">Source · L654 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L645">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aab52f150706b013">
+<h3><a href="#d-aab52f150706b013">TopComb.AcyclicCat.exists_transGen_comp_left</a></h3>
+<p>A morphism that can be composed with the first of two related morphisms can be moved within its orbit such that it can be composed with the second one.</p><pre class="source" tabindex="0"><code>theorem exists_transGen_comp_left {x y : Arrow C}
+    (h : Relation.TransGen (orbitDecompRel ρ) x y) {c : C} (k : c ⟶ x.left) :
+    ∃ (c&#39; : C) (k&#39; : c&#39; ⟶ y.left), SameArrowOrbit ρ (Arrow.mk k) (Arrow.mk k&#39;) ∧
+      Relation.TransGen (orbitDecompRel ρ) (Arrow.mk (k ≫ x.hom)) (Arrow.mk (k&#39; ≫ y.hom))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L676">Source · L676 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L653">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-177d1db505d79f25">
+<h3><a href="#d-177d1db505d79f25">TopComb.AcyclicCat.orbitHomRel_iff_transGen</a></h3>
+<p>The explicit description of the congruence: two morphisms are related if and only if they are related by the transitive closure of the relation of having decompositions of the same length with corresponding factors in the same orbits.</p><pre class="source" tabindex="0"><code>theorem orbitHomRel_iff_transGen {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} :
+    OrbitHomRel ρ f f&#39; ↔
+      Relation.TransGen (orbitDecompRel ρ) (Arrow.mk f) (Arrow.mk f&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L699">Source · L699 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L661">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cb69daf192450aa7">
+<h3><a href="#d-cb69daf192450aa7">TopComb.AcyclicCat.OrbitHomRel.le</a></h3>
+<p>The congruence is the least one: it is contained in every equivalence relation on the arrows that relates every arrow to its images under the group and is compatible with composition.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.le {r : Arrow C → Arrow C → Prop} (hr : Equivalence r)
+    (hG : ∀ (g : G) (x : Arrow C), r x (actArrow ρ g x))
+    (hcomp : ∀ {a b c a&#39; b&#39; c&#39; : C} (f : a ⟶ b) (k : b ⟶ c) (f&#39; : a&#39; ⟶ b&#39;) (k&#39; : b&#39; ⟶ c&#39;),
+      r (Arrow.mk f) (Arrow.mk f&#39;) → r (Arrow.mk k) (Arrow.mk k&#39;) →
+        r (Arrow.mk (f ≫ k)) (Arrow.mk (f&#39; ≫ k&#39;)))
+    {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;} (h : OrbitHomRel ρ f f&#39;) :
+    r (Arrow.mk f) (Arrow.mk f&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L726">Source · L726 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L669">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-472db593a652a2d7">
+<h3><a href="#d-472db593a652a2d7">TopComb.AcyclicCat.quotientCocone</a></h3>
+<p>The projection to <code>C/G</code> as a cocone of the diagram of the action in the category of categories.</p><pre class="source" tabindex="0"><code>noncomputable def quotientCocone : Cocone (SingleObj.functor ρ) where
+  pt := Cat.of (QuotientCat ρ)
+  ι :=
+    { app := fun _ =&gt; (quotientπ ρ).toCatHom
+      naturality := fun _ _ g =&gt; Cat.Hom.ext (act_comp_quotientπ ρ g) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L751">Source · L751 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L677">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3675a8dbc602c51a">
+<h3><a href="#d-3675a8dbc602c51a">TopComb.AcyclicCat.isColimitQuotientCocone</a></h3>
+<p>The quotient <code>C/G</code> is the colimit of the action in the category of categories.</p><pre class="source" tabindex="0"><code>noncomputable def isColimitQuotientCocone : IsColimit (quotientCocone ρ) where
+  desc s := (quotientDesc (s.ι.app (SingleObj.star G)).toFunctor fun g =&gt;
+    congrArg Cat.Hom.toFunctor
+      (s.w (j := SingleObj.star G) (j&#39; := SingleObj.star G) g)).toCatHom
+  fac _ _ := Cat.Hom.ext (quotientπ_comp_desc _ _)
+  uniq _ _ hm := Cat.Hom.ext (quotient_functor_ext ρ
+    ((congrArg Cat.Hom.toFunctor (hm (SingleObj.star G))).trans (quotientπ_comp_desc _ _).symm))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L758">Source · L758 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L685">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3390000d03d44e50">
+<h3><a href="#d-3390000d03d44e50">TopComb.AcyclicCat.HasAntichainOrbits</a></h3>
+<p>The orbits of the objects are antichains: there is no arrow between two different objects of an orbit.</p><pre class="source" tabindex="0"><code>def HasAntichainOrbits : Prop :=
+  ∀ ⦃g : G⦄ ⦃x : C⦄, (x ⟶ (act ρ g).obj x) → (act ρ g).obj x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L776">Source · L776 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L693">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-74c439062ac8d8e2">
+<h3><a href="#d-74c439062ac8d8e2">TopComb.AcyclicCat.HasAntichainOrbits.eq</a></h3>
+<p>If the orbits are antichains, then an arrow between two objects of the same orbit has equal source and target.</p><pre class="source" tabindex="0"><code>theorem HasAntichainOrbits.eq (h : HasAntichainOrbits ρ) {x y : C} (hxy : SameObjOrbit ρ x y)
+    (f : x ⟶ y) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L783">Source · L783 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L701">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d94697b08d3c81e">
+<h3><a href="#d-0d94697b08d3c81e">TopComb.AcyclicCat.nonempty_hom_act_pow</a></h3>
+<p>An arrow from <code>x</code> to <code>g x</code> gives arrows from <code>x</code> to <code>gⁿ x</code> for all <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_hom_act_pow {g : G} {x : C} (f : x ⟶ (act ρ g).obj x) (n : ℕ) :
+    Nonempty ((act ρ g).obj x ⟶ (act ρ (g ^ (n + 1))).obj x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L789">Source · L789 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L709">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4cfeccac474b6240">
+<h3><a href="#d-4cfeccac474b6240">TopComb.AcyclicCat.act_obj_eq_of_pow</a></h3>
+<p>If a positive power of <code>g</code> fixes <code>x</code> and there is an arrow from <code>x</code> to <code>g x</code>, then <code>g</code> fixes <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem act_obj_eq_of_pow [IsAcyclicCat C] {g : G} {x : C} (f : x ⟶ (act ρ g).obj x) {n : ℕ}
+    (hn : 0 &lt; n) (h : (act ρ (g ^ n)).obj x = x) : (act ρ g).obj x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L800">Source · L800 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L717">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a7a03ca2bad3d32d">
+<h3><a href="#d-a7a03ca2bad3d32d">TopComb.AcyclicCat.HasAntichainOrbits.of_finite_objects</a></h3>
+<p>For an acyclic category with finitely many objects, the orbits of every group action are antichains.</p><pre class="source" tabindex="0"><code>theorem HasAntichainOrbits.of_finite_objects [IsAcyclicCat C] [Finite C] :
+    HasAntichainOrbits ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L808">Source · L808 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L725">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1becedeb9cd41068">
+<h3><a href="#d-1becedeb9cd41068">TopComb.AcyclicCat.HasAntichainOrbits.of_finite_group</a></h3>
+<p>For an action of a finite group on an acyclic category the orbits are antichains.</p><pre class="source" tabindex="0"><code>theorem HasAntichainOrbits.of_finite_group [IsAcyclicCat C] [Finite G] :
+    HasAntichainOrbits ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L819">Source · L819 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L733">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fdc8864ebc76c695">
+<h3><a href="#d-fdc8864ebc76c695">TopComb.AcyclicCat.OrbitHomRel.isIdentity_iff</a></h3>
+<p>In an acyclic category, a morphism related to an identity is an identity.</p><pre class="source" tabindex="0"><code>theorem OrbitHomRel.isIdentity_iff [IsAcyclicCat C] {a b a&#39; b&#39; : C} {f : a ⟶ b} {f&#39; : a&#39; ⟶ b&#39;}
+    (h : OrbitHomRel ρ f f&#39;) : a = b ↔ a&#39; = b&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L824">Source · L824 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L741">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c9ba9c4ee578b20e">
+<h3><a href="#d-c9ba9c4ee578b20e">TopComb.AcyclicCat.isAcyclicCat_quotientCat_iff</a></h3>
+<p>The quotient of an acyclic category is acyclic if and only if the orbits of the objects are antichains.</p><pre class="source" tabindex="0"><code>theorem isAcyclicCat_quotientCat_iff [IsAcyclicCat C] :
+    IsAcyclicCat (QuotientCat ρ) ↔ HasAntichainOrbits ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L841">Source · L841 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L749">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cf03139d400317e7">
+<h3><a href="#d-cf03139d400317e7">TopComb.AcyclicCat.catAction</a></h3>
+<p>An action of a group on an acyclic category as an object of the category <code>AC</code>, as an action on the category.</p><pre class="source" tabindex="0"><code>abbrev catAction (ρ : G →* End (AC.of C)) : G →* End (Cat.of C) :=
+  ((ObjectProperty.ι _).mapEnd (AC.of C)).comp ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L894">Source · L894 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L757">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59ae4dfd0ca6cdc5">
+<h3><a href="#d-59ae4dfd0ca6cdc5">TopComb.AcyclicCat.acAction</a></h3>
+<p>An action on an acyclic category as an action in the category <code>AC</code> of acyclic categories.</p><pre class="source" tabindex="0"><code>def acAction (ρ : G →* End (Cat.of C)) : G →* End (AC.of C) where
+  toFun g := .of ⟨(ρ g).asHom⟩
+  map_one&#39; := by rw [map_one]; rfl
+  map_mul&#39; g h := by rw [map_mul]; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L898">Source · L898 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L765">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a7f7e37fcf379e3a">
+<h3><a href="#d-a7f7e37fcf379e3a">TopComb.AcyclicCat.quotientCoconeAC</a></h3>
+<p>The projection to <code>C/G</code> as a cocone of the diagram of the action in the category of acyclic categories.</p><pre class="source" tabindex="0"><code>noncomputable def quotientCoconeAC : Cocone (SingleObj.functor ρ) where
+  pt := AC.of (QuotientCat (catAction ρ))
+  ι :=
+    { app := fun _ =&gt; ⟨(quotientπ (catAction ρ)).toCatHom⟩
+      naturality := fun _ _ g =&gt;
+        ObjectProperty.hom_ext _ (Cat.Hom.ext (act_comp_quotientπ (catAction ρ) g)) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L907">Source · L907 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L773">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e29c170c95a60a3b">
+<h3><a href="#d-e29c170c95a60a3b">TopComb.AcyclicCat.isColimitQuotientCoconeAC</a></h3>
+<p>The quotient <code>C/G</code> is the colimit of the action in the category of acyclic categories, if it is acyclic. This is the case for finite groups, and for categories with finitely many objects.</p><pre class="source" tabindex="0"><code>noncomputable def isColimitQuotientCoconeAC : IsColimit (quotientCoconeAC ρ) where
+  desc s := ⟨(quotientDesc (ρ := catAction ρ) (s.ι.app (SingleObj.star G)).hom.toFunctor fun g =&gt;
+    congrArg (fun f : AC.of C ⟶ s.pt =&gt; f.hom.toFunctor)
+      (s.w (j := SingleObj.star G) (j&#39; := SingleObj.star G) g)).toCatHom⟩
+  fac _ _ := ObjectProperty.hom_ext _ (Cat.Hom.ext (quotientπ_comp_desc _ _))
+  uniq _ _ hm := ObjectProperty.hom_ext _ (Cat.Hom.ext (quotient_functor_ext (catAction ρ)
+    ((congrArg Cat.Hom.toFunctor ((ObjectProperty.ι _).congr_map
+      (hm (SingleObj.star G)))).trans (quotientπ_comp_desc _ _).symm)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/AcyclicCat/QuotientDefs.lean#L916">Source · L916 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/AcyclicCatQuotient.lean#L781">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.CategoryTheory.Category.Cat</span><span class="ref muted">Mathlib.CategoryTheory.ComposableArrows.Basic</span><span class="ref muted">Mathlib.CategoryTheory.SingleObj</span><span class="ref muted">Mathlib.Data.Fintype.Pigeonhole</span><span class="ref muted">Mathlib.GroupTheory.GroupAction.Defs</span><span class="ref muted">Mathlib.GroupTheory.OrderOfElement</span><a class="ref" href="../../modules/TopComb.AcyclicCat.Nerve/">TopComb.AcyclicCat.Nerve</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AcyclicCat.FixedCategory/">TopComb.AcyclicCat.FixedCategory</a><a class="ref" href="../../modules/TopComb.AcyclicCat.QuotientConditions/">TopComb.AcyclicCat.QuotientConditions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

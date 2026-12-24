@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.SmoothExercises.ClosedSubsets · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.SmoothExercises.ClosedSubsets of TopComb. The action on the space of closed subsets. Let the group G act continuously on the space X.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SmoothExercises.ClosedSubsets/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.SmoothExercises.ClosedSubsets">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.SmoothExercises.ClosedSubsets of TopComb. The action on the space of closed subsets. Let the group G act continuously on the space X.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SmoothExercises.ClosedSubsets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.SmoothExercises.ClosedSubsets">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.SmoothExercises.ClosedSubsets of TopComb. The action on the space of closed subsets. Let the group G act continuously on the space X.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ClosedSubsets</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The action on the space of closed subsets</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let the group <code>G</code> act continuously on the space <code>X</code>. Then <code>G</code> acts continuously on the space of the nonempty compact subsets of <code>X</code>, by <code>g A = {g x | x ∈ A}</code>. For a compact metric space <code>X</code> these are the nonempty closed subsets, and the topology is the one of the Hausdorff metric. For the homogeneous space <code>G/H</code> of a compact group this is the action used by T. tom Dieck, *Transformation Groups*, in the proof of Theorem I.(5.9), p. 41, and Exercise I.(5.18) 6, p. 45, where the Hausdorff metric…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.SmoothExercises.ClosedSubsets</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-08b45a4296c9fb35">
+<h3><a href="#d-08b45a4296c9fb35">TopComb.nonemptyCompactsMulAction</a></h3>
+<p>The action of <code>G</code> on the set of the nonempty compact subsets of the <code>G</code>-space <code>X</code>, by <code>g A = {g x | x ∈ A}</code>. It is a definition, to be used through <code>letI</code>.</p><pre class="source" tabindex="0"><code>abbrev nonemptyCompactsMulAction [ContinuousConstSMul G X] : MulAction G (NonemptyCompacts X) where
+  smul g A := A.map (fun x ↦ g • x) (continuous_const_smul g)
+  one_smul A := by
+    refine SetLike.coe_injective (Eq.trans (NonemptyCompacts.coe_map _ _) ?_)
+    simp
+  mul_smul g h A := by
+    refine SetLike.coe_injective ((NonemptyCompacts.coe_map _ _).trans ?_)
+    refine Eq.trans ?_ (NonemptyCompacts.coe_map (continuous_const_smul g) _).symm
+    refine Eq.trans ?_ (congrArg (image fun x ↦ g • x)
+      (NonemptyCompacts.coe_map (continuous_const_smul h) A).symm)
+    rw [image_image]
+    simp only [mul_smul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothActionExercises.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1441bf6ab6e4ac61">
+<h3><a href="#d-1441bf6ab6e4ac61">TopComb.coe_smul_nonemptyCompacts</a></h3>
+<p>The set underlying <code>g A</code> is the image of <code>A</code> under <code>x ↦ g x</code>.</p><pre class="source" tabindex="0"><code>theorem coe_smul_nonemptyCompacts [ContinuousConstSMul G X] (g : G) (A : NonemptyCompacts X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothActionExercises.lean#L166">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d33dafa1459b2be">
+<h3><a href="#d-8d33dafa1459b2be">TopComb.continuousSMul_nonemptyCompacts</a></h3>
+<p>The action on the space of closed subsets is continuous (T. tom Dieck, *Transformation Groups*, Exercise I.(5.18) 6, p. 45). If the topological group <code>G</code> acts continuously on <code>X</code>, then it acts continuously on the space of the nonempty compact subsets of <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem continuousSMul_nonemptyCompacts [TopologicalSpace G] [ContinuousSMul G X] :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothActionExercises.lean#L174">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e8b07ece4806993">
+<h3><a href="#d-1e8b07ece4806993">TopComb.stabilizer_singleton_nonemptyCompacts</a></h3>
+<p>The isotropy group of the one-point set <code>{x}</code> is the isotropy group of <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem stabilizer_singleton_nonemptyCompacts [ContinuousConstSMul G X] (x : X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothActionExercises.lean#L182">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8449fb63a932a718">
+<h3><a href="#d-8449fb63a932a718">TopComb.hausdorffDist_le_sSup_add_sSup</a></h3>
+<p>The Hausdorff distance of compact sets is at most <code>max_a d(a, B) + max_b d(A, b)</code>.</p><pre class="source" tabindex="0"><code>theorem hausdorffDist_le_sSup_add_sSup (hA : IsCompact A) (hB : IsCompact B) :
+    hausdorffDist A B ≤ sSup ((fun a ↦ infDist a B) &#39;&#39; A) + sSup ((fun b ↦ infDist b A) &#39;&#39; B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothActionExercises.lean#L190">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cfd8bc99867f6c4b">
+<h3><a href="#d-cfd8bc99867f6c4b">TopComb.sSup_add_sSup_le_two_mul_hausdorffDist</a></h3>
+<p>For nonempty compact sets, <code>max_a d(a, B) + max_b d(A, b)</code> is at most twice the Hausdorff distance.</p><pre class="source" tabindex="0"><code>theorem sSup_add_sSup_le_two_mul_hausdorffDist (hA : IsCompact A) (hB : IsCompact B)
+    (hA&#39; : A.Nonempty) (hB&#39; : B.Nonempty) :
+    sSup ((fun a ↦ infDist a B) &#39;&#39; A) + sSup ((fun b ↦ infDist b A) &#39;&#39; B) ≤
+      2 * hausdorffDist A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothExercises/ClosedSubsets.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothActionExercises.lean#L198">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.MetricSpace.Closeds</span><span class="ref muted">Mathlib.Topology.Algebra.MulAction</span><span class="ref muted">Mathlib.Topology.Algebra.Group.Quotient</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterI.Section5Exercises/">TomDieck.ChapterI.Section5Exercises</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

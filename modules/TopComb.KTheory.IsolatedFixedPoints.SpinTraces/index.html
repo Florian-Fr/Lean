@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KTheory.IsolatedFixedPoints.SpinTraces · TopComb</title>
+<meta name="description" content="Lean module TopComb.KTheory.IsolatedFixedPoints.SpinTraces of TopComb. The representation on the Clifford module and the traces of gradings. Let a group G act on ℂⁿ by characters w₁, …, wₙ with values of absolute value 1.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.KTheory.IsolatedFixedPoints.SpinTraces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.KTheory.IsolatedFixedPoints.SpinTraces">
+<meta property="og:description" content="Lean module TopComb.KTheory.IsolatedFixedPoints.SpinTraces of TopComb. The representation on the Clifford module and the traces of gradings. Let a group G act on ℂⁿ by characters w₁, …, wₙ with values of absolute value 1.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.KTheory.IsolatedFixedPoints.SpinTraces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.KTheory.IsolatedFixedPoints.SpinTraces">
+<meta name="twitter:description" content="Lean module TopComb.KTheory.IsolatedFixedPoints.SpinTraces of TopComb. The representation on the Clifford module and the traces of gradings. Let a group G act on ℂⁿ by characters w₁, …, wₙ with values of absolute value 1.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SpinTraces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The representation on the Clifford module and the traces of gradings</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let a group <code>G</code> act on <code>ℂⁿ</code> by characters <code>w₁, …, wₙ</code> with values of absolute value 1. There is a diagonal representation <code>D</code> on the Clifford module with <code>D(g) c(v) = c(g v) D(g)</code> (<code>TopComb.Clifford.spinRep</code>, <code>TopComb.Clifford.spinRep_mul_cl</code>) and with the trace <code>∏ᵢ (1 + wᵢ(g))</code> (<code>TopComb.Clifford.trace_spinRep</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KTheory.IsolatedFixedPoints.SpinTraces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-36d29f755997f08f">
+<h3><a href="#d-36d29f755997f08f">TopComb.Clifford.diagOne</a></h3>
+<p>The matrix <code>diag(1, z)</code>.</p><pre class="source" tabindex="0"><code>def diagOne (z : ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, z]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b30e50dac3e0583">
+<h3><a href="#d-4b30e50dac3e0583">TopComb.Clifford.diagRep</a></h3>
+<p>The representation <code>1 ⊕ χ</code> on <code>ℂ²</code>.</p><pre class="source" tabindex="0"><code>def diagRep (χ : G →* ℂ) : G →* Matrix (Fin 2) (Fin 2) ℂ where
+  toFun g := diagOne (χ g)
+  map_one&#39; := by rw [map_one, diagOne, Matrix.one_fin_two]
+  map_mul&#39; g h := by
+    rw [map_mul]
+    ext i j
+    fin_cases i &lt;;&gt; fin_cases j &lt;;&gt; simp [diagOne]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d3d97f8c73005e8">
+<h3><a href="#d-6d3d97f8c73005e8">TopComb.Clifford.spinRep</a></h3>
+<p>The representation on the Clifford module given by characters of <code>G</code>.</p><pre class="source" tabindex="0"><code>def spinRep : ∀ n, (Fin n → G →* ℂ) → G →* Matrix (Index n) (Index n) ℂ
+  | 0, _ =&gt; 1
+  | n + 1, w =&gt; (kronRep (spinRep n (Fin.tail w)) (diagRep (w 0)) :
+      G →* Matrix (Index n × Fin 2) (Index n × Fin 2) ℂ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5f91296f0eda0f1">
+<h3><a href="#d-f5f91296f0eda0f1">TopComb.Clifford.diagOne_mul_sigma</a></h3>
+<pre class="source" tabindex="0"><code>theorem diagOne_mul_sigma (z : ℂ) : diagOne z * sigma = sigma * diagOne z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d5ee9b735546f90">
+<h3><a href="#d-2d5ee9b735546f90">TopComb.Clifford.diagOne_mul_off</a></h3>
+<pre class="source" tabindex="0"><code>theorem diagOne_mul_off {z : ℂ} (hz : ‖z‖ = 1) (x : ℂ) :
+    diagOne z * off x = off (z * x) * diagOne z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38a6b59d6f89b0ff">
+<h3><a href="#d-38a6b59d6f89b0ff">TopComb.Clifford.kronecker_mul_dbl</a></h3>
+<pre class="source" tabindex="0"><code>theorem kronecker_mul_dbl {ι : Type*} [Fintype ι] [DecidableEq ι] {A C C&#39; : Matrix ι ι ℂ}
+    (h : A * C = C&#39; * A) {z : ℂ} (hz : ‖z‖ = 1) (x : ℂ) :
+    A ⊗ₖ diagOne z * dbl C x = dbl C&#39; (z * x) * A ⊗ₖ diagOne z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-449f48daf21098e9">
+<h3><a href="#d-449f48daf21098e9">TopComb.Clifford.spinRep_mul_pre</a></h3>
+<pre class="source" tabindex="0"><code>theorem spinRep_mul_pre : ∀ {n : ℕ} (w : Fin n → G →* ℂ) (g : G) (_ : ∀ i, ‖w i g‖ = 1)
+    (v : Fin n → ℂ), spinRep n w g * pre n v = pre n (fun i ↦ w i g * v i) * spinRep n w g
+  | 0, _, _, _, _ =&gt; by
+    change _ * (0 : Matrix _ _ ℂ) = (0 : Matrix _ _ ℂ) * _
+    rw [Matrix.mul_zero, Matrix.zero_mul]
+  | _ + 1, w, g, hw, v =&gt;
+    kronecker_mul_dbl (spinRep_mul_pre (Fin.tail w) g (fun i ↦ hw i.succ) (Fin.tail v)) (hw 0) (v 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f80bc1373f48f7f4">
+<h3><a href="#d-f80bc1373f48f7f4">TopComb.Clifford.spinRep_mul_cl</a></h3>
+<p>The representation intertwines the Clifford matrices.</p><pre class="source" tabindex="0"><code>theorem spinRep_mul_cl {n : ℕ} (w : Fin n → G →* ℂ) (g : G) (hw : ∀ i, ‖w i g‖ = 1)
+    {v v&#39; : EuclideanSpace ℂ (Fin n)} (h : ∀ i, v&#39; i = w i g * v i) :
+    spinRep n w g * cl v = cl v&#39; * spinRep n w g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/IsolatedFixedPoints.lean#L215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de83fad06d09d4bd">
+<h3><a href="#d-de83fad06d09d4bd">TopComb.Clifford.trace_spinRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem trace_spinRep : ∀ {n : ℕ} (w : Fin n → G →* ℂ) (g : G),
+    (spinRep n w g).trace = ∏ i, (1 + w i g)
+  | 0, _, _ =&gt; by
+    rw [Finset.univ_eq_empty, Finset.prod_empty]
+    change (1 : Matrix Unit Unit ℂ).trace = 1
+    rw [Matrix.trace_one, Fintype.card_unit, Nat.cast_one]
+  | n + 1, w, g =&gt; by
+    rw [Fin.prod_univ_succ]
+    refine (Matrix.trace_kronecker (spinRep n (Fin.tail w) g) (diagOne (w 0 g))).trans ?_
+    rw [trace_spinRep, mul_comm]
+    congr 1
+    simp [diagOne, Matrix.trace_fin_two]
+
+
+
+variable {n : ℕ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64c7044d4ba20bc6">
+<h3><a href="#d-64c7044d4ba20bc6">TopComb.Clifford.cl_complex_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem cl_complex_smul (ζ : ℂ) (v : EuclideanSpace ℂ (Fin n)) :
+    cl (ζ • v) = (ζ.re : ℂ) • cl v + (ζ.im : ℂ) • cl (I • v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d34dbe6b0886b1f6">
+<h3><a href="#d-d34dbe6b0886b1f6">TopComb.Clifford.real_inner_eq_re</a></h3>
+<pre class="source" tabindex="0"><code>theorem real_inner_eq_re (v w : EuclideanSpace ℂ (Fin n)) : ⟪v, w⟫_ℝ = (⟪v, w⟫_ℂ).re</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56518c42419c41d9">
+<h3><a href="#d-56518c42419c41d9">TopComb.Clifford.real_inner_I_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem real_inner_I_smul (v : EuclideanSpace ℂ (Fin n)) : ⟪v, I • v⟫_ℝ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68fcb8261d1640cc">
+<h3><a href="#d-68fcb8261d1640cc">TopComb.Clifford.trace_mul_line</a></h3>
+<p>The trace formula for a complex line.</p><pre class="source" tabindex="0"><code>theorem trace_mul_line {D Y : Matrix (Index n) (Index n) ℂ} {ζ : ℂ} (hζ : ‖ζ‖ = 1)
+    (hζ&#39; : 1 + ζ ≠ 0) (hD : ∀ v : EuclideanSpace ℂ (Fin n), D * cl v = cl (ζ • v) * D)
+    {v : EuclideanSpace ℂ (Fin n)} (hv : ‖v‖ = 1) (h : Y * cl v = cl v * Y)
+    (h&#39; : Y * cl (I • v) = cl (I • v) * Y) :
+    (1 + ζ) * (D * (cl v * cl (I • v) * Y)).trace = -I * (ζ - 1) * (D * Y).trace</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/IsolatedFixedPoints.lean#L220">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-55226bbf2ad3f1b8">
+<h3><a href="#d-55226bbf2ad3f1b8">TopComb.Clifford.planeList</a></h3>
+<p>The list of the vectors <code>v, i v</code> for the vectors <code>v</code> of a list.</p><pre class="source" tabindex="0"><code>def planeList : List (EuclideanSpace ℂ (Fin n)) → List (EuclideanSpace ℂ (Fin n))
+  | [] =&gt; []
+  | v :: L =&gt; v :: (I • v) :: planeList L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74c39c6e267a31ed">
+<h3><a href="#d-74c39c6e267a31ed">TopComb.Clifford.mem_planeList</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_planeList {w : EuclideanSpace ℂ (Fin n)} : ∀ {L : List (EuclideanSpace ℂ (Fin n))},
+    w ∈ planeList L ↔ ∃ v ∈ L, w = v ∨ w = I • v
+  | [] =&gt; by simp [planeList]
+  | v :: L =&gt; by
+    rw [planeList, List.mem_cons, List.mem_cons, mem_planeList, List.exists_mem_cons_iff, or_assoc]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-217564a506ec0964">
+<h3><a href="#d-217564a506ec0964">TopComb.Clifford.even_length_planeList</a></h3>
+<pre class="source" tabindex="0"><code>theorem even_length_planeList : ∀ L : List (EuclideanSpace ℂ (Fin n)), Even (planeList L).length
+  | [] =&gt; ⟨0, rfl⟩
+  | v :: L =&gt; by
+    rw [planeList, List.length_cons, List.length_cons, add_assoc]
+    exact (even_length_planeList L).add even_two</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ae3fbf998e0d9a1">
+<h3><a href="#d-2ae3fbf998e0d9a1">TopComb.Clifford.real_inner_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem real_inner_eq_zero {v w : EuclideanSpace ℂ (Fin n)} (h : ⟪v, w⟫_ℂ = 0) (a b : ℂ) :
+    ⟪a • v, b • w⟫_ℝ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-408340c21c2a9254">
+<h3><a href="#d-408340c21c2a9254">TopComb.Clifford.inner_planeList</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_planeList {v : EuclideanSpace ℂ (Fin n)} {L : List (EuclideanSpace ℂ (Fin n))}
+    (h : ∀ w ∈ L, ⟪v, w⟫_ℂ = 0) (a : ℂ) : ∀ x ∈ planeList L, ⟪a • v, x⟫_ℝ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-541596c05bddcc24">
+<h3><a href="#d-541596c05bddcc24">TopComb.Clifford.pairwise_planeList</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairwise_planeList : ∀ {L : List (EuclideanSpace ℂ (Fin n))},
+    L.Pairwise (fun v w ↦ ⟪v, w⟫_ℂ = 0) →
+      (planeList L).Pairwise fun v w ↦ ⟪v, w⟫_ℝ = 0
+  | [], _ =&gt; List.Pairwise.nil
+  | v :: L, h =&gt; by
+    obtain ⟨h1, h2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-489a4d38447eceb4">
+<h3><a href="#d-489a4d38447eceb4">TopComb.Clifford.planeList_mul_cl</a></h3>
+<pre class="source" tabindex="0"><code>theorem planeList_mul_cl {v : EuclideanSpace ℂ (Fin n)} {L : List (EuclideanSpace ℂ (Fin n))}
+    (h : ∀ w ∈ L, ⟪v, w⟫_ℂ = 0) (a : ℂ) :
+    cprod (planeList L) * cl (a • v) = cl (a • v) * cprod (planeList L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-edd2ae1a7a5e84ce">
+<h3><a href="#d-edd2ae1a7a5e84ce">TopComb.Clifford.cprod_planeList_mul_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem cprod_planeList_mul_self : ∀ {L : List (EuclideanSpace ℂ (Fin n))},
+    L.Pairwise (fun v w ↦ ⟪v, w⟫_ℂ = 0) → (∀ v ∈ L, ‖v‖ = 1) →
+      cprod (planeList L) * cprod (planeList L) = (-1 : ℂ) ^ L.length • 1
+  | [], _, _ =&gt; by rw [planeList, cprod_nil, Matrix.one_mul, List.length_nil, pow_zero, one_smul]
+  | v :: L, h, hv =&gt; by
+    obtain ⟨h1, h2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-beed357f8987547b">
+<h3><a href="#d-beed357f8987547b">TopComb.Clifford.trace_mul_cprod_planeList</a></h3>
+<pre class="source" tabindex="0"><code>theorem trace_mul_cprod_planeList {D : Matrix (Index n) (Index n) ℂ} {ζ : ℂ} (hζ : ‖ζ‖ = 1)
+    (hζ&#39; : 1 + ζ ≠ 0) (hD : ∀ v : EuclideanSpace ℂ (Fin n), D * cl v = cl (ζ • v) * D) :
+    ∀ {L : List (EuclideanSpace ℂ (Fin n))}, L.Pairwise (fun v w ↦ ⟪v, w⟫_ℂ = 0) →
+      (∀ v ∈ L, ‖v‖ = 1) → (1 + ζ) ^ L.length * (D * cprod (planeList L)).trace =
+        (-I * (ζ - 1)) ^ L.length * D.trace
+  | [], _, _ =&gt; by rw [planeList, cprod_nil, Matrix.mul_one, List.length_nil, pow_zero, pow_zero]
+  | v :: L, h, hv =&gt; by
+    obtain ⟨h1, h2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0824c7ca70d97ef8">
+<h3><a href="#d-0824c7ca70d97ef8">TopComb.Clifford.IsGrading.exists_trace_eq</a></h3>
+<p>The trace of a grading for a complex subspace <code>T</code> whose orthogonal complement has dimension <code>k</code>: if <code>D c(v) = c(ζ v) D</code> for all <code>v</code>, then <code>(1 + ζ)ᵏ tr (D Ω) = ± (ζ - 1)ᵏ tr D</code>.</p><pre class="source" tabindex="0"><code>theorem IsGrading.exists_trace_eq {T : Submodule ℂ (EuclideanSpace ℂ (Fin n))}
+    {Ω : Matrix (Index n) (Index n) ℂ} (h : IsGrading (T.restrictScalars ℝ) Ω)
+    {D : Matrix (Index n) (Index n) ℂ} {ζ : ℂ} (hζ : ‖ζ‖ = 1) (hζ&#39; : 1 + ζ ≠ 0)
+    (hD : ∀ v : EuclideanSpace ℂ (Fin n), D * cl v = cl (ζ • v) * D) {k : ℕ}
+    (hk : Module.finrank ℂ Tᗮ = k) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧
+      (1 + ζ) ^ k * (D * Ω).trace = ε * ((ζ - 1) ^ k * D.trace)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KTheory/IsolatedFixedPoints/SpinTraces.lean#L250">Source · L250 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/IsolatedFixedPoints.lean#L225">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KTheory.IsolatedFixedPoints.CliffordProducts/">TopComb.KTheory.IsolatedFixedPoints.CliffordProducts</a><a class="ref" href="../../modules/TopComb.KTheory.IsolatedFixedPoints.MatrixFamilies/">TopComb.KTheory.IsolatedFixedPoints.MatrixFamilies</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KTheory.IsolatedFixedPoints.TubeClasses/">TopComb.KTheory.IsolatedFixedPoints.TubeClasses</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

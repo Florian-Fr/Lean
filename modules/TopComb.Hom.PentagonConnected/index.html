@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Hom.PentagonConnected · TopComb</title>
+<meta name="description" content="Lean module TopComb.Hom.PentagonConnected of TopComb. Graphs with a connected space of homomorphisms from a pentagon. Let G be a graph on the vertices 0, …, n - 1 such that 0, 1, 2 form a triangle. HomComplex.pathConnectedSpace_pentagon is a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Hom.PentagonConnected/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Hom.PentagonConnected">
+<meta property="og:description" content="Lean module TopComb.Hom.PentagonConnected of TopComb. Graphs with a connected space of homomorphisms from a pentagon. Let G be a graph on the vertices 0, …, n - 1 such that 0, 1, 2 form a triangle. HomComplex.pathConnectedSpace_pentagon is a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Hom.PentagonConnected/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Hom.PentagonConnected">
+<meta name="twitter:description" content="Lean module TopComb.Hom.PentagonConnected of TopComb. Graphs with a connected space of homomorphisms from a pentagon. Let G be a graph on the vertices 0, …, n - 1 such that 0, 1, 2 form a triangle. HomComplex.pathConnectedSpace_pentagon is a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PentagonConnected</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Graphs with a connected space of homomorphisms from a pentagon</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a graph on the vertices <code>0, …, n - 1</code> such that <code>0</code>, <code>1</code>, <code>2</code> form a triangle. <code>HomComplex.pathConnectedSpace_pentagon</code> is a criterion for <code>Hom(C₅, G)</code> to be path-connected, with two conditions that can be decided for a given graph:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Hom.PentagonConnected</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8e6b62f96ac7fccd">
+<h3><a href="#d-8e6b62f96ac7fccd">TopComb.HomComplex.pentagonHom</a></h3>
+<p>The homomorphism from the pentagon given by a closed walk of length <code>5</code>.</p><pre class="source" tabindex="0"><code>def pentagonHom {a b c d e : W} (h₀ : G.Adj a b) (h₁ : G.Adj b c) (h₂ : G.Adj c d) (h₃ : G.Adj d e)
+    (h₄ : G.Adj e a) : (cycleGraph 5).Adj →r G.Adj where
+  toFun := ![a, b, c, d, e]
+  map_rel&#39; {u v} huv := by
+    have key : ∀ u v : Fin 5, (cycleGraph 5).Adj u v → (u, v) ∈ ([(0, 1), (1, 0), (1, 2), (2, 1),
+      (2, 3), (3, 2), (3, 4), (4, 3), (4, 0), (0, 4)] : List (Fin 5 × Fin 5)) := by decide
+    have := key u v huv
+    simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at this
+    rcases this with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
+      ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
+    exacts [h₀, h₀.symm, h₁, h₁.symm, h₂, h₂.symm, h₃, h₃.symm, h₄, h₄.symm]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L256">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1fa095ea37863c1a">
+<h3><a href="#d-1fa095ea37863c1a">TopComb.HomComplex.exists_pentagonHom</a></h3>
+<p>Every homomorphism from the pentagon is given by a closed walk of length <code>5</code>.</p><pre class="source" tabindex="0"><code>theorem exists_pentagonHom (f : (cycleGraph 5).Adj →r G.Adj) :
+    ∃ (a b c d e : W) (h₀ : G.Adj a b) (h₁ : G.Adj b c) (h₂ : G.Adj c d) (h₃ : G.Adj d e)
+      (h₄ : G.Adj e a), f = pentagonHom h₀ h₁ h₂ h₃ h₄</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L264">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bfda783d74b8861d">
+<h3><a href="#d-bfda783d74b8861d">TopComb.HomComplex.pentagonTriangleHom</a></h3>
+<p>The homomorphism <code>pentagonTriangle ε 0</code> from <code>C₅</code> to <code>K₃</code>. For the two values of <code>ε</code> these homomorphisms belong to the two different components of <code>Hom(C₅, K₃)</code>.</p><pre class="source" tabindex="0"><code>def pentagonTriangleHom (ε : Bool) : (cycleGraph 5).Adj →r (⊤ : SimpleGraph (Fin 3)).Adj :=
+  ⟨pentagonTriangle ε 0, by revert ε; decide⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L272">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f2921cf6452dd415">
+<h3><a href="#d-f2921cf6452dd415">TopComb.HomComplex.exists_joined_pentagonTriangleHom</a></h3>
+<p>Every point of <code>Hom(C₅, K₃)</code> is joined to one of the two homomorphisms <code>pentagonTriangleHom ε</code>.</p><pre class="source" tabindex="0"><code>theorem exists_joined_pentagonTriangleHom
+    (x : HomSp (cycleGraph 5).Adj (⊤ : SimpleGraph (Fin 3)).Adj) :
+    ∃ ε, Joined x (HomSp.ofRelHom (pentagonTriangleHom ε))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L280">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-46a79cb193282913">
+<h3><a href="#d-46a79cb193282913">TopComb.HomComplex.firstTriangleHom</a></h3>
+<p>The triangle on the vertices <code>0</code>, <code>1</code>, <code>2</code>.</p><pre class="source" tabindex="0"><code>def firstTriangleHom (hn : 3 ≤ n) (hG : ∀ a b : Fin n, a.val &lt; 3 → b.val &lt; 3 → a ≠ b → G.Adj a b) :
+    (⊤ : SimpleGraph (Fin 3)).Adj →r G.Adj :=
+  ⟨Fin.castLE hn, fun {a b} h =&gt; hG _ _ a.isLt b.isLt fun he =&gt; h (Fin.castLE_injective hn he)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L288">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-156f95980bce2b6d">
+<h3><a href="#d-156f95980bce2b6d">TopComb.HomComplex.PentagonStep</a></h3>
+<p>The closed walk <code>(a, b, c, d, e)</code> stays in the triangle on <code>0</code>, <code>1</code>, <code>2</code>, or one of its vertices can be replaced with a smaller one.</p><pre class="source" tabindex="0"><code>def PentagonStep (G : SimpleGraph (Fin n)) (a b c d e : Fin n) : Prop :=
+  (a.val &lt; 3 ∧ b.val &lt; 3 ∧ c.val &lt; 3 ∧ d.val &lt; 3 ∧ e.val &lt; 3) ∨
+    ∃ w, (w &lt; a ∧ G.Adj e w ∧ G.Adj w b) ∨ (w &lt; b ∧ G.Adj a w ∧ G.Adj w c) ∨
+      (w &lt; c ∧ G.Adj b w ∧ G.Adj w d) ∨ (w &lt; d ∧ G.Adj c w ∧ G.Adj w e) ∨
+      (w &lt; e ∧ G.Adj d w ∧ G.Adj w a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L295">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8896d5b077633976">
+<h3><a href="#d-8896d5b077633976">TopComb.HomComplex.pathConnectedSpace_pentagon</a></h3>
+<p>A criterion for <code>Hom(C₅, G)</code> to be path-connected. Let the vertices <code>0</code>, <code>1</code>, <code>2</code> of <code>G</code> be pairwise adjacent. Suppose that in every closed walk of length <code>5</code> in <code>G</code> that does not stay in this triangle one of the vertices can be replaced with a smaller one, and that the two homomorphisms <code>pentagonTriangleHom ε</code> are joined in <code>Hom(C₅, G)</code>. Then <code>Hom(C₅, G)</code> is path-connected.</p><pre class="source" tabindex="0"><code>theorem pathConnectedSpace_pentagon (hn : 3 ≤ n)
+    (hG : ∀ a b : Fin n, a.val &lt; 3 → b.val &lt; 3 → a ≠ b → G.Adj a b)
+    (h : ∀ a b, G.Adj a b → ∀ c, G.Adj b c → ∀ d, G.Adj c d → ∀ e, G.Adj d e → G.Adj e a →
+      PentagonStep G a b c d e)
+    (h&#39; : Joined (HomSp.ofRelHom ((firstTriangleHom hn hG).comp (pentagonTriangleHom true)))
+      (HomSp.ofRelHom ((firstTriangleHom hn hG).comp (pentagonTriangleHom false)))) :
+    PathConnectedSpace (HomSp (cycleGraph 5).Adj G.Adj)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L303">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-785c7a479fd1b7d5">
+<h3><a href="#d-785c7a479fd1b7d5">TopComb.HomComplex.pathConnectedSpace_pentagon_complete_four</a></h3>
+<p>The space <code>Hom(C₅, K₄)</code> is path-connected.</p><pre class="source" tabindex="0"><code>theorem pathConnectedSpace_pentagon_complete_four :
+    PathConnectedSpace (HomSp (cycleGraph 5).Adj (⊤ : SimpleGraph (Fin 4)).Adj)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L183">Source · L183 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L311">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d32f4f07c8998417">
+<h3><a href="#d-d32f4f07c8998417">TopComb.HomComplex.homologyTestBound_pentagon_complete_four</a></h3>
+<p>The homology test with <code>C₅</code> gives the bound <code>4</code> for <code>K₄</code>.</p><pre class="source" tabindex="0"><code>theorem homologyTestBound_pentagon_complete_four :
+    homologyTestBound (cycleGraph 5) (⊤ : SimpleGraph (Fin 4)) = 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Hom/PentagonConnected.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HomologyTestExamples.lean#L319">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Hom.HomologyTestExamples/">TopComb.Hom.HomologyTestExamples</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Hom.LayeredGraph/">TopComb.Hom.LayeredGraph</a><a class="ref" href="../../modules/TopComb.Hom.TetrahedronPath/">TopComb.Hom.TetrahedronPath</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

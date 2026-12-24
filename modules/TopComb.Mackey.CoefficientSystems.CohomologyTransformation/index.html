@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.CoefficientSystems.CohomologyTransformation · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.CoefficientSystems.CohomologyTransformation of TopComb. From additive ordinary cohomology theories to cohomology with coefficients. Let G be a finite group, E an additive ordinary equivariant cohomology theory, M a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.CoefficientSystems.CohomologyTransformation/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.CoefficientSystems.CohomologyTransformation">
+<meta property="og:description" content="Lean module TopComb.Mackey.CoefficientSystems.CohomologyTransformation of TopComb. From additive ordinary cohomology theories to cohomology with coefficients. Let G be a finite group, E an additive ordinary equivariant cohomology theory, M a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.CoefficientSystems.CohomologyTransformation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.CoefficientSystems.CohomologyTransformation">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.CoefficientSystems.CohomologyTransformation of TopComb. From additive ordinary cohomology theories to cohomology with coefficients. Let G be a finite group, E an additive ordinary equivariant cohomology theory, M a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CohomologyTransformation</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>From additive ordinary cohomology theories to cohomology with coefficients</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a finite group, <code>E</code> an additive ordinary equivariant cohomology theory, <code>M</code> a contravariant functor on the transitive <code>G</code>-sets and <code>f : E^0(S) → M(S)</code> a natural transformation. A cochain <code>c ∈ E^0(S_n(X), S_n(A))</code> gives the cochain <code>α ↦ f(α^* c)</code> with values in <code>M</code> (<code>CoefficientCohom.cochain</code>), and the cochains representing the elements of <code>E^n(X, A)</code> define a transformation <code>E → H^*(-; M)</code> of cohomology theories on all pairs of <code>G</code>-spaces (<code>CoefficientCohom.transformation</code>). It is <code>f</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.CoefficientSystems.CohomologyTransformation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-be403e455ff78307">
+<h3><a href="#d-be403e455ff78307">TopComb.exists_hom_homology_of_relation</a></h3>
+<p>Homomorphisms to homology from relations: a relation between the elements of <code>A</code> and the cycles of a complex which is additive, defined on all of <code>A</code> and relates <code>0</code> to boundaries only gives a homomorphism from <code>A</code> to the homology.</p><pre class="source" tabindex="0"><code>theorem exists_hom_homology_of_relation (K : CochainComplex (ModuleCat.{w} ℤ) ℕ) (n : ℕ)
+    {A : Type*} [AddCommGroup A] (R : A → K.X n → Prop) (hadd : ∀ {a a&#39; z z&#39;}, R a z → R a&#39; z&#39; →
+      R (a + a&#39;) (z + z&#39;)) (hneg : ∀ {a z}, R a z → R (-a) (-z)) (htot : ∀ a, ∃ z, R a z)
+    (hcyc : ∀ {a z}, R a z → ∀ m, K.d n m z = 0)
+    (hb : ∀ w : K.cycles n, R 0 (K.iCycles n w) → K.homologyπ n w = 0) :
+    ∃ φ : A →+ K.homology n, ∀ a (w : K.cycles n), R a (K.iCycles n w) →
+      φ a = K.homologyπ n w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f32aee3337c5a0bd">
+<h3><a href="#d-f32aee3337c5a0bd">TopComb.EquivariantCohomologyTheory.degreeCast</a></h3>
+<p>The identification of the groups of a cohomology theory in equal degrees.</p><pre class="source" tabindex="0"><code>def EquivariantCohomologyTheory.degreeCast (E : EquivariantCohomologyTheory.{u, w} G) {q q&#39; : ℤ}
+    (h : q = q&#39;) (P : GSpacePair G) : (E.h q).obj (op P) ≃+ (E.h q&#39;).obj (op P) :=
+  h ▸ AddEquiv.refl _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88e1c48d1b680b66">
+<h3><a href="#d-88e1c48d1b680b66">TopComb.EquivariantCohomologyTheory.degreeCast_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem EquivariantCohomologyTheory.degreeCast_pull (E : EquivariantCohomologyTheory.{u, w} G)
+    {q q&#39; : ℤ} (h : q = q&#39;) {P Q : GSpacePair G} (f : P ⟶ Q) (x : (E.h q).obj (op Q)) :
+    E.degreeCast h P (E.pull q f x) = E.pull q&#39; f (E.degreeCast h Q x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-045aa34ea412b3f5">
+<h3><a href="#d-045aa34ea412b3f5">TopComb.EquivariantCohomologyTheory.degreeCast_cobd</a></h3>
+<pre class="source" tabindex="0"><code>theorem EquivariantCohomologyTheory.degreeCast_cobd (E : EquivariantCohomologyTheory.{u, w} G)
+    {q q&#39; : ℤ} (h : q = q&#39;) (h&#39; : q + 1 = q&#39; + 1) (P : GSpacePair G)
+    (x : (E.h q).obj (op ((absSub G).obj P))) :
+    E.degreeCast h&#39; P (E.cobd q P x) = E.cobd q&#39; P (E.degreeCast h _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-210284a2885a6661">
+<h3><a href="#d-210284a2885a6661">TopComb.CoefficientCohom</a></h3>
+<p>A homomorphism from the coefficient system <code>S ↦ E^0(S)</code> of an equivariant cohomology theory to a contravariant functor on the transitive <code>G</code>-sets.</p><pre class="source" tabindex="0"><code>structure CoefficientCohom (E : EquivariantCohomologyTheory.{u, w} G)
+    (M : (OrbitSets G)ᵒᵖ ⥤ ModuleCat.{w&#39;} ℤ) where
+   
+  app : ∀ S : OrbitSets G, (E.h 0).obj (op (discrete S.obj.V)) →+ M.obj (op S)
+  naturality : ∀ {S T : OrbitSets G} (f : S ⟶ T) (x : (E.h 0).obj (op (discrete T.obj.V))),
+    app S (E.pull 0 (discreteMap (BurnsideCat.toHom f.hom)) x) = M.map f.op (app T x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3dc5b1b802371a28">
+<h3><a href="#d-3dc5b1b802371a28">TopComb.CoefficientCohom.cochainValue</a></h3>
+<p>The value <code>f(α^* c)</code> of an element <code>c ∈ E^0(S_n(X), S_n(A))</code> on a <code>G</code>-map <code>α</code> from a transitive <code>G</code>-set to the singular simplices.</p><pre class="source" tabindex="0"><code>def cochainValue {n : ℕ} (c : (E.h 0).obj (op ((all G P.carrier).simplexSet (ofSub P) n)))
+    (S : OrbitSets G) (α : S.obj.V →[G] P.Simplex n) : M.obj (op S) :=
+  f.app S (E.pull 0 (simplexSetOf (all G P.carrier) (ofSub P) α fun _ =&gt; trivial) c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e6b4a920dcee03e">
+<h3><a href="#d-6e6b4a920dcee03e">TopComb.CoefficientCohom.cochainValue_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem cochainValue_eq_zero {n : ℕ}
+    (c : (E.h 0).obj (op ((all G P.carrier).simplexSet (ofSub P) n))) (S : OrbitSets G)
+    (α : S.obj.V →[G] P.Simplex n) (h : ∀ s, α s ∈ P.simplexSub n) : f.cochainValue c S α = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2eaa2db0d368cd1d">
+<h3><a href="#d-2eaa2db0d368cd1d">TopComb.CoefficientCohom.cochainValue_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem cochainValue_comp {n : ℕ}
+    (c : (E.h 0).obj (op ((all G P.carrier).simplexSet (ofSub P) n))) {S T : OrbitSets G}
+    (g : S ⟶ T) (α : T.obj.V →[G] P.Simplex n) :
+    f.cochainValue c S (α.comp (BurnsideCat.toHom g.hom)) = M.map g.op (f.cochainValue c T α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e29c8c10216b483a">
+<h3><a href="#d-e29c8c10216b483a">TopComb.CoefficientCohom.cochain</a></h3>
+<p>The cochain with values in <code>M</code> of an element of <code>E^0(S_n(X), S_n(A))</code>.</p><pre class="source" tabindex="0"><code>def cochain (n : ℕ) : (E.h 0).obj (op ((all G P.carrier).simplexSet (ofSub P) n)) →+
+    ((cochains.{u, w&#39;} M).obj (op P)).X n where
+  toFun c := cochainMk (f.cochainValue c) (f.cochainValue_eq_zero c) (f.cochainValue_comp c)
+  map_zero&#39; := val_ext fun S α =&gt; by
+    rw [val_cochainMk, map_zero, cochainValue, map_zero, map_zero]
+  map_add&#39; c c&#39; := val_ext fun S α =&gt; by
+    rw [val_cochainMk, map_add, val_cochainMk, val_cochainMk, cochainValue, map_add, map_add]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryComparison.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-209b2146454d54e0">
+<h3><a href="#d-209b2146454d54e0">TopComb.CoefficientCohom.val_cochain</a></h3>
+<pre class="source" tabindex="0"><code>theorem val_cochain (n : ℕ) (c : (E.h 0).obj (op ((all G P.carrier).simplexSet (ofSub P) n)))
+    (S : OrbitSets G) (α : S.obj.V →[G] P.Simplex n) :
+    val S α (f.cochain P n c) = f.cochainValue c S α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46afc2d5f5c55538">
+<h3><a href="#d-46afc2d5f5c55538">TopComb.CoefficientCohom.cochain_cobd</a></h3>
+<pre class="source" tabindex="0"><code>theorem cochain_cobd (n : ℕ) (c : (E.h 0).obj (op ((all G P.carrier).simplexSet (ofSub P) n))) :
+    f.cochain P (n + 1) (E.simplexSetCobd 0 _ _ n c) =
+      ((cochains.{u, w&#39;} M).obj (op P)).d n (n + 1) (f.cochain P n c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e87d35999b6e2e03">
+<h3><a href="#d-e87d35999b6e2e03">TopComb.CoefficientCohom.cochain_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem cochain_pull (h : P ⟶ Q) (n : ℕ)
+    (c : (E.h 0).obj (op ((all G Q.carrier).simplexSet (ofSub Q) n))) :
+    f.cochain P n (E.pull 0 (CoefficientHom.simplexSetPairMap h n) c) =
+      ((cochains.{u, w&#39;} M).map h.op).f n (f.cochain Q n c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c3660ceeb80a01a">
+<h3><a href="#d-7c3660ceeb80a01a">TopComb.CoefficientCohom.exists_homologyHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_homologyHom (P : GSpacePair G) (n : ℕ) (hE : E.IsOrdinary) (hA : E.IsAdditive) :
+    ∃ φ : (E.h (simplexDegree 0 n)).obj (op P) →+ ((cochains.{u, w&#39;} M).obj (op P)).homology n,
+      ∀ x (w : ((cochains.{u, w&#39;} M).obj (op P)).cycles n),
+        (∃ c, E.IsRepresented n x c ∧ f.cochain P n c =
+          ((cochains.{u, w&#39;} M).obj (op P)).iCycles n w) →
+        φ x = ((cochains.{u, w&#39;} M).obj (op P)).homologyπ n w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-989b4c09c949c8d5">
+<h3><a href="#d-989b4c09c949c8d5">TopComb.CoefficientCohom.homologyHom</a></h3>
+<p>The homomorphism <code>E^n(X, A) → H^n(X, A; M)</code>.</p><pre class="source" tabindex="0"><code>def homologyHom (P : GSpacePair G) (n : ℕ) :
+    (E.h (simplexDegree 0 n)).obj (op P) →+ ((cochains.{u, w&#39;} M).obj (op P)).homology n :=
+  (f.exists_homologyHom P n hE hA).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-717ebe1f825b3cfc">
+<h3><a href="#d-717ebe1f825b3cfc">TopComb.CoefficientCohom.homologyHom_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem homologyHom_eq {n : ℕ} {x : (E.h (simplexDegree 0 n)).obj (op P)} {c}
+    (hc : E.IsRepresented n x c) {w : ((cochains.{u, w&#39;} M).obj (op P)).cycles n}
+    (hw : f.cochain P n c = ((cochains.{u, w&#39;} M).obj (op P)).iCycles n w) :
+    f.homologyHom hE hA P n x = ((cochains.{u, w&#39;} M).obj (op P)).homologyπ n w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0229798b6342e8fa">
+<h3><a href="#d-0229798b6342e8fa">TopComb.CoefficientCohom.cycle</a></h3>
+<p>The cycle of a representing cochain.</p><pre class="source" tabindex="0"><code>def cycle {n : ℕ} {x : (E.h (simplexDegree 0 n)).obj (op P)} {c} (hc : E.IsRepresented n x c) :
+    ((cochains.{u, w&#39;} M).obj (op P)).cycles n :=
+  ((cochains.{u, w&#39;} M).obj (op P)).moduleCatCyclesMk (f.cochain P n c) (n + 1) (by simp) (by
+    rw [← cochain_cobd, hc.cobd_eq_zero, map_zero])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cebabb025c4ca15">
+<h3><a href="#d-9cebabb025c4ca15">TopComb.CoefficientCohom.iCycles_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem iCycles_cycle {n : ℕ} {x : (E.h (simplexDegree 0 n)).obj (op P)} {c}
+    (hc : E.IsRepresented n x c) :
+    ((cochains.{u, w&#39;} M).obj (op P)).iCycles n (f.cycle hc) = f.cochain P n c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d9e28c41cae9d3e">
+<h3><a href="#d-2d9e28c41cae9d3e">TopComb.CoefficientCohom.homologyHom_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem homologyHom_pull (h : P ⟶ Q) (n : ℕ) (x : (E.h (simplexDegree 0 n)).obj (op Q)) :
+    f.homologyHom hE hA P n (E.pull _ h x) =
+      homologyMap ((cochains.{u, w&#39;} M).map h.op) n (f.homologyHom hE hA Q n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f24dce700769473">
+<h3><a href="#d-5f24dce700769473">TopComb.CoefficientCohom.homologyHom_cobd</a></h3>
+<pre class="source" tabindex="0"><code>theorem homologyHom_cobd (P : GSpacePair G) (n : ℕ)
+    (x : (E.h (simplexDegree 0 n)).obj (op ((absSub G).obj P))) :
+    f.homologyHom hE hA P (n + 1) (E.cobd (simplexDegree 0 n) P x) =
+      ((splitHomologicalFunctor_liftedSystem.{u, w&#39;} G).shortExact_cochainSequence M P).δ
+        n (n + 1) rfl (f.homologyHom hE hA _ n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b321463b551d3aa">
+<h3><a href="#d-5b321463b551d3aa">TopComb.CoefficientCohom.transformationApp</a></h3>
+<p>The homomorphisms <code>E^q(X, A) → H^q(X, A; M)</code> in all degrees.</p><pre class="source" tabindex="0"><code>def transformationApp : ∀ (q : ℤ) (P : GSpacePair G),
+    (E.h q).obj (op P) →+ ((cohomologyTheory.{u, w&#39;} M).h q).obj (op P)
+  | Int.ofNat n, P =&gt; (f.homologyHom hE hA P n).comp
+      (E.degreeCast (CoefficientHom.simplexDegree_zero n).symm P).toAddMonoidHom
+  | Int.negSucc _, _ =&gt; (0 : _ →+ PUnit)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63db902332bb5b83">
+<h3><a href="#d-63db902332bb5b83">TopComb.CoefficientCohom.transformationApp_pull</a></h3>
+<pre class="source" tabindex="0"><code>theorem transformationApp_pull (q : ℤ) (h : P ⟶ Q) (x : (E.h q).obj (op Q)) :
+    f.transformationApp hE hA q P (E.pull q h x) =
+      (cohomologyTheory.{u, w&#39;} M).pull q h (f.transformationApp hE hA q Q x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-571b8b2483bd4ebf">
+<h3><a href="#d-571b8b2483bd4ebf">TopComb.CoefficientCohom.transformationApp_δ_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem transformationApp_δ_zero (P : GSpacePair G)
+    (x : (E.h (-1)).obj (op ((absSub G).obj P))) :
+    f.transformationApp hE hA 0 P (E.cobd (-1) P x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b17b7422dae02e1">
+<h3><a href="#d-2b17b7422dae02e1">TopComb.CoefficientCohom.transformation</a></h3>
+<p>The transformation of cohomology theories induced by a homomorphism of coefficient systems from an additive ordinary theory <code>E</code> to the cohomology theory with coefficients in <code>M</code>, on all pairs of <code>G</code>-spaces.</p><pre class="source" tabindex="0"><code>def transformation : Transformation E (cohomologyTheory.{u, w&#39;} M) where
+  app := f.transformationApp hE hA
+  naturality q _ _ h x := f.transformationApp_pull hE hA q h x
+  app_δ
+    | Int.ofNat n, P, x =&gt; (congrArg _ (E.degreeCast_cobd
+        (CoefficientHom.simplexDegree_zero n).symm
+        (CoefficientHom.simplexDegree_zero (n + 1)).symm P x)).trans
+          (f.homologyHom_cobd hE hA P n _)
+    | Int.negSucc 0, P, x =&gt; f.transformationApp_δ_zero hE hA P x
+    | Int.negSucc (_ + 1), _, _ =&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/CoefficientSystems/CohomologyTransformation.lean#L258">Source · L258 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/OrdinaryTheoryComparison.lean#L236">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Mackey.CoefficientSystems.CoefficientCohomology/">TopComb.Mackey.CoefficientSystems.CoefficientCohomology</a><a class="ref" href="../../modules/TopComb.Mackey.CoefficientSystems.CohomologyCocycles/">TopComb.Mackey.CoefficientSystems.CohomologyCocycles</a><a class="ref" href="../../modules/TopComb.Mackey.CoefficientSystems.OrdinaryClassification/">TopComb.Mackey.CoefficientSystems.OrdinaryClassification</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Mackey.CoefficientSystems.CohomologyClassification/">TopComb.Mackey.CoefficientSystems.CohomologyClassification</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

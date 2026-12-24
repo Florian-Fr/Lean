@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints of TopComb. The fixed points of the quotient of a pair of classifying spaces. Let E = (E₁, E₂) be a pair of G-spaces with E₂ closed and without points fixed by the subgroup H.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints of TopComb. The fixed points of the quotient of a pair of classifying spaces. Let E = (E₁, E₂) be a pair of G-spaces with E₂ closed and without points fixed by the subgroup H.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints of TopComb. The fixed points of the quotient of a pair of classifying spaces. Let E = (E₁, E₂) be a pair of G-spaces with E₂ closed and without points fixed by the subgroup H.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CollapseFixedPoints</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The fixed points of the quotient of a pair of classifying spaces</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>E = (E₁, E₂)</code> be a pair of <code>G</code>-spaces with <code>E₂</code> closed and without points fixed by the subgroup <code>H</code>. Then <code>(E₁/E₂)^H</code> is the disjoint union of <code>E₁^H</code> and the base point (<code>exists_collapse_fixedPoints_homeomorph</code>). If <code>E₁^H</code> is <code>W</code>-homotopy equivalent to <code>B</code>, <code>W = NH/H</code>, it follows that <code>(E₁/E₂)^H</code> is pointed <code>W</code>-homotopy equivalent to <code>B⁺</code>, the disjoint union of <code>B</code> and a point (<code>pointedEquivalent_collapse_fixedPoints</code>). Compare T. tom Dieck, *Transformation Groups* (de Gruyter, 1987),…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-79f55e6ec84f63a8">
+<h3><a href="#d-79f55e6ec84f63a8">TopComb.PointedEquivalent</a></h3>
+<p>The pointed <code>W</code>-spaces <code>(A, a)</code> and <code>(B, b)</code> are pointed <code>W</code>-homotopy equivalent: there are pointed <code>W</code>-maps <code>f : A → B</code> and <code>f' : B → A</code> whose composites are homotopic to the identities by homotopies through <code>W</code>-maps which fix the base points.</p><pre class="source" tabindex="0"><code>def PointedEquivalent (W : Type*) [Group W] {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
+    [MulAction W A] [MulAction W B] (a : A) (b : B) : Prop :=
+  ∃ (f : EquivariantMap W A B) (f&#39; : EquivariantMap W B A), f a = b ∧ f&#39; b = a ∧
+    (∃ F : C(I × A, A), (∀ t (w : W) x, F (t, w • x) = w • F (t, x)) ∧
+      (∀ x, F (0, x) = f&#39; (f x)) ∧ (∀ x, F (1, x) = x) ∧ ∀ t, F (t, a) = a) ∧
+    ∃ F : C(I × B, B), (∀ t (w : W) x, F (t, w • x) = w • F (t, x)) ∧
+      (∀ x, F (0, x) = f (f&#39; x)) ∧ (∀ x, F (1, x) = x) ∧ ∀ t, F (t, b) = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/FamilyHomologyJoin.lean#L120">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-efaf4872b074af2b">
+<h3><a href="#d-efaf4872b074af2b">TopComb.addPointHomotopy</a></h3>
+<p>A homotopy on <code>A</code> extended to the disjoint union of <code>A</code> and a point.</p><pre class="source" tabindex="0"><code>def addPointHomotopy {A : Type*} [TopologicalSpace A] (F : C(I × A, A)) :
+    C(I × (A ⊕ PUnit.{v + 1}), A ⊕ PUnit.{v + 1}) where
+  toFun p := Sum.map (fun a =&gt; F (p.1, a)) id p.2
+  continuous_toFun := by
+    refine (Homeomorph.prodSumDistrib (X := I) (Y := A)
+      (Z := PUnit)).symm.isQuotientMap.continuous_iff.2 (continuous_sum_dom.2 ⟨?_, ?_⟩)
+    · exact continuous_inl.comp F.continuous
+    · exact continuous_inr.comp continuous_snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/FamilyHomologyJoin.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-591f4d03ece42682">
+<h3><a href="#d-591f4d03ece42682">TopComb.pointedEquivalent_addPoint</a></h3>
+<p>If <code>C</code> is the disjoint union of the <code>W</code>-space <code>A</code> and a fixed base point <code>c</code>, and if <code>A</code> is <code>W</code>-homotopy equivalent to <code>B</code>, then <code>C</code> is pointed <code>W</code>-homotopy equivalent to the disjoint union of <code>B</code> and a point.</p><pre class="source" tabindex="0"><code>theorem pointedEquivalent_addPoint (e : EquivariantHomotopyEquiv W A B)
+    (h : (A ⊕ PUnit.{v + 1}) ≃ₜ C) (hh : ∀ (w : W) z, h (w • z) = w • h z) :
+    PointedEquivalent W (h (.inr .unit)) (.inr .unit : B ⊕ PUnit.{v + 1})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/FamilyHomologyJoin.lean#L136">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b8dd560e9e22c31e">
+<h3><a href="#d-b8dd560e9e22c31e">TopComb.pt_mem_fixedPoints</a></h3>
+<p>The base point of <code>X/A</code> is fixed by <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem pt_mem_fixedPoints : Collapse.pt A ∈ MulAction.fixedPoints H (Collapse A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/FamilyHomologyJoin.lean#L144">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b2539f20cddc387">
+<h3><a href="#d-8b2539f20cddc387">TopComb.exists_collapse_fixedPoints_homeomorph</a></h3>
+<p>The fixed points of a quotient. Let <code>A ⊆ X</code> be a closed <code>G</code>-subspace without points fixed by <code>H</code>, and let <code>X^H</code> be closed. Then <code>(X/A)^H</code> is the disjoint union of <code>X^H</code> and the base point, as a space with an action of <code>W = NH/H</code>.</p><pre class="source" tabindex="0"><code>theorem exists_collapse_fixedPoints_homeomorph (hA : IsClosed (A : Set X))
+    (hXH : IsClosed (MulAction.fixedPoints H X)) (hAH : ∀ x ∈ A, x ∉ MulAction.fixedPoints H X) :
+    ∃ h : (MulAction.fixedPoints H X ⊕ PUnit.{v + 1}) ≃ₜ MulAction.fixedPoints H (Collapse A),
+      (∀ x, (h (.inl x) : Collapse A) = Collapse.mk A x) ∧
+        h (.inr .unit) = ⟨Collapse.pt A, pt_mem_fixedPoints⟩ ∧
+          ∀ (w : NormalizerQuotient H) z, h (w • z) = w • h z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/FamilyHomologyJoin.lean#L152">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1150aa2d202459af">
+<h3><a href="#d-1150aa2d202459af">TopComb.pointedEquivalent_collapse_fixedPoints</a></h3>
+<p>The fixed points of <code>E₁/E₂</code>. Let <code>A ⊆ X</code> be a closed <code>G</code>-subspace without points fixed by <code>H</code>, let <code>X^H</code> be closed, and let <code>X^H</code> be <code>W</code>-homotopy equivalent to <code>B</code>, <code>W = NH/H</code>. Then <code>(X/A)^H</code> is pointed <code>W</code>-homotopy equivalent to the disjoint union of <code>B</code> and a point.</p><pre class="source" tabindex="0"><code>theorem pointedEquivalent_collapse_fixedPoints (hA : IsClosed (A : Set X))
+    (hXH : IsClosed (MulAction.fixedPoints H X)) (hAH : ∀ x ∈ A, x ∉ MulAction.fixedPoints H X)
+    {B : Type*} [TopologicalSpace B] [MulAction (NormalizerQuotient H) B]
+    (e : EquivariantHomotopyEquiv (NormalizerQuotient H) (MulAction.fixedPoints H X) B) :
+    PointedEquivalent (NormalizerQuotient H)
+      (⟨Collapse.pt A, pt_mem_fixedPoints⟩ : MulAction.fixedPoints H (Collapse A))
+        (.inr .unit : B ⊕ PUnit.{v + 1})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/FamilyHomology/CollapseFixedPoints.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/FamilyHomologyJoin.lean#L160">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.WeylModels/">TopComb.EquivariantHomotopy.FamilyHomology.WeylModels</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.SmashContraction/">TopComb.EquivariantHomotopy.FamilyHomology.SmashContraction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterII.Section7Join/">TomDieck.ChapterII.Section7Join</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cohomology.PeriodicExtensions.YonedaClass · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cohomology.PeriodicExtensions.YonedaClass of TopComb. The Yoneda class of a spherical complex. A bounded complex K of projective integral representations with the homology of an oriented n-sphere determines an iterated extension …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.PeriodicExtensions.YonedaClass/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cohomology.PeriodicExtensions.YonedaClass">
+<meta property="og:description" content="Lean module TopComb.Cohomology.PeriodicExtensions.YonedaClass of TopComb. The Yoneda class of a spherical complex. A bounded complex K of projective integral representations with the homology of an oriented n-sphere determines an iterated extension …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cohomology.PeriodicExtensions.YonedaClass/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cohomology.PeriodicExtensions.YonedaClass">
+<meta name="twitter:description" content="Lean module TopComb.Cohomology.PeriodicExtensions.YonedaClass of TopComb. The Yoneda class of a spherical complex. A bounded complex K of projective integral representations with the homology of an oriented n-sphere determines an iterated extension …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">YonedaClass</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Yoneda class of a spherical complex</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A bounded complex <code>K</code> of projective integral representations with the homology of an oriented <code>n</code>-sphere determines an iterated extension of <code>ℤ</code> by <code>ℤ</code> of length <code>n + 1</code>. Its class in <code>Extⁿ⁺¹(ℤ, ℤ)</code> is the product of the classes of the short exact sequences of cycles and boundaries. We compare it with the periodicity class of <code>K</code> in Tate cohomology: if <code>P</code> is a projective resolution of <code>ℤ</code> and <code>f : P → K</code> a chain map up to degree <code>n</code> over the identity of <code>ℤ</code>, both are represented by the cocycle…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cohomology.PeriodicExtensions.YonedaClass</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b7c606ec0a344b30">
+<h3><a href="#d-b7c606ec0a344b30">TopComb.PeriodicExtensions.extLift</a></h3>
+<p>The iterated extension classes of the cycles of <code>K</code> by <code>ℤ</code>. The product <code>x.comp y</code> of <code>x : Extᵖ(A, B)</code> and <code>y : Ext^q(B, C)</code> is Mathlib's.</p><pre class="source" tabindex="0"><code>def extLift (h : Oriented K n) : (i : ℕ) → 0 &lt; i → i ≤ n →
+    Ext (Rep.trivial ℤ G ℤ) (K.cycles i) (i + 1)
+  | 0, hi, _ =&gt; (Nat.not_lt_zero _ hi).elim
+  | 1, _, _ =&gt;
+      ((Ext.mk₀ (X := Rep.trivial ℤ G ℤ) h.augmentation.inv).comp
+        (homologySequence_exact K 0).extClass
+        (zero_add 1)).comp (cycleSequence_exact K (i := 1) (j := 0) rfl).extClass rfl
+  | i + 2, _, hi =&gt;
+      ((extLift h (i + 1) (by lia) (by lia)).comp
+        (Ext.mk₀ (boundaryIso K (i + 1) (h.vanish _ (by lia) (by lia))).inv) (add_zero _)).comp
+          (cycleSequence_exact K (i := i + 2) (j := i + 1) rfl).extClass rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7d09d8de9f5bebc">
+<h3><a href="#d-d7d09d8de9f5bebc">TopComb.PeriodicExtensions.extensionClass</a></h3>
+<p>The class in <code>Extⁿ⁺¹(ℤ, ℤ)</code> of the iterated extension given by a spherical complex.</p><pre class="source" tabindex="0"><code>def extensionClass : Ext (Rep.trivial ℤ G ℤ) (Rep.trivial ℤ G ℤ) (n + 1) :=
+  (extLift h n h.positive le_rfl).comp
+    (Ext.mk₀ (Y := Rep.trivial ℤ G ℤ) (K.homologyπ n ≫ h.orientation.hom)) (add_zero _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/PeriodicExtensions.lean#L782">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3cc20faf02c2eae9">
+<h3><a href="#d-3cc20faf02c2eae9">TopComb.PeriodicExtensions.augment</a></h3>
+<p>The composite of a map to <code>K₀</code> with the augmentation of a spherical complex.</p><pre class="source" tabindex="0"><code>def augment (h : Oriented K n) {A : Rep ℤ G} (g : A ⟶ K.X 0) : A ⟶ Rep.trivial ℤ G ℤ :=
+  K.liftCycles g 0 (by simp) (by simp) ≫ K.homologyπ 0 ≫ h.augmentation.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3bfd7c5ededc08e3">
+<h3><a href="#d-3bfd7c5ededc08e3">TopComb.PeriodicExtensions.PartialMap</a></h3>
+<p>A chain map up to degree <code>n</code> from a projective resolution of <code>ℤ</code> to a spherical complex, over the identity of <code>ℤ</code>.</p><pre class="source" tabindex="0"><code>structure PartialMap {G : Type} [Group G] {n : ℕ} {K : ChainComplex (Rep ℤ G) ℕ}
+    (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (h : Oriented K n) where
+   
+  f : ∀ i, P.complex.X i ⟶ K.X i
+  comm : ∀ i &lt; n, f (i + 1) ≫ K.d (i + 1) i = P.complex.d (i + 1) i ≫ f i
+  aug : augment h (f 0) = P.π.f 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-373bf4f14ef22e09">
+<h3><a href="#d-373bf4f14ef22e09">TopComb.PeriodicExtensions.PartialMap.cocycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem cocycle (i j : ℕ) (hi : i ≤ n) :
+    (P.complex.d (i + 1) i ≫ φ.f i) ≫ K.d i j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93b5e3ed99081db8">
+<h3><a href="#d-93b5e3ed99081db8">TopComb.PeriodicExtensions.PartialMap.cycle</a></h3>
+<p>The cocycle <code>Pᵢ₊₁ → Pᵢ → Zᵢ(K)</code>.</p><pre class="source" tabindex="0"><code>def cycle (i : ℕ) (hi : i ≤ n) : P.complex.X (i + 1) ⟶ K.cycles i :=
+  K.liftCycles (P.complex.d (i + 1) i ≫ φ.f i) _ rfl (φ.cocycle i _ hi)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e099e4717acdff0">
+<h3><a href="#d-4e099e4717acdff0">TopComb.PeriodicExtensions.PartialMap.cycle_i</a></h3>
+<pre class="source" tabindex="0"><code>theorem cycle_i (i : ℕ) (hi : i ≤ n) :
+    φ.cycle i hi ≫ K.iCycles i = P.complex.d (i + 1) i ≫ φ.f i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a94f3be438bd442">
+<h3><a href="#d-7a94f3be438bd442">TopComb.PeriodicExtensions.PartialMap.d_cycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_cycle (i : ℕ) (hi : i ≤ n) :
+    P.complex.d (i + 1 + 1) (i + 1) ≫ φ.cycle i hi = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f8102a5c422b626">
+<h3><a href="#d-3f8102a5c422b626">TopComb.PeriodicExtensions.PartialMap.cycle_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem cycle_zero : φ.cycle 0 (Nat.zero_le n) =
+    P.complex.d 1 0 ≫ K.liftCycles (φ.f 0) 0 (by simp) (by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38998cb53e4686a5">
+<h3><a href="#d-38998cb53e4686a5">TopComb.PeriodicExtensions.PartialMap.cycle_zero_homologyπ</a></h3>
+<pre class="source" tabindex="0"><code>theorem cycle_zero_homologyπ : φ.cycle 0 (Nat.zero_le n) ≫ K.homologyπ 0 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4fb95f053077020">
+<h3><a href="#d-a4fb95f053077020">TopComb.PeriodicExtensions.PartialMap.boundary</a></h3>
+<p>The cocycle <code>P₁ → B₀(K)</code>.</p><pre class="source" tabindex="0"><code>def boundary : P.complex.X 1 ⟶ boundaries K 0 :=
+  kernel.lift _ (φ.cycle 0 (Nat.zero_le n)) φ.cycle_zero_homologyπ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a3ad1908f3f49b2">
+<h3><a href="#d-6a3ad1908f3f49b2">TopComb.PeriodicExtensions.PartialMap.boundary_ι</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundary_ι : φ.boundary ≫ kernel.ι (K.homologyπ 0) = φ.cycle 0 (Nat.zero_le n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f45f553682402cb7">
+<h3><a href="#d-f45f553682402cb7">TopComb.PeriodicExtensions.PartialMap.d_boundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_boundary : P.complex.d (1 + 1) 1 ≫ φ.boundary = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fe9fdb7f7520a41">
+<h3><a href="#d-3fe9fdb7f7520a41">TopComb.PeriodicExtensions.PartialMap.f_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem f_one : φ.f 1 ≫ K.toBoundaries 1 0 = φ.boundary</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b12a358003d8772c">
+<h3><a href="#d-b12a358003d8772c">TopComb.PeriodicExtensions.PartialMap.f_step</a></h3>
+<pre class="source" tabindex="0"><code>theorem f_step (i : ℕ) (hi : i + 2 ≤ n) :
+    φ.f (i + 2) ≫ K.toBoundaries (i + 2) (i + 1) =
+      φ.cycle (i + 1) (by lia) ≫
+        (boundaryIso K (i + 1) (h.vanish _ (by lia) (by lia))).inv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb34569eb8d28763">
+<h3><a href="#d-fb34569eb8d28763">TopComb.PeriodicExtensions.PartialMap.topCocycle</a></h3>
+<p>The cocycle with values in <code>ℤ</code> which represents both classes.</p><pre class="source" tabindex="0"><code>def topCocycle : P.complex.X (n + 1) ⟶ Rep.trivial ℤ G ℤ :=
+  φ.cycle n le_rfl ≫ K.homologyπ n ≫ h.orientation.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0f7666c2b503695">
+<h3><a href="#d-f0f7666c2b503695">TopComb.PeriodicExtensions.PartialMap.d_topCocycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_topCocycle : P.complex.d (n + 1 + 1) (n + 1) ≫ φ.topCocycle = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-524942487e86ca8c">
+<h3><a href="#d-524942487e86ca8c">TopComb.PeriodicExtensions.PartialMap.ground</a></h3>
+<p>The cocycle <code>P₀ → H₀(K)</code>.</p><pre class="source" tabindex="0"><code>def ground (φ : PartialMap P h) : P.complex.X 0 ⟶ K.homology 0 :=
+  K.liftCycles (φ.f 0) 0 (by simp) (by simp) ≫ K.homologyπ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36e6f90182e59237">
+<h3><a href="#d-36e6f90182e59237">TopComb.PeriodicExtensions.PartialMap.d_ground</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_ground : P.complex.d (0 + 1) 0 ≫ φ.ground = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b04cbc51306b8d5d">
+<h3><a href="#d-b04cbc51306b8d5d">TopComb.PeriodicExtensions.PartialMap.augmentation_ground</a></h3>
+<pre class="source" tabindex="0"><code>theorem augmentation_ground : CategoryStruct.comp (Y := Rep.trivial ℤ G ℤ) (Z := K.homology 0)
+    (P.π.f 0) h.augmentation.inv = φ.ground</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e10b776b5bc63df">
+<h3><a href="#d-4e10b776b5bc63df">TopComb.PeriodicExtensions.PartialMap.d_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_smul {i : ℕ} {M : Rep ℤ G} {c : P.complex.X i ⟶ M}
+    (hc : P.complex.d (i + 1) i ≫ c = 0) (s : ℤˣ) : P.complex.d (i + 1) i ≫ (s • c) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf517521f47fef5b">
+<h3><a href="#d-cf517521f47fef5b">TopComb.PeriodicExtensions.PartialMap.mk₀_augmentation</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk₀_augmentation : Ext.mk₀ (X := Rep.trivial ℤ G ℤ) h.augmentation.inv =
+    P.extMk φ.ground 1 rfl φ.d_ground</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-accf48b9d4792d2e">
+<h3><a href="#d-accf48b9d4792d2e">TopComb.PeriodicExtensions.PartialMap.extLift_eq</a></h3>
+<p>The iterated extension class of the cycles is represented by <code>Pᵢ₊₁ → Pᵢ → Zᵢ(K)</code> up to the sign <code>(-1)^((i + 1)(i + 2)/2)</code>.</p><pre class="source" tabindex="0"><code>theorem extLift_eq (i : ℕ) (hi : 0 &lt; i) (hn : i ≤ n) :
+    extLift h i hi hn = P.extMk (Int.negOnePow ((i + 2).choose 2 : ℕ) • φ.cycle i hn) (i + 2) rfl
+      (d_smul (φ.d_cycle i hn) _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc5bc1072abba3e4">
+<h3><a href="#d-fc5bc1072abba3e4">TopComb.PeriodicExtensions.PartialMap.extensionClass_eq</a></h3>
+<p>The Yoneda class of a spherical complex is <code>(-1)^(N(N+1)/2)</code> times the class of the lifted cocycle, for <code>N = n + 1</code>.</p><pre class="source" tabindex="0"><code>theorem extensionClass_eq : extensionClass h =
+    P.extMk (Int.negOnePow ((n + 1) * (n + 2) / 2 : ℕ) • φ.topCocycle) (n + 2) rfl
+      (d_smul φ.d_topCocycle _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/PeriodicExtensions.lean#L790">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-acb9b74d5a86384d">
+<h3><a href="#d-acb9b74d5a86384d">TopComb.PeriodicExtensions.PartialMap.lift_eq</a></h3>
+<p>The iterated connecting maps give the class of <code>Pᵢ₊₁ → Pᵢ → Zᵢ(K)</code>, without a sign.</p><pre class="source" tabindex="0"><code>theorem lift_eq (i : ℕ) (hi : 0 &lt; i) (hn : i ≤ n) :
+    h.lift i hi hn = tateClass P (φ.cycle i hn) (φ.d_cycle i hn)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f70c8915a871f78f">
+<h3><a href="#d-f70c8915a871f78f">TopComb.PeriodicExtensions.PartialMap.euler_eq</a></h3>
+<p>The periodicity class of a spherical complex is the class of the lifted cocycle.</p><pre class="source" tabindex="0"><code>theorem euler_eq : h.euler = tateClass P φ.topCocycle φ.d_topCocycle</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/PeriodicExtensions.lean#L798">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4070ad86fa83a82">
+<h3><a href="#d-f4070ad86fa83a82">TopComb.PeriodicExtensions.PartialMap.nonempty</a></h3>
+<p>A projective resolution of <code>ℤ</code> maps to a spherical complex up to its dimension.</p><pre class="source" tabindex="0"><code>theorem PartialMap.nonempty (P : ProjectiveResolution (Rep.trivial ℤ G ℤ)) (h : Oriented K n) :
+    Nonempty (PartialMap P h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cohomology/PeriodicExtensions/YonedaClass.lean#L308">Source · L308 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/PeriodicExtensions.lean#L806">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.PeriodicExtensions.CocycleClass/">TopComb.Cohomology.PeriodicExtensions.CocycleClass</a><a class="ref" href="../../modules/TopComb.Cohomology.PeriodicExtensions.ExtensionCocycle/">TopComb.Cohomology.PeriodicExtensions.ExtensionCocycle</a><a class="ref" href="../../modules/TopComb.Cohomology.SpherePeriodComplex/">TopComb.Cohomology.SpherePeriodComplex</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.PeriodicExtensions.EulerExtension/">TopComb.Cohomology.PeriodicExtensions.EulerExtension</a><a class="ref" href="../../modules/TopComb.PeriodicCupProducts.PeriodShift/">TopComb.PeriodicCupProducts.PeriodShift</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

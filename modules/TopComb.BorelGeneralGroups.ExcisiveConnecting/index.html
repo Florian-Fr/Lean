@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BorelGeneralGroups.ExcisiveConnecting · TopComb</title>
+<meta name="description" content="Lean module TopComb.BorelGeneralGroups.ExcisiveConnecting of TopComb. The connecting homomorphism and relative cup products. Let U, V ⊆ Z be subsets of a space X such that the sum of the chains of U and V has the homology of (X, Z), let a ∈ Hᵖ(U) …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BorelGeneralGroups.ExcisiveConnecting/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BorelGeneralGroups.ExcisiveConnecting">
+<meta property="og:description" content="Lean module TopComb.BorelGeneralGroups.ExcisiveConnecting of TopComb. The connecting homomorphism and relative cup products. Let U, V ⊆ Z be subsets of a space X such that the sum of the chains of U and V has the homology of (X, Z), let a ∈ Hᵖ(U) …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BorelGeneralGroups.ExcisiveConnecting/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BorelGeneralGroups.ExcisiveConnecting">
+<meta name="twitter:description" content="Lean module TopComb.BorelGeneralGroups.ExcisiveConnecting of TopComb. The connecting homomorphism and relative cup products. Let U, V ⊆ Z be subsets of a space X such that the sum of the chains of U and V has the homology of (X, Z), let a ∈ Hᵖ(U) …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ExcisiveConnecting</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The connecting homomorphism and relative cup products</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>U</code>, <code>V ⊆ Z</code> be subsets of a space <code>X</code> such that the sum of the chains of <code>U</code> and <code>V</code> has the homology of <code>(X, Z)</code>, let <code>a ∈ Hᵖ(U)</code> and <code>b ∈ H^q(X, V)</code>. If a class <code>c ∈ Hⁿ(Z, V)</code>, <code>p + q = n</code>, restricts to <code>a ⌣ b|(U, U ∩ V)</code> in <code>Hⁿ(U, U ∩ V)</code>, then</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BorelGeneralGroups.ExcisiveConnecting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0e93795345389708">
+<h3><a href="#d-0e93795345389708">TopComb.pairLift</a></h3>
+<p>A map from the ambient simplicial set of a pair <code>P</code> to that of a pair <code>Q</code> which carries the simplices of the subobject of <code>P</code> to simplices of the subobject of <code>Q</code>, as a map of pairs.</p><pre class="source" tabindex="0"><code>def pairLift {P Q : SSetPair.{w}} (f : P.right ⟶ Q.right)
+    (h : ∀ n (σ : P.left.obj n), f.app n (P.hom.app n σ) ∈ range (Q.hom.app n)) : P ⟶ Q :=
+  have h&#39; : SSet.Subcomplex.range (P.hom ≫ f) ≤ SSet.Subcomplex.range Q.hom := by
+    rintro n _ ⟨σ, rfl⟩
+    exact h n σ
+  SSetPair.homMk (SSet.Subcomplex.toRange (P.hom ≫ f) ≫ SSet.Subcomplex.homOfLE h&#39; ≫
+    inv (SSet.Subcomplex.toRange Q.hom)) f (by
+      have h₁ : inv (SSet.Subcomplex.toRange Q.hom) ≫ Q.hom =
+          (SSet.Subcomplex.range Q.hom).ι := by
+        rw [IsIso.inv_comp_eq, SSet.Subcomplex.toRange_ι]
+      rw [Category.assoc, Category.assoc, h₁, SSet.Subcomplex.homOfLE_ι,
+        SSet.Subcomplex.toRange_ι])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L773">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d5adb4ac4c3469b">
+<h3><a href="#d-8d5adb4ac4c3469b">TopComb.pairLift_right</a></h3>
+<p>The ambient component of <code>TopComb.pairLift</code>.</p><pre class="source" tabindex="0"><code>@[simp] theorem pairLift_right {P Q : SSetPair.{w}} (f : P.right ⟶ Q.right)
+    (h : ∀ n (σ : P.left.obj n), f.app n (P.hom.app n σ) ∈ range (Q.hom.app n)) :
+    (pairLift f h).right = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L781">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78b4dcb17667175d">
+<h3><a href="#d-78b4dcb17667175d">TopComb.smallModSecond</a></h3>
+<p>The pair of the singular simplices of <code>X</code> contained in <code>U</code> or in <code>V</code> and of those contained in <code>V</code>.</p><pre class="source" tabindex="0"><code>def smallModSecond : SSetPair.{w} :=
+  ((SSet.Subcomplex.range (toSSet.map (ofHom (ContinuousMap.subtypeVal V)))).preimage
+    (X.smallSingularSubcomplex ![U, V]).ι).pair</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L789">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fbf5bb6af3b976e0">
+<h3><a href="#d-fbf5bb6af3b976e0">TopComb.firstPair</a></h3>
+<p>The pair <code>(U, U ∩ V)</code>.</p><pre class="source" tabindex="0"><code>abbrev firstPair : TopPair.{w} :=
+  TopPair.ofSubset (X := TopCat.of U) ((↑) ⁻¹&#39; V : Set U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L797">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e366803b93f1b04e">
+<h3><a href="#d-e366803b93f1b04e">TopComb.firstPairIncl</a></h3>
+<p>The inclusion <code>(U, U ∩ V) → (X, V)</code>.</p><pre class="source" tabindex="0"><code>abbrev firstPairIncl : firstPair U V ⟶ TopPair.ofSubset V :=
+  TopPair.ofSubsetMap (X := TopCat.of U) (ofHom (ContinuousMap.subtypeVal U)) fun _ hx ↦ hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L805">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01b369af1848c4ec">
+<h3><a href="#d-01b369af1848c4ec">TopComb.firstPairInclusion</a></h3>
+<p>The inclusion <code>(U, U ∩ V) → (Z, V)</code> for <code>U ⊆ Z</code>.</p><pre class="source" tabindex="0"><code>abbrev firstPairInclusion {Z : Set X} (hU : U ⊆ Z) : firstPair U V ⟶ firstPair Z V :=
+  TopPair.ofSubsetMap (X := TopCat.of U) (Y := TopCat.of Z)
+    (ofHom ⟨Set.inclusion hU, continuous_inclusion hU⟩) fun _ hx ↦ hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L813">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-64190875746bd4cf">
+<h3><a href="#d-64190875746bd4cf">TopComb.mem_range_firstPair_iff</a></h3>
+<p>A singular simplex of <code>U</code> lies in <code>U ∩ V</code> if and only if it lies in <code>V</code> as a simplex of <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem mem_range_firstPair_iff {n : SimplexCategoryᵒᵖ} (σ : (toSSet.obj (TopCat.of U)).obj n) :
+    σ ∈ range ((TopPair.toSSetPair.obj (firstPair U V)).hom.app n) ↔
+      (toSSet.map (ofHom (ContinuousMap.subtypeVal U))).app n σ ∈
+        (SSet.Subcomplex.range (toSSet.map (ofHom (ContinuousMap.subtypeVal V)))).obj n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L821">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab787ecece0a3aac">
+<h3><a href="#d-ab787ecece0a3aac">TopComb.firstToSmall</a></h3>
+<p>The singular simplices of <code>(U, U ∩ V)</code> as simplices of the pair <code>TopComb.smallModSecond</code>.</p><pre class="source" tabindex="0"><code>def firstToSmall : TopPair.toSSetPair.obj (firstPair U V) ⟶ smallModSecond U V :=
+  pairLift (Q := smallModSecond U V)
+    (toSmallSingularSubcomplex ![U, V] (i := 0) (Subset.refl U)) fun n σ ↦
+      ⟨⟨_, by
+        refine (congrArg (· ∈ (SSet.Subcomplex.range (toSSet.map (ofHom
+          (ContinuousMap.subtypeVal V)))).obj n) (toSmallSingularSubcomplex_app_coe ![U, V]
+            (i := 0) (Subset.refl U) _)).mpr ?_
+        exact (mem_range_firstPair_iff _).1 ⟨σ, rfl⟩⟩, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L829">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-17c8ac25ed0e2a65">
+<h3><a href="#d-17c8ac25ed0e2a65">TopComb.smallModIncl</a></h3>
+<p>The map from the pair <code>TopComb.smallModSecond</code> to <code>(X, V)</code>.</p><pre class="source" tabindex="0"><code>def smallModIncl : smallModSecond U V ⟶ TopPair.toSSetPair.obj (TopPair.ofSubset V) :=
+  pairLift (P := smallModSecond U V) (X.smallSingularSubcomplex ![U, V]).ι fun _ σ ↦ σ.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L837">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5440374ea2dd1402">
+<h3><a href="#d-5440374ea2dd1402">TopComb.smallModTo</a></h3>
+<p>The map from the pair <code>TopComb.smallModSecond</code> to <code>(Z, V)</code>, for <code>U</code>, <code>V ⊆ Z</code>.</p><pre class="source" tabindex="0"><code>def smallModTo {Z : Set X} (hZ : ∀ i, ![U, V] i ⊆ Z) :
+    smallModSecond U V ⟶ TopPair.toSSetPair.obj (firstPair Z V) :=
+  pairLift (P := smallModSecond U V) (smallSubcomplexTo ![U, V] hZ) fun n σ ↦
+    (mem_range_firstPair_iff _).2 (by
+      have h := congrArg (fun f ↦ f.app n σ.1) (smallSubcomplexTo_comp ![U, V] hZ)
+      exact (congrArg (· ∈ (SSet.Subcomplex.range
+        (toSSet.map (ofHom (ContinuousMap.subtypeVal V)))).obj n) h).mpr σ.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L845">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1cfa87001b5d3489">
+<h3><a href="#d-1cfa87001b5d3489">TopComb.toSSetPair_map_ofSubsetMap_right</a></h3>
+<p>The ambient component of the map of pairs of a map of spaces.</p><pre class="source" tabindex="0"><code>theorem toSSetPair_map_ofSubsetMap_right {X Y : TopCat.{w}} (f : X ⟶ Y) {A : Set X} {B : Set Y}
+    (h : MapsTo f A B) : (TopPair.toSSetPair.map (TopPair.ofSubsetMap f h)).right =
+      toSSet.map f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L853">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1195749a9b40fd92">
+<h3><a href="#d-1195749a9b40fd92">TopComb.firstToSmall_comp_smallModIncl</a></h3>
+<p>The inclusion <code>(U, U ∩ V) → (X, V)</code> factors through <code>TopComb.smallModSecond</code>.</p><pre class="source" tabindex="0"><code>theorem firstToSmall_comp_smallModIncl :
+    firstToSmall ≫ smallModIncl U V = TopPair.toSSetPair.map (firstPairIncl U V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L118">Source · L118 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L861">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65345a7bb8574a30">
+<h3><a href="#d-65345a7bb8574a30">TopComb.firstToSmall_comp_smallModTo</a></h3>
+<p>The inclusion <code>(U, U ∩ V) → (Z, V)</code> factors through <code>TopComb.smallModSecond</code>.</p><pre class="source" tabindex="0"><code>theorem firstToSmall_comp_smallModTo {Z : Set X} (hZ : ∀ i, ![U, V] i ⊆ Z) (hU : U ⊆ Z) :
+    firstToSmall ≫ smallModTo hZ = TopPair.toSSetPair.map (firstPairInclusion hU)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L869">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-315195ec8ca455b4">
+<h3><a href="#d-315195ec8ca455b4">TopComb.exists_relativeSimplex_equiv</a></h3>
+<p>The simplices of <code>U</code> outside <code>V</code> are the simplices of the pair <code>TopComb.smallModSecond</code> outside its subobject.</p><pre class="source" tabindex="0"><code>theorem exists_relativeSimplex_equiv :
+    ∃ e : ∀ n, (TopPair.toSSetPair.obj (firstPair U V)).RelativeSimplex n ≃
+        (smallModSecond U V).RelativeSimplex n,
+      ∀ n x, (e n x).1 =
+        (firstToSmall (U := U) (V := V)).right.app (op (SimplexCategory.mk n)) x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L877">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2167716eab009b86">
+<h3><a href="#d-2167716eab009b86">TopComb.shortExact_pairCochains</a></h3>
+<p>The short exact sequence of cochains of a pair of simplicial sets.</p><pre class="source" tabindex="0"><code>theorem shortExact_pairCochains (P : SSetPair.{w}) (R M : C) :
+    ((P.chainComplexShortComplex R).op.map
+      (TauCeti.ChainComplex.linearYonedaFunctor k M)).ShortExact</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L885">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-efcc5ce90de23235">
+<h3><a href="#d-efcc5ce90de23235">TopComb.smallDelta</a></h3>
+<p>The connecting homomorphism of the pair of a family of subsets.</p><pre class="source" tabindex="0"><code>def smallDelta {ι : Type} (F : ι → Set X) (n : ℕ) :
+    (((X.smallSingularSubcomplex F : SSet).chainComplex R).linearYonedaObj k M).homology n ⟶
+      smallCohomology k R M F (n + 1) :=
+  (shortExact_pairCochains k (smallPair F) R M).δ n (n + 1) rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L893">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ce1b8cff97704da">
+<h3><a href="#d-1ce1b8cff97704da">TopComb.toSmallCohomology_delta</a></h3>
+<p>Naturality of the connecting homomorphism for the map from the relative chains of a family of subsets of <code>Z</code> to the relative chains of <code>(X, Z)</code>.</p><pre class="source" tabindex="0"><code>theorem toSmallCohomology_delta {ι : Type} (F : ι → Set X) (hZ : ∀ i, F i ⊆ Z) (n : ℕ)
+    (c : (TopCat.of Z).singularCohomology R k M n) :
+    toSmallCohomology k R M F hZ (n + 1)
+        ((TopPair.ofSubset Z).singularCohomologyδ R k M n (n + 1) rfl c) =
+      smallDelta k R M F n (HomologicalComplex.homologyMap
+        ((TauCeti.ChainComplex.linearYonedaFunctor k M).map
+          (SSet.chainComplexMap (smallSubcomplexTo F hZ) R).op) n c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L901">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9fcc9d9bed3aa2bd">
+<h3><a href="#d-9fcc9d9bed3aa2bd">TopComb.injective_firstToSmall</a></h3>
+<p>The relative chains of <code>(U, U ∩ V)</code> are those of the pair <code>TopComb.smallModSecond</code>.</p><pre class="source" tabindex="0"><code>theorem injective_firstToSmall (n : ℕ) :
+    Function.Injective (HomologicalComplex.homologyMap (SSetPair.cochainComplexMap (R := R)
+      (k := k) (M := M) (firstToSmall (U := U) (V := V))) n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L909">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6c23e2681c099228">
+<h3><a href="#d-6c23e2681c099228">TopComb.isIso_smallModTo_left</a></h3>
+<p>The simplices of <code>V</code> are the simplices of the subobject of <code>TopComb.smallModSecond</code>.</p><pre class="source" tabindex="0"><code>theorem isIso_smallModTo_left (hZ : ∀ i, ![U, V] i ⊆ Z) :
+    IsIso (smallModTo hZ).left</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L232">Source · L232 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L917">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-32a3266e26b5e370">
+<h3><a href="#d-32a3266e26b5e370">TopComb.isIso_firstPairInclusion</a></h3>
+<p>Excision for excisive families. If the sum of the chains of <code>U</code> and <code>V</code> has the homology of <code>(X, Z)</code>, then the inclusion <code>(U, U ∩ V) → (Z, V)</code> induces isomorphisms in cohomology.</p><pre class="source" tabindex="0"><code>theorem isIso_firstPairInclusion {T : C} [Projective T] (h : IsExcisiveFamily T ![U, V] Z)
+    (hU : U ⊆ Z) (n : ℕ) :
+    IsIso (TopPair.singularCohomologyMap (R := T) (k := k) (M := M)
+      (firstPairInclusion (V := V) hU) n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L271">Source · L271 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L925">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f1c5d2729f9cea5">
+<h3><a href="#d-5f1c5d2729f9cea5">TopComb.d_cupCochain_eq</a></h3>
+<p>The coboundary of the product <code>x ⌣ β</code> of a cochain <code>x</code> of <code>X</code>, whose coboundary comes from a cochain <code>ζ</code> of <code>(X, U)</code>, and a cocycle <code>β</code> of <code>(X, V)</code> is the product <code>ζ ⌣ β</code> on the relative chains of <code>U</code> and <code>V</code>.</p><pre class="source" tabindex="0"><code>theorem d_cupCochain_eq (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L) {p q n : ℕ} (hn : p + q = n)
+    (h&#39; : p + 1 + q = n + 1) (x : ((toSSet.obj X).chainComplex R).X p ⟶ M)
+    (ζ : ((TopPair.ofSubset U).singularChainComplex R).X (p + 1) ⟶ M)
+    (hx : ((toSSet.obj X).chainComplex R).d (p + 1) p ≫ x =
+      ((TopPair.ofSubset U).singularChainComplexπ R).f (p + 1) ≫ ζ)
+    (β : ((TopPair.ofSubset V).singularChainComplex S).X q ⟶ N)
+    (hβ : ((TopPair.ofSubset V).singularChainComplex S).d (q + 1) q ≫ β = 0) :
+    ((TopPair.ofSubset V).singularChainComplex T).d (n + 1) n ≫
+        TauCeti.ChainComplex.cupCochain k ((TopPair.ofSubset V).rightAlexanderWhitneyDiagonal u) μ
+          p q n hn x β =
+      (SSetPair.chainComplexMap (pairToSmall ![U, V] (i := 1) (Subset.refl V)) T).f (n + 1) ≫
+        TauCeti.ChainComplex.cupCochain k (familyDiagonal ![U, V] (vanishOn_pair U V) u) μ
+          (p + 1) q (n + 1) h&#39; ζ β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L933">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc0bfea6876a8fe6">
+<h3><a href="#d-bc0bfea6876a8fe6">TopComb.smallModIncl_comp_pairToSmall</a></h3>
+<p>The simplices of <code>U</code> and of <code>V</code> have trivial image in the chains relative to <code>U</code> and <code>V</code>.</p><pre class="source" tabindex="0"><code>theorem smallModIncl_comp_pairToSmall (T : C) :
+    SSetPair.chainComplexMap (smallModIncl U V) T ≫
+      SSetPair.chainComplexMap (pairToSmall ![U, V] (i := 1) (Subset.refl V)) T = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L375">Source · L375 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L941">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ea476ce9a0c06572">
+<h3><a href="#d-ea476ce9a0c06572">TopComb.smallSubcomplexTo_singularCohomologyπ</a></h3>
+<p>The image of a class of <code>(Z, V)</code> in the cohomology of the simplices of <code>U</code> and <code>V</code> can be computed in the pair <code>TopComb.smallModSecond</code>.</p><pre class="source" tabindex="0"><code>theorem smallSubcomplexTo_singularCohomologyπ (hZ : ∀ i, ![U, V] i ⊆ Z) (n : ℕ)
+    (c : (firstPair Z V).singularCohomology T k L n) :
+    HomologicalComplex.homologyMap ((TauCeti.ChainComplex.linearYonedaFunctor k L).map
+      (SSet.chainComplexMap (smallSubcomplexTo ![U, V] hZ) T).op) n
+        ((firstPair Z V).singularCohomologyπ T k L n c) =
+      HomologicalComplex.homologyMap ((TauCeti.ChainComplex.linearYonedaFunctor k L).map
+        ((smallModSecond U V).chainComplexπ T).op) n
+          (HomologicalComplex.homologyMap ((TauCeti.ChainComplex.linearYonedaFunctor k L).map
+            (SSetPair.chainComplexMap (smallModTo hZ) T).op) n c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L386">Source · L386 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L949">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ceab4a26ae3638bc">
+<h3><a href="#d-ceab4a26ae3638bc">TopComb.delta_eq_excisiveCup</a></h3>
+<p>The boundary operator and relative cup products. Let <code>U</code>, <code>V ⊆ Z ⊆ X</code> be such that the sum of the chains of <code>U</code> and <code>V</code> has the homology of <code>(X, Z)</code>, let <code>a ∈ Hᵖ(U)</code> and <code>b ∈ H^q(X, V)</code>. If <code>c ∈ Hⁿ(Z, V)</code> restricts to <code>a ⌣ b|(U, U ∩ V)</code> in <code>Hⁿ(U, U ∩ V)</code>, then the boundary <code>Hⁿ(Z) → Hⁿ⁺¹(X, Z)</code> of the image of <code>c</code> in <code>Hⁿ(Z)</code> is <code>δ a ⌣ b</code>, where <code>δ a ∈ Hᵖ⁺¹(X, U)</code>.</p><pre class="source" tabindex="0"><code>theorem delta_eq_excisiveCup [Projective T] (u : T ⟶ R ⊗ S) (μ : M ⊗ N ⟶ L)
+    (h : IsExcisiveFamily T ![U, V] Z) (hU : U ⊆ Z) {p q n : ℕ} (hn : p + q = n)
+    (h&#39; : p + 1 + q = n + 1) (a : (TopPair.ofSubset U).snd.singularCohomology R k M p)
+    (b : (TopPair.ofSubset V).singularCohomology S k N q)
+    (c : (firstPair Z V).singularCohomology T k L n)
+    (hc : TopPair.singularCohomologyMap (firstPairInclusion hU) n c =
+      (firstPair U V).singularCup k u μ p q n hn a
+        (TopPair.singularCohomologyMap (firstPairIncl U V) q b)) :
+    (TopPair.ofSubset Z).singularCohomologyδ T k L n (n + 1) rfl
+        ((firstPair Z V).singularCohomologyπ T k L n c) =
+      excisiveCup k u μ h (p + 1) q (n + 1) h&#39;
+        ((TopPair.ofSubset U).singularCohomologyδ R k M p (p + 1) rfl a) b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelGeneralGroups/ExcisiveConnecting.lean#L406">Source · L406 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BorelGeneralGroups.lean#L957">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BorelGeneralGroups.ExcisiveProducts/">TopComb.BorelGeneralGroups.ExcisiveProducts</a><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.Cup.Connecting</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BorelGeneralGroups.BoundaryProducts/">TopComb.BorelGeneralGroups.BoundaryProducts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

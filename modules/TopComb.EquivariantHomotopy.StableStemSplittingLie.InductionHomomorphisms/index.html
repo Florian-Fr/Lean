@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms of TopComb. The homomorphism from U(G; X) to ω₀ᴳ(X⁺). Let G be a compact Lie group and X a Hausdorff G-space such that the path components of the fixed point sets are open.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms of TopComb. The homomorphism from U(G; X) to ω₀ᴳ(X⁺). Let G be a compact Lie group and X a Hausdorff G-space such that the path components of the fixed point sets are open.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms of TopComb. The homomorphism from U(G; X) to ω₀ᴳ(X⁺). Let G be a compact Lie group and X a Hausdorff G-space such that the path components of the fixed point sets are open.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">InductionHomomorphisms</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The homomorphism from <code>U(G; X)</code> to <code>ω₀ᴳ(X⁺)</code></h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a compact Lie group and <code>X</code> a Hausdorff <code>G</code>-space such that the path components of the fixed point sets are open. The group <code>U(G; X)</code> of compact <code>G</code>-ENRs over <code>X</code> (<code>TopComb.RetractClassGroupOver</code>) is the free abelian group on the classes of the <code>G</code>-maps <code>f : G/H → X</code>, up to isomorphism in the component category (T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, IV.(1.16), p. 233).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.StableStemSplittingLie.InductionHomomorphisms</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7e7205339d4637b5">
+<h3><a href="#d-7e7205339d4637b5">TopComb.orbitProdHomeomorph</a></h3>
+<p>The orbit space of the product of a one-point space with <code>Y</code> under a group which acts trivially is <code>Y</code>.</p><pre class="source" tabindex="0"><code>def orbitProdHomeomorph {L E Y : Type*} [Group L] [Subsingleton L] [TopologicalSpace E] [Unique E]
+    [MulAction L E] [TopologicalSpace Y] [MulAction L Y] :
+    orbitRel.Quotient L (E × Y) ≃ₜ Y where
+  toFun := Quotient.lift (fun p : E × Y ↦ p.2) (by
+    rintro _ p ⟨l, rfl⟩
+    change l • p.2 = p.2
+    rw [Subsingleton.elim l 1, one_smul])
+  invFun y := Quotient.mk _ (default, y)
+  left_inv q := by
+    induction q using Quotient.inductionOn with
+    | h p =&gt; exact congrArg (Quotient.mk _) (Prod.ext (Subsingleton.elim _ _) rfl)
+  right_inv y := rfl
+  continuous_toFun := continuous_snd.quotient_lift _
+  continuous_invFun := continuous_quotient_mk&#39;.comp (by fun_prop)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L705">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e6a51f55cebb7f0b">
+<h3><a href="#d-e6a51f55cebb7f0b">TopComb.RetractClassGroupOver.of_eq_of_bijective</a></h3>
+<p>Spaces over <code>X</code> which are related by an equivariant homeomorphism over <code>X</code> define the same class in <code>U(G; X)</code>.</p><pre class="source" tabindex="0"><code>theorem of_eq_of_bijective {Z W : CompactGENROver X} (e : Z.space ⟶ W.space)
+    (he : Function.Bijective e.toFun) (h : ∀ z, W.map.toFun (e.toFun z) = Z.map.toFun z) :
+    of Z = of W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L713">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b92f738e0f7bd6d2">
+<h3><a href="#d-b92f738e0f7bd6d2">TopComb.RetractClassGroupOver.toLieClasses</a></h3>
+<p>The homomorphism <code>U(G; X) → ω₀ᴳ(X⁺)</code>: the class of <code>f : G/H → X</code> is mapped to the element <code>x(f) = f_* tr_H(1)</code>.</p><pre class="source" tabindex="0"><code>def toLieClasses : RetractClassGroupOver X →+ LiePlusClasses G X :=
+  ((basis X).constr ℤ ComponentClass.lieTransferElement).toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L721">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb2617079a3963b0">
+<h3><a href="#d-eb2617079a3963b0">TopComb.RetractClassGroupOver.toLieClasses_orbitClass</a></h3>
+<pre class="source" tabindex="0"><code>theorem toLieClasses_orbitClass (c : ComponentClass G X) :
+    toLieClasses X (orbitClass X c) = c.lieTransferElement</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L729">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-99624f96ab3b9858">
+<h3><a href="#d-99624f96ab3b9858">TopComb.RetractClassGroupOver.toLieClasses_of_orbit</a></h3>
+<pre class="source" tabindex="0"><code>theorem toLieClasses_of_orbit {H : Subgroup G} (hH : IsClosed (H : Set G)) {x : X}
+    (hx : x ∈ fixedSet H X) :
+    toLieClasses X (of (.orbit hG.out hH hx)) = LiePlusClasses.pointClass H hH x hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L737">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9cd378e380576c0f">
+<h3><a href="#d-9cd378e380576c0f">TopComb.RetractClassGroupOver.surjective_toLieClasses</a></h3>
+<p>The homomorphism <code>U(G; X) → ω₀ᴳ(X⁺)</code> is surjective, if the path components of the fixed point sets of <code>X</code> are open.</p><pre class="source" tabindex="0"><code>theorem surjective_toLieClasses [T2Space X] (hX : HasOpenFixedComponents G X) :
+    Function.Surjective (toLieClasses X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L745">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c24d5b0e85fd519a">
+<h3><a href="#d-c24d5b0e85fd519a">TopComb.RetractClassGroupOver.eulerChar_fiber_eq</a></h3>
+<p>The Euler characteristic of <code>{z ∈ Z^H | f(z) ∈ C}</code>, for a path component <code>C</code> of <code>X^H</code>, in terms of the coordinates of the class of <code>f</code> with respect to the basis of the classes of orbits.</p><pre class="source" tabindex="0"><code>theorem eulerChar_fiber_eq (α : OrbitComponent G X) (Z : CompactGENROver X) :
+    Cech.eulerChar (α.fiber Z.map) ∅ = (basis X).constr ℤ (fun c : ComponentClass G X ↦
+      Cech.eulerChar (α.fiber (cosetHom (c.out.component_subset c.basePoint_mem))) ∅) (of Z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L753">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9b64e35765ae421d">
+<h3><a href="#d-9b64e35765ae421d">TopComb.RetractClassGroupOver.fixedFiberOver</a></h3>
+<p>The space <code>{z ∈ Z^H | f(z) ∈ C}</code> for a <code>G</code>-map <code>f : Z → X</code> and the path component <code>C</code> of <code>x</code> in <code>X^H</code>.</p><pre class="source" tabindex="0"><code>def fixedFiberOver {G : Type} [Group G] [TopologicalSpace G] {X Z : GSpaceCat.{0} G}
+    (H : Subgroup G) (x : X) (f : Z ⟶ X) : Set (FixedCopy H Z) :=
+  {z | JoinedIn (fixedSet H X) x (f.toFun z.1)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L761">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec60321e15fdcec7">
+<h3><a href="#d-ec60321e15fdcec7">TopComb.RetractClassGroupOver.eulerChar_fixedPathComponent_eq</a></h3>
+<p>The space <code>{z ∈ Z^H | f(z) ∈ C}</code> for the path component <code>C</code> of <code>x</code> in <code>X^H</code>.</p><pre class="source" tabindex="0"><code>theorem eulerChar_fixedPathComponent_eq {H : Subgroup G} (hH : IsClosed (H : Set G)) {x : X}
+    (hx : x ∈ fixedSet H X) {Z : GSpaceCat.{0} G} (f : Z ⟶ X) :
+    Cech.eulerChar (fixedFiberOver H x f) ∅ =
+      Cech.eulerChar ((OrbitComponent.ofPoint H hH hx).fiber f) ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L769">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa2dc1cd0ab5cb5b">
+<h3><a href="#d-fa2dc1cd0ab5cb5b">TopComb.RetractClassGroupOver.lieDegree_toLieClasses</a></h3>
+<p>The degrees of the image: for a compact <code>G</code>-ENR <code>f : Z → X</code>, a closed subgroup <code>H</code> and the path component <code>C</code> of a point <code>x ∈ X^H</code>, the degree <code>d_{H,C}</code> of the image of the class of <code>f</code> in <code>ω₀ᴳ(X⁺)</code> is the Euler characteristic of <code>{z ∈ Z^H | f(z) ∈ C}</code>.</p><pre class="source" tabindex="0"><code>theorem lieDegree_toLieClasses [T2Space X] (hX : HasOpenFixedComponents G X) {H : Subgroup G}
+    (hH : IsClosed (H : Set G)) {x : X} (hx : x ∈ fixedSet H X) (Z : CompactGENROver X) :
+    LiePlusClasses.lieDegree (isClopen_fixedPathComponent hX hx) (toLieClasses X (of Z)) =
+      Cech.eulerChar (fixedFiberOver H x Z.map) ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L777">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc7456f8a6d71b8e">
+<h3><a href="#d-bc7456f8a6d71b8e">TopComb.subgroupInclusionHom</a></h3>
+<p>The inclusion of a subgroup as a continuous homomorphism.</p><pre class="source" tabindex="0"><code>def _root_.TopComb.subgroupInclusionHom {G : Type*} [Group G] [TopologicalSpace G]
+    (H : Subgroup G) : H →ₜ* G := ⟨H.subtype, continuous_subtype_val⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L785">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-453f573aaa6adeb9">
+<h3><a href="#d-453f573aaa6adeb9">TopComb.GSpaceCat.inducedAction</a></h3>
+<p>The <code>G</code>-map <code>G ×_H X → X</code>, <code>[g, x] ↦ g x</code>, for a <code>G</code>-space <code>X</code>.</p><pre class="source" tabindex="0"><code>def _root_.TopComb.GSpaceCat.inducedAction :
+    GSpaceCat.induce H (GSpaceCat.res (subgroupInclusionHom H) X) ⟶ X where
+  toFun :=
+    (TwistedProduct.extendInduction (G := G) (H := H) (EquivariantMap.id H X)).toContinuousMap
+  map_smul g x := (TwistedProduct.extendInduction (G := G) (H := H)
+    (EquivariantMap.id H X)).map_smul g x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L793">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4dd3c0218e14f283">
+<h3><a href="#d-4dd3c0218e14f283">TopComb.GSpaceCat.inducedAction_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem _root_.TopComb.GSpaceCat.inducedAction_mk (g : G) (x : X) :
+    (GSpaceCat.inducedAction X H).toFun (TwistedProduct.mk g x) = g • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L801">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c86c4d36e2fa68a">
+<h3><a href="#d-5c86c4d36e2fa68a">TopComb.RetractClassGroupOver.lieTransfer_toLieClasses</a></h3>
+<p>Induction and transfer: for a closed subgroup <code>H</code> of <code>G</code>, a <code>G</code>-space <code>X</code> and a compact <code>H</code>-ENR <code>f : Y → X</code> the transfer <code>ω₀ᴴ(X⁺) → ω₀ᴳ(X⁺)</code> maps the image of the class of <code>f</code> to the image of the class of <code>G ×_H Y → X</code>, <code>[g, y] ↦ g f(y)</code>.</p><pre class="source" tabindex="0"><code>theorem lieTransfer_toLieClasses [T2Space X] (hX : HasOpenFixedComponents G X)
+    (hH : IsClosed (H : Set G)) (Y : CompactGENROver (GSpaceCat.res (subgroupInclusionHom H) X)) :
+    LiePlusClasses.lieTransfer (X := X) H hH (toLieClasses _ (of Y)) =
+      toLieClasses X (of ((Y.induce hH).comp (GSpaceCat.inducedAction X H)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableStemSplittingLie/InductionHomomorphisms.lean#L222">Source · L222 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableStemSplittingLie.lean#L809">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRingLie.Restriction.RetractPushforward/">TopComb.BurnsideRingLie.Restriction.RetractPushforward</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemSplittingLie.DegreeDetection/">TopComb.EquivariantHomotopy.StableStemSplittingLie.DegreeDetection</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableStemSplittingLie.FibreRetracts/">TopComb.EquivariantHomotopy.StableStemSplittingLie.FibreRetracts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

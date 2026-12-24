@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Simplicial.CategoricalCoproduct · TopComb</title>
+<meta name="description" content="Lean module TopComb.Simplicial.CategoricalCoproduct of TopComb. The coproduct of abstract simplicial complexes. The coproduct of two abstract simplicial complexes in the category SimplicialComplexCat is their disjoint union: the complex on the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Simplicial.CategoricalCoproduct/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Simplicial.CategoricalCoproduct">
+<meta property="og:description" content="Lean module TopComb.Simplicial.CategoricalCoproduct of TopComb. The coproduct of abstract simplicial complexes. The coproduct of two abstract simplicial complexes in the category SimplicialComplexCat is their disjoint union: the complex on the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Simplicial.CategoricalCoproduct/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Simplicial.CategoricalCoproduct">
+<meta name="twitter:description" content="Lean module TopComb.Simplicial.CategoricalCoproduct of TopComb. The coproduct of abstract simplicial complexes. The coproduct of two abstract simplicial complexes in the category SimplicialComplexCat is their disjoint union: the complex on the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CategoricalCoproduct</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The coproduct of abstract simplicial complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The coproduct of two abstract simplicial complexes in the category <code>SimplicialComplexCat</code> is their disjoint union: the complex on the disjoint union of the vertex sets whose faces are the images of the faces of the two complexes.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Simplicial.CategoricalCoproduct</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalCoproduct.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8948ca892d9db1d3">
+<h3><a href="#d-8948ca892d9db1d3">TopComb.simplicialSum</a></h3>
+<p>The disjoint union of two abstract simplicial complexes: the vertices are the elements of the disjoint union of the vertex sets, and the faces are the images of the faces of the two complexes.</p><pre class="source" tabindex="0"><code>def simplicialSum (K : AbstractSimplicialComplex V) (L : AbstractSimplicialComplex W) :
+    AbstractSimplicialComplex (V ⊕ W) where
+  faces := {σ | (∃ τ ∈ K, σ = τ.map .inl) ∨ ∃ τ ∈ L, σ = τ.map .inr}
+  isRelLowerSet_faces := by
+    rintro σ (⟨τ, hτ, rfl⟩ | ⟨τ, hτ, rfl⟩)
+    · refine ⟨(K.isRelLowerSet_faces hτ).1.map, fun ρ hρ hne =&gt; Or.inl ?_⟩
+      obtain ⟨ρ&#39;, hρ&#39;, rfl⟩ := Finset.subset_map_iff.1 hρ
+      exact ⟨ρ&#39;, (K.isRelLowerSet_faces hτ).2 hρ&#39; (Finset.map_nonempty.1 hne), rfl⟩
+    · refine ⟨(L.isRelLowerSet_faces hτ).1.map, fun ρ hρ hne =&gt; Or.inr ?_⟩
+      obtain ⟨ρ&#39;, hρ&#39;, rfl⟩ := Finset.subset_map_iff.1 hρ
+      exact ⟨ρ&#39;, (L.isRelLowerSet_faces hτ).2 hρ&#39; (Finset.map_nonempty.1 hne), rfl⟩
+  singleton_mem := by
+    rintro (v | w)
+    · exact Or.inl ⟨{v}, K.singleton_mem v, rfl⟩
+    · exact Or.inr ⟨{w}, L.singleton_mem w, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalCoproduct.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c5af368962220fe">
+<h3><a href="#d-8c5af368962220fe">TopComb.mem_simplicialSum</a></h3>
+<p>The faces of the disjoint union are the images of the faces of the two complexes.</p><pre class="source" tabindex="0"><code>theorem mem_simplicialSum {K : AbstractSimplicialComplex V} {L : AbstractSimplicialComplex W}
+    {σ : Finset (V ⊕ W)} :
+    σ ∈ simplicialSum K L ↔ (∃ τ ∈ K, σ = τ.map .inl) ∨ ∃ τ ∈ L, σ = τ.map .inr</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalCoproduct.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CategoricalCoproduct.lean#L10">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b3025988b38e529">
+<h3><a href="#d-7b3025988b38e529">TopComb.SimplicialComplexCat.sumCofan</a></h3>
+<p>The disjoint union of two complexes, with its inclusions.</p><pre class="source" tabindex="0"><code>noncomputable def sumCofan : BinaryCofan X Y :=
+  BinaryCofan.mk (P := of (X.carrier ⊕ Y.carrier) (simplicialSum X.complex Y.complex))
+    (ofMap Sum.inl fun σ h =&gt; Or.inl ⟨σ, h, (Finset.map_eq_image .inl σ).symm⟩)
+    (ofMap Sum.inr fun σ h =&gt; Or.inr ⟨σ, h, (Finset.map_eq_image .inr σ).symm⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalCoproduct.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92be89765ef4bfdc">
+<h3><a href="#d-92be89765ef4bfdc">TopComb.SimplicialComplexCat.isColimitSum</a></h3>
+<p>The disjoint union of two simplicial complexes is their coproduct in the category of abstract simplicial complexes.</p><pre class="source" tabindex="0"><code>noncomputable def isColimitSum : IsColimit (sumCofan X Y) := by
+  classical
+  refine BinaryCofan.isColimitMk (fun s =&gt; ofMap (Sum.elim (vertexMap s.inl) (vertexMap s.inr))
+    fun σ hσ =&gt; ?_) (fun _ =&gt; rfl) (fun _ =&gt; rfl) fun s m h₁ h₂ =&gt; hom_ext fun v =&gt; ?_
+  · rcases hσ with ⟨τ, hτ, rfl⟩ | ⟨τ, hτ, rfl⟩
+    · rw [Finset.map_eq_image, Finset.image_image]
+      exact image_mem s.inl hτ
+    · rw [Finset.map_eq_image, Finset.image_image]
+      exact image_mem s.inr hτ
+  · cases v with
+    | inl v =&gt; exact congrFun (congrArg vertexMap h₁) v
+    | inr v =&gt; exact congrFun (congrArg vertexMap h₂) v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Simplicial/CategoricalCoproduct.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CategoricalCoproduct.lean#L17">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Simplicial.CategoricalProduct/">TopComb.Simplicial.CategoricalProduct</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter4.Section2Universal/">CombinatorialAlgebraicTopology.Chapter4.Section2Universal</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

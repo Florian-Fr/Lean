@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.StableLocalization.DirectLimits · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.StableLocalization.DirectLimits of TopComb. The localization of a stable equivariant theory as a direct limit. Let S be a class of complex representations of the finite group G which contains 0 and is closed …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableLocalization.DirectLimits/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.StableLocalization.DirectLimits">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.StableLocalization.DirectLimits of TopComb. The localization of a stable equivariant theory as a direct limit. Let S be a class of complex representations of the finite group G which contains 0 and is closed …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableLocalization.DirectLimits/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.StableLocalization.DirectLimits">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.StableLocalization.DirectLimits of TopComb. The localization of a stable equivariant theory as a direct limit. Let S be a class of complex representations of the finite group G which contains 0 and is closed …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DirectLimits</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The localization of a stable equivariant theory as a direct limit</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>S</code> be a class of complex representations of the finite group <code>G</code> which contains <code>0</code> and is closed under direct sums and isomorphisms. A cofinal sequence in <code>S</code> (<code>TopComb.CofinalSequence</code>) consists of representations <code>V₀, V₁, …</code> of the class <code>S</code> with <code>V_{i+1} ≅ V_i ⊕ W_i</code>, such that each representation of <code>S</code> is isomorphic to a direct summand of some <code>V_i</code>. The localizations at the Euler classes are direct limits (T. tom Dieck, *Transformation Groups*, de Gruyter, 1987, p. 195):</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.StableLocalization.DirectLimits</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9235895602fe5882">
+<h3><a href="#d-9235895602fe5882">TopComb.CofinalSequence</a></h3>
+<p>A cofinal sequence in the class <code>S</code> of representations (T. tom Dieck, *Transformation Groups*, p. 195): representations <code>V_i</code> of the class <code>S</code>, representations <code>W_i</code> and isomorphisms <code>V_i ⊕ W_i ≅ V_{i+1}</code>, such that each representation of the class <code>S</code> is isomorphic to a direct summand of some <code>V_i</code>.</p><pre class="source" tabindex="0"><code>structure CofinalSequence (S : AddSubmonoid (ComplexRepClass G)) where
+   
+  V : ℕ → ComplexRep G
+   
+  W : ℕ → ComplexRep G
+   
+  iso : ∀ i, (V i).prod (W i) ≃ₗ[ℂ] V (i + 1)
+  iso_smul : ∀ i (g : G) p, iso i (g • p) = g • iso i p
+  mem : ∀ i, ComplexRepClass.mk (V i) ∈ S
+  cofinal : ∀ U : ComplexRep G, ComplexRepClass.mk U ∈ S →
+    ∃ i, ∃ R : ComplexRep G, (V i).IsIsomorphic (U.prod R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c3e1417cffba394">
+<h3><a href="#d-9c3e1417cffba394">TopComb.CofinalSequence.mk_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_succ (i : ℕ) : ComplexRepClass.mk (c.V (i + 1)) =
+    ComplexRepClass.mk (c.V i) + ComplexRepClass.mk (c.W i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bdb316646ed444da">
+<h3><a href="#d-bdb316646ed444da">TopComb.CofinalSequence.exists_eq_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_eq_add (s : ComplexRepClass G) (hs : s ∈ S) :
+    ∃ i r, ComplexRepClass.mk (c.V i) = s + r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1bf3ddbee3c7655a">
+<h3><a href="#d-1bf3ddbee3c7655a">TopComb.CofinalSequence.sphereIncl</a></h3>
+<p>The map <code>S^{V_i} ∧ X → S^{V_{i+1}} ∧ X</code> induced by the inclusion <code>V_i ⊂ V_{i+1}</code>, as the composite of the zero section of <code>W_i</code> and the homeomorphisms <code>S^{V_i} ∧ S^{W_i} ∧ X ≅ S^{V_i ⊕ W_i} ∧ X ≅ S^{V_{i+1}} ∧ X</code>; see <code>TopComb.CofinalSequence.sphereIncl_apply</code>.</p><pre class="source" tabindex="0"><code>def sphereIncl (i : ℕ) : hC.obj (c.V i) X ⟶ hC.obj (c.V (i + 1)) X :=
+  suspHom hC (c.V i) (zeroHom hC (c.W i) X) ≫ prodHom hC (c.V i) (c.W i) X ≫
+    congrHom hC (c.iso i) (c.iso_smul i) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13ee04bd8ee923c8">
+<h3><a href="#d-13ee04bd8ee923c8">TopComb.CofinalSequence.sphereIncl_apply</a></h3>
+<p>The map <code>S^{V_i} ∧ X → S^{V_{i+1}} ∧ X</code> is given by <code>v ∧ x ↦ (v, 0) ∧ x</code>.</p><pre class="source" tabindex="0"><code>theorem sphereIncl_apply (i : ℕ) (v : c.V i) (x : X.obj) :
+    (map (c.sphereIncl hC X i).hom).1 (Smash.mk (v : OnePoint (c.V i)) x) =
+      Smash.mk ((c.iso i ((v, 0) : c.V i × c.W i) : c.V (i + 1)) : OnePoint (c.V (i + 1))) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableLocalization.lean#L198">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-994a4c9c485b31d1">
+<h3><a href="#d-994a4c9c485b31d1">TopComb.CofinalSequence.spheres</a></h3>
+<p>The sequence of the spaces <code>S^{V_i} ∧ X</code> and the maps induced by the inclusions.</p><pre class="source" tabindex="0"><code>def spheres : ℕ ⥤ C.FullSubcategory := Functor.ofSequence (c.sphereIncl hC X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6fb7876b96e9ca1">
+<h3><a href="#d-c6fb7876b96e9ca1">TopComb.StableCohomologyTheory.eulerTransition</a></h3>
+<p>The maps <code>h^{a+V_i}(X) → h^{a+V_j}(X)</code>, <code>i ≤ j</code>, given by multiplication with the Euler classes of <code>W_i, …, W_{j-1}</code>.</p><pre class="source" tabindex="0"><code>def eulerTransition (i j : ℕ) (h : i ≤ j) :
+    (T.h (a + T.ρ (c.V i).repClass)).obj (.op X) →+ (T.h (a + T.ρ (c.V j).repClass)).obj (.op X) :=
+  (T.eulerAction hC X).transition (v := fun i ↦ .mk (c.V i)) (w := fun i ↦ .mk (c.W i)) a c.mk_succ
+    i j h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d25a69255b176580">
+<h3><a href="#d-d25a69255b176580">TopComb.StableCohomologyTheory.of_eulerTransition</a></h3>
+<pre class="source" tabindex="0"><code>theorem of_eulerTransition (i j : ℕ) (h : i ≤ j)
+    (x : (T.h (a + T.ρ (c.V i).repClass)).obj (.op X)) :
+    DirectSum.of (fun a ↦ (T.h a).obj (.op X)) _ (T.eulerTransition hC c X a i j h x) =
+      (T.eulerAction hC X).op (GradedMonoidAction.step (fun i ↦ .mk (c.W i)) i j)
+        (DirectSum.of (fun a ↦ (T.h a).obj (.op X)) _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50252375ce4b4b5d">
+<h3><a href="#d-50252375ce4b4b5d">TopComb.StableCohomologyTheory.of_eulerTransition_succ</a></h3>
+<p>The map <code>h^{a+V_i}(X) → h^{a+V_{i+1}}(X)</code> is the multiplication with the Euler class of <code>W_i</code>.</p><pre class="source" tabindex="0"><code>theorem of_eulerTransition_succ (i : ℕ) (x : (T.h (a + T.ρ (c.V i).repClass)).obj (.op X)) :
+    DirectSum.of (fun a ↦ (T.h a).obj (.op X)) _
+        (T.eulerTransition hC c X a i (i + 1) i.le_succ x) =
+      DirectSum.of (fun a ↦ (T.h a).obj (.op X)) _ (T.eulerMap hC (c.W i) _ X x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b3a842196915f87">
+<h3><a href="#d-9b3a842196915f87">TopComb.StableCohomologyTheory.directLimitEquiv</a></h3>
+<p>The localization of a stable cohomology theory as a direct limit (T. tom Dieck, *Transformation Groups*, p. 195): <code>(S⁻¹h^*(X))_a</code> is the direct limit of the groups <code>h^{a+V_i}(X)</code> and the multiplications with the Euler classes of the <code>W_i</code>. The class of <code>x ∈ h^{a+V_i}(X)</code> is the fraction <code>x / e(V_i)</code>.</p><pre class="source" tabindex="0"><code>def directLimitEquiv :
+    AddCommGroup.DirectLimit (fun i ↦ (T.h (a + T.ρ (c.V i).repClass)).obj (.op X))
+      (T.eulerTransition hC c X a) ≃+ T.localizedPiece hC S X a :=
+  (T.eulerAction hC X).directLimitEquiv (v := fun i ↦ .mk (c.V i)) (w := fun i ↦ .mk (c.W i)) a
+    c.mk_succ c.mem c.exists_eq_add</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableLocalization.lean#L206">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4dc25f70c30cb33">
+<h3><a href="#d-f4dc25f70c30cb33">TopComb.StableCohomologyTheory.directLimitEquiv_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem directLimitEquiv_of (i : ℕ) (x : (T.h (a + T.ρ (c.V i).repClass)).obj (.op X)) :
+    (T.directLimitEquiv hC c X a (AddCommGroup.DirectLimit.of _ _ i x) : T.Localized hC S X) =
+      (T.eulerAction hC X).frac (.of (fun a ↦ (T.h a).obj (.op X)) _ x) ⟨.mk (c.V i), c.mem i⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb0e1499e6d3f956">
+<h3><a href="#d-eb0e1499e6d3f956">TopComb.StableHomologyTheory.eulerTransition</a></h3>
+<p>The maps <code>h_{a-V_i}(X) → h_{a-V_j}(X)</code>, <code>i ≤ j</code>, given by multiplication with the Euler classes of <code>W_i, …, W_{j-1}</code>.</p><pre class="source" tabindex="0"><code>def eulerTransition (i j : ℕ) (h : i ≤ j) :
+    (T.h (a + -T.ρ (c.V i).repClass)).obj X →+ (T.h (a + -T.ρ (c.V j).repClass)).obj X :=
+  (T.eulerAction hC X).transition (v := fun i ↦ .mk (c.V i)) (w := fun i ↦ .mk (c.W i)) a c.mk_succ
+    i j h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1aa2cd835cc2d311">
+<h3><a href="#d-1aa2cd835cc2d311">TopComb.StableHomologyTheory.of_eulerTransition</a></h3>
+<pre class="source" tabindex="0"><code>theorem of_eulerTransition (i j : ℕ) (h : i ≤ j) (x : (T.h (a + -T.ρ (c.V i).repClass)).obj X) :
+    DirectSum.of (fun a ↦ (T.h a).obj X) _ (T.eulerTransition hC c X a i j h x) =
+      (T.eulerAction hC X).op (GradedMonoidAction.step (fun i ↦ .mk (c.W i)) i j)
+        (DirectSum.of (fun a ↦ (T.h a).obj X) _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39c7e95a628f5e5b">
+<h3><a href="#d-39c7e95a628f5e5b">TopComb.StableHomologyTheory.of_eulerTransition_succ</a></h3>
+<p>The map <code>h_{a-V_i}(X) → h_{a-V_{i+1}}(X)</code> is the multiplication with the Euler class of <code>W_i</code>.</p><pre class="source" tabindex="0"><code>theorem of_eulerTransition_succ (i : ℕ) (x : (T.h (a + -T.ρ (c.V i).repClass)).obj X) :
+    DirectSum.of (fun a ↦ (T.h a).obj X) _ (T.eulerTransition hC c X a i (i + 1) i.le_succ x) =
+      DirectSum.of (fun a ↦ (T.h a).obj X) _ (T.eulerMap hC (c.W i) _ X x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32b5767e3d4cc164">
+<h3><a href="#d-32b5767e3d4cc164">TopComb.StableHomologyTheory.directLimitEquiv</a></h3>
+<p>The localization of a stable homology theory as a direct limit (T. tom Dieck, *Transformation Groups*, p. 195): <code>(S⁻¹h_*(X))_a</code> is the direct limit of the groups <code>h_{a-V_i}(X)</code> and the multiplications with the Euler classes of the <code>W_i</code>. The class of <code>x ∈ h_{a-V_i}(X)</code> is the fraction <code>x / e(V_i)</code>.</p><pre class="source" tabindex="0"><code>def directLimitEquiv :
+    AddCommGroup.DirectLimit (fun i ↦ (T.h (a + -T.ρ (c.V i).repClass)).obj X)
+      (T.eulerTransition hC c X a) ≃+ T.localizedPiece hC S X a :=
+  (T.eulerAction hC X).directLimitEquiv (v := fun i ↦ .mk (c.V i)) (w := fun i ↦ .mk (c.W i)) a
+    c.mk_succ c.mem c.exists_eq_add</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableLocalization.lean#L214">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c94052c8cf539c1">
+<h3><a href="#d-5c94052c8cf539c1">TopComb.StableHomologyTheory.directLimitEquiv_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem directLimitEquiv_of (i : ℕ) (x : (T.h (a + -T.ρ (c.V i).repClass)).obj X) :
+    (T.directLimitEquiv hC c X a (AddCommGroup.DirectLimit.of _ _ i x) : T.Localized hC S X) =
+      (T.eulerAction hC X).frac (.of (fun a ↦ (T.h a).obj X) _ x) ⟨.mk (c.V i), c.mem i⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0869bacb5b8de87a">
+<h3><a href="#d-0869bacb5b8de87a">TopComb.StableHomologyTheory.push_sphereIncl_susp</a></h3>
+<p>The map induced by <code>S^{V_i} ∧ X → S^{V_{i+1}} ∧ X</code> corresponds under the suspension isomorphisms to the multiplication with the Euler class of <code>W_i</code>.</p><pre class="source" tabindex="0"><code>theorem push_sphereIncl_susp (i : ℕ) (x) :
+    T.push (c.sphereIncl hC X i) (T.susp hC (c.V i) X x) =
+      T.susp hC (c.V (i + 1)) X (T.euler hC (c.W i) X x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9dcd9fb00b5a71e3">
+<h3><a href="#d-9dcd9fb00b5a71e3">TopComb.StableHomologyTheory.push_spheres_susp</a></h3>
+<pre class="source" tabindex="0"><code>theorem push_spheres_susp {i j : ℕ} (h : i ≤ j) (x) :
+    T.push ((c.spheres hC X).map (homOfLE h)) (T.susp hC (c.V i) X x) =
+      T.susp hC (c.V j) X ((T.eulerAction hC X).op
+        (GradedMonoidAction.step (fun i ↦ .mk (c.W i)) i j) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c2e4e0654901acf">
+<h3><a href="#d-0c2e4e0654901acf">TopComb.StableHomologyTheory.sphereTransition</a></h3>
+<p>The maps <code>h_a(S^{V_i} ∧ X) → h_a(S^{V_j} ∧ X)</code>, <code>i ≤ j</code>, induced by the inclusions.</p><pre class="source" tabindex="0"><code>def sphereTransition (i j : ℕ) (h : i ≤ j) :
+    (T.h a).obj (hC.obj (c.V i) X) →+ (T.h a).obj (hC.obj (c.V j) X) :=
+  ((T.h a).map ((c.spheres hC X).map (homOfLE h))).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6d21deeca9f1e9f">
+<h3><a href="#d-d6d21deeca9f1e9f">TopComb.StableHomologyTheory.suspEquiv</a></h3>
+<p>The suspension isomorphism <code>h_{a-V}(X) ≅ h_a(S^V ∧ X)</code>.</p><pre class="source" tabindex="0"><code>def suspEquiv (V : ComplexRep G) :
+    (T.h (a + -T.ρ V.repClass)).obj X ≃+ (T.h a).obj (hC.obj V X) :=
+  have := T.isIso_σRep V (a + -T.ρ V.repClass) X (hC.obj V X).property
+  AddEquiv.ofBijective (T.σRep V (a + -T.ρ V.repClass) X (hC.obj V X).property ≫
+      (eqToHom (congrArg T.h (neg_add_cancel_right a _))).app _).hom
+    (ConcreteCategory.bijective_of_isIso (T.σRep V (a + -T.ρ V.repClass) X (hC.obj V X).property ≫
+      (eqToHom (congrArg T.h (neg_add_cancel_right a _))).app _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-840c46acd1a3b4cb">
+<h3><a href="#d-840c46acd1a3b4cb">TopComb.StableHomologyTheory.of_suspEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem of_suspEquiv (V : ComplexRep G) (x : (T.h (a + -T.ρ V.repClass)).obj X) :
+    DirectSum.of (fun a ↦ (T.h a).obj (hC.obj V X)) a (T.suspEquiv hC X a V x) =
+      T.susp hC V X (.of (fun a ↦ (T.h a).obj X) _ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-767e6742d2a627a2">
+<h3><a href="#d-767e6742d2a627a2">TopComb.StableHomologyTheory.of_sphereTransition</a></h3>
+<pre class="source" tabindex="0"><code>theorem of_sphereTransition (i j : ℕ) (h : i ≤ j) (y : (T.h a).obj (hC.obj (c.V i) X)) :
+    DirectSum.of (fun a ↦ (T.h a).obj (hC.obj (c.V j) X)) a (T.sphereTransition hC c X a i j h y) =
+      T.push ((c.spheres hC X).map (homOfLE h))
+        (DirectSum.of (fun a ↦ (T.h a).obj (hC.obj (c.V i) X)) a y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9cec98777e81c4f">
+<h3><a href="#d-c9cec98777e81c4f">TopComb.StableHomologyTheory.suspEquiv_eulerTransition</a></h3>
+<p>The suspension isomorphisms are compatible with the maps of the two direct systems.</p><pre class="source" tabindex="0"><code>theorem suspEquiv_eulerTransition (i j : ℕ) (h : i ≤ j)
+    (x : (T.h (a + -T.ρ (c.V i).repClass)).obj X) :
+    T.suspEquiv hC X a (c.V j) (T.eulerTransition hC c X a i j h x) =
+      T.sphereTransition hC c X a i j h (T.suspEquiv hC X a (c.V i) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ab165fcaab2a866">
+<h3><a href="#d-2ab165fcaab2a866">TopComb.StableHomologyTheory.suspLimitEquiv</a></h3>
+<p>The suspension isomorphisms identify the direct limits of the groups <code>h_{a-V_i}(X)</code> and <code>h_a(S^{V_i} ∧ X)</code>.</p><pre class="source" tabindex="0"><code>def suspLimitEquiv :
+    AddCommGroup.DirectLimit (fun i ↦ (T.h (a + -T.ρ (c.V i).repClass)).obj X)
+      (T.eulerTransition hC c X a) ≃+
+    AddCommGroup.DirectLimit (fun i ↦ (T.h a).obj (hC.obj (c.V i) X))
+      (T.sphereTransition hC c X a) :=
+  AddCommGroup.DirectLimit.congr (G := fun i ↦ (T.h (a + -T.ρ (c.V i).repClass)).obj X)
+    (G&#39; := fun i ↦ (T.h a).obj (hC.obj (c.V i) X)) (fun i ↦ T.suspEquiv hC X a (c.V i))
+    fun i j h ↦ AddMonoidHom.ext fun x ↦ T.suspEquiv_eulerTransition hC c X a i j h x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71d5943fbf7b8de6">
+<h3><a href="#d-71d5943fbf7b8de6">TopComb.StableHomologyTheory.suspLimitEquiv_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem suspLimitEquiv_of (i : ℕ) (x : (T.h (a + -T.ρ (c.V i).repClass)).obj X) :
+    T.suspLimitEquiv hC c X a (AddCommGroup.DirectLimit.of _ _ i x) =
+      AddCommGroup.DirectLimit.of _ _ i (T.suspEquiv hC X a (c.V i) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47ee5976eab26696">
+<h3><a href="#d-47ee5976eab26696">TopComb.StableHomologyTheory.sphereLimitEquiv</a></h3>
+<p>The localization of a stable homology theory as a direct limit over spheres (T. tom Dieck, *Transformation Groups*, p. 195): <code>(S⁻¹h_*(X))_a</code> is the direct limit of the groups <code>h_a(S^{V_i} ∧ X) = h_a((DV_i, SV_i) × X)</code> and the maps induced by the inclusions <code>V_i ⊂ V_{i+1}</code>.</p><pre class="source" tabindex="0"><code>def sphereLimitEquiv :
+    AddCommGroup.DirectLimit (fun i ↦ (T.h a).obj (hC.obj (c.V i) X))
+      (T.sphereTransition hC c X a) ≃+ T.localizedPiece hC S X a :=
+  (T.suspLimitEquiv hC c X a).symm.trans (T.directLimitEquiv hC c X a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableLocalization.lean#L222">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-97d1af53a1e7caef">
+<h3><a href="#d-97d1af53a1e7caef">TopComb.StableHomologyTheory.sphereLimitEquiv_of</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereLimitEquiv_of (i : ℕ) (x : (T.h (a + -T.ρ (c.V i).repClass)).obj X) :
+    (T.sphereLimitEquiv hC c X a (AddCommGroup.DirectLimit.of _ _ i
+      (T.suspEquiv hC X a (c.V i) x)) : T.Localized hC S X) =
+        (T.eulerAction hC X).frac (.of (fun a ↦ (T.h a).obj X) _ x) ⟨.mk (c.V i), c.mem i⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97211eaf22394cd6">
+<h3><a href="#d-97211eaf22394cd6">TopComb.StableHomologyTheory.sphereLimitEquiv_of_zeroHom</a></h3>
+<p>The canonical map in terms of spheres (T. tom Dieck, *Transformation Groups*, p. 195): the canonical map <code>h_a(X) → (S⁻¹h_*(X))_a</code> corresponds to the map <code>h_a(X) → h_a(S^{V_i} ∧ X)</code> induced by the zero section, for each <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem sphereLimitEquiv_of_zeroHom (i : ℕ) (x : (T.h a).obj X) :
+    (T.sphereLimitEquiv hC c X a (AddCommGroup.DirectLimit.of _ _ i
+      ((T.h a).map (zeroHom hC (c.V i) X) x)) : T.Localized hC S X) =
+        T.toLocalized hC S X a x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableLocalization/DirectLimits.lean#L297">Source · L297 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableLocalization.lean#L230">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableLocalization.LocalizationTheorem/">TopComb.EquivariantHomotopy.StableLocalization.LocalizationTheorem</a><span class="ref muted">Mathlib.CategoryTheory.Functor.OfSequence</span></details>
+<details><summary>Directly imported by (8)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationFamilies.CofinalExistence/">TopComb.EquivariantHomotopy.LocalizationFamilies.CofinalExistence</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationFamilies.InfiniteRepresentation/">TopComb.EquivariantHomotopy.LocalizationFamilies.InfiniteRepresentation</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationFamilies.RelSmash/">TopComb.EquivariantHomotopy.LocalizationFamilies.RelSmash</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationFamilies.SphereLimit/">TopComb.EquivariantHomotopy.LocalizationFamilies.SphereLimit</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationLie.CofinalInclusions/">TopComb.EquivariantHomotopy.LocalizationLie.CofinalInclusions</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationLie.DirectLimits/">TopComb.EquivariantHomotopy.LocalizationLie.DirectLimits</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableCohomotopy.CohomologyTriangle/">TopComb.EquivariantHomotopy.StableCohomotopy.CohomologyTriangle</a><a class="ref" href="../../modules/TomDieck.ChapterIII.Section3Stable/">TomDieck.ChapterIII.Section3Stable</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

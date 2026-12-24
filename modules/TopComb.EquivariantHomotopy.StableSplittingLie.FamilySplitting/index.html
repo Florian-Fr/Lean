@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting of TopComb. The splitting maps for spaces with a map to a classifying space. Let H be a closed subgroup of the compact Lie group G, N = NH, W = N/H, let EW be a W-space, X a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting of TopComb. The splitting maps for spaces with a map to a classifying space. Let H be a closed subgroup of the compact Lie group G, N = NH, W = N/H, let EW be a W-space, X a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting of TopComb. The splitting maps for spaces with a map to a classifying space. Let H be a closed subgroup of the compact Lie group G, N = NH, W = N/H, let EW be a W-space, X a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FamilySplitting</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The splitting maps for spaces with a map to a classifying space</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>H</code> be a closed subgroup of the compact Lie group <code>G</code>, <code>N = NH</code>, <code>W = N/H</code>, let <code>EW</code> be a <code>W</code>-space, <code>X</code> a pointed Hausdorff <code>G</code>-space and <code>E</code> a <code>G</code>-space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.StableSplittingLie.FamilySplitting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3d959de8dda71e1c">
+<h3><a href="#d-3d959de8dda71e1c">TopComb.NormalizerTangent</a></h3>
+<p>The tangent representation of <code>G/N</code> at <code>eN</code>, <code>N</code> the normalizer of <code>H</code>, with an invariant norm: a normed <code>N</code>-module <code>L</code> and an equivariant isomorphism of <code>L</code> with the tangent space.</p><pre class="source" tabindex="0"><code>structure NormalizerTangent (H : Subgroup G) where
+  isClosed : IsClosed (Subgroup.normalizer (H : Set G) : Set G)
+   
+  L : Type
+  [normed : NormedAddCommGroup L]
+  [real : NormedSpace ℝ L]
+  [finite : FiniteDimensional ℝ L]
+  [action : DistribMulAction (Subgroup.normalizer (H : Set G)) L]
+  [commutes : SMulCommClass (Subgroup.normalizer (H : Set G)) ℝ L]
+   
+  equiv : L ≃ₗ[ℝ] Subgroup.QuotientModelSpace I (Subgroup.normalizer (H : Set G))
+  norm_smul : ∀ (n : Subgroup.normalizer (H : Set G)) (l : L), ‖n • l‖ = ‖l‖
+  equiv_smul : letI := cosetIsotropyAction I isClosed
+    ∀ (n : Subgroup.normalizer (H : Set G)) l, equiv (n • l) = n • equiv l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L489">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e380e1e41bbe2a83">
+<h3><a href="#d-e380e1e41bbe2a83">TopComb.NormalizerTangent.nonempty</a></h3>
+<p>The tangent representation with an invariant norm exists for each closed subgroup.</p><pre class="source" tabindex="0"><code>theorem NormalizerTangent.nonempty [CompactSpace G] {H : Subgroup G} (hH : IsClosed (H : Set G)) :
+    Nonempty (NormalizerTangent I H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L497">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d0c33ef6031a8f51">
+<h3><a href="#d-d0c33ef6031a8f51">TopComb.SphereHalfSmash.continuousSMul_of_compactGroup</a></h3>
+<p>The action of a compact group on <code>Sᵇ ∧ (E⁺ ∧ X)</code> is continuous.</p><pre class="source" tabindex="0"><code>theorem SphereHalfSmash.continuousSMul_of_compactGroup {G : Type*} [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] [CompactSpace G] (E : Type*) [TopologicalSpace E] [MulAction G E]
+    [ContinuousSMul G E] {X : Type*} [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+    {x₀ : X} (hx₀ : ∀ g : G, g • x₀ = x₀) (b : ℕ) : ContinuousSMul G (SphereHalfSmash E hx₀ b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L505">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb34430956f27486">
+<h3><a href="#d-fb34430956f27486">TopComb.HalfSmashClasses</a></h3>
+<p>The group <code>ω₀ᴳ(T; Sᵇ ∧ (E⁺ ∧ X))</code> over the continuous representations of <code>G</code>.</p><pre class="source" tabindex="0"><code>abbrev HalfSmashClasses (E : Type*) [TopologicalSpace E] [MulAction G E] : Type _ :=
+  StableClassesOver (AdmissibleReps.continuous G) ht₀
+    (SphereHalfSmash.fix (E := E) (hx₀ := hx₀) (b := b))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L513">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ad3557ab1576b940">
+<h3><a href="#d-ad3557ab1576b940">TopComb.HalfSmashClasses.map</a></h3>
+<p>The homomorphism <code>ω₀ᴳ(T; Sᵇ ∧ (E⁺ ∧ X)) → ω₀ᴳ(T; Sᵇ ∧ (E'⁺ ∧ X))</code> of a <code>G</code>-map <code>E → E'</code>.</p><pre class="source" tabindex="0"><code>def map (φ : EquivariantMap G E E&#39;) :
+    HalfSmashClasses ht₀ hx₀ b E →+ HalfSmashClasses ht₀ hx₀ b E&#39; :=
+  StableClassesOver.mapHom (.id G t₀) (SphereHalfSmash.map hx₀ b φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L521">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79c733eca2e1dede">
+<h3><a href="#d-79c733eca2e1dede">TopComb.HalfSmashClasses.map_id</a></h3>
+<p>The identity of <code>E</code> induces the identity.</p><pre class="source" tabindex="0"><code>theorem map_id (z : HalfSmashClasses ht₀ hx₀ b E) : map ht₀ hx₀ b (.id G E) z = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L529">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e33d14a6f2966366">
+<h3><a href="#d-e33d14a6f2966366">TopComb.HalfSmashClasses.map_map</a></h3>
+<p>The induced maps are compatible with composition.</p><pre class="source" tabindex="0"><code>theorem map_map (ψ : EquivariantMap G E&#39; E&#39;&#39;) (φ : EquivariantMap G E E&#39;)
+    (z : HalfSmashClasses ht₀ hx₀ b E) :
+    map ht₀ hx₀ b ψ (map ht₀ hx₀ b φ z) = map ht₀ hx₀ b (ψ.comp φ) z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L537">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c9ad262bd8265ce">
+<h3><a href="#d-5c9ad262bd8265ce">TopComb.HalfSmashClasses.map_congr</a></h3>
+<p>Equivariantly homotopic maps induce the same homomorphism.</p><pre class="source" tabindex="0"><code>theorem map_congr {φ ψ : EquivariantMap G E E&#39;} (h : EquivariantHomotopic φ ψ) :
+    map ht₀ hx₀ b φ = map ht₀ hx₀ b ψ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L545">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9891d5e24c76b091">
+<h3><a href="#d-9891d5e24c76b091">TopComb.HalfSmashClasses.bijective_map</a></h3>
+<p>A <code>G</code>-homotopy equivalence <code>E → E'</code> induces an isomorphism.</p><pre class="source" tabindex="0"><code>theorem bijective_map {φ : EquivariantMap G E E&#39;} {ψ : EquivariantMap G E&#39; E}
+    (h : EquivariantHomotopic (ψ.comp φ) (.id G E))
+    (h&#39; : EquivariantHomotopic (φ.comp ψ) (.id G E&#39;)) : Function.Bijective (map ht₀ hx₀ b φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L553">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02fb464d0a849151">
+<h3><a href="#d-02fb464d0a849151">TopComb.HalfSmashClasses.eq_zero_of_isEmpty</a></h3>
+<p>For the empty space <code>E</code> the group is zero.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_isEmpty [IsEmpty E] (z : HalfSmashClasses ht₀ hx₀ b E) : z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L561">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-16d401aa085463f9">
+<h3><a href="#d-16d401aa085463f9">TopComb.NormalizerTangent.compactSpace</a></h3>
+<p>The normalizer of a closed subgroup of a compact group is compact.</p><pre class="source" tabindex="0"><code>theorem NormalizerTangent.compactSpace (A : NormalizerTangent I H) :
+    CompactSpace (Subgroup.normalizer (H : Set G))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L569">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-11c6deace337fdde">
+<h3><a href="#d-11c6deace337fdde">TopComb.NormalizerTangent.compactSpace_quotient</a></h3>
+<p>The quotient <code>NH/H</code> of a compact group is compact.</p><pre class="source" tabindex="0"><code>theorem NormalizerTangent.compactSpace_quotient (A : NormalizerTangent I H) :
+    CompactSpace (NormalizerQuotient H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L577">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3e44ee4ce2c593da">
+<h3><a href="#d-3e44ee4ce2c593da">TopComb.NormalizerTangent.continuousSMul_source</a></h3>
+<p>The action of <code>W = NH/H</code> on <code>Sᵇ ∧ ((EW × E^H)⁺ ∧ X^H)</code> is continuous.</p><pre class="source" tabindex="0"><code>theorem NormalizerTangent.continuousSMul_source (A : NormalizerTangent I H) (E : Type*)
+    [TopologicalSpace E] [MulAction G E] [ContinuousSMul G E] :
+    ContinuousSMul (NormalizerQuotient H) (SphereHalfSmash (EW × MulAction.fixedPoints H E)
+      (fixedBase_fix H hx₀) b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L585">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dfcad4c9ef6cf349">
+<h3><a href="#d-dfcad4c9ef6cf349">TopComb.familySplittingLie</a></h3>
+<p>The splitting map <code>ω₀ᵂ(T'; Sᵇ ∧ ((EW × E^H)⁺ ∧ X^H)) → ω₀ᴳ(T; Sᵇ ∧ (E⁺ ∧ X))</code> for a <code>G</code>-space <code>E</code>, where <code>G</code> is a compact Lie group (compare T. tom Dieck, *Transformation Groups*, p. 153).</p><pre class="source" tabindex="0"><code>def familySplittingLie (s : SourceModel H t₀&#39; t₀) (E : Type*) [TopologicalSpace E] [MulAction G E]
+    [ContinuousSMul G E] :
+    HalfSmashClasses ht₀&#39; (fixedBase_fix H hx₀) b (EW × MulAction.fixedPoints H E) →+
+      HalfSmashClasses ht₀ hx₀ b E :=
+  have := SphereHalfSmash.continuousSMul_of_compactGroup E hx₀ b
+  have := A.compactSpace
+  have := A.continuousSMul_source hx₀ b EW E
+  StableClassesOver.splittingLie (hN := A.isClosed) A.norm_smul A.equiv_smul s.proj
+    (familyWeylMap H hx₀ b EW E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L593">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-df9d13308ea7dcd7">
+<h3><a href="#d-df9d13308ea7dcd7">TopComb.map_familySplittingLie</a></h3>
+<p>Naturality of the splitting maps in the <code>G</code>-space <code>E</code>.</p><pre class="source" tabindex="0"><code>theorem map_familySplittingLie (s : SourceModel H t₀&#39; t₀) {E E&#39; : Type*} [TopologicalSpace E]
+    [MulAction G E] [ContinuousSMul G E] [TopologicalSpace E&#39;] [MulAction G E&#39;]
+    [ContinuousSMul G E&#39;] (φ : EquivariantMap G E E&#39;)
+    (z : HalfSmashClasses ht₀&#39; (fixedBase_fix H hx₀) b (EW × MulAction.fixedPoints H E)) :
+    HalfSmashClasses.map ht₀ hx₀ b φ (familySplittingLie A hx₀ b EW s E z) =
+      familySplittingLie A hx₀ b EW s E&#39; (HalfSmashClasses.map ht₀&#39; (fixedBase_fix H hx₀) b
+        (weylProdMap H EW φ) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableSplittingLie/FamilySplitting.lean#L204">Source · L204 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableSplittingLie.lean#L601">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableSplitting.AdjacentSplitting/">TopComb.EquivariantHomotopy.StableSplitting.AdjacentSplitting</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableSplittingLie.FixedPointInjective/">TopComb.EquivariantHomotopy.StableSplittingLie.FixedPointInjective</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableSplittingLie.SplittingMap/">TopComb.EquivariantHomotopy.StableSplittingLie.SplittingMap</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.WirthmullerLie.StemInductionLie/">TopComb.EquivariantHomotopy.WirthmullerLie.StemInductionLie</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableSplittingLie.AdjacentSplitting/">TopComb.EquivariantHomotopy.StableSplittingLie.AdjacentSplitting</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableSplittingLie.ClosedExhaustion/">TopComb.EquivariantHomotopy.StableSplittingLie.ClosedExhaustion</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

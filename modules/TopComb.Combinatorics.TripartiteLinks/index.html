@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.TripartiteLinks · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.TripartiteLinks of TopComb. Link graphs of a tripartite hypergraph. For a set I in the first class, take the union of the bipartite links of its vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.TripartiteLinks/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.TripartiteLinks">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.TripartiteLinks of TopComb. Link graphs of a tripartite hypergraph. For a set I in the first class, take the union of the bipartite links of its vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.TripartiteLinks/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.TripartiteLinks">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.TripartiteLinks of TopComb. Link graphs of a tripartite hypergraph. For a set I in the first class, take the union of the bipartite links of its vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TripartiteLinks</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Link graphs of a tripartite hypergraph</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For a set <code>I</code> in the first class, take the union of the bipartite links of its vertices. A minimum cover of this graph, together with the first class outside <code>I</code>, covers the hypergraph. By König's theorem this bounds the matching number of the union from below.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.TripartiteLinks</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ccd269be4e591f97">
+<h3><a href="#d-ccd269be4e591f97">TopComb.Tripartite.Parts</a></h3>
+<p>The three vertex classes and the unique vertex of each color on each edge.</p><pre class="source" tabindex="0"><code>structure Parts (H : Hypergraph V) where
+   
+  part : Fin 3 → Set V
+   
+  disj : Pairwise (Function.onFun Disjoint part)
+   
+  cover : (⋃ j, part j) = H.vertexSet
+   
+  one : ∀ e ∈ H.edgeSet, ∀ j : Fin 3, ∃! x ∈ e, x ∈ part j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef7ad32d671f8fd4">
+<h3><a href="#d-ef7ad32d671f8fd4">TopComb.Tripartite.Parts.link</a></h3>
+<p>The family of pairs opposite a vertex of the first class.</p><pre class="source" tabindex="0"><code>def link (i : P.part 0) : Finset (Finset V) := by
+  classical
+  exact univ.filter fun B : Finset V =&gt;
+    (B : Set V) ⊆ P.part 1 ∪ P.part 2 ∧ insert i.val (B : Set V) ∈ H.edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ae70bb87359e745">
+<h3><a href="#d-1ae70bb87359e745">TopComb.Tripartite.Parts.mem_link</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_link {i : P.part 0} {B : Finset V} :
+    B ∈ P.link i ↔ (B : Set V) ⊆ P.part 1 ∪ P.part 2 ∧
+      insert i.val (B : Set V) ∈ H.edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbeea9a65b5c016c">
+<h3><a href="#d-fbeea9a65b5c016c">TopComb.Tripartite.Parts.outside</a></h3>
+<pre class="source" tabindex="0"><code>theorem outside {x : V} (hx : x ∈ P.part 0) (hy : x ∈ P.part 1 ∪ P.part 2) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fa92fd61acc87de">
+<h3><a href="#d-3fa92fd61acc87de">TopComb.Tripartite.Parts.edge_decomposition</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge_decomposition {e : Set V} (he : e ∈ H.edgeSet) :
+    ∃ i : P.part 0, ∃ B ∈ P.link i, insert i.val (B : Set V) = e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-179ac308924b5656">
+<h3><a href="#d-179ac308924b5656">TopComb.Tripartite.Parts.graph</a></h3>
+<p>The union of the links, with repeated pairs identified.</p><pre class="source" tabindex="0"><code>def graph (I : Finset (P.part 0)) : Hypergraph V where
+  vertexSet := P.part 1 ∪ P.part 2
+  edgeSet := (fun B : Finset V =&gt; (B : Set V)) &#39;&#39; (I.biUnion P.link : Set (Finset V))
+  subset_vertexSet_of_mem_edgeSet&#39; := by
+    rintro _ ⟨B, hB, rfl⟩
+    obtain ⟨i, -, hi⟩ := mem_biUnion.mp hB
+    exact (P.mem_link.mp hi).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31d0d99814403445">
+<h3><a href="#d-31d0d99814403445">TopComb.Tripartite.Parts.bipartite</a></h3>
+<pre class="source" tabindex="0"><code>theorem bipartite (I : Finset (P.part 0)) : (P.graph I).IsPartite 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-049981582926284f">
+<h3><a href="#d-049981582926284f">TopComb.Tripartite.Parts.link_size</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_size {i : P.part 0} {B : Finset V} (hb : B ∈ P.link i) : B.card = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5874a4293205d56">
+<h3><a href="#d-f5874a4293205d56">TopComb.Tripartite.Parts.first_cover</a></h3>
+<pre class="source" tabindex="0"><code>theorem first_cover : H.vertexCoverNum ≤ (P.part 0).encard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-416d63d0c3ed4968">
+<h3><a href="#d-416d63d0c3ed4968">TopComb.Tripartite.Parts.link_matching</a></h3>
+<p>A matching in the link graph large enough to account for all vertices of a minimum cover except possibly the vertices outside <code>I</code> in the first class.</p><pre class="source" tabindex="0"><code>theorem link_matching [Fintype (P.part 0)] (I : Finset (P.part 0)) :
+    ∃ M ⊆ I.biUnion P.link, (M : Set (Finset V)).Pairwise Disjoint ∧
+      H.vertexCoverNum ≤ (M.card : ℕ∞) + ↑(Fintype.card (P.part 0) - I.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Ryser.lean#L6">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9505b6582f50edbd">
+<h3><a href="#d-9505b6582f50edbd">TopComb.Tripartite.Parts.lift_matching</a></h3>
+<p>Lift disjoint representatives to pairwise disjoint triples.</p><pre class="source" tabindex="0"><code>theorem lift_matching (S : Finset (P.part 0)) (A : P.part 0 → Finset V)
+    (ha : ∀ i ∈ S, A i ∈ P.link i)
+    (hd : (S : Set (P.part 0)).Pairwise fun i j =&gt; Disjoint (A i) (A j)) :
+    (S.card : ℕ∞) ≤ H.matchingNum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Combinatorics/TripartiteLinks.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Ryser.lean#L11">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.Combinatorics.Hypergraph.PartiteMatching/">PaperLib.Combinatorics.Hypergraph.PartiteMatching</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.Ryser/">TopComb.Combinatorics.Ryser</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Arrangement.ProductComplex · TopComb</title>
+<meta name="description" content="Lean module TopComb.Arrangement.ProductComplex of TopComb. Finite products of complexes, and reduced homology. * TopComb.piComplex: the product of chain complexes of modules.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Arrangement.ProductComplex/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Arrangement.ProductComplex">
+<meta property="og:description" content="Lean module TopComb.Arrangement.ProductComplex of TopComb. Finite products of complexes, and reduced homology. * TopComb.piComplex: the product of chain complexes of modules.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Arrangement.ProductComplex/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Arrangement.ProductComplex">
+<meta name="twitter:description" content="Lean module TopComb.Arrangement.ProductComplex of TopComb. Finite products of complexes, and reduced homology. * TopComb.piComplex: the product of chain complexes of modules.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProductComplex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Finite products of complexes, and reduced homology</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.piComplex</code>: the product of chain complexes of modules. Its homology is the product of the homology modules (<code>TopComb.piComplexHomologyEquiv</code>), and for a finite family its cohomology with coefficients in a module is the product of the cohomology modules (<code>TopComb.homPiComplexHomologyEquiv</code>). * <code>TopComb.nonempty_cellHomology_zero_equiv</code>: for a simplicial set <code>X</code> with a vertex, <code>H₀(X; N) ≅ H̃₀(X; N) ⊕ N</code>, with the normalized chains. * <code>TopComb.nonempty_augCellChains_homology_equiv</code>: in…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Arrangement.ProductComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e992d3f71c895983">
+<h3><a href="#d-e992d3f71c895983">TopComb.piComplex</a></h3>
+<p>The product of chain complexes of modules.</p><pre class="source" tabindex="0"><code>def piComplex : ChainComplex (ModuleCat.{0} k) ℕ where
+  X n := ModuleCat.of k (∀ i, (K i).X n)
+  d m n := ModuleCat.ofHom (LinearMap.pi fun i =&gt; ((K i).d m n).hom ∘ₗ LinearMap.proj i)
+  shape m n h := ModuleCat.hom_ext (LinearMap.ext fun x =&gt; funext fun i =&gt;
+    congrArg (fun f : (K i).X m ⟶ (K i).X n =&gt; f (x i)) ((K i).shape m n h))
+  d_comp_d&#39; l m n _ _ := ModuleCat.hom_ext (LinearMap.ext fun x =&gt; funext fun i =&gt;
+    ConcreteCategory.congr_hom ((K i).d_comp_d l m n) (x i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a89eaf43d9481659">
+<h3><a href="#d-a89eaf43d9481659">TopComb.piComplexProj</a></h3>
+<p>The projection of the product onto a factor.</p><pre class="source" tabindex="0"><code>def piComplexProj (i : ι) : piComplex K ⟶ K i where
+  f _ := ModuleCat.ofHom (LinearMap.proj i)
+  comm&#39; _ _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c63c8ce5045e8b59">
+<h3><a href="#d-c63c8ce5045e8b59">TopComb.piComplexHomologyEquiv</a></h3>
+<p>The homology of a product of chain complexes is the product of the homology modules.</p><pre class="source" tabindex="0"><code>def piComplexHomologyEquiv (n : ℕ) :
+    (piComplex K).homology n ≃ₗ[k] ∀ i, (K i).homology n :=
+  homologyPiEquiv (piComplexProj K) (fun _ =&gt; Function.bijective_id) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6519b581976ca161">
+<h3><a href="#d-6519b581976ca161">TopComb.piComplexHomologyAddEquiv</a></h3>
+<p>The additive form of <code>TopComb.piComplexHomologyEquiv</code>.</p><pre class="source" tabindex="0"><code>def piComplexHomologyAddEquiv (n : ℕ) : (piComplex K).homology n ≃+ ∀ i, (K i).homology n :=
+  (piComplexHomologyEquiv K n).toAddEquiv</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ced70c5d5d9178e">
+<h3><a href="#d-0ced70c5d5d9178e">TopComb.piComplexIncl</a></h3>
+<p>The inclusion of a factor in the product.</p><pre class="source" tabindex="0"><code>def piComplexIncl [DecidableEq ι] (i : ι) : K i ⟶ piComplex K where
+  f n := ModuleCat.ofHom (LinearMap.single k (fun i =&gt; (K i).X n) i)
+  comm&#39; m n _ := by
+    refine ModuleCat.hom_ext (LinearMap.ext fun x =&gt; funext fun j =&gt; ?_)
+    change (K j).d m n (Pi.single (M := fun i =&gt; (K i).X m) i x j) =
+      Pi.single (M := fun i =&gt; (K i).X n) i ((K i).d m n x) j
+    exact (Pi.apply_single (fun j =&gt; (K j).d m n) (fun j =&gt; map_zero _) i x j).symm ▸ rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a502bb2658e106f2">
+<h3><a href="#d-a502bb2658e106f2">TopComb.bijective_homPiComplex</a></h3>
+<p>A homomorphism from a finite product of complexes to <code>N</code> is given by its restrictions to the factors.</p><pre class="source" tabindex="0"><code>theorem bijective_homPiComplex [Finite ι] [DecidableEq ι] (n : ℕ) :
+    Function.Bijective fun (φ : (homComplex R N (piComplex K)).X n) i =&gt;
+      (homComplexMap R N (piComplexIncl K i)).f n φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2f3b673a53af53c">
+<h3><a href="#d-e2f3b673a53af53c">TopComb.homPiComplexHomologyEquiv</a></h3>
+<p>For a finite family the cohomology of the product with coefficients in <code>N</code> is the product of the cohomology modules.</p><pre class="source" tabindex="0"><code>def homPiComplexHomologyEquiv [Finite ι] (n : ℕ) :
+    (homComplex R N (piComplex K)).homology n ≃ₗ[R] ∀ i, (homComplex R N (K i)).homology n :=
+  homologyPiEquiv (fun i =&gt; homComplexMap R N (piComplexIncl K i)) (bijective_homPiComplex K R N) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Arrangement.lean#L140">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e54a9276fef7384">
+<h3><a href="#d-1e54a9276fef7384">TopComb.subsingleton_augCellChains_homology_zero</a></h3>
+<p>The reduced homology in the lowest degree of a simplicial set with a vertex vanishes.</p><pre class="source" tabindex="0"><code>theorem subsingleton_augCellChains_homology_zero [h : Nonempty (X _⦋0⦌)] :
+    Subsingleton ((augCellChains R N X).homology 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8215493ef8005c52">
+<h3><a href="#d-8215493ef8005c52">TopComb.nonempty_cellHomology_zero_equiv</a></h3>
+<p>Homology and reduced homology in degree zero: <code>H₀(X; N) ≅ H̃₀(X; N) ⊕ N</code> for a simplicial set with a vertex.</p><pre class="source" tabindex="0"><code>theorem nonempty_cellHomology_zero_equiv [h : Nonempty (X _⦋0⦌)] :
+    Nonempty ((X.normalizedChainComplex (ModuleCat.of R N)).homology 0 ≃ₗ[R]
+      (augCellChains R N X).homology 1 × N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/Arrangement.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d683c1b2fca194b">
+<h3><a href="#d-0d683c1b2fca194b">TopComb.nonempty_cellHomology_zero_addEquiv</a></h3>
+<p>The additive form of <code>TopComb.nonempty_cellHomology_zero_equiv</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_cellHomology_zero_addEquiv [Nonempty (X _⦋0⦌)] :
+    Nonempty ((X.normalizedChainComplex (ModuleCat.of R N)).homology 0 ≃+
+      (augCellChains R N X).homology 1 × N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-667db2473736810c">
+<h3><a href="#d-667db2473736810c">TopComb.nonempty_augCellChains_homology_equiv</a></h3>
+<p>In positive degrees the reduced homology is the homology of the normalized chains.</p><pre class="source" tabindex="0"><code>theorem nonempty_augCellChains_homology_equiv (n : ℕ) :
+    Nonempty ((augCellChains R N X).homology (n + 2) ≃ₗ[R]
+      (X.normalizedChainComplex (ModuleCat.of R N)).homology (n + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d0053c38661711f">
+<h3><a href="#d-7d0053c38661711f">TopComb.finite_normalizedChains</a></h3>
+<p>The normalized chains of a simplicial set with finitely many nondegenerate simplices are finitely generated.</p><pre class="source" tabindex="0"><code>theorem finite_normalizedChains [X.Finite] (n : ℕ) :
+    Module.Finite k ((X.normalizedChainComplex (ModuleCat.of k k)).X n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Arrangement/ProductComplex.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Arrangement.CochainPairing/">TopComb.Arrangement.CochainPairing</a><a class="ref" href="../../modules/TopComb.Trisp.Homology/">TopComb.Trisp.Homology</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Arrangement.GoreskyMacPherson/">TopComb.Arrangement.GoreskyMacPherson</a><a class="ref" href="../../modules/TopComb.Arrangement.ReducedSingular/">TopComb.Arrangement.ReducedSingular</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

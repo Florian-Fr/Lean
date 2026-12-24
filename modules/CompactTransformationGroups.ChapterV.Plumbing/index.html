@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterV.Plumbing · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterV.Plumbing of the formalization of Compact transformation groups. Theorem V.8.1 (plumbing according to a chain) and the homology spheres of Example V.5.2. Statements of G. E. Bredon, *Introduction to …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.Plumbing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterV.Plumbing">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterV.Plumbing of the formalization of Compact transformation groups. Theorem V.8.1 (plumbing according to a chain) and the homology spheres of Example V.5.2. Statements of G. E. Bredon, *Introduction to …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.Plumbing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterV.Plumbing">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterV.Plumbing of the formalization of Compact transformation groups. Theorem V.8.1 (plumbing according to a chain) and the homology spheres of Example V.5.2. Statements of G. E. Bredon, *Introduction to …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Plumbing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Theorem V.8.1 (plumbing according to a chain) and the homology spheres of Example V.5.2</h1>
+
+<p>Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Theorem V.8.1 (p. 271), for the tree <code>A_k</code> with <code>k ≥ 1</code> vertices in a line, and of the part of Example V.5.2 (pp. 251–252) on the linear action of <code>U(n)</code> on <code>S^{4n-1}</code> and on homology spheres.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterV.Plumbing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2c748c77004e72ed">
+<h3><a href="#d-2c748c77004e72ed">CompactTransformationGroups.plumbing_chain</a></h3>
+<p>The plumbing according to the chain <code>A_k</code> (Bredon, *Introduction to Compact Transformation Groups*, pp. 267–269). <code>P^{2n}(A_k)</code> is a compact Hausdorff <code>O(n)</code>-space with the quotient topology of <code>k</code> disjoint copies of <code>E(τ_n)</code>; two points of the copies give the same point exactly when they are equal or, in one of the two orders, are <code>(x, y)</code> over the disk about <code>-x₀</code> in the copy <code>i</code> and <code>(y, x)</code> over the disk about <code>x₀</code> in the copy <code>i + 1</code>. The trivialization <code>φ : Dⁿ × Dⁿ → E(τ_n)</code> over the disk about <code>x₀</code> is equivariant, injective, has the image <code>{a ≥ 4/5}</code>, preserves the norm in the fibres and is given by the stated formula.</p><pre class="source" tabindex="0"><code>theorem plumbing_chain (n k : ℕ) :
+    CompactSpace (Plumbing n k) ∧ T2Space (Plumbing n k) ∧
+    Topology.IsQuotientMap (Plumbing.mk : Fin k × TangentDisk n → Plumbing n k) ∧
+    (∀ p q : Fin k × TangentDisk n, Plumbing.mk p = Plumbing.mk q ↔
+      p = q ∨ PlumbingGlue p q ∨ PlumbingGlue q p) ∧
+    (∀ p q : Fin k × TangentDisk n, PlumbingGlue p q ↔ (p.1 : ℕ) + 1 = q.1 ∧
+      ∃ x y : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1,
+        p.2 = (TangentDisk.chart (x, y)).reflect ∧ q.2 = TangentDisk.chart (y, x)) ∧
+    (∀ (A : orthogonalGroup (Fin n) ℝ) (p : Fin k × TangentDisk n),
+      A • Plumbing.mk p = Plumbing.mk (p.1, A • p.2)) ∧
+    ((∀ (A : orthogonalGroup (Fin n) ℝ) (x y : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1),
+        TangentDisk.chart (TangentDisk.ballSmul A x, TangentDisk.ballSmul A y) =
+          A • TangentDisk.chart (x, y)) ∧
+      Continuous (TangentDisk.chart (n := n)) ∧ Function.Injective (TangentDisk.chart (n := n)) ∧
+      Set.range (TangentDisk.chart (n := n)) = {p | 4 / 5 ≤ p.val.1.1} ∧
+      (∀ x y : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1,
+        (TangentDisk.chart (x, y)).val.2.1 ^ 2 + ‖(TangentDisk.chart (x, y)).val.2.2‖ ^ 2 =
+          ‖y.1‖ ^ 2) ∧
+      ∀ x y : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1,
+        (TangentDisk.chart (x, y)).val =
+          ((√(1 - ‖(3 / 5 : ℝ) • x.1‖ ^ 2), (3 / 5 : ℝ) • x.1),
+            (-⟪(3 / 5 : ℝ) • x.1, y.1⟫, y.1 - (⟪(3 / 5 : ℝ) • x.1, y.1⟫ /
+              (1 + √(1 - ‖(3 / 5 : ℝ) • x.1‖ ^ 2))) • (3 / 5 : ℝ) • x.1)))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-2c748c77004e72ed/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L12">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b0c0f8c02dea470">
+<h3><a href="#d-8b0c0f8c02dea470">CompactTransformationGroups.plumbing_boundary</a></h3>
+<p>The boundary of the plumbing (Bredon, *Introduction to Compact Transformation Groups*, p. 269). <code>∂P^{2n}(A_k)</code> is the invariant set of the points of <code>P^{2n}(A_k)</code> all of whose representatives are unit tangent vectors. The point of <code>(u, v)</code>, <code>u = (a, x)</code>, in the copy <code>i = 0, …, k - 1</code> lies in it exactly when <code>|v| = 1</code> and <code>u</code> does not lie in the interior <code>{a &lt; -4/5}</code> of the disk about <code>-x₀</code> (if <code>i + 1 &lt; k</code>) or in the interior <code>{a &gt; 4/5}</code> of the disk about <code>x₀</code> (if <code>i ≥ 1</code>).</p><pre class="source" tabindex="0"><code>theorem plumbing_boundary (n k : ℕ) :
+    (∀ z : Plumbing n k, z ∈ plumbingBoundary n k ↔ ∀ p : Fin k × TangentDisk n,
+      Plumbing.mk p = z → p.2.val.2.1 ^ 2 + ‖p.2.val.2.2‖ ^ 2 = 1) ∧
+    (∀ p : Fin k × TangentDisk n, Plumbing.mk p ∈ plumbingBoundary n k ↔
+      p.2.val.2.1 ^ 2 + ‖p.2.val.2.2‖ ^ 2 = 1 ∧ ((p.1 : ℕ) + 1 &lt; k → -(4 / 5) ≤ p.2.val.1.1) ∧
+        (0 &lt; (p.1 : ℕ) → p.2.val.1.1 ≤ 4 / 5)) ∧
+    Topology.IsEmbedding (PlumbingBoundary.val : PlumbingBoundary n k → Plumbing n k) ∧
+    Set.range (PlumbingBoundary.val : PlumbingBoundary n k → Plumbing n k) =
+      plumbingBoundary n k ∧
+    ∀ (A : orthogonalGroup (Fin n) ℝ) (z : PlumbingBoundary n k), (A • z).val = A • z.val</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-8b0c0f8c02dea470/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-20edd0509371a6ab">
+<h3><a href="#d-20edd0509371a6ab">CompactTransformationGroups.plumbing_boundary_one</a></h3>
+<p>The boundary of the plumbing for <code>k = 1</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 269). <code>P^{2n}(A_1)</code> is <code>E(τ_n)</code>, and its boundary is the unit tangent sphere bundle of <code>Sⁿ</code> with the action of <code>O(n)</code>.</p><pre class="source" tabindex="0"><code>theorem plumbing_boundary_one (n : ℕ) :
+    ∃ e : EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ) (UnitTangentSphere n)
+      (PlumbingBoundary n 1), ∀ p : UnitTangentSphere n,
+        ∃ q : TangentDisk n, q.val = p.val ∧ (e p).val = Plumbing.mk (0, q)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-20edd0509371a6ab/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-46e43e637eda92ba">
+<h3><a href="#d-46e43e637eda92ba">CompactTransformationGroups.theorem_V_8_1</a></h3>
+<p>Theorem V.8.1 (Bredon, *Introduction to Compact Transformation Groups*, Theorem V.8.1 (p. 271)). For <code>k ≥ 1</code> the <code>O(n)</code>-space <code>∂P^{2n}(A_k)</code>, the boundary of the equivariant plumbing of <code>k</code> copies of the tangent disk bundle of <code>Sⁿ</code> according to the tree <code>A_k</code>, is equivalent to the <code>O(n)</code>-space <code>Σ_{k+1}^{2n-1}</code> of Chapter I, Section 7.</p><pre class="source" tabindex="0"><code>theorem theorem_V_8_1 (n : ℕ) {k : ℕ} (hk : 1 ≤ k) :
+    Nonempty (EquivariantHomeomorph (orthogonalGroup (Fin n) ℝ) (PlumbingBoundary n k)
+      (SigmaSpace n ((k + 1 : ℕ) : ℤ)))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-46e43e637eda92ba/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1f9b4e4b92fcdea3">
+<h3><a href="#d-1f9b4e4b92fcdea3">CompactTransformationGroups.theorem_V_8_1_disk</a></h3>
+<p>Theorem V.8.1 over <code>D²</code> (Bredon, *Introduction to Compact Transformation Groups*, Theorem V.8.1 and its proof (pp. 271–272)). For <code>n ≥ 2</code> and <code>k ≥ 1</code>, <code>∂P^{2n}(A_k)</code> is an <code>O(n)</code>-space over <code>D²</code> with orbit type <code>O(n)/O(n - 1)</code> over the circle and <code>O(n)/O(n - 2)</code> over the interior; for every identification of its orbit space with <code>D²</code> it is equivalent to <code>Σ_{k+1}^{2n-1}</code> over <code>D²</code>; and the first homology group of the fixed set of <code>O(n - 2)</code> is cyclic of order <code>k + 1</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_V_8_1_disk {n k : ℕ} (hn : 2 ≤ n) (hk : 1 ≤ k) :
+    Nonempty (SpaceOver (diskOrbitStructure n) (PlumbingBoundary n k)) ∧
+    (∀ s : SpaceOver (diskOrbitStructure n) (PlumbingBoundary n k),
+      (sigmaSpaceOver hn ((k + 1 : ℕ) : ℤ)).Equivalent s) ∧
+    Nonempty (SingularH₁ (fixedPoints (orthogonalStabilizer n 2) (PlumbingBoundary n k)) ≃+
+      ZMod (k + 1))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-1f9b4e4b92fcdea3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b2170f9e8854a5e">
+<h3><a href="#d-3b2170f9e8854a5e">CompactTransformationGroups.example_V_5_2_linear</a></h3>
+<p>Example V.5.2, the linear action (Bredon, *Introduction to Compact Transformation Groups*, Example V.5.2 (p. 251)). <code>S^{4n-1}</code>, the unit sphere of the space <code>ℂⁿ × ℂⁿ</code> of real dimension <code>4n</code>, with the diagonal action of <code>U(n)</code>, <code>n = m + 2</code>, is a <code>U(n)</code>-space over <code>D³</code> by the orbit map <code>(u, v) ↦ (2 Re ⟨u, v⟩, -2 Im ⟨u, v⟩, |u|² - |v|²)</code>, with orbit type <code>U(n)/U(n - 1)</code> over <code>S²</code> and <code>U(n)/U(n - 2)</code> over the interior. Its class <code>c₁(σ)</code> is <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem example_V_5_2_linear (m : ℕ) :
+    (∀ (g : unitaryGroup (Fin 2 ⊕ Fin m) ℂ) (A : UnitarySphere m), (g • A).val = g.1 * A.val) ∧
+    (∃ e : UnitarySphere m ≃ₜ sphere (0 : EuclideanSpace ℂ ((Fin 2 ⊕ Fin m) × Fin 2)) 1,
+      ∀ A i j, (e A : EuclideanSpace ℂ ((Fin 2 ⊕ Fin m) × Fin 2)) (i, j) = A.val i j) ∧
+    Module.finrank ℝ (EuclideanSpace ℂ ((Fin 2 ⊕ Fin m) × Fin 2)) = 4 * (m + 2) ∧
+    (∀ A : UnitarySphere m,
+      ((unitarySphereSpaceOver m).proj A : EuclideanSpace ℝ (Fin 3)) =
+        WithLp.toLp 2 ![2 * (∑ i, star (A.val i 0) * A.val i 1).re,
+          -2 * (∑ i, star (A.val i 0) * A.val i 1).im,
+          ∑ i, ‖A.val i 0‖ ^ 2 - ∑ i, ‖A.val i 1‖ ^ 2]) ∧
+    (∀ A : UnitarySphere m, orbitTypeOf (unitaryGroup (Fin 2 ⊕ Fin m) ℂ) A =
+      diskOrbitType m ((unitarySphereSpaceOver m).proj A)) ∧
+    clutchingDegree ((unitarySphereSpaceOver m).singularPart diskThreeCollar)
+      (diskOrbitType_onI_zero m) = 1</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-3b2170f9e8854a5e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7320fc2cf1da2eae">
+<h3><a href="#d-7320fc2cf1da2eae">CompactTransformationGroups.example_V_5_2_reflection</a></h3>
+<p>Example V.5.2, the reflection (Bredon, *Introduction to Compact Transformation Groups*, Example V.5.2 (p. 252)). For the reflection <code>f</code> of <code>D³</code>, the space <code>f^* W</code> has the class <code>-c₁(σ)</code>.</p><pre class="source" tabindex="0"><code>theorem example_V_5_2_reflection (s : SpaceOver (diskOrbitType m) W) :
+    (∀ x : DiskThree, (reflectDiskThree x : EuclideanSpace ℝ (Fin 3)) =
+      WithLp.toLp 2 ![x.1 0, x.1 1, -x.1 2]) ∧
+    (∀ w, s.reflect.proj w = reflectDiskThree (s.proj w)) ∧
+    clutchingDegree (s.reflect.singularPart diskThreeCollar) (diskOrbitType_onI_zero m) =
+      -clutchingDegree (s.singularPart diskThreeCollar) (diskOrbitType_onI_zero m)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-7320fc2cf1da2eae/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L42">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6f01feb20747424c">
+<h3><a href="#d-6f01feb20747424c">CompactTransformationGroups.example_V_5_2_fixed_torus</a></h3>
+<p>Example V.5.2, the fixed set of the torus (Bredon, *Introduction to Compact Transformation Groups*, Example V.5.2 (p. 252)). Let <code>T</code> be the torus of the matrices <code>diag(1, z₂, …, z_n)</code>. Then <code>W^T</code> consists of the points with isotropy group <code>U(n - 1)</code>, these lie over <code>S²</code>, and <code>Ȟ²(W^T; ℤ) ≅ ℤ/k</code>, <code>k = |c₁(σ)|</code>.</p><pre class="source" tabindex="0"><code>theorem example_V_5_2_fixed_torus (s : SpaceOver (diskOrbitType m) W) :
+    (∀ g : unitaryGroup (Fin 2 ⊕ Fin m) ℂ, g ∈ unitaryTorus m ↔
+      ∃ t : Fin (m + 1) → Circle, g.1 = Matrix.diagonal fun i =&gt;
+        ((Sum.elim ![1, t 0] (fun j =&gt; t j.succ) i : Circle) : ℂ)) ∧
+    (∀ w : W, w ∈ fixedPoints (unitaryTorus m) W ↔
+      stabilizer (unitaryGroup (Fin 2 ⊕ Fin m) ℂ) w = unitaryStabOne m ∧
+        ‖(s.proj w : EuclideanSpace ℝ (Fin 3))‖ = 1) ∧
+    Nonempty (Cech.IntCohomology (fixedPoints (unitaryTorus m) W) 2 ≃+
+      ZMod (clutchingDegree (s.singularPart diskThreeCollar)
+        (diskOrbitType_onI_zero m)).natAbs)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-6f01feb20747424c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L212">Source · L212 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a768b2f48ad0fd02">
+<h3><a href="#d-a768b2f48ad0fd02">CompactTransformationGroups.example_V_5_2_homology_spheres</a></h3>
+<p>Example V.5.2, the homology spheres (Bredon, *Introduction to Compact Transformation Groups*, Example V.5.2 (p. 252)). Let <code>W</code> be a Hausdorff <code>U(n)</code>-space over <code>D³</code>, <code>n = m + 2</code>, with orbit type <code>U(n)/U(n - 1)</code> over <code>S²</code> and <code>U(n)/U(n - 2)</code> over the interior. Then <code>W</code> is an integral Čech cohomology <code>(4n - 1)</code>-sphere if and only if <code>c₁(σ) = ±1</code>. If <code>W</code> is an integral Čech cohomology sphere of any dimension, then <code>W</code> is equivalent over <code>D³</code> to <code>S^{4n-1}</code> with the linear action or to its image under the reflection of <code>D³</code>; so up to equivalence of <code>U(n)</code>-spaces the linear action is the only one of this kind on a homology sphere.</p><pre class="source" tabindex="0"><code>theorem example_V_5_2_homology_spheres (s : SpaceOver (diskOrbitType m) W) :
+    (Cech.IsIntCohomologySphere W (4 * (m + 2) - 1) ↔
+      clutchingDegree (s.singularPart diskThreeCollar) (diskOrbitType_onI_zero m) = 1 ∨
+        clutchingDegree (s.singularPart diskThreeCollar) (diskOrbitType_onI_zero m) = -1) ∧
+    (∀ r, Cech.IsIntCohomologySphere W r →
+      s.Equivalent (unitarySphereSpaceOver m) ∨
+        s.Equivalent (unitarySphereSpaceOver m).reflect) ∧
+    ∀ r, Cech.IsIntCohomologySphere W r →
+      Nonempty (EquivariantHomeomorph (unitaryGroup (Fin 2 ⊕ Fin m) ℂ) W (UnitarySphere m))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a768b2f48ad0fd02/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/Plumbing.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVPlumbing.lean#L52">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.PlumbingChainDisk/">TopComb.TransformationGroups.PlumbingChainDisk</a><a class="ref" href="../../modules/TopComb.TransformationGroups.UnitaryOverDiskChernTheorem/">TopComb.TransformationGroups.UnitaryOverDiskChernTheorem</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

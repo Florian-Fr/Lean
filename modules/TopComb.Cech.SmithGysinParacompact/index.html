@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cech.SmithGysinParacompact · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cech.SmithGysinParacompact of TopComb. Lemma III.10.4 for circle actions on paracompact spaces. Bredon, *Introduction to Compact Transformation Groups*, Lemma III.10.4 (p. 160) and the description of the map μ^* of the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cech.SmithGysinParacompact/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cech.SmithGysinParacompact">
+<meta property="og:description" content="Lean module TopComb.Cech.SmithGysinParacompact of TopComb. Lemma III.10.4 for circle actions on paracompact spaces. Bredon, *Introduction to Compact Transformation Groups*, Lemma III.10.4 (p. 160) and the description of the map μ^* of the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cech.SmithGysinParacompact/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cech.SmithGysinParacompact">
+<meta name="twitter:description" content="Lean module TopComb.Cech.SmithGysinParacompact of TopComb. Lemma III.10.4 for circle actions on paracompact spaces. Bredon, *Introduction to Compact Transformation Groups*, Lemma III.10.4 (p. 160) and the description of the map μ^* of the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SmithGysinParacompact</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Lemma III.10.4 for circle actions on paracompact spaces</h1>
+<div class="chips"><a href="../../topics/smith-theory/" class="method">Smith theory and Čech cohomology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Bredon, *Introduction to Compact Transformation Groups*, Lemma III.10.4 (p. 160) and the description of the map <code>μ^*</code> of the Smith–Gysin sequence by the Euler class (p. 162), for a continuous action of the circle on a paracompact Hausdorff space <code>X</code>. There is no further assumption on the orbit space <code>X*</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cech.SmithGysinParacompact</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4d8ab3f20dc447b9">
+<h3><a href="#d-4d8ab3f20dc447b9">TopComb.Cech.semifreeNbhdEquiv</a></h3>
+<p>The isomorphism of Lemma III.10.4 at a closed neighbourhood <code>N*</code> of <code>X^T</code> (Bredon, p. 161): excision, the Thom isomorphism of the free part over <code>B_N = X* ∖ int N*</code>, and excision back: <code>Ȟⁱ(X*, A* ∪ N*; M) ≅ Ȟⁱ⁺²(M_π, X' ∪ M_A ∪ M_π|N*; M)</code>.</p><pre class="source" tabindex="0"><code>def semifreeNbhdEquiv {N : Set (orbitRel.Quotient Circle X)} (hN : IsClosed N)
+    (hFN : orbitMk Circle X &#39;&#39; fixedPoints Circle X ⊆ interior N)
+    (i : ℕ) :
+    cohomology PUnit.{1} (orbitRel.Quotient Circle X) (orbitMk Circle X &#39;&#39; A ∪ N) M i ≃ₗ[R]
+      cohomology PUnit.{1} (OrbitCyl Circle X)
+        (orbitCylAug Circle X ∪ orbitCylOver Circle X A ∪ proj (orbitMk Circle X) ⁻¹&#39; N) M
+        (i + 2) :=
+  (LinearEquiv.ofBijective _ (bijective_outsideBase M i hN
+      (isClosed_orbitMk_image_union hA hAc hN) subset_union_right)).trans
+    ((LinearEquiv.ofBijective _ (bijective_thomMap_freeThomClass R (outsidePart_free hfree hFN)
+      ((isClosed_orbitMk_image_union hA hAc hN).preimage (outsideBase N).continuous) M i)).trans
+    (LinearEquiv.ofBijective _
+      (bijective_outsideCyl_orbitCylAug M hA hAc hN hN subset_rfl hFN (i + 2))).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L203">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-218c4a1a1742fe3c">
+<h3><a href="#d-218c4a1a1742fe3c">TopComb.Cech.semifreeNbhdEquiv_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem semifreeNbhdEquiv_spec {N : Set (orbitRel.Quotient Circle X)} (hN : IsClosed N)
+    (hFN : orbitMk Circle X &#39;&#39; fixedPoints Circle X ⊆ interior N) (i : ℕ)
+    (x : cohomology PUnit.{1} (orbitRel.Quotient Circle X) (orbitMk Circle X &#39;&#39; A ∪ N) M i) :
+    (cohomologyMap .rel M (i + 2) (outsideCyl N).continuous (punit_equivariant _)
+      (preimage_outsideCyl_orbitCylAug hA (hFN.trans interior_subset)).ge).hom
+        (semifreeNbhdEquiv M hfree hA hAc hN hFN i x) =
+      thomMap (circleCylProj _).continuous
+        (freeThomClass R (outsidePart_free hfree hFN)) M _ i
+        ((cohomologyMap .rel M i (outsideBase N).continuous (punit_equivariant _)
+          (subset_rfl : outsideBase N ⁻¹&#39; (orbitMk Circle X &#39;&#39; A ∪ N) ⊆ _)).hom x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L208">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-509cd66c5f3fe61e">
+<h3><a href="#d-509cd66c5f3fe61e">TopComb.Cech.restrictMap_semifreeNbhdEquiv</a></h3>
+<p>The isomorphisms of Lemma III.10.4 at <code>N*' ⊆ N*</code> are compatible with the restrictions (Bredon, p. 161): by the naturality of the Thom class of the free part under the inclusion <code>π⁻¹(B_N) ⊆ π⁻¹(B_N')</code>.</p><pre class="source" tabindex="0"><code>theorem restrictMap_semifreeNbhdEquiv (i : ℕ)
+    (x : cohomology PUnit.{1} (orbitRel.Quotient Circle X) (orbitMk Circle X &#39;&#39; A ∪ N) M i) :
+    (restrictMap M (i + 2) (union_subset_union_right _ (preimage_mono hNN) :
+      orbitCylAug Circle X ∪ orbitCylOver Circle X A ∪ proj (orbitMk Circle X) ⁻¹&#39; N&#39; ⊆ _)).hom
+        (semifreeNbhdEquiv M hfree hA hAc hN (interior_subset_of_subset_interior hNN hFN) i x) =
+      semifreeNbhdEquiv M hfree hA hAc hN&#39; hFN i
+        ((restrictMap M i (union_subset_union_right _ hNN :
+          orbitMk Circle X &#39;&#39; A ∪ N&#39; ⊆ _)).hom x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-737182ddc3177136">
+<h3><a href="#d-737182ddc3177136">TopComb.Cech.semifreeNbhdDiagramIso</a></h3>
+<p>The isomorphism of the direct systems of Lemma III.10.4 (Bredon, p. 161): over the closed neighbourhoods <code>N*</code> of <code>X^T</code> in <code>X*</code>, <code>Ȟⁱ⁺²(M_π, X' ∪ M_A ∪ M_π|N*; M) ≅ Ȟⁱ(X*, A* ∪ N*; M)</code>, compatibly with the restrictions.</p><pre class="source" tabindex="0"><code>def semifreeNbhdDiagramIso (i : ℕ) :
+    comapTautDiagram M (i + 2)
+        (orbitCylTautSystem (orbitCylFixed_subset_orbitCylAug_union (A := A)))
+      ≅ tautDiagram M i (tautSystem_union (orbitMk Circle X &#39;&#39; A)
+        (orbitMk Circle X &#39;&#39; fixedPoints Circle X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L218">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8703454882c08aa7">
+<h3><a href="#d-8703454882c08aa7">TopComb.Cech.semifreeIso</a></h3>
+<p>Lemma III.10.4, semifree case (Bredon, *Introduction to Compact Transformation Groups*, p. 160): for a semifree action of the circle on a paracompact Hausdorff space <code>X</code> and a closed invariant <code>A ⊆ X</code>, <code>Ȟⁱ⁺²(M_π, X' ∪ M_A; M) ≅ Ȟⁱ(X*, A* ∪ X^T; M)</code> for every coefficient module <code>M</code>, with <code>X^T</code> regarded as the subspace <code>π(X^T)</code> of <code>X*</code>.</p><pre class="source" tabindex="0"><code>def semifreeIso (i : ℕ) :
+    cohomology PUnit.{1} (OrbitCyl Circle X) (orbitCylAug Circle X ∪ orbitCylOver Circle X A) M
+        (i + 2) ≅
+      cohomology PUnit.{1} (orbitRel.Quotient Circle X)
+        (orbitMk Circle X &#39;&#39; A ∪ orbitMk Circle X &#39;&#39; fixedPoints Circle X) M i :=
+  orbitCylTautTransfer M isClosedMap_orbitMk_circle orbitCylFixed_subset_orbitCylAug_union
+    (orbitMk Circle X &#39;&#39; A) (semifreeNbhdDiagramIso M hfree hA hAc i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8fdba7f43f8a760d">
+<h3><a href="#d-8fdba7f43f8a760d">TopComb.Cech.semifreeIso_inv_restrictMap</a></h3>
+<p>The isomorphism of Lemma III.10.4 is the limit of those at the neighbourhoods <code>N*</code>: the inverse sends the restriction of <code>x ∈ Ȟⁱ(X*, A* ∪ N*)</code> to the restriction of its image in <code>Ȟⁱ⁺²(M_π, X' ∪ M_A ∪ M_π|N*)</code>.</p><pre class="source" tabindex="0"><code>theorem semifreeIso_inv_restrictMap {N : Set (orbitRel.Quotient Circle X)} (hN : IsClosed N)
+    (hFN : orbitMk Circle X &#39;&#39; fixedPoints Circle X ⊆ interior N) (i : ℕ)
+    (x : cohomology PUnit.{1} (orbitRel.Quotient Circle X) (orbitMk Circle X &#39;&#39; A ∪ N) M i) :
+    (semifreeIso M hfree hA hAc i).inv.hom
+        ((restrictMap M i (union_subset_union_right _ (hFN.trans interior_subset))).hom x) =
+      (restrictMap M (i + 2) (subset_union_left :
+        orbitCylAug Circle X ∪ orbitCylOver Circle X A ⊆ _ ∪ proj (orbitMk Circle X) ⁻¹&#39; N)).hom
+        (semifreeNbhdEquiv M hfree hA hAc hN hFN i x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3be5924f7032f37d">
+<h3><a href="#d-3be5924f7032f37d">TopComb.Cech.smithGysinEuler_semifreeIso_restrictMap</a></h3>
+<p><code>μ^*</code> is the cup product with the Euler class (Bredon, p. 162, "the homomorphism <code>μ^*</code> is the cup product with an element, the euler class"): for a closed neighbourhood <code>N*</code> of <code>X^T</code> and <code>x ∈ Ȟⁱ(X*, A* ∪ N*)</code>, let <code>y ∈ Ȟⁱ⁺²(X*, A* ∪ N*)</code> correspond under excision to <code>e ∪ x</code>, <code>e</code> the Euler class of the free part <code>π⁻¹(B_N)</code> over <code>B_N = X* ∖ int N*</code>. Then <code>μ^*</code> sends the restriction of <code>x</code> to <code>Ȟⁱ(X*, A* ∪ X^T)</code> to the restriction of <code>y</code>. The excision map <code>Ȟⁱ⁺²(X*, A* ∪ N*) → Ȟⁱ⁺²(B_N, B_N ∩ (A* ∪ N*))</code> is bijective (<code>TopComb.Cech.bijective_outsideBase</code>), so <code>y</code> exists and is unique.</p><pre class="source" tabindex="0"><code>theorem smithGysinEuler_semifreeIso_restrictMap {N : Set (orbitRel.Quotient Circle X)}
+    (hN : IsClosed N)
+    (hFN : orbitMk Circle X &#39;&#39; fixedPoints Circle X ⊆ interior N) (i : ℕ)
+    (x : cohomology PUnit.{1} (orbitRel.Quotient Circle X) (orbitMk Circle X &#39;&#39; A ∪ N) M i)
+    (y : cohomology PUnit.{1} (orbitRel.Quotient Circle X) (orbitMk Circle X &#39;&#39; A ∪ N) M (i + 2))
+    (hy : (cohomologyMap .rel M (i + 2) (outsideBase N).continuous (punit_equivariant _)
+        (subset_rfl : outsideBase N ⁻¹&#39; (orbitMk Circle X &#39;&#39; A ∪ N) ⊆ _)).hom y =
+      gysinCup (eulerClass (freeThomClass R (outsidePart_free hfree hFN))) M _ i
+        ((cohomologyMap .rel M i (outsideBase N).continuous (punit_equivariant _)
+          (subset_rfl : outsideBase N ⁻¹&#39; (orbitMk Circle X &#39;&#39; A ∪ N) ⊆ _)).hom x)) :
+    smithGysinEuler M hA (semifreeIso M hfree hA hAc) i
+        ((restrictMap M i (union_subset_union_right _ (hFN.trans interior_subset))).hom x) =
+      (restrictMap M (i + 2) (union_subset_union_right _ (hFN.trans interior_subset))).hom y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L244">Source · L244 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L233">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d7d78e7027cba92f">
+<h3><a href="#d-d7d78e7027cba92f">TopComb.Cech.subsingleton_orbitCylAug_union_of_semifree</a></h3>
+<p>Lemma III.10.4 in degrees <code>0</code> and <code>1</code> (Bredon, p. 160): <code>Ȟᵏ(M_π, X' ∪ M_A; M) = 0</code> for <code>k &lt; 2</code>, for a semifree action: at every closed neighbourhood <code>N*</code> of <code>X^T</code>, <code>Ȟᵏ(M_π, X' ∪ M_A ∪ M_π|N*)</code> is the group of the Thom pair over <code>B_N</code> in degree <code>k &lt; 2</code>, which vanishes, and <code>Ȟᵏ(M_π, X' ∪ M_A)</code> is their direct limit.</p><pre class="source" tabindex="0"><code>theorem subsingleton_orbitCylAug_union_of_semifree {k : ℕ} (hk : k &lt; 2) :
+    Subsingleton (cohomology PUnit.{1} (OrbitCyl Circle X)
+      (orbitCylAug Circle X ∪ orbitCylOver Circle X A) M k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L315">Source · L315 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L238">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-daea592ac6152d9f">
+<h3><a href="#d-daea592ac6152d9f">TopComb.Cech.semifreeNbhdEquiv_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem semifreeNbhdEquiv_eq {N : Set (orbitRel.Quotient Circle X)} (hN : IsClosed N)
+    (hFN : orbitMk Circle X &#39;&#39; fixedPoints Circle X ⊆ interior N) (i : ℕ) :
+    semifreeNbhdEquiv M hfree hA hAc hN hFN i = semifreeEquiv M hfree hB hA hAc hN hFN i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L354">Source · L354 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L243">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2999d4d5882339ce">
+<h3><a href="#d-2999d4d5882339ce">TopComb.Cech.semifreeIso_eq</a></h3>
+<p>For a finitistic orbit space <code>Cech.semifreeIso</code> is the isomorphism <code>Cech.semifreeThomIso</code>.</p><pre class="source" tabindex="0"><code>theorem semifreeIso_eq (i : ℕ) :
+    semifreeIso M hfree hA hAc i = semifreeThomIso M hfree hB hA hAc i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L362">Source · L362 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L248">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cd40d41e3e849b53">
+<h3><a href="#d-cd40d41e3e849b53">TopComb.Cech.rationalIso</a></h3>
+<p>Lemma III.10.4 with rational coefficients (Bredon, *Introduction to Compact Transformation Groups*, p. 161): for a continuous action of the circle on a paracompact Hausdorff space <code>X</code> whose isotropy groups other than <code>T</code> lie in <code>μ_N</code>, and coefficients in a <code>ℚ</code>-algebra, <code>Ȟⁱ⁺²(M_π, X'; M) ≅ Ȟⁱ(X*, X^T; M)</code> (written with the empty <code>A</code>): the isomorphism of Theorem III.7.2 to <code>Ȟⁱ⁺²(M_ρ, X'_ρ)</code> for the semifree circle space <code>X/μ_N</code>, the semifree case there, and <code>X_ρ* ≅ X*</code>.</p><pre class="source" tabindex="0"><code>def rationalIso (i : ℕ) :
+    cohomology PUnit.{1} (OrbitCyl Circle X) (orbitCylAug Circle X ∪ orbitCylOver Circle X ∅) M
+        (i + 2) ≅
+      cohomology PUnit.{1} (orbitRel.Quotient Circle X)
+        (orbitMk Circle X &#39;&#39; ∅ ∪ orbitMk Circle X &#39;&#39; fixedPoints Circle X) M i :=
+  haveI := t2Space_rootsQuot (X := X) (N := N)
+  haveI := paracompactSpace_rootsQuot (X := X) (N := N)
+  haveI := t2Space_rootsQuot_orbit (X := X) (N := N)
+  haveI := paracompactSpace_rootsQuot_orbit (X := X) (N := N)
+  rootsAugIso M N (i + 2) ≪≫
+    semifreeIso M (rootsQuot_semifree hfin)
+      smul_empty_subset isClosed_empty i ≪≫
+    (cohomologyIsoOfHomeomorph .rel M i rootsQuotOrbitHomeomorph
+      preimage_rootsQuotOrbitHomeomorph).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L385">Source · L385 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L253">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ec557b4aa7c3e35">
+<h3><a href="#d-4ec557b4aa7c3e35">TopComb.Cech.subsingleton_orbitCylAug_of_rational</a></h3>
+<p>Lemma III.10.4 with rational coefficients in degrees <code>0</code> and <code>1</code> (Bredon, p. 161): <code>Ȟᵏ(M_π, X'; M) = 0</code> for <code>k &lt; 2</code>.</p><pre class="source" tabindex="0"><code>theorem subsingleton_orbitCylAug_of_rational {k : ℕ} (hk : k &lt; 2) :
+    Subsingleton (cohomology PUnit.{1} (OrbitCyl Circle X)
+      (orbitCylAug Circle X ∪ orbitCylOver Circle X ∅) M k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Cech/SmithGysinParacompact.lean#L403">Source · L403 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ParacompactCircleActions.lean#L258">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.SmithGysinRational/">TopComb.Cech.SmithGysinRational</a><a class="ref" href="../../modules/TopComb.Cech.ThomFree/">TopComb.Cech.ThomFree</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cech.SmithGysinRationalPair/">TopComb.Cech.SmithGysinRationalPair</a><a class="ref" href="../../modules/CompactTransformationGroups.ChapterIII.SmithGysinParacompact/">CompactTransformationGroups.ChapterIII.SmithGysinParacompact</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

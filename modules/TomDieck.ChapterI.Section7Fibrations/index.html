@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterI.Section7Fibrations · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterI.Section7Fibrations of the formalization of Transformation groups (tom Dieck). Chapter I, Section 7: equivariant fibrations. The definition of a G-fibration (p. 53) and Exercises 4–9 of (7.5) (pp. 53–54) of T. tom Dieck, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section7Fibrations/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterI.Section7Fibrations">
+<meta property="og:description" content="Lean module TomDieck.ChapterI.Section7Fibrations of the formalization of Transformation groups (tom Dieck). Chapter I, Section 7: equivariant fibrations. The definition of a G-fibration (p. 53) and Exercises 4–9 of (7.5) (pp. 53–54) of T. tom Dieck, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterI.Section7Fibrations/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterI.Section7Fibrations">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterI.Section7Fibrations of the formalization of Transformation groups (tom Dieck). Chapter I, Section 7: equivariant fibrations. The definition of a G-fibration (p. 53) and Exercises 4–9 of (7.5) (pp. 53–54) of T. tom Dieck, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section7Fibrations</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter I, Section 7: equivariant fibrations</h1>
+
+<p>The definition of a <code>G</code>-fibration (p. 53) and Exercises 4–9 of (7.5) (pp. 53–54) of T. tom Dieck, *Transformation Groups*. A <code>G</code>-fibration is <code>TopComb.IsEquivariantFibration</code>: a <code>G</code>-map with the homotopy lifting property for all <code>G</code>-spaces <code>X</code>. Homotopies are maps on <code>[0, 1] × X</code>, where the book writes <code>X × I</code>. <code>TopComb.IsEquivariantFibration.{w} p</code> refers to the test spaces <code>X</code> in the universe <code>w</code>; each statement says which universes occur.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterI.Section7Fibrations</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3afac5cefe0abf4e">
+<h3><a href="#d-3afac5cefe0abf4e">TomDieck.definition_I_7_fibration</a></h3>
+<p>The definition of a <code>G</code>-fibration (p. 53). A <code>G</code>-map <code>p : E → B</code> is a <code>G</code>-fibration if for all <code>G</code>-spaces <code>X</code>, all <code>G</code>-maps <code>f : X → E</code> and all <code>G</code>-homotopies <code>φ</code> with <code>φ(0, x) = p f(x)</code> there is a <code>G</code>-homotopy <code>Φ</code> with <code>p Φ = φ</code> and <code>Φ(0, x) = f(x)</code>. The spaces <code>X</code> are those in the universe <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem definition_I_7_fibration (p : EquivariantMap G E B) :
+    IsEquivariantFibration.{w} p ↔
+      ∀ (X : Type w) [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+        (f : EquivariantMap G X E) (φ : C(I × X, B)),
+        (∀ (g : G) t x, φ (t, g • x) = g • φ (t, x)) → (∀ x, φ (0, x) = p (f x)) →
+          ∃ Φ : C(I × X, E), (∀ (g : G) t x, Φ (t, g • x) = g • Φ (t, x)) ∧
+            (∀ z, p (Φ z) = φ z) ∧ ∀ x, Φ (0, x) = f x</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-3afac5cefe0abf4e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de67d9fbf923040f">
+<h3><a href="#d-de67d9fbf923040f">TomDieck.definition_I_7_fibration_universe</a></h3>
+<p>The definition of a <code>G</code>-fibration (p. 53), the choice of the universe. If <code>p : E → B</code> has the homotopy lifting property for the <code>G</code>-spaces in the universe of <code>E</code> and <code>B</code>, it has it for the <code>G</code>-spaces in every universe.</p><pre class="source" tabindex="0"><code>theorem definition_I_7_fibration_universe {p : EquivariantMap G E B}
+    (hp : IsEquivariantFibration.{max u v} p) : IsEquivariantFibration.{w} p</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-de67d9fbf923040f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a9834d6cf7e6e962">
+<h3><a href="#d-a9834d6cf7e6e962">TomDieck.exercise_I_7_5_4_i</a></h3>
+<p>Exercise I.(7.5).4 (i) (p. 53). If <code>p : E → B</code> is a <code>G</code>-fibration and <code>H</code> a subgroup of <code>G</code>, the map <code>p^H : E^H → B^H</code> is an ordinary fibration.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_4_i {p : EquivariantMap G E B} (hp : IsEquivariantFibration.{max u v} p)
+    (H : Subgroup G) :
+    TauCeti.IsHurewiczFibration.{w} fun e : fixedPoints H E =&gt;
+      (⟨p e, p.apply_mem_fixedPoints e.2⟩ : fixedPoints H B)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a9834d6cf7e6e962/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a9d900d1e881d753">
+<h3><a href="#d-a9d900d1e881d753">TomDieck.exercise_I_7_5_4_ii</a></h3>
+<p>Exercise I.(7.5).4 (ii) (p. 53). A <code>G</code>-fibration is an <code>H</code>-fibration for every subgroup <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_4_ii {p : EquivariantMap G E B} (hp : IsEquivariantFibration.{max u v} p)
+    (H : Subgroup G) : IsEquivariantFibration.{w} (p.restrictSubgroup H)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a9d900d1e881d753/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ece76041c9d083f1">
+<h3><a href="#d-ece76041c9d083f1">TomDieck.exercise_I_7_5_4_iii</a></h3>
+<p>Exercise I.(7.5).4 (iii) (p. 53). If <code>p : E → B</code> is a <code>G</code>-fibration and <code>H</code> a subgroup of <code>G</code>, the restriction <code>p⁻¹(B^H) → B^H</code> is an <code>NH</code>-fibration.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_4_iii {p : EquivariantMap G E B} (hp : IsEquivariantFibration.{max u v} p)
+    (H : Subgroup G) :
+    IsEquivariantFibration.{w} ((p.restrictSubgroup
+      (Subgroup.normalizer (H : Set G))).restrictPreimage (fixedSubMulAction H B))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-ece76041c9d083f1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a79984b2a928ab6">
+<h3><a href="#d-8a79984b2a928ab6">TomDieck.exercise_I_7_5_5</a></h3>
+<p>Exercise I.(7.5).5 (pp. 53–54). Let <code>G</code> be a compact group, <code>p : E → B</code> a <code>G</code>-map and <code>(V_j)</code> a numerable covering of <code>B</code> by <code>G</code>-sets. If the restrictions <code>p⁻¹(V_j) → V_j</code> are <code>G</code>-fibrations, <code>p</code> is a <code>G</code>-fibration. The test spaces of the hypothesis and of the conclusion are those of the same universe <code>w</code>, which is arbitrary.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_5 [IsTopologicalGroup G] [CompactSpace G] [ContinuousSMul G B]
+    {p : EquivariantMap G E B} (V : ι → SubMulAction G B) (ρ : PartitionOfUnity ι B)
+    (hρV : ∀ j, Function.support (ρ j) ⊆ V j)
+    (hp : ∀ j, IsEquivariantFibration.{w} (p.restrictPreimage (V j))) :
+    IsEquivariantFibration.{w} p</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-8a79984b2a928ab6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8597388a2336c480">
+<h3><a href="#d-8597388a2336c480">TomDieck.exercise_I_7_5_5_invariant</a></h3>
+<p>Exercise I.(7.5).5 (pp. 53–54) for an arbitrary topological group <code>G</code>, when the functions <code>ρ_j</code> of the partition of unity are <code>G</code>-invariant.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_5_invariant {p : EquivariantMap G E B} (V : ι → SubMulAction G B)
+    (ρ : PartitionOfUnity ι B) (hρ : ∀ j (g : G) b, ρ j (g • b) = ρ j b)
+    (hρV : ∀ j, Function.support (ρ j) ⊆ V j)
+    (hp : ∀ j, IsEquivariantFibration.{w} (p.restrictPreimage (V j))) :
+    IsEquivariantFibration.{w} p</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-8597388a2336c480/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-92864981bc0f02bf">
+<h3><a href="#d-92864981bc0f02bf">TomDieck.exercise_I_7_5_6</a></h3>
+<p>Exercise I.(7.5).6 (p. 54). Let <code>G</code> be a compact Lie group and <code>E</code> a completely regular <code>G</code>-space with orbits only of type <code>G/H</code>, such that <code>E/G</code> is paracompact. Then <code>E → E/G</code> is a <code>G</code>-fibration, where <code>G</code> acts trivially on <code>E/G</code>. Test spaces in every universe are allowed.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_6 [CompletelyRegularSpace E] [T2Space E]
+    [ParacompactSpace (orbitRel.Quotient G E)] {H : Subgroup G}
+    (hE : ∀ x : E, IsOrbitOfType (orbit G x) H) :
+    letI : MulAction G (orbitRel.Quotient G E)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-92864981bc0f02bf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a33574c6688299b9">
+<h3><a href="#d-a33574c6688299b9">TomDieck.exercise_I_7_5_7</a></h3>
+<p>Exercise I.(7.5).7 (p. 54). Let <code>H</code> be a closed subgroup of the compact Lie group <code>G</code>. Any <code>G</code>-map <code>p : E → G/H</code> is a <code>G</code>-fibration. Test spaces in every universe are allowed.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_7 (H : Subgroup G) (hH : IsClosed (H : Set G))
+    (p : EquivariantMap G E (G ⧸ H)) : IsEquivariantFibration.{w} p</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a33574c6688299b9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a38f895ab3204f19">
+<h3><a href="#d-a38f895ab3204f19">TomDieck.exercise_I_7_5_8</a></h3>
+<p>Exercise I.(7.5).8 (p. 54). Let <code>G</code> be a compact Lie group, <code>H</code> a closed subgroup and <code>p : E → B</code> a <code>G</code>-map into a Hausdorff <code>G</code>-space <code>B</code> which has only orbits of type <code>G/H</code>. Then <code>p</code> is a <code>G</code>-fibration if and only if <code>p⁻¹(B^H) → B^H</code> is an <code>NH</code>-fibration. The numerability of <code>B^H → B^H/NH</code> is not used.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_8 [IsTopologicalGroup G] {H : Subgroup G} (hH : IsClosed (H : Set G))
+    {B : Type v} [TopologicalSpace B] [T2Space B] [MulAction G B] [ContinuousSMul G B]
+    (hB : ∀ b : B, IsOrbitOfType (orbit G b) H) (p : EquivariantMap G E B) :
+    IsEquivariantFibration.{max u v} p ↔
+      IsEquivariantFibration.{max u v} ((p.restrictSubgroup
+        (Subgroup.normalizer (H : Set G))).restrictPreimage (fixedSubMulAction H B))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a38f895ab3204f19/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1b992c269f80f3e3">
+<h3><a href="#d-1b992c269f80f3e3">TomDieck.exercise_I_7_5_9</a></h3>
+<p>Exercise I.(7.5).9 (p. 54). Let <code>G</code> be a compact group, <code>p : E → B</code> and <code>p' : E' → B</code> <code>G</code>-maps, <code>f : E → E'</code> a <code>G</code>-map over <code>B</code> and <code>(V_j)</code> a numerable covering of <code>B</code> by <code>G</code>-sets. If the maps <code>p⁻¹(V_j) → p'⁻¹(V_j)</code> induced by <code>f</code> are <code>G</code>-fibre homotopy equivalences, <code>f</code> is a <code>G</code>-fibre homotopy equivalence.</p><pre class="source" tabindex="0"><code>theorem exercise_I_7_5_9 [IsTopologicalGroup G] [CompactSpace G] [ContinuousSMul G B]
+    {p : EquivariantMap G E B} {p&#39; : EquivariantMap G E&#39; B} {f : EquivariantMap G E E&#39;}
+    (hf : ∀ x, p&#39; (f x) = p x) (V : ι → SubMulAction G B) (ρ : PartitionOfUnity ι B)
+    (hρV : ∀ j, Function.support (ρ j) ⊆ V j)
+    (h : ∀ j, IsEquivariantFiberHomotopyEquiv (p.restrictPreimage (V j))
+      (p&#39;.restrictPreimage (V j)) (equivariantRestrictOver f hf (V j))) :
+    IsEquivariantFiberHomotopyEquiv p p&#39; f</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-1b992c269f80f3e3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section7Fibrations.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISection7Fibrations.lean#L93">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.EquivariantFibration.OrbitTypes/">TopComb.TransformationGroups.EquivariantFibration.OrbitTypes</a><a class="ref" href="../../modules/TopComb.TransformationGroups.EquivariantFibration.FiberHomotopyEquivalence/">TopComb.TransformationGroups.EquivariantFibration.FiberHomotopyEquivalence</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

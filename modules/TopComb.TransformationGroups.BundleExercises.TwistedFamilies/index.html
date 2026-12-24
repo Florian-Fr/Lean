@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.BundleExercises.TwistedFamilies · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.BundleExercises.TwistedFamilies of TopComb. Twisted bundles and the family of graph subgroups. Let α : Γ → Aut(G) be a continuous action by automorphisms and L = G ⋊[α] Γ.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BundleExercises.TwistedFamilies/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.BundleExercises.TwistedFamilies">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.BundleExercises.TwistedFamilies of TopComb. Twisted bundles and the family of graph subgroups. Let α : Γ → Aut(G) be a continuous action by automorphisms and L = G ⋊[α] Γ.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BundleExercises.TwistedFamilies/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.BundleExercises.TwistedFamilies">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.BundleExercises.TwistedFamilies of TopComb. Twisted bundles and the family of graph subgroups. Let α : Γ → Aut(G) be a continuous action by automorphisms and L = G ⋊[α] Γ.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TwistedFamilies</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Twisted bundles and the family of graph subgroups</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>Let <code>α : Γ → Aut(G)</code> be a continuous action by automorphisms and <code>L = G ⋊[α] Γ</code>. A <code>(Γ, α, G)</code>-bundle <code>p : X → B</code> (T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), I.(8.7)) makes <code>X</code> a space with an action of <code>L</code>. The local objects are the homogeneous spaces of the graphs of crossed maps; these subgroups form the family <code>TwistedBundle.graphFamily α</code>. This module translates numerability and universality of twisted bundles into statements on <code>L</code>-spaces.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.BundleExercises.TwistedFamilies</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-53035ccf4f3ee4b1">
+<h3><a href="#d-53035ccf4f3ee4b1">TopComb.BundleChart.congrBase</a></h3>
+<p>A chart of <code>p</code> gives a chart of <code>q = e ∘ p</code> for a homeomorphism <code>e</code> of the base.</p><pre class="source" tabindex="0"><code>def BundleChart.congrBase {p : E → B} (φ : BundleChart K p) (e : B ≃ₜ C) {q : E → C}
+    (hq : ∀ x, q x = e (p x)) : BundleChart K q where
+  base := e.symm ⁻¹&#39; φ.base
+  isOpen_base := φ.isOpen_base.preimage e.symm.continuous
+  toHomeomorph := ((Homeomorph.refl K).prodCongr
+      (e.symm.subtype (p := (· ∈ e.symm ⁻¹&#39; φ.base)) (q := (· ∈ φ.base)) fun _ =&gt; Iff.rfl)).trans
+    (φ.toHomeomorph.trans (Homeomorph.setCongr (by
+      ext x
+      rw [mem_preimage, mem_preimage, mem_preimage, hq, e.symm_apply_apply])))
+  proj_toHomeomorph z := (hq _).trans ((congrArg e (φ.proj_toHomeomorph _)).trans
+    (e.apply_symm_apply _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-47c237b6f2bf2b2d">
+<h3><a href="#d-47c237b6f2bf2b2d">TopComb.HasEquivariantCharts.congrBase</a></h3>
+<p>A principal bundle stays a principal bundle after a homeomorphism of its base.</p><pre class="source" tabindex="0"><code>theorem HasEquivariantCharts.congrBase {p : E → B} (h : HasEquivariantCharts K p) (e : B ≃ₜ C)
+    {q : E → C} (hq : ∀ x, q x = e (p x)) : HasEquivariantCharts K q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f634c852e71fe61">
+<h3><a href="#d-5f634c852e71fe61">TopComb.TwistedBundle.semidirectAction</a></h3>
+<p>Actions of <code>G</code> and <code>Γ</code> on <code>X</code> with <code>γ (g x) = α_γ(g) (γ x)</code> give the action <code>(g, γ) x = g (γ x)</code> of the semidirect product <code>G ⋊[α] Γ</code>.</p><pre class="source" tabindex="0"><code>abbrev semidirectAction (ht : ∀ (γ : Γ) (g : G) (x : X), γ • (g • x) = α γ g • (γ • x)) :
+    MulAction (G ⋊[α] Γ) X where
+  smul a x := a.left • (a.right • x)
+  one_smul x := by
+    change (1 : G) • ((1 : Γ) • x) = x
+    rw [one_smul, one_smul]
+  mul_smul a b x := by
+    change (a.left * α a.right b.left) • ((a.right * b.right) • x) =
+      a.left • (a.right • (b.left • (b.right • x)))
+    rw [mul_smul, mul_smul, ht]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02e41657ab7a3422">
+<h3><a href="#d-02e41657ab7a3422">TopComb.TwistedBundle.semidirectAction_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem semidirectAction_apply (a : G ⋊[α] Γ) (x : X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d9e821dbdf59806">
+<h3><a href="#d-7d9e821dbdf59806">TopComb.TwistedBundle.semidirectAction_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem semidirectAction_inl (g : G) (x : X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-306218db15b20535">
+<h3><a href="#d-306218db15b20535">TopComb.TwistedBundle.semidirectAction_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem semidirectAction_inr (γ : Γ) (x : X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ecdfb271336d8f11">
+<h3><a href="#d-ecdfb271336d8f11">TopComb.TwistedBundle.orbitBaseAction</a></h3>
+<p>The action of <code>Γ</code> on the orbit space of the structure group.</p><pre class="source" tabindex="0"><code>abbrev orbitBaseAction (ht : ∀ (γ : Γ) (g : G) (x : X), γ • (g • x) = α γ g • (γ • x)) :
+    MulAction Γ (orbitRel.Quotient G X) where
+  smul γ := Quotient.map (fun x =&gt; γ • x) (by
+    rintro x y ⟨g, rfl⟩
+    exact ⟨α γ g, (ht γ g y).symm⟩)
+  one_smul := by
+    rintro ⟨x⟩
+    exact congrArg (Quotient.mk (orbitRel G X)) (one_smul Γ x)
+  mul_smul := by
+    rintro γ δ ⟨x⟩
+    exact congrArg (Quotient.mk (orbitRel G X)) (mul_smul γ δ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-39022c4102942bda">
+<h3><a href="#d-39022c4102942bda">TopComb.TwistedBundle.continuousSMul_semidirectAction</a></h3>
+<p>If the actions of <code>G</code> and <code>Γ</code> are continuous, so is the action of the semidirect product.</p><pre class="source" tabindex="0"><code>theorem continuousSMul_semidirectAction [ContinuousSMul G X] [ContinuousSMul Γ X] :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-697cbc2a0f62f8fd">
+<h3><a href="#d-697cbc2a0f62f8fd">TopComb.TwistedBundle.graphFamily</a></h3>
+<p>The family of the graph subgroups of the local objects of <code>(Γ, α, G)</code>-bundles.</p><pre class="source" tabindex="0"><code>def graphFamily (α : Γ →* MulAut G) : Set (Subgroup (G ⋊[α] Γ)) :=
+  range fun i : LocalIndex α =&gt; i.t.graph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7135b023d81b7967">
+<h3><a href="#d-7135b023d81b7967">TopComb.TwistedBundle.graph_mem_graphFamily</a></h3>
+<pre class="source" tabindex="0"><code>theorem graph_mem_graphFamily (i : LocalIndex α) : i.t.graph ∈ graphFamily α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-35cadc3a6f6db9b1">
+<h3><a href="#d-35cadc3a6f6db9b1">TopComb.TwistedBundle.isFamilyNumerable_joinTotal</a></h3>
+<p>The universal total space is numerable for the family of graph subgroups.</p><pre class="source" tabindex="0"><code>theorem isFamilyNumerable_joinTotal : IsFamilyNumerable (graphFamily α) (JoinTotal α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-057df1ee4163c0f2">
+<h3><a href="#d-057df1ee4163c0f2">TopComb.TwistedBundle.isFamilyNumerable_iff_nonempty_joinMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFamilyNumerable_iff_nonempty_joinMap {X : Type u} [TopologicalSpace X]
+    [MulAction (G ⋊[α] Γ) X] : IsFamilyNumerable (graphFamily α) X ↔
+      Nonempty (EquivariantMap (G ⋊[α] Γ) X (JoinTotal α))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-05321d4f715518e5">
+<h3><a href="#d-05321d4f715518e5">TopComb.TwistedBundleMap</a></h3>
+<p>A bundle map between <code>(Γ, α, G)</code>-bundles <code>p : X → B</code> and <code>p' : X' → B'</code> (tom Dieck, *Transformation Groups*, p. 56): a map of the total spaces which commutes with <code>G</code> and <code>Γ</code>, over a <code>Γ</code>-map of the bases.</p><pre class="source" tabindex="0"><code>structure TwistedBundleMap (p : X → B) (p&#39; : X&#39; → B&#39;) where
+   
+  total : C(X, X&#39;)
+   
+  base : C(B, B&#39;)
+  map_left : ∀ (g : G) x, total (g • x) = g • total x
+  map_right : ∀ (γ : Γ) x, total (γ • x) = γ • total x
+  map_base : ∀ (γ : Γ) b, base (γ • b) = γ • base b
+  proj : ∀ x, p&#39; (total x) = base (p x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L122">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3d79ad00ab317f83">
+<h3><a href="#d-3d79ad00ab317f83">TopComb.TwistedBundleMap.id</a></h3>
+<p>The identity bundle map.</p><pre class="source" tabindex="0"><code>protected def id (p : X → B) : TwistedBundleMap Γ G p p :=
+  ⟨.id X, .id B, fun _ _ =&gt; rfl, fun _ _ =&gt; rfl, fun _ _ =&gt; rfl, fun _ =&gt; rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L127">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-42470cd68827828d">
+<h3><a href="#d-42470cd68827828d">TopComb.TwistedBundleMap.comp</a></h3>
+<p>The composition of two bundle maps.</p><pre class="source" tabindex="0"><code>def comp (ψ : TwistedBundleMap Γ G p&#39; p&#39;&#39;) (φ : TwistedBundleMap Γ G p p&#39;) :
+    TwistedBundleMap Γ G p p&#39;&#39; where
+  total := ψ.total.comp φ.total
+  base := ψ.base.comp φ.base
+  map_left g x := by simp [φ.map_left, ψ.map_left]
+  map_right γ x := by simp [φ.map_right, ψ.map_right]
+  map_base γ b := by simp [φ.map_base, ψ.map_base]
+  proj x := by simp [φ.proj, ψ.proj]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-717e20e241d7745c">
+<h3><a href="#d-717e20e241d7745c">TopComb.TwistedBundleMap.Homotopic</a></h3>
+<p>Two bundle maps are homotopic as bundle maps if they are joined by a homotopy of pairs of maps each of which is a bundle map.</p><pre class="source" tabindex="0"><code>def Homotopic (φ ψ : TwistedBundleMap Γ G p p&#39;) : Prop :=
+  ∃ (H : φ.total.Homotopy ψ.total) (k : φ.base.Homotopy ψ.base), ∀ t,
+    (∀ (g : G) x, H (t, g • x) = g • H (t, x)) ∧ (∀ (γ : Γ) x, H (t, γ • x) = γ • H (t, x)) ∧
+      (∀ (γ : Γ) b, k (t, γ • b) = γ • k (t, b)) ∧ ∀ x, p&#39; (H (t, x)) = k (t, p x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4d4d55d8e57f2c82">
+<h3><a href="#d-4d4d55d8e57f2c82">TopComb.TwistedBundleMap.Homotopic.base</a></h3>
+<p>Homotopic bundle maps cover <code>Γ</code>-homotopic maps of the bases.</p><pre class="source" tabindex="0"><code>theorem Homotopic.base {φ ψ : TwistedBundleMap Γ G p p&#39;} (h : φ.Homotopic ψ) :
+    EquivariantHomotopic (⟨φ.base, φ.map_base⟩ : EquivariantMap Γ B B&#39;) ⟨ψ.base, ψ.map_base⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L151">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-033a4047eebccf48">
+<h3><a href="#d-033a4047eebccf48">TopComb.IsTwistedBundle.exists_baseFamily</a></h3>
+<p>A family of maps of total spaces commuting with <code>G</code> and <code>Γ</code> descends to the bases.</p><pre class="source" tabindex="0"><code>theorem exists_baseFamily {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;] [TopologicalSpace B&#39;]
+    [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;} (h&#39; : IsTwistedBundle α p&#39;)
+    {T : Type*} [TopologicalSpace T] (F : C(T × X, X&#39;))
+    (hG : ∀ t (g : G) x, F (t, g • x) = g • F (t, x))
+    (hΓ : ∀ t (γ : Γ) x, F (t, γ • x) = γ • F (t, x)) :
+    ∃ f : C(T × B, B&#39;), (∀ t (γ : Γ) b, f (t, γ • b) = γ • f (t, b)) ∧
+      ∀ t x, p&#39; (F (t, x)) = f (t, p x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L228">Source · L228 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1bf79bca58097f4e">
+<h3><a href="#d-1bf79bca58097f4e">TopComb.IsTwistedBundle.exists_bundleMap</a></h3>
+<p>A map of total spaces which commutes with <code>G</code> and <code>Γ</code> is part of a bundle map.</p><pre class="source" tabindex="0"><code>theorem exists_bundleMap {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;] [TopologicalSpace B&#39;]
+    [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;} (h&#39; : IsTwistedBundle α p&#39;)
+    (F : C(X, X&#39;)) (hG : ∀ (g : G) x, F (g • x) = g • F x)
+    (hΓ : ∀ (γ : Γ) x, F (γ • x) = γ • F x) :
+    ∃ φ : TwistedBundleMap Γ G p p&#39;, φ.total = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L167">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-64686d407a1e2210">
+<h3><a href="#d-64686d407a1e2210">TopComb.IsTwistedBundle.homotopic_of</a></h3>
+<p>Two bundle maps are homotopic as bundle maps if the maps of the total spaces are homotopic through maps which commute with <code>G</code> and <code>Γ</code>.</p><pre class="source" tabindex="0"><code>theorem homotopic_of {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;] [TopologicalSpace B&#39;]
+    [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;} (h&#39; : IsTwistedBundle α p&#39;)
+    {φ ψ : TwistedBundleMap Γ G p p&#39;} (H : φ.total.Homotopy ψ.total)
+    (hG : ∀ t (g : G) x, H (t, g • x) = g • H (t, x))
+    (hΓ : ∀ t (γ : Γ) x, H (t, γ • x) = γ • H (t, x)) : φ.Homotopic ψ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L264">Source · L264 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L175">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d45d6b13c66444d9">
+<h3><a href="#d-d45d6b13c66444d9">TopComb.IsTwistedBundle.action_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem action_inl (g : G) (x : X) : letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L276">Source · L276 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1cba332be8f23aae">
+<h3><a href="#d-1cba332be8f23aae">TopComb.IsTwistedBundle.action_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem action_inr (γ : Γ) (x : X) : letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L279">Source · L279 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L191">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eacb13de00cbc3f7">
+<h3><a href="#d-eacb13de00cbc3f7">TopComb.IsTwistedBundle.equivariantMap</a></h3>
+<p>A bundle map as an equivariant map for the semidirect product.</p><pre class="source" tabindex="0"><code>def equivariantMap {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;] [TopologicalSpace B&#39;]
+    [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;} (h&#39; : IsTwistedBundle α p&#39;)
+    (φ : TwistedBundleMap Γ G p p&#39;) :
+    letI := h.action
+    letI := h&#39;.action
+    EquivariantMap (G ⋊[α] Γ) X X&#39; :=
+  letI := h.action
+  letI := h&#39;.action
+  ⟨φ.total, fun a x =&gt; by
+    change φ.total (a.left • (a.right • x)) = a.left • (a.right • φ.total x)
+    rw [φ.map_left, φ.map_right]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L199">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-477a58b1eb5d5f1c">
+<h3><a href="#d-477a58b1eb5d5f1c">TopComb.IsTwistedBundle.exists_bundleMap_of_equivariantMap</a></h3>
+<p>An equivariant map for the semidirect product is part of a bundle map.</p><pre class="source" tabindex="0"><code>theorem exists_bundleMap_of_equivariantMap {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;]
+    [TopologicalSpace B&#39;] [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;}
+    (h&#39; : IsTwistedBundle α p&#39;) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L296">Source · L296 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50f685601f8aee28">
+<h3><a href="#d-50f685601f8aee28">TopComb.IsTwistedBundle.homotopic_iff</a></h3>
+<p>Two bundle maps are homotopic as bundle maps if and only if they are homotopic as equivariant maps for the semidirect product.</p><pre class="source" tabindex="0"><code>theorem homotopic_iff {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;] [TopologicalSpace B&#39;]
+    [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;} (h&#39; : IsTwistedBundle α p&#39;)
+    {φ ψ : TwistedBundleMap Γ G p p&#39;} :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L314">Source · L314 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa93c8f22a7dbae4">
+<h3><a href="#d-aa93c8f22a7dbae4">TopComb.IsTwistedBundle.isNumerable_of_bundleMap</a></h3>
+<p>A twisted bundle with a bundle map to a numerable twisted bundle is numerable.</p><pre class="source" tabindex="0"><code>theorem isNumerable_of_bundleMap {X&#39; B&#39; : Type*} [TopologicalSpace X&#39;] [TopologicalSpace B&#39;]
+    [MulAction G X&#39;] [MulAction Γ X&#39;] [MulAction Γ B&#39;] {p&#39; : X&#39; → B&#39;} {h&#39; : IsTwistedBundle α p&#39;}
+    (hn : h&#39;.IsNumerable) (φ : TwistedBundleMap Γ G p p&#39;) : h.IsNumerable</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de511dbb3ba8894b">
+<h3><a href="#d-de511dbb3ba8894b">TopComb.IsTwistedBundle.isNumerable_iff_isFamilyNumerable</a></h3>
+<p>Numerable twisted bundles as numerable <code>L</code>-spaces, <code>L = G ⋊[α] Γ</code>: a twisted bundle is numerable if and only if its total space is numerable for the family of graph subgroups.</p><pre class="source" tabindex="0"><code>theorem isNumerable_iff_isFamilyNumerable [IsTopologicalGroup Γ] [IsTopologicalGroup G] :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L366">Source · L366 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eded27fc22141024">
+<h3><a href="#d-eded27fc22141024">TopComb.TwistedBundle.hasEquivariantCharts_of_isFamilyNumerable</a></h3>
+<p>The orbit projection of the structure group is a principal bundle if the total space is numerable for the family of graph subgroups.</p><pre class="source" tabindex="0"><code>theorem hasEquivariantCharts_of_isFamilyNumerable
+    (hX : letI := semidirectAction ht; IsFamilyNumerable (graphFamily α) X) :
+    HasEquivariantCharts G (Quotient.mk (orbitRel G X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L403">Source · L403 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L239">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-192687e029294ff7">
+<h3><a href="#d-192687e029294ff7">TopComb.TwistedBundle.isTwistedBundle_of_isFamilyNumerable</a></h3>
+<p>Twisted bundles from numerable <code>L</code>-spaces, <code>L = G ⋊[α] Γ</code>. Let the total space be numerable for the family of graph subgroups, and let <code>p</code> be an open quotient map whose fibres are the orbits of the structure group and which commutes with <code>Γ</code>. Then <code>p</code> is a <code>(Γ, α, G)</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem isTwistedBundle_of_isFamilyNumerable {B : Type v} [TopologicalSpace B] [MulAction Γ B]
+    {p : X → B} (hp : IsOpenQuotientMap p) (hinv : ∀ (g : G) x, p (g • x) = p x)
+    (hfib : ∀ x y, p x = p y → ∃ g : G, g • x = y) (hΓ : ∀ (γ : Γ) x, p (γ • x) = γ • p x)
+    (hX : letI := semidirectAction ht; IsFamilyNumerable (graphFamily α) X) :
+    IsTwistedBundle α p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L430">Source · L430 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L247">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f273e81debd0773b">
+<h3><a href="#d-f273e81debd0773b">TopComb.TwistedBundle.isTwistedBundle_orbitProj</a></h3>
+<p>The orbit projection <code>X → X / G</code> of a numerable <code>L</code>-space is a <code>(Γ, α, G)</code>-bundle.</p><pre class="source" tabindex="0"><code>theorem isTwistedBundle_orbitProj
+    (hX : letI := semidirectAction ht; IsFamilyNumerable (graphFamily α) X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BundleExercises/TwistedFamilies.lean#L448">Source · L448 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BundleExercises.lean#L255">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.TwistedClassification/">TopComb.TransformationGroups.TwistedClassification</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.JoinModels/">TopComb.EquivariantHomotopy.FamilyHomology.JoinModels</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BundleExercises.UniversalTwistedBundles/">TopComb.TransformationGroups.BundleExercises.UniversalTwistedBundles</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SmoothBundles.AssociatedVectorBundle/">TopComb.TransformationGroups.SmoothBundles.AssociatedVectorBundle</a><a class="ref" href="../../modules/TopComb.TransformationGroups.TwoOrbitExamples.QuaternionicTorusBundle/">TopComb.TransformationGroups.TwoOrbitExamples.QuaternionicTorusBundle</a><a class="ref" href="../../modules/TopComb.TransformationGroups.TwoOrbitExamples.UnitaryTorusBundle/">TopComb.TransformationGroups.TwoOrbitExamples.UnitaryTorusBundle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KushkuleyBalanov.Chapter3.SemifreeCylinder · TopComb</title>
+<meta name="description" content="Lean module KushkuleyBalanov.Chapter3.SemifreeCylinder of the formalization of Degree theory for equivariant maps. Chapter 3. Prescribed normal germs on a semifree cylinder. An equivariant map on the moving spheres gives a conical extension of the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.SemifreeCylinder/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KushkuleyBalanov.Chapter3.SemifreeCylinder">
+<meta property="og:description" content="Lean module KushkuleyBalanov.Chapter3.SemifreeCylinder of the formalization of Degree theory for equivariant maps. Chapter 3. Prescribed normal germs on a semifree cylinder. An equivariant map on the moving spheres gives a conical extension of the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.SemifreeCylinder/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KushkuleyBalanov.Chapter3.SemifreeCylinder">
+<meta name="twitter:description" content="Lean module KushkuleyBalanov.Chapter3.SemifreeCylinder of the formalization of Degree theory for equivariant maps. Chapter 3. Prescribed normal germs on a semifree cylinder. An equivariant map on the moving spheres gives a conical extension of the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/KushkuleyBalanov/">KushkuleyBalanov</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SemifreeCylinder</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Degree theory for equivariant maps &nbsp; / &nbsp; Module</span>
+<h1>Chapter 3. Prescribed normal germs on a semifree cylinder</h1>
+
+<p>An equivariant map on the moving spheres gives a conical extension of the data on the fixed cylinder. After changing its ends and perturbing on the free part, the same normal map works near every fixed zero.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import KushkuleyBalanov.Chapter3.SemifreeCylinder</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-dc595fd51f072af8">
+<h3><a href="#d-dc595fd51f072af8">KushkuleyBalanov.IsSemifreeCylinder</a></h3>
+<p>The cylinder equation with prescribed ends and fixed restriction, and regular zeros on the free part, including avoidance in strict deficit.</p><pre class="source" tabindex="0"><code>structure IsSemifreeCylinder (F : C(S × I, V)) : Prop where
+  equivariant : ∀ g x t, F (orthogonalSphereMap ρ g x, t) = μ g (F (x, t))
+  left : ∀ x, F (x, 0) = φ x
+  right : ∀ x, F (x, 1) = ψ x
+  bound : ∀ p, ‖F p‖ ≤ 1
+  fixed : ∀ x t, F (fixedSphereIncl ρ x, t) = (f (x, t) : V)
+  regular : RegularCylinderOff (EuclideanSpace ℝ (Fin n)) (range (fixedSphereIncl ρ)) F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-370736b8a379abfa">
+<h3><a href="#d-370736b8a379abfa">KushkuleyBalanov.exists_cylinder_of_subaction_model</a></h3>
+<p>Adjoin a free complement to the cylinder over the fixed points of a subgroup action. The extension retains the larger group symmetry as well as the model at all zeros of the prescribed cylinder.</p><pre class="source" tabindex="0"><code>theorem exists_cylinder_of_subaction_model {J : Type*} [Group J] (ι : J →* G)
+    (hi : ∀ g x, x ∈ sphereFixedSpace (ρ.comp ι) → ρ g x ∈ sphereFixedSpace (ρ.comp ι))
+    (hf : ∀ x : S, x.val ∉ sphereFixedSpace (ρ.comp ι) → ∀ g, ρ g x.val = x.val → g = 1)
+    (d : C(sphere (0 : sphereFixedSpace (ρ.comp ι)) 1 × I, sphereFixedSpace (μ.comp ι)))
+    (hleft : ∀ x, (d (x, 0) : V) = φ (fixedSphereIncl (ρ.comp ι) x))
+    (hright : ∀ x, (d (x, 1) : V) = ψ (fixedSphereIncl (ρ.comp ι) x))
+    (A : C(S × I, V)) (he : ∀ g x t, A (orthogonalSphereMap ρ g x, t) = μ g (A (x, t)))
+    (ha : ∀ p, ‖A p‖ ≤ 1)
+    (hh : ∀ x t, A (fixedSphereIncl (ρ.comp ι) x, t) = (d (x, t) : V))
+    (hz : ∀ p, p.1 ∈ range (fixedSphereIncl (ρ.comp ι)) → A p = 0 →
+      ∀ᶠ q in 𝓝 p, A q = 0 → q.1 ∈ range (fixedSphereIncl (ρ.comp ι))) :
+    ∃ F : C(S × I, V), (∀ g x t, F (orthogonalSphereMap ρ g x, t) = μ g (F (x, t))) ∧
+      IsSemifreeCylinder (n := n) (ρ.comp ι) (μ.comp ι) φ ψ d F ∧
+      ∀ p, d p = 0 → F =ᶠ[𝓝 (fixedSphereIncl (ρ.comp ι) p.1, p.2)] A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1444">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a55e5cf2bba154fd">
+<h3><a href="#d-a55e5cf2bba154fd">KushkuleyBalanov.exists_semifreeCylinder_of_model</a></h3>
+<p>A model need only be isolating near the prescribed zeros.</p><pre class="source" tabindex="0"><code>theorem exists_semifreeCylinder_of_model
+    (A : C(S × I, V)) (he : ∀ g x t, A (orthogonalSphereMap ρ g x, t) = μ g (A (x, t)))
+    (ha : ∀ p, ‖A p‖ ≤ 1)
+    (hh : ∀ x t, A (fixedSphereIncl ρ x, t) = (f (x, t) : V))
+    (hz : ∀ p, p.1 ∈ range (fixedSphereIncl ρ) → A p = 0 →
+      ∀ᶠ q in 𝓝 p, A q = 0 → q.1 ∈ range (fixedSphereIncl ρ)) :
+    ∃ F : C(S × I, V), IsSemifreeCylinder (n := n) ρ μ φ ψ f F ∧
+      ∀ p : B × I, f p = 0 → F =ᶠ[𝓝 (fixedSphereIncl ρ p.1, p.2)] A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1449">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-76bb6d91203f9078">
+<h3><a href="#d-76bb6d91203f9078">KushkuleyBalanov.lemma_3_8_semifree_prescribed</a></h3>
+<p>Case of Lemma 3.8 for semifree actions with a prescribed normal map. The germ at every fixed zero is exactly the conical model.</p><pre class="source" tabindex="0"><code>theorem lemma_3_8_semifree_prescribed (u : C(D, T))
+    (hu : ∀ (g : G) (x y : D), ρ g x.val.val = y.val.val →
+      μ g (u x).val.val = (u y).val.val) :
+    ∃ F : C(S × I, V), IsSemifreeCylinder (n := n) ρ μ φ ψ f F ∧
+      ∀ p : B × I, f p = 0 →
+        F =ᶠ[𝓝 (fixedSphereIncl ρ p.1, p.2)] normalModel ρ μ f hb u</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-76bb6d91203f9078/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1454">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b4772cbaeceb060">
+<h3><a href="#d-0b4772cbaeceb060">KushkuleyBalanov.IsSemifreeCylinder.zeroSet</a></h3>
+<p>The zeros split into the image of the fixed zeros and the zeros outside the fixed cylinder.</p><pre class="source" tabindex="0"><code>theorem IsSemifreeCylinder.zeroSet :
+    F ⁻¹&#39; {0} = Prod.map (fixedSphereIncl ρ) id &#39;&#39; (f ⁻¹&#39; {0}) ∪
+      {p | p.1 ∉ range (fixedSphereIncl ρ) ∧ F p = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1459">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e351bb11d2e0df8">
+<h3><a href="#d-9e351bb11d2e0df8">KushkuleyBalanov.IsSemifreeCylinder.finite</a></h3>
+<p>If the fixed zeros are finite, the entire zero set is finite.</p><pre class="source" tabindex="0"><code>theorem IsSemifreeCylinder.finite (hf : (f ⁻¹&#39; {0}).Finite) : (F ⁻¹&#39; {0}).Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1464">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3dbaccd4d85efd15">
+<h3><a href="#d-3dbaccd4d85efd15">KushkuleyBalanov.IsSemifreeCylinder.zeroSet_of_lt</a></h3>
+<p>In strict dimension deficit the zeros consist precisely of the prescribed zeros on the fixed cylinder.</p><pre class="source" tabindex="0"><code>theorem IsSemifreeCylinder.zeroSet_of_lt (hlt : finrank ℝ E &lt; finrank ℝ V) :
+    F ⁻¹&#39; {0} = Prod.map (fixedSphereIncl ρ) id &#39;&#39; (f ⁻¹&#39; {0})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/SemifreeCylinder.lean#L179">Source · L179 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/degree-theory-equivariant-maps/AuditChapter3.lean#L1469">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.CylinderModel/">KushkuleyBalanov.Chapter3.CylinderModel</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.NormalModel/">KushkuleyBalanov.Chapter3.NormalModel</a><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.StratumProduct/">KushkuleyBalanov.Chapter3.StratumProduct</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.SemifreeExtension/">KushkuleyBalanov.Chapter3.SemifreeExtension</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

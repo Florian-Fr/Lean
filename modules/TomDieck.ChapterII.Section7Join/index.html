@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterII.Section7Join · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterII.Section7Join of the formalization of Transformation groups (tom Dieck). Chapter II, Section 7: existence of models and fixed points of classifying spaces. T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterII.Section7Join/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterII.Section7Join">
+<meta property="og:description" content="Lean module TomDieck.ChapterII.Section7Join of the formalization of Transformation groups (tom Dieck). Chapter II, Section 7: existence of models and fixed points of classifying spaces. T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterII.Section7Join/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterII.Section7Join">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterII.Section7Join of the formalization of Transformation groups (tom Dieck). Chapter II, Section 7: existence of models and fixed points of classifying spaces. T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section7Join</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter II, Section 7: existence of models and fixed points of classifying spaces</h1>
+
+<p>T. tom Dieck, *Transformation Groups* (de Gruyter, 1987), Section II.7: the existence of a model of the form <code>E𝔉₁ ∪_{E(𝔉₁ ∩ 𝔉)} E𝔉</code> for <code>E(𝔉 ∪ 𝔉₁)</code> (Exercise (7.8), 1, p. 155), and the identifications <code>E𝔉₁^H = EW</code> and <code>(E𝔉₁/E𝔉₂)^H = EW⁺</code> for <code>H</code>-adjacent families (p. 151, after (7.2)). Here <code>EW = W * W * ⋯</code> is Milnor's space for <code>W = NH/H</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterII.Section7Join</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-58a05c31e36b29ca">
+<h3><a href="#d-58a05c31e36b29ca">TomDieck.exercise_II_7_8_1_exists</a></h3>
+<p>Exercise II.(7.8), 1 (p. 155), existence. For open families <code>𝔉</code> and <code>𝔉₁</code> of subgroups of the compact Lie group <code>G</code> there is a model <code>P</code> for <code>E(𝔉 ∪ 𝔉₁)</code> of the form <code>E𝔉₁ ∪_{E(𝔉₁ ∩ 𝔉)} E𝔉</code>: <code>P</code> is the union of closed <code>G</code>-subspaces <code>A₁ = E𝔉₁</code> and <code>A₂ = E𝔉</code>, whose intersection is an <code>E(𝔉₁ ∩ 𝔉)</code> and a closed <code>G</code>-cofibration in both.</p><pre class="source" tabindex="0"><code>theorem exercise_II_7_8_1_exists (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {F F₁ : Set (Subgroup G)} (hF : IsIsotropyFamily F) (hF₁ : IsIsotropyFamily F₁)
+    (hFo : IsOpenFamily F) (hF₁o : IsOpenFamily F₁) :
+    ∃ (P : Type u) (_ : TopologicalSpace P) (_ : MulAction G P) (_ : ContinuousSMul G P)
+      (A₁ A₂ : SubMulAction G P), IsClosed (A₁ : Set P) ∧ IsClosed (A₂ : Set P) ∧
+        (∀ x, x ∈ A₁ ∨ x ∈ A₂) ∧ IsFamilyClassifying F₁ A₁ ∧ IsFamilyClassifying F A₂ ∧
+          IsFamilyClassifying (F₁ ∩ F) (traceSub A₁ A₂) ∧
+            IsGCofibration G (traceSub A₁ A₂ : Set A₂) ∧
+              IsGCofibration G (traceSub A₂ A₁ : Set A₁) ∧ IsFamilyClassifying (F ∪ F₁) P</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-58a05c31e36b29ca/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIISection7Join.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-079b842c2ccfb428">
+<h3><a href="#d-079b842c2ccfb428">TomDieck.IsAdjacentPair.conj_eq_of_le</a></h3>
+<p>For open <code>H</code>-adjacent families <code>𝔉₁ ⊇ 𝔉₂</code> of subgroups of a compact Lie group no conjugate of a member of <code>𝔉₁</code> contains <code>H</code> properly.</p><pre class="source" tabindex="0"><code>theorem IsAdjacentPair.conj_eq_of_le (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {F₁ F₂ : Set (Subgroup G)} {H : Subgroup G} (h : IsAdjacentPair F₁ F₂ H)
+    (hF₁ : IsIsotropyFamily F₁) (hF₂ : IsOpenFamily F₂) :
+    ∀ L ∈ F₁, ∀ g : G, H ≤ conjPreimage g L → conjPreimage g L = H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIISection7Join.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9773030fc124efc6">
+<h3><a href="#d-9773030fc124efc6">TomDieck.IsAdjacentPair.mem</a></h3>
+<p>The group <code>H</code> belongs to <code>𝔉₁</code> if <code>𝔉₁ ⊇ 𝔉₂</code> are <code>H</code>-adjacent.</p><pre class="source" tabindex="0"><code>theorem IsAdjacentPair.mem {F₁ F₂ : Set (Subgroup G)} {H : Subgroup G}
+    (h : IsAdjacentPair F₁ F₂ H) : H ∈ F₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIISection7Join.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-34eb76fd994c6f6d">
+<h3><a href="#d-34eb76fd994c6f6d">TomDieck.fixedPoints_equiv_universalSpace</a></h3>
+<p><code>E𝔉₁^H = EW</code> (p. 151, after (7.2)). Let <code>𝔉₁ ⊇ 𝔉₂</code> be open <code>H</code>-adjacent families for the compact Lie group <code>G</code>, and <code>W = NH/H</code>. For every classifying space <code>E</code> for <code>𝔉₁</code> the <code>W</code>-space <code>E^H</code> is <code>W</code>-homotopy equivalent to <code>EW</code>.</p><pre class="source" tabindex="0"><code>theorem fixedPoints_equiv_universalSpace (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {F₁ F₂ : Set (Subgroup G)} {H : Subgroup G} (h : IsAdjacentPair F₁ F₂ H)
+    (hF₁ : IsIsotropyFamily F₁) (hF₂ : IsOpenFamily F₂) {E : Type u} [TopologicalSpace E]
+    [MulAction G E] [ContinuousSMul G E] (hE : IsFamilyClassifying F₁ E) :
+    Nonempty (EquivariantHomotopyEquiv (NormalizerQuotient H) (MulAction.fixedPoints H E)
+      (MilnorJoin (NormalizerQuotient H)))</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-34eb76fd994c6f6d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIISection7Join.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a01e53a0fd5c4b01">
+<h3><a href="#d-a01e53a0fd5c4b01">TomDieck.quotient_fixedPoints_equiv_universalSpace</a></h3>
+<p><code>(E𝔉₁/E𝔉₂)^H = EW⁺</code> (p. 151, after (7.2)). Let <code>𝔉₁ ⊇ 𝔉₂</code> be open <code>H</code>-adjacent families for the compact Lie group <code>G</code>, <code>W = NH/H</code>, and let <code>(E𝔉₁, E𝔉₂)</code> be a pair of classifying spaces with <code>E𝔉₁</code> Hausdorff and <code>E𝔉₂</code> closed. Then <code>(E𝔉₁/E𝔉₂)^H</code> is pointed <code>W</code>-homotopy equivalent to <code>EW⁺</code>, the disjoint union of <code>EW</code> and a base point.</p><pre class="source" tabindex="0"><code>theorem quotient_fixedPoints_equiv_universalSpace
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G) {F₁ F₂ : Set (Subgroup G)} {H : Subgroup G}
+    (h : IsAdjacentPair F₁ F₂ H) (hF₁ : IsIsotropyFamily F₁) (hF₂ : IsOpenFamily F₂)
+    {E : GTopPair G} [T2Space E.carrier] (hE : IsFamilyPair F₁ F₂ E)
+    (hEc : IsClosed (E.sub : Set E.carrier)) :
+    PointedEquivalent (NormalizerQuotient H)
+      (⟨Collapse.pt E.sub, pt_mem_fixedPoints⟩ : MulAction.fixedPoints H (Collapse E.sub))
+        (.inr .unit : MilnorJoin (NormalizerQuotient H) ⊕ PUnit.{v + 1})</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a01e53a0fd5c4b01/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIISection7Join.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2419095b65527c2">
+<h3><a href="#d-c2419095b65527c2">TomDieck.exercise_II_7_8_5_component</a></h3>
+<p>Exercise II.(7.8), 5 (p. 155), second statement: for a closed subgroup <code>H</code> of the compact Lie group <code>G</code> with normalizer <code>N</code> the component of <code>(G/N)^H</code> which contains <code>eN</code> is a point.</p><pre class="source" tabindex="0"><code>theorem exercise_II_7_8_5_component (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    {H : Subgroup G} (hH : IsClosed (H : Set G)) :
+    connectedComponent (⟨((1 : G) : G ⧸ Subgroup.normalizer (H : Set G)),
+      normalizer_coset_mem_fixedPoints⟩ :
+        MulAction.fixedPoints H (G ⧸ Subgroup.normalizer (H : Set G))) =
+      {⟨((1 : G) : G ⧸ Subgroup.normalizer (H : Set G)), normalizer_coset_mem_fixedPoints⟩}</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c2419095b65527c2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterII/Section7Join.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIISection7Join.lean#L55">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints/">TopComb.EquivariantHomotopy.FamilyHomology.CollapseFixedPoints</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.NormalizerComponent/">TopComb.EquivariantHomotopy.FamilyHomology.NormalizerComponent</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyHomology.UnionPushout/">TopComb.EquivariantHomotopy.FamilyHomology.UnionPushout</a><a class="ref" href="../../modules/TomDieck.ChapterII.Section7/">TomDieck.ChapterII.Section7</a><a class="ref" href="../../modules/TomDieck.ChapterII.Section7Models/">TomDieck.ChapterII.Section7Models</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TomDieck.ChapterII.Section7AdjacentModel/">TomDieck.ChapterII.Section7AdjacentModel</a><a class="ref" href="../../modules/TomDieck.ChapterII.Section7WeylClasses/">TomDieck.ChapterII.Section7WeylClasses</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

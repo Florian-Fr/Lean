@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Nerve.CellCollapse · TopComb</title>
+<meta name="description" content="Lean module TopComb.Nerve.CellCollapse of TopComb. Collapses of cells and collapses of order complexes. D. N. Kozlov, *Combinatorial Algebraic Topology*, Section 6.4, p. 94; collapses of complexes whose cells are products of simplices are used from …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Nerve.CellCollapse/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Nerve.CellCollapse">
+<meta property="og:description" content="Lean module TopComb.Nerve.CellCollapse of TopComb. Collapses of cells and collapses of order complexes. D. N. Kozlov, *Combinatorial Algebraic Topology*, Section 6.4, p. 94; collapses of complexes whose cells are products of simplices are used from …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Nerve.CellCollapse/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Nerve.CellCollapse">
+<meta name="twitter:description" content="Lean module TopComb.Nerve.CellCollapse of TopComb. Collapses of cells and collapses of order complexes. D. N. Kozlov, *Combinatorial Algebraic Topology*, Section 6.4, p. 94; collapses of complexes whose cells are products of simplices are used from …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CellCollapse</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Collapses of cells and collapses of order complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>D. N. Kozlov, *Combinatorial Algebraic Topology*, Section 6.4, p. 94; collapses of complexes whose cells are products of simplices are used from Chapter 11 on.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Nerve.CellCollapse</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-59c4d5d279e2251c">
+<h3><a href="#d-59c4d5d279e2251c">TopComb.IsFreeCellPair</a></h3>
+<p>A free pair of cells. <code>τ &lt; σ</code> are cells in <code>C</code>, and every cell in <code>C</code> above <code>τ</code> lies below <code>σ</code>. In particular <code>σ</code> is maximal, and it is the only maximal cell above <code>τ</code>.</p><pre class="source" tabindex="0"><code>structure IsFreeCellPair (C : Set X) (τ σ : X) : Prop where
+   
+  lower_mem : τ ∈ C
+   
+  upper_mem : σ ∈ C
+   
+  lt : τ &lt; σ
+   
+  le_upper : ∀ ⦃c⦄, c ∈ C → τ ≤ c → c ≤ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L811">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a2b4beaab28650db">
+<h3><a href="#d-a2b4beaab28650db">TopComb.CellCollapsesTo</a></h3>
+<p><code>CellCollapsesTo C D</code>: the set <code>D</code> of cells arises from <code>C</code> by finitely many collapses. Each of them removes, for a free pair <code>(τ, σ)</code>, all cells between <code>τ</code> and <code>σ</code>, which are the cells above <code>τ</code>.</p><pre class="source" tabindex="0"><code>def CellCollapsesTo : Set X → Set X → Prop :=
+  Relation.ReflTransGen fun C D =&gt; ∃ τ σ, IsFreeCellPair C τ σ ∧ D = {c | c ∈ C ∧ ¬ τ ≤ c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L818">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e1179cdce973f1b">
+<h3><a href="#d-5e1179cdce973f1b">TopComb.isFreeCellPair_iff_forall_maximal</a></h3>
+<p>In a finite set of cells, <code>(τ, σ)</code> is a free pair if and only if <code>τ &lt; σ</code> belong to the set and <code>σ</code> is the only maximal cell above <code>τ</code>.</p><pre class="source" tabindex="0"><code>theorem isFreeCellPair_iff_forall_maximal {C : Set X} (hC : C.Finite) {τ σ : X} (hτ : τ ∈ C)
+    (hlt : τ &lt; σ) : IsFreeCellPair C τ σ ↔
+      Maximal (· ∈ C) σ ∧ ∀ ρ, Maximal (· ∈ C) ρ → τ ≤ ρ → ρ = σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L826">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-44a71411608b670f">
+<h3><a href="#d-44a71411608b670f">TopComb.collapsesTo_deletion_of_isFreeCellPair</a></h3>
+<p>A collapse of a simplicial complex that need not be elementary is a sequence of elementary collapses.</p><pre class="source" tabindex="0"><code>theorem collapsesTo_deletion_of_isFreeCellPair {τ σ : Finset ι}
+    (h : IsFreeCellPair K.faces τ σ) : CollapsesTo K (deletion K τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L834">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5e0d57aac9077f35">
+<h3><a href="#d-5e0d57aac9077f35">TopComb.isFreePair_iff_isFreeCellPair_and_card</a></h3>
+<p>The elementary collapses are those in which <code>τ</code> has codimension one in <code>σ</code>.</p><pre class="source" tabindex="0"><code>theorem isFreePair_iff_isFreeCellPair_and_card {τ σ : Finset ι} :
+    IsFreePair K τ σ ↔ IsFreeCellPair K.faces τ σ ∧ σ.card = τ.card + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L842">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb8e73225130600b">
+<h3><a href="#d-eb8e73225130600b">TopComb.cellCollapsesTo_faces_iff</a></h3>
+<p>For simplicial complexes the sequences of collapses of cells are the sequences of elementary collapses.</p><pre class="source" tabindex="0"><code>theorem cellCollapsesTo_faces_iff : CellCollapsesTo K.faces L.faces ↔ CollapsesTo K L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L850">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bcb6387e073098e1">
+<h3><a href="#d-bcb6387e073098e1">TopComb.Nerve.collapsesTo_fullSub_of_isFreeCellPair</a></h3>
+<p>The collapse of a free pair of cells. If the cells of <code>σ</code> that do not contain <code>τ</code> have a collapsible order complex, the order complex of <code>C</code> collapses to that of the cells that do not contain <code>τ</code>.</p><pre class="source" tabindex="0"><code>theorem collapsesTo_fullSub_of_isFreeCellPair {C : Set X} (hC : C.Finite) {τ σ : X}
+    (h : IsFreeCellPair C τ σ)
+    (hcol : Collapsible (fullSub (orderComplex X).toPreAbstractSimplicialComplex
+      {c | c ∈ C ∧ c ≤ σ ∧ ¬ τ ≤ c})) :
+    CollapsesTo (fullSub (orderComplex X).toPreAbstractSimplicialComplex C)
+      (fullSub (orderComplex X).toPreAbstractSimplicialComplex {c | c ∈ C ∧ ¬ τ ≤ c})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L858">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1930ce5542f53469">
+<h3><a href="#d-1930ce5542f53469">TopComb.Nerve.collapsible_fullSub_pi_not_le</a></h3>
+<p>The proper part of a product of simplices. Let <code>τ &lt; σ</code> be products of nonempty finite sets. The order complex of the products of nonempty finite sets inside <code>σ</code> that do not contain <code>τ</code> is collapsible.</p><pre class="source" tabindex="0"><code>theorem collapsible_fullSub_pi_not_le {τ σ : ∀ v, Finset (W v)} (hτ : ∀ v, (τ v).Nonempty)
+    (hlt : τ &lt; σ) (hfin : {c : ∀ v, Finset (W v) | (∀ v, (c v).Nonempty) ∧ c ≤ σ}.Finite) :
+    Collapsible (fullSub (orderComplex (∀ v, Finset (W v))).toPreAbstractSimplicialComplex
+      {c | (∀ v, (c v).Nonempty) ∧ c ≤ σ ∧ ¬ τ ≤ c})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L866">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d95645754b1bd10b">
+<h3><a href="#d-d95645754b1bd10b">TopComb.Nerve.collapsesTo_fullSub_of_isFreeCellPair_of_orderIso</a></h3>
+<p>Free pairs whose upper cell is a product of simplices. Let <code>C</code> be a finite set in any poset and <code>(τ, σ)</code> a free pair such that the cells of <code>σ</code> form a poset isomorphic to that of the products of nonempty finite sets inside a fixed product <code>s</code>. Then the order complex of <code>C</code> collapses to that of the cells that do not contain <code>τ</code>. The cells of <code>C</code> may meet in more than one cell, as in a regular generalized simplicial complex.</p><pre class="source" tabindex="0"><code>theorem collapsesTo_fullSub_of_isFreeCellPair_of_orderIso {C : Set X} (hC : C.Finite) {τ σ : X}
+    (h : IsFreeCellPair C τ σ) (s : ∀ v, Finset (W v))
+    (e : {c : X // c ∈ C ∧ c ≤ σ} ≃o
+      {c : ∀ v, Finset (W v) // (∀ v, (c v).Nonempty) ∧ c ≤ s}) :
+    CollapsesTo (fullSub (orderComplex X).toPreAbstractSimplicialComplex C)
+      (fullSub (orderComplex X).toPreAbstractSimplicialComplex {c | c ∈ C ∧ ¬ τ ≤ c})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L276">Source · L276 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L874">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a1951f8d61a8663c">
+<h3><a href="#d-a1951f8d61a8663c">TopComb.Nerve.collapsesTo_fullSub_of_isFreeCellPair_pi</a></h3>
+<p>A collapse of cells that are products of simplices is a collapse of the barycentric subdivisions. Let <code>C</code> be a finite set of functions <code>c</code> with values nonempty finite sets, closed under smaller functions of this kind. If <code>(τ, σ)</code> is a free pair of cells, the order complex of <code>C</code> collapses to that of the cells that do not contain <code>τ</code>.</p><pre class="source" tabindex="0"><code>theorem collapsesTo_fullSub_of_isFreeCellPair_pi {C : Set (∀ v, Finset (W v))} (hC : C.Finite)
+    (hne : ∀ c ∈ C, ∀ v, (c v).Nonempty)
+    (hlow : ∀ c ∈ C, ∀ d ≤ c, (∀ v, (d v).Nonempty) → d ∈ C) {τ σ : ∀ v, Finset (W v)}
+    (h : IsFreeCellPair C τ σ) :
+    CollapsesTo (fullSub (orderComplex (∀ v, Finset (W v))).toPreAbstractSimplicialComplex C)
+      (fullSub (orderComplex (∀ v, Finset (W v))).toPreAbstractSimplicialComplex
+        {c | c ∈ C ∧ ¬ τ ≤ c})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L322">Source · L322 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L882">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6bea88e69f71bd25">
+<h3><a href="#d-6bea88e69f71bd25">TopComb.Nerve.collapsesTo_fullSub_of_cellCollapsesTo_pi</a></h3>
+<p>Sequences of collapses of cells that are products of simplices are sequences of elementary collapses of the barycentric subdivisions.</p><pre class="source" tabindex="0"><code>theorem collapsesTo_fullSub_of_cellCollapsesTo_pi {C D : Set (∀ v, Finset (W v))} (hC : C.Finite)
+    (hne : ∀ c ∈ C, ∀ v, (c v).Nonempty)
+    (hlow : ∀ c ∈ C, ∀ d ≤ c, (∀ v, (d v).Nonempty) → d ∈ C) (h : CellCollapsesTo C D) :
+    CollapsesTo (fullSub (orderComplex (∀ v, Finset (W v))).toPreAbstractSimplicialComplex C)
+      (fullSub (orderComplex (∀ v, Finset (W v))).toPreAbstractSimplicialComplex D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L340">Source · L340 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L890">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5afc038b9262683c">
+<h3><a href="#d-5afc038b9262683c">TopComb.Nerve.sameSimpleHomotopyType_of_cellCollapsesTo_pi</a></h3>
+<p>If one complex of products of simplices collapses to another, their barycentric subdivisions have the same simple homotopy type. Here the barycentric subdivisions are the order complexes of the sets of cells.</p><pre class="source" tabindex="0"><code>theorem sameSimpleHomotopyType_of_cellCollapsesTo_pi {C D : Set (∀ v, Finset (W v))}
+    (hC : C.Finite) (hne : ∀ c ∈ C, ∀ v, (c v).Nonempty)
+    (hlow : ∀ c ∈ C, ∀ d ≤ c, (∀ v, (d v).Nonempty) → d ∈ C) (h : CellCollapsesTo C D) :
+    SameSimpleHomotopyType (orderComplex C).toPreAbstractSimplicialComplex
+      (orderComplex D).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Nerve/CellCollapse.lean#L356">Source · L356 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SimpleHomotopy.lean#L898">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.ClosureCollapse/">TopComb.Nerve.ClosureCollapse</a><span class="ref muted">Mathlib.Data.Finset.Grade</span></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Hom.FoldCells/">TopComb.Hom.FoldCells</a><a class="ref" href="../../modules/TopComb.HomPlus.TorusFrontComplex/">TopComb.HomPlus.TorusFrontComplex</a><a class="ref" href="../../modules/TopComb.Trisp.Collapse/">TopComb.Trisp.Collapse</a><a class="ref" href="../../modules/CombinatorialAlgebraicTopology.Chapter6.Section4/">CombinatorialAlgebraicTopology.Chapter6.Section4</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

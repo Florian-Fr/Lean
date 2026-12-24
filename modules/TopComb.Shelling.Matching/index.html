@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Shelling.Matching · TopComb</title>
+<meta name="description" content="Lean module TopComb.Shelling.Matching of TopComb. The acyclic matching of a shelling. Let F be a shelling of a poset P of simplices (TopComb.FaceLabeling.IsShelling), indexed by a well-ordered set I.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Shelling.Matching/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Shelling.Matching">
+<meta property="og:description" content="Lean module TopComb.Shelling.Matching of TopComb. The acyclic matching of a shelling. Let F be a shelling of a poset P of simplices (TopComb.FaceLabeling.IsShelling), indexed by a well-ordered set I.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Shelling.Matching/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Shelling.Matching">
+<meta name="twitter:description" content="Lean module TopComb.Shelling.Matching of TopComb. The acyclic matching of a shelling. Let F be a shelling of a poset P of simplices (TopComb.FaceLabeling.IsShelling), indexed by a well-ordered set I.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Matching</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The acyclic matching of a shelling</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>F</code> be a shelling of a poset <code>P</code> of simplices (<code>TopComb.FaceLabeling.IsShelling</code>), indexed by a well-ordered set <code>I</code>. Assign to each simplex <code>σ</code> the first index <code>j</code> with <code>σ ≤ F j</code>. This is a monotone map <code>P →o I</code>, and its fibre over <code>j</code> is the interval of the faces of <code>F j</code> that contain the restriction set <code>restriction F j</code>, that is, a Boolean lattice; for the first index the empty simplex is left out. By the patchwork theorem, acyclic matchings on these intervals form an acyclic matching…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Shelling.Matching</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5a1d41a2183bbe2d">
+<h3><a href="#d-5a1d41a2183bbe2d">TopComb.FaceLabeling.exists_apex</a></h3>
+<p>For each simplex of a shelling that is not spanning there is a vertex outside its restriction set. If a vertex of the first simplex is given, it can be chosen for this simplex.</p><pre class="source" tabindex="0"><code>theorem exists_apex [Nonempty V] (F : I → P) {j₀ : I}
+    (h₀ : ∀ i, j₀ ≤ i) {v : V} (hv : v ∈ L.vert (F j₀)) : ∃ a : I → V, a j₀ = v ∧
+      ∀ j, ¬ L.IsSpanning F j → a j ∈ L.vert (F j) ∧ a j ∉ L.restriction F j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f4d799f5c412ac7">
+<h3><a href="#d-7f4d799f5c412ac7">TopComb.FaceLabeling.IsShelling.firstIndex</a></h3>
+<p>The first index <code>j</code> with <code>σ ≤ F j</code>.</p><pre class="source" tabindex="0"><code>noncomputable def firstIndex : P →o I where
+  toFun σ := wellFounded_lt.min {j | σ ≤ F j} (hF.exists_le σ)
+  monotone&#39; σ τ h := le_of_not_gt (WellFounded.not_lt_min wellFounded_lt {j | σ ≤ F j}
+    (h.trans (WellFounded.min_mem wellFounded_lt {j | τ ≤ F j} (hF.exists_le τ))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95faf234324fa178">
+<h3><a href="#d-95faf234324fa178">TopComb.FaceLabeling.IsShelling.le_firstIndex</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_firstIndex (σ : P) : σ ≤ F (hF.firstIndex σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ce2c972fbc16979">
+<h3><a href="#d-8ce2c972fbc16979">TopComb.FaceLabeling.IsShelling.firstIndex_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstIndex_le {σ : P} {j : I} (h : σ ≤ F j) : hF.firstIndex σ ≤ j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c9bf8e474f04177">
+<h3><a href="#d-6c9bf8e474f04177">TopComb.FaceLabeling.IsShelling.firstIndex_eq_iff</a></h3>
+<p>The first index of <code>σ</code> is <code>j</code> if and only if <code>σ</code> is a face of <code>F j</code> that contains the restriction set of <code>F j</code>.</p><pre class="source" tabindex="0"><code>theorem firstIndex_eq_iff {σ : P} {j : I} :
+    hF.firstIndex σ = j ↔ σ ≤ F j ∧ L.restriction F j ⊆ L.vert σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5baa69665ad56a2">
+<h3><a href="#d-d5baa69665ad56a2">TopComb.FaceLabeling.IsShelling.firstIndex_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem firstIndex_apply (j : I) : hF.firstIndex (F j) = j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05c185564d09b5df">
+<h3><a href="#d-05c185564d09b5df">TopComb.FaceLabeling.IsShelling.Interval</a></h3>
+<p>The nonempty sets of vertices between the restriction set of <code>F j</code> and <code>F j</code>.</p><pre class="source" tabindex="0"><code>abbrev Interval (j : I) : Type v :=
+  {s : Finset V // s.Nonempty ∧ L.restriction F j ⊆ s ∧ s ⊆ L.vert (F j)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f590872d66bcb5dd">
+<h3><a href="#d-f590872d66bcb5dd">TopComb.FaceLabeling.IsShelling.fiberOrderIso</a></h3>
+<p>The simplices with first index <code>j</code> form the interval of the nonempty sets of vertices between <code>restriction F j</code> and the set of all vertices of <code>F j</code>.</p><pre class="source" tabindex="0"><code>noncomputable def fiberOrderIso (j : I) : (hF.firstIndex ⁻¹&#39; {j} : Set P) ≃o Interval L F j where
+  toFun σ := ⟨L.vert σ.1, L.vert_nonempty _, (hF.firstIndex_eq_iff.mp σ.2).2,
+    L.vert_mono (hF.firstIndex_eq_iff.mp σ.2).1⟩
+  invFun s := ⟨L.faceOn (F j) s.1 s.2.1 s.2.2.2, hF.firstIndex_eq_iff.mpr
+    ⟨faceOn_le s.2.1 s.2.2.2, by rw [vert_faceOn]; exact s.2.2.1⟩⟩
+  left_inv σ := Subtype.ext (eq_of_vert_eq (faceOn_le (L.vert_nonempty σ.1)
+    (L.vert_mono (hF.firstIndex_eq_iff.mp σ.2).1)) (hF.firstIndex_eq_iff.mp σ.2).1
+    (vert_faceOn (L.vert_nonempty σ.1) (L.vert_mono (hF.firstIndex_eq_iff.mp σ.2).1)))
+  right_inv s := Subtype.ext (vert_faceOn s.2.1 s.2.2.2)
+  map_rel_iff&#39; {σ σ&#39;} := (le_iff_vert_subset (hF.firstIndex_eq_iff.mp σ.2).1
+    (hF.firstIndex_eq_iff.mp σ&#39;.2).1).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2ac37bdcc8487ac">
+<h3><a href="#d-d2ac37bdcc8487ac">TopComb.FaceLabeling.IsShelling.coe_fiberOrderIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_fiberOrderIso {j : I} (σ : (hF.firstIndex ⁻¹&#39; {j} : Set P)) :
+    (hF.fiberOrderIso j σ).1 = L.vert σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbfa63b4c4fed4c4">
+<h3><a href="#d-cbfa63b4c4fed4c4">TopComb.FaceLabeling.IsShelling.isAcyclic_patch_iff</a></h3>
+<p>Patchwork along a shelling. Matchings on the intervals between <code>restriction F j</code> and <code>F j</code> form a matching on the poset of simplices, which is acyclic if and only if all of them are.</p><pre class="source" tabindex="0"><code>theorem isAcyclic_patch_iff (M : ∀ j, PosetMatching (Interval L F j)) :
+    (patch hF.firstIndex fun j =&gt; (M j).comap (hF.fiberOrderIso j).toOrderEmbedding).IsAcyclic ↔
+      ∀ j, (M j).IsAcyclic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NonpureShelling.lean#L151">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1da6e7c41420692b">
+<h3><a href="#d-1da6e7c41420692b">TopComb.FaceLabeling.IsShelling.matching</a></h3>
+<p>The matching of a shelling: a simplex <code>σ</code> with first index <code>j</code> is matched with the simplex that is obtained by adding or removing the vertex <code>a j</code>, if this simplex also has first index <code>j</code>.</p><pre class="source" tabindex="0"><code>noncomputable def matching : PosetMatching P :=
+  patch hF.firstIndex fun j =&gt;
+    (insertMatching (fun s : Finset V =&gt; s.Nonempty ∧ L.restriction F j ⊆ s ∧ s ⊆ L.vert (F j))
+      (a j)).comap (hF.fiberOrderIso j).toOrderEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e68e6abfb58637d9">
+<h3><a href="#d-e68e6abfb58637d9">TopComb.FaceLabeling.IsShelling.isAcyclic_matching</a></h3>
+<pre class="source" tabindex="0"><code>theorem isAcyclic_matching : (hF.matching a).IsAcyclic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NonpureShelling.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9febad3618fcebae">
+<h3><a href="#d-9febad3618fcebae">TopComb.FaceLabeling.IsShelling.mem_critical_matching</a></h3>
+<p>The critical simplices of the matching: the spanning simplices, and the vertex <code>a j</code> of the first simplex <code>F j</code>. Here <code>a j</code> has to be a vertex of <code>F j</code> outside <code>restriction F j</code> for each <code>F j</code> that is not spanning.</p><pre class="source" tabindex="0"><code>theorem mem_critical_matching
+    (ha : ∀ j, ¬ L.IsSpanning F j → a j ∈ L.vert (F j) ∧ a j ∉ L.restriction F j) {σ : P} :
+    σ ∈ (hF.matching a).critical ↔
+      σ ∈ L.spanning F ∨ ∃ j, (∀ i, j ≤ i) ∧ σ ≤ F j ∧ L.vert σ = {a j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NonpureShelling.lean#L167">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3d2d785cd1b7dceb">
+<h3><a href="#d-3d2d785cd1b7dceb">TopComb.FaceLabeling.IsShelling.exists_isAcyclic</a></h3>
+<p>A shelling gives an acyclic matching. The poset of simplices has an acyclic matching whose critical simplices are the spanning simplices and one vertex <code>c</code>, which may be any vertex of the first simplex.</p><pre class="source" tabindex="0"><code>theorem exists_isAcyclic {j₀ : I} (h₀ : ∀ i, j₀ ≤ i) {c : P} (hc : c ≤ F j₀)
+    (hc&#39; : (L.vert c).card = 1) :
+    ∃ M : PosetMatching P, M.IsAcyclic ∧ M.critical = insert c (L.spanning F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L212">Source · L212 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/NonpureShelling.lean#L175">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-edb79435317207ba">
+<h3><a href="#d-edb79435317207ba">TopComb.FaceLabeling.IsShelling.isLowerSet_compl_spanning</a></h3>
+<p>The spanning simplices of a shelling are maximal, so the other simplices form a subcomplex.</p><pre class="source" tabindex="0"><code>theorem IsShelling.isLowerSet_compl_spanning (hF : L.IsShelling F) :
+    IsLowerSet (L.spanning F)ᶜ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7a67f1bf89f89e2">
+<h3><a href="#d-a7a67f1bf89f89e2">TopComb.FaceLabeling.IsShelling.notMem_spanning_of_le</a></h3>
+<p>A vertex of the first simplex of a shelling is not spanning.</p><pre class="source" tabindex="0"><code>theorem IsShelling.notMem_spanning_of_le (hF : L.IsShelling F) {j₀ : I} (h₀ : ∀ i, j₀ ≤ i) {c : P}
+    (hc : c ≤ F j₀) : c ∉ L.spanning F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Shelling/Matching.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/combinatorial-algebraic-topology/">Combinatorial Algebraic Topology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Morse.Patchwork/">TopComb.Morse.Patchwork</a><a class="ref" href="../../modules/TopComb.Morse.RegularComplex/">TopComb.Morse.RegularComplex</a><a class="ref" href="../../modules/TopComb.Shelling.Nonpure/">TopComb.Shelling.Nonpure</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Shelling.EulerCharacteristic/">TopComb.Shelling.EulerCharacteristic</a><a class="ref" href="../../modules/TopComb.Shelling.HomotopyType/">TopComb.Shelling.HomotopyType</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

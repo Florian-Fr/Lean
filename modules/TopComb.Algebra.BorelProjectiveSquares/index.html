@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Algebra.BorelProjectiveSquares · TopComb</title>
+<meta name="description" content="Lean module TopComb.Algebra.BorelProjectiveSquares of TopComb. Steenrod squares on a graded ring. Let A = ⨁ₙ Vₙ be a graded algebra over ℤ₂.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.BorelProjectiveSquares/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Algebra.BorelProjectiveSquares">
+<meta property="og:description" content="Lean module TopComb.Algebra.BorelProjectiveSquares of TopComb. Steenrod squares on a graded ring. Let A = ⨁ₙ Vₙ be a graded algebra over ℤ₂.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Algebra.BorelProjectiveSquares/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Algebra.BorelProjectiveSquares">
+<meta name="twitter:description" content="Lean module TopComb.Algebra.BorelProjectiveSquares of TopComb. Steenrod squares on a graded ring. Let A = ⨁ₙ Vₙ be a graded algebra over ℤ₂.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BorelProjectiveSquares</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Steenrod squares on a graded ring</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>A = ⨁ₙ Vₙ</code> be a graded algebra over <code>ℤ₂</code>. A family of maps <code>Sqⁱ : Vₙ → Vᵢ₊ₙ</code> with the properties of the Steenrod squares (<code>Sq⁰ = 1</code>, <code>Sqⁿ x = x²</code> in degree <code>n</code>, <code>Sqⁱ x = 0</code> for <code>i</code> greater than the degree of <code>x</code>, the Cartan formula) is a <code>TopComb.SquareFamily</code>. It gives linear maps <code>Sqⁱ : A → A</code> (<code>SquareFamily.single</code>) and the total square <code>Sq = ∑ᵢ Sqⁱ</code> (<code>SquareFamily.total</code>), which is multiplicative (<code>SquareFamily.total_mul</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Algebra.BorelProjectiveSquares</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-af2597aafd5f01b0">
+<h3><a href="#d-af2597aafd5f01b0">TopComb.SquareFamily</a></h3>
+<p>A family of Steenrod squares on the graded algebra <code>⨁ₙ Vₙ</code> over <code>ℤ₂</code>: maps <code>Sqⁱ : Vₙ → Vᵢ₊ₙ</code> with <code>Sq⁰ = 1</code>, <code>Sqⁿ x = x²</code> in degree <code>n</code>, <code>Sqⁱ x = 0</code> for <code>i</code> greater than the degree of <code>x</code> and the Cartan formula.</p><pre class="source" tabindex="0"><code>structure SquareFamily (V : ℕ → Type*) [∀ i, AddCommGroup (V i)] [∀ i, Module (ZMod 2) (V i)]
+    [GRing V] [GAlgebra (ZMod 2) V] where
+   
+  sq : ∀ i n, V n →ₗ[ZMod 2] V (i + n)
+  sq_zero : ∀ n x, DirectSum.of V (0 + n) (sq 0 n x) = DirectSum.of V n x
+  sq_self : ∀ n x, DirectSum.of V (n + n) (sq n n x) = DirectSum.of V n x * DirectSum.of V n x
+  sq_eq_zero : ∀ {i n}, n &lt; i → sq i n = 0
+  cartan : ∀ k {p q} (x : V p) (y : V q),
+    DirectSum.of V _ (sq k (p + q) (GradedMonoid.GMul.mul x y)) =
+      ∑ q&#39; ∈ antidiagonal k, DirectSum.of V _ (sq q&#39;.1 p x) * DirectSum.of V _ (sq q&#39;.2 q y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1442">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a101206af4763586">
+<h3><a href="#d-a101206af4763586">TopComb.SquareFamily.single</a></h3>
+<p>The square <code>Sqⁱ</code> on the graded ring.</p><pre class="source" tabindex="0"><code>def single (i : ℕ) : (⨁ n, V n) →ₗ[ZMod 2] ⨁ n, V n :=
+  DirectSum.toModule (ZMod 2) ℕ _ fun n =&gt; DirectSum.lof (ZMod 2) ℕ V (i + n) ∘ₗ S.sq i n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1447">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd4b09d8fbff972f">
+<h3><a href="#d-dd4b09d8fbff972f">TopComb.SquareFamily.single_of</a></h3>
+<p>The square <code>Sqⁱ</code> on a homogeneous element.</p><pre class="source" tabindex="0"><code>theorem single_of (i : ℕ) {n : ℕ} (x : V n) :
+    S.single i (DirectSum.of V n x) = DirectSum.of V (i + n) (S.sq i n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1452">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b96582a276ae40c">
+<h3><a href="#d-4b96582a276ae40c">TopComb.SquareFamily.single_of_eq_zero</a></h3>
+<p><code>Sqⁱ</code> vanishes on the elements of degrees less than <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem single_of_eq_zero {i n : ℕ} (h : n &lt; i) (x : V n) :
+    S.single i (DirectSum.of V n x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1457">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ce63ce2df13c3d4">
+<h3><a href="#d-1ce63ce2df13c3d4">TopComb.SquareFamily.single_of_self</a></h3>
+<p><code>Sqⁿ x = x²</code> for <code>x</code> of degree <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem single_of_self {n : ℕ} (x : V n) :
+    S.single n (DirectSum.of V n x) = DirectSum.of V n x * DirectSum.of V n x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1462">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cc244e59d75f7a95">
+<h3><a href="#d-cc244e59d75f7a95">TopComb.SquareFamily.single_zero</a></h3>
+<p><code>Sq⁰</code> is the identity.</p><pre class="source" tabindex="0"><code>theorem single_zero (z : ⨁ n, V n) : S.single 0 z = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1467">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c1621e8f133faa76">
+<h3><a href="#d-c1621e8f133faa76">TopComb.SquareFamily.single_mul</a></h3>
+<p>The Cartan formula on the graded ring.</p><pre class="source" tabindex="0"><code>theorem single_mul (k : ℕ) (z z&#39; : ⨁ n, V n) : S.single k (z * z&#39;) =
+    ∑ q ∈ antidiagonal k, S.single q.1 z * S.single q.2 z&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1472">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b32ef2be049a6c0">
+<h3><a href="#d-4b32ef2be049a6c0">TopComb.SquareFamily.single_one_mul</a></h3>
+<p><code>Sq¹</code> is a derivation.</p><pre class="source" tabindex="0"><code>theorem single_one_mul (z z&#39; : ⨁ n, V n) :
+    S.single 1 (z * z&#39;) = z * S.single 1 z&#39; + S.single 1 z * z&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1477">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9676ff694da36d24">
+<h3><a href="#d-9676ff694da36d24">TopComb.SquareFamily.total</a></h3>
+<p>The total square <code>Sq = ∑ᵢ Sqⁱ</code>.</p><pre class="source" tabindex="0"><code>def total : (⨁ n, V n) →ₗ[ZMod 2] ⨁ n, V n :=
+  DirectSum.toModule (ZMod 2) ℕ _ fun n =&gt;
+    ∑ i ∈ range (n + 1), DirectSum.lof (ZMod 2) ℕ V (i + n) ∘ₗ S.sq i n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1482">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f18d67a2490d1781">
+<h3><a href="#d-f18d67a2490d1781">TopComb.SquareFamily.total_of</a></h3>
+<p>The total square of an element of degree less than <code>M</code> is <code>∑_{i &lt; M} Sqⁱ x</code>.</p><pre class="source" tabindex="0"><code>theorem total_of {n M : ℕ} (h : n &lt; M) (x : V n) :
+    S.total (DirectSum.of V n x) = ∑ i ∈ range M, S.single i (DirectSum.of V n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1487">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3dce3b74c1c59dce">
+<h3><a href="#d-3dce3b74c1c59dce">TopComb.SquareFamily.total_mul</a></h3>
+<p>The total square is multiplicative.</p><pre class="source" tabindex="0"><code>theorem total_mul (z z&#39; : ⨁ n, V n) : S.total (z * z&#39;) = S.total z * S.total z&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1492">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31bd2dcdaff02478">
+<h3><a href="#d-31bd2dcdaff02478">TopComb.SquareFamily.total_one</a></h3>
+<p>The total square preserves <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem total_one : S.total 1 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1497">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50c0bd917e7c433f">
+<h3><a href="#d-50c0bd917e7c433f">TopComb.SquareFamily.total_pow</a></h3>
+<p>The total square preserves powers.</p><pre class="source" tabindex="0"><code>theorem total_pow (z : ⨁ n, V n) (j : ℕ) : S.total (z ^ j) = S.total z ^ j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1502">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e5525cfbbb7676f0">
+<h3><a href="#d-e5525cfbbb7676f0">TopComb.SquareFamily.degreePart_single</a></h3>
+<p>The component of degree <code>j</code> of <code>Sqⁱ z</code>.</p><pre class="source" tabindex="0"><code>theorem degreePart_single (i j : ℕ) (z : ⨁ n, V n) :
+    degreePart (ZMod 2) V (i + j) (S.single i z) = S.single i (degreePart (ZMod 2) V j z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1507">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2759594a186b632a">
+<h3><a href="#d-2759594a186b632a">TopComb.SquareFamily.degreePart_single_of_lt</a></h3>
+<p><code>Sqⁱ z</code> has no components of degrees less than <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem degreePart_single_of_lt {i j : ℕ} (h : j &lt; i) (z : ⨁ n, V n) :
+    degreePart (ZMod 2) V j (S.single i z) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1512">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a1623198a04e39be">
+<h3><a href="#d-a1623198a04e39be">TopComb.SquareFamily.degreePart_total_of</a></h3>
+<p>The total square of a homogeneous element of degree <code>n</code> has no components of degrees less than <code>n</code>, and its component of degree <code>n</code> is the element.</p><pre class="source" tabindex="0"><code>theorem degreePart_total_of {n j : ℕ} (h : j ≤ n) (x : V n) :
+    degreePart (ZMod 2) V j (S.total (DirectSum.of V n x)) =
+      degreePart (ZMod 2) V j (DirectSum.of V n x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1517">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9282f8f94ff8951a">
+<h3><a href="#d-9282f8f94ff8951a">TopComb.SquareFamily.single_map</a></h3>
+<p>The squares are natural for linear maps given by maps <code>Vₙ → Wₙ</code> that commute with them.</p><pre class="source" tabindex="0"><code>theorem single_map {f : (⨁ n, V n) →ₗ[ZMod 2] ⨁ n, W n} {f&#39; : ∀ n, V n →ₗ[ZMod 2] W n}
+    (hf : ∀ n x, f (DirectSum.of V n x) = DirectSum.of W n (f&#39; n x))
+    (h : ∀ i n x, f&#39; (i + n) (S.sq i n x) = T.sq i n (f&#39; n x)) (i : ℕ) (z : ⨁ n, V n) :
+    f (S.single i z) = T.single i (f z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L183">Source · L183 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1522">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bac7b3e0b5fd932d">
+<h3><a href="#d-bac7b3e0b5fd932d">TopComb.SquareFamily.total_map</a></h3>
+<p>The total square is natural for linear maps given by maps <code>Vₙ → Wₙ</code> that commute with the squares.</p><pre class="source" tabindex="0"><code>theorem total_map {f : (⨁ n, V n) →ₗ[ZMod 2] ⨁ n, W n} {f&#39; : ∀ n, V n →ₗ[ZMod 2] W n}
+    (hf : ∀ n x, f (DirectSum.of V n x) = DirectSum.of W n (f&#39; n x))
+    (h : ∀ i n x, f&#39; (i + n) (S.sq i n x) = T.sq i n (f&#39; n x)) (z : ⨁ n, V n) :
+    f (S.total z) = T.total (f z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Algebra/BorelProjectiveSquares.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CechBorelProjective.lean#L1527">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Algebra.BorelProjectiveGenerator/">TopComb.Algebra.BorelProjectiveGenerator</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Algebra.BorelProjectiveSquareEquation/">TopComb.Algebra.BorelProjectiveSquareEquation</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

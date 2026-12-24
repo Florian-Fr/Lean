@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms · TopComb</title>
+<meta name="description" content="Lean module TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms of TopComb. Restriction to a family and passage to the relative groups. Let h be an additive stable equivariant homology theory for the finite group G, D a multiplicative subset of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms">
+<meta property="og:description" content="Lean module TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms of TopComb. Restriction to a family and passage to the relative groups. Let h be an additive stable equivariant homology theory for the finite group G, D a multiplicative subset of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms">
+<meta name="twitter:description" content="Lean module TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms of TopComb. Restriction to a family and passage to the relative groups. Let h be an additive stable equivariant homology theory for the finite group G, D a multiplicative subset of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TorsionIsomorphisms</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Restriction to a family and passage to the relative groups</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>h</code> be an additive stable equivariant homology theory for the finite group <code>G</code>, <code>D</code> a multiplicative subset of the Burnside ring <code>A(G)</code>, and <code>E = (E₁, E₂)</code> a pair of classifying spaces for the families <code>𝔉₁</code> and <code>𝔉₂</code>. We consider the maps</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BurnsideRing.FamilyHomology.TorsionIsomorphisms</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b8380de796dc18d1">
+<h3><a href="#d-b8380de796dc18d1">TopComb.StableHomologyTheory.coneGraph</a></h3>
+<p>For a map of pairs <code>φ</code> from <code>E</code> to the cone <code>(F * pt, F)</code> the map <code>E ∧ X → (F * pt, F) ∧ (E₁⁺ ∧ X)</code>, <code>e ∧ x ↦ φ(e) ∧ e ∧ x</code>.</p><pre class="source" tabindex="0"><code>def coneGraph {F : Type u} [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F]
+    (φ : E ⟶ conePair (G := G) F) : relSmash E X ⟶
+      relSmash (conePair (G := G) F) (relSmash (GTopPair.ofSpace E.carrier) X) :=
+  RelSmash.desc (fun e x ↦ RelSmash.mk _ _ (φ.toMap e)
+      (RelSmash.mk (GTopPair.ofSpace E.carrier) X e x))
+    ((φ.toMap.continuous.comp continuous_fst).relSmash_mk
+      (continuous_fst.relSmash_mk (E := GTopPair.ofSpace E.carrier) continuous_snd))
+    (fun g e x ↦ by rw [φ.toMap.map_smul]; rfl) (fun e he x ↦ RelSmash.mk_of_mem (φ.mapsTo e he) _)
+    fun e ↦ (congrArg (RelSmash.mk _ _ (φ.toMap e))
+      (RelSmash.mk_pt (E := GTopPair.ofSpace E.carrier) e)).trans (RelSmash.mk_pt _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-078c6dc8be3ec905">
+<h3><a href="#d-078c6dc8be3ec905">TopComb.StableHomologyTheory.toPair_comp_coneGraph</a></h3>
+<p>The composite <code>E₁⁺ ∧ X → E ∧ X → (F * pt, F) ∧ (E₁⁺ ∧ X)</code> is homotopic to the inclusion at the apex.</p><pre class="source" tabindex="0"><code>theorem toPair_comp_coneGraph : Homotopic
+    (RelSmash.map (GTopPair.toPair E) (𝟙 X) ≫ coneGraph X φ)
+    (RelSmash.point (conePair (G := G) F) (conePair.apex F) (conePair.smul_apex F)
+      (relSmash (GTopPair.ofSpace E.carrier) X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a585c4dc3d0116c">
+<h3><a href="#d-5a585c4dc3d0116c">TopComb.StableHomologyTheory.coneGraph_comp_map</a></h3>
+<p>The composite <code>E ∧ X → (F * pt, F) ∧ (E₁⁺ ∧ X) → (F * pt, F) ∧ (E ∧ X)</code> is homotopic to the inclusion at the apex.</p><pre class="source" tabindex="0"><code>theorem coneGraph_comp_map : Homotopic
+    (coneGraph X φ ≫ RelSmash.map (𝟙 (conePair (G := G) F))
+      (RelSmash.map (GTopPair.toPair E) (𝟙 X)))
+    (RelSmash.point (conePair (G := G) F) (conePair.apex F) (conePair.smul_apex F)
+      (relSmash E X))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a05a96796c40d8f0">
+<h3><a href="#d-a05a96796c40d8f0">TopComb.StableHomologyTheory.exists_app_eq_smul</a></h3>
+<p>An element whose image under the second map of an exact sequence is torsion comes from the first term up to a multiple.</p><pre class="source" tabindex="0"><code>theorem exists_app_eq_smul {M N P : MackeyFunctor.{u, u, u} G} (φ : MackeyFunctor.Hom M N)
+    (ψ : MackeyFunctor.Hom N P) (S : Action FintypeCat.{u} G)
+    (h : Function.Exact (φ.app S) (ψ.app S)) {y : N.obj S}
+    (hy : ψ.app S y ∈ P.torsionPart D S) : ∃ d ∈ D, ∃ x, φ.app S x = d • y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3455db50e49b3b1">
+<h3><a href="#d-f3455db50e49b3b1">TopComb.StableHomologyTheory.isTorsionIso_mackeyMap_of_cone</a></h3>
+<p>Maps with torsion mapping cone. If the groups <code>h_*(S⁺ ∧ C(f))</code> are <code>D</code>-torsion, then so are the kernels and the cokernels of the maps <code>h_a(S⁺ ∧ X) → h_a(S⁺ ∧ Y)</code>.</p><pre class="source" tabindex="0"><code>theorem isTorsionIso_mackeyMap_of_cone {X Y : C.FullSubcategory} (f : X ⟶ Y)
+    (h : T.IsBurnsideTorsion hC D (hC.coneObj f)) (a : A) :
+    (T.mackeyMap hC.isTransferStable a f).IsTorsionIso D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d2e63df546f1ce1">
+<h3><a href="#d-9d2e63df546f1ce1">TopComb.StableHomologyTheory.isTorsionIso_familyProjection</a></h3>
+<p>Restriction to a family. Let <code>F</code> be a classifying space of <code>𝔉</code>. If for each <code>K ∉ 𝔉</code> there is <code>y ∈ D</code> with <code>φ_K(y) = 0</code>, then the kernels and the cokernels of the projections <code>h_a(S⁺ ∧ (F⁺ ∧ X)) → h_a(S⁺ ∧ X)</code> are <code>D</code>-torsion.</p><pre class="source" tabindex="0"><code>theorem isTorsionIso_familyProjection (hT : T.IsAdditive) {𝔉 : Set (Subgroup G)} {F : Type u}
+    [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F] (hF : IsFamilyClassifying 𝔉 F)
+    (h𝔉 : ∀ {L K : Subgroup G}, OrbitType.mk L ≤ OrbitType.mk K → K ∈ 𝔉 → L ∈ 𝔉)
+    (hD : ∀ K ∉ 𝔉, ∃ y ∈ D, mark K y = 0) (X : C.FullSubcategory) (a : A) :
+    (T.mackeyMap hC.isTransferStable a (projHom hC F X)).IsTorsionIso D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableOrbits.lean#L483">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-46bae1ae1921e6d7">
+<h3><a href="#d-46bae1ae1921e6d7">TopComb.StableHomologyTheory.toPairHom</a></h3>
+<p>The morphism <code>E₁⁺ ∧ X → E ∧ X</code> of <code>C</code>.</p><pre class="source" tabindex="0"><code>abbrev toPairHom (X : C.FullSubcategory) : hC.halfObj E.carrier X ⟶ hC.smashObj E hcof X :=
+  ObjectProperty.homMk (RelSmash.map (GTopPair.toPair E) (𝟙 X.obj))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7cada508a6200cc">
+<h3><a href="#d-c7cada508a6200cc">TopComb.StableHomologyTheory.isTorsionIso_relativeMap</a></h3>
+<p>Passage to the relative groups. Let <code>E</code> be a pair of classifying spaces for <code>𝔉₁</code> and <code>𝔉₂</code>. If for each <code>K ∈ 𝔉₂</code> there is <code>y ∈ D</code> with <code>φ_K(y) = 0</code>, then the kernels and the cokernels of the maps <code>h_a(S⁺ ∧ (E₁⁺ ∧ X)) → h_a(S⁺ ∧ (E ∧ X))</code> are <code>D</code>-torsion.</p><pre class="source" tabindex="0"><code>theorem isTorsionIso_relativeMap (hT : T.IsAdditive) (hE : IsFamilyPair 𝔉₁ 𝔉₂ E)
+    (h𝔉₂ : ∀ {L K : Subgroup G}, OrbitType.mk L ≤ OrbitType.mk K → K ∈ 𝔉₂ → L ∈ 𝔉₂)
+    (hD : ∀ K ∈ 𝔉₂, ∃ y ∈ D, mark K y = 0) (X : C.FullSubcategory) (a : A) :
+    (T.mackeyMap hC.isTransferStable a (toPairHom hC hcof X)).IsTorsionIso D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/StableOrbits.lean#L491">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fbe4165823a706fd">
+<h3><a href="#d-fbe4165823a706fd">TopComb.StableHomologyTheory.bijective_familyProjection</a></h3>
+<p>Orbits of the family. If the isotropy groups of <code>S</code> belong to <code>𝔉</code>, then the projection <code>h_a(S⁺ ∧ (F⁺ ∧ X)) → h_a(S⁺ ∧ X)</code> is an isomorphism for each classifying space <code>F</code> of <code>𝔉</code>.</p><pre class="source" tabindex="0"><code>theorem bijective_familyProjection {𝔉 : Set (Subgroup G)} {F : Type u}
+    [TopologicalSpace F] [MulAction G F] [ContinuousSMul G F] (hF : IsFamilyClassifying 𝔉 F)
+    (X : C.FullSubcategory) (a : A) (S : Action FintypeCat.{u} G)
+    (hS : ∀ s : S.V, MulAction.stabilizer G s ∈ 𝔉) : Function.Bijective
+      ((T.mackeyMap hC.isTransferStable a (projHom hC F X)).app S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BurnsideRing/FamilyHomology/TorsionIsomorphisms.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRing.FamilyHomology.FamilyTorsion/">TopComb.BurnsideRing.FamilyHomology.FamilyTorsion</a><a class="ref" href="../../modules/TopComb.BurnsideRing.FamilyHomology.TorsionBlocks/">TopComb.BurnsideRing.FamilyHomology.TorsionBlocks</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.LocalizationFamilies.FamilyExcision/">TopComb.EquivariantHomotopy.LocalizationFamilies.FamilyExcision</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRing.FamilyHomology.FamilyInjectivity/">TopComb.BurnsideRing.FamilyHomology.FamilyInjectivity</a><a class="ref" href="../../modules/TopComb.BurnsideRing.FamilyHomology.RelativeRestriction/">TopComb.BurnsideRing.FamilyHomology.RelativeRestriction</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.FamilyCohomology.FamilyAnnihilators/">TopComb.EquivariantHomotopy.FamilyCohomology.FamilyAnnihilators</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

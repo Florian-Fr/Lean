@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(4.14) Exercise 12 · Transformation groups (tom Dieck) · TopComb</title>
+<meta name="description" content="Exercise I.(4.14).12 (p. 37), the exponential law. Let X, Y, Z be G-spaces. The map Top_G(X × Y, Z) → Top_G(X, C(Y, Z)), F ↦ (x ↦ (y ↦ F(x, y))), is injective, and its image consists of the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/transformation-groups/d-af85b34639ed918c/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="(4.14) Exercise 12 · Transformation groups (tom Dieck)">
+<meta property="og:description" content="Exercise I.(4.14).12 (p. 37), the exponential law. Let X, Y, Z be G-spaces. The map Top_G(X × Y, Z) → Top_G(X, C(Y, Z)), F ↦ (x ↦ (y ↦ F(x, y))), is injective, and its image consists of the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/transformation-groups/d-af85b34639ed918c/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="(4.14) Exercise 12 · Transformation groups (tom Dieck)">
+<meta name="twitter:description" content="Exercise I.(4.14).12 (p. 37), the exponential law. Let X, Y, Z be G-spaces. The map Top_G(X × Y, Z) → Top_G(X, C(Y, Z)), F ↦ (x ↦ (y ↦ F(x, y))), is injective, and its image consists of the …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/transformation-groups/">Transformation groups (tom Dieck)</a><span aria-hidden="true">/</span><span class="here" aria-current="page">(4.14) Exercise 12</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>(4.14) Exercise 12</h1>
+<p class="subtitle"><a href="../../../books/transformation-groups/#row-166">Chapter I · Transformation Groups · ISBN 3-11-009745-1</a></p><p class="lean-name"><code>TomDieck.exercise_I_4_14_12_exponential</code></p>
+<div class="chips"><a href="../../../topics/transformation-groups/" class="area">Transformation groups</a></div>
+<p class="intro">Exercise I.(4.14).12 (p. 37), the exponential law. Let <code>X</code>, <code>Y</code>, <code>Z</code> be <code>G</code>-spaces. The map <code>Top_G(X × Y, Z) → Top_G(X, C(Y, Z))</code>, <code>F ↦ (x ↦ (y ↦ F(x, y)))</code>, is injective, and its image consists of the <code>G</code>-maps <code>f</code> for which <code>(x, y) ↦ f(x)(y)</code> is continuous. It is bijective if * <code>Y</code> is locally compact, or * <code>Y</code> is a Hausdorff space and the topology of <code>X × Y</code> is determined by the compact subsets, for instance if <code>X</code> and <code>Y</code> are metrizable. If moreover <code>X</code> and <code>Y</code> are Hausdorff spaces, or <code>X</code> and <code>Y</code> are locally compact, it is a homeomorphism <code>C_G(X × Y, Z) ≅ C_G(X, C(Y, Z))</code> for the compact-open topologies.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterI.Section4ExercisesMore
+
+#check TomDieck.exercise_I_4_14_12_exponential</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/transformation-groups/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem exercise_I_4_14_12_exponential {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace Z] [MulAction G X] [MulAction G Y] [MulAction G Z] [ContinuousConstSMul G Y]
+    [ContinuousConstSMul G Z] :
+    ∃ c : EquivariantMap G (X × Y) Z → EquivariantMap G X (ConjugationMaps G Y Z),
+      (∀ F x y, c F x y = F (x, y)) ∧ Function.Injective c ∧
+        (∀ f, f ∈ range c ↔ Continuous fun p : X × Y =&gt; f p.1 p.2) ∧
+        (LocallyCompactSpace Y ∨ T2Space Y ∧ CompactlyCoherentSpace (X × Y) →
+          Function.Bijective c) ∧
+        (T2Space X → T2Space Y → LocallyCompactSpace Y ∨ CompactlyCoherentSpace (X × Y) →
+          IsHomeomorph c) ∧
+        (LocallyCompactSpace X → LocallyCompactSpace Y → IsHomeomorph c)</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-transformation-groups-39">
+<div class="dhead"><h3>Differs from the book · Chapter I, (4.14) Exercises 2, 3 and 11, pp. 36–37 (encoding)</h3></div>
+<p>Right actions are left actions by the inverse elements, and <code>X ×_H Y</code> is <code>TopComb.BalancedProduct H X Y</code>. In Exercise 3 the group <code>K ⊆ H</code> is regarded as a subgroup of <code>H</code>. In Exercise 11 <code>X/A</code> is <code>TopComb.Collapse A</code>; for empty <code>A</code> a point is added.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (4.14) Exercise 12. <a href="../../../books/transformation-groups/#difference-39">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-transformation-groups-44">
+<div class="dhead"><h3>Differs from the book · Chapter I, (4.14) Exercise 12, p. 37 (reading)</h3></div>
+<p>The exercise asks for conditions; they are those in the statements. <code>m_H^G X</code> carries the topology of pointwise convergence, for any subgroup <code>H</code>; for a subgroup of finite index this is the topology of (4.10).</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (4.14) Exercise 12. <a href="../../../books/transformation-groups/#difference-44">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section4ExercisesMore.lean#L154">Lean source ↗</a>
+<a href="../../../modules/TomDieck.ChapterI.Section4ExercisesMore/#d-af85b34639ed918c">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterIExercisesMore.lean#L143">Axiom audit ↗</a></div>
+<h2>Other formalizations of this statement</h2>
+<p class="caption">Declarations that the result table lists for the same printed statement.</p>
+<a class="ref" href="../../../results/transformation-groups/d-20b12bb5ddbfb37f/">TomDieck.exercise_I_4_14_12_induction</a><a class="ref" href="../../../results/transformation-groups/d-bc2a82206c2a8ac5/">TomDieck.exercise_I_4_14_12_coinduction</a><h2>In the literature</h2>
+<a class="row" href="../../../books/transformation-groups/#row-166"><small>Chapter I · (4.14) Exercise 12 · ISBN 3-11-009745-1</small><h3>Transformation Groups →</h3><p>Tammo tom Dieck</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section4ExercisesMore.lean#L154">TomDieck.exercise_I_4_14_12_exponential ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+TomDieck.exercise_I_4_14_12_exponential+transformation-groups&amp;body=Revision+72f71ade0e4fbbeb7e426c1002bf19adf1af895f%0AReference%3A+TomDieck.exercise_I_4_14_12_exponential+transformation-groups%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

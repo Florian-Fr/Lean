@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>(11.44) Exercise 6 · Transformation groups (tom Dieck) · TopComb</title>
+<meta name="description" content="Exercise I.(11.44) 6 (p. 92), second part: Proposition (11.43). Let v and w be representatives of the isomorphism classes of Γ and Λ. Under the splittings of (11.29) the homomorphism …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/transformation-groups/d-01263149380f429e/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="(11.44) Exercise 6 · Transformation groups (tom Dieck)">
+<meta property="og:description" content="Exercise I.(11.44) 6 (p. 92), second part: Proposition (11.43). Let v and w be representatives of the isomorphism classes of Γ and Λ. Under the splittings of (11.29) the homomorphism …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/transformation-groups/d-01263149380f429e/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="(11.44) Exercise 6 · Transformation groups (tom Dieck)">
+<meta name="twitter:description" content="Exercise I.(11.44) 6 (p. 92), second part: Proposition (11.43). Let v and w be representatives of the isomorphism classes of Γ and Λ. Under the splittings of (11.29) the homomorphism …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/transformation-groups/">Transformation groups (tom Dieck)</a><span aria-hidden="true">/</span><span class="here" aria-current="page">(11.44) Exercise 6</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>(11.44) Exercise 6</h1>
+<p class="subtitle"><a href="../../../books/transformation-groups/#row-405">Chapter I · Transformation Groups · ISBN 3-11-009745-1</a></p><p class="lean-name"><code>TomDieck.exercise_I_11_44_6_matrices</code></p>
+<div class="chips"><a href="../../../topics/transformation-groups/" class="area">Transformation groups</a></div>
+<p class="intro">Exercise I.(11.44) 6 (p. 92), second part: Proposition (11.43). Let <code>v</code> and <code>w</code> be representatives of the isomorphism classes of <code>Γ</code> and <code>Λ</code>. Under the splittings of (11.29) the homomorphism (11.41) is given by the matrix whose column <code>i</code> is induction along <code>F</code> from <code>v i</code> to <code>w (d i) ≅ F (v i)</code>, and (11.42) by the matrix with the entries of (11.37), the tensor products with the modules of irreducible morphisms.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterI.Section11Exercises
+
+#check TomDieck.exercise_I_11_44_6_matrices</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/transformation-groups/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem exercise_I_11_44_6_matrices (k : EIKKind) (F : Γ ⥤ Λ)
+    {ι κ : Type u} [DecidableEq ι] [DecidableEq κ] (v : ι → Γ) (w : κ → Λ)
+    (d : ι → κ) (e : ∀ i, F.obj (v i) ≅ w (d i))
+    (hv : ∀ i j, Nonempty (v i ≅ v j) → i = j) (sv : ∀ z : Γ, ∃ i, Nonempty (v i ≅ z))
+    (hw : ∀ i j, Nonempty (w i ≅ w j) → i = j) (sw : ∀ z : Λ, ∃ i, Nonempty (w i ≅ z)) :
+    (∀ a : EIKGroup k R Γ,
+      (EIKGroup.extensionEquiv k R w hw sw).symm (EIKGroup.inductionMap k R F a) =
+        EIKGroup.inductionMatrix k R F v w d e ((EIKGroup.extensionEquiv k R v hv sv).symm a)) ∧
+    ∀ (h : KAdmissible F) (a : EIKGroup k R Λ),
+      (EIKGroup.extensionEquiv k R v hv sv).symm (EIKGroup.restrictionMap k R h a) =
+        EIKGroup.restrictionMatrix k R h v w hv sv
+          ((EIKGroup.extensionEquiv k R w hw sw).symm a) ∧
+      ∀ i j b, EIKGroup.restrictionMatrix k R h v w hv sv
+          (DirectSum.of (fun l =&gt; EIKGroup k R (PointCat (w l))) j b) i =
+        EIKGroup.restrictionEntry k R h (v i) (w j) b</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-transformation-groups-205">
+<div class="dhead"><h3>Differs from the book · Chapter I, (11.44) Exercise 6, p. 92 (reading)</h3></div>
+<p>The statement is proved for the seven <code>K</code>-groups of the package, with the reduced groups <code>K̃₁</code> and <code>W̃h</code> in the places of <code>K₁</code> and <code>Wh</code>. For <code>K₁</code> and <code>Wh</code> see <a class="lean" href="../../../results/transformation-groups/d-65263546f82ed9d3/"><code>display_I_11_41_unreduced</code></a>, <a class="lean" href="../../../results/transformation-groups/d-ea8161b96aaf1aa9/"><code>display_I_11_42_unreduced</code></a> and <a class="lean" href="../../../results/transformation-groups/d-f6fafbe854472d71/"><code>proposition_I_11_43_unreduced_induction</code></a>, <code>_restriction</code>.</p>
+<p class="caption">From the package notes of the book Transformation groups (tom Dieck), for the row (11.44) Exercise 6. <a href="../../../books/transformation-groups/#difference-205">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Exercises.lean#L109">Lean source ↗</a>
+<a href="../../../modules/TomDieck.ChapterI.Section11Exercises/#d-01263149380f429e">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditChapterISections10And11Exercises.lean#L136">Axiom audit ↗</a></div>
+<h2>Other formalizations of this statement</h2>
+<p class="caption">Declarations that the result table lists for the same printed statement.</p>
+<a class="ref" href="../../../results/transformation-groups/d-cb70cc302542f79b/">TomDieck.exercise_I_11_44_6</a><h2>In the literature</h2>
+<a class="row" href="../../../books/transformation-groups/#row-405"><small>Chapter I · (11.44) Exercise 6 · ISBN 3-11-009745-1</small><h3>Transformation Groups →</h3><p>Tammo tom Dieck</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterI/Section11Exercises.lean#L109">TomDieck.exercise_I_11_44_6_matrices ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+TomDieck.exercise_I_11_44_6_matrices+transformation-groups&amp;body=Revision+72f71ade0e4fbbeb7e426c1002bf19adf1af895f%0AReference%3A+TomDieck.exercise_I_11_44_6_matrices+transformation-groups%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

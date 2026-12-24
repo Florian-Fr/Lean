@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KunnethProducts.Kunneth · TopComb</title>
+<meta name="description" content="Lean module TopComb.KunnethProducts.Kunneth of TopComb. The Künneth map for finite products. For maps f i : Y → X i, i &lt; n, the Künneth map is the linear map">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.KunnethProducts.Kunneth/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.KunnethProducts.Kunneth">
+<meta property="og:description" content="Lean module TopComb.KunnethProducts.Kunneth of TopComb. The Künneth map for finite products. For maps f i : Y → X i, i &lt; n, the Künneth map is the linear map">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.KunnethProducts.Kunneth/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.KunnethProducts.Kunneth">
+<meta name="twitter:description" content="Lean module TopComb.KunnethProducts.Kunneth of TopComb. The Künneth map for finite products. For maps f i : Y → X i, i &lt; n, the Künneth map is the linear map">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Kunneth</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Künneth map for finite products</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For maps <code>f i : Y → X i</code>, <code>i &lt; n</code>, the Künneth map is the linear map</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KunnethProducts.Kunneth</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e693bed8b64ce43d">
+<h3><a href="#d-e693bed8b64ce43d">TopComb.kunnethMap</a></h3>
+<p>The Künneth map of maps <code>f i : Y → X i</code>, <code>i &lt; n</code>: the linear map <code>⨂ᵢ H*(X i; K) → H*(Y; K)</code>, <code>x₀ ⊗ ⋯ ⊗ xₙ₋₁ ↦ f₀^* x₀ ⌣ ⋯ ⌣ fₙ₋₁^* xₙ₋₁</code>.</p><pre class="source" tabindex="0"><code>def kunnethMap (f : ∀ i, Y ⟶ X i) :
+    (⨂[K] i, CohomologyRing K (X i)) →ₗ[K] CohomologyRing K Y :=
+  PiTensorProduct.lift ((MultilinearMap.mkPiAlgebraFin K n (CohomologyRing K Y)).compLinearMap
+    fun i ↦ (cohomologyRingMap (K := K) (f i)).toLinearMap)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L145">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-74c32a7bf3e9b7b0">
+<h3><a href="#d-74c32a7bf3e9b7b0">TopComb.kunnethMap_tprod</a></h3>
+<p>The Künneth map on a pure tensor is the ordered product of the pullbacks.</p><pre class="source" tabindex="0"><code>@[simp] theorem kunnethMap_tprod (f : ∀ i, Y ⟶ X i) (x : ∀ i, CohomologyRing K (X i)) :
+    kunnethMap f (PiTensorProduct.tprod K x) =
+      (List.ofFn fun i ↦ cohomologyRingMap (f i) (x i)).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L152">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-127b37c969677f5d">
+<h3><a href="#d-127b37c969677f5d">TopComb.cohomologyRingMap_kunnethMap</a></h3>
+<p>Naturality of the Künneth map in the source of the maps.</p><pre class="source" tabindex="0"><code>theorem cohomologyRingMap_kunnethMap (h : Z ⟶ Y) (f : ∀ i, Y ⟶ X i)
+    (x : ⨂[K] i, CohomologyRing K (X i)) :
+    cohomologyRingMap h (kunnethMap f x) = kunnethMap (fun i ↦ h ≫ f i) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa012b56ce73ece8">
+<h3><a href="#d-aa012b56ce73ece8">TopComb.bijective_kunnethMap_of_basis</a></h3>
+<p>The Künneth map is bijective if it maps a basis of pure tensors to a basis.</p><pre class="source" tabindex="0"><code>theorem bijective_kunnethMap_of_basis (f : ∀ i, Y ⟶ X i) {J : Fin n → Type*}
+    (b : ∀ i, Basis (J i) K (CohomologyRing K (X i)))
+    (b&#39; : Basis (∀ i, J i) K (CohomologyRing K Y))
+    (h : ∀ j, b&#39; j = (List.ofFn fun i ↦ cohomologyRingMap (f i) (b i (j i))).prod) :
+    Function.Bijective (kunnethMap (K := K) f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L166">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2eb3f497411b3b05">
+<h3><a href="#d-2eb3f497411b3b05">TopComb.exists_basis_cohomologyRing_prod</a></h3>
+<p>Künneth, two factors. Let the cohomology groups of <code>X</code> be finite dimensional. If <code>b</code> is a basis of <code>H*(Z; K)</code> and <code>b'</code> is a basis of <code>H*(X; K)</code>, the products <code>pr₁^* (b i) ⌣ pr₂^* (b' j)</code> form a basis of <code>H*(Z × X; K)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_basis_cohomologyRing_prod
+    (hX : ∀ p, Module.Finite K (CohomologyGroup K (TopCat.of X) p)) {I J : Type*}
+    (b : Basis I K (CohomologyRing K (TopCat.of Z)))
+    (b&#39; : Basis J K (CohomologyRing K (TopCat.of X))) :
+    ∃ B : Basis (I × J) K (CohomologyRing K (TopCat.of (Z × X))), ∀ i j, B (i, j) =
+      cohomologyRingMap (TopCat.ofHom (ContinuousMap.fst : C(Z × X, Z))) (b i) *
+        cohomologyRingMap (TopCat.ofHom (ContinuousMap.snd : C(Z × X, X))) (b&#39; j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-991a6278e7056c9f">
+<h3><a href="#d-991a6278e7056c9f">TopComb.piSnocHomeomorph</a></h3>
+<p>The homeomorphism <code>∏_{i ≤ n} X i ≅ (∏_{i &lt; n} X i) × X n</code>.</p><pre class="source" tabindex="0"><code>def piSnocHomeomorph {n : ℕ} (X : Fin (n + 1) → Type) [∀ i, TopologicalSpace (X i)] :
+    (∀ i, X i) ≃ₜ (∀ i : Fin n, X i.castSucc) × X (Fin.last n) where
+  toEquiv := ((Equiv.prodComm _ _).trans (Fin.snocEquiv X)).symm
+  continuous_toFun := (continuous_pi fun i ↦ continuous_apply i.castSucc).prodMk
+    (continuous_apply (Fin.last n))
+  continuous_invFun := continuous_pi fun i ↦ by
+    refine Fin.lastCases ?_ (fun i ↦ ?_) i
+    · refine continuous_snd.congr fun x ↦ ?_
+      exact (Fin.snoc_last (α := X) x.2 x.1).symm
+    · refine ((continuous_apply i).comp continuous_fst).congr fun x ↦ ?_
+      exact (Fin.snoc_castSucc (α := X) x.2 x.1 i).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L180">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-559205ed42467637">
+<h3><a href="#d-559205ed42467637">TopComb.exists_basis_cohomologyRing_pi</a></h3>
+<p>Künneth, bases. Let the cohomology groups of the spaces <code>X i</code>, <code>i &lt; n</code>, be finite dimensional and let <code>b i</code> be bases of <code>H*(X i; K)</code>. The ordered products of the pullbacks of the elements of these bases form a basis of <code>H*(∏ X i; K)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_basis_cohomologyRing_pi {n : ℕ} (X : Fin n → Type) [∀ i, TopologicalSpace (X i)]
+    (hX : ∀ i p, Module.Finite K (CohomologyGroup K (TopCat.of (X i)) p)) (J : Fin n → Type*)
+    (b : ∀ i, Basis (J i) K (CohomologyRing K (TopCat.of (X i)))) :
+    ∃ B : Basis (∀ i, J i) K (CohomologyRing K (TopCat.of (∀ i, X i))), ∀ j, B j =
+      (List.ofFn fun i ↦ cohomologyRingMap
+        (TopCat.ofHom (ContinuousMap.eval i : C(∀ i, X i, X i))) (b i (j i))).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L187">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1bec0e38bc0be751">
+<h3><a href="#d-1bec0e38bc0be751">TopComb.bijective_kunnethMap_pi</a></h3>
+<p>The Künneth theorem for finite products. Let <code>K</code> be a field and let the cohomology groups of the spaces <code>X i</code>, <code>i &lt; n</code>, be finite dimensional. The Künneth map <code>⨂ᵢ H*(X i; K) → H*(∏ X i; K)</code> is bijective.</p><pre class="source" tabindex="0"><code>theorem bijective_kunnethMap_pi {n : ℕ} (X : Fin n → Type) [∀ i, TopologicalSpace (X i)]
+    (hX : ∀ i p, Module.Finite K (CohomologyGroup K (TopCat.of (X i)) p)) :
+    Function.Bijective (kunnethMap (K := K) (X := fun i ↦ TopCat.of (X i))
+      fun i ↦ TopCat.ofHom (ContinuousMap.eval i : C(∀ i, X i, X i)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L194">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b8f31786405f848c">
+<h3><a href="#d-b8f31786405f848c">TopComb.bijective_kunnethMap_classifying_iff</a></h3>
+<p>The Künneth map of the maps <code>B prᵢ : B(∏ G i) → B(G i)</code> is bijective if the Künneth map of the product <code>∏ B(G i)</code> is.</p><pre class="source" tabindex="0"><code>theorem bijective_kunnethMap_classifying_iff :
+    Function.Bijective (kunnethMap (K := K) (X := fun i ↦ TopCat.of (MilnorJoin.Base (G i)))
+      fun i ↦ TopCat.ofHom (classifyingMap (piProj (G := G) i))) ↔
+    Function.Bijective (kunnethMap (K := K) (X := fun i ↦ TopCat.of (MilnorJoin.Base (G i)))
+      fun i ↦ TopCat.ofHom (ContinuousMap.eval i : C(∀ i, MilnorJoin.Base (G i), _)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L232">Source · L232 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L201">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a375ffd03ad4673c">
+<h3><a href="#d-a375ffd03ad4673c">TopComb.bijective_kunnethMap_classifying</a></h3>
+<p>The Künneth theorem for classifying spaces. Let <code>K</code> be a field and let <code>G i</code>, <code>i &lt; n</code>, be topological groups such that the cohomology groups <code>Hᵖ(BG i; K)</code> are finite dimensional. The Künneth map <code>⨂ᵢ H*(BG i; K) → H*(B(∏ G i); K)</code>, <code>x₀ ⊗ ⋯ ⊗ xₙ₋₁ ↦ (B pr₀)^* x₀ ⌣ ⋯ ⌣ (B prₙ₋₁)^* xₙ₋₁</code>, is bijective.</p><pre class="source" tabindex="0"><code>theorem bijective_kunnethMap_classifying {K : Type} [Field K]
+    (hG : ∀ i p, Module.Finite K (CohomologyGroup K (TopCat.of (MilnorJoin.Base (G i))) p)) :
+    Function.Bijective (kunnethMap (K := K) (X := fun i ↦ TopCat.of (MilnorJoin.Base (G i)))
+      fun i ↦ TopCat.ofHom (classifyingMap (piProj (G := G) i)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L257">Source · L257 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L208">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5bcc49b2260d5bcd">
+<h3><a href="#d-5bcc49b2260d5bcd">TopComb.bijective_kunnethMap_torus</a></h3>
+<p>The Künneth isomorphism of the torus. For every commutative ring <code>K</code> the Künneth map <code>H*(BS¹; K) ⊗ ⋯ ⊗ H*(BS¹; K) → H*(BTⁿ; K)</code>, <code>x₁ ⊗ ⋯ ⊗ xₙ ↦ (B pr₁)^* x₁ ⌣ ⋯ ⌣ (B prₙ)^* xₙ</code>, is bijective.</p><pre class="source" tabindex="0"><code>theorem bijective_kunnethMap_torus :
+    Function.Bijective (kunnethMap (K := K)
+      (X := fun _ : Fin n ↦ TopCat.of (MilnorJoin.Base Circle))
+      fun i ↦ TopCat.ofHom (classifyingMap (torusProj i)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/KunnethProducts/Kunneth.lean#L274">Source · L274 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/LocalizationPairs.lean#L215">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BorelFreeModules.LerayHirschBasis/">TopComb.BorelFreeModules.LerayHirschBasis</a><a class="ref" href="../../modules/TopComb.KunnethProducts.ClassifyingProducts/">TopComb.KunnethProducts.ClassifyingProducts</a><span class="ref muted">Mathlib.Algebra.Polynomial.Basis</span><span class="ref muted">Mathlib.RingTheory.MvPolynomial.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.PiTensorProduct.Basis</span><span class="ref muted">Mathlib.LinearAlgebra.TensorProduct.Basis</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CechBorel.FixedPointModules.TorusExample/">TopComb.CechBorel.FixedPointModules.TorusExample</a><a class="ref" href="../../modules/TomDieck.ChapterIII.Sections12Pairs/">TomDieck.ChapterIII.Sections12Pairs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels of TopComb. Models of orbit spaces, fundamental domains, and commuting actions. * TopComb.orbitSpaceHomeomorph: a quotient map f : X → Y whose fibres are the orbits of G …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels of TopComb. Models of orbit spaces, fundamental domains, and commuting actions. * TopComb.orbitSpaceHomeomorph: a quotient map f : X → Y whose fibres are the orbits of G …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels of TopComb. Models of orbit spaces, fundamental domains, and commuting actions. * TopComb.orbitSpaceHomeomorph: a quotient map f : X → Y whose fibres are the orbits of G …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrbitSpaceModels</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Models of orbit spaces, fundamental domains, and commuting actions</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.orbitSpaceHomeomorph</code>: a quotient map <code>f : X → Y</code> whose fibres are the orbits of <code>G</code> identifies the orbit space <code>X/G</code> with <code>Y</code>. * <code>TopComb.IsOrbitFundamentalDomain G F</code>: the set <code>F ⊆ X</code> maps bijectively onto <code>X/G</code>, the notion of T. tom Dieck, *Transformation Groups*, p. 3. * <code>TopComb.commutingQuotientMulAction</code>: an action of <code>K</code> on <code>X</code> which commutes with the action of <code>G</code> induces an action of <code>K</code> on <code>X/G</code>; it is continuous, and <code>(X/G)/K</code> is homeomorphic to <code>(X/K)/G</code> (…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.BasicExamples.OrbitSpaceModels</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-096c62f220179687">
+<h3><a href="#d-096c62f220179687">TopComb.orbitSpaceHomeomorph</a></h3>
+<p>A quotient map <code>f : X → Y</code> whose fibres are the orbits of <code>G</code> induces a homeomorphism of the orbit space <code>X/G</code> with <code>Y</code>.</p><pre class="source" tabindex="0"><code>noncomputable def orbitSpaceHomeomorph (f : X → Y) (hf : IsQuotientMap f)
+    (h : ∀ x y, f x = f y ↔ x ∈ orbit G y) : orbitRel.Quotient G X ≃ₜ Y where
+  toFun := Quotient.lift f fun x y hxy =&gt; (h x y).2 (orbitRel_apply.1 hxy)
+  invFun y := Quotient.mk _ (Function.surjInv hf.surjective y)
+  left_inv q := Quotient.inductionOn q fun x =&gt;
+    Quotient.sound (orbitRel_apply.2 ((h _ x).1 (Function.surjInv_eq hf.surjective (f x))))
+  right_inv y := Function.surjInv_eq hf.surjective y
+  continuous_toFun := hf.continuous.quotient_lift _
+  continuous_invFun := hf.continuous_iff.2 ((continuous_quotient_mk&#39; (s := orbitRel G X)).congr
+    fun x =&gt; Quotient.sound (orbitRel_apply.2
+      ((h x _).1 (Function.surjInv_eq hf.surjective (f x)).symm)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L283">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b884b763bb69e66e">
+<h3><a href="#d-b884b763bb69e66e">TopComb.orbitSpaceHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitSpaceHomeomorph_mk (f : X → Y) (hf : IsQuotientMap f)
+    (h : ∀ x y, f x = f y ↔ x ∈ orbit G y) (x : X) :
+    orbitSpaceHomeomorph f hf h (Quotient.mk _ x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L288">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-338f4b5473734be9">
+<h3><a href="#d-338f4b5473734be9">TopComb.IsOrbitFundamentalDomain</a></h3>
+<p>A subset <code>F</code> of a <code>G</code>-space <code>X</code> is a fundamental domain if <code>F ⊆ X → X/G</code> is bijective (T. tom Dieck, *Transformation Groups*, p. 3).</p><pre class="source" tabindex="0"><code>def IsOrbitFundamentalDomain (F : Set X) : Prop :=
+  Function.Bijective fun x : F =&gt; (Quotient.mk (orbitRel G X) x : orbitRel.Quotient G X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L293">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ba968e1a0329020">
+<h3><a href="#d-8ba968e1a0329020">TopComb.isOrbitFundamentalDomain_iff</a></h3>
+<p>A fundamental domain contains exactly one point from each orbit.</p><pre class="source" tabindex="0"><code>theorem isOrbitFundamentalDomain_iff {F : Set X} :
+    IsOrbitFundamentalDomain G F ↔ ∀ x : X, ∃! c, c ∈ F ∧ c ∈ orbit G x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L298">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a6b164633dd2d25">
+<h3><a href="#d-4a6b164633dd2d25">TopComb.commutingQuotientMulAction</a></h3>
+<p>If an action of <code>K</code> on <code>X</code> commutes with the action of <code>G</code>, then <code>k (G x) = G (k x)</code> is an action of <code>K</code> on the orbit space <code>X/G</code>.</p><pre class="source" tabindex="0"><code>abbrev commutingQuotientMulAction : MulAction K (orbitRel.Quotient G X) where
+  smul k := Quotient.map&#39; (k • ·) fun _ y ⟨g, hg⟩ =&gt;
+    ⟨g, by simp only [← hg]; exact smul_comm g k y⟩
+  one_smul q := Quotient.inductionOn q fun x =&gt; congrArg (Quotient.mk _) (one_smul K x)
+  mul_smul k k&#39; q := Quotient.inductionOn q fun x =&gt; congrArg (Quotient.mk _) (mul_smul k k&#39; x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L303">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a662592ab588997">
+<h3><a href="#d-8a662592ab588997">TopComb.commutingQuotient_smul_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem commutingQuotient_smul_mk (k : K) (x : X) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L308">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9241bada0097cbe5">
+<h3><a href="#d-9241bada0097cbe5">TopComb.continuousSMul_commutingQuotient</a></h3>
+<p>The induced action of <code>K</code> on <code>X/G</code> is continuous if the action of <code>K</code> on <code>X</code> is, and <code>G</code> acts by homeomorphisms.</p><pre class="source" tabindex="0"><code>theorem continuousSMul_commutingQuotient [TopologicalSpace K] [ContinuousSMul K X]
+    [ContinuousConstSMul G X] :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L313">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bd276cfce0c23879">
+<h3><a href="#d-bd276cfce0c23879">TopComb.continuousConstSMul_commutingQuotient</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuousConstSMul_commutingQuotient [ContinuousConstSMul K X] :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L318">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-23e4eaaacccb2bb4">
+<h3><a href="#d-23e4eaaacccb2bb4">TopComb.commutingQuotientSwap</a></h3>
+<p>The map <code>(X/G)/K → (X/K)/G</code> which sends the class of <code>x</code> to the class of <code>x</code>.</p><pre class="source" tabindex="0"><code>def commutingQuotientSwap [SMulCommClass K G X] :
+    letI := commutingQuotientMulAction G X K
+    letI := commutingQuotientMulAction K X G
+    orbitRel.Quotient K (orbitRel.Quotient G X) → orbitRel.Quotient G (orbitRel.Quotient K X) :=
+  letI := commutingQuotientMulAction G X K
+  letI := commutingQuotientMulAction K X G
+  Quotient.lift (Quotient.lift (fun x =&gt; Quotient.mk _ (Quotient.mk _ x))
+      fun x y (hxy : orbitRel G X x y) =&gt; by
+        obtain ⟨g, rfl⟩ := hxy
+        exact Quotient.sound ⟨g, rfl⟩) fun p q hpq =&gt; by
+    obtain ⟨k, rfl⟩ := hpq
+    induction q using Quotient.inductionOn with | h x =&gt;
+    exact congrArg (Quotient.mk _) (Quotient.sound ⟨k, rfl⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L323">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd3895ade1938577">
+<h3><a href="#d-fd3895ade1938577">TopComb.continuous_commutingQuotientSwap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_commutingQuotientSwap [SMulCommClass K G X] :
+    Continuous (commutingQuotientSwap G X K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L328">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-23137fa1d6f7f2f5">
+<h3><a href="#d-23137fa1d6f7f2f5">TopComb.commutingQuotientHomeomorph</a></h3>
+<p>For commuting actions of <code>G</code> and <code>K</code> on <code>X</code>, the orbit spaces <code>(X/G)/K</code> and <code>(X/K)/G</code> are homeomorphic; the class of <code>x</code> corresponds to the class of <code>x</code>.</p><pre class="source" tabindex="0"><code>def commutingQuotientHomeomorph [SMulCommClass K G X] :
+    letI := commutingQuotientMulAction G X K
+    letI := commutingQuotientMulAction K X G
+    orbitRel.Quotient K (orbitRel.Quotient G X) ≃ₜ orbitRel.Quotient G (orbitRel.Quotient K X) :=
+  letI := commutingQuotientMulAction G X K
+  letI := commutingQuotientMulAction K X G
+  { toFun := commutingQuotientSwap G X K
+    invFun := commutingQuotientSwap K X G
+    left_inv := fun q =&gt; Quotient.inductionOn q fun p =&gt; Quotient.inductionOn p fun _ =&gt; rfl
+    right_inv := fun q =&gt; Quotient.inductionOn q fun p =&gt; Quotient.inductionOn p fun _ =&gt; rfl
+    continuous_toFun := continuous_commutingQuotientSwap
+    continuous_invFun := continuous_commutingQuotientSwap }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/BasicExamples/OrbitSpaceModels.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/TransformationGroupExamples.lean#L333">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.Algebra.ConstMulAction</span><span class="ref muted">Mathlib.Topology.Algebra.Group.Quotient</span><span class="ref muted">Mathlib.Topology.Homeomorph.Lemmas</span><span class="ref muted">Mathlib.Topology.Maps.OpenQuotient</span></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BasicExamples.SymmetricProducts/">TopComb.TransformationGroups.BasicExamples.SymmetricProducts</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section1Exercises/">TomDieck.ChapterI.Section1Exercises</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section2Exercises/">TomDieck.ChapterI.Section2Exercises</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section2ExercisesLinear/">TomDieck.ChapterI.Section2ExercisesLinear</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section3Exercises/">TomDieck.ChapterI.Section3Exercises</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section4Exercises/">TomDieck.ChapterI.Section4Exercises</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

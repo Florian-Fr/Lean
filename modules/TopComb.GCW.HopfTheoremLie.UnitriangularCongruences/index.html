@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GCW.HopfTheoremLie.UnitriangularCongruences · TopComb</title>
+<meta name="description" content="Lean module TopComb.GCW.HopfTheoremLie.UnitriangularCongruences of TopComb. Subgroups of ℤ^ι of a given index which satisfy unitriangular congruences. Let ι be a finite set with an order relation r, let w i &gt; 0 be integers and S a subgroup of ℤ^ι of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GCW.HopfTheoremLie.UnitriangularCongruences/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GCW.HopfTheoremLie.UnitriangularCongruences">
+<meta property="og:description" content="Lean module TopComb.GCW.HopfTheoremLie.UnitriangularCongruences of TopComb. Subgroups of ℤ^ι of a given index which satisfy unitriangular congruences. Let ι be a finite set with an order relation r, let w i &gt; 0 be integers and S a subgroup of ℤ^ι of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GCW.HopfTheoremLie.UnitriangularCongruences/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GCW.HopfTheoremLie.UnitriangularCongruences">
+<meta name="twitter:description" content="Lean module TopComb.GCW.HopfTheoremLie.UnitriangularCongruences of TopComb. Subgroups of ℤ^ι of a given index which satisfy unitriangular congruences. Let ι be a finite set with an order relation r, let w i &gt; 0 be integers and S a subgroup of ℤ^ι of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">UnitriangularCongruences</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Subgroups of <code>ℤ^ι</code> of a given index which satisfy unitriangular congruences</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>ι</code> be a finite set with an order relation <code>r</code>, let <code>w i &gt; 0</code> be integers and <code>S</code> a subgroup of <code>ℤ^ι</code> of index <code>∏ w i</code>. Suppose that the elements <code>z</code> of <code>S</code> satisfy congruences <code>∑ⱼ n i j z j ≡ 0</code> modulo <code>w i</code> with <code>n i i = 1</code> and <code>n i j = 0</code> unless <code>r i j</code>. Then <code>S</code> is the set of all solutions of the congruences, and <code>S</code> has a triangular basis <code>e i</code> with <code>e i i = w i</code> whose elements <code>e i</code> are divisible by <code>w i</code>. This is the last step of the proof of T. tom Dieck, *Transformation Groups*,…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GCW.HopfTheoremLie.UnitriangularCongruences</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/GCW/HopfTheoremLie/UnitriangularCongruences.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-112f01b5654ec533">
+<h3><a href="#d-112f01b5654ec533">TopComb.congruenceSubgroup</a></h3>
+<p>The integral solutions of the congruences <code>∑ⱼ n i j z j ≡ 0</code> modulo <code>w i</code>.</p><pre class="source" tabindex="0"><code>def congruenceSubgroup (n : ι → ι → ℤ) (w : ι → ℕ) : AddSubgroup (ι → ℤ) where
+  carrier := {z | ∀ i, ∑ j, n i j * z j ≡ 0 [ZMOD w i]}
+  zero_mem&#39; i := by simp
+  add_mem&#39; {a b} ha hb i := by
+    have h := (ha i).add (hb i)
+    rw [add_zero, ← sum_add_distrib] at h
+    simpa only [Pi.add_apply, mul_add] using h
+  neg_mem&#39; {a} ha i := by
+    have h := (ha i).neg
+    rw [neg_zero, ← sum_neg_distrib] at h
+    simpa only [Pi.neg_apply, mul_neg] using h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/GCW/HopfTheoremLie/UnitriangularCongruences.lean#L29">Source · L29 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HopfTheoremLie.lean#L1043">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-00ce65d0f592c727">
+<h3><a href="#d-00ce65d0f592c727">TopComb.mem_congruenceSubgroup</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_congruenceSubgroup {n : ι → ι → ℤ} {w : ι → ℕ} {z : ι → ℤ} :
+    z ∈ congruenceSubgroup n w ↔ ∀ i, ∑ j, n i j * z j ≡ 0 [ZMOD w i]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/GCW/HopfTheoremLie/UnitriangularCongruences.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HopfTheoremLie.lean#L1051">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c9de7756eb0a670">
+<h3><a href="#d-4c9de7756eb0a670">TopComb.exists_triangularSystem_of_congruences</a></h3>
+<p>Triangular systems from congruences. A subgroup <code>S</code> of <code>ℤ^ι</code> of index <code>∏ w i</code> which satisfies unitriangular congruences modulo the integers <code>w i</code> is the group of all solutions, and it has a triangular system of elements.</p><pre class="source" tabindex="0"><code>theorem exists_triangularSystem_of_congruences {S : AddSubgroup (ι → ℤ)} {w : ι → ℕ}
+    {r : ι → ι → Prop} {N : ι → ℕ} (hrefl : ∀ i, r i i) (htrans : ∀ i j k, r i j → r j k → r i k)
+    (hr : ∀ i j, r i j → j = i ∨ N i &lt; N j) (hw : ∀ i, 0 &lt; w i) {n : ι → ι → ℤ}
+    (hn1 : ∀ i, n i i = 1) (hn : ∀ i j, n i j ≠ 0 → r i j) (hS : S ≤ congruenceSubgroup n w)
+    (hidx : S.index = ∏ i, w i) :
+    S = congruenceSubgroup n w ∧ ∃ e, TriangularSystem S w r N e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/GCW/HopfTheoremLie/UnitriangularCongruences.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/HopfTheoremLie.lean#L1059">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.HomotopyRepDegree.TriangularCongruences/">TopComb.EquivariantHomotopy.HomotopyRepDegree.TriangularCongruences</a><a class="ref" href="../../modules/TopComb.GCW.HopfTheorem.TriangularIndex/">TopComb.GCW.HopfTheorem.TriangularIndex</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GCW.HopfTheoremLie.DegreeCongruences/">TopComb.GCW.HopfTheoremLie.DegreeCongruences</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHopf.CircleTargets.Classification · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHopf.CircleTargets.Classification of TopComb. The equivariant Hopf theorem without the condition n(K) ≠ 1. T. tom Dieck, *Transformation Groups*, Theorem II(4.11), pp. 126–127, for a finite group G.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.CircleTargets.Classification/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHopf.CircleTargets.Classification">
+<meta property="og:description" content="Lean module TopComb.EquivariantHopf.CircleTargets.Classification of TopComb. The equivariant Hopf theorem without the condition n(K) ≠ 1. T. tom Dieck, *Transformation Groups*, Theorem II(4.11), pp. 126–127, for a finite group G.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.CircleTargets.Classification/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHopf.CircleTargets.Classification">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHopf.CircleTargets.Classification of TopComb. The equivariant Hopf theorem without the condition n(K) ≠ 1. T. tom Dieck, *Transformation Groups*, Theorem II(4.11), pp. 126–127, for a finite group G.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Classification</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The equivariant Hopf theorem without the condition <code>n(K) ≠ 1</code></h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>T. tom Dieck, *Transformation Groups*, Theorem II(4.11), pp. 126–127, for a finite group <code>G</code>. The assumptions are those of <code>TopComb.HopfAssumptions</code>. The statements (ii), (iii) and (iv) about the degrees <code>d(f^K)</code>, <code>K</code> in <code>φ(G, X, Y)</code>, are proved in <code>TopComb.GCW.HopfTheorem.Classification</code> for <code>n(K) ≥ 2</code>. Here they are proved for all <code>n(K) ≥ 1</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHopf.CircleTargets.Classification</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-53ee629af2b48c91">
+<h3><a href="#d-53ee629af2b48c91">TopComb.HopfOrbit.cyclicPair</a></h3>
+<p>The hypotheses for the relative <code>WH</code>-complex <code>(X^H, A^H)</code>, for a subcomplex <code>A = X(𝔉)</code> which contains the points of <code>X^H</code> with isotropy group larger than <code>H</code>.</p><pre class="source" tabindex="0"><code>def cyclicPair (P : HopfOrbit K Y H (m + 1)) {𝔉 : Set (Subgroup G)} (h𝔉 : IsClosedFamily 𝔉)
+    (hH&#39; : ∀ L, H &lt; L → L ∈ 𝔉) :
+    CyclicPair ((K.isSubcomplex_of_isClosedFamily h𝔉).weylRel H) (MulAction.fixedPoints H Y) m where
+  dim_le := (K.isSubcomplex_of_isClosedFamily h𝔉).univ_subset_weylRel H P.dim_le
+  free u hu := weyl_stabilizer_eq_bot hH&#39; u hu
+  nonempty := P.nonempty
+  cyclic := have := P.nonempty
+    .of_homotopy P.connected (P.homotopy_equiv m rfl)
+  source := P.source
+  target := P.target
+  sign_eq := by
+    obtain ⟨φ, hφ⟩ := P.behaviour
+    exact orientationSign_eq_of_equivariant P.source P.target φ hφ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-286847cad0fa2b5d">
+<h3><a href="#d-286847cad0fa2b5d">TopComb.HopfOrbit.degree_modEq_of_pos</a></h3>
+<p>Theorem II(4.11)(iii) for one subgroup.</p><pre class="source" tabindex="0"><code>theorem degree_modEq_of_pos (P : HopfOrbit K Y H q) (hq : 0 &lt; q) (f₀ f₁ : GMap G X Y)
+    (h : I × MulAction.fixedPoints H X → MulAction.fixedPoints H Y)
+    (hc : ContinuousOn h (univ ×ˢ ((↑) ⁻¹&#39; fixedAbove H X)))
+    (hG : ∀ (w : NormalizerQuotient H) t, ∀ x : MulAction.fixedPoints H X,
+      (x : X) ∈ fixedAbove H X → h (t, w • x) = w • h (t, x))
+    (h0 : ∀ x : MulAction.fixedPoints H X, (x : X) ∈ fixedAbove H X → h (0, x) = f₀.fixed H x)
+    (h1 : ∀ x : MulAction.fixedPoints H X, (x : X) ∈ fixedAbove H X → h (1, x) = f₁.fixed H x) :
+    P.degree f₀ ≡ P.degree f₁ [ZMOD Nat.card (NormalizerQuotient H)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-99e24c1af9f84c43">
+<h3><a href="#d-99e24c1af9f84c43">TopComb.HopfOrbit.exists_weylMap_of_pos</a></h3>
+<p>Theorem II(4.11)(ii) for one subgroup, on <code>X^H</code>: if <code>X^{&gt;H}</code> has dimension less than <code>q</code>, every integer congruent to <code>d(f^H)</code> modulo <code>|WH|</code> is the degree of a <code>WH</code>-map <code>X^H → Y^H</code> which agrees with <code>f^H</code> on <code>X^{&gt;H}</code>.</p><pre class="source" tabindex="0"><code>theorem exists_weylMap_of_pos (P : HopfOrbit K Y H q) (hq : 0 &lt; q)
+    (hdim : fixedAbove H X ⊆ K.skeletonLT q) (f : GMap G X Y) {d : ℤ}
+    (hd : d ≡ P.degree f [ZMOD Nat.card (NormalizerQuotient H)]) :
+    ∃ g : C(MulAction.fixedPoints H X, MulAction.fixedPoints H Y),
+      (∀ (w : NormalizerQuotient H) x, g (w • x) = w • g x) ∧
+      (∀ x : MulAction.fixedPoints H X, (x : X) ∈ fixedAbove H X → g x = f.fixed H x) ∧
+      mapDegree P.source P.target g = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L55">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c3606714033e7d4">
+<h3><a href="#d-4c3606714033e7d4">TopComb.HopfOrbit.exists_homotopy_of_pos</a></h3>
+<p>The step of II(4.11)(iv) for a subgroup in <code>φ(G, X, Y)</code>. If <code>1 + dim X^{&gt;H} &lt; q</code> and <code>d(f₀^H) = d(f₁^H)</code>, a <code>G</code>-homotopy on <code>X(𝔉)</code> extends to one on <code>X(𝔉 ∪ (H))</code>.</p><pre class="source" tabindex="0"><code>theorem HopfOrbit.exists_homotopy_of_pos (P : HopfOrbit K Y H q) (hq : 0 &lt; q)
+    (hdim : fixedAbove H X ⊆ K.skeletonLT (q - 1)) (h𝔉 : IsClosedFamily 𝔉) (hH : H ∉ 𝔉)
+    (hH&#39; : ∀ L, H &lt; L → L ∈ 𝔉) (hd : P.degree f₀ = P.degree f₁) {h : I × X → Y}
+    (hh : IsGHomotopyOn f₀ f₁ 𝔉 h) : ∃ h&#39;, IsGHomotopyOn f₀ f₁ (addClass 𝔉 H) h&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d4bcacb0721928a0">
+<h3><a href="#d-d4bcacb0721928a0">TopComb.HopfAssumptions.nonempty_target_of_pos</a></h3>
+<p>The assumption (4.10)(iii) on <code>Y</code> implies <code>Hⁿ(Y^K; ℤ) ≅ ℤ</code>, for <code>n = n(K) ≥ 1</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_target_of_pos (hH : H ∈ hopfSupport X Y n) (hp : 0 &lt; n H) :
+    Nonempty (CohomologyOrientation (MulAction.fixedPoints H Y) (n H))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L148">Source · L148 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L71">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0519bf472ee7b17c">
+<h3><a href="#d-0519bf472ee7b17c">TopComb.HopfAssumptions.nonempty_hopfOrientation</a></h3>
+<p>Orientations exist: for all <code>K</code> in <code>φ(G, X, Y)</code> with <code>n = n(K) ≥ 1</code> the groups <code>Hⁿ(X^K; ℤ)</code> and <code>Hⁿ(Y^K; ℤ)</code> are infinite cyclic.</p><pre class="source" tabindex="0"><code>theorem nonempty_hopfOrientation : Nonempty (HopfOrientation G X Y n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L79">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-71d07bf1f07622c3">
+<h3><a href="#d-71d07bf1f07622c3">TopComb.HopfAssumptions.exists_degree_eq_of_family_of_pos</a></h3>
+<p>The first step of II(4.11)(ii), for finite <code>G</code> and <code>n(K) ≥ 1</code>: if <code>dim X^{&gt;K} &lt; n(K)</code> and <code>d ≡ d(f^K)</code> modulo <code>|WK|</code>, there is a <code>G</code>-map <code>h</code> with <code>d(h^K) = d</code> which agrees with <code>f</code> on <code>X(𝔉)</code>, for every closed family <code>𝔉</code> which contains all groups larger than <code>K</code> but not <code>K</code>.</p><pre class="source" tabindex="0"><code>theorem exists_degree_eq_of_family_of_pos (O : HopfOrientation G X Y n) (hH : H ∈ hopfSupport X Y n)
+    (hp : 0 &lt; n H) (hdim : fixedAbove H X ⊆ K.skeletonLT (n H)) {𝔉 : Set (Subgroup G)}
+    (h𝔉 : IsClosedFamily 𝔉) (hH𝔉 : H ∉ 𝔉) (hH&#39; : ∀ L, H &lt; L → L ∈ 𝔉) (f : GMap G X Y) {d : ℤ}
+    (hd : d ≡ O.degree hH hp f [ZMOD Nat.card (NormalizerQuotient H)]) :
+    ∃ h : GMap G X Y, O.degree hH hp h = d ∧
+      ∀ x ∈ isotropyIn (X := X) 𝔉, h.1 x = f.1 x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bb095816b9844b41">
+<h3><a href="#d-bb095816b9844b41">TopComb.HopfAssumptions.exists_degree_eq_of_pos</a></h3>
+<p>Theorem II(4.11)(ii) for finite <code>G</code> and <code>n(K) ≥ 1</code>. If <code>dim X^{&gt;K} &lt; n(K)</code> and <code>d ≡ d(f^K)</code> modulo <code>|WK|</code>, there is a <code>G</code>-map <code>h</code> with <code>d(h^K) = d</code> which agrees with <code>f</code> on <code>X^{&gt;K}</code>.</p><pre class="source" tabindex="0"><code>theorem exists_degree_eq_of_pos (O : HopfOrientation G X Y n) (hH : H ∈ hopfSupport X Y n)
+    (hp : 0 &lt; n H) (hdim : fixedAbove H X ⊆ K.skeletonLT (n H)) (f : GMap G X Y) {d : ℤ}
+    (hd : d ≡ O.degree hH hp f [ZMOD Nat.card (NormalizerQuotient H)]) :
+    ∃ h : GMap G X Y, O.degree hH hp h = d ∧ ∀ x ∈ fixedAbove H X, h.1 x = f.1 x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L191">Source · L191 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L95">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0dbbbfc5fb27240a">
+<h3><a href="#d-0dbbbfc5fb27240a">TopComb.HopfAssumptions.degree_modEq_of_pos</a></h3>
+<p>Theorem II(4.11)(iii) for finite <code>G</code> and <code>n(K) ≥ 1</code>. If the restrictions of <code>f₀</code> and <code>f₁</code> to <code>X^{&gt;K}</code> are homotopic as <code>WK</code>-maps to <code>Y^K</code>, then <code>d(f₀^K) ≡ d(f₁^K)</code> modulo <code>|WK|</code>.</p><pre class="source" tabindex="0"><code>theorem degree_modEq_of_pos (O : HopfOrientation G X Y n) (hH : H ∈ hopfSupport X Y n)
+    (hp : 0 &lt; n H) (f₀ f₁ : GMap G X Y)
+    (h : I × MulAction.fixedPoints H X → MulAction.fixedPoints H Y)
+    (hc : ContinuousOn h (univ ×ˢ ((↑) ⁻¹&#39; fixedAbove H X)))
+    (hG : ∀ (w : NormalizerQuotient H) t, ∀ x : MulAction.fixedPoints H X,
+      (x : X) ∈ fixedAbove H X → h (t, w • x) = w • h (t, x))
+    (h0 : ∀ x : MulAction.fixedPoints H X, (x : X) ∈ fixedAbove H X → h (0, x) = f₀.fixed H x)
+    (h1 : ∀ x : MulAction.fixedPoints H X, (x : X) ∈ fixedAbove H X → h (1, x) = f₁.fixed H x) :
+    O.degree hH hp f₀ ≡ O.degree hH hp f₁
+      [ZMOD Nat.card (NormalizerQuotient H)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-20c5ba6e2caccc5e">
+<h3><a href="#d-20c5ba6e2caccc5e">TopComb.HopfAssumptions.degree_modEq_of_isGHomotopyOn_of_pos</a></h3>
+<p>Theorem II(4.11)(iii) for a <code>G</code>-homotopy on <code>X(𝔉)</code>, where <code>𝔉</code> is a closed family which contains all groups larger than <code>K</code>.</p><pre class="source" tabindex="0"><code>theorem degree_modEq_of_isGHomotopyOn_of_pos (O : HopfOrientation G X Y n)
+    (hH : H ∈ hopfSupport X Y n)
+    (hp : 0 &lt; n H) {f₀ f₁ : GMap G X Y} {𝔉 : Set (Subgroup G)} (h𝔉 : IsClosedFamily 𝔉)
+    (hH&#39; : ∀ L, H &lt; L → L ∈ 𝔉) {h : I × X → Y} (hh : IsGHomotopyOn f₀ f₁ 𝔉 h) :
+    O.degree hH hp f₀ ≡ O.degree hH hp f₁
+      [ZMOD Nat.card (NormalizerQuotient H)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L111">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fbc3ad4a0a43bdb4">
+<h3><a href="#d-fbc3ad4a0a43bdb4">TopComb.HopfAssumptions.exists_isGHomotopyOn_of_pos</a></h3>
+<p>The induction for II(4.11)(iv). Suppose that <code>1 + dim X^{&gt;K} &lt; n(K)</code> for all <code>K</code> in <code>φ(G, X, Y)</code>. If <code>d(f₀^K) = d(f₁^K)</code> for all <code>K</code> in <code>φ(G, X, Y)</code> which belong to the closed family <code>𝔊</code>, then <code>f₀</code> and <code>f₁</code> are <code>G</code>-homotopic on <code>X(𝔊)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isGHomotopyOn_of_pos (O : HopfOrientation G X Y n)
+    (hdim : ∀ H ∈ hopfSupport X Y n, 0 &lt; n H ∧ fixedAbove H X ⊆ K.skeletonLT (n H - 1))
+    (f₀ f₁ : GMap G X Y) {𝔊 : Set (Subgroup G)}
+    (h𝔊 : IsClosedFamily 𝔊) (hd : ∀ (H : Subgroup G) (hH : H ∈ hopfSupport X Y n), H ∈ 𝔊 →
+      O.degree hH (hdim H hH).1 f₀ = O.degree hH (hdim H hH).1 f₁) :
+    ∃ h, IsGHomotopyOn f₀ f₁ 𝔊 h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L246">Source · L246 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L119">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02e9a88d66ccda84">
+<h3><a href="#d-02e9a88d66ccda84">TopComb.HopfAssumptions.isGHomotopic_iff_of_pos</a></h3>
+<p>Theorem II(4.11)(iv) for finite <code>G</code>. Suppose that <code>1 + dim X^{&gt;K} &lt; n(K)</code> for all <code>K</code> in <code>φ(G, X, Y)</code>. Two <code>G</code>-maps <code>X → Y</code> are <code>G</code>-homotopic if and only if <code>d(f₀^K) = d(f₁^K)</code> for all <code>K</code> in <code>φ(G, X, Y)</code>.</p><pre class="source" tabindex="0"><code>theorem isGHomotopic_iff_of_pos (O : HopfOrientation G X Y n)
+    (hdim : ∀ H ∈ hopfSupport X Y n, 0 &lt; n H ∧ fixedAbove H X ⊆ K.skeletonLT (n H - 1))
+    (f₀ f₁ : GMap G X Y) :
+    IsGHomotopic G f₀.1 f₁.1 ↔ ∀ (H : Subgroup G) (hH : H ∈ hopfSupport X Y n),
+      O.degree hH (hdim H hH).1 f₀ = O.degree hH (hdim H hH).1 f₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHopf/CircleTargets/Classification.lean#L300">Source · L300 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/CircleTargets.lean#L127">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.CircleTargets.FreePair/">TopComb.EquivariantHopf.CircleTargets.FreePair</a><a class="ref" href="../../modules/TopComb.GCW.HopfTheorem.Classification/">TopComb.GCW.HopfTheorem.Classification</a><span class="ref muted">TauCeti.AlgebraicTopology.Cohomology.Point</span></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.CircleTargets.Suspension/">TopComb.EquivariantHopf.CircleTargets.Suspension</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.OrientedEquivalences.UnitaryHopf/">TopComb.EquivariantHopf.OrientedEquivalences.UnitaryHopf</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.RepresentationSpheres.SingleOrbitType/">TopComb.EquivariantHopf.RepresentationSpheres.SingleOrbitType</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.ZeroDimensional.Assumptions/">TopComb.EquivariantHopf.ZeroDimensional.Assumptions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

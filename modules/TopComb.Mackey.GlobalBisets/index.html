@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Mackey.GlobalBisets · TopComb</title>
+<meta name="description" content="Lean module TopComb.Mackey.GlobalBisets of TopComb. Finite sets with two commuting group actions. Let G, H, K be finite groups.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.GlobalBisets/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Mackey.GlobalBisets">
+<meta property="og:description" content="Lean module TopComb.Mackey.GlobalBisets of TopComb. Finite sets with two commuting group actions. Let G, H, K be finite groups.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Mackey.GlobalBisets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Mackey.GlobalBisets">
+<meta name="twitter:description" content="Lean module TopComb.Mackey.GlobalBisets of TopComb. Finite sets with two commuting group actions. Let G, H, K be finite groups.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GlobalBisets</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Finite sets with two commuting group actions</h1>
+<div class="chips"><a href="../../topics/equivariant-algebra/" class="method">Burnside rings and equivariant algebra</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code>, <code>H</code>, <code>K</code> be finite groups. A finite set with a left action of <code>G</code> and a commuting right action of <code>H</code> is a finite <code>(G × H)</code>-set <code>X</code>, where <code>(g, h)</code> acts by <code>x ↦ g x h⁻¹</code>. We define the balanced product <code>X ×_H Y</code> of a <code>(G, H)</code>-set and an <code>(H, K)</code>-set, show that it is additive in both variables, associative, and that the group <code>G</code> with left and right translation is a unit. This gives a biadditive composition <code>bisetComp</code> of the Burnside groups <code>A(G × H)</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Mackey.GlobalBisets</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-03c039afda58a168">
+<h3><a href="#d-03c039afda58a168">TopComb.GlobalMackey.balancedSetoid</a></h3>
+<p>The relation <code>(x h, y) ∼ (x, h y)</code> on the product of a <code>(G, H)</code>-set and an <code>(H, K)</code>-set.</p><pre class="source" tabindex="0"><code>def balancedSetoid : Setoid (X × Y) where
+  r p q := ∃ h : H, q.1 = ((1 : G), h) • p.1 ∧ q.2 = (h, (1 : K)) • p.2
+  iseqv :=
+    { refl := fun p =&gt; ⟨1, (one_smul (G × H) p.1).symm, (one_smul (H × K) p.2).symm⟩
+      symm := fun {p q} ⟨h, h1, h2⟩ =&gt; ⟨h⁻¹, by
+        rw [h1, smul_smul, Prod.mk_mul_mk, one_mul, inv_mul_cancel]
+        exact (one_smul (G × H) p.1).symm, by
+        rw [h2, smul_smul, Prod.mk_mul_mk, one_mul, inv_mul_cancel]
+        exact (one_smul (H × K) p.2).symm⟩
+      trans := fun {p q r} ⟨h, h1, h2⟩ ⟨h&#39;, h3, h4⟩ =&gt; ⟨h&#39; * h, by
+        rw [h3, h1, smul_smul, Prod.mk_mul_mk, one_mul], by
+        rw [h4, h2, smul_smul, Prod.mk_mul_mk, one_mul]⟩ }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b582931663692373">
+<h3><a href="#d-b582931663692373">TopComb.GlobalMackey.Balanced</a></h3>
+<p>The balanced product <code>X ×_H Y</code> of a <code>(G, H)</code>-set <code>X</code> and an <code>(H, K)</code>-set <code>Y</code>.</p><pre class="source" tabindex="0"><code>def Balanced : Type _ := Quotient (balancedSetoid (G := G) (K := K) H X Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L769">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ad7d8bb6b1572559">
+<h3><a href="#d-ad7d8bb6b1572559">TopComb.GlobalMackey.Balanced.mk</a></h3>
+<p>The class of a pair in the balanced product.</p><pre class="source" tabindex="0"><code>def mk (x : X) (y : Y) : Balanced (G := G) (K := K) H X Y :=
+  Quotient.mk (balancedSetoid H X Y) (x, y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23ab40910a6173ef">
+<h3><a href="#d-23ab40910a6173ef">TopComb.GlobalMackey.Balanced.exists_mk</a></h3>
+<pre class="source" tabindex="0"><code>lemma exists_mk (z : Balanced (G := G) (K := K) H X Y) : ∃ x y, mk x y = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2048c69a7757a223">
+<h3><a href="#d-2048c69a7757a223">TopComb.GlobalMackey.Balanced.mk_smul</a></h3>
+<pre class="source" tabindex="0"><code>lemma mk_smul (h : H) (x : X) (y : Y) :
+    (mk (((1 : G), h) • x) ((h, (1 : K)) • y) : Balanced (G := G) (K := K) H X Y) = mk x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78d025471b60c3c7">
+<h3><a href="#d-78d025471b60c3c7">TopComb.GlobalMackey.Balanced.mk_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>lemma mk_eq_iff {x x&#39; : X} {y y&#39; : Y} :
+    (mk x y : Balanced (G := G) (K := K) H X Y) = mk x&#39; y&#39; ↔
+      ∃ h : H, x&#39; = ((1 : G), h) • x ∧ y&#39; = (h, (1 : K)) • y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6105c5bab4d706ee">
+<h3><a href="#d-6105c5bab4d706ee">TopComb.GlobalMackey.Balanced.map</a></h3>
+<p>A map on the balanced product from a map on pairs.</p><pre class="source" tabindex="0"><code>def map {Z : Type*} (f : X → Y → Z)
+    (hf : ∀ (h : H) x y, f (((1 : G), h) • x) ((h, (1 : K)) • y) = f x y) :
+    Balanced (G := G) (K := K) H X Y → Z :=
+  Quotient.lift (fun p =&gt; f p.1 p.2) fun p q ⟨h, h1, h2⟩ =&gt; by
+    rw [h1, h2]
+    exact (hf h p.1 p.2).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-498870bd960a05ca">
+<h3><a href="#d-498870bd960a05ca">TopComb.GlobalMackey.Balanced.map_mk</a></h3>
+<pre class="source" tabindex="0"><code>lemma map_mk {Z : Type*} (f : X → Y → Z)
+    (hf : ∀ (h : H) x y, f (((1 : G), h) • x) ((h, (1 : K)) • y) = f x y) (x : X) (y : Y) :
+    map f hf (mk x y) = f x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-761a4286f8f50ad7">
+<h3><a href="#d-761a4286f8f50ad7">TopComb.GlobalMackey.Balanced.smul_mk</a></h3>
+<pre class="source" tabindex="0"><code>lemma smul_mk (a : G × K) (x : X) (y : Y) :
+    a • (mk x y : Balanced (G := G) (K := K) H X Y) =
+      mk ((a.1, (1 : H)) • x) (((1 : H), a.2) • y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19890da3a4c5d773">
+<h3><a href="#d-19890da3a4c5d773">TopComb.GlobalMackey.Balanced.congr</a></h3>
+<p>Isomorphisms of the two factors induce an isomorphism of the balanced products.</p><pre class="source" tabindex="0"><code>def congr {X&#39; Y&#39; : Type*} [MulAction (G × H) X&#39;] [MulAction (H × K) Y&#39;]
+    (e : GSetEquiv (G × H) X X&#39;) (f : GSetEquiv (H × K) Y Y&#39;) :
+    GSetEquiv (G × K) (Balanced (G := G) (K := K) H X Y) (Balanced (G := G) (K := K) H X&#39; Y&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a39e87e7a5836fc">
+<h3><a href="#d-7a39e87e7a5836fc">TopComb.GlobalMackey.Balanced.sigmaRight</a></h3>
+<p>The balanced product commutes with disjoint unions in the second variable.</p><pre class="source" tabindex="0"><code>def sigmaRight {ι : Type*} (Z : ι → Type*) [∀ i, MulAction (H × K) (Z i)] :
+    GSetEquiv (G × K) (Σ i, Balanced (G := G) (K := K) H X (Z i))
+      (Balanced (G := G) (K := K) H X (Σ i, Z i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f067f5a9cffc532f">
+<h3><a href="#d-f067f5a9cffc532f">TopComb.GlobalMackey.Balanced.sigmaLeft</a></h3>
+<p>The balanced product commutes with disjoint unions in the first variable.</p><pre class="source" tabindex="0"><code>def sigmaLeft {ι : Type*} (Z : ι → Type*) [∀ i, MulAction (G × H) (Z i)] :
+    GSetEquiv (G × K) (Σ i, Balanced (G := G) (K := K) H (Z i) Y)
+      (Balanced (G := G) (K := K) H (Σ i, Z i) Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7472409a0b34de7e">
+<h3><a href="#d-7472409a0b34de7e">TopComb.GlobalMackey.Balanced.assoc</a></h3>
+<p>The balanced product is associative.</p><pre class="source" tabindex="0"><code>def assoc {Z : Type*} [MulAction (K × L) Z] :
+    GSetEquiv (G × L)
+      (Balanced (G := G) (K := L) K (Balanced (G := G) (K := K) H X Y) Z)
+      (Balanced (G := G) (K := L) H X (Balanced (G := H) (K := L) K Y Z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eea028e24efd371e">
+<h3><a href="#d-eea028e24efd371e">TopComb.GlobalMackey.Translation</a></h3>
+<p>The group <code>G</code> with the action of <code>G</code> by left and by right translation.</p><pre class="source" tabindex="0"><code>@[ext] structure Translation (G : Type*) where
+   
+  val : G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L196">Source · L196 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L776">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-088748be5953c678">
+<h3><a href="#d-088748be5953c678">TopComb.GlobalMackey.Translation.val_smul</a></h3>
+<pre class="source" tabindex="0"><code>lemma val_smul (a : G × G) (u : Translation G) : (a • u).val = a.1 * u.val * a.2⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d664b5ec32d41bf">
+<h3><a href="#d-7d664b5ec32d41bf">TopComb.GlobalMackey.Translation.leftUnit</a></h3>
+<p>The group <code>G</code> is a left unit for the balanced product.</p><pre class="source" tabindex="0"><code>def leftUnit :
+    GSetEquiv (G × H) (Balanced (G := G) (K := H) G (Translation G) X) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3447a0aa1a4509e">
+<h3><a href="#d-b3447a0aa1a4509e">TopComb.GlobalMackey.Translation.rightUnit</a></h3>
+<p>The group <code>H</code> is a right unit for the balanced product.</p><pre class="source" tabindex="0"><code>def rightUnit :
+    GSetEquiv (G × H) (Balanced (G := G) (K := H) H X (Translation H)) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e81049e3a2ee9e3e">
+<h3><a href="#d-e81049e3a2ee9e3e">TopComb.GlobalMackey.bisetCompRight</a></h3>
+<p>The balanced product with a fixed first factor, as an additive map <code>A(H × K) → A(G × K)</code>.</p><pre class="source" tabindex="0"><code>def bisetCompRight (X : Type*) [MulAction (G × H) X] [Finite X] :
+    BurnsideRing (H × K) →+ BurnsideRing (G × K) :=
+  lift fun o =&gt; classOf (Balanced (G := G) (K := K) H X ((H × K) ⧸ o.out))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c906709cb9b9e80e">
+<h3><a href="#d-c906709cb9b9e80e">TopComb.GlobalMackey.bisetCompRight_classOf</a></h3>
+<pre class="source" tabindex="0"><code>lemma bisetCompRight_classOf (X : Type*) [MulAction (G × H) X] [Finite X] (Y : Type*)
+    [MulAction (H × K) Y] [Finite Y] :
+    bisetCompRight (G := G) (H := H) (K := K) X (classOf Y) =
+      classOf (Balanced (G := G) (K := K) H X Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5bbbfd0ac74ba95">
+<h3><a href="#d-e5bbbfd0ac74ba95">TopComb.GlobalMackey.bisetComp</a></h3>
+<p>The biadditive composition <code>A(G × H) × A(H × K) → A(G × K)</code> with <code>([X], [Y]) ↦ [X ×_H Y]</code>.</p><pre class="source" tabindex="0"><code>def bisetComp : BurnsideRing (G × H) →+ BurnsideRing (H × K) →+ BurnsideRing (G × K) :=
+  lift fun o =&gt; bisetCompRight (G := G) (H := H) ((G × H) ⧸ o.out)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L286">Source · L286 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L784">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-234eddd7cf7ef612">
+<h3><a href="#d-234eddd7cf7ef612">TopComb.GlobalMackey.bisetComp_classOf</a></h3>
+<p>The composition is given on classes by the balanced product.</p><pre class="source" tabindex="0"><code>theorem bisetComp_classOf (X : Type*) [MulAction (G × H) X] [Finite X] (Y : Type*)
+    [MulAction (H × K) Y] [Finite Y] :
+    bisetComp (classOf X : BurnsideRing (G × H)) (classOf Y : BurnsideRing (H × K)) =
+      classOf (Balanced (G := G) (K := K) H X Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L290">Source · L290 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L792">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1e93c93287588490">
+<h3><a href="#d-1e93c93287588490">TopComb.GlobalMackey.addHom_ext_classOf</a></h3>
+<pre class="source" tabindex="0"><code>lemma addHom_ext_classOf {A : Type*} [AddCommGroup A] {f g : BurnsideRing G →+ A}
+    (h : ∀ L : Subgroup G, f (classOf (G ⧸ L)) = g (classOf (G ⧸ L))) : f = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccf2d00a801b957d">
+<h3><a href="#d-ccf2d00a801b957d">TopComb.GlobalMackey.bisetComp_assoc</a></h3>
+<p>The composition is associative.</p><pre class="source" tabindex="0"><code>theorem bisetComp_assoc (x : BurnsideRing (G × H)) (y : BurnsideRing (H × K))
+    (z : BurnsideRing (K × L)) :
+    bisetComp (bisetComp x y) z = bisetComp x (bisetComp y z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L312">Source · L312 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L800">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0ff7a93876e9f9d5">
+<h3><a href="#d-0ff7a93876e9f9d5">TopComb.GlobalMackey.bisetComp_one_left</a></h3>
+<p>The class of the group with left and right translation is a left unit.</p><pre class="source" tabindex="0"><code>theorem bisetComp_one_left (x : BurnsideRing (G × H)) :
+    bisetComp (classOf (Translation G)) x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L808">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-97ac68103f509c1c">
+<h3><a href="#d-97ac68103f509c1c">TopComb.GlobalMackey.bisetComp_one_right</a></h3>
+<p>The class of the group with left and right translation is a right unit.</p><pre class="source" tabindex="0"><code>theorem bisetComp_one_right (x : BurnsideRing (G × H)) :
+    bisetComp x (classOf (Translation H)) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/Mackey/GlobalBisets.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/BurnsideRingExercises.lean#L816">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRing.Functoriality/">TopComb.BurnsideRing.Functoriality</a><a class="ref" href="../../modules/TopComb.BurnsideRing.Induction/">TopComb.BurnsideRing.Induction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Mackey.GlobalBurnside/">TopComb.Mackey.GlobalBurnside</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

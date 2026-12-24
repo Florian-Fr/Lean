@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BorelCech.OrbitSpaceComparison · TopComb</title>
+<meta name="description" content="Lean module TopComb.BorelCech.OrbitSpaceComparison of TopComb. The orbit space and the Borel construction. Let the compact group G act on a paracompact Hausdorff space X, and let B ⊆ X be closed and invariant.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BorelCech.OrbitSpaceComparison/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BorelCech.OrbitSpaceComparison">
+<meta property="og:description" content="Lean module TopComb.BorelCech.OrbitSpaceComparison of TopComb. The orbit space and the Borel construction. Let the compact group G act on a paracompact Hausdorff space X, and let B ⊆ X be closed and invariant.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BorelCech.OrbitSpaceComparison/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BorelCech.OrbitSpaceComparison">
+<meta name="twitter:description" content="Lean module TopComb.BorelCech.OrbitSpaceComparison of TopComb. The orbit space and the Borel construction. Let the compact group G act on a paracompact Hausdorff space X, and let B ⊆ X be closed and invariant.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrbitSpaceComparison</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The orbit space and the Borel construction</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let the compact group <code>G</code> act on a paracompact Hausdorff space <code>X</code>, and let <code>B ⊆ X</code> be closed and invariant. The projection <code>φ : E_N ×_G X → X*</code> from a stage of the Borel construction is a closed map, and its fibre over the orbit of <code>x</code> is the orbit space of <code>E_N</code> under the isotropy group <code>G_x</code>. If for all <code>x ∉ B</code> this fibre has the cohomology of a point in the degrees <code>&lt; N</code>, with coefficients in <code>M</code>, the theorem of Vietoris and Begle outside <code>B</code>, excision and tautness at <code>B</code> show that…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BorelCech.OrbitSpaceComparison</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c33290f2b3a44cd3">
+<h3><a href="#d-c33290f2b3a44cd3">TopComb.BorelCech.bijective_toOrbitsOver_of_fibres</a></h3>
+<p>The orbit space and the associated spaces: let <code>E</code> be a compact Hausdorff <code>G</code>-space and <code>F ⊆ L ⊆ X*</code> closed. If the fibres of <code>φ : E ×_G X → X*</code> over the points outside <code>F</code> have the cohomology of a point in the degrees <code>&lt; N</code>, then <code>φ</code> induces bijections <code>Ȟⁿ(X*, L; M) → Ȟⁿ(E ×_G X, φ⁻¹(L); M)</code> for <code>n &lt; N</code>.</p><pre class="source" tabindex="0"><code>theorem bijective_toOrbitsOver_of_fibres {E : Type} [TopologicalSpace E] [CompactSpace E]
+    [T2Space E] [MulAction G E] [ContinuousSMul G E] {F L : Set (orbitRel.Quotient G X)}
+    (hF : IsClosed F) (hL : IsClosed L) (hFL : F ⊆ L) {n N : ℕ}
+    (H : ∀ b ∉ F, IsBijectiveOver M (toOrbitsOver G E X).continuous ∅ N {b}) (hn : n &lt; N) :
+    Function.Bijective (Cech.cohomologyMap .rel M n (toOrbitsOver G E X).continuous
+      (punit_equivariant _) (subset_rfl : toOrbitsOver G E X ⁻¹&#39; L ⊆ _)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L224">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c881fd6b7555c57">
+<h3><a href="#d-4c881fd6b7555c57">TopComb.BorelCech.bijective_fromOrbits_of_fibres</a></h3>
+<p>The orbit space and the Borel construction (the argument of Bredon, *Introduction to Compact Transformation Groups*, Proposition VII.1.1, p. 371): let <code>B ⊆ X</code> be closed and invariant, and suppose that the fibres of <code>φ : E_{n+1} ×_G X → X*</code> over the orbits outside <code>B</code> have the cohomology of a point in the degrees <code>≤ n</code>. Then <code>φ^* : Ȟⁿ(X*, B*; M) → Ȟⁿ_G(X, B; M)</code> is bijective.</p><pre class="source" tabindex="0"><code>theorem bijective_fromOrbits_of_fibres {B : SubMulAction G X} (hBc : IsClosed (B : Set X)) (n : ℕ)
+    (H : ∀ x : X, x ∉ B → IsBijectiveOver M (toOrbitsOver G (stage G (n + 1)) X).continuous ∅
+      (n + 1) {orbitMk G X x}) :
+    Function.Bijective (fromOrbits G (B : Set X) M n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L229">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b04ad01e079e87a1">
+<h3><a href="#d-b04ad01e079e87a1">TopComb.BorelCech.orbitsEquiv</a></h3>
+<p>The isomorphism <code>Ȟⁿ(X*, S*; M) ≅ Ȟⁿ_G(X, S; M)</code> given by the projection to the orbit space, if it is bijective.</p><pre class="source" tabindex="0"><code>def orbitsEquiv (n : ℕ) :
+    Cech.cohomology PUnit.{1} (orbitRel.Quotient G X) (orbitMk G X &#39;&#39; S) M n ≃ₗ[R]
+      cohomology G X S M n :=
+  LinearEquiv.ofBijective (fromOrbits G S M n).hom (H n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L234">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4ad5eb0ba3efdfb">
+<h3><a href="#d-f4ad5eb0ba3efdfb">TopComb.BorelCech.orbitsAct</a></h3>
+<p>The action of <code>H^*(BG; R)</code> on <code>Ȟ^*(X*, S*; M)</code>, given by the isomorphism with <code>Ȟ^*_G(X, S; M)</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 371).</p><pre class="source" tabindex="0"><code>def orbitsAct {p q n : ℕ} (h : p + q = n) (a : classifyingCohomology G R p) :
+    Cech.cohomology PUnit.{1} (orbitRel.Quotient G X) (orbitMk G X &#39;&#39; S) M q →ₗ[R]
+      Cech.cohomology PUnit.{1} (orbitRel.Quotient G X) (orbitMk G X &#39;&#39; S) M n :=
+  (orbitsEquiv H n).symm.toLinearMap ∘ₗ act h a ∘ₗ (orbitsEquiv H q).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L239">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91a664c0feab81f4">
+<h3><a href="#d-91a664c0feab81f4">TopComb.BorelCech.orbitProjection_orbitsEquiv_symm</a></h3>
+<p>The map <code>i^*</code> in terms of the restriction <code>Ȟⁿ_G(X, S; M) → Ȟⁿ_G(X, A; M)</code>.</p><pre class="source" tabindex="0"><code>theorem orbitProjection_orbitsEquiv_symm {n : ℕ} (hAS : A ⊆ S) (x : cohomology G X S M n) :
+    (orbitProjection (G := G) hAS M n).hom ((orbitsEquiv H n).symm x) =
+      (mapOfSubset hAS M n).hom x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L244">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b18fa1e5e9e93562">
+<h3><a href="#d-b18fa1e5e9e93562">TopComb.BorelCech.orbitProjection_orbitsAct</a></h3>
+<p>Linearity of <code>i^*</code>.</p><pre class="source" tabindex="0"><code>theorem orbitProjection_orbitsAct (hAS : A ⊆ S) {p q n : ℕ} (h : p + q = n)
+    (a : classifyingCohomology G R p)
+    (x : Cech.cohomology PUnit.{1} (orbitRel.Quotient G X) (orbitMk G X &#39;&#39; S) M q) :
+    (orbitProjection (G := G) hAS M n).hom (orbitsAct H h a x) =
+      act h a ((orbitProjection (G := G) hAS M q).hom x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L249">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-541a6294d9b92d68">
+<h3><a href="#d-541a6294d9b92d68">TopComb.BorelCech.injective_orbitProjection_zero_of_bijective</a></h3>
+<p>Exactness at <code>Ȟ⁰(X*, A* ∪ K*; M)</code>: the map <code>i^*</code> is injective in degree <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem injective_orbitProjection_zero_of_bijective (hAS : A ⊆ S) :
+    Function.Injective (orbitProjection (G := G) hAS M 0).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L254">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af65b379156d68f6">
+<h3><a href="#d-af65b379156d68f6">TopComb.BorelCech.orbitsConnecting</a></h3>
+<p>The connecting map <code>δ^* : Ȟⁿ_G(K, A ∩ K; M) → Ȟⁿ⁺¹(X*, A* ∪ K*; M)</code>: that of the triple <code>(X, A ∪ K, A)</code>, up to excision and the isomorphism <code>Ȟⁿ⁺¹(X*, A* ∪ K*; M) ≅ Ȟⁿ⁺¹_G(X, A ∪ K; M)</code> (Bredon, *Introduction to Compact Transformation Groups*, (1.3), p. 371, for the fixed set <code>K</code>).</p><pre class="source" tabindex="0"><code>def orbitsConnecting (n : ℕ) :
+    cohomology G K (Subtype.val ⁻¹&#39; (A : Set X)) M n →ₗ[R]
+      Cech.cohomology PUnit.{1} (orbitRel.Quotient G X) (orbitMk G X &#39;&#39; S) M (n + 1) :=
+  have := Lashof.borel_paracompact G X
+  have := Lashof.borel_t2 G X
+  (orbitsEquiv H (n + 1)).symm.toLinearMap ∘ₗ
+    subspaceConnectingOver (K := K) (MilnorJoin G) hK hA hS M n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L259">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab15d568ffd095f1">
+<h3><a href="#d-ab15d568ffd095f1">TopComb.BorelCech.orbitsConnecting_act</a></h3>
+<p>Linearity of <code>δ^*</code> up to sign: <code>δ^*(a · y) = (−1)ᵖ a · δ^* y</code> for <code>a</code> of degree <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem orbitsConnecting_act {p q n : ℕ} (h : p + q = n) (h&#39; : p + (q + 1) = n + 1)
+    (a : classifyingCohomology G R p)
+    (y : cohomology G K (Subtype.val ⁻¹&#39; (A : Set X)) M q) :
+    orbitsConnecting H hK hA hS n (act h a y) =
+      (-1 : R) ^ p • orbitsAct H h&#39; a (orbitsConnecting H hK hA hS q y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L264">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4646f1004eed1a6a">
+<h3><a href="#d-4646f1004eed1a6a">TopComb.BorelCech.exact_orbits₁</a></h3>
+<p>Exactness at <code>Ȟⁿ_G(X, A; M)</code>.</p><pre class="source" tabindex="0"><code>theorem exact_orbits₁ (hAS : (A : Set X) ⊆ S) (n : ℕ) :
+    Function.Exact (orbitProjection (G := G) hAS M n).hom
+      (subspaceMapOver (MilnorJoin G) K (A : Set X) M n).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L269">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa443fbbd2305368">
+<h3><a href="#d-fa443fbbd2305368">TopComb.BorelCech.exact_orbits₂</a></h3>
+<p>Exactness at <code>Ȟⁿ_G(K, A ∩ K; M)</code>.</p><pre class="source" tabindex="0"><code>theorem exact_orbits₂ (n : ℕ) :
+    Function.Exact (subspaceMapOver (MilnorJoin G) K (A : Set X) M n).hom
+      (orbitsConnecting H hK hA hS n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L274">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b0a7b18b3cf2f23">
+<h3><a href="#d-3b0a7b18b3cf2f23">TopComb.BorelCech.exact_orbits₃</a></h3>
+<p>Exactness at <code>Ȟⁿ⁺¹(X*, A* ∪ K*; M)</code>.</p><pre class="source" tabindex="0"><code>theorem exact_orbits₃ (hAS : (A : Set X) ⊆ S) (n : ℕ) :
+    Function.Exact (orbitsConnecting H hK hA hS n)
+      (orbitProjection (G := G) hAS M (n + 1)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/BorelCech/OrbitSpaceComparison.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/VietorisBegle.lean#L279">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BorelCech.CircleSequence/">TopComb.BorelCech.CircleSequence</a><a class="ref" href="../../modules/TopComb.Cech.VietorisBegle/">TopComb.Cech.VietorisBegle</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BorelCech.CircleOrbitSpace/">TopComb.BorelCech.CircleOrbitSpace</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

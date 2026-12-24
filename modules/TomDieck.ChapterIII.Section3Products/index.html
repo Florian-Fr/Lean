@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterIII.Section3Products · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterIII.Section3Products of the formalization of Transformation groups (tom Dieck). Chapter III, Section 3. The module structure over the stable cohomotopy of a space. T. tom Dieck, *Transformation Groups*, de Gruyter Studies …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section3Products/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterIII.Section3Products">
+<meta property="og:description" content="Lean module TomDieck.ChapterIII.Section3Products of the formalization of Transformation groups (tom Dieck). Chapter III, Section 3. The module structure over the stable cohomotopy of a space. T. tom Dieck, *Transformation Groups*, de Gruyter Studies …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIII.Section3Products/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterIII.Section3Products">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterIII.Section3Products of the formalization of Transformation groups (tom Dieck). Chapter III, Section 3. The module structure over the stable cohomotopy of a space. T. tom Dieck, *Transformation Groups*, de Gruyter Studies …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section3Products</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter III, Section 3. The module structure over the stable cohomotopy of a space</h1>
+
+<p>T. tom Dieck, *Transformation Groups*, de Gruyter Studies in Mathematics 8, 1987, pp. 193–194, for a finite group <code>G</code>: an equivariant cohomology theory <code>h^*</code> as a module over the theory <code>k^*</code> of stable equivariant cohomotopy. The pairings <code>h(X, A) ⊗ k(X) → h(X, A)</code> and <code>h(X, B) ⊗ k(X, A) → h(X, A ∪ B)</code> are defined by the diagonal of <code>X</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIII.Section3Products</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-bce8ff40ea8b5d09">
+<h3><a href="#d-bce8ff40ea8b5d09">TomDieck.display_III_3_space_cohomotopy_ring</a></h3>
+<p>The graded ring of the stable cohomotopy of a <code>G</code>-space, p. 193. The groups of the stable maps <code>S^U ∧ X⁺ → S^V</code> generate the additive group; the elements of <code>(U, V)</code> depend only on the class of <code>U - V</code>, up to the canonical isomorphisms; the product of <code>y : S^A ∧ X⁺ → S^B</code> and <code>x : S^B ∧ X⁺ → S^D</code> is the composite of <code>x</code> with the map <code>S^A ∧ X⁺ → S^B ∧ X⁺</code> which is given by <code>y</code> and the diagonal of <code>X</code>; and the degrees add.</p><pre class="source" tabindex="0"><code>theorem display_III_3_space_cohomotopy_ring :
+    (∀ (P Q : DegreePair G) (h : P.degree = Q.degree) (z : SpaceCohomotopy.Maps X P),
+        SpaceCohomotopy.ofPair Q (DegreePair.transition _ _ h z) = SpaceCohomotopy.ofPair P z) ∧
+      (∀ p : SpaceCohomotopy G X → Prop,
+        (∀ (P : DegreePair G) (z : SpaceCohomotopy.Maps X P), p (SpaceCohomotopy.ofPair P z)) →
+          (∀ x y, p x → p y → p (x + y)) → ∀ x, p x) ∧
+      (∀ (A B D : GradedRep G) (x : SpaceCohomotopy.Maps X (B, D))
+          (y : SpaceCohomotopy.Maps X (A, B)),
+        SpaceCohomotopy.ofPair (B, D) x * SpaceCohomotopy.ofPair (A, B) y =
+          SpaceCohomotopy.ofPair (A, D) (StableClasses.compose x
+            (DegreePair.cap (DiagonalMap.self (addBasepoint X)).toMap (A, B) y))) ∧
+      ∀ (P Q : DegreePair G) (x : SpaceCohomotopy.Maps X P) (y : SpaceCohomotopy.Maps X Q),
+        ∃ (R : DegreePair G) (z : SpaceCohomotopy.Maps X R), R.degree = P.degree + Q.degree ∧
+          SpaceCohomotopy.ofPair P x * SpaceCohomotopy.ofPair Q y = SpaceCohomotopy.ofPair R z</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-bce8ff40ea8b5d09/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5dce29ed31b01bf9">
+<h3><a href="#d-5dce29ed31b01bf9">TomDieck.display_III_3_space_cohomotopy_restriction</a></h3>
+<p>The induced ring homomorphisms, p. 193. A <code>G</code>-map <code>f : X' → X</code> induces a homomorphism of rings, given by the composition of stable maps with <code>f</code>; the map to a point induces a homomorphism from the ring of the stable cohomotopy of a point, which is an isomorphism for the one-point space.</p><pre class="source" tabindex="0"><code>theorem display_III_3_space_cohomotopy_restriction (f : EquivariantMap G X&#39; X) :
+    ∃ (r : SpaceCohomotopy G X →+* SpaceCohomotopy G X&#39;)
+      (e : CohomotopyRing G →+* SpaceCohomotopy G X)
+      (e&#39; : CohomotopyRing G →+* SpaceCohomotopy G X&#39;),
+      (∀ (P : DegreePair G) (z : SpaceCohomotopy.Maps X P), r (SpaceCohomotopy.ofPair P z) =
+        SpaceCohomotopy.ofPair P (ClassSum.pairPull (plusHom f) P z)) ∧
+      (∀ (P : DegreePair G) (z : CohomotopyRing.Maps P), e (CohomotopyRing.ofPair P z) =
+        SpaceCohomotopy.ofPair P (ClassSum.pairPull (counit X) P z)) ∧
+      (∀ x, r (e x) = e&#39; x) ∧
+      Function.Bijective (SpaceCohomotopy.ofPoint G PUnit.{u + 1})</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-5dce29ed31b01bf9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01be801fd2aa33d8">
+<h3><a href="#d-01be801fd2aa33d8">TomDieck.degree_shift_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem degree_shift_eq (T : StableCohomologyTheory.{u, u, w} C A) (P : DegreePair G) (a : A) :
+    a - T.degreeHom P.degree = a + (T.ρ (P.2.rep.repClass - P.1.rep.repClass) +
+      T.ι (P.2.n - P.1.n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d38539f1095db87">
+<h3><a href="#d-2d38539f1095db87">TomDieck.display_III_3_space_cohomotopy_module</a></h3>
+<p>The module structure of <code>h^*(X)</code> over the stable cohomotopy of <code>X</code>, p. 193. The sum of the groups <code>h^a(X)</code> is a module over the ring <code>ω(X)</code>; in particular the pairing is biadditive and associative, and <code>1</code> acts as the identity. The product with an element of the group of <code>(U, V)</code> raises the degree by <code>V - U</code>. The product with the element of a map <code>f : S^U ∧ X⁺ → S^V</code> satisfies <code>σ^U(m · f) = k^* σ^V(m)</code> for the map <code>k : S^U ∧ X⁺ → S^V ∧ X⁺</code>, <code>k(u ∧ p) = f(u ∧ p) ∧ p</code>. The induced map of a <code>G</code>-map <code>f : X → X'</code> satisfies <code>f^*(m · x) = f^*(m) · f^*(x)</code>. For the elements which come from a point the product is that of the module structure over the stable cohomotopy of a point.</p><pre class="source" tabindex="0"><code>theorem display_III_3_space_cohomotopy_module (T : StableCohomologyTheory.{u, u, w} C A) :
+    ∃ M : ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X)),
+        Module (SpaceCohomotopy G X)ᵐᵒᵖ (T.Total ⟨addBasepoint X, hX⟩),
+      (∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X))
+          (P : DegreePair G) (z : SpaceCohomotopy.Maps X P) (a : A)
+          (m : (T.h a).obj (.op ⟨addBasepoint X, hX⟩)),
+        ∃ y : (T.h (a + (T.ρ (P.2.rep.repClass - P.1.rep.repClass) +
+            T.ι (P.2.n - P.1.n)))).obj (.op ⟨addBasepoint X, hX⟩),
+          (M X hX).smul (.op (SpaceCohomotopy.ofPair P z))
+            (.of (fun a ↦ (T.h a).obj (.op ⟨addBasepoint X, hX⟩)) a m) =
+              .of (fun a ↦ (T.h a).obj (.op ⟨addBasepoint X, hX⟩)) _ y) ∧
+      (∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X))
+          (U V : ComplexRep G) (f : PointedEquivariantMap G (RepSuspension G U (addBasepoint X :
+            PointedGSpace.{u} G).smul_pt) (OnePoint V) Smash.base ∞),
+        ∃ k : hC.suspension.obj U ⟨addBasepoint X, hX⟩ ⟶ hC.suspension.obj V ⟨addBasepoint X, hX⟩,
+          (∀ (u : OnePoint U) (p : AddBasepoint X),
+            (map k.hom).1 (Smash.mk u p) = Smash.mk (f.1 (Smash.mk u p)) p) ∧
+          ∀ m : T.Total ⟨addBasepoint X, hX⟩,
+            T.susp hC.suspension U _ ((M X hX).smul (.op (ClassSum.ofMap f)) m) =
+              T.res k (T.susp hC.suspension V _ m)) ∧
+      (∀ (X X&#39; : Type u) [TopologicalSpace X] [MulAction G X] [TopologicalSpace X&#39;] [MulAction G X&#39;]
+          (hX : C (addBasepoint X)) (hX&#39; : C (addBasepoint X&#39;)) (f : EquivariantMap G X X&#39;)
+          (x : SpaceCohomotopy G X&#39;) (m : T.Total ⟨addBasepoint X&#39;, hX&#39;⟩),
+        T.res (X := ⟨addBasepoint X, hX⟩) (Y := ⟨addBasepoint X&#39;, hX&#39;⟩)
+            (ObjectProperty.homMk (plusHom f)) ((M X&#39; hX&#39;).smul (.op x) m) =
+          (M X hX).smul (.op (SpaceCohomotopy.restrict f x))
+            (T.res (ObjectProperty.homMk (plusHom f)) m)) ∧
+      ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X))
+          (r : CohomotopyRing G) (m : T.Total ⟨addBasepoint X, hX⟩),
+        (M X hX).smul (.op (SpaceCohomotopy.ofPoint G X r)) m =
+          (T.cohomotopyModule hC ⟨addBasepoint X, hX⟩).smul (.op r) m</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-2d38539f1095db87/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c542b113e3b3654e">
+<h3><a href="#d-c542b113e3b3654e">TomDieck.display_III_3_space_cohomotopy_module_pair</a></h3>
+<p>The module structure of <code>h^*(X, A)</code> over the stable cohomotopy of <code>X</code>, p. 193. For each pair <code>(X, A)</code> the sum of the groups <code>h^a(X, A)</code> is a module over <code>ω(X)</code>; the product with an element of the group of <code>(U, V)</code> raises the degree by <code>V - U</code>. The products are compatible with the maps of pairs and with the exact sequence of the pair: the map <code>h^a(X, A) → h^a(X)</code> is linear, the restriction <code>h^a(X) → h^a(A)</code> satisfies <code>(m · x)|A = m|A · x|A</code>, and <code>δ(m · x|A) = (-1)ⁿ δ(m) · x</code> for <code>x</code> of degree <code>(b, n) ∈ R(G) × ℤ</code>. For the elements which come from a point the product is that of the module structure over the stable cohomotopy of a point.</p><pre class="source" tabindex="0"><code>theorem display_III_3_space_cohomotopy_module_pair (T : StableCohomologyTheory.{u, u, w} C A) :
+    ∃ (M : ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X)),
+        Module (SpaceCohomotopy G X)ᵐᵒᵖ (T.Total ⟨addBasepoint X, hX⟩))
+      (R : ∀ (P : GTopPair G) (hP : IsPairIn C P),
+        Module (SpaceCohomotopy G P.carrier)ᵐᵒᵖ (T.Total (pairObj hC hP))),
+      (∀ (P : GTopPair G) (hP : IsPairIn C P) (D : DegreePair G)
+          (z : SpaceCohomotopy.Maps P.carrier D) (a : A) (m : (T.h a).obj (.op (pairObj hC hP))),
+        ∃ y : (T.h (a + (T.ρ (D.2.rep.repClass - D.1.rep.repClass) +
+            T.ι (D.2.n - D.1.n)))).obj (.op (pairObj hC hP)),
+          (R P hP).smul (.op (SpaceCohomotopy.ofPair D z))
+            (.of (fun a ↦ (T.h a).obj (.op (pairObj hC hP))) a m) =
+              .of (fun a ↦ (T.h a).obj (.op (pairObj hC hP))) _ y) ∧
+      (∀ (P Q : GTopPair G) (hP : IsPairIn C P) (hQ : IsPairIn C Q) (f : P ⟶ Q)
+          (x : SpaceCohomotopy G Q.carrier) (m : T.Total (pairObj hC hQ)),
+        T.res (pairObjMap hC hP hQ f) ((R Q hQ).smul (.op x) m) =
+          (R P hP).smul (.op (SpaceCohomotopy.restrict f.toMap x))
+            (T.res (pairObjMap hC hP hQ f) m)) ∧
+      (∀ (P : GTopPair G) (hP : IsPairIn C P) (x : SpaceCohomotopy G P.carrier)
+          (m : T.Total (pairObj hC hP)),
+        T.res (X := ⟨addBasepoint P.carrier, hP.space⟩)
+            (ObjectProperty.homMk (coneIncl P.plusIncl)) ((R P hP).smul (.op x) m) =
+          (M P.carrier hP.space).smul (.op x)
+            (T.res (ObjectProperty.homMk (coneIncl P.plusIncl)) m)) ∧
+      (∀ (P : GTopPair G) (hP : IsPairIn C P) (x : SpaceCohomotopy G P.carrier)
+          (m : T.Total ⟨addBasepoint P.carrier, hP.space⟩),
+        T.res (X := pairSubObj hP) (ObjectProperty.homMk (plusHom (inclMap P.sub)))
+            ((M P.carrier hP.space).smul (.op x) m) =
+          (M P.sub hP.sub).smul (.op (SpaceCohomotopy.restrict (inclMap P.sub) x))
+            (T.res (ObjectProperty.homMk (plusHom (inclMap P.sub))) m)) ∧
+      (∀ (P : GTopPair G) (hP : IsPairIn C P) (D : DegreePair G)
+          (z : SpaceCohomotopy.Maps P.carrier D) (m : T.Total (pairSubObj hP)),
+        T.pairDelta hC hP ((M P.sub hP.sub).smul
+            (.op (SpaceCohomotopy.restrict (inclMap P.sub) (SpaceCohomotopy.ofPair D z))) m) =
+          ((-1 : ℤ) ^ (D.1.n + D.2.n)) • (R P hP).smul (.op (SpaceCohomotopy.ofPair D z))
+            (T.pairDelta hC hP m)) ∧
+      ∀ (P : GTopPair G) (hP : IsPairIn C P) (r : CohomotopyRing G) (m : T.Total (pairObj hC hP)),
+        (R P hP).smul (.op (SpaceCohomotopy.ofPoint G P.carrier r)) m =
+          (T.cohomotopyModule hC (pairObj hC hP)).smul (.op r) m</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-c542b113e3b3654e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L161">Source · L161 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2160f36868d98f74">
+<h3><a href="#d-2160f36868d98f74">TomDieck.display_III_3_space_cohomotopy_relative_products</a></h3>
+<p>The relative products <code>h^a(X, B) × ω^b(X, A) → h^{a+b}(X, A ∪ B)</code>, p. 193, for the quotients of a <code>G</code>-space <code>X</code> by <code>G</code>-subspaces; <code>ω(X, A)</code> is the sum of the groups of the stable maps <code>S^U ∧ X/A → S^V</code>. The products are defined for each <code>G</code>-subspace <code>E ⊆ A ∪ B</code> in place of <code>A ∪ B</code>, by the map <code>X/E → X/A ∧ X/B</code>, <code>[p] ↦ [p] ∧ [p]</code>. They are biadditive; the product with an element of the group of <code>(U, V)</code> raises the degree by <code>V - U</code>; if <code>f : S^U ∧ X/A → S^V</code> is a map, then <code>σ^U(m · f) = k^* σ^V(m)</code> for each map <code>k</code> with <code>k(u ∧ [p]) = f(u ∧ [p]) ∧ [p]</code>; they are natural; and they are associative, with the product of <code>x ∈ ω(X, B)</code> and <code>y ∈ ω(X, A)</code> given by the composition of stable maps.</p><pre class="source" tabindex="0"><code>theorem display_III_3_space_cohomotopy_relative_products
+    (T : StableCohomologyTheory.{u, u, w} C A) :
+    ∃ μ : ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+        (A₁ B E : SubMulAction G X) (_ : (E : Set X) ⊆ A₁ ∪ B) (hB : C (quotientSpace B))
+        (hE : C (quotientSpace E)), ClassSum (quotientSpace A₁) (pointedZeroSphere G) →+
+          T.Total ⟨quotientSpace B, hB⟩ →+ T.Total ⟨quotientSpace E, hE⟩,
+      (∀ (X : Type u) [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+          (A₁ B E : SubMulAction G X) (h : (E : Set X) ⊆ A₁ ∪ B) (hB : C (quotientSpace B))
+          (hE : C (quotientSpace E)) (P : DegreePair G)
+          (z : P.Classes (quotientSpace A₁) (pointedZeroSphere G)) (a : A)
+          (m : (T.h a).obj (.op ⟨quotientSpace B, hB⟩)),
+        ∃ y : (T.h (a + (T.ρ (P.2.rep.repClass - P.1.rep.repClass) +
+            T.ι (P.2.n - P.1.n)))).obj (.op ⟨quotientSpace E, hE⟩),
+          μ X A₁ B E h hB hE (degreeClass P z)
+            (.of (fun a ↦ (T.h a).obj (.op ⟨quotientSpace B, hB⟩)) a m) =
+              .of (fun a ↦ (T.h a).obj (.op ⟨quotientSpace E, hE⟩)) _ y) ∧
+      (∀ (X : Type u) [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+          (A₁ B E : SubMulAction G X) (h : (E : Set X) ⊆ A₁ ∪ B) (hB : C (quotientSpace B))
+          (hE : C (quotientSpace E)) (U V : ComplexRep G)
+          (f : PointedEquivariantMap G (RepSuspension G U (quotientSpace A₁).smul_pt) (OnePoint V)
+            Smash.base ∞)
+          (k : hC.suspension.obj U ⟨quotientSpace E, hE⟩ ⟶
+            hC.suspension.obj V ⟨quotientSpace B, hB⟩),
+        (∀ (u : OnePoint U) (p : X), (map k.hom).1 (Smash.mk u (Collapse.mk E p)) =
+            Smash.mk (f.1 (Smash.mk u (Collapse.mk A₁ p))) (Collapse.mk B p)) →
+          ∀ m : T.Total ⟨quotientSpace B, hB⟩,
+            T.susp hC.suspension U _ (μ X A₁ B E h hB hE (ClassSum.ofMap f) m) =
+              T.res k (T.susp hC.suspension V _ m)) ∧
+      (∀ (X X&#39; : Type u) [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+          [TopologicalSpace X&#39;] [MulAction G X&#39;] [ContinuousSMul G X&#39;]
+          (A₁ B E : SubMulAction G X) (h : (E : Set X) ⊆ A₁ ∪ B) (hB : C (quotientSpace B))
+          (hE : C (quotientSpace E)) (A₁&#39; B&#39; E&#39; : SubMulAction G X&#39;)
+          (h&#39; : (E&#39; : Set X&#39;) ⊆ A₁&#39; ∪ B&#39;) (hB&#39; : C (quotientSpace B&#39;)) (hE&#39; : C (quotientSpace E&#39;))
+          (fA : (⟨X, A₁⟩ : GTopPair G) ⟶ ⟨X&#39;, A₁&#39;⟩) (fB : (⟨X, B⟩ : GTopPair G) ⟶ ⟨X&#39;, B&#39;⟩)
+          (fE : (⟨X, E⟩ : GTopPair G) ⟶ ⟨X&#39;, E&#39;⟩),
+        (∀ p, fA.toMap p = fE.toMap p) → (∀ p, fB.toMap p = fE.toMap p) →
+          ∀ (x : ClassSum (quotientSpace A₁&#39;) (pointedZeroSphere G))
+              (m : T.Total ⟨quotientSpace B&#39;, hB&#39;⟩),
+            T.res (X := ⟨quotientSpace E, hE⟩) (ObjectProperty.homMk (quotSpaceMap fE))
+                (μ X&#39; A₁&#39; B&#39; E&#39; h&#39; hB&#39; hE&#39; x m) =
+              μ X A₁ B E h hB hE (ClassSum.pull (quotSpaceMap fA) x)
+                (T.res (ObjectProperty.homMk (quotSpaceMap fB)) m)) ∧
+      ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] [ContinuousSMul G X]
+          (A₁ B D E F E&#39; : SubMulAction G X) (h₁ : (E : Set X) ⊆ A₁ ∪ B) (h₂ : (F : Set X) ⊆ B ∪ D)
+          (h₃ : (E&#39; : Set X) ⊆ E ∪ D) (h₄ : (E&#39; : Set X) ⊆ A₁ ∪ F) (hD : C (quotientSpace D))
+          (hF : C (quotientSpace F)) (hE&#39; : C (quotientSpace E&#39;))
+          (x : ClassSum (quotientSpace B) (pointedZeroSphere G))
+          (y : ClassSum (quotientSpace A₁) (pointedZeroSphere G))
+          (m : T.Total ⟨quotientSpace D, hD⟩),
+        μ X A₁ F E&#39; h₄ hF hE&#39; y (μ X B D F h₂ hD hF x m) =
+          μ X E D E&#39; h₃ hD hE&#39; (ClassSum.comp x (ClassSum.capSum (quotientDiagonal h₁) y)) m</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-2160f36868d98f74/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L89">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-663596e67f9f5e7a">
+<h3><a href="#d-663596e67f9f5e7a">TomDieck.display_III_3_space_cohomotopy_module_homology</a></h3>
+<p>The cap products for homology theories, p. 193–194. The sum of the groups <code>h_a(X)</code> is a module over the ring <code>ω(X)</code>; the product with an element of the group of <code>(U, V)</code> changes the degree by <code>U - V</code>; the projection formula <code>x · f_*(m) = f_*(f^*(x) · m)</code> holds for <code>G</code>-maps <code>f</code>; and for the elements which come from a point the product is that of the module structure over the stable cohomotopy of a point.</p><pre class="source" tabindex="0"><code>theorem display_III_3_space_cohomotopy_module_homology (T : StableHomologyTheory.{u, u, w} C A) :
+    ∃ M : ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X)),
+        Module (SpaceCohomotopy G X) (T.Total ⟨addBasepoint X, hX⟩),
+      (∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X))
+          (P : DegreePair G) (z : SpaceCohomotopy.Maps X P) (a : A)
+          (m : (T.h a).obj ⟨addBasepoint X, hX⟩),
+        ∃ y : (T.h (a + (T.ρ (P.1.rep.repClass - P.2.rep.repClass) +
+            T.ι (P.1.n - P.2.n)))).obj ⟨addBasepoint X, hX⟩,
+          (M X hX).smul (SpaceCohomotopy.ofPair P z)
+            (.of (fun a ↦ (T.h a).obj ⟨addBasepoint X, hX⟩) a m) =
+              .of (fun a ↦ (T.h a).obj ⟨addBasepoint X, hX⟩) _ y) ∧
+      (∀ (X X&#39; : Type u) [TopologicalSpace X] [MulAction G X] [TopologicalSpace X&#39;] [MulAction G X&#39;]
+          (hX : C (addBasepoint X)) (hX&#39; : C (addBasepoint X&#39;)) (f : EquivariantMap G X X&#39;)
+          (x : SpaceCohomotopy G X&#39;) (m : T.Total ⟨addBasepoint X, hX⟩),
+        (M X&#39; hX&#39;).smul x (T.push (ObjectProperty.homMk (plusHom f)) m) =
+          T.push (X := ⟨addBasepoint X, hX⟩) (Y := ⟨addBasepoint X&#39;, hX&#39;⟩)
+            (ObjectProperty.homMk (plusHom f)) ((M X hX).smul (SpaceCohomotopy.restrict f x) m)) ∧
+      ∀ (X : Type u) [TopologicalSpace X] [MulAction G X] (hX : C (addBasepoint X))
+          (r : CohomotopyRing G) (m : T.Total ⟨addBasepoint X, hX⟩),
+        (M X hX).smul (SpaceCohomotopy.ofPoint G X r) m =
+          (T.cohomotopyModule hC ⟨addBasepoint X, hX⟩).smul r m</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-663596e67f9f5e7a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L326">Source · L326 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L97">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-42562bd91dc60aca">
+<h3><a href="#d-42562bd91dc60aca">TomDieck.display_III_3_cohomotopy_module_line_sign</a></h3>
+<p>Compatibility with the suspension isomorphism <code>h^*(X) ≅ h^*(S¹ ∧ X)</code> in all degrees, p. 193–194. For the element <code>r</code> of a stable map <code>S^{V ⊕ ℝᵐ} → S^{W ⊕ ℝⁿ}</code> one has <code>σ(x · r) = (-1)^{m+n} σ(x) · r</code> in the cohomology theories and <code>σ(r · x) = (-1)^{m+n} r · σ(x)</code> in the homology theories. The map with the value <code>(-1)ⁿ r</code> on the elements <code>r</code> of the degree <code>(b, n) ∈ R(G) × ℤ</code> is an automorphism <code>τ</code> of the ring, and <code>σ(x · r) = σ(x) · τ(r)</code> for all <code>r</code>.</p><pre class="source" tabindex="0"><code>theorem display_III_3_cohomotopy_module_line_sign (T : StableCohomologyTheory.{u, u, w} C A)
+    (T&#39; : StableHomologyTheory.{u, u, w} C A) (X : C.FullSubcategory) :
+    (∀ (P : DegreePair G) (z : CohomotopyRing.Maps P) (x : T.Total X),
+      T.lineShift hC X ((T.cohomotopyModule hC X).smul (.op (CohomotopyRing.ofPair P z)) x) =
+        ((-1 : ℤ) ^ (P.1.n + P.2.n)) • (T.cohomotopyModule hC (hC.lineObj X)).smul
+          (.op (CohomotopyRing.ofPair P z)) (T.lineShift hC X x)) ∧
+      (∀ (P : DegreePair G) (z : CohomotopyRing.Maps P) (x : T&#39;.Total X),
+        T&#39;.lineSusp hC.line X ((T&#39;.cohomotopyModule hC X).smul (CohomotopyRing.ofPair P z) x) =
+          ((-1 : ℤ) ^ (P.1.n + P.2.n)) • (T&#39;.cohomotopyModule hC (hC.lineObj X)).smul
+            (CohomotopyRing.ofPair P z) (T&#39;.lineSusp hC.line X x)) ∧
+      ∃ τ : CohomotopyRing G →+* CohomotopyRing G, (∀ r, τ (τ r) = r) ∧
+        (∀ (b : repRing ℂ G × ℤ) (z : CohomotopyRing.Maps (pairOf b)),
+          τ (CohomotopyRing.ofDegree b z) =
+            ((Int.negOnePow b.2 : ℤˣ) : ℤ) • CohomotopyRing.ofDegree b z) ∧
+        ∀ (r : CohomotopyRing G) (x : T.Total X),
+          T.lineShift hC X ((T.cohomotopyModule hC X).smul (.op r) x) =
+            (T.cohomotopyModule hC (hC.lineObj X)).smul (.op (τ r)) (T.lineShift hC X x)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-42562bd91dc60aca/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIII/Section3Products.lean#L360">Source · L360 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditCohomotopyProducts.lean#L105">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.CohomotopyProducts.SignedProducts/">TopComb.EquivariantHomotopy.CohomotopyProducts.SignedProducts</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

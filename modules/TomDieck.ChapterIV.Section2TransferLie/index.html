@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomDieck.ChapterIV.Section2TransferLie · TopComb</title>
+<meta name="description" content="Lean module TomDieck.ChapterIV.Section2TransferLie of the formalization of Transformation groups (tom Dieck). Chapter IV, Section 2: the extension homomorphism ω₀ᴴ → ω₀ᴳ for compact Lie groups. T. tom Dieck, *Transformation Groups*, IV §2, p. 244: …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIV.Section2TransferLie/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TomDieck.ChapterIV.Section2TransferLie">
+<meta property="og:description" content="Lean module TomDieck.ChapterIV.Section2TransferLie of the formalization of Transformation groups (tom Dieck). Chapter IV, Section 2: the extension homomorphism ω₀ᴴ → ω₀ᴳ for compact Lie groups. T. tom Dieck, *Transformation Groups*, IV §2, p. 244: …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TomDieck.ChapterIV.Section2TransferLie/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TomDieck.ChapterIV.Section2TransferLie">
+<meta name="twitter:description" content="Lean module TomDieck.ChapterIV.Section2TransferLie of the formalization of Transformation groups (tom Dieck). Chapter IV, Section 2: the extension homomorphism ω₀ᴴ → ω₀ᴳ for compact Lie groups. T. tom Dieck, *Transformation Groups*, IV §2, p. 244: …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TomDieck/">TomDieck</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section2TransferLie</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Transformation groups (tom Dieck) &nbsp; / &nbsp; Module</span>
+<h1>Chapter IV, Section 2: the extension homomorphism <code>ω₀ᴴ → ω₀ᴳ</code> for compact Lie groups</h1>
+
+<p>T. tom Dieck, *Transformation Groups*, IV §2, p. 244: for a closed subgroup <code>H</code> of a compact Lie group <code>G</code> the extension homomorphism <code>ẽ : ω₀ᴴ → ω₀ᴳ</code> is the composite of the isomorphism <code>ω₀ᴴ ≅ ω₀ᴳ(G/H⁺; S⁰)</code> of II.(6.9) with the homomorphism which is induced by the transfer map <code>S^V ∧ (S^U ∧ S⁰) → S^V ∧ (S^U ∧ G/H⁺)</code> of the orbit <code>G/H</code>. Display (2.15) states <code>I_G e = ẽ I_H</code> for the homomorphism <code>e : A(H) → A(G)</code> of Proposition (2.14).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TomDieck.ChapterIV.Section2TransferLie</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a03ca7df09b216e4">
+<h3><a href="#d-a03ca7df09b216e4">TomDieck.transferMap_IV_2_15_lie</a></h3>
+<p>The transfer map of the orbit <code>G/H</code>, II p. 148 and IV p. 244, on the points: it sends <code>g(v + w) ∧ (g u ∧ g x)</code>, for <code>u ∈ S^U</code> and <code>x ∈ X</code>, to <code>g(w / (1 - ‖w‖)) ∧ (g u ∧ [g, x])</code> if <code>‖w‖ &lt; 1</code>, and it sends <code>a ∧ z</code> to the base point if <code>a</code> does not belong to the tube.</p><pre class="source" tabindex="0"><code>theorem transferMap_IV_2_15_lie {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    [CompactSpace G] [T2Space G] {H : Subgroup G} [CompactSpace H] {L : Type*}
+    [NormedAddCommGroup L] [DistribMulAction H L] [NormedSpace ℝ L] [FiniteDimensional ℝ L]
+    {s : LocalSection H L} {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [DistribMulAction G V] [ContinuousSMul G V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [FiniteDimensional ℝ W] [DistribMulAction H W] [SMulCommClass H ℝ W] (T : OrbitTube s V W)
+    (U : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    [DistribMulAction G U] [ContinuousSMul G U] {X : Type*} [TopologicalSpace X] [MulAction G X]
+    [ContinuousSMul G X] {x₀ : X} (hx₀ : ∀ g : G, g • x₀ = x₀) :
+    (∀ (g : G) {w : W}, ‖w‖ &lt; 1 → ∀ (u : OnePoint U) (x : X), (T.orbitTransferMap hx₀ U).1
+      (Smash.mk ((g • (T.point + T.sum (0, w)) : V) : OnePoint V) (Smash.mk (g • u) (g • x))) =
+        Smash.mk ((g • T.sum (0, (1 - ‖w‖)⁻¹ • w) : V) : OnePoint V)
+          (Smash.mk (g • u) (PointedInduced.mk g x))) ∧
+    ∀ {a : OnePoint V}, (∀ (g : G) (w : W), ‖w‖ &lt; 1 →
+      a ≠ ((g • (T.point + T.sum (0, w)) : V) : OnePoint V)) → ∀ z : RepSuspension G U hx₀,
+        (T.orbitTransferMap hx₀ U).1 (Smash.mk a z) = Smash.base</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a03ca7df09b216e4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L88">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3580a39f012bab1">
+<h3><a href="#d-a3580a39f012bab1">TomDieck.IsExtension_IV_2_15_lie</a></h3>
+<p>The definition of the extension homomorphism, p. 244: a map <code>e : ω₀ᴴ → ω₀ᴳ</code> has this property if for each tubular neighbourhood of an orbit <code>G/H</code> in a representation <code>V</code> of <code>G</code>, with respect to the tangent representation <code>L</code> of <code>G/H</code>, and for each <code>G</code>-map <code>F : S^U ∧ G/H⁺ → S^U ∧ S⁰</code> the following holds. If <code>z ∈ ω₀ᴴ</code> corresponds to the class of <code>F</code> under the isomorphism <code>ω₀ᴳ(G/H⁺; S⁰) ≅ ω₀ᴴ</code> of II.(6.9), then <code>e z</code> is the class of the composite of the transfer map <code>S^V ∧ (S^U ∧ S⁰) → S^V ∧ (S^U ∧ G/H⁺)</code> with <code>id ∧ F</code>.</p><pre class="source" tabindex="0"><code>def IsExtension_IV_2_15_lie (H : SubgroupSpace G)
+    (e : StableStemOver (AdmissibleReps.continuous H.toSubgroup) →
+      StableStemOver (AdmissibleReps.continuous G)) : Prop</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a3580a39f012bab1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L96">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a382c9e332bb7f20">
+<h3><a href="#d-a382c9e332bb7f20">TomDieck.display_IV_2_15_lie</a></h3>
+<p>IV.(2.15) (p. 244) for a closed subgroup <code>H</code> of a compact Lie group <code>G</code>. There is exactly one map <code>ẽ : ω₀ᴴ → ω₀ᴳ</code> which is defined by the isomorphism of II.(6.9) and the transfer maps of the orbit <code>G/H</code>, see <code>IsExtension_IV_2_15_lie</code>; it does not depend on the choice of the representations, of the tubular neighbourhood and of the smooth structure <code>I</code>. It is a homomorphism of groups, it satisfies <code>I_G(e(x)) = ẽ(I_H(x))</code> for <code>x ∈ A(H)</code>, and <code>d_K(ẽ z) = ∑ d_{g⁻¹Kg}(z)</code> for each closed subgroup <code>K</code> with finite <code>NK/K</code>, the sum over the finite set of the cosets <code>gH</code> in <code>(G/H)^K</code>.</p><pre class="source" tabindex="0"><code>theorem display_IV_2_15_lie (H : SubgroupSpace G) :
+    IsExtension_IV_2_15_lie I H (stemInductionLie H) ∧
+    (∀ x : LieBurnsideRing H.toSubgroup, burnsideStemEquivLie G (ind H x) =
+      stemInductionLie H (burnsideStemEquivLie H.toSubgroup x)) ∧
+    (∀ K : SubgroupSpace G, Finite (NormalizerQuotient K.toSubgroup) →
+      ∀ z : StableStemOver (AdmissibleReps.continuous H.toSubgroup),
+        stemDegreeOver (AdmissibleReps.continuous G) K.toSubgroup (stemInductionLie H z) =
+          ∑ᶠ q : fixedSubMulAction K.toSubgroup (G ⧸ H.toSubgroup),
+            stemDegreeOver (AdmissibleReps.continuous H.toSubgroup)
+              (H.restrict ((q : G ⧸ H.toSubgroup).out⁻¹ • K)).toSubgroup z) ∧
+    ∀ e&#39; : StableStemOver (AdmissibleReps.continuous H.toSubgroup) →
+      StableStemOver (AdmissibleReps.continuous G),
+        IsExtension_IV_2_15_lie I H e&#39; → e&#39; = stemInductionLie H</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-a382c9e332bb7f20/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L104">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-414b26593f3bfeb6">
+<h3><a href="#d-414b26593f3bfeb6">TomDieck.representative_IV_2_15_lie</a></h3>
+<p>The extension homomorphism on representatives, p. 244: let <code>f : S^U → S^U</code> be a pointed <code>H</code>-map, where <code>U</code> is a representation of <code>G</code>. Then <code>ẽ[f]</code> is the class of the pointed <code>G</code>-map <code>Φ : S^{V ⊕ U} → S^{V ⊕ U}</code> with <code>Φ(g(v + w), u) = (g(w / (1 - ‖w‖)), g f(g⁻¹ u))</code> for <code>‖w‖ &lt; 1</code>, which is <code>∞</code> outside of the tube.</p><pre class="source" tabindex="0"><code>theorem representative_IV_2_15_lie {H : SubgroupSpace G} {L : Type} [NormedAddCommGroup L]
+    [NormedSpace ℝ L] [FiniteDimensional ℝ L] [DistribMulAction H.toSubgroup L]
+    [SMulCommClass H.toSubgroup ℝ L] {θ : L ≃ₗ[ℝ] Subgroup.QuotientModelSpace I H.toSubgroup}
+    (hθ : letI := cosetIsotropyAction I H.isClosed_toSubgroup
+      ∀ (h : H.toSubgroup) l, θ (h • l) = h • θ l) {s : LocalSection H.toSubgroup L}
+    (hs : IsTangentSection I H.isClosed_toSubgroup θ s) {V : ComplexRep G}
+    (hV : V ∈ AdmissibleReps.continuous G) {W : Type} [NormedAddCommGroup W] [NormedSpace ℝ W]
+    [FiniteDimensional ℝ W] [DistribMulAction H.toSubgroup W] [SMulCommClass H.toSubgroup ℝ W]
+    (T : OrbitTube s V W) {U : ComplexRep G} (hU : U ∈ AdmissibleReps.continuous G)
+    (f : SphereSelfMap H.toSubgroup U) :
+    ∃ Φ : SphereSelfMap G (V × U),
+      stemInductionLie H (stemClassOver (V := U.res H.toSubgroup.subtype)
+        (AdmissibleReps.mem_comap.1 (continuous_le_comap_subtype H.toSubgroup hU)) f) =
+          stemClassOver (V := V.prod U) (AdmissibleReps.prod_mem hV hU) Φ ∧
+      (∀ (g : G) {w : W}, ‖w‖ &lt; 1 → ∀ u : U,
+        Φ.1 (((g • (T.point + T.sum (0, w)), u) : V × U) : OnePoint (V × U)) =
+          sphereAdd (LinearEquiv.refl ℝ (V × U)) (((g • T.sum (0, (1 - ‖w‖)⁻¹ • w) : V) :
+            OnePoint V), g • f.1 ((g⁻¹ • u : U) : OnePoint U))) ∧
+      ∀ x : V, (∀ (g : G) (w : W), ‖w‖ &lt; 1 → x ≠ g • (T.point + T.sum (0, w))) → ∀ u : U,
+        Φ.1 (((x, u) : V × U) : OnePoint (V × U)) = OnePoint.infty</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-414b26593f3bfeb6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L112">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-83586f5b169f3353">
+<h3><a href="#d-83586f5b169f3353">TomDieck.index_IV_2_15_lie</a></h3>
+<p>The extension homomorphism and the index, p. 244: <code>ẽ(I(X)) = I(G ×_H X)</code> for each compact <code>H</code>-ENR <code>X</code>, and <code>d_K(ẽ(I(X))) = χ((G ×_H X)^K)</code> for each closed subgroup <code>K</code> of <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem index_IV_2_15_lie {H : SubgroupSpace G} (X : CompactGENR H.toSubgroup) :
+    stemInductionLie H (stemIndexLie X.isGENR) = stemIndexLie (X.ind H).isGENR ∧
+    ∀ K : Subgroup G, stemDegreeOver (AdmissibleReps.continuous G) K
+      (stemInductionLie H (stemIndexLie X.isGENR)) = fixedEulerChar K (X.ind H)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-83586f5b169f3353/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L178">Source · L178 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L120">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5fe2ed81e3e1dbc1">
+<h3><a href="#d-5fe2ed81e3e1dbc1">TomDieck.vanishing_IV_2_15_lie</a></h3>
+<p>Subgroups with infinite <code>NH/H</code>, p. 244: in this case <code>e = 0</code> by (2.14), and hence <code>ẽ = 0</code>.</p><pre class="source" tabindex="0"><code>theorem vanishing_IV_2_15_lie {H : SubgroupSpace G}
+    (hH : Infinite (NormalizerQuotient H.toSubgroup)) : stemInductionLie H = 0</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-5fe2ed81e3e1dbc1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60ffffff480d12aa">
+<h3><a href="#d-60ffffff480d12aa">TomDieck.finite_IV_2_15_lie</a></h3>
+<p>The case of a finite group: for a finite group <code>G</code> with the discrete topology, <code>ẽ</code> is the extension homomorphism <code>TopComb.stemInduction H</code> of <code>TomDieck.display_IV_2_15</code>.</p><pre class="source" tabindex="0"><code>theorem finite_IV_2_15_lie [Finite G] [DiscreteTopology G] (H : SubgroupSpace G)
+    (z : StableStemOver (AdmissibleReps.continuous H.toSubgroup)) :
+    StableStemOver.discreteRingEquiv (stemInductionLie H z) =
+      stemInduction H.toSubgroup (StableStemOver.discreteRingEquiv z)</code></pre>
+<div class="actions">
+<a href="../../results/transformation-groups/d-60ffffff480d12aa/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/TomDieck/ChapterIV/Section2TransferLie.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/transformation-groups/AuditSection6WirthmullerLie.lean#L136">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TomDieck.ChapterIV.Section2LieGroups/">TomDieck.ChapterIV.Section2LieGroups</a><a class="ref" href="../../modules/TomDieck.ChapterIV.Section2StableLie/">TomDieck.ChapterIV.Section2StableLie</a><a class="ref" href="../../modules/TomDieck.ChapterIV.Section2StemMaps/">TomDieck.ChapterIV.Section2StemMaps</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.WirthmullerLie.StemInductionLie/">TopComb.EquivariantHomotopy.WirthmullerLie.StemInductionLie</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

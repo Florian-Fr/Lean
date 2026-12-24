@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.KnotSpaceCircle · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.KnotSpaceCircle of TopComb. Maps to the circle and the first homology group. For a path-connected space Y, a map γ : Y → S¹ has a winding number on each loop, hence defines a homomorphism H₁(Y; ℤ) → ℤ …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.KnotSpaceCircle/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.KnotSpaceCircle">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.KnotSpaceCircle of TopComb. Maps to the circle and the first homology group. For a path-connected space Y, a map γ : Y → S¹ has a winding number on each loop, hence defines a homomorphism H₁(Y; ℤ) → ℤ …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.KnotSpaceCircle/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.KnotSpaceCircle">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.KnotSpaceCircle of TopComb. Maps to the circle and the first homology group. For a path-connected space Y, a map γ : Y → S¹ has a winding number on each loop, hence defines a homomorphism H₁(Y; ℤ) → ℤ …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">KnotSpaceCircle</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Maps to the circle and the first homology group</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a path-connected space <code>Y</code>, a map <code>γ : Y → S¹</code> has a winding number on each loop, hence defines a homomorphism <code>H₁(Y; ℤ) → ℤ</code> (<code>TopComb.circlePairing</code>). If <code>Y</code> is locally path connected and semilocally simply connected, normal and paracompact, for instance a connected manifold, then this is a bijection from the homotopy classes of maps <code>Y → S¹</code> to <code>Hom(H₁(Y; ℤ), ℤ)</code>, that is <code>[Y, S¹] = H¹(Y; ℤ)</code>; this is used in Section V.10 of G. E. Bredon, *Introduction to Compact Transformation Groups*…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.KnotSpaceCircle</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c41ef816b5dd4e0b">
+<h3><a href="#d-c41ef816b5dd4e0b">TopComb.degreeHom</a></h3>
+<p>The degree as a homomorphism from the fundamental group of the circle.</p><pre class="source" tabindex="0"><code>def degreeHom (x : Circle) : FundamentalGroup Circle x →* Multiplicative ℤ where
+  toFun g := Multiplicative.ofAdd (Quotient.lift Circle.degree
+    (fun _ _ h =&gt; Circle.degree_eq_of_homotopic h) g.toPath)
+  map_one&#39; := congrArg Multiplicative.ofAdd (Circle.degree_refl x)
+  map_mul&#39; g h := by
+    obtain ⟨p, hp⟩ := Quotient.exists_rep g.toPath
+    obtain ⟨q, hq⟩ := Quotient.exists_rep h.toPath
+    obtain rfl : g = FundamentalGroup.fromPath ⟦p⟧ := by rw [hp]
+    obtain rfl : h = FundamentalGroup.fromPath ⟦q⟧ := by rw [hq]
+    exact congrArg Multiplicative.ofAdd ((Circle.degree_trans q p).trans (add_comm _ _))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L706">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b47026c4f901714c">
+<h3><a href="#d-b47026c4f901714c">TopComb.degreeHom_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeHom_mk {x : Circle} (l : Path x x) :
+    (degreeHom x (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk l))).toAdd =
+      Circle.degree l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L712">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d3795b855cabfb3">
+<h3><a href="#d-0d3795b855cabfb3">TopComb.loopHomology</a></h3>
+<p>The class in <code>H₁(Y; ℤ)</code> of a loop.</p><pre class="source" tabindex="0"><code>def loopHomology {y : Y} (l : Path y y) : singularHomology intModule 1 (TopCat.of Y) :=
+  HurewiczOne.H₁AddEquivHomology (TopCat.of Y) (HurewiczOne.loopClass l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L718">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ab87487aaf355c28">
+<h3><a href="#d-ab87487aaf355c28">TopComb.singularHomologyMap_loopHomology</a></h3>
+<pre class="source" tabindex="0"><code>theorem singularHomologyMap_loopHomology {Z : Type} [TopologicalSpace Z] (f : C(Y, Z)) {y : Y}
+    (l : Path y y) :
+    singularHomologyMap intModule 1 (TopCat.ofHom f) (loopHomology l) =
+      loopHomology (l.map f.continuous)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L724">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e598d4cec63c0c33">
+<h3><a href="#d-e598d4cec63c0c33">TopComb.exists_loopHomology_eq</a></h3>
+<p>In a path-connected space every class of <code>H₁</code> is the class of a loop at the base point.</p><pre class="source" tabindex="0"><code>theorem exists_loopHomology_eq [PathConnectedSpace Y] (y : Y)
+    (z : singularHomology intModule 1 (TopCat.of Y)) : ∃ l : Path y y, loopHomology l = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L730">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60827e74ef432b63">
+<h3><a href="#d-60827e74ef432b63">TopComb.circleHomologyDegree</a></h3>
+<p>The degree as a homomorphism <code>H₁(S¹; ℤ) → ℤ</code>.</p><pre class="source" tabindex="0"><code>def circleHomologyDegree : singularHomology intModule 1 (TopCat.of Circle) →+ ℤ :=
+  HurewiczOne.homologyLift (X := Circle) 1 (degreeHom 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L736">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b70ecda40341055">
+<h3><a href="#d-3b70ecda40341055">TopComb.circleHomologyDegree_loopHomology</a></h3>
+<pre class="source" tabindex="0"><code>theorem circleHomologyDegree_loopHomology {x : Circle} (l : Path x x) :
+    circleHomologyDegree (loopHomology l) = Circle.degree l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L742">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e17e047f5597b092">
+<h3><a href="#d-e17e047f5597b092">TopComb.circlePairing</a></h3>
+<p>The homomorphism <code>H₁(Y; ℤ) → ℤ</code> of a map <code>γ : Y → S¹</code>: the degree of <code>γ_*(z)</code>.</p><pre class="source" tabindex="0"><code>def circlePairing (γ : C(Y, Circle)) : singularHomology intModule 1 (TopCat.of Y) →+ ℤ :=
+  circleHomologyDegree.comp
+    (singularHomologyMap intModule 1 (TopCat.ofHom γ)).hom.toAddMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L748">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0cc5eacdc132c202">
+<h3><a href="#d-0cc5eacdc132c202">TopComb.circlePairing_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem circlePairing_apply (γ : C(Y, Circle)) (z : singularHomology intModule 1 (TopCat.of Y)) :
+    circlePairing γ z =
+      circleHomologyDegree (singularHomologyMap intModule 1 (TopCat.ofHom γ) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L754">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9973c588d3708e88">
+<h3><a href="#d-9973c588d3708e88">TopComb.circlePairing_loopHomology</a></h3>
+<pre class="source" tabindex="0"><code>theorem circlePairing_loopHomology (γ : C(Y, Circle)) {y : Y} (l : Path y y) :
+    circlePairing γ (loopHomology l) = Circle.degree (l.map γ.continuous)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L760">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-823514887af06ec9">
+<h3><a href="#d-823514887af06ec9">TopComb.circlePairing_map</a></h3>
+<p>The pairing is natural.</p><pre class="source" tabindex="0"><code>theorem circlePairing_map {Z : Type} [TopologicalSpace Z] (γ : C(Z, Circle)) (f : C(Y, Z))
+    (z : singularHomology intModule 1 (TopCat.of Y)) :
+    circlePairing γ (singularHomologyMap intModule 1 (TopCat.ofHom f) z) =
+      circlePairing (γ.comp f) z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L766">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-99a7bf16fff8b7f9">
+<h3><a href="#d-99a7bf16fff8b7f9">TopComb.circlePairing_congr</a></h3>
+<p>Homotopic maps to the circle define the same homomorphism on a path-connected space.</p><pre class="source" tabindex="0"><code>theorem circlePairing_congr [PathConnectedSpace Y] {γ δ : C(Y, Circle)} (h : γ.Homotopic δ) :
+    circlePairing γ = circlePairing δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L772">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-250607d16e3bf3ba">
+<h3><a href="#d-250607d16e3bf3ba">TopComb.circlePairing_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem circlePairing_mul [PathConnectedSpace Y] (γ δ : C(Y, Circle)) :
+    circlePairing (γ * δ) = circlePairing γ + circlePairing δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L778">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb561e159330ec9a">
+<h3><a href="#d-fb561e159330ec9a">TopComb.circlePairing_inv</a></h3>
+<pre class="source" tabindex="0"><code>theorem circlePairing_inv [PathConnectedSpace Y] (γ : C(Y, Circle)) :
+    circlePairing γ⁻¹ = -circlePairing γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L784">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13f76ea9c91bf513">
+<h3><a href="#d-13f76ea9c91bf513">TopComb.exists_circlePairing_generator</a></h3>
+<p>The value on a generator of <code>H₁(S¹; ℤ)</code> of the homomorphism of a map <code>S¹ → S¹</code> is its degree up to sign.</p><pre class="source" tabindex="0"><code>theorem exists_circlePairing_generator {g : singularHomology intModule 1 (TopCat.of Circle)}
+    (hg : ∀ z : singularHomology intModule 1 (TopCat.of Circle), ∃ m : ℤ, z = m • g) :
+    ∃ u : ℤˣ, ∀ δ : C(Circle, Circle), circlePairing δ g = u * δ.circleDegree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L790">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9cc2a48d6b662530">
+<h3><a href="#d-9cc2a48d6b662530">TopComb.exists_loop_lift</a></h3>
+<p>A loop of degree <code>0</code> lifts to a loop.</p><pre class="source" tabindex="0"><code>theorem exists_loop_lift {x : Circle} (l : Path x x) (hl : Circle.degree l = 0) {s : ℝ}
+    (hs : Circle.exp s = x) :
+    ∃ L : Path s s, ∀ t, Circle.exp (L t) = l t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L796">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02eca6b9e661187d">
+<h3><a href="#d-02eca6b9e661187d">TopComb.exists_exp_eq_of_degree_eq_zero</a></h3>
+<p>A map to the circle without winding is an exponential, by the lifting criterion.</p><pre class="source" tabindex="0"><code>theorem exists_exp_eq_of_degree_eq_zero [PathConnectedSpace Y] [LocallyPathConnectedSpace Y]
+    (γ : C(Y, Circle)) (y : Y) (h : ∀ l : Path y y, Circle.degree (l.map γ.continuous) = 0) :
+    ∃ θ : C(Y, ℝ), ∀ x, γ x = Circle.exp (θ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L174">Source · L174 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L802">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a31264b7c58c050c">
+<h3><a href="#d-a31264b7c58c050c">TopComb.circlePairing_eq_iff_homotopic</a></h3>
+<p>Maps to the circle with the same homomorphism are homotopic.</p><pre class="source" tabindex="0"><code>theorem circlePairing_eq_iff_homotopic [PathConnectedSpace Y] [LocallyPathConnectedSpace Y]
+    {γ δ : C(Y, Circle)} : circlePairing γ = circlePairing δ ↔ γ.Homotopic δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L808">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ffc29173be1784d">
+<h3><a href="#d-8ffc29173be1784d">TopComb.sheetValue</a></h3>
+<p>The value <code>φ(g)</code> on the points <code>e</code> with <code>g⁻¹ e ∈ V</code>, and <code>0</code> where there is no such <code>g</code>.</p><pre class="source" tabindex="0"><code>def sheetValue (φ : G →* Multiplicative ℝ) (V : Set E) (e : E) : ℝ :=
+  if h : ∃ g : G, g⁻¹ • e ∈ V then (φ h.choose).toAdd else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L211">Source · L211 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L814">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d47ed873d355c192">
+<h3><a href="#d-d47ed873d355c192">TopComb.sheetValue_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem sheetValue_eq {φ : G →* Multiplicative ℝ} {V : Set E}
+    (hV : ∀ g : G, ((g • ·) &#39;&#39; V ∩ V).Nonempty → g = 1) {e : E} {g : G} (hg : g⁻¹ • e ∈ V) :
+    sheetValue φ V e = (φ g).toAdd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L215">Source · L215 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L820">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-60bdd8add2cb71ee">
+<h3><a href="#d-60bdd8add2cb71ee">TopComb.exists_equivariant_real</a></h3>
+<p>An equivariant function on a regular covering: for a homomorphism <code>φ : G → ℝ</code> there is a continuous <code>f : E → ℝ</code> with <code>f(g e) = φ(g) + f(e)</code>, when the base is normal and paracompact.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_real [NormalSpace X] [ParacompactSpace X] {p : E → X}
+    (hp : IsQuotientCoveringMap p G) (φ : G →* Multiplicative ℝ) :
+    ∃ f : C(E, ℝ), ∀ (g : G) (e : E), f (g • e) = (φ g).toAdd + f e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L826">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d03c1d71cee53fb">
+<h3><a href="#d-8d03c1d71cee53fb">TopComb.exists_circlePairing_eq</a></h3>
+<p>Every homomorphism <code>H₁(Y; ℤ) → ℤ</code> comes from a map <code>Y → S¹</code>, when <code>Y</code> is path connected, locally path connected, semilocally simply connected, normal and paracompact.</p><pre class="source" tabindex="0"><code>theorem exists_circlePairing_eq [PathConnectedSpace Y] [LocallyPathConnectedSpace Y]
+    [SemilocallySimplyConnectedSpace Y] [NormalSpace Y] [ParacompactSpace Y]
+    (ψ : singularHomology intModule 1 (TopCat.of Y) →+ ℤ) :
+    ∃ γ : C(Y, Circle), circlePairing γ = ψ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/KnotSpaceCircle.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/KnotSpaces.lean#L832">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cohomology.AlexanderDuality.LinkingCircle/">TopComb.Cohomology.AlexanderDuality.LinkingCircle</a><a class="ref" href="../../modules/TopComb.TransformationGroups.KnotSpaceClass/">TopComb.TransformationGroups.KnotSpaceClass</a><span class="ref muted">TauCeti.AlgebraicTopology.Homotopy.Hurewicz.One.HomologyLift</span><span class="ref muted">TauCeti.AlgebraicTopology.UniversalCover.Action</span><span class="ref muted">TauCeti.Topology.Circle.FreeLoop</span><span class="ref muted">Mathlib.Topology.PartitionOfUnity</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.KnotManifoldCoverings/">TopComb.TransformationGroups.KnotManifoldCoverings</a><a class="ref" href="../../modules/TopComb.TransformationGroups.KnotSpaceHomology/">TopComb.TransformationGroups.KnotSpaceHomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

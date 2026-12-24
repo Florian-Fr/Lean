@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle of TopComb. The normal bundle of an orbit. Let the compact Lie group G act smoothly on M and let x ∈ M.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle of TopComb. The normal bundle of an orbit. Let the compact Lie group G act smoothly on M and let x ∈ M.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle of TopComb. The normal bundle of an orbit. Let the compact Lie group G act smoothly on M and let x ∈ M.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrbitNormalBundle</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The normal bundle of an orbit</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>Let the compact Lie group <code>G</code> act smoothly on <code>M</code> and let <code>x ∈ M</code>. The orbit <code>Gx</code> is a submanifold of <code>M</code>, its tangent space at <code>x</code> is the space of the velocities of the action, and the normal bundle <code>ν(Gx, M)</code> is isomorphic, as a <code>G</code>-vector bundle, to <code>G ×_{G_x} S_x</code>, where <code>S_x = T_x M / T_x(Gx)</code> is the slice representation (T. tom Dieck, *Transformation Groups*, p. 70).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.SmoothNormalBundles.OrbitNormalBundle</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ce8e530ad4ca231d">
+<h3><a href="#d-ce8e530ad4ca231d">TopComb.EquivariantVectorBundle.cosetsToSpace</a></h3>
+<p>The equivariant map <code>G/H → X</code>, <code>g H ↦ g x</code>, for a point <code>x</code> that is fixed by <code>H</code>.</p><pre class="source" tabindex="0"><code>def cosetsToSpace {H : Subgroup G} {x : X} (hx : ∀ h : H, (h : G) • x = x) :
+    EquivariantMap G (G ⧸ H) X where
+  toFun := Quotient.lift (fun g : G ↦ g • x) fun a b hab ↦ by
+    have h : a⁻¹ * b ∈ H := QuotientGroup.leftRel_apply.1 hab
+    have h1 := hx ⟨_, h⟩
+    change (a⁻¹ * b) • x = x at h1
+    rw [mul_smul, inv_smul_eq_iff] at h1
+    exact h1.symm
+  continuous_toFun := continuous_quot_lift _ (continuous_id.smul continuous_const)
+  map_smul&#39; g q := by
+    obtain ⟨a, rfl⟩ := QuotientGroup.mk_surjective q
+    exact mul_smul g a x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L508">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-83b4546efd9b55a6">
+<h3><a href="#d-83b4546efd9b55a6">TopComb.EquivariantVectorBundle.cosetsToSpace_coe</a></h3>
+<pre class="source" tabindex="0"><code>theorem cosetsToSpace_coe {H : Subgroup G} {x : X} (hx : ∀ h : H, (h : G) • x = x) (g : G) :
+    cosetsToSpace hx (g : G ⧸ H) = g • x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L516">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f81c5c7b4212407c">
+<h3><a href="#d-f81c5c7b4212407c">TopComb.EquivariantVectorBundle.orbitFibreMap</a></h3>
+<p>The map <code>G ×_H V → E</code>, <code>[g, v] ↦ g v</code>, for a <code>G</code>-vector bundle <code>E</code> and a representation <code>V</code> of <code>H</code> that is identified with the fibre of <code>E</code> over <code>x</code>.</p><pre class="source" tabindex="0"><code>def orbitFibreMap (L : V ≃ₗ[𝕜] E.Fiber x)
+    (hL : ∀ (h : H) (v : V), (⟨x, L (h • v)⟩ : E.Total) = (h : G) • ⟨x, L v⟩) :
+    TwistedProduct H V → E.Total :=
+  lift (fun g v ↦ g • ⟨x, L v⟩) fun g h v ↦ by rw [hL, mul_smul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L524">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ff14459eef77b1f">
+<h3><a href="#d-1ff14459eef77b1f">TopComb.EquivariantVectorBundle.orbitFibreMap_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitFibreMap_mk (g : G) (v : V) :
+    E.orbitFibreMap L hL (TwistedProduct.mk g v) = g • ⟨x, L v⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L532">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1c364e3f14599905">
+<h3><a href="#d-1c364e3f14599905">TopComb.EquivariantVectorBundle.orbitFibreMap_smul</a></h3>
+<p>The map <code>[g, v] ↦ g v</code> is equivariant.</p><pre class="source" tabindex="0"><code>theorem orbitFibreMap_smul (g : G) (z : TwistedProduct H V) :
+    E.orbitFibreMap L hL (g • z) = g • E.orbitFibreMap L hL z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L540">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-775cff06a8497678">
+<h3><a href="#d-775cff06a8497678">TopComb.EquivariantVectorBundle.continuous_orbitFibreMap</a></h3>
+<p>The map <code>[g, v] ↦ g v</code> is continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_orbitFibreMap : Continuous (E.orbitFibreMap L hL)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L548">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-01e7f641a62ba9ee">
+<h3><a href="#d-01e7f641a62ba9ee">TopComb.EquivariantVectorBundle.localObjectIsoInduced</a></h3>
+<p><code>G</code>-vector bundles along an orbit. Let <code>E</code> be a <code>G</code>-vector bundle over <code>X</code>, and let <code>x</code> be a point fixed by <code>H</code> such that the fibre of <code>E</code> over <code>x</code> is the representation <code>V</code> of <code>H</code>. The map <code>[g, v] ↦ g v</code> defines an isomorphism of <code>G ×_H V</code> with the <code>G</code>-vector bundle over <code>G/H</code> induced from <code>E</code> along <code>g H ↦ g x</code>.</p><pre class="source" tabindex="0"><code>def localObjectIsoInduced (hx : ∀ h : H, (h : G) • x = x) (hs : HasLocalSection H) :
+    localObject 𝕜 V hs ≅ E.induced (cosetsToSpace hx)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L556">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4fdc2421c97fca0a">
+<h3><a href="#d-4fdc2421c97fca0a">TopComb.EquivariantVectorBundle.inducedTo_localObjectIsoInduced</a></h3>
+<p>The isomorphism <code>localObjectIsoInduced</code> is given by <code>[g, v] ↦ g v</code>.</p><pre class="source" tabindex="0"><code>theorem inducedTo_localObjectIsoInduced (hx : ∀ h : H, (h : G) • x = x) (hs : HasLocalSection H)
+    (g : G) (v : V) :
+    inducedTo _ _ (total (E.localObjectIsoInduced L hL hx hs).hom
+      ((localObjectHomeomorph 𝕜 V hs).symm (TwistedProduct.mk g v))) = g • ⟨x, L v⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L564">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-88e8417f3daea962">
+<h3><a href="#d-88e8417f3daea962">TopComb.EquivariantVectorBundle.isHomeomorph_inducedTo</a></h3>
+<p>If <code>f : Y → X</code> is an equivariant homeomorphism, then the canonical map from the total space of the induced bundle <code>f*E</code> to the total space of <code>E</code> is a homeomorphism.</p><pre class="source" tabindex="0"><code>theorem isHomeomorph_inducedTo {Y : Type*} [TopologicalSpace Y] [MulAction G Y]
+    [ContinuousSMul G Y] (f : EquivariantMap G Y X) (hf : IsHomeomorph f) :
+    IsHomeomorph (E.inducedTo f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L572">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-78bec54ace0d2755">
+<h3><a href="#d-78bec54ace0d2755">TopComb.EquivariantVectorBundle.isHomeomorph_orbitFibreMap</a></h3>
+<p>If <code>g H ↦ g x</code> is a homeomorphism <code>G/H → X</code>, then <code>[g, v] ↦ g v</code> is a homeomorphism <code>G ×_H V → E</code>.</p><pre class="source" tabindex="0"><code>theorem isHomeomorph_orbitFibreMap (hx : ∀ h : H, (h : G) • x = x) (hs : HasLocalSection H)
+    (h : IsHomeomorph (cosetsToSpace hx)) : IsHomeomorph (E.orbitFibreMap L hL)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L580">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6725193a9f23e7ff">
+<h3><a href="#d-6725193a9f23e7ff">TopComb.IsSmoothTube.isSubmanifoldAt_orbit</a></h3>
+<p>In a smooth tube <code>φ : G ×_{G_x} V → M</code> with <code>φ[e, 0] = x</code> the points of the orbit of <code>x</code> are the points <code>φ[g, 0]</code>; the orbit is a submanifold near <code>x</code> of the dimension of <code>G ⧸ G_x</code>.</p><pre class="source" tabindex="0"><code>theorem IsSmoothTube.isSubmanifoldAt_orbit {x : M} {hx : IsClosed (stabilizer G x : Set G)}
+    {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [DistribMulAction (stabilizer G x) V] {hV : IsSmoothSubgroupAction I 𝓘(ℝ, V) V hx}
+    {φ : TwistedProduct (stabilizer G x) V → M} (hφ : IsSmoothTube I IM hV φ)
+    (h0 : φ (TwistedProduct.mk 1 0) = x) :
+    IsSubmanifoldAt IM (orbit G x) x
+      (finrank ℝ (Subgroup.QuotientModelSpace I (stabilizer G x)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L190">Source · L190 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L588">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0b5cc932cedcecb3">
+<h3><a href="#d-0b5cc932cedcecb3">TopComb.isSubmanifoldAt_orbit</a></h3>
+<p>The dimension of an orbit <code>Gx</code> as a submanifold is the dimension of <code>G ⧸ G_x</code>.</p><pre class="source" tabindex="0"><code>theorem isSubmanifoldAt_orbit (x : M) :
+    IsSubmanifoldAt IM (orbit G x) x
+      (finrank ℝ (Subgroup.QuotientModelSpace I (stabilizer G x)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L220">Source · L220 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L596">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-46ddcf7146a751a3">
+<h3><a href="#d-46ddcf7146a751a3">TopComb.isSmoothSubmanifold_orbit</a></h3>
+<p>Orbits are submanifolds: the orbit <code>Gx</code> of a smooth action of a compact Lie group is a submanifold of <code>M</code>.</p><pre class="source" tabindex="0"><code>theorem isSmoothSubmanifold_orbit (x : M) : IsSmoothSubmanifold IM (orbit G x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L230">Source · L230 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L604">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-57d33493ff77d29d">
+<h3><a href="#d-57d33493ff77d29d">TopComb.subsetTangentSpace_univ</a></h3>
+<p>The tangent space of the whole manifold is the space of all tangent vectors.</p><pre class="source" tabindex="0"><code>theorem subsetTangentSpace_univ (x : N) : subsetTangentSpace IN (univ : Set N) x = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L242">Source · L242 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L612">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-473cdd399fb6f88a">
+<h3><a href="#d-473cdd399fb6f88a">TopComb.subsetTangentSpace_orbit</a></h3>
+<p>The tangent space of an orbit. The tangent space at <code>x</code> of the submanifold <code>Gx</code> consists of the velocities at <code>x</code> of the action of the elements of the Lie algebra of <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem subsetTangentSpace_orbit (x : M) :
+    subsetTangentSpace IM (orbit G x) x = orbitTangentSubspace I IM G x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L254">Source · L254 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L620">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8dc74c6038ca54a7">
+<h3><a href="#d-8dc74c6038ca54a7">TopComb.orbitSubMulAction</a></h3>
+<p>The orbit <code>Gx</code>, as an invariant subset of <code>X</code>.</p><pre class="source" tabindex="0"><code>def orbitSubMulAction (G : Type*) {X : Type*} [Group G] [MulAction G X] (x : X) :
+    SubMulAction G X where
+  carrier := orbit G x
+  smul_mem&#39; g _ hy := mem_orbit_of_mem_orbit g hy</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L277">Source · L277 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L628">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-48071f52747f7b34">
+<h3><a href="#d-48071f52747f7b34">TopComb.orbitPoint</a></h3>
+<p>The point <code>x</code> of the orbit <code>Gx</code>.</p><pre class="source" tabindex="0"><code>def orbitPoint (G : Type*) {X : Type*} [Group G] [MulAction G X] (x : X) : orbitSubMulAction G x :=
+  ⟨x, mem_orbit_self x⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L636">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-04edd2199ca98add">
+<h3><a href="#d-04edd2199ca98add">TopComb.smul_orbitPoint</a></h3>
+<p>The point <code>x</code> of the orbit <code>Gx</code> is fixed by the isotropy group <code>G_x</code>.</p><pre class="source" tabindex="0"><code>theorem smul_orbitPoint {G X : Type*} [Group G] [MulAction G X] (x : X) (h : stabilizer G x) :
+    (h : G) • orbitPoint G x = orbitPoint G x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L287">Source · L287 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L644">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dea8f845a79fa8bf">
+<h3><a href="#d-dea8f845a79fa8bf">TopComb.orbitNormalBundle</a></h3>
+<p>The normal bundle of the orbit <code>Gx</code> in the smooth <code>G</code>-manifold <code>M</code>, as a <code>G</code>-vector bundle over <code>Gx</code>.</p><pre class="source" tabindex="0"><code>def orbitNormalBundle (x : M) : EquivariantVectorBundle ℝ G (orbitSubMulAction G x) :=
+  equivariantNormalBundle I (A := orbitSubMulAction G x) (isSmoothSubmanifold_orbit I IM x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L293">Source · L293 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L652">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79c84b2e39bebc1a">
+<h3><a href="#d-79c84b2e39bebc1a">TopComb.orbitNormalFibreEquiv</a></h3>
+<p>The fibre at <code>x</code> of the normal bundle of the orbit <code>Gx</code> is the space <code>T_x M / T_x(Gx)</code> of the slice representation.</p><pre class="source" tabindex="0"><code>def orbitNormalFibreEquiv (x : M) :
+    OrbitNormalSpace I IM G x ≃ₗ[ℝ] (orbitNormalBundle I IM (G := G) x).Fiber (orbitPoint G x) :=
+  Submodule.quotEquivOfEq _ _ (subsetTangentSpace_orbit I IM x).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L298">Source · L298 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L660">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8ee2b1d3c0eae53f">
+<h3><a href="#d-8ee2b1d3c0eae53f">TopComb.orbitNormalFibreEquiv_mk</a></h3>
+<p>The identification of the fibre with <code>T_x M / T_x(Gx)</code> sends classes to classes.</p><pre class="source" tabindex="0"><code>theorem orbitNormalFibreEquiv_mk (x : M) (v : TangentSpace IM x) :
+    orbitNormalFibreEquiv I IM (G := G) x (mkOrbitNormal I IM G x v) = Submodule.Quotient.mk v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L303">Source · L303 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L668">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-10349f3918b35717">
+<h3><a href="#d-10349f3918b35717">TopComb.orbitNormalFibreEquiv_smul</a></h3>
+<p>The identification of the fibre at <code>x</code> with <code>T_x M / T_x(Gx)</code> is equivariant for <code>G_x</code>.</p><pre class="source" tabindex="0"><code>theorem orbitNormalFibreEquiv_smul (x : M) (h : stabilizer G x) (u : OrbitNormalSpace I IM G x) :
+    (⟨orbitPoint G x, orbitNormalFibreEquiv I IM x (h • u)⟩ : (orbitNormalBundle I IM x).Total) =
+      (h : G) • ⟨orbitPoint G x, orbitNormalFibreEquiv I IM x u⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L308">Source · L308 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L676">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5b88e990c6f57ee8">
+<h3><a href="#d-5b88e990c6f57ee8">TopComb.isHomeomorph_cosetsToSpace_orbitPoint</a></h3>
+<p>The equivariant homeomorphism <code>G ⧸ G_x → Gx</code>, <code>g G_x ↦ g x</code>, onto the orbit.</p><pre class="source" tabindex="0"><code>theorem isHomeomorph_cosetsToSpace_orbitPoint [ContinuousSMul G M] (x : M) :
+    IsHomeomorph (EquivariantVectorBundle.cosetsToSpace (smul_orbitPoint (G := G) x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L328">Source · L328 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L684">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eda5fbfddb19b28a">
+<h3><a href="#d-eda5fbfddb19b28a">TopComb.orbitNormalBundleIso</a></h3>
+<p>The normal bundle of an orbit (T. tom Dieck, *Transformation Groups*, p. 70). Let the compact Lie group <code>G</code> act smoothly on <code>M</code> and let <code>x ∈ M</code>. The normal bundle of the submanifold <code>Gx ⊆ M</code>, considered as a bundle over <code>G/G_x</code> through the homeomorphism <code>G/G_x ≅ Gx</code>, <code>g G_x ↦ g x</code>, is isomorphic, as a <code>G</code>-vector bundle, to <code>G ×_{G_x} S_x</code>, where <code>S_x = T_x M / T_x(Gx)</code> is the slice representation at <code>x</code>.</p><pre class="source" tabindex="0"><code>def orbitNormalBundleIso [IsTopologicalGroup G] [ContinuousSMul G M] (x : M) :
+    EquivariantVectorBundle.localObject ℝ (OrbitNormalSpace I IM G x)
+        (hasLocalSection_of_lieGroup I (isClosed_stabilizer_of_contMDiffSMul I IM x)) ≅
+      (orbitNormalBundle I IM x).induced
+        (EquivariantVectorBundle.cosetsToSpace (smul_orbitPoint (G := G) x)) :=
+  (orbitNormalBundle I IM x).localObjectIsoInduced (orbitNormalFibreEquiv I IM x)
+    (orbitNormalFibreEquiv_smul I IM x) (smul_orbitPoint x) _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L343">Source · L343 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L692">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-14667c05617aa7d6">
+<h3><a href="#d-14667c05617aa7d6">TopComb.exists_homeomorph_orbitNormalBundle</a></h3>
+<p>The total space of the normal bundle of an orbit is equivariantly homeomorphic to <code>G ×_{G_x} S_x</code>, where <code>S_x = T_x M / T_x(Gx)</code>; the homeomorphism sends <code>[g, u]</code> to <code>g u</code>, the image of the class <code>u</code> of a tangent vector at <code>x</code> under the differential of the translation by <code>g</code>.</p><pre class="source" tabindex="0"><code>theorem exists_homeomorph_orbitNormalBundle [IsTopologicalGroup G] [ContinuousSMul G M] (x : M) :
+    ∃ Φ : TwistedProduct (stabilizer G x) (OrbitNormalSpace I IM G x) ≃ₜ
+        (orbitNormalBundle I IM (G := G) x).Total,
+      (∀ (g : G) (z), Φ (g • z) = g • Φ z) ∧
+      (∀ (g : G) (z), Φ (TwistedProduct.mk g z) =
+        g • ⟨orbitPoint G x, orbitNormalFibreEquiv I IM x z⟩) ∧
+      ∀ z, (Φ z).proj = EquivariantVectorBundle.cosetsToSpace (smul_orbitPoint (G := G) x)
+        (TwistedProduct.twistedProj z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/SmoothNormalBundles/OrbitNormalBundle.lean#L354">Source · L354 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/SmoothNormalBundles.lean#L700">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SmoothActions.Strata/">TopComb.TransformationGroups.SmoothActions.Strata</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SmoothNormalBundles.EquivariantNormalBundle/">TopComb.TransformationGroups.SmoothNormalBundles.EquivariantNormalBundle</a><a class="ref" href="../../modules/TopComb.TransformationGroups.VectorBundle.Induction/">TopComb.TransformationGroups.VectorBundle.Induction</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SmoothNormalBundles.StratumNormalBundle/">TopComb.TransformationGroups.SmoothNormalBundles.StratumNormalBundle</a><a class="ref" href="../../modules/CompactTransformationGroups.ChapterVI.Tubes/">CompactTransformationGroups.ChapterVI.Tubes</a><a class="ref" href="../../modules/TomDieck.ChapterI.Section9NormalBundles/">TomDieck.ChapterI.Section9NormalBundles</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

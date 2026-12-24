@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHomotopy.StableTheory.Pinch · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHomotopy.StableTheory.Pinch of TopComb. Sums of maps on smash products. Let S be a pointed G-space.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableTheory.Pinch/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHomotopy.StableTheory.Pinch">
+<meta property="og:description" content="Lean module TopComb.EquivariantHomotopy.StableTheory.Pinch of TopComb. Sums of maps on smash products. Let S be a pointed G-space.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHomotopy.StableTheory.Pinch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHomotopy.StableTheory.Pinch">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHomotopy.StableTheory.Pinch of TopComb. Sums of maps on smash products. Let S be a pointed G-space.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Pinch</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Sums of maps on smash products</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>Let <code>S</code> be a pointed <code>G</code>-space. A *pinch* of <code>S</code> is a pair of pointed <code>G</code>-maps <code>a, b : S → S</code> such that for each <code>s</code> one of the points <code>a(s)</code>, <code>b(s)</code> is the base point; it is the same as a pointed <code>G</code>-map <code>S → S ∨ S</code> (<code>TopComb.Pinch</code>). A pinch defines a sum <code>f + g</code> of two pointed <code>G</code>-maps <code>f, g : S ∧ X → B</code>: it is <code>f(a(s) ∧ x)</code> where <code>b(s)</code> is the base point, and <code>g(b(s) ∧ x)</code> where <code>a(s)</code> is the base point (<code>TopComb.pinchAdd</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHomotopy.StableTheory.Pinch</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-93cc5e5e824d8242">
+<h3><a href="#d-93cc5e5e824d8242">TopComb.Smash.desc</a></h3>
+<p>The pointed <code>G</code>-map <code>S ∧ X → B</code>, <code>s ∧ x ↦ F(s, x)</code>, of a map <code>F : S × X → B</code> which is constant on the wedge.</p><pre class="source" tabindex="0"><code>def desc (hs₀ : ∀ g : G, g • s₀ = s₀) (hx₀ : ∀ g : G, g • x₀ = x₀) (hb₀ : ∀ g : G, g • b₀ = b₀)
+    (F : S → X → B) (hF : Continuous fun p : S × X ↦ F p.1 p.2)
+    (hG : ∀ (g : G) s x, F (g • s) (g • x) = g • F s x) (hs : ∀ x, F s₀ x = b₀)
+    (hx : ∀ s, F s x₀ = b₀) :
+    PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀ :=
+  ⟨Collapse.descendEquivariant ⟨⟨fun p ↦ F p.1 p.2, hF⟩, fun g p ↦ hG g p.1 p.2⟩ hb₀ (by
+    rintro ⟨s, x⟩ (h | h)
+    · obtain rfl : s = s₀ := h
+      exact hs x
+    · obtain rfl : x = x₀ := h
+      exact hx s), rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33884f247317bbea">
+<h3><a href="#d-33884f247317bbea">TopComb.Smash.desc_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem desc_mk (hs₀ : ∀ g : G, g • s₀ = s₀) (hx₀ : ∀ g : G, g • x₀ = x₀)
+    (hb₀ : ∀ g : G, g • b₀ = b₀) (F : S → X → B) (hF hG hs hx) (s : S) (x : X) :
+    (desc hs₀ hx₀ hb₀ F hF hG hs hx).1 (mk s x) = F s x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd2c373c803a919c">
+<h3><a href="#d-fd2c373c803a919c">TopComb.Smash.homotopic_of</a></h3>
+<p>Two pointed <code>G</code>-maps on <code>S ∧ X</code> are homotopic if there is a homotopy on <code>S × X</code> which is constant on the wedge.</p><pre class="source" tabindex="0"><code>theorem homotopic_of (hb₀ : ∀ g : G, g • b₀ = b₀)
+    {f₀ f₁ : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀} (F : I → S → X → B)
+    (hF : Continuous fun p : I × (S × X) ↦ F p.1 p.2.1 p.2.2)
+    (hG : ∀ (g : G) t s x, F t (g • s) (g • x) = g • F t s x) (hs : ∀ t x, F t s₀ x = b₀)
+    (hx : ∀ t s, F t s x₀ = b₀) (h0 : ∀ s x, F 0 s x = f₀.1 (mk s x))
+    (h1 : ∀ s x, F 1 s x = f₁.1 (mk s x)) : PointedEquivariantHomotopic f₀ f₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b104baacc70157a8">
+<h3><a href="#d-b104baacc70157a8">TopComb.Smash.map_ext</a></h3>
+<p>Two pointed <code>G</code>-maps on <code>S ∧ X</code> which agree on the points <code>s ∧ x</code> are equal.</p><pre class="source" tabindex="0"><code>theorem map_ext {f₀ f₁ : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀}
+    (h : ∀ s x, f₀.1 (mk s x) = f₁.1 (mk s x)) : f₀ = f₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b57a8b06abaace98">
+<h3><a href="#d-b57a8b06abaace98">TopComb.Smash.continuous_map_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_map_mk (f : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) :
+    Continuous fun p : S × X ↦ f.1 (mk p.1 p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1267ee4ed8463bfe">
+<h3><a href="#d-1267ee4ed8463bfe">TopComb.Smash.map_mk_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_mk_left (f : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) (x : X) :
+    f.1 (mk s₀ x) = b₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e7ba2feaa907b62">
+<h3><a href="#d-3e7ba2feaa907b62">TopComb.Smash.map_mk_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_mk_right (f : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) (s : S) :
+    f.1 (mk s x₀) = b₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b61ce4c3192b4f8">
+<h3><a href="#d-9b61ce4c3192b4f8">TopComb.PointedEquivariantMap.id</a></h3>
+<p>The identity as a pointed <code>G</code>-map.</p><pre class="source" tabindex="0"><code>def PointedEquivariantMap.id (G : Type*) [Group G] {S : Type*} [TopologicalSpace S]
+    [MulAction G S] (s₀ : S) : PointedEquivariantMap G S S s₀ s₀ := ⟨EquivariantMap.id G S, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-166818823ec4b791">
+<h3><a href="#d-166818823ec4b791">TopComb.PointedEquivariantMap.id_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem PointedEquivariantMap.id_apply (s : S) : (PointedEquivariantMap.id G s₀).1 s = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1289be92638eb696">
+<h3><a href="#d-1289be92638eb696">TopComb.PointedEquivariantMap.const</a></h3>
+<p>The constant map to the base point.</p><pre class="source" tabindex="0"><code>def PointedEquivariantMap.const (s₀ : S) (hb₀ : ∀ g : G, g • b₀ = b₀) :
+    PointedEquivariantMap G S B s₀ b₀ := ⟨EquivariantMap.constOfFixed G S b₀ hb₀, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e936e3b35907bb3">
+<h3><a href="#d-9e936e3b35907bb3">TopComb.PointedEquivariantMap.const_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem PointedEquivariantMap.const_apply (hb₀ : ∀ g : G, g • b₀ = b₀) (s : S) :
+    (PointedEquivariantMap.const s₀ hb₀).1 s = b₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0682458c484b9c56">
+<h3><a href="#d-0682458c484b9c56">TopComb.smashLeft</a></h3>
+<p>The map <code>α ∧ id : S ∧ X → S' ∧ X</code> of a pointed <code>G</code>-map <code>α : S → S'</code>.</p><pre class="source" tabindex="0"><code>def smashLeft (α : PointedEquivariantMap G S S&#39; s₀ s₀&#39;) :
+    PointedEquivariantMap G (Smash hs₀ hx₀) (Smash hs₀&#39; hx₀) Smash.base Smash.base :=
+  Smash.desc hs₀ hx₀ Smash.smul_base (fun s x ↦ Smash.mk (α.1 s) x)
+    (Collapse.continuous_mk.comp ((α.1.continuous.comp continuous_fst).prodMk continuous_snd))
+    (fun g s x ↦ congrArg (fun s ↦ (Smash.mk s (g • x) : Smash hs₀&#39; hx₀)) (α.1.map_smul g s))
+    (fun x ↦ (congrArg (fun s ↦ (Smash.mk s x : Smash hs₀&#39; hx₀)) α.2).trans (Smash.mk_left x))
+    fun _ ↦ Smash.mk_right _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-55dd9f4d409f7cf3">
+<h3><a href="#d-55dd9f4d409f7cf3">TopComb.smashLeft_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem smashLeft_mk (α : PointedEquivariantMap G S S&#39; s₀ s₀&#39;) (s : S) (x : X) :
+    (smashLeft hs₀ hs₀&#39; hx₀ α).1 (Smash.mk s x) = Smash.mk (α.1 s) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e061c9733332751">
+<h3><a href="#d-6e061c9733332751">TopComb.smashLeft_homotopic</a></h3>
+<pre class="source" tabindex="0"><code>theorem smashLeft_homotopic {α β : PointedEquivariantMap G S S&#39; s₀ s₀&#39;}
+    (h : PointedEquivariantHomotopic α β) :
+    PointedEquivariantHomotopic (smashLeft hs₀ hs₀&#39; hx₀ α) (smashLeft hs₀ hs₀&#39; hx₀ β)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f10874745d16399">
+<h3><a href="#d-1f10874745d16399">TopComb.Pinch</a></h3>
+<p>A pinch of a pointed <code>G</code>-space <code>S</code>: two pointed <code>G</code>-maps <code>a, b : S → S</code> such that for each <code>s</code> the point <code>a(s)</code> or the point <code>b(s)</code> is the base point.</p><pre class="source" tabindex="0"><code>structure Pinch (s₀ : S) where
+   
+  left : PointedEquivariantMap G S S s₀ s₀
+   
+  right : PointedEquivariantMap G S S s₀ s₀
+  disj : ∀ s, left.1 s = s₀ ∨ right.1 s = s₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11b689fecf1320a7">
+<h3><a href="#d-11b689fecf1320a7">TopComb.Pinch.glue</a></h3>
+<p>The function which is <code>f(a(s))</code> where <code>b(s)</code> is the base point and <code>g(b(s))</code> elsewhere.</p><pre class="source" tabindex="0"><code>def glue {C : Type*} (f g : S → C) (s : S) : C :=
+  if P.right.1 s = s₀ then f (P.left.1 s) else g (P.right.1 s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f676d709b2552394">
+<h3><a href="#d-f676d709b2552394">TopComb.Pinch.glue_of_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem glue_of_right {C : Type*} {f g : S → C} {s : S} (h : P.right.1 s = s₀) :
+    P.glue f g s = f (P.left.1 s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eca9ea9eea5364e6">
+<h3><a href="#d-eca9ea9eea5364e6">TopComb.Pinch.glue_of_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem glue_of_left {C : Type*} {c₀ : C} {f g : S → C} (hf : f s₀ = c₀) (hg : g s₀ = c₀) {s : S}
+    (h : P.left.1 s = s₀) : P.glue f g s = g (P.right.1 s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b068cd436abfed9">
+<h3><a href="#d-5b068cd436abfed9">TopComb.Pinch.continuous_glue</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_glue (hS : IsClosed ({s₀} : Set S)) {T : Type*} [TopologicalSpace T]
+    {f g : T → S → B} (hf : Continuous fun p : T × S ↦ f p.1 p.2)
+    (hg : Continuous fun p : T × S ↦ g p.1 p.2) (hf₀ : ∀ t, f t s₀ = b₀)
+    (hg₀ : ∀ t, g t s₀ = b₀) : Continuous fun p : T × S ↦ P.glue (f p.1) (g p.1) p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f96ec347c717e0f2">
+<h3><a href="#d-f96ec347c717e0f2">TopComb.Pinch.glue_base</a></h3>
+<pre class="source" tabindex="0"><code>theorem glue_base {C : Type*} {c₀ : C} (hs₀ : P.right.1 s₀ = s₀) {f g : S → C} (hf : f s₀ = c₀) :
+    P.glue f g s₀ = c₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bb15be00cd9d688">
+<h3><a href="#d-0bb15be00cd9d688">TopComb.Pinch.map_glue</a></h3>
+<p>A map which sends the base point to the base point commutes with gluing.</p><pre class="source" tabindex="0"><code>theorem map_glue {C C&#39; : Type*} (k : C → C&#39;) (f g : S → C) (s : S) :
+    k (P.glue f g s) = P.glue (fun s ↦ k (f s)) (fun s ↦ k (g s)) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af1c7e5a09f5dc84">
+<h3><a href="#d-af1c7e5a09f5dc84">TopComb.Pinch.glue_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem glue_congr {C : Type*} {f g f&#39; g&#39; : S → C} (hf : ∀ s, f s = f&#39; s) (hg : ∀ s, g s = g&#39; s)
+    (s : S) :
+    P.glue f g s = P.glue f&#39; g&#39; s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de4de14550c436c7">
+<h3><a href="#d-de4de14550c436c7">TopComb.pinchAdd</a></h3>
+<p>The sum of two pointed <code>G</code>-maps <code>S ∧ X → B</code> with respect to a pinch <code>(a, b)</code> of <code>S</code>: <code>(f + g)(s ∧ x) = f(a(s) ∧ x)</code> if <code>b(s)</code> is the base point, and <code>g(b(s) ∧ x)</code> if <code>a(s)</code> is the base point.</p><pre class="source" tabindex="0"><code>def pinchAdd (f g : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) :
+    PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6adde950b1c9268a">
+<h3><a href="#d-6adde950b1c9268a">TopComb.pinchAdd_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem pinchAdd_mk (f g : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) (s : S)
+    (x : X) : (pinchAdd P hS hb₀ f g).1 (Smash.mk s x) =
+      P.glue (fun s ↦ f.1 (Smash.mk s x)) (fun s ↦ g.1 (Smash.mk s x)) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca519eaad3805ad7">
+<h3><a href="#d-ca519eaad3805ad7">TopComb.pinchAdd_of_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem pinchAdd_of_right (f g : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) {s : S}
+    (h : P.right.1 s = s₀) (x : X) :
+    (pinchAdd P hS hb₀ f g).1 (Smash.mk s x) = f.1 (Smash.mk (P.left.1 s) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60c028fb8d6a79bc">
+<h3><a href="#d-60c028fb8d6a79bc">TopComb.pinchAdd_of_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem pinchAdd_of_left (f g : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) {s : S}
+    (h : P.left.1 s = s₀) (x : X) :
+    (pinchAdd P hS hb₀ f g).1 (Smash.mk s x) = g.1 (Smash.mk (P.right.1 s) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04b2c112918aad1e">
+<h3><a href="#d-04b2c112918aad1e">TopComb.pinchAdd_homotopic</a></h3>
+<pre class="source" tabindex="0"><code>theorem pinchAdd_homotopic {f₀ f₁ g₀ g₁ : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀}
+    (hf : PointedEquivariantHomotopic f₀ f₁) (hg : PointedEquivariantHomotopic g₀ g₁) :
+    PointedEquivariantHomotopic (pinchAdd P hS hb₀ f₀ g₀) (pinchAdd P hS hb₀ f₁ g₁)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1fb144393c4ab9f4">
+<h3><a href="#d-1fb144393c4ab9f4">TopComb.pinchAddClasses</a></h3>
+<p>The sum on the homotopy set <code>[S ∧ X, B]⁰_G</code> with respect to a pinch of <code>S</code>.</p><pre class="source" tabindex="0"><code>def pinchAddClasses (c d : PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B Smash.base b₀) :
+    PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B Smash.base b₀ :=
+  Quotient.map₂ (pinchAdd P hS hb₀) (fun _ _ h _ _ h&#39; ↦ pinchAdd_homotopic P hS hb₀ h h&#39;) c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L304">Source · L304 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1936ff4438280912">
+<h3><a href="#d-1936ff4438280912">TopComb.pinchAddClasses_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem pinchAddClasses_mk (f g : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) :
+    pinchAddClasses P hS hb₀ (.mk f) (.mk g) = .mk (pinchAdd P hS hb₀ f g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1b33f98cef5458b">
+<h3><a href="#d-e1b33f98cef5458b">TopComb.comp_pinchAdd_comp</a></h3>
+<p>The sum is natural: <code>k ∘ (f + g) ∘ (id ∧ α) = k f (id ∧ α) + k g (id ∧ α)</code>.</p><pre class="source" tabindex="0"><code>theorem comp_pinchAdd_comp {hx₀&#39; : ∀ g : G, g • x₀&#39; = x₀&#39;} (hb₀&#39; : ∀ g : G, g • b₀&#39; = b₀&#39;)
+    (k : PointedEquivariantMap G B B&#39; b₀ b₀&#39;) (α : PointedEquivariantMap G X&#39; X x₀&#39; x₀)
+    (f g : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) :
+    k.comp ((pinchAdd P hS hb₀ f g).comp (smashMap hs₀ hx₀&#39; hx₀ α)) =
+      pinchAdd P hS hb₀&#39; (k.comp (f.comp (smashMap hs₀ hx₀&#39; hx₀ α)))
+        (k.comp (g.comp (smashMap hs₀ hx₀&#39; hx₀ α)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b9ccabee3341315">
+<h3><a href="#d-0b9ccabee3341315">TopComb.zeroClass</a></h3>
+<p>The class of the constant map.</p><pre class="source" tabindex="0"><code>def zeroClass (s₀ : S) (hb₀ : ∀ g : G, g • b₀ = b₀) :
+    PointedEquivariantHomotopyClasses G S B s₀ b₀ := .mk (.const s₀ hb₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62f20f0de55981d8">
+<h3><a href="#d-62f20f0de55981d8">TopComb.isUnital_pinchAddClasses</a></h3>
+<p>The class of the constant map is a unit if <code>a</code> and <code>b</code> are homotopic to the identity.</p><pre class="source" tabindex="0"><code>theorem isUnital_pinchAddClasses (hl : PointedEquivariantHomotopic P.left (.id G s₀))
+    (hr : PointedEquivariantHomotopic P.right (.id G s₀)) :
+    EckmannHilton.IsUnital (pinchAddClasses (hs₀ := hs₀) (hx₀ := hx₀) P hS hb₀)
+      (zeroClass Smash.base hb₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L330">Source · L330 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d8230d19fc7b8d1">
+<h3><a href="#d-7d8230d19fc7b8d1">TopComb.pinchAdd_interchange</a></h3>
+<p>Interchange: the sums of two commuting pinches satisfy <code>(f + g) +' (h + k) = (f +' h) + (g +' k)</code>.</p><pre class="source" tabindex="0"><code>theorem pinchAdd_interchange (P&#39; : Pinch G s₀)
+    (hll : ∀ s, P.left.1 (P&#39;.left.1 s) = P&#39;.left.1 (P.left.1 s))
+    (hlr : ∀ s, P.left.1 (P&#39;.right.1 s) = P&#39;.right.1 (P.left.1 s))
+    (hrl : ∀ s, P.right.1 (P&#39;.left.1 s) = P&#39;.left.1 (P.right.1 s))
+    (hrr : ∀ s, P.right.1 (P&#39;.right.1 s) = P&#39;.right.1 (P.right.1 s))
+    (f g h k : PointedEquivariantMap G (Smash hs₀ hx₀) B Smash.base b₀) :
+    pinchAdd P&#39; hS hb₀ (pinchAdd P hS hb₀ f g) (pinchAdd P hS hb₀ h k) =
+      pinchAdd P hS hb₀ (pinchAdd P&#39; hS hb₀ f h) (pinchAdd P&#39; hS hb₀ g k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L372">Source · L372 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3f0cd0f373e61ce">
+<h3><a href="#d-d3f0cd0f373e61ce">TopComb.DoublePinch</a></h3>
+<p>A double pinch of <code>S</code>: two commuting pinches, whose maps are homotopic to the identity, and a map <code>n : S → S</code> such that the sum of the identity and <code>n</code> with respect to the first pinch is null-homotopic. These data define a group structure on <code>[S ∧ X, B]⁰_G</code>.</p><pre class="source" tabindex="0"><code>structure DoublePinch (s₀ : S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L403">Source · L403 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a0e696d837a2702">
+<h3><a href="#d-4a0e696d837a2702">TopComb.DoublePinch.interchange</a></h3>
+<p>The two sums of a double pinch agree and satisfy the law of interchange.</p><pre class="source" tabindex="0"><code>theorem interchange (a b c d : PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B
+    Smash.base b₀) :
+    pinchAddClasses D.fst hS hb₀ (pinchAddClasses D.snd hS hb₀ a b)
+        (pinchAddClasses D.snd hS hb₀ c d) =
+      pinchAddClasses D.snd hS hb₀ (pinchAddClasses D.fst hS hb₀ a c)
+        (pinchAddClasses D.fst hS hb₀ b d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L430">Source · L430 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc3ff7004ab71b68">
+<h3><a href="#d-cc3ff7004ab71b68">TopComb.DoublePinch.negClasses</a></h3>
+<p>The class of <code>f ∘ (n ∧ id)</code> is the inverse of the class of <code>f</code>.</p><pre class="source" tabindex="0"><code>def negClasses (hs₀ : ∀ g : G, g • s₀ = s₀) (hx₀ : ∀ g : G, g • x₀ = x₀) :
+    PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B Smash.base b₀ →
+      PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B Smash.base b₀ :=
+  Quotient.map (fun f ↦ f.comp (smashLeft hs₀ hs₀ hx₀ D.inv))
+    fun _ _ h ↦ h.comp (PointedEquivariantHomotopic.refl _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0fb5fbcc9b4ba73f">
+<h3><a href="#d-0fb5fbcc9b4ba73f">TopComb.DoublePinch.add_negClasses</a></h3>
+<pre class="source" tabindex="0"><code>theorem add_negClasses (c : PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B Smash.base b₀) :
+    pinchAddClasses D.fst hS hb₀ c (D.negClasses hs₀ hx₀ c) = zeroClass Smash.base hb₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L454">Source · L454 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd4d6018a8c072ac">
+<h3><a href="#d-dd4d6018a8c072ac">TopComb.DoublePinch.addCommGroup</a></h3>
+<p>The group structure on <code>[S ∧ X, B]⁰_G</code> defined by a double pinch of <code>S</code> (T. tom Dieck, *Transformation Groups*, p. 140, for <code>S = S^V</code> with <code>dim V^G ≥ 2</code>).</p><pre class="source" tabindex="0"><code>abbrev addCommGroup :
+    AddCommGroup (PointedEquivariantHomotopyClasses G (Smash hs₀ hx₀) B Smash.base b₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/EquivariantHomotopy/StableTheory/Pinch.lean#L475">Source · L475 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/transformation-groups/">Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.Stable.SphereSum/">TopComb.EquivariantHomotopy.Stable.SphereSum</a><span class="ref muted">Mathlib.Algebra.Group.MinimalAxioms</span><span class="ref muted">Mathlib.GroupTheory.EckmannHilton</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableTheory.MappingCone/">TopComb.EquivariantHomotopy.StableTheory.MappingCone</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.StableTheory.SpherePinch/">TopComb.EquivariantHomotopy.StableTheory.SpherePinch</a><a class="ref" href="../../modules/TopComb.TransformationGroups.FoundationExercises.PointedExponential/">TopComb.TransformationGroups.FoundationExercises.PointedExponential</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

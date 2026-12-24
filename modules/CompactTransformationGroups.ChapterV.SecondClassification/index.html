@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterV.SecondClassification · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterV.SecondClassification of the formalization of Compact transformation groups. The Second Classification Theorem: Section V.6. Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.SecondClassification/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterV.SecondClassification">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterV.SecondClassification of the formalization of Compact transformation groups. The Second Classification Theorem: Section V.6. Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.SecondClassification/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterV.SecondClassification">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterV.SecondClassification of the formalization of Compact transformation groups. The Second Classification Theorem: Section V.6. Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SecondClassification</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>The Second Classification Theorem: Section V.6</h1>
+
+<p>Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Theorem V.6.1, Corollary V.6.2 and Example V.6.3 (pp. 257–258): the proper <code>G</code>-spaces over a space <code>X</code> with a collar of its boundary <code>B</code>, with orbit type <code>G/K</code> over <code>B</code> and <code>G/H</code> over <code>X - B</code> and regular bundle <code>ρ = G/H ×_N P</code>, correspond to <code>π₀Γ(η|B₁)/Φ₀</code>; for <code>X</code> contractible this set is <code>[B, N ⧸ S]/π₀(N)</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterV.SecondClassification</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SecondClassification.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-a54e5eb41fc5b43f">
+<h3><a href="#d-a54e5eb41fc5b43f">CompactTransformationGroups.theorem_V_6_1</a></h3>
+<p>Theorem V.6.1 (Bredon, *Introduction to Compact Transformation Groups*, Theorem V.6.1 (p. 257)). Let <code>G</code> be a compact Lie group, <code>H ⊂ K</code> closed subgroups and <code>X</code> a hereditarily paracompact Hausdorff space with a collar <code>c</code> of its boundary <code>B</code>, with orbit type <code>G/K</code> over <code>B</code> and <code>G/H</code> over <code>X - B</code>, and let <code>ρ = G/H ×_N P</code>. Then the proper <code>G</code>-spaces over <code>X</code> with regular bundle <code>ρ</code>, up to equivalence over <code>X</code>, correspond to <code>π₀Γ(η|B₁)/Φ₀</code>, the class of the section of an <code>S</code>-reduction <code>f</code> going to the class of <code>Y(ρ, (Q, f))</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_V_6_1 [CompactSpace G] [T2Space P] [T2Space X]
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    (hH : IsClosed (H : Set G)) (hK : IsClosed (K : Set G))
+    (hτK : ∀ b, τ (c.onI (b, 0)) = OrbitType.mk K)
+    (hτH : ∀ x, (∀ b, x ≠ c.onI (b, 0)) → τ x = OrbitType.mk H)
+    (hX : HereditarilyParacompact X) :
+    ∃ Ψ : SecondClassInvariants hHK c hP ≃ ProperSpaceClasses hHK c hP hτH,
+      ∀ {Q : Type u} [TopologicalSpace Q] [T2Space Q] [MulAction (normalizerInfQuotient hHK) Q]
+        {pQ : Q → B} {f : Q → regularTop c hP}
+        (hf : IsReduction (normalizerInfQuotient hHK) pQ (regularTopProj c hP) f),
+        Ψ (Quotient.mk _ (Quotient.mk _ (regularSection hf))) =
+          Quotient.mk _ (ProperSpaceOver.ofReduction hHK c hP hτH hG hH hK hτK hf)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a54e5eb41fc5b43f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SecondClassification.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSecondClassification.lean#L12">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fdc0b439ecf9dcf5">
+<h3><a href="#d-fdc0b439ecf9dcf5">CompactTransformationGroups.corollary_V_6_2</a></h3>
+<p>Corollary V.6.2 (Bredon, *Introduction to Compact Transformation Groups*, Corollary V.6.2 (p. 257)). In the situation of Theorem V.6.1, with the regular bundle <code>ρ</code> fixed, let <code>X</code> be contractible. Then <code>P</code> has a trivialization <code>e : N × X₁ ≅ P</code>, and for each <code>e</code> every map <code>g : B → N ⧸ S</code> is the map of an <code>S</code>-reduction <code>f : Q → P|B₁</code>: <code>g(p_Q(q)) = n⁻¹ S</code> when <code>f(q) = e(n, x)</code>. The proper <code>G</code>-spaces over <code>X</code> with regular bundle <code>ρ</code>, up to equivalence over <code>X</code>, correspond to <code>[B, N ⧸ S]/π₀(N)</code>, homotopy classes of maps <code>B → N ⧸ S</code> modulo the translations by <code>N</code>, which act through <code>π₀(N)</code> (<code>TopComb.MapClasses.smul_eq_of_joined</code>): for every trivialization the class of the map of <code>f</code> goes to the class of <code>Y(ρ, (Q, f))</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_V_6_2 [CompactSpace G] [T2Space P] [T2Space X] [ContractibleSpace X]
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    (hH : IsClosed (H : Set G)) (hK : IsClosed (K : Set G))
+    (hτK : ∀ b, τ (c.onI (b, 0)) = OrbitType.mk K)
+    (hτH : ∀ x, (∀ b, x ≠ c.onI (b, 0)) → τ x = OrbitType.mk H)
+    (hX : HereditarilyParacompact X) :
+    (∃ e : NormalizerQuotient H × c.regular ≃ₜ P,
+      (∀ n n&#39; x, e (n * n&#39;, x) = n • e (n&#39;, x)) ∧ ∀ n x, pP (e (n, x)) = x) ∧
+    (∀ e : NormalizerQuotient H × c.regular ≃ₜ P,
+      (∀ n n&#39; x, e (n * n&#39;, x) = n • e (n&#39;, x)) → (∀ n x, pP (e (n, x)) = x) →
+      ∀ g : C(B, NormalizerQuotient H ⧸ normalizerInfQuotient hHK),
+        ∃ (Q : Type u) (_ : TopologicalSpace Q) (_ : T2Space Q)
+          (_ : MulAction (normalizerInfQuotient hHK) Q) (pQ : Q → B) (f : Q → regularTop c hP),
+          IsReduction (normalizerInfQuotient hHK) pQ (regularTopProj c hP) f ∧
+            ∀ q, g (pQ q) = (((e.symm (f q : P)).1⁻¹ : NormalizerQuotient H) :
+              NormalizerQuotient H ⧸ normalizerInfQuotient hHK)) ∧
+    ∃ Ψ : RegularMapInvariants hHK B ≃ ProperSpaceClasses hHK c hP hτH,
+      ∀ (e : NormalizerQuotient H × c.regular ≃ₜ P),
+        (∀ n n&#39; x, e (n * n&#39;, x) = n • e (n&#39;, x)) → (∀ n x, pP (e (n, x)) = x) →
+        ∀ {Q : Type u} [TopologicalSpace Q] [T2Space Q] [MulAction (normalizerInfQuotient hHK) Q]
+          {pQ : Q → B} {f : Q → regularTop c hP}
+          (hf : IsReduction (normalizerInfQuotient hHK) pQ (regularTopProj c hP) f)
+          (g : C(B, NormalizerQuotient H ⧸ normalizerInfQuotient hHK)),
+          (∀ q, g (pQ q) = (((e.symm (f q : P)).1⁻¹ : NormalizerQuotient H) :
+            NormalizerQuotient H ⧸ normalizerInfQuotient hHK)) →
+          Ψ (Quotient.mk _ (Quotient.mk _ g)) =
+            Quotient.mk _ (ProperSpaceOver.ofReduction hHK c hP hτH hG hH hK hτK hf)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-fdc0b439ecf9dcf5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SecondClassification.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSecondClassification.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e368bf762ab39e67">
+<h3><a href="#d-e368bf762ab39e67">CompactTransformationGroups.example_V_6_3_invariant</a></h3>
+<p>Example V.6.3, the invariant (Bredon, *Introduction to Compact Transformation Groups*, Example V.6.3 (p. 257)). If <code>N</code> acts on a space <code>Y ≅ S¹</code> by rotations and reflections, some element acting by a reflection (as <code>N = O(2)</code> on <code>N ⧸ S = S¹</code> for <code>G = O(n)</code>, <code>K = O(n - 1)</code>, <code>H = O(n - 2)</code>), then <code>[S¹, Y]/N ≅ ℤ₊</code>, by the absolute value of the degree.</p><pre class="source" tabindex="0"><code>theorem example_V_6_3_invariant {N : Type*} [Group N] {Y : Type*} [TopologicalSpace Y]
+    [MulAction N Y] [ContinuousConstSMul N Y] (ψ : Y ≃ₜ Circle)
+    (hN : ∀ n : N, ∃ a : Circle, (∀ y, ψ (n • y) = a * ψ y) ∨ ∀ y, ψ (n • y) = a * (ψ y)⁻¹)
+    (hr : ∃ n : N, ∃ a : Circle, ∀ y, ψ (n • y) = a * (ψ y)⁻¹) :
+    ∃ e : Quotient (orbitRel N (MapClasses Circle Y)) ≃ ℕ, ∀ f : C(Circle, Y),
+      e (Quotient.mk _ (Quotient.mk _ f)) = (circleMapDegree ψ f).natAbs</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-e368bf762ab39e67/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SecondClassification.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSecondClassification.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5a9b8d402f1cdc7c">
+<h3><a href="#d-5a9b8d402f1cdc7c">CompactTransformationGroups.example_V_6_3</a></h3>
+<p>Example V.6.3, first half (Bredon, *Introduction to Compact Transformation Groups*, Example V.6.3 (p. 257)). Let <code>X</code> be contractible with boundary <code>h : B ≅ S¹</code> (as <code>X = D²</code>), and let <code>ψ : N ⧸ S ≅ S¹</code> be a circle on which each element of <code>N</code> acts by a rotation or a reflection, some element by a reflection. Then the proper <code>G</code>-spaces over <code>X</code> with regular bundle <code>ρ</code>, up to equivalence over <code>X</code>, correspond to <code>ℤ₊ = ℕ</code>, and the class of <code>Y(ρ, (Q, f))</code> goes to the absolute value of the degree of <code>ψ ∘ g ∘ h⁻¹ : S¹ → S¹</code>, where <code>g : B → N ⧸ S</code> is the map of <code>f</code> for a trivialization <code>e : N × X₁ ≅ P</code>, as in <code>corollary_V_6_2</code>. The case of the book, <code>G = O(n)</code>, <code>K = O(n - 1)</code>, <code>H = O(n - 2)</code>, <code>X = D²</code>, is <code>example_V_6_3_orthogonal</code>.</p><pre class="source" tabindex="0"><code>theorem example_V_6_3 (h : B ≃ₜ Circle)
+    [CompactSpace G] [T2Space P] [T2Space X] [ContractibleSpace X]
+    (hG : TopologicalGroup.IsFiniteDimRealLieGroup G)
+    (hH : IsClosed (H : Set G)) (hK : IsClosed (K : Set G))
+    (hτK : ∀ b, τ (c.onI (b, 0)) = OrbitType.mk K)
+    (hτH : ∀ x, (∀ b, x ≠ c.onI (b, 0)) → τ x = OrbitType.mk H)
+    (hX : HereditarilyParacompact X)
+    (ψ : NormalizerQuotient H ⧸ normalizerInfQuotient hHK ≃ₜ Circle)
+    (hN : ∀ n : NormalizerQuotient H, ∃ a : Circle,
+      (∀ y, ψ (n • y) = a * ψ y) ∨ ∀ y, ψ (n • y) = a * (ψ y)⁻¹)
+    (hr : ∃ n : NormalizerQuotient H, ∃ a : Circle, ∀ y, ψ (n • y) = a * (ψ y)⁻¹) :
+    ∃ Ψ : ProperSpaceClasses hHK c hP hτH ≃ ℕ,
+      ∀ (e : NormalizerQuotient H × c.regular ≃ₜ P),
+        (∀ n n&#39; x, e (n * n&#39;, x) = n • e (n&#39;, x)) → (∀ n x, pP (e (n, x)) = x) →
+        ∀ {Q : Type u} [TopologicalSpace Q] [T2Space Q] [MulAction (normalizerInfQuotient hHK) Q]
+          {pQ : Q → B} {f : Q → regularTop c hP}
+          (hf : IsReduction (normalizerInfQuotient hHK) pQ (regularTopProj c hP) f)
+          (g : C(B, NormalizerQuotient H ⧸ normalizerInfQuotient hHK)),
+          (∀ q, g (pQ q) = (((e.symm (f q : P)).1⁻¹ : NormalizerQuotient H) :
+            NormalizerQuotient H ⧸ normalizerInfQuotient hHK)) →
+          Ψ (Quotient.mk _ (ProperSpaceOver.ofReduction hHK c hP hτH hG hH hK hτK hf)) =
+            (circleMapDegree ψ (g.comp ⟨h.symm, h.symm.continuous⟩)).natAbs</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-5a9b8d402f1cdc7c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SecondClassification.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSecondClassification.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a518b6c40adfb3cb">
+<h3><a href="#d-a518b6c40adfb3cb">CompactTransformationGroups.example_V_6_3_orthogonal</a></h3>
+<p>Example V.6.3, first half, for <code>O(n)</code>-spaces over <code>D²</code> (Bredon, *Introduction to Compact Transformation Groups*, Example V.6.3 (pp. 257–258)). Let <code>n ≥ 2</code>, <code>G = O(n)</code>, <code>K = O(n - 1)</code> and <code>H = O(n - 2)</code>, the subgroups fixing <code>e₀</code> and fixing <code>e₀, e₁</code>, and let <code>D²</code> have the collar <code>c(z, t) = (1 - t/4) z</code> (<code>TopComb.diskCollar</code>). Then <code>N ⧸ S ≅ S¹</code> by a homeomorphism <code>ψ</code> sending the class of <code>A</code> to <code>(a + ib)²</code>, <code>a + ib</code> the coordinate of <code>A e₀</code> in the plane of <code>e₀, e₁</code>; <code>N</code> acts on this circle by rotations and reflections, some element by a reflection; and the proper <code>O(n)</code>-spaces over <code>D²</code> with isotropy types <code>O(n - 1)</code> over the boundary circle and <code>O(n - 2)</code> inside and with regular bundle <code>ρ</code> correspond to <code>ℤ₊ = ℕ</code>, the class of <code>Y(ρ, (Q, f))</code> going to the absolute value of the degree of <code>ψ ∘ g</code>, <code>g : S¹ → N ⧸ S</code> the map of <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem example_V_6_3_orthogonal {n : ℕ} (hn : 2 ≤ n) :
+    ∃ ψ : NormalizerQuotient (orthogonalStabilizer n 2) ⧸
+        normalizerInfQuotient (orthogonalStabilizer_two_le_one hn) ≃ₜ Circle,
+      (∀ A : Subgroup.normalizer (orthogonalStabilizer n 2 : Set (orthogonalGroup (Fin n) ℝ)),
+        (ψ ((A : NormalizerQuotient (orthogonalStabilizer n 2)) :
+          NormalizerQuotient (orthogonalStabilizer n 2) ⧸ normalizerInfQuotient _) : ℂ) =
+          planeCoord hn (A : orthogonalGroup (Fin n) ℝ) ^ 2) ∧
+      (∀ m : NormalizerQuotient (orthogonalStabilizer n 2), ∃ a : Circle,
+        (∀ y, ψ (m • y) = a * ψ y) ∨ ∀ y, ψ (m • y) = a * (ψ y)⁻¹) ∧
+      (∃ m : NormalizerQuotient (orthogonalStabilizer n 2), ∃ a : Circle,
+        ∀ y, ψ (m • y) = a * (ψ y)⁻¹) ∧
+      ∀ {P : Type} [TopologicalSpace P] [T2Space P]
+        [MulAction (NormalizerQuotient (orthogonalStabilizer n 2)) P]
+        {pP : P → diskCollar.regular}
+        (hP : HasEquivariantCharts (NormalizerQuotient (orthogonalStabilizer n 2)) pP),
+        ∃ Ψ : ProperSpaceClasses (orthogonalStabilizer_two_le_one hn) diskCollar hP
+            diskOrbitStructure_of_forall_ne ≃ ℕ,
+          ∀ (e : NormalizerQuotient (orthogonalStabilizer n 2) × diskCollar.regular ≃ₜ P),
+            (∀ m m&#39; x, e (m * m&#39;, x) = m • e (m&#39;, x)) → (∀ m x, pP (e (m, x)) = x) →
+            ∀ {Q : Type} [TopologicalSpace Q] [T2Space Q]
+              [MulAction (normalizerInfQuotient (orthogonalStabilizer_two_le_one hn)) Q]
+              {pQ : Q → Circle} {f : Q → regularTop diskCollar hP}
+              (hf : IsReduction (normalizerInfQuotient (orthogonalStabilizer_two_le_one hn)) pQ
+                (regularTopProj diskCollar hP) f)
+              (g : C(Circle, NormalizerQuotient (orthogonalStabilizer n 2) ⧸
+                normalizerInfQuotient (orthogonalStabilizer_two_le_one hn))),
+              (∀ q, g (pQ q) = (((e.symm (f q : P)).1⁻¹ :
+                NormalizerQuotient (orthogonalStabilizer n 2)) :
+                NormalizerQuotient (orthogonalStabilizer n 2) ⧸ normalizerInfQuotient _)) →
+              Ψ (Quotient.mk _ (ProperSpaceOver.ofReduction (orthogonalStabilizer_two_le_one hn)
+                  diskCollar hP diskOrbitStructure_of_forall_ne
+                  (isFiniteDimRealLieGroup_orthogonalGroup n)
+                  (isClosed_orthogonalStabilizer_two hn) (isClosed_orthogonalStabilizer_one hn)
+                  diskOrbitStructure_onI_zero hf)) = (circleMapDegree ψ g).natAbs</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-a518b6c40adfb3cb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/SecondClassification.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/books/compact-transformation-groups/AuditChapterVSecondClassification.lean#L32">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SecondClassificationOrthogonal/">TopComb.TransformationGroups.SecondClassificationOrthogonal</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.ExercisesIIMapBundle · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.ExercisesIIMapBundle of TopComb. The bundle of equivariant maps between bundles with one orbit type. Exercise II.5 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 113.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.ExercisesIIMapBundle/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.ExercisesIIMapBundle">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.ExercisesIIMapBundle of TopComb. The bundle of equivariant maps between bundles with one orbit type. Exercise II.5 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 113.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.ExercisesIIMapBundle/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.ExercisesIIMapBundle">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.ExercisesIIMapBundle of TopComb. The bundle of equivariant maps between bundles with one orbit type. Exercise II.5 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 113.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ExercisesIIMapBundle</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The bundle of equivariant maps between bundles with one orbit type</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Exercise II.5 of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), p. 113. Let <code>H</code> and <code>K</code> be closed subgroups of the compact group <code>G</code>, with <code>S = N(H)/H</code> and <code>T = N(K)/K</code> acting on <code>G/H</code> and <code>G/K</code> by right translation (read as left actions through inverses). The bundles <code>ξ</code> and <code>η</code> with fibers <code>G/H</code> and <code>G/K</code> and structure groups <code>S</code> and <code>T</code> are taken as the bundles <code>(G/H) ×_S P → B</code> and <code>(G/K) ×_T Q → B</code> associated with principal bundles <code>P → B</code> and <code>Q → B</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.ExercisesIIMapBundle</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c91a041aaa06c1e0">
+<h3><a href="#d-c91a041aaa06c1e0">TopComb.fixedCosetEquivariantMapsHomeomorph</a></h3>
+<p>Fixed cosets and equivariant maps (Bredon, *Introduction to Compact Transformation Groups*, Exercise I.12 (p. 69)): the homeomorphism <code>(G/K)^H ≅ Map_G(G/H, G/K)</code>, <code>q ↦ (gH ↦ g q)</code>, onto the subspace of <code>G</code>-equivariant maps of <code>Map(G/H, G/K)</code> with the action of <code>N(H)/H × N(K)/K</code>.</p><pre class="source" tabindex="0"><code>def fixedCosetEquivariantMapsHomeomorph :
+    fixedPoints H (G ⧸ K) ≃ₜ equivariantMaps (S := NormalizerQuotient H)
+      (T := NormalizerQuotient K) (A := G ⧸ H) (A&#39; := G ⧸ K) G where
+  toFun q := ⟨⟨fixedCosetMap H K q⟩, fixedCosetMap_smul H K q⟩
+  invFun f := ⟨f.1.toMap ((1 : G) : G ⧸ H), apply_one_mem_fixedPoints H K ⟨f.1.toMap, f.2⟩⟩
+  left_inv q := Subtype.ext (one_smul G (q : G ⧸ K))
+  right_inv f := by
+    refine Subtype.ext (MapST.ext (ContinuousMap.ext fun r =&gt; ?_))
+    induction r using QuotientGroup.induction_on with | H g =&gt;
+    show g • f.1.toMap ((1 : G) : G ⧸ H) = f.1.toMap (g : G ⧸ H)
+    rw [← f.2, MulAction.Quotient.smul_mk, smul_eq_mul, mul_one]
+  continuous_toFun := (MapST.continuous_mk.comp (ContinuousMap.curry ⟨fixedCosetAct H K,
+    continuous_fixedCosetAct H K⟩).continuous).subtype_mk _
+  continuous_invFun := ((continuous_eval_const _).comp
+    (MapST.continuous_toMap.comp continuous_subtype_val)).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L44">Source · L44 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L609">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-235556aaa12b2acc">
+<h3><a href="#d-235556aaa12b2acc">TopComb.coe_fixedCosetEquivariantMapsHomeomorph_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_fixedCosetEquivariantMapsHomeomorph_symm
+    (f : equivariantMaps (S := NormalizerQuotient H) (T := NormalizerQuotient K) (A := G ⧸ H)
+      (A&#39; := G ⧸ K) G) :
+    ((fixedCosetEquivariantMapsHomeomorph H K).symm f : G ⧸ K) = f.1.toMap ((1 : G) : G ⧸ H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L614">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6afb2ad48d9b43e7">
+<h3><a href="#d-6afb2ad48d9b43e7">TopComb.fixedCosetEquivariantMapsHomeomorph_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedCosetEquivariantMapsHomeomorph_apply (q : fixedPoints H (G ⧸ K)) (g : G) :
+    ((fixedCosetEquivariantMapsHomeomorph H K q).1.toMap (g : G ⧸ H)) = g • (q : G ⧸ K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L619">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f55c05a44be485f5">
+<h3><a href="#d-f55c05a44be485f5">TopComb.fixedCosetMulAction</a></h3>
+<p>The action of <code>S × T = N(H)/H × N(K)/K</code> on <code>(G/K)^H</code> corresponding to the action <code>((s, t) f)(a) = t f(s⁻¹ a)</code> on <code>Map_G(G/H, G/K)</code> under the homeomorphism of Exercise I.12.</p><pre class="source" tabindex="0"><code>def fixedCosetMulAction :
+    MulAction (NormalizerQuotient H × NormalizerQuotient K) (fixedPoints H (G ⧸ K)) where
+  smul st q := (fixedCosetEquivariantMapsHomeomorph H K).symm
+    (st • fixedCosetEquivariantMapsHomeomorph H K q)
+  one_smul q := by
+    change (fixedCosetEquivariantMapsHomeomorph H K).symm
+      ((1 : NormalizerQuotient H × NormalizerQuotient K) • _) = q
+    rw [one_smul, Homeomorph.symm_apply_apply]
+  mul_smul st st&#39; q := by
+    change (fixedCosetEquivariantMapsHomeomorph H K).symm (_ • _) =
+      (fixedCosetEquivariantMapsHomeomorph H K).symm (st • fixedCosetEquivariantMapsHomeomorph H K
+        ((fixedCosetEquivariantMapsHomeomorph H K).symm _))
+    rw [Homeomorph.apply_symm_apply, mul_smul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L624">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-082b8c0f198b22e1">
+<h3><a href="#d-082b8c0f198b22e1">TopComb.fixedCosetMulAction_smul_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedCosetMulAction_smul_def (st : NormalizerQuotient H × NormalizerQuotient K)
+    (q : fixedPoints H (G ⧸ K)) :
+    st • q = (fixedCosetEquivariantMapsHomeomorph H K).symm
+      (st • fixedCosetEquivariantMapsHomeomorph H K q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L629">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b52aead74ebf0e46">
+<h3><a href="#d-b52aead74ebf0e46">TopComb.coe_fixedCosetMulAction_smul</a></h3>
+<p>The action of <code>(n H, m K)</code> on <code>(G/K)^H</code> is <code>q ↦ m K • (n q)</code>, that is, <code>g K ↦ n g m⁻¹ K</code>.</p><pre class="source" tabindex="0"><code>theorem coe_fixedCosetMulAction_smul (n : Subgroup.normalizer (H : Set G))
+    (m : Subgroup.normalizer (K : Set G)) (q : fixedPoints H (G ⧸ K)) :
+    (((((n : NormalizerQuotient H), (m : NormalizerQuotient K)) • q : fixedPoints H (G ⧸ K)))
+      : G ⧸ K) = (m : NormalizerQuotient K) • ((n : G) • (q : G ⧸ K))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L634">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-123de4d73d955a39">
+<h3><a href="#d-123de4d73d955a39">TopComb.fixedCosetEquivariantMapsHomeomorph_smul</a></h3>
+<p><code>fixedCosetEquivariantMapsHomeomorph</code> is <code>S × T</code>-equivariant.</p><pre class="source" tabindex="0"><code>theorem fixedCosetEquivariantMapsHomeomorph_smul (st : NormalizerQuotient H × NormalizerQuotient K)
+    (q : fixedPoints H (G ⧸ K)) :
+    fixedCosetEquivariantMapsHomeomorph H K (st • q) =
+      st • fixedCosetEquivariantMapsHomeomorph H K q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L639">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cf56cbbad104e95b">
+<h3><a href="#d-cf56cbbad104e95b">TopComb.fixedCosetEquivariantMapsHomeomorph_symm_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedCosetEquivariantMapsHomeomorph_symm_smul
+    (st : NormalizerQuotient H × NormalizerQuotient K)
+    (f : equivariantMaps (S := NormalizerQuotient H) (T := NormalizerQuotient K) (A := G ⧸ H)
+      (A&#39; := G ⧸ K) G) :
+    (fixedCosetEquivariantMapsHomeomorph H K).symm (st • f) =
+      st • (fixedCosetEquivariantMapsHomeomorph H K).symm f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L644">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d4aa1e83bb509345">
+<h3><a href="#d-d4aa1e83bb509345">TopComb.isStructureBundle_mapBundle</a></h3>
+<p>The bundle <code>M_ap^G(ξ, η)</code>. For principal bundles <code>P → B</code> with group <code>S = N(H)/H</code> and <code>Q → B</code> with group <code>T = N(K)/K</code>, with fibered product <code>Δ</code>, the projection <code>(G/K)^H ×_{S × T} Δ → B</code> is a bundle with fiber <code>(G/K)^H</code> and structure group <code>S × T</code>.</p><pre class="source" tabindex="0"><code>theorem isStructureBundle_mapBundle [LocallyCompactSpace (G ⧸ H)]
+    (hP : HasEquivariantCharts (NormalizerQuotient H) pP)
+    (hQ : HasEquivariantCharts (NormalizerQuotient K) pQ) :
+    IsStructureBundle
+      (fun (q : fixedPoints H (G ⧸ K)) (st : NormalizerQuotient H × NormalizerQuotient K) =&gt;
+        st⁻¹ • q)
+      (balancedProj (NormalizerQuotient H × NormalizerQuotient K) (fixedPoints H (G ⧸ K))
+        (FiberProd.proj : FiberProd hP hQ → B))
+      (HasEquivariantCharts.balancedCharts (K := NormalizerQuotient H × NormalizerQuotient K)
+        (p := (FiberProd.proj : FiberProd hP hQ → B)) (fixedPoints H (G ⧸ K)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L654">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-405fb6163b5fccdc">
+<h3><a href="#d-405fb6163b5fccdc">TopComb.equivariantFamilyEquivFixed</a></h3>
+<p>The <code>S × T</code>-equivariant maps <code>Δ → Map_G(G/H, G/K)</code> correspond to the <code>S × T</code>-equivariant maps <code>Δ → (G/K)^H</code>, through the homeomorphism of Exercise I.12.</p><pre class="source" tabindex="0"><code>def equivariantFamilyEquivFixed (hP : HasEquivariantCharts (NormalizerQuotient H) pP)
+    (hQ : HasEquivariantCharts (NormalizerQuotient K) pQ) :
+    {Ψ : C(FiberProd hP hQ, equivariantMaps (S := NormalizerQuotient H)
+        (T := NormalizerQuotient K) (A := G ⧸ H) (A&#39; := G ⧸ K) G) //
+        ∀ (st : NormalizerQuotient H × NormalizerQuotient K) δ, Ψ (st • δ) = st • Ψ δ} ≃
+      {Ψ : C(FiberProd hP hQ, fixedPoints H (G ⧸ K)) //
+        ∀ (st : NormalizerQuotient H × NormalizerQuotient K) δ, Ψ (st • δ) = st • Ψ δ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L659">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2888a6c39ae842d">
+<h3><a href="#d-c2888a6c39ae842d">TopComb.mapBundleSectionEquiv</a></h3>
+<p>Exercise II.5 (Bredon, *Introduction to Compact Transformation Groups*, Exercise II.5 (p. 113)). For <code>ξ = (G/H) ×_S P → B</code> and <code>η = (G/K) ×_T Q → B</code>, the <code>G</code>-equivariant maps <code>ξ → η</code> over <code>B</code> correspond to the cross sections of the bundle <code>M_ap^G(ξ, η) = (G/K)^H ×_{S × T} Δ → B</code>.</p><pre class="source" tabindex="0"><code>def mapBundleSectionEquiv [LocallyCompactSpace (G ⧸ H)]
+    (hP : HasEquivariantCharts (NormalizerQuotient H) pP)
+    (hQ : HasEquivariantCharts (NormalizerQuotient K) pQ) :
+    {φ : C(BalancedProduct (NormalizerQuotient H) (G ⧸ H) P,
+        BalancedProduct (NormalizerQuotient K) (G ⧸ K) Q) //
+      (∀ z, balancedProj (NormalizerQuotient K) (G ⧸ K) pQ (φ z) =
+        balancedProj (NormalizerQuotient H) (G ⧸ H) pP z) ∧
+        ∀ (g : G) z, φ (g • z) = g • φ z} ≃
+      {s : C(B, BalancedProduct (NormalizerQuotient H × NormalizerQuotient K)
+          (fixedPoints H (G ⧸ K)) (FiberProd hP hQ)) //
+        ∀ b, balancedProj (NormalizerQuotient H × NormalizerQuotient K) (fixedPoints H (G ⧸ K))
+          FiberProd.proj (s b) = b} :=
+  ((equivariantMapOverEquivFamily hP hQ G).trans (equivariantFamilyEquivFixed hP hQ)).trans
+    ((FiberProd.hasEquivariantCharts hP hQ).equivariantMapEquivSection (fixedPoints H (G ⧸ K)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L664">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91e0f43780b30104">
+<h3><a href="#d-91e0f43780b30104">TopComb.mapBundleSectionEquiv_apply</a></h3>
+<p>The section of <code>M_ap^G(ξ, η)</code> of an equivariant map <code>φ : ξ → η</code> over <code>B</code>: at the image of <code>(x, y) ∈ Δ</code> it is <code>[q, (x, y)]</code>, where <code>φ [eH, x] = [q, y]</code>.</p><pre class="source" tabindex="0"><code>theorem mapBundleSectionEquiv_apply [LocallyCompactSpace (G ⧸ H)]
+    (hP : HasEquivariantCharts (NormalizerQuotient H) pP)
+    (hQ : HasEquivariantCharts (NormalizerQuotient K) pQ)
+    (φ : {φ : C(BalancedProduct (NormalizerQuotient H) (G ⧸ H) P,
+        BalancedProduct (NormalizerQuotient K) (G ⧸ K) Q) //
+      (∀ z, balancedProj (NormalizerQuotient K) (G ⧸ K) pQ (φ z) =
+        balancedProj (NormalizerQuotient H) (G ⧸ H) pP z) ∧
+        ∀ (g : G) z, φ (g • z) = g • φ z})
+    (δ : FiberProd hP hQ) :
+    ∃ q : fixedPoints H (G ⧸ K),
+      (mapBundleSectionEquiv hP hQ φ).1 (FiberProd.proj δ) = BalancedProduct.mk _ q δ ∧
+        φ.1 (BalancedProduct.mk _ ((1 : G) : G ⧸ H) δ.fst) =
+          BalancedProduct.mk _ (q : G ⧸ K) δ.snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/TopComb/TransformationGroups/ExercisesIIMapBundle.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/lib/Audit/ExercisesChaptersOneTwo.lean#L669">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BundleMaps/">TopComb.TransformationGroups.BundleMaps</a><a class="ref" href="../../modules/TopComb.TransformationGroups.OneOrbitType/">TopComb.TransformationGroups.OneOrbitType</a><a class="ref" href="../../modules/TopComb.TransformationGroups.ExercisesIOrbitSpaces/">TopComb.TransformationGroups.ExercisesIOrbitSpaces</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/CompactTransformationGroups.ChapterIIExercisesMore/">CompactTransformationGroups.ChapterIIExercisesMore</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
