@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Principal bundles and Stiefel–Whitney classes · Combinatorial algebraic topology, Chapter 8 · TopComb</title>
+<meta name="description" content="Chapter 8 of “Combinatorial Algebraic Topology” (Dmitry Kozlov): the statements formalized in Lean and their differences from the book.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/books/combinatorial-algebraic-topology/chapter-8/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Principal bundles and Stiefel–Whitney classes · Combinatorial algebraic topology, Chapter 8">
+<meta property="og:description" content="Chapter 8 of “Combinatorial Algebraic Topology” (Dmitry Kozlov): the statements formalized in Lean and their differences from the book.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/books/combinatorial-algebraic-topology/chapter-8/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Principal bundles and Stiefel–Whitney classes · Combinatorial algebraic topology, Chapter 8">
+<meta name="twitter:description" content="Chapter 8 of “Combinatorial Algebraic Topology” (Dmitry Kozlov): the statements formalized in Lean and their differences from the book.">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/" aria-current="page">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../books/">Books</a><span aria-hidden="true">/</span><a href="../../../books/combinatorial-algebraic-topology/">Combinatorial algebraic topology</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chapter 8</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Combinatorial algebraic topology &nbsp; · &nbsp; Chapter 8</span>
+<h1>Principal bundles and Stiefel–Whitney classes</h1>
+<p class="authors">Dmitry Kozlov, <i>Combinatorial Algebraic Topology</i></p>
+<div class="status-line"><b>✓ All 26 numbered items are formalized</b></div>
+<p>Includes the classification of principal bundles (8.18) and the Borsuk–Ulam theorem (8.22).</p><details class="fold differences" id="notes"><summary>Notes on several statements (3)</summary>
+<p class="caption">Conventions and readings that concern more than one statement of the chapter.</p>
+<ol class="difference-list"><li id="difference-186"><div class="dhead"><h3>Section 8.3.4, (8.6), p. 125 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p><a class="lean" href="../../../modules/TopComb.Basic.Defs/#d-aefcaeffcc40131a"><code>X</code></a> is the realization of a simplicial complex on which the involution is simplicial. The existence of such a structure on a regular CW complex is not part of the statement. The generator <code>τ_e</code> is a cochain of the quotient trisp, because the quotient of a simplicial complex by the involution is not a simplicial complex in general. The sum is over a finite set of representatives. This reading is confirmed by the maintainer.</p></li><li id="difference-187"><div class="dhead"><h3>Section 8.3.4, (8.7), p. 125 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The "ordered set of vertices" of a simplex needs an order on each simplex which is preserved by the involution. Such an order comes from a partial order of the vertices, and its existence is <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-ca38f570c780a53c/"><code>section_8_3_4_order</code></a>. "Alternating" means that for each two consecutive vertices exactly one is in <code>A</code>. The formula is for the powers with exponent at least one. This reading is confirmed by the maintainer.</p></li><li id="difference-188"><div class="dhead"><h3>Section 8.3.4, (8.7), p. 125 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>For infinite complexes, and for trisps in place of simplicial complexes, the sum is replaced by the cochain with the value <code>1</code> on the orbits of multicoloured simplices and <code>0</code> on the other orbits (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-6e01b460c5f41152/"><code>display_8_7_trisp</code></a>).</p></li></ol></details><label class="filter">Find a statement<input type="search" data-filter placeholder="Number or Lean name"></label>
+<section class="entry" data-item id="row-268">
+<h2>8.1 Definition, fibre bundles, with the trivial bundle, pp. 111–112</h2>
+<div class="st"><p>A continuous map <span class="m">p : E → B</span> is a locally trivial fibre bundle with fibre <span class="m">F</span> if each point <span class="m">x</span> of <span class="m">B</span> has an open neighbourhood <span class="m">U</span> with a homeomorphism <span class="m">p⁻¹(U) ≅ U × F</span> that turns <span class="m">p</span> into the projection to <span class="m">U</span>. This holds if and only if each point of <span class="m">B</span> is in the base set of a local trivialization of <span class="m">p</span> with fibre <span class="m">F</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e5d0b7350de333fd/">definition_8_1 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6a33a92e86419afd/">definition_8_1_trivial →</a>
+<p class="doc">The trivial bundle (p. 112): the projection <code>B × F → B</code> is a fibre bundle with fibre <code>F</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-158"><div class="dhead"><h3>8.1, p. 111 (more general)</h3></div><p>The spaces need not have CW structures, and the projection need not be cellular. The theorem identifies the condition of the book with the existence of local trivializations in the sense of Mathlib, which is the form used for 8.7–8.20.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-269">
+<h2>8.2 Example, the double cover of the circle and the Möbius band, p. 112</h2>
+<div class="st"><p>The squaring map <span class="m">S¹ → S¹</span>, <span class="m">z ↦ z²</span>, is a fibre bundle with fibre <span class="m">S⁰</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-92fab66c51c78ee7/">example_8_2_1 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-476267fc62adf3d3/">example_8_2_2 →</a>
+<p class="doc">Example 8.2 (2) (p. 112): the projection <code>p</code> of the Möbius band to its middle circle is a fibre bundle with fibre <code>[0, 1]</code>.</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-159"><div class="dhead"><h3>8.2 (1), p. 112 (encoding)</h3></div><p>S⁰ is the unit sphere of ℝ¹.</p></li><li id="difference-160"><div class="dhead"><h3>8.2 (2), p. 112 (encoding)</h3><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span></div><p>The Möbius band is the quotient of the square of Example 6.7 (2), and the projection is [t, x] ↦ exp(2πit). The middle circle is given by an embedding m of S¹ with p ∘ m = id.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-270">
+<h2>8.3 Example, the twisted line bundle and the tangent bundle, pp. 112–113</h2>
+<div class="st"><p>The twisted line bundle over the circle. The total space is the quotient of <span class="m">[0, 1] × ℝ</span> by <span class="m">(0, x) ∼ (1, -x)</span>, with the projection <span class="m">p : [t, x] ↦ exp(2πit)</span>. It is a vector bundle: for each <span class="m">t</span>, the map <span class="m">x ↦ [t, x]</span> is a bijection from <span class="m">ℝ</span> to the fibre over <span class="m">exp(2πit)</span>, and each point of the circle is in the base set of a local trivialization which is a linear isomorphism on every fibre. It is not isomorphic to the trivial bundle <span class="m">S¹ × ℝ → S¹</span>: there is not even a homeomorphism of the total spaces over a map <span class="m">g</span> of the circle.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-926fcebcfd7f2cab/">example_8_3_1 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-cd1a0e35318844e2/">example_8_3_2 →</a>
+<p class="doc">Example 8.3 (2) (p. 113), the tangent bundle.</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-161"><div class="dhead"><h3>8.3 (1), p. 112 (addition)</h3></div><p>It is also proved that the twisted bundle is not isomorphic to the trivial bundle: there is no homeomorphism of the total spaces over any map of the circle.</p></li><li id="difference-162"><div class="dhead"><h3>8.3 (2), p. 113 (reading)</h3><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span></div><p>The manifold M ⊆ ℝᵗ is given by a smooth embedding f : M → ℝᵗ of a smooth manifold without boundary. The tangent space at x is the image of the differential of f. The bundle is identified with the intrinsic tangent bundle.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-271">
+<h2>8.4 Definition, pullbacks, p. 113</h2>
+<div class="st"><p>Let <span class="m">p : E → B</span> be a fibre bundle with fibre <span class="m">F</span> and <span class="m">φ : B&#x27; → B</span> a continuous map. The pullback <span class="m">φ^*E</span> is the subspace of <span class="m">B&#x27; × E</span> of the pairs <span class="m">(b, e)</span> with <span class="m">φ(b) = p(e)</span>; with the projection to <span class="m">B&#x27;</span> it is again a fibre bundle with fibre <span class="m">F</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-f27c9ff13bb722de/">definition_8_4 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-163"><div class="dhead"><h3>8.4, p. 113 (more general)</h3></div><p>The map φ is a continuous map between arbitrary spaces.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-272">
+<h2>8.5 Definition, bundle maps, p. 113</h2>
+<div class="st"><p>A bundle map from <span class="m">p₁ : E₁ → B₁</span> to <span class="m">p₂ : E₂ → B₂</span> is a pair of continuous maps <span class="m">f<sub>E</sub> : E₁ → E₂</span> and <span class="m">f<sub>B</sub> : B₁ → B₂</span> with <span class="m">p₂ ∘ f<sub>E</sub> = f<sub>B</sub> ∘ p₁</span> such that, for each <span class="m">b ∈ B₁</span>, the restriction <span class="m">p₁⁻¹(b) → p₂⁻¹(f<sub>B</sub>(b))</span> of <span class="m">f<sub>E</sub></span> is a homeomorphism.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8417652f211554e7/">IsBundleMap →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ca6730b6ac9bcfcb/">definition_8_5 →</a>
+<p class="doc">The category of bundles (p. 113): the identity is a bundle map, and the composition of two bundle maps is a bundle map.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-164"><div class="dhead"><h3>8.5, p. 113 (encoding)</h3></div><p>A bundle map is a structure for a pair of maps; the projections of the two bundles are arbitrary maps.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-273">
+<h2>8.6 Definition, bundle isomorphisms, p. 113</h2>
+<div class="st"><p>A bundle map <span class="m">(f<sub>E</sub>, f<sub>B</sub>)</span> is a bundle isomorphism if both maps are homeomorphisms. This holds if and only if it has an inverse in the category of bundles: a bundle map <span class="m">(g<sub>E</sub>, g<sub>B</sub>)</span> such that both compositions are the identities.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d46e4297bce748d4/">definition_8_6 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-165"><div class="dhead"><h3>8.6, p. 113 (addition)</h3></div><p>It is also stated that the bundle isomorphisms are the invertible bundle maps.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-274">
+<h2>8.7, p. 114</h2>
+<div class="st"><p>Let <span class="m">(f<sub>E</sub>, f<sub>B</sub>)</span> be a bundle map between fibre bundles <span class="m">p₁ : E₁ → B₁</span> and <span class="m">p₂ : E₂ → B₂</span>: the diagram commutes, and <span class="m">f<sub>E</sub></span> maps each fibre homeomorphically to a fibre. Then <span class="m">e ↦ (p₁(e), f<sub>E</sub>(e))</span> is an isomorphism from <span class="m">p₁</span> to the pullback of <span class="m">p₂</span> along <span class="m">f<sub>B</sub></span>. Here the fibre of <span class="m">p₁</span> is a locally compact, locally connected Hausdorff space, for instance a locally finite CW complex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d78bf7051a032766/">proposition_8_7 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-a3c90ac8aab93a83/">proposition_8_7_principal →</a>
+<p class="doc">Proposition 8.7 for principal bundles (p. 114).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-166"><div class="dhead"><h3>8.7, p. 114 (restricted)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>For bundles with an arbitrary fibre, the fibre of the first bundle is a locally compact, locally connected Hausdorff space. This includes all locally finite CW complexes. The page has no condition on the fibre beyond the convention on p. 111 that the spaces allow CW structures. For principal bundles (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-a3c90ac8aab93a83/"><code>proposition_8_7_principal</code></a>) the topological group and all spaces are arbitrary. This restriction is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-275">
+<h2>8.8, p. 114</h2>
+<div class="st"><p>Let <span class="m">p : E → B</span> be a fibre bundle, and let <span class="m">f, g : B₁ → B</span> be homotopic maps. Then the pullbacks <span class="m">f^*E</span> and <span class="m">g^*E</span> are isomorphic. The space <span class="m">B₁</span> is a paracompact Hausdorff space, for instance a CW complex; no condition on the fibre is needed.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-a975bc8b039edc11/">theorem_8_8 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2aa51f5098b8e432/">theorem_8_8_paracompact →</a>
+<p class="doc">CW complexes are paracompact, so Theorems 8.8 and 8.9 hold for all CW complexes.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ca3eb3b0606ab2d1/">theorem_8_8_principal →</a>
+<p class="doc">Theorem 8.8 for principal bundles (p. 114).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c871d35182955ea4/">theorem_8_8_discrete →</a>
+<p class="doc">Theorem 8.8 for principal bundles of discrete groups (p. 114): the pullbacks along homotopic maps are isomorphic, without a condition on the spaces.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-167"><div class="dhead"><h3>8.8, p. 114 (restricted)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The space <code>B̃</code> is a paracompact Hausdorff space, for instance a CW complex; the convention on p. 111 asks for CW structures. The fibre and the space <code>B</code> are arbitrary. For principal bundles of discrete groups there is no condition on the spaces (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-c871d35182955ea4/"><code>theorem_8_8_discrete</code></a>). This restriction is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-276">
+<h2>8.9, p. 114</h2>
+<div class="st"><p>Every fibre bundle over a contractible paracompact Hausdorff space is trivial.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-709f961b8c458435/">theorem_8_9 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-bf70b01ea3154ed1/">theorem_8_9_discrete →</a>
+<p class="doc">Theorem 8.9 for principal bundles of discrete groups (p. 114): a principal <code>Γ</code>-bundle over a contractible space <code>B</code> is isomorphic to <code>B × Γ</code>, without a further condition on <code>B</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-168"><div class="dhead"><h3>8.9, p. 114 (restricted)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The base space is a paracompact Hausdorff space, for instance a CW complex. For principal bundles of discrete groups there is no condition on the base (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-bf70b01ea3154ed1/"><code>theorem_8_9_discrete</code></a>). This restriction is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-277">
+<h2>8.10, p. 114</h2>
+<div class="st"><p>A continuous map <span class="m">p : E → B</span> from a space with an action of the topological group <span class="m">Γ</span> is a principal <span class="m">Γ</span>-bundle if (1) <span class="m">p(g e) = p(e)</span> for all <span class="m">e</span> and <span class="m">g</span>, and (2) each point of <span class="m">B</span> has an open neighbourhood <span class="m">U</span> with a <span class="m">Γ</span>-homeomorphism <span class="m">h : p⁻¹(U) → U × Γ</span> over <span class="m">U</span>, where <span class="m">Γ</span> acts on <span class="m">U × Γ</span> by multiplication of the second term.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-452598a4a8b32cd2/">definition_8_10 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-0663c7ea5af01861/">definition_8_10_covering →</a>
+<p class="doc">Definition 8.10 for a discrete group (p. 114): a principal <code>Γ</code>-bundle is the same as a covering map whose fibres are the orbits of an action of <code>Γ</code> such that each point …</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-169"><div class="dhead"><h3>8.10, p. 114 (encoding)</h3></div><p>The library's notion <a class="lean" href="../../../results/transformation-groups/d-b0714abe4d38b674/"><code>HasEquivariantCharts</code></a> is used, and <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-452598a4a8b32cd2/"><code>definition_8_10</code></a> proves that it is equivalent to continuity of <code>p</code> with the conditions (1) and (2) of the page. For a discrete group it is also equivalent to Mathlib's <code>IsQuotientCoveringMap</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-278">
+<h2>8.11, p. 114</h2>
+<div class="st"><p>A principal <span class="m">Γ</span>-bundle map between principal <span class="m">Γ</span>-bundles <span class="m">p₁ : E₁ → B₁</span> and <span class="m">p₂ : E₂ → B₂</span> is an equivariant map <span class="m">f<sub>E</sub> : E₁ → E₂</span> over a map <span class="m">f<sub>B</sub> : B₁ → B₂</span>. Such a map restricts to homeomorphisms between the fibres, so it is a bundle map.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5928497f2524ff92/">definition_8_11 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-170"><div class="dhead"><h3>8.11, p. 114 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>"<code>Γ</code>-invariant" is read as "<code>Γ</code>-equivariant", here and in 8.15–8.17. The condition that the map restricts to homeomorphisms between the fibres is a consequence, and it is proved. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-279">
+<h2>8.12, p. 115</h2>
+<div class="st"><p>A <span class="m">Γ</span>-space is a space with a free action of <span class="m">Γ</span>: if <span class="m">γ ≠ 1</span>, then <span class="m">γ x ≠ x</span> for all <span class="m">x</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-07e2ede05b2b51b7/">definition_8_12 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-021d3833f901ce89/">definition_8_12_map →</a>
+<p class="doc">Definition 8.12, <code>Γ</code>-maps (p. 115): a <code>Γ</code>-map is a continuous map which commutes with the actions.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-40a400d763e18807/">definition_8_12_finite →</a>
+<p class="doc">Free actions of finite groups (pp. 114–115): the orbit map of a free action of a finite group on a Hausdorff space is a principal bundle.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1322a3944b8fe736/">definition_8_12_cellular →</a>
+<p class="doc">Free cellular actions (pp. 114–115): the orbit map of a free cellular action of a discrete group on a CW complex is a principal bundle.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-171"><div class="dhead"><h3>8.12, p. 115 (reading)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>A <code>Γ</code>-space is a space with a free action. For a finite group and a Hausdorff space, the orbit map is then a principal bundle. For an infinite discrete group this needs a condition on the action. It holds for cellular actions on CW complexes, where "cellular" means that each group element maps each skeleton to itself.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-280">
+<h2>8.13, p. 116, with the universal bundle and the remark on K(Γ, 1)</h2>
+<div class="st"><p>The classifying space <span class="m">𝐁Γ</span> is the quotient space <span class="m">𝐄Γ / Γ</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-13b84d39c33dc3f7/">definition_8_13 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-12c99d9addb24578/">section_8_2_2_universal_bundle →</a>
+<p class="doc">The universal bundle (p. 116): the group <code>Γ</code> acts freely on <code>𝐄Γ</code>, and <code>𝐄Γ → 𝐁Γ</code> is a principal <code>Γ</code>-bundle.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-bff25e22a70bb097/">section_8_2_2_eilenberg_maclane →</a>
+<p class="doc">The classifying space is a <code>K(Γ, 1)</code>-space (p. 116).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-172"><div class="dhead"><h3>8.13, p. 116 (restricted)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The page names the space <code>𝐄Γ</code> for each topological group. Here the group is discrete. This restriction is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-281">
+<h2>8.14, pp. 116–117, with Milnor's construction and display (8.1)</h2>
+<div class="st"><p>Milnor's construction and display (8.1) (p. 116). The space <span class="m">𝐄Γ</span> is the colimit of the finite joins <span class="m">Γ ↪ Γ * Γ ↪ Γ * Γ * Γ ↪ ⋯</span>: the join of <span class="m">n + 1</span> copies of <span class="m">Γ</span> is homeomorphic to a closed subspace <span class="m">joinStage Γ n</span> which is invariant under the group, these subspaces are increasing with union <span class="m">𝐄Γ</span>, and a subset of <span class="m">𝐄Γ</span> is closed if its intersections with them are closed.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-cb567d1a3839caf6/">display_8_1 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-be568666e19e2dec/">display_8_1_maps →</a>
+<p class="doc">Display (8.1), maps (p. 116): a map on <code>𝐄Γ</code> is continuous if its restrictions to the finite joins are continuous.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1f8f4d473383cb49/">proposition_8_14 →</a>
+<p class="doc">The space <code>𝐄Γ</code> obtained by the Milnor construction is contractible.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3f5b3f0e54a55d83/">proposition_8_14_connectivity →</a>
+<p class="doc">Proposition 8.14, connectivity of the finite joins (p. 116): the join of <code>n + 1</code> copies of <code>Γ</code> is nonempty and its homotopy groups in the dimensions less than <code>n</code> are …</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-173"><div class="dhead"><h3>8.14, p. 116 (reading)</h3><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span></div><p>The topology of the infinite join is the colimit topology of display (8.1), not the coarse topology which is defined by the coordinate functions. The finite joins have the topology of the geometric realization of the join of the discrete sets <code>Γ</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-282">
+<h2>8.15, p. 117</h2>
+<div class="st"><p>Let <span class="m">E₁</span> and <span class="m">E₂</span> be contractible CW complexes with free cellular actions of <span class="m">Γ</span>. Then there is a <span class="m">Γ</span>-homotopy equivalence between <span class="m">E₁</span> and <span class="m">E₂</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8698b4bf1feada76/">theorem_8_15 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-b4ea8cb07423a0dc/">theorem_8_15_numerable →</a>
+<p class="doc">Theorem 8.15 for principal bundles (p. 117).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d0dc00179bc03bee/">theorem_8_15_orbit_spaces →</a>
+<p class="doc">Theorem 8.15, orbit spaces (p. 117): the orbit spaces of <code>Γ</code>-homotopy equivalent spaces are homotopy equivalent.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5d577ac5d237ae46/">theorem_8_15_condition →</a>
+<p class="doc">Theorem 8.15, the condition on the spaces (p. 117).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-174"><div class="dhead"><h3>8.15, p. 117 (restricted)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The page has two contractible <code>Γ</code>-spaces and gives no proof. Here the spaces are CW complexes with free cellular actions, or more generally spaces whose orbit maps are numerable principal bundles. Some condition of this kind is needed: the additive group of the rational numbers acts freely on the real line by translations, and there is no equivariant map from the line to <code>𝐄Γ</code> (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-5d577ac5d237ae46/"><code>theorem_8_15_condition</code></a>). The statement on <code>E₁/Γ</code> and <code>E₂/Γ</code> holds for every <code>Γ</code>-homotopy equivalence. This restriction is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-283">
+<h2>8.16, pp. 117–118</h2>
+<div class="st"><p>Let <span class="m">X</span> be a CW complex with a free cellular action of <span class="m">Γ</span>. Then there is a <span class="m">Γ</span>-map <span class="m">w : X → 𝐄Γ</span> which maps the <span class="m">n</span>-skeleton of <span class="m">X</span> to the join of the first <span class="m">n + 1</span> factors, for all <span class="m">n</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1c380475f98f76d1/">proposition_8_16 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-16cecdcfa993d519/">proposition_8_16_dimension →</a>
+<p class="doc">Proposition 8.16, finite dimension (p. 117): if <code>d</code> is the dimension of <code>X</code>, then the image of the map is contained in the first <code>d + 1</code> factors.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3d596a9ca19285b7/">proposition_8_16_cells →</a>
+<p class="doc">Proposition 8.16, the cells (p. 118): a free action whose elements map each skeleton to itself permutes the open cells of each dimension, and only the unit element maps …</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-175"><div class="dhead"><h3>8.16, p. 117 (addition)</h3></div><p>One map <code>w</code> maps the <code>n</code>-skeleton to the first <code>n + 1</code> factors for all <code>n</code>; this includes complexes of infinite dimension. The proof on p. 118 uses that the group permutes the cells freely, and this is <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-3d596a9ca19285b7/"><code>proposition_8_16_cells</code></a>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-284">
+<h2>8.17, pp. 118–119</h2>
+<div class="st"><p>For every space <span class="m">X</span> with an action of <span class="m">Γ</span>, any two <span class="m">Γ</span>-maps <span class="m">f, g : X → 𝐄Γ</span> are <span class="m">Γ</span>-homotopic.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7d0714412a4d96c1/">theorem_8_17 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c2473dac21568f76/">theorem_8_17_orbit_spaces →</a>
+<p class="doc">Theorem 8.17, orbit spaces (p. 118): the induced maps <code>f/Γ, g/Γ : X/Γ → 𝐁Γ</code> are homotopic.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-176"><div class="dhead"><h3>8.17, p. 118 (more general)</h3></div><p>The action on <a class="lean" href="../../../modules/TopComb.Basic.Defs/#d-aefcaeffcc40131a"><code>X</code></a> is arbitrary. (The existence of a <code>Γ</code>-map to <code>𝐄Γ</code> implies that it is free.)</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-285">
+<h2>8.18, p. 119</h2>
+<div class="st"><p>For a CW complex <span class="m">X</span> and a discrete group <span class="m">Γ</span>, the function <span class="m">P</span> from the set <span class="m">[X, 𝐁Γ]</span> of homotopy classes to the set of isomorphism classes of principal <span class="m">Γ</span>-bundles over <span class="m">X</span>, which maps the class of <span class="m">f</span> to the class of the pullback of the universal bundle along <span class="m">f</span>, is a bijection.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-39f2bb97027c8ff5/">theorem_8_18 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e469644f50cdec65/">theorem_8_18_classes →</a>
+<p class="doc">Theorem 8.18, the classes of principal bundles (p. 119).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-342f8ce4f5822e14/">theorem_8_18_maps →</a>
+<p class="doc">Theorem 8.18 in terms of maps (p. 119).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e62a28012879a91f/">theorem_8_18_naturality →</a>
+<p class="doc">Theorem 8.18, naturality (p. 119): the bijection is compatible with the maps given by a continuous map <code>φ : Y → X</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-177"><div class="dhead"><h3>8.18, p. 119 (encoding)</h3></div><p>The classes are classes of numerable principal bundles. Over a paracompact Hausdorff space, for instance a CW complex, each principal bundle in the sense of Definition 8.10 is numerable (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-e469644f50cdec65/"><code>theorem_8_18_classes</code></a>). The spaces and the group are in the lowest universe, so that the classes form a set; <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-342f8ce4f5822e14/"><code>theorem_8_18_maps</code></a> has no such condition on the spaces. Naturality in <a class="lean" href="../../../modules/TopComb.Basic.Defs/#d-aefcaeffcc40131a"><code>X</code></a> is an addition.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-286">
+<h2>8.19, p. 119, with the map w/Γ and the independence of w</h2>
+<div class="st"><p>The map <span class="m">w/Γ : X/Γ → 𝐁Γ</span> which is induced by a <span class="m">Γ</span>-map <span class="m">w : X → 𝐄Γ</span> (p. 118).</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-687ef9395f1f2b92/">quotientMap →</a></p>
+<details><summary>7 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-15630b1ee7894f5e/">quotientMap_mk →</a>
+<p class="doc">The values of the map <code>w/Γ</code> (p. 118).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d05a9c1e91d5d621/">section_8_2_3_independence →</a>
+<p class="doc">The induced map in cohomology does not depend on the choice of <code>w</code> (p. 119).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-9f79eea3c300fddd/">definition_8_19 →</a>
+<p class="doc">The characteristic class <code>w(z, X) ∈ Hⁿ(X/Γ)</code> of a <code>Γ</code>-space <code>X</code> which is associated to <code>z ∈ Hⁿ(𝐁Γ)</code>; it is a linear function of <code>z</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-0fcd436b088cb729/">definition_8_19_eq →</a>
+<p class="doc">Definition 8.19, the value (p. 119): <code>w(z, X) = (w/Γ)^*(z)</code> for every <code>Γ</code>-map <code>w : X → 𝐄Γ</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-0e9156283f95e65a/">definition_8_19_exists →</a>
+<p class="doc">The condition on the action in Definition 8.19 means that there is a <code>Γ</code>-map <code>w : X → 𝐄Γ</code> (p. 119).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-93f7e068917567bd/">definition_8_19_cellular →</a>
+<p class="doc">The condition on the action in Definition 8.19 holds for free cellular actions on CW complexes (p. 119).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6e5679db7c1a9b80/">definition_8_19_bundle →</a>
+<p class="doc">Characteristic classes of principal bundles (p. 119).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-178"><div class="dhead"><h3>8.19, p. 119 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The space <a class="lean" href="../../../modules/TopComb.Basic.Defs/#d-aefcaeffcc40131a"><code>X</code></a> is a space whose orbit map is a numerable principal bundle. This holds for free cellular actions on CW complexes, and it is equivalent to the existence of a map <code>w</code>. The coefficients are those of singular cohomology with values in an abelian category which is linear over a ring, in particular all modules over a ring.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-287">
+<h2>8.19 for the group ℤ₂, pp. 120–121</h2>
+<div class="st"><p>The class of the universal double cover (p. 121): the group <span class="m">H¹(𝐁ℤ₂; ℤ₂)</span> has exactly one nonzero element, and this is the class <span class="m">w₁</span> of the double cover <span class="m">𝐄ℤ₂ → 𝐁ℤ₂</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-eded188dafdec27b/">section_8_2_4_generator →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-38981dc9b42dd0bb/">section_8_2_4_w₁ →</a>
+<p class="doc">The characteristic class of the group <code>ℤ₂</code> (p. 121).</p></details><p class="caption"><a href="#difference-178">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-288">
+<h2>8.20 with display (8.2), pp. 119–120</h2>
+<div class="st"><p>Let <span class="m">φ : X → Y</span> be a <span class="m">Γ</span>-map between <span class="m">Γ</span>-spaces. Then <span class="m">w(z, X) = (φ/Γ)^*(w(z, Y))</span> for each <span class="m">z ∈ Hⁿ(𝐁Γ)</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3ec33d5ef0156028/">proposition_8_20 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-179"><div class="dhead"><h3>8.20, pp. 119–120 (more general)</h3></div><p>The page has regular CW complexes <a class="lean" href="../../../modules/TopComb.Basic.Defs/#d-aefcaeffcc40131a"><code>X</code></a> and <code>Y</code>; here the condition is the same as in 8.19.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-289">
+<h2>8.21 Definition, the Stiefel–Whitney class, p. 121</h2>
+<div class="st"><p>Let <span class="m">z</span> be the nonzero class in <span class="m">H¹(𝐁ℤ₂; ℤ₂)</span>. The Stiefel–Whitney class <span class="m">ϖ₁(X)</span> of a <span class="m">ℤ₂</span>-space <span class="m">X</span> is the image of <span class="m">z</span> under the map <span class="m">(w/ℤ₂)^* : H¹(𝐁ℤ₂; ℤ₂) → H¹(X/ℤ₂; ℤ₂)</span> for every <span class="m">ℤ₂</span>-map <span class="m">w : X → 𝐄ℤ₂</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8e36cee07c657a7f/">definition_8_21 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-180"><div class="dhead"><h3>8.21, p. 121 (encoding)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>ℤ₂ is the group of units of ℤ. A ℤ₂-space is a Hausdorff space in the lowest universe with a free continuous action, without a CW structure. In the formula with the map w the action is numerable, as in 8.19; this holds for CW complexes with a free cellular action. For ϖ₁(Sⁿ_a) = β the quotient is the real projective space, and β is characterized as the only nonzero element of the first cohomology group. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-290">
+<h2>Section 8.2.4, functoriality of the Stiefel–Whitney class, p. 121</h2>
+<div class="st"><p>Functoriality of the Stiefel–Whitney class (p. 121): for a <span class="m">ℤ₂</span>-map <span class="m">φ : X → Y</span> the class <span class="m">ϖ₁(X)</span> is the image of <span class="m">ϖ₁(Y)</span> under the map <span class="m">(φ/ℤ₂)^*</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-61f4ee603375ca14/">section_8_2_4_functoriality →</a></p>
+</section>
+<section class="entry" data-item id="row-291">
+<h2>Section 8.2.4, the classes of the spheres, p. 121</h2>
+<div class="st"><p>The Stiefel–Whitney classes of the spheres (p. 121): the power <span class="m">ϖ₁<sup>k</sup>(Sⁿ<sub>a</sub>)</span> is different from zero if and only if <span class="m">k ≤ n</span>. In particular <span class="m">ϖ₁(S⁰<sub>a</sub>) = 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5b74a2ac85d348af/">section_8_2_4_spheres →</a></p>
+</section>
+<section class="entry" data-item id="row-292">
+<h2>Section 8.2.4, the class of a sphere as a generator, p. 121</h2>
+<div class="st"><p>The double cover <span class="m">Sⁿ<sub>a</sub> → ℝPⁿ</span> with the antipodal action.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-dd9fc17c0fd22d5b/">sphereCover →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-b40952cdb6c03453/">section_8_2_4_generator_sphere →</a>
+<p class="doc">The class <code>ϖ₁(Sⁿ_a)</code> as a generator (p. 121): the space <code>Sⁿ_a/ℤ₂</code> is the real projective space <code>ℝPⁿ</code>, and for <code>n ≥ 1</code> the class <code>ϖ₁</code> of the double cover <code>Sⁿ_a → ℝPⁿ</code> is …</p></details></section>
+<section class="entry" data-item id="row-293">
+<h2>8.22 Theorem, the Borsuk–Ulam theorem, p. 122</h2>
+<div class="st"><p>If there is a <span class="m">ℤ₂</span>-map from <span class="m">Sⁿ<sub>a</sub></span> to <span class="m">Sᵐ<sub>a</sub></span>, then <span class="m">n ≤ m</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-af519c9f52256189/">theorem_8_22 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-181"><div class="dhead"><h3>8.22, p. 122 (encoding)</h3></div><p>The theorem is stated for n, m ≥ 0.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-294">
+<h2>8.23 Definition, index and coindex, p. 122</h2>
+<div class="st"><p>For a nonempty space <span class="m">X</span>, <span class="m">Ind X</span> is the smallest number <span class="m">n</span> for which there is a <span class="m">ℤ₂</span>-map from <span class="m">X</span> to <span class="m">Sⁿ<sub>a</sub></span>: such a map exists if and only if <span class="m">Ind X ≤ n</span>, and <span class="m">Ind X = ∞</span> if and only if there is no such map for any <span class="m">n</span>. The index of the empty space is <span class="m">⊥</span>, which stands for <span class="m">-1</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1e92405aad4c6a03/">definition_8_23_index →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-76c9824c7c9c0405/">definition_8_23_coindex →</a>
+<p class="doc">Definition 8.23 (p. 122), the coindex.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-182"><div class="dhead"><h3>8.23, 8.24, pp. 122–123 (addition)</h3></div><p>Index, coindex and height take values in ℕ ∪ {∞} together with a smallest value ⊥, which stands for −1 and is the value of the empty space.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-295">
+<h2>Section 8.3.1, the inequality for index and coindex, p. 122</h2>
+<div class="st"><p>The inequality <span class="m">Coind X ≤ Ind Y</span> (p. 122) for spaces <span class="m">X</span> and <span class="m">Y</span> with a <span class="m">ℤ₂</span>-map <span class="m">γ : X → Y</span>. In particular <span class="m">Coind X ≤ Ind X</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5e444f7e9ec40ac0/">section_8_3_1_coind_le_ind →</a></p>
+</section>
+<section class="entry" data-item id="row-296">
+<h2>8.24 Definition, the Stiefel–Whitney height, p. 123</h2>
+<div class="st"><p>The Stiefel–Whitney height <span class="m">h(X)</span> of a nonempty <span class="m">ℤ₂</span>-space is the largest number <span class="m">h</span> with <span class="m">ϖ₁<sup>h</sup>(X) ≠ 0</span>: the power <span class="m">ϖ₁<sup>k</sup>(X)</span> is different from zero if and only if <span class="m">k ≤ h(X)</span>, and the height is infinite if and only if no power is zero. The height of the empty space is <span class="m">⊥</span>, which stands for <span class="m">-1</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-25c6d097f4270c86/">definition_8_24 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-183"><div class="dhead"><h3>8.24, p. 123 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The remark on ϖ₁(X) = 0 is stated with path components, which are the connected components for CW complexes: no point x is joined to −x by a path. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-297">
+<h2>Section 8.3.2, the height of a sphere, p. 123</h2>
+<div class="st"><p>The height of the sphere (p. 123): <span class="m">h(Sⁿ<sub>a</sub>) = n</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-db0f2e65adedbe28/">section_8_3_2_sphere →</a></p>
+</section>
+<section class="entry" data-item id="row-298">
+<h2>Section 8.3.2, inequalities for the height, p. 123</h2>
+<div class="st"><p>The inequalities for the height (p. 123): if there is a <span class="m">ℤ₂</span>-map from <span class="m">X</span> to <span class="m">Y</span>, then <span class="m">h(X) ≤ h(Y)</span>; and <span class="m">Coind X ≤ h(X) ≤ Ind X</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-19969951639aa58f/">section_8_3_2_inequalities →</a></p>
+</section>
+<section class="entry" data-item id="row-299">
+<h2>Section 8.3.2, spaces with trivial class, p. 123</h2>
+<div class="st"><p>Spaces with <span class="m">ϖ₁(X) = 0</span> (p. 123): <span class="m">ϖ₁(X)</span> is zero if and only if the involution maps no path component of <span class="m">X</span> onto itself, that is, no point <span class="m">x</span> can be joined to <span class="m">-x</span> by a path.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3e1c1157ac5360fd/">section_8_3_2_components →</a></p>
+</section>
+<section class="entry" data-item id="row-300">
+<h2>8.25 Proposition, extension of equivariant maps, p. 123</h2>
+<div class="st"><p>Let <span class="m">X</span> be a CW complex with a free cellular action of <span class="m">ℤ₂</span> and with cells of dimension at most <span class="m">k</span> only, and let <span class="m">Y</span> be a <span class="m">(k - 1)</span>-connected space with an action of <span class="m">ℤ₂</span>, where <span class="m">k ≥ 0</span>. Let <span class="m">ψ</span> be a <span class="m">ℤ₂</span>-map to <span class="m">Y</span> from the union of the cells of <span class="m">X</span> of dimension less than <span class="m">m</span>; for <span class="m">m = d + 1</span> this is the skeleton <span class="m">X<sup>(d)</sup></span>, and for <span class="m">m = 0</span> it is empty. Then there is a <span class="m">ℤ₂</span>-map <span class="m">φ : X → Y</span> that extends <span class="m">ψ</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c86d5a5580e9f3b4/">proposition_8_25 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-184"><div class="dhead"><h3>8.25, p. 123 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The CW complex X need not be regular, and Y may be any (k − 1)-connected space with a continuous action of ℤ₂, which need not be free. That the action on X is cellular means that the involution maps each skeleton to itself. The map ψ is given on the union of the cells of dimension less than m, where m = d + 1, so that d = −1 is the case m = 0. A space is (−1)-connected if it is nonempty. This version is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-301">
+<h2>8.26 Corollary, connected spaces and the index, p. 124</h2>
+<div class="st"><p>Let <span class="m">X</span> be a <span class="m">ℤ₂</span>-space that is <span class="m">(k - 1)</span>-connected, for some <span class="m">k ≥ 0</span>. Then there is a <span class="m">ℤ₂</span>-map from <span class="m">Sᵏ<sub>a</sub></span> to <span class="m">X</span>, and <span class="m">ϖ₁<sup>k</sup>(X) ≠ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c8b3153a11aacd96/">corollary_8_26 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-185"><div class="dhead"><h3>8.26, p. 124 (encoding)</h3></div><p>Here X is a Hausdorff space with a free continuous action, without a CW structure.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-302">
+<h2>Section 8.3.4, pp. 124–125: the sets A and B, multicoloured simplices, the generators τ_δ</h2>
+<div class="st"><p>An invariant order of the vertices (p. 124). If a simplicial involution has no fixed point on the space of <span class="m">K</span>, then there is a partial order of the vertices which is total on each simplex and is preserved by the involution.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ca38f570c780a53c/">section_8_3_4_order →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-21f165565c26e36c/">section_8_3_4_division →</a>
+<p class="doc">The division of the vertices (p. 124).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-a316a17e1d75b6cb/">section_8_3_4_cover →</a>
+<p class="doc">The orbit space (p. 124): the orbit map <code>X → X / ℤ₂</code> is a double cover.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-00aa1576dc08a158/">section_8_3_4_multicoloured →</a>
+<p class="doc">Multicoloured simplices (p. 125): the simplices <code>v₀ &lt; ⋯ &lt; v_k</code> such that for each <code>i &lt; k</code> exactly one of the vertices <code>vᵢ</code>, <code>vᵢ₊₁</code> is an element of <code>A</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-044ce971c42a4caf/">section_8_3_4_generators →</a>
+<p class="doc">The generators of the cochain complex of the quotient (p. 125): <code>τ_{γ(δ)} = τ_δ</code> for the involution <code>γ</code>.</p></details></section>
+<section class="entry" data-item id="row-303">
+<h2>Section 8.3.4, (8.6), p. 125</h2>
+<div class="st"><p>Display (8.6) (p. 125). In the situation of display (8.7), the class <span class="m">ϖ₁(X)</span> is the class of the cocycle <span class="m">∑ τ<sub>e</sub></span>, where <span class="m">e</span> runs through a set <span class="m">T</span> of representatives of the orbits of the multicoloured edges, one representative for each orbit.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-bc4b6895c35e0187/">display_8_6 →</a></p>
+</section>
+<section class="entry" data-item id="row-304">
+<h2>Section 8.3.4, (8.7), p. 125</h2>
+<div class="st"><p>Display (8.7) (p. 125). Let <span class="m">p : X → B</span> be the orbit map of a free simplicial involution on <span class="m">X = |K|</span>, and let <span class="m">k = n + 1</span>. The space <span class="m">B</span> is the space of the quotient trisp <span class="m">K / ℤ₂</span>, and <span class="m">ϖ₁(X)ᵏ</span> is the class of the cocycle <span class="m">∑ τ<sub>σ</sub></span>, where <span class="m">σ</span> runs through a set <span class="m">T</span> of representatives of the orbits of the multicoloured <span class="m">k</span>-simplices, one representative for each orbit.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c450f0f99d21eaea/">display_8_7 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6e01b460c5f41152/">display_8_7_trisp →</a>
+<p class="doc">Display (8.7) for infinite complexes and for trisps (p. 125).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-812471515341316c/">display_8_7_values →</a>
+<p class="doc">The value of a power on a simplex (p. 125): the only <code>n + 1</code>-simplices of the quotient on which the cochain of display (8.7) has the value <code>1</code> are the orbits of the …</p></details></section>
+<p class="empty" hidden>No matching statement in this chapter.</p>
+<details class="legend"><summary>What the labels mean</summary><dl><dt><span class="kind kind-correction">Correction</span></dt><dd>The printed statement does not hold as stated; the formalization proves a corrected one.</dd><dt><span class="kind kind-typo">Misprint</span></dt><dd>The printed text has a misprint; the formalization states what is intended.</dd><dt><span class="kind kind-convention">Convention</span></dt><dd>A convention the book leaves implicit, or chooses differently, is fixed in Lean.</dd><dt><span class="kind kind-reading">Reading</span></dt><dd>The formal statement settles how an informal or ambiguous statement is read.</dd><dt><span class="kind kind-version">Version</span></dt><dd>A stronger, weaker or restricted form of the printed statement.</dd><dt><span class="kind kind-encoding">Encoding</span></dt><dd>The objects of the book are represented by Lean definitions in a specific way.</dd><dt><span class="kind kind-proof">Different proof</span></dt><dd>The proof follows a different argument than the book.</dd></dl></details>
+<div class="actions"><a href="../../../books/combinatorial-algebraic-topology/chapter-7/">← Chapter 7, Cofibrations</a><a href="../../../books/combinatorial-algebraic-topology/">Overview of the book</a>
+<a href="../../../books/combinatorial-algebraic-topology/chapter-9/">Chapter 9, Combinatorial complexes →</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+combinatorial-algebraic-topology%2C+Chapter+8&amp;body=Revision+72f71ade0e4fbbeb7e426c1002bf19adf1af895f%0AReference%3A+combinatorial-algebraic-topology%2C+Chapter+8%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

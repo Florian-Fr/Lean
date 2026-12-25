@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell complexes · Combinatorial algebraic topology, Chapter 2 · TopComb</title>
+<meta name="description" content="Chapter 2 of “Combinatorial Algebraic Topology” (Dmitry Kozlov): the statements formalized in Lean and their differences from the book.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/books/combinatorial-algebraic-topology/chapter-2/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cell complexes · Combinatorial algebraic topology, Chapter 2">
+<meta property="og:description" content="Chapter 2 of “Combinatorial Algebraic Topology” (Dmitry Kozlov): the statements formalized in Lean and their differences from the book.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/books/combinatorial-algebraic-topology/chapter-2/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Cell complexes · Combinatorial algebraic topology, Chapter 2">
+<meta name="twitter:description" content="Chapter 2 of “Combinatorial Algebraic Topology” (Dmitry Kozlov): the statements formalized in Lean and their differences from the book.">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/" aria-current="page">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../books/">Books</a><span aria-hidden="true">/</span><a href="../../../books/combinatorial-algebraic-topology/">Combinatorial algebraic topology</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chapter 2</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Combinatorial algebraic topology &nbsp; · &nbsp; Chapter 2</span>
+<h1>Cell complexes</h1>
+<p class="authors">Dmitry Kozlov, <i>Combinatorial Algebraic Topology</i></p>
+<div class="status-line"><b>✓ All 56 numbered items are formalized</b></div>
+<details class="fold differences" id="notes"><summary>Notes on several statements (5)</summary>
+<p class="caption">Conventions and readings that concern more than one statement of the chapter.</p>
+<ol class="difference-list"><li id="difference-1"><div class="dhead"><h3>Chapters 2, 6 and 13, abstract simplicial complexes (encoding)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>An abstract simplicial complex is given by its nonempty faces (Mathlib's <code>PreAbstractSimplicialComplex</code>). The empty complex is <code>⊥</code>; the void complex does not occur. This reading is confirmed by the maintainer.</p></li><li id="difference-2"><div class="dhead"><h3>2.1–2.24, pp. 7–15 (encoding)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>An abstract simplicial complex is a <code>PreAbstractSimplicialComplex α</code>: a set of nonempty finite subsets of the type <code>α</code>, closed under nonempty subsets. The empty simplex is not listed; the empty complex, whose only simplex is the empty one, is <code>⊥</code>. The void complex, which has no simplices at all, has no counterpart. Hence the deletion of the empty simplex (2.12) and the part of 2.17 on the void complex are not stated, and 2.3 states the void complex only for collections of sets. <code>AbstractSimplicialComplex</code> is used where every element of <code>α</code> is a vertex.</p></li><li id="difference-27"><div class="dhead"><h3>2.34–2.43, pp. 23–28 (encoding)</h3><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span></div><p>The empty simplex and the empty polytope are not listed as cells. Subdivisions, polyhedral, cubical and prodsimplicial complexes are stated as intrinsic structures on the space, not by the inductive gluing procedure; each cell has a polytope in some ℝᵐ, and the homeomorphisms preserve faces and dimensions. Cubes are injective affine images of [0,1]ⁿ, and products of simplices are affine images of products.</p></li><li id="difference-41"><div class="dhead"><h3>Section 2.3, p. 31 (encoding)</h3></div><p>The simplices of the link are defined by numberings of vertices. <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-19644f42e1069198/"><code>section_2_3_link</code></a> gives the bijection with the pairs <code>(f, τ)</code> of the page and the formula for the faces. The star is the cone over the link; as the vertices of a simplex are ordered, the place of the apex has to be chosen, and it is directly before the vertices that come after all vertices of <code>σ</code>. For a vertex <code>x</code> of <code>Δ(C)</code> this is the place in (10.3).</p></li><li id="difference-43"><div class="dhead"><h3>2.50–2.56, pp. 33–35 (encoding)</h3></div><p>The balls are the balls of the maximum norm. The set <code>skeletonLT n</code> is the skeleton of dimension n − 1.</p></li></ol></details><label class="filter">Find a statement<input type="search" data-filter placeholder="Number or Lean name"></label>
+<section class="entry" data-item id="row-1">
+<h2>2.1 Definition, finite abstract simplicial complexes, p. 7</h2>
+<div class="st"><p>For a finite set <span class="m">α</span> the complexes of Definition 2.9 are the finite abstract simplicial complexes on <span class="m">α</span>: every one of them has finitely many simplices, and the largest one, the simplex <span class="m">⊤</span> on <span class="m">α</span>, consists of all subsets of <span class="m">α</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-b24bbc20d7d25841/">definition_2_1 →</a></p>
+</section>
+<section class="entry" data-item id="row-2">
+<h2>2.2 Example, a complex with three vertices, p. 8</h2>
+<div class="st"><p>The complex with the nonempty simplices <span class="m">{0}</span>, <span class="m">{1}</span>, <span class="m">{2}</span>, <span class="m">{0, 1}</span>, <span class="m">{0, 2}</span> and <span class="m">{1, 2}</span>. Together with the set <span class="m">{0, 1, 2}</span> these are the nonempty simplices of the simplex on the three vertices.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-aecb76630524c130/">example_2_2 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-3"><div class="dhead"><h3>2.2, 2.7, pp. 7–9 (labels)</h3></div><p>The vertices of the examples have the labels 0, 1, 2 instead of 1, 2, 3.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-3">
+<h2>2.3 Remark, void and empty families of sets, p. 8</h2>
+<div class="st"><p>A collection of finite sets that is closed under subsets is void or contains the empty set. The empty complex <span class="m">{∅}</span> is <span class="m">⊥</span>: it has no nonempty simplex, and in particular no vertices, and it is the only such complex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8d62e745def55917/">remark_2_3 →</a></p>
+</section>
+<section class="entry" data-item id="row-4">
+<h2>2.4 Remark, dimension, p. 8</h2>
+<div class="st"><p>The dimension. The dimension of a simplex <span class="m">σ</span> is <span class="m">σ.card - 1</span>. The dimension of a finite complex with at least one vertex is the maximum of the dimensions of its simplices, and a subcomplex has at most the dimension of the complex. The dimension of the empty complex is the least element <span class="m">⊥</span> of <span class="m">WithBot ℕ∞</span>, which stands for <span class="m">-1</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-61050259531156ed/">remark_2_4 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-4"><div class="dhead"><h3>2.4, p. 8 (convention)</h3></div><p>The dimension takes values in <code>WithBot ℕ∞</code>; the value <code>⊥</code> stands for the dimension −1 of the empty complex. The value −∞ of the void complex does not occur.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-5">
+<h2>Section 2.1, the skeleton of a complex, p. 8</h2>
+<div class="st"><p>The skeleton (p. 8): the <span class="m">d</span>-skeleton of <span class="m">K</span> consists of the simplices of dimension at most <span class="m">d</span>. It is a subcomplex of <span class="m">K</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-76ab453ee3a72fff/">section_2_1_skeleton →</a></p>
+</section>
+<section class="entry" data-item id="row-6">
+<h2>2.5 Remark, the complex of a simplex, p. 8</h2>
+<div class="st"><p>To a simplex <span class="m">δ</span> of <span class="m">K</span> belongs the complex <span class="m">Δ<sup>δ</sup></span> of all its subsets, which is a subcomplex of <span class="m">K</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7b953b1ed31cdeed/">remark_2_5 →</a></p>
+</section>
+<section class="entry" data-item id="row-7">
+<h2>2.6 Definition, simplicial maps, p. 9</h2>
+<div class="st"><p>A simplicial map from <span class="m">K</span> to <span class="m">L</span> is a map <span class="m">f</span> of the vertices such that <span class="m">f(σ)</span> is a simplex of <span class="m">L</span> for every simplex <span class="m">σ</span> of <span class="m">K</span>. Here <span class="m">f</span> is defined on the whole type of vertices.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8abe70c9b2f199ab/">definition_2_6 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-9a739a49502076a7/">definition_2_6_vertices →</a>
+<p class="doc">Definition 2.6 (p. 9) for a map <code>f</code> that is defined only on the vertices of <code>K</code> and has vertices of <code>L</code> as values: it is the restriction of a <code>SimplicialMap</code> if and only …</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-5"><div class="dhead"><h3>2.6, 2.8, p. 9 (encoding)</h3><span class="kind kind-encoding" title="The objects of the book are represented by Lean definitions in a specific way.">Encoding</span></div><p>A simplicial map is given by a map on the whole vertex type. <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-9a739a49502076a7/"><code>definition_2_6_vertices</code></a> and <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-76f94061b68f80e1/"><code>definition_2_8</code></a> compare it with maps on the vertices of the complex; they assume that the target type is not empty.</p></li><li id="difference-6"><div class="dhead"><h3>2.6, p. 9 (not stated)</h3></div><p>The remarks on the unique maps from the void and from the empty complex are not stated.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-8">
+<h2>2.7 Example, simplicial maps of the complex of 2.2, p. 9</h2>
+<div class="st"><p>Every map of the three vertices is a simplicial map of the complex of Example 2.2 to itself. This does not hold for the complex with the maximal simplices <span class="m">{0, 1}</span> and <span class="m">{0, 2}</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3c64946b621a8003/">example_2_7 →</a></p>
+<p class="caption"><a href="#difference-3">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-9">
+<h2>Section 2.1, identities, compositions, maps to simplices and inclusions, p. 9</h2>
+<div class="st"><p>The observations on p. 9: the identity and the composition of simplicial maps are simplicial maps, every map of the vertices is a simplicial map to a simplex, and the inclusion of a subcomplex is a simplicial map.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-dec35ec92fb13859/">section_2_1_maps →</a></p>
+</section>
+<section class="entry" data-item id="row-10">
+<h2>2.8 Definition, isomorphisms, with the example after it, pp. 9–10</h2>
+<div class="st"><p>An isomorphism of <span class="m">K</span> and <span class="m">L</span> is a bijection of the vertices that is simplicial in both directions. There is one if and only if a map <span class="m">f</span> that is injective on the vertices of <span class="m">K</span> carries <span class="m">K</span> to <span class="m">L</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-76f94061b68f80e1/">definition_2_8 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-958702fa829bcfa9/">definition_2_8_example →</a>
+<p class="doc">The example after Definition 2.8 (p. 10): all permutations of the three vertices are automorphisms of the complex of Example 2.2.</p></details><p class="caption"><a href="#difference-5">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-11">
+<h2>2.9 Definition, abstract simplicial complexes, p. 10</h2>
+<div class="st"><p>An abstract simplicial complex on a set <span class="m">α</span> is a collection of finite subsets of <span class="m">α</span> that is closed under subsets. The collections that contain the empty set are the <span class="m">K : PreAbstractSimplicialComplex α</span>, where <span class="m">K</span> has the nonempty members of the collection as its faces.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3fc283f629aa427e/">definition_2_9 →</a></p>
+</section>
+<section class="entry" data-item id="row-12">
+<h2>2.10 Example, the complex of divisibility, p. 10</h2>
+<div class="st"><p>The finite nonempty sets of natural numbers in which, of any two elements, one divides the other, are the simplices of an abstract simplicial complex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-94b6e9e1561b405a/">example_2_10 →</a></p>
+</section>
+<section class="entry" data-item id="row-13">
+<h2>2.11 Remark, the laws of a category, p. 10</h2>
+<div class="st"><p>The simplicial maps satisfy the laws of a category: the composition is associative and has the identity maps as units. For the category of abstract simplicial complexes see <code>example_4_12</code>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-0607492b27ee61b5/">remark_2_11 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-7"><div class="dhead"><h3>2.11, p. 10 (reference)</h3></div><p>The laws of a category are stated; the category of abstract simplicial complexes is in <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-a6c128688d91711f/"><code>example_4_12</code></a>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-14">
+<h2>2.12 Definition, deletions, with the case of a vertex, p. 10</h2>
+<div class="st"><p>The deletion of <span class="m">τ</span> consists of the simplices of <span class="m">K</span> that do not contain <span class="m">τ</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-a5a0070578548163/">definition_2_12 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2e62f81c1e9eef30/">definition_2_12_vertex →</a>
+<p class="doc">The first degenerate case after Definition 2.12 (p. 10): the deletion of the vertex <code>v</code> from the complex <code>{∅, {v}}</code> is the empty complex.</p></details></section>
+<section class="entry" data-item id="row-15">
+<h2>(2.1), deletion of a set of simplices, p. 10</h2>
+<div class="st"><p>Display (2.1) (p. 10): the deletion of a set <span class="m">S</span> of simplices is the intersection of the deletions of its members. It consists of the simplices of <span class="m">K</span> that contain no member of <span class="m">S</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ee4fa2aa53c65309/">display_2_1 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-8"><div class="dhead"><h3>(2.1), (2.2), pp. 10–11 (reading)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The unions and intersections of stars and links are intersected with the complex. This matters only for the empty index set.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-16">
+<h2>2.13 Definition, links, with the example after it, p. 11</h2>
+<div class="st"><p>The link of <span class="m">τ</span> consists of the simplices <span class="m">σ</span> of <span class="m">K</span> that are disjoint from <span class="m">τ</span> and for which <span class="m">σ ∪ τ</span> is a simplex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2b4ac8126970e6f9/">definition_2_13 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d74c93a371c0c57c/">definition_2_13_example →</a>
+<p class="doc">The example after Definition 2.13 (p. 11): in the hollow tetrahedron, the link of an edge consists of the two vertices that do not belong to the edge.</p></details></section>
+<section class="entry" data-item id="row-17">
+<h2>(2.2), link of a set of simplices, p. 11</h2>
+<div class="st"><p>Display (2.2) (p. 11): the link of a set <span class="m">S</span> of simplices is the intersection of the links of its members.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1544c44051ac73e8/">display_2_2 →</a></p>
+<p class="caption"><a href="#difference-8">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-18">
+<h2>2.14 Definition, closed and open stars, p. 11</h2>
+<div class="st"><p>The closed star of <span class="m">τ</span> consists of the simplices <span class="m">σ</span> for which <span class="m">σ ∪ τ</span> is a simplex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-228cd778b3039175/">definition_2_14 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-00d8c3d56f899b00/">definition_2_14_openStar →</a>
+<p class="doc">Definition 2.14 (p. 11), part (2), and the formulas after it.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-9"><div class="dhead"><h3>2.14, p. 11 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The star is stated for every finite set τ, not only for simplices.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-19">
+<h2>(2.3), closed star and deletion of a vertex, p. 11</h2>
+<div class="st"><p>Display (2.3) (p. 11): <span class="m">K</span> is the union of the closed star and the deletion of a vertex <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3370547afcb2ca76/">display_2_3 →</a></p>
+</section>
+<section class="entry" data-item id="row-20">
+<h2>2.15 Definition, the wedge of two complexes</h2>
+<div class="st"><p>The wedge of <span class="m">K</span> and <span class="m">L</span> with respect to the vertices <span class="m">v</span> and <span class="m">w</span> is a complex on <span class="m">α ⊕ β</span>, with <code>Sum.inl v</code> as the common vertex. A set <span class="m">s</span> is a simplex if and only if it is a simplex of <span class="m">K</span>, or it becomes a simplex of <span class="m">L</span> once the common vertex is replaced with <span class="m">w</span>: the map <span class="m">wedgeInr v w</span> sends <span class="m">w</span> to the common vertex and every other <span class="m">b</span> to <code>Sum.inr b</code>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3d660998ea378c52/">definition_2_15 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e34325a8e51ec725/">definition_2_15_vertices →</a>
+<p class="doc">Definition 2.15 (p. 12), the vertices: those of <code>K</code> other than <code>v</code>, those of <code>L</code> other than <code>w</code>, and the common vertex <code>Sum.inl v</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d66d7d7c0842abe7/">definition_2_15_comm →</a>
+<p class="doc">Addition to Definition 2.15: the order of the two complexes does not matter.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-857171f919fffdfe/">definition_2_15_realization →</a>
+<p class="doc">Addition to Definition 2.15, compare display (2.8): the polyhedron of the wedge is the union of closed copies of the polyhedra of <code>K</code> and <code>L</code> which have only the point …</p></details><details class="differences"><summary>Differs from the book (3 notes)</summary>
+<ol class="difference-list"><li id="difference-10"><div class="dhead"><h3>2.15, pp. 11-12 (encoding)</h3></div><p>The wedge is a complex on the disjoint union <code>α ⊕ β</code> of the vertex types, and the common vertex <code>v</code> is <code>Sum.inl v₁</code>.</p></li><li id="difference-11"><div class="dhead"><h3>2.15, p. 12 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>In the condition for simplices of <code>Δ₁</code> the common vertex is replaced with <code>v₁</code>, in that for simplices of <code>Δ₂</code> with <code>v₂</code>. This reading is confirmed by the maintainer.</p></li><li id="difference-12"><div class="dhead"><h3>2.15, p. 12 (addition)</h3></div><p>The wedge does not depend on the order of the two complexes, up to isomorphism, and its polyhedron is the union of closed copies of the two polyhedra that have one point in common. The latter is the content of display (2.8), stated with closed embeddings and not as a homeomorphism with a quotient space.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-21">
+<h2>2.16 Definition, joins, and the text after it: stars, cones and n-cones, p. 12</h2>
+<div class="st"><p>The vertex sets are made disjoint by the disjoint union <span class="m">α ⊕ β</span>. A nonempty set is a simplex of the join <span class="m">K * L</span> if and only if its part in <span class="m">α</span> is a simplex of <span class="m">K</span> and its part in <span class="m">β</span> is a simplex of <span class="m">L</span>; here the empty set is a simplex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-476178355d39b89a/">definition_2_16 →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2ff67b1779d63f9f/">definition_2_16_comm_assoc →</a>
+<p class="doc">The text after Definition 2.16 (p. 12): the join is commutative and associative, up to the natural bijections of the vertices.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-66cb2db9b9c49d61/">definition_2_16_star →</a>
+<p class="doc">The text after Definition 2.16 (p. 12): for a simplex <code>τ</code> of <code>K</code> the closed star of <code>τ</code> is isomorphic to the join of <code>τ</code> with its link.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8ea523fcb302bebc/">definition_2_16_cone →</a>
+<p class="doc">The text after Definition 2.16 (p. 12): coning.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5a1f61c788363cc9/">definition_2_16_nCone →</a>
+<p class="doc">The text after Definition 2.16 (p. 12): <code>n</code>-coning.</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-13"><div class="dhead"><h3>2.16, pp. 12–13 (encoding)</h3></div><p>The join is a complex on the disjoint union <code>α ⊕ β</code> of the vertex types.</p></li><li id="difference-14"><div class="dhead"><h3>2.16, p. 13 (reading)</h3></div><p>In the n-coning the n cones are all cones over the original complex, attached one after another, for n ≥ 1.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-22">
+<h2>2.17 Example, joins of simplices and joins with the empty complex, p. 12</h2>
+<div class="st"><p>The join of the simplices on <span class="m">A</span> and <span class="m">B</span> is the simplex on the disjoint union of <span class="m">A</span> and <span class="m">B</span>, and the join with the empty complex does not change a complex. Part (3) concerns the void complex, which has no counterpart here.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5e2bd1c04b96fe78/">example_2_17 →</a></p>
+</section>
+<section class="entry" data-item id="row-23">
+<h2>2.18 Definition, partially ordered sets, pp. 12–13</h2>
+<div class="st"><p>A poset is a set with a relation <span class="m">≥</span> that is reflexive (the page calls this idempotency), antisymmetric and transitive. In a poset, <span class="m">x</span> covers <span class="m">y</span> if <span class="m">x &gt; y</span> and there is no <span class="m">z</span> with <span class="m">x &gt; z &gt; y</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-d39247065c1b94fb/">definition_2_18 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-15"><div class="dhead"><h3>2.18, pp. 12–13 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The property (1), called idempotency, is the reflexivity of the relation, x ≥ x. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-24">
+<h2>2.19 Definition, face posets, p. 13</h2>
+<div class="st"><p>The elements of the face poset <span class="m">F(K)</span>, written <span class="m">Face K</span>, are the nonempty simplices of <span class="m">K</span>, and the order is the inclusion.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8b3b8cf6b832fba2/">definition_2_19 →</a></p>
+</section>
+<section class="entry" data-item id="row-25">
+<h2>2.20 Definition, linear extensions, with the example after it, p. 13</h2>
+<div class="st"><p>A linear extension of a poset <span class="m">P</span> is a linear order <span class="m">L</span> on <span class="m">P</span> with <span class="m">x &gt;_L y</span> whenever <span class="m">x &gt; y</span>; equivalently, <span class="m">x ≤ y</span> implies <span class="m">x ≤_L y</span>. Every poset has one.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2f43946e0b4b4419/">definition_2_20 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-b6e9fc65e662a2e2/">definition_2_20_example →</a>
+<p class="doc">The example after Definition 2.20 (p. 13): the standard linear extension of the face poset.</p></details></section>
+<section class="entry" data-item id="row-26">
+<h2>2.21 Definition, barycentric subdivision, p. 13</h2>
+<div class="st"><p>The nonempty simplices of the barycentric subdivision <span class="m">Bd K</span> are the sets <span class="m">{σ₁, …, σₜ}</span> of faces of <span class="m">K</span> with <span class="m">σ₁ ⊃ σ₂ ⊃ ⋯ ⊃ σₜ</span> and <span class="m">t ≥ 1</span>. The vertices of <span class="m">Bd K</span> are the faces of <span class="m">K</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e2b1fca050799c7d/">definition_2_21 →</a></p>
+</section>
+<section class="entry" data-item id="row-27">
+<h2>2.22 Definition, stellar subdivision, pp. 13–14</h2>
+<div class="st"><p>The stellar subdivision of <span class="m">K</span> at the simplex <span class="m">σ</span>, with the new vertex <span class="m">v</span>: its simplices are the simplices of <span class="m">K</span> that do not contain <span class="m">σ</span>, and the sets <span class="m">τ ∪ {v}</span> for the simplices <span class="m">τ</span> of <span class="m">K</span> with <span class="m">τ ∪ σ ∈ K</span> that do not contain <span class="m">σ</span>; here <span class="m">τ</span> may be empty. If <span class="m">σ</span> has at least two elements, the vertices are those of <span class="m">K</span> and <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6f1152bb0f7248c9/">definition_2_22 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-cf22217e05e112d7/">definition_2_22_vertex →</a>
+<p class="doc">Definition 2.22 (p. 14), the convention for a vertex: at a vertex <code>x</code> no new vertex is introduced, that is <code>x̂ = x</code>, and the stellar subdivision is <code>K</code> itself.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-16"><div class="dhead"><h3>2.22, pp. 13–14 (encoding)</h3></div><p>The new vertex <code>v</code> of a stellar subdivision is given together with the assumption that it is not a vertex of the complex. For a vertex <code>x</code> the convention <code>stellarSubdivision K {x} x = K</code> is stated in addition.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-28">
+<h2>2.23 Proposition, the barycentric subdivision as an iterated stellar subdivision</h2>
+<div class="st"><p>Let <span class="m">L</span> be a linear order on the faces of <span class="m">K</span> that extends the order of the face poset, and let <span class="m">l</span> be the list of all faces in decreasing order. The stellar subdivisions of <span class="m">K</span> at the faces in <span class="m">l</span>, one after another, give the barycentric subdivision of <span class="m">K</span>: its vertices, the faces of <span class="m">K</span>, are renamed by the injective map <span class="m">stellarVertex</span>. As in the book, the subdivision at a vertex <span class="m">x</span> introduces no new vertex (<code>stellarVertex {x} = Sum.inl x</code>), and that at any other face <span class="m">σ</span> introduces the vertex <code>Sum.inr σ</code>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-94b296e48869d510/">proposition_2_23 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-46061af2a4861e55/">proposition_2_23_newVertices →</a>
+<p class="doc">Proposition 2.23 (p. 14) with a new vertex <code>Sum.inr σ</code> for every face <code>σ</code>, also for the vertices of <code>K</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-a1d9bb67551fbeb2/">proposition_2_23_exists_list →</a>
+<p class="doc">The list in Proposition 2.23: for a finite complex and any linear order on its faces, the faces can be listed in decreasing order.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ee23d340ca91df17/">proposition_2_23_claim →</a>
+<p class="doc">The claim in the proof of Proposition 2.23 (p. 14).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-17"><div class="dhead"><h3>2.23, p. 14 (encoding)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The linear extension is a linear order on the faces with <code>σ ⊆ τ → σ ≤ τ</code>, and the sequence is a list of all faces in decreasing order; <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-a1d9bb67551fbeb2/"><code>proposition_2_23_exists_list</code></a> gives this list for a finite complex. The isomorphism with <code>Bd Δ</code> is the renaming of the vertices by an injective map. <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-94b296e48869d510/"><code>proposition_2_23</code></a> follows the convention of the book that a subdivision at a vertex introduces no new vertex; <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-46061af2a4861e55/"><code>proposition_2_23_newVertices</code></a> has a new vertex for every face.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-29">
+<h2>2.24 Definition, pushforward of a complex, p. 15</h2>
+<div class="st"><p>The simplices of the pushforward <span class="m">f(K)</span>, written <code>K.map f</code>, are the sets <span class="m">f(σ)</span> for the simplices <span class="m">σ</span> of <span class="m">K</span>. The universal property: <span class="m">f</span> is a simplicial map from <span class="m">K</span> to <span class="m">Ω</span> if and only if <span class="m">f(K)</span> is a subcomplex of <span class="m">Ω</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-b8386f67972b978c/">definition_2_24 →</a></p>
+</section>
+<section class="entry" data-item id="row-30">
+<h2>2.25 Definition, the pullback, and the properties after it</h2>
+<div class="st"><p>A finite set <span class="m">σ</span> is a simplex of the pullback <span class="m">f⁻¹(Ω)</span>, written <span class="m">Ω.comap f</span>, if and only if <span class="m">f(σ)</span> is a simplex of <span class="m">Ω</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-f9306d8dc51e2c13/">definition_2_25 →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-950eaf3ae8cc5f0a/">definition_2_25_universal →</a>
+<p class="doc">The universal property after Definition 2.25 (p. 16): <code>f</code> is a simplicial map from <code>Δ</code> to <code>Ω</code> if and only if <code>Δ</code> is a subcomplex of the pullback <code>f⁻¹(Ω)</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-feb043a5f5c71bf8/">definition_2_25_galoisConnection →</a>
+<p class="doc">Pushforward and pullback (p. 16): <code>f(Δ) ⊆ Ω</code> if and only if <code>Δ ⊆ f⁻¹(Ω)</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-f879be47fec64130/">definition_2_25_bijective →</a>
+<p class="doc">The note after Definition 2.25 (p. 16): for a bijective <code>f</code> the pullback is the pushforward along the inverse map, so that the notation <code>f⁻¹(Ω)</code> has one meaning, and the …</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7f8e297028f2b05a/">definition_2_25_identities →</a>
+<p class="doc">The identities at the end of Section 2.1 (p. 16): <code>id(Δ) = Δ</code>, <code>g(f(Δ)) = (g ∘ f)(Δ)</code> and <code>f⁻¹(g⁻¹(Ω)) = (g ∘ f)⁻¹(Ω)</code>; moreover <code>id⁻¹(Δ) = Δ</code>.</p></details></section>
+<section class="entry" data-item id="row-31">
+<h2>2.26 Definition, geometric and standard simplices, p. 16</h2>
+<div class="st"><p>A set is a geometric <span class="m">n</span>-simplex, that is, the convex hull of <span class="m">n + 1</span> affinely independent points, if and only if it is the closed interior of an affine <span class="m">n</span>-simplex in the sense of Mathlib.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6de82f044ab6846e/">definition_2_26 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e97e25ea91a2b14d/">definition_2_26_finite →</a>
+<p class="doc">Definition 2.26, the general form (p. 16).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-afb395254e40cd2d/">definition_2_26_standard →</a>
+<p class="doc">Definition 2.26 (2) (p. 16).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-18"><div class="dhead"><h3>2.26, p. 16 (encoding)</h3></div><p>A geometric simplex is <code>Affine.Simplex.closedInterior</code> of affinely independent points.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-32">
+<h2>2.27 Definition, the realization of a finite complex, p. 16</h2>
+<div class="st"><p>For a finite complex <span class="m">Δ</span> with vertex set <span class="m">V</span> the space <span class="m">Δ.Realization</span> is homeomorphic to the union of the standard <span class="m">s</span>-simplices in <span class="m">ℝ<sup>V</sup></span> over the simplices <span class="m">s</span> of <span class="m">Δ</span>, with the topology of a subspace; the homeomorphism preserves the coordinates.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-09622de3d068326b/">definition_2_27 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-19"><div class="dhead"><h3>2.27, pp. 16–17 (restricted)</h3></div><p>The realization in the simplex spanned by the vertices is stated for a finite vertex set, all elements of which are vertices. The constructive definition by gluing on p. 17 is not stated separately.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-33">
+<h2>2.28 Definition, the realization of a complex, pp. 17–18</h2>
+<div class="st"><p>The points of the realization of <span class="m">Δ</span> correspond to the convex combinations of vertices, the functions <span class="m">f : V → ℝ</span> with <span class="m">f ≥ 0</span>, with finite support and with <span class="m">∑ f v = 1</span>, whose support is a simplex of <span class="m">Δ</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-dee3be08bf966cbc/">definition_2_28 →</a></p>
+</section>
+<section class="entry" data-item id="row-34">
+<h2>(2.4), the metric on the realization, p. 18</h2>
+<div class="st"><p>Display (2.4) (p. 18). The function <span class="m">d(x, y) = ∑ |x v - y v|</span> is a metric on the realization of <span class="m">Δ</span>. The sets that are open for the metric are open in <span class="m">Δ.Realization</span>. If every vertex of <span class="m">Δ</span> lies in finitely many simplices, for example if <span class="m">Δ</span> is finite, then the metric induces the topology of <span class="m">Δ.Realization</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-bca18c05dc811479/">display_2_4 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-20"><div class="dhead"><h3>(2.4), p. 18 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The metric (2.4) defines a topology that is coarser than the topology of the realization in general. The two topologies are proved equal when every vertex lies in finitely many simplices. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-35">
+<h2>2.29 Proposition, the map of realizations, with (2.5), p. 18</h2>
+<div class="st"><p>A simplicial map <span class="m">f</span> from <span class="m">Δ₁</span> to <span class="m">Δ₂</span> induces a continuous map of the realizations, which sends <span class="m">∑ tᵢ vᵢ</span> to <span class="m">∑ tᵢ f(vᵢ)</span>. It is <code>f.realizationMap</code>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2c29dc18b1f7299c/">proposition_2_29 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-21"><div class="dhead"><h3>2.29, p. 18 (addition)</h3></div><p>The statement includes the formula (2.5).</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-36">
+<h2>(2.6), realization of a composition, p. 19</h2>
+<div class="st"><p>Display (2.6) (p. 19): <span class="m">|f ∘ g| = |f| ∘ |g|</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5b8afb36d2a1a2e3/">display_2_6 →</a></p>
+</section>
+<section class="entry" data-item id="row-37">
+<h2>(2.7), realization of an inverse, p. 19</h2>
+<div class="st"><p>Display (2.7) (p. 19): <span class="m">|f⁻¹| = |f|⁻¹</span>. If the simplicial map <span class="m">f</span> has an inverse <span class="m">g</span> that is also a simplicial map, then <span class="m">|f|</span> is a homeomorphism with inverse <span class="m">|g|</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-aea3b6ed3ad01f69/">display_2_7 →</a></p>
+</section>
+<section class="entry" data-item id="row-38">
+<h2>Section 2.2, the decomposition by a star and a deletion, p. 20</h2>
+<div class="st"><p>The decomposition after display (2.3) on p. 20: the realization of <span class="m">Δ</span> is the union of the closed subsets that belong to the closed star and to the deletion of a vertex <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7c0e03def4592e1b/">section_2_2_star →</a></p>
+</section>
+<section class="entry" data-item id="row-39">
+<h2>2.30 Definition, wedges, p. 20</h2>
+<div class="st"><p>The wedge of <span class="m">X 0</span> and <span class="m">X 1</span> with respect to <span class="m">x 0</span> and <span class="m">x 1</span> is the quotient of the disjoint union by the relation that identifies <span class="m">x 0</span> with <span class="m">x 1</span>: the map <span class="m">q</span> from the disjoint union is a quotient map, and two different points have the same image if and only if they are the points <span class="m">x 0</span> and <span class="m">x 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-534d4ff4f956fd78/">definition_2_30 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-22"><div class="dhead"><h3>2.30, p. 20 (encoding)</h3></div><p>The gluing is stated for a family of two spaces, as a quotient map with given fibres.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-40">
+<h2>2.31 Definition, joins of spaces, p. 20</h2>
+<div class="st"><p>The join of <span class="m">X</span> and <span class="m">Y</span> is the quotient of <span class="m">I × X × Y</span> by the relation with <span class="m">(0, x, y) ~ (0, x, y&#x27;)</span> and <span class="m">(1, x, y) ~ (1, x&#x27;, y)</span>. In <span class="m">QuotientJoin X Y</span> the parameter comes last and has the opposite direction, so that the class of <span class="m">(t, x, y)</span> is <code>QuotientJoin.mk (x, y, 1 - t)</code>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6148648c38bcc71b/">definition_2_31 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-23"><div class="dhead"><h3>2.31, p. 20 (encoding)</h3></div><p>In <a class="lean" href="../../../modules/TopComb.Spaces.GeometricJoin/#d-6e4a67e30d0d0a19"><code>QuotientJoin</code></a> the parameter is the last coordinate and runs in the opposite direction: the class of (t, x, y) is <code>mk (x, y, 1 − t)</code>. The formula (2.8) was already in the package (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-857171f919fffdfe/"><code>definition_2_15_realization</code></a>).</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-41">
+<h2>(2.9), realization of a join, p. 20</h2>
+<div class="st"><p>Display (2.9) (p. 20), for finite complexes with at least one vertex: the join of the realizations of <span class="m">Δ₁</span> and <span class="m">Δ₂</span> is homeomorphic to the realization of the simplicial join. In the notation of p. 21 the point <span class="m">(t x, (1 - t) y)</span> of the join is sent to the point with the coordinates <span class="m">t x v</span> and <span class="m">(1 - t) y w</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-874a9717aa6734b8/">display_2_9 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-24"><div class="dhead"><h3>(2.9), p. 20 (restricted)</h3></div><p>The homeomorphism between the realization of the join and the join of the realizations is stated for finite complexes with at least one vertex each. For infinite complexes the two topologies can be different.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-42">
+<h2>2.32 Example, cones, suspensions and joins of spheres, p. 21</h2>
+<div class="st"><p>The space <span class="m">X ∗ point</span> is the cone over <span class="m">X</span>: the quotient of <span class="m">I × X</span> by the relation that identifies all points <span class="m">(1, x)</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-946989e7dea48307/">example_2_32_cone →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5c69bc42194d9c06/">example_2_32_suspension →</a>
+<p class="doc">Example 2.32 (1) (p. 21), the suspension.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-943bd5d17e71c1d5/">example_2_32_sphere →</a>
+<p class="doc">Example 2.32 (2) (p. 21), display (2.10): <code>S^m ∗ S^n</code> is homeomorphic to <code>S^(m+n+1)</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-25"><div class="dhead"><h3>2.32, pp. 20–21 (reading)</h3></div><p>For X = ∅ the join with a point in the quotient form is empty; the statement (1) is for nonempty X. The statement (2) is proved by an explicit homeomorphism; the associativity of the topological join is not stated.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-43">
+<h2>2.33 Proposition, realization of the barycentric subdivision, p. 22</h2>
+<div class="st"><p>The realizations of <span class="m">Δ</span> and of its barycentric subdivision <span class="m">Bd Δ</span> are homeomorphic. The map from the realization of <span class="m">Bd Δ</span> to that of <span class="m">Δ</span> sends <span class="m">∑ bᵢ sᵢ</span> to the point whose coordinate at a vertex <span class="m">v</span> is the sum of the numbers <span class="m">bᵢ / |sᵢ|</span> over the simplices <span class="m">sᵢ</span> that contain <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c9d9ecdd23495d9b/">proposition_2_33 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-26"><div class="dhead"><h3>2.33, p. 22 (addition)</h3></div><p>The formula of the map g is stated, and f is its inverse. The formula (2.11) of f is not stated separately.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-44">
+<h2>2.34 Definition, geometric simplicial complexes, p. 23</h2>
+<div class="st"><p>A set <span class="m">𝒮</span> of subsets of a real vector space is the set of simplices of a geometric simplicial complex if and only if its members are geometric simplices, every nonempty subsimplex of a member of <span class="m">𝒮</span> belongs to <span class="m">𝒮</span>, and the intersection of two members of <span class="m">𝒮</span> is a subsimplex, possibly empty, of each of them.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e65ae2ce2379ec91/">definition_2_34 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-28"><div class="dhead"><h3>2.34, p. 23 (not stated)</h3></div><p>The <code>d</code>-skeleton is not stated again.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-45">
+<h2>2.35 Example, a complex with the weak topology, p. 24</h2>
+<div class="st"><p>There is a geometric simplicial complex <span class="m">K</span> in <span class="m">ℝ</span> with the vertices <span class="m">0</span> and <span class="m">1 / n</span> and the edges <span class="m">[1 / (n + 1), 1 / n]</span>, where <span class="m">n ≥ 1</span>. The union of its simplices is the unit interval, which is connected as a subspace of <span class="m">ℝ</span>. In the space <span class="m">|K|</span> the set <span class="m">{0}</span> is open, and <span class="m">|K|</span> is not connected.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e2a4a8b63e2fa559/">example_2_35 →</a></p>
+</section>
+<section class="entry" data-item id="row-46">
+<h2>2.36 Definition, the topology of the space of a complex, p. 24</h2>
+<div class="st"><p>In the space <span class="m">|K|</span> of a geometric simplicial complex <span class="m">K</span> a set is open if and only if its intersection with every simplex is open in the simplex, and the same holds for closed sets. The points of <span class="m">|K|</span> are those of the union of the simplices. If <span class="m">K</span> has finitely many simplices, then the topology is that of a subspace.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3af50ecfe9650b20/">definition_2_36 →</a></p>
+</section>
+<section class="entry" data-item id="row-47">
+<h2>2.37 Proposition, subcomplexes, p. 24</h2>
+<div class="st"><p>If <span class="m">L</span> is a subcomplex of a geometric simplicial complex <span class="m">K</span>, then <span class="m">|L|</span> is a closed subspace of <span class="m">|K|</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-526eef85ca480c88/">proposition_2_37 →</a></p>
+</section>
+<section class="entry" data-item id="row-48">
+<h2>Section 2.2, convex polytopes, p. 25</h2>
+<div class="st"><p>The convex polytopes of p. 25: a nonempty set in <span class="m">ℝ<sup>d</sup></span> is a polytope, that is, the convex hull of finitely many points, if and only if it is bounded and the set of solutions of finitely many linear inequalities.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-b282d88840a6c1f9/">section_2_2_polytope →</a></p>
+</section>
+<section class="entry" data-item id="row-49">
+<h2>Section 2.2, faces of polytopes, p. 25</h2>
+<div class="st"><p>The faces of p. 25: a subset <span class="m">F</span> of a nonempty polytope <span class="m">P</span> is a face if and only if there is an affine function <span class="m">f</span> with <span class="m">f ≥ 0</span> on <span class="m">P</span> such that <span class="m">F</span> is the set of the points of <span class="m">P</span> with <span class="m">f = 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-f3f00c16b7a739f0/">section_2_2_face →</a></p>
+</section>
+<section class="entry" data-item id="row-50">
+<h2>2.38 Definition, geometric polyhedral complexes, p. 25</h2>
+<div class="st"><p>A set <span class="m">𝒞</span> of nonempty convex polytopes in <span class="m">ℝ<sup>N</sup></span> is a geometric polyhedral complex if and only if every nonempty face of a member of <span class="m">𝒞</span> belongs to <span class="m">𝒞</span> and the intersection of two members of <span class="m">𝒞</span> is a face, possibly empty, of each of them.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-24e04f8f2bda3184/">definition_2_38 →</a></p>
+</section>
+<section class="entry" data-item id="row-51">
+<h2>2.39 Definition, polyhedral complexes, pp. 25–26</h2>
+<div class="st"><p>A <span class="m">PolyhedralComplex X</span> presents the space <span class="m">X</span> as the result of the gluing procedure of p. 25. The skeleta <code>K.skeletonLT n</code>, the unions of the cells of dimension less than <span class="m">n</span>, start with the empty set and exhaust <span class="m">X</span>, and a set is closed if and only if its intersections with the skeleta are closed. The passage from <code>K.skeletonLT n</code> to <code>K.skeletonLT (n + 1)</code> attaches the polytopes of dimension <span class="m">n</span>: the characteristic map of a cell <span class="m">c</span> of dimension <span class="m">n</span> is a homeomorphism of the polytope onto the closed cell and sends exactly the relative boundary of the polytope to <code>K.skeletonLT n</code>, the new points are those of the open cells of dimension <span class="m">n</span>, a subset of the new skeleton is closed if and …</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-bd6c5d12d97a07dd/">definition_2_39 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-adb145263e926520/">definition_2_39_geometric →</a>
+<p class="doc">Addition to Definition 2.39: a geometric polyhedral complex <code>Γ</code> in <code>ℝ^N</code>, with the weak topology on the union of its polytopes, is a polyhedral complex.</p></details></section>
+<section class="entry" data-item id="row-52">
+<h2>2.40 Definition, induced subcomplexes, p. 26</h2>
+<div class="st"><p>Let <span class="m">X</span> be a polyhedral complex and let <span class="m">S</span> be a set of vertices. The induced subcomplex <span class="m">X[S]</span> is a polyhedral complex on a closed subset of <span class="m">X</span>, and its cells are the cells of <span class="m">X</span> whose set of vertices is a subset of <span class="m">S</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-81932dd35da65481/">definition_2_40 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-29"><div class="dhead"><h3>2.40, p. 26 (more general)</h3></div><p>The set S is any set of points.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-53">
+<h2>2.41 Definition, generalized simplicial complexes, and the example after it</h2>
+<div class="st"><p>The faces of a cell <span class="m">τ</span>, with the face relation, are the nonempty subsets of the vertex set of <span class="m">τ</span>, with inclusion.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-8e4331fc4cfcb3ca/">definition_2_41 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-a004a70565c7a72b/">definition_2_41_space →</a>
+<p class="doc">Definition 2.41 (p. 27), the space: it is covered by the simplices of the cells, every characteristic map is continuous and injective, the characteristic map of a face …</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-959a4f7c6481a3f5/">definition_2_41_example →</a>
+<p class="doc">The text after Definition 2.41 (p. 27): the complex with two vertices and two edges connecting these vertices is not isomorphic to an abstract simplicial complex.</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-30"><div class="dhead"><h3>2.41, p. 27 (encoding)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div><p>A generalized simplicial complex is given by its set of cells with the face relation and the vertex sets of the cells, such that every nonempty set of vertices of a cell spans exactly one face of the cell. Its space is glued from the simplices of the cells along the affine maps that respect the vertices; <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-a004a70565c7a72b/"><code>definition_2_41_space</code></a> describes it. The attaching maps of the book are homeomorphisms that preserve the cell structure of the boundary; the comparison with this more general form of the gluing is not formalized. This form of the definition is confirmed by the maintainer.</p></li><li id="difference-31"><div class="dhead"><h3>2.41, p. 27 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The complex may have infinitely many cells and may have cells of every dimension.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-54">
+<h2>2.42 Definition, cubical complexes, p. 27</h2>
+<div class="st"><p>A polyhedral complex is cubical if its cells are cubes, that is, images of the cubes <span class="m">[0, 1]<sup>n</sup></span> under injective affine maps.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-31443975edf1f204/">definition_2_42 →</a></p>
+</section>
+<section class="entry" data-item id="row-55">
+<h2>2.43 Definition, prodsimplicial complexes, p. 28</h2>
+<div class="st"><p>A polyhedral complex is prodsimplicial if its cells are direct products of simplices. The cells of such a complex are the images of products of standard simplices under affine maps that are injective on the product. Complexes whose cells are simplices and cubical complexes are prodsimplicial.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-0a51b286351f248e/">definition_2_43 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-32"><div class="dhead"><h3>2.43, p. 28 (not stated)</h3></div><p>The closure under products, the embeddability in ℝᴺ and the links are not stated.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-56">
+<h2>Section 2.3, ordered abstract simplicial complexes (p. 28)</h2>
+<div class="st"><p>The beginning of Section 2.3 (p. 28): an ordered abstract simplicial complex <span class="m">K</span> gives gluing data whose <span class="m">n</span>-simplices are the simplices of <span class="m">K</span> with <span class="m">n + 1</span> vertices, where <span class="m">B<sub>f</sub></span> takes the vertices with numbers in the image of <span class="m">f</span>. The space of this trisp is homeomorphic to the geometric realization of <span class="m">K</span>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3729ed9818887237/">section_2_3_ordered →</a></p>
+</section>
+<section class="entry" data-item id="row-57">
+<h2>2.44 Definition, gluing data</h2>
+<div class="st"><p><span class="m">B<sub>f ∘ g</sub> = B<sub>g</sub> ∘ B<sub>f</sub></span> and <code>B_id = id</code>.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7b940b74e9738f57/">definition_2_44 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6891d7fa5f8642a7/">definition_2_44_exists →</a>
+<p class="doc">A sequence of sets <code>F n</code> with maps <code>B f</code> that satisfy (1) and (2) is the same as gluing data.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-33"><div class="dhead"><h3>2.44, p. 28 (encoding)</h3></div><p>The ordered set <code>[n + 1]</code> of the book is <code>⦋n⦌</code> or <code>Fin (n + 1)</code>, and gluing data is a functor on <code>SemiSimplexCategoryᵒᵖ</code>; <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-6891d7fa5f8642a7/"><code>definition_2_44_exists</code></a> obtains one from sets and maps as in the book.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-58">
+<h2>2.45 Definition, trisps</h2>
+<div class="st"><p>The space of a trisp is glued from the simplices. The points are <span class="m">point s t</span> for an <span class="m">n</span>-simplex <span class="m">s</span> and a point <span class="m">t</span> of the standard simplex; the simplex <span class="m">B<sub>f</sub> s</span> is glued to the face of <span class="m">s</span> along <span class="m">M<sub>f</sub></span>; and compatible continuous maps of the simplices define exactly one continuous map of the space.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-47cec1a93e5a1108/">definition_2_45 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5e5a76ab0e6e5a04/">definition_2_45_sSet →</a>
+<p class="doc">Definition 2.45 (p. 29), trisps as simplicial sets: a simplicial set comes from gluing data exactly when all faces of its nondegenerate simplices are nondegenerate.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-619639c4c2d38977/">definition_2_45_realization →</a>
+<p class="doc">Definition 2.45 (p. 29), the two descriptions agree: the glued space is homeomorphic to the realization of the simplicial set, by a homeomorphism that respects the simplices.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-9421c4166df1bb03/">definition_2_45_open_simplices →</a>
+<p class="doc">The text before Definition 2.45 (p. 29): the gluing is consistent, so every point of the space of a trisp lies in the interior of exactly one simplex, at exactly one position.</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-34"><div class="dhead"><h3>2.45, p. 29 (encoding)</h3></div><p>The glued space is TauCeti's fat realization of the gluing data with discrete sets of simplices. The trisp is also described as a simplicial set, with the degenerate simplices added; <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-5e5a76ab0e6e5a04/"><code>definition_2_45_sSet</code></a> characterizes these simplicial sets, and <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-619639c4c2d38977/"><code>definition_2_45_realization</code></a> compares the realizations.</p></li><li id="difference-35"><div class="dhead"><h3>2.45, p. 29 (addition)</h3></div><p>Every point lies in the interior of exactly one simplex (<a class="lean" href="../../../results/combinatorial-algebraic-topology/d-9421c4166df1bb03/"><code>definition_2_45_open_simplices</code></a>).</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-59">
+<h2>2.46 Remark, the void trisp and the set S₋₁</h2>
+<div class="st"><p>A trisp is void, that is, all its sets of simplices are empty, exactly when its space is empty.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-397bab258a1d7c79/">remark_2_46 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-95474366d6742337/">remark_2_46_emptySimplex →</a>
+<p class="doc">Remark 2.46 (p. 29), second part: the set <code>S₋₁</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-36"><div class="dhead"><h3>2.46, p. 29 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The injections into the ordered sets of the simplices start at <code>[0] = ∅</code> and end at <code>[n + 1]</code>, since the elements of <code>S_n</code> have <code>n + 1</code> vertices. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-60">
+<h2>2.47 Definition, regular trisps</h2>
+<div class="st"><p>A trisp is regular if the vertices of each simplex <span class="m">s</span>, that is the values <span class="m">B<sub>f_i</sub> s</span> for the injections <span class="m">f<sub>i</sub></span> of a point with value <span class="m">i</span>, are distinct.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ad2fb11c32d2eecb/">definition_2_47 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1b4c5e98bfa68ae6/">definition_2_47_nonsingular →</a>
+<p class="doc">Regular trisps are the nonsingular simplicial sets.</p></details><details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-37"><div class="dhead"><h3>2.47, p. 30 (addition)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The library shows that the passage from generalized simplicial complexes to regular trisps and back gives an isomorphic complex, and that the spaces are homeomorphic for every linear order of the vertices.</p></li><li id="difference-38"><div class="dhead"><h3>2.47, p. 30 (restricted)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span><span class="confirmed">Confirmed by the maintainer</span></div><p>The order on the vertices of a generalized simplicial complex is a linear order. This reading is confirmed by the maintainer.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-61">
+<h2>The text after 2.47 (p. 30)</h2>
+<div class="st"><p>The text after Definition 2.47 (p. 30): in a regular trisp, different subsimplices of a simplex are glued to different simplices, and every closed simplex is mapped injectively to the space. The second property characterizes regular trisps.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c15c0cdfd3bdbff6/">definition_2_47_faces →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-40986a48983583fd/">definition_2_47_of_generalized →</a>
+<p class="doc">The text after Definition 2.47 (p. 30): a linear order on the vertices of a generalized simplicial complex <code>K</code> gives a regular trisp; the <code>n</code>-simplices are the cells …</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7971c4064f23df35/">definition_2_47_forget →</a>
+<p class="doc">The text after Definition 2.47 (p. 30), conversely: a regular trisp gives a generalized simplicial complex whose cells are the simplices, whose vertices are the <code>0</code> …</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-6c59a2daaf2a84a2/">definition_2_47_roundtrip →</a>
+<p class="doc">The text after Definition 2.47 (p. 30): if the vertices of a generalized simplicial complex are ordered and the orders are forgotten in the resulting regular trisp, the …</p></details></section>
+<section class="entry" data-item id="row-62">
+<h2>2.48 Definition, trisp maps, displays (2.12), (2.13)</h2>
+<div class="st"><p>A trisp map assigns to every <span class="m">n</span>-simplex <span class="m">s</span> a number <span class="m">n(s) ≤ n</span>, a surjection <span class="m">p(s)</span> and an <span class="m">n(s)</span>-simplex <span class="m">F(s)</span>, such that every injection <span class="m">f</span> has an injection <span class="m">g</span> with (2.12) and (2.13). These data are the same as maps of the simplicial sets.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-bcb4d06eb47c2b52/">definition_2_48 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3cdc3294b397fd62/">display_2_12 →</a>
+<p class="doc">Displays (2.12) and (2.13) (p. 32): <code>g ∘ p(B_f s) = p(s) ∘ f</code> and <code>B_g (F s) = F(B_f s)</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-39"><div class="dhead"><h3>2.48, p. 32 (encoding)</h3></div><p>The condition <code>n(σ) ≤ n</code> follows from the surjection <code>p(σ)</code>. <a class="lean" href="../../../results/combinatorial-algebraic-topology/d-bcb4d06eb47c2b52/"><code>definition_2_48</code></a> identifies trisp maps with the maps of the simplicial sets, which may send nondegenerate simplices to degenerate ones.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-63">
+<h2>The text after 2.48 (p. 32), composition, automorphisms, display (2.14)</h2>
+<div class="st"><p>The text after Definition 2.48 (p. 32): the composition of trisp maps is a trisp map, the composition is associative and has the identity maps as units, and it is the composition of the maps of simplicial sets.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-03993c64770d2388/">definition_2_48_comp →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-ccf51a8322ea38ad/">display_2_14 →</a>
+<p class="doc">Display (2.14) (p. 32): an automorphism <code>F</code> of a trisp has <code>n(s) = n</code> and <code>p(s) = id</code>, and it commutes with the gluing maps.</p></details></section>
+<section class="entry" data-item id="row-64">
+<h2>Section 2.3, deletions, links and stars of simplices of a trisp, p. 31</h2>
+<div class="st"><p>Deletion in Section 2.3 (p. 31): the simplices of the deletion of <span class="m">σ</span> are the simplices of the trisp that do not have <span class="m">σ</span> as a face, with the same gluing maps.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1d967fe3fb281182/">section_2_3_deletion →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-19644f42e1069198/">section_2_3_link →</a>
+<p class="doc">The link in Section 2.3 (p. 31).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-3b93eae38104456a/">section_2_3_star →</a>
+<p class="doc">The star in Section 2.3 (p. 31): the star of <code>σ</code> is a cone over the link of <code>σ</code>.</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-117b37f31e7aba8d/">section_2_3_star_contractible →</a>
+<p class="doc">The star in Section 2.3 (p. 31): the star of a simplex is contractible.</p></details></section>
+<section class="entry" data-item id="row-65">
+<h2>2.49 Definition, attaching a space along a map, p. 33</h2>
+<div class="st"><p>Let <span class="m">A</span> be a subspace of <span class="m">X</span> and <span class="m">f : A → Y</span> a continuous map. The space <span class="m">Y ∪_f X</span> is the quotient of the disjoint union of <span class="m">X</span> and <span class="m">Y</span> by the equivalence relation generated by <span class="m">a ∼ f a</span> for <span class="m">a ∈ A</span>. It is the pushout of <span class="m">f</span> and the inclusion of <span class="m">A</span>. A subset of it is open if and only if its preimage in the disjoint union is open.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-e20c9d979073a0a0/">definition_2_49 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-42"><div class="dhead"><h3>2.49, p. 33 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The space A is any subspace; that A is closed is not needed. The spaces X and Y are in one universe. The description as a pushout is stated in addition.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-66">
+<h2>2.50 Definition, CW complexes by attaching cells, p. 34</h2>
+<div class="st"><p>A space is the result of the inductive construction of the skeletons, starting from the empty space and attaching in step <span class="m">n</span> a family of <span class="m">n</span>-cells along their boundaries, with the weak topology on the union, if and only if it is a Hausdorff space with a CW structure in the sense of Mathlib.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-353ef27833bb859e/">definition_2_50 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1644f2f821cdda4c/">definition_2_50_steps →</a>
+<p class="doc">Definition 2.50 (p. 34), the steps of the construction for a CW complex <code>X</code>. * The <code>0</code>-skeleton is a discrete space. * The <code>n</code>-skeleton is obtained from the skeleton of …</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-44"><div class="dhead"><h3>2.50, p. 34 (not stated)</h3></div><p>The remark that X⁽ⁿ⁾/X⁽ⁿ⁻¹⁾ is a wedge of spheres is not stated; the library contains <a class="lean" href="../../../modules/TopComb.CW.CollapseWedge/#d-cd700f19966be75d"><code>TopComb.exists_collapse_sphereWedge</code></a>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-67">
+<h2>2.51 Definition, subcomplexes, p. 34</h2>
+<div class="st"><p>A subset <span class="m">A</span> of a CW complex is a subcomplex if and only if it is a union of open cells and contains with every open cell also its closure.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7e55f4c0877a6bc0/">definition_2_51 →</a></p>
+</section>
+<section class="entry" data-item id="row-68">
+<h2>2.52 Proposition</h2>
+<div class="st"><p>A compact subspace of a CW complex is contained in a finite subcomplex.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-c70b2bef77b9b05c/">proposition_2_52 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-40a00264b85513c7/">proposition_2_52_relative →</a>
+<p class="doc">Proposition 2.52 (p. 34) for a complex <code>C</code> in a space <code>X</code> that is obtained from a closed subspace <code>D</code> by attaching cells: a compact subset of <code>C</code> lies in the union of <code>D</code> …</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-45"><div class="dhead"><h3>2.52, p. 34 (addition)</h3></div><p><a class="lean" href="../../../results/combinatorial-algebraic-topology/d-40a00264b85513c7/"><code>proposition_2_52_relative</code></a> is the statement for complexes relative to a closed subspace.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-69">
+<h2>2.53 Corollary, closures of cells, p. 34</h2>
+<div class="st"><p>The closure of an open cell of a CW complex is contained in a union of finitely many open cells.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-5a8b3642122b3f3d/">corollary_2_53 →</a></p>
+</section>
+<section class="entry" data-item id="row-70">
+<h2>2.54 Definition, CW complexes by characteristic maps, p. 34</h2>
+<div class="st"><p>Let the Hausdorff space <span class="m">X</span> be the disjoint union of the sets <span class="m">e α</span>, and let <span class="m">dim α</span> be natural numbers. The sets <span class="m">e α</span> are the open cells, with the dimensions <span class="m">dim α</span>, of a CW structure on <span class="m">X</span> if and only if the following two conditions are satisfied. * For every <span class="m">α</span> there is a continuous map from the closed unit ball of dimension <span class="m">dim α</span> to <span class="m">X</span> that restricts to a homeomorphism of the open ball onto <span class="m">e α</span> and maps the boundary into a union of finitely many sets <span class="m">e β</span> with <span class="m">dim β &lt; dim α</span>. * A subset <span class="m">A</span> of <span class="m">X</span> is closed if and only if all intersections of <span class="m">A</span> with the closures of the sets <span class="m">e α</span> are closed.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-88741204ef7f5093/">definition_2_54 →</a></p>
+<details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-46"><div class="dhead"><h3>2.54, p. 34 (encoding)</h3></div><p>The index set of the cells is in the universe of the space.</p></li><li id="difference-47"><div class="dhead"><h3>2.54, p. 35 (partly stated)</h3></div><p>That a CW complex is normal, and that connected and path-connected CW complexes agree, is stated. Local contractibility is not stated.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-71">
+<h2>Section 2.4, properties of CW complexes, p. 35</h2>
+<div class="st"><p>The properties of CW complexes of p. 35 except for the third one. Two disjoint closed subsets of a CW complex have disjoint open neighborhoods, and a CW complex is connected if and only if it is path connected.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-87cb4872e165f191/">section_2_4_properties →</a></p>
+</section>
+<section class="entry" data-item id="row-72">
+<h2>2.55 Definition, regular CW complexes, p. 35</h2>
+<div class="st"><p>A CW complex is regular if and only if for every cell the restriction of the characteristic map to the boundary of the ball is a homeomorphism onto its image.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-1065d91a3e62ba3c/">definition_2_55 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-48"><div class="dhead"><h3>2.55, p. 35 (not stated)</h3></div><p>The remark that all spaces glued from cells considered earlier are regular CW complexes is not stated.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-73">
+<h2>2.56 Example, spheres, the torus and the projective spaces, p. 35</h2>
+<div class="st"><p>For <span class="m">n ≥ 1</span> the sphere <span class="m">S ^ n</span> is a CW complex with one <span class="m">0</span>-cell, one <span class="m">n</span>-cell and no other cells. The attaching map of the <span class="m">n</span>-cell is constant. This complex is not regular.</p></div><p class="names"><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-cffb899f5112fb33/">example_2_56_1_a →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/combinatorial-algebraic-topology/d-7858cee811f8507a/">example_2_56_1_b →</a>
+<p class="doc">Example 2.56 (1)(b) (p. 35).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-30e30884975dda76/">example_2_56_2 →</a>
+<p class="doc">Example 2.56 (2) (p. 35).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-cbbc006c2a05e415/">example_2_56_3 →</a>
+<p class="doc">Example 2.56 (3) (p. 35).</p><a class="ref" href="../../../results/combinatorial-algebraic-topology/d-2e033979f07f72ef/">example_2_56_4 →</a>
+<p class="doc">Example 2.56 (4) (p. 35).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-49"><div class="dhead"><h3>2.56, p. 35 (encoding)</h3></div><p>(1)(a) is for n ≥ 1; the cells in (1)(b) are the open hemispheres; the torus in (2) is the product of two circles in ℝ² × ℝ²; the cells of ℝPⁿ in (3) are described by their preimages in the sphere; in (4) the coordinates are in reverse order, and the characteristic map is not described on the rays.</p></li></ol></details>
+</section>
+<p class="empty" hidden>No matching statement in this chapter.</p>
+<details class="legend"><summary>What the labels mean</summary><dl><dt><span class="kind kind-correction">Correction</span></dt><dd>The printed statement does not hold as stated; the formalization proves a corrected one.</dd><dt><span class="kind kind-typo">Misprint</span></dt><dd>The printed text has a misprint; the formalization states what is intended.</dd><dt><span class="kind kind-convention">Convention</span></dt><dd>A convention the book leaves implicit, or chooses differently, is fixed in Lean.</dd><dt><span class="kind kind-reading">Reading</span></dt><dd>The formal statement settles how an informal or ambiguous statement is read.</dd><dt><span class="kind kind-version">Version</span></dt><dd>A stronger, weaker or restricted form of the printed statement.</dd><dt><span class="kind kind-encoding">Encoding</span></dt><dd>The objects of the book are represented by Lean definitions in a specific way.</dd><dt><span class="kind kind-proof">Different proof</span></dt><dd>The proof follows a different argument than the book.</dd></dl></details>
+<div class="actions"><a href="../../../books/combinatorial-algebraic-topology/">Overview of the book</a>
+<a href="../../../books/combinatorial-algebraic-topology/chapter-3/">Chapter 3, Homology groups →</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+combinatorial-algebraic-topology%2C+Chapter+2&amp;body=Revision+72f71ade0e4fbbeb7e426c1002bf19adf1af895f%0AReference%3A+combinatorial-algebraic-topology%2C+Chapter+2%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

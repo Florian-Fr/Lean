@@ -21,10 +21,10 @@
   input.value = params.get("q") || "";
 
   function add(rows) {
-    for (const [type, title, detail, path, terms, keys = [], cites = [], papers = [], authors = ""] of rows) {
-      index.push({type, title, detail, path, papers, keys: keys.map(normalize), cites, authors: normalize(authors),
+    for (const [type, title, detail, path, terms, keys = [], cites = [], papers = [], authors = "", lead = ""] of rows) {
+      index.push({type, title, detail, path, papers, lead, keys: keys.map(normalize), cites, authors: normalize(authors),
         name: normalize(title), identifier: normalize(detail.split("  ·  ")[0]),
-        match: normalize(title + " " + detail + " " + terms)});
+        match: normalize(title + " " + detail + " " + terms + " " + lead)});
     }
   }
 
@@ -97,6 +97,12 @@
       const detail = document.createElement("p");
       detail.textContent = item.detail;
       link.append(type, title, detail);
+      if (item.lead) {
+        const gist = document.createElement("p");
+        gist.className = "gist";
+        gist.textContent = item.lead;
+        link.append(gist);
+      }
       if (/^(?:(?:theorem|lemma|corollary|proposition|definition|remark)\s+)?\d/i.test(normalizeQuery(input.value))) {
         for (const [pid, name] of new Map(item.papers)) {
           const citation = document.createElement("p");

@@ -37,13 +37,25 @@ for (const button of document.querySelectorAll(".copy")) {
   });
 }
 
-// A link from the table of methods lands on the list of modules for that package.
-function showProofModules() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.matches("details.proof-modules")) target.open = true;
+// A link to something inside a closed section opens the section. On the overview of a book, a link
+// to a statement or a difference goes on to the page of its chapter.
+function showTarget() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target) {
+    const moved = document.getElementById("moved");
+    const chapter = moved && JSON.parse(moved.textContent)[id];
+    if (chapter) location.replace(new URL("chapter-" + chapter + "/" + (location.protocol === "file:" ? "index.html" : "")
+      + location.hash, location.href.split("#")[0].replace(/index\.html$/, "")));
+    return;
+  }
+  const closed = [];
+  for (let e = target; e; e = e.parentElement) if (e.matches("details:not([open])")) closed.push(e);
+  for (const e of closed) e.open = true;
+  if (closed.length) target.scrollIntoView();
 }
-showProofModules();
-window.addEventListener("hashchange", showProofModules);
+showTarget();
+window.addEventListener("hashchange", showTarget);
 
 const filter = document.querySelector("[data-filter]");
 if (filter) {
