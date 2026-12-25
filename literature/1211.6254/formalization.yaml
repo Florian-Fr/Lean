@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Recognition of collapsible complexes is NP-complete in Lean
+  description: Deciding whether a three-dimensional simplicial complex is collapsible is NP-complete,
+    and so is deciding whether it admits a perfect Morse matching. Theorems 1 and 2, for complexes of
+    dimension at most three given by a table of their faces.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Recognition of collapsible complexes is NP-complete
+  authors:
+  - Martin Tancer
+  id: arXiv:1211.6254
+  type: article
+  year: 2016
+  venue: Discrete & Computational Geometry 55, 21–38
+  url: https://arxiv.org/abs/1211.6254
+  location: Theorems 1 and 2, for complexes of dimension at most three given by a table of their faces.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: Theorems 1 and 2, for complexes of dimension at most three given by a table of their faces.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: NeuralCodes.collapseThree_complete
+    file: ../../papers/1803.11516/NeuralCodes/BoundedCollapse.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.lemma_5_17
+    file: ../../papers/1803.11516/NeuralCodes/TableHardness.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.perfectMorseThree_complete
+    file: ../../papers/1803.11516/NeuralCodes/PerfectMatching.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.paperCollapsible_iff_hasPerfectMorseMatching
+    file: ../../papers/1803.11516/NeuralCodes/PerfectMatching.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: The input in Lean is a complex of dimension at most three; the paper says 3-dimensional.
+    A Morse matching is perfect in Lean if it is an acyclic matching of the faces, the empty face included,
+    without critical faces; equivalently, an acyclic matching of the nonempty faces whose only critical
+    face is a vertex (NeuralCodes.hasPerfectMorseMatching_iff). The input is encoded as a table with a
+    row for every nonempty face over a three-letter alphabet; a word that is not such a table is a no-instance.
+    Membership in NP is stated with a verifier and polynomial-time reductions with Turing machines in
+    the sense of Mathlib's Turing.TM2. The hardness proof in Lean uses its own construction and does not
+    follow the paper, which works with gadgets of Bing-house type.
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem 1
+    lean: NeuralCodes.collapseThree_complete
+    module: ../../papers/1803.11516/NeuralCodes/BoundedCollapse.lean
+    status: proved
+    note: Collapsibility of simplicial complexes of dimension at most three, given by the incidence table
+      of all nonempty faces, is in NP, and every language in NP reduces to it in polynomial time by a
+      reduction that produces valid tables.
+  - source: Theorem 1, in every dimension
+    lean: NeuralCodes.lemma_5_17
+    module: ../../papers/1803.11516/NeuralCodes/TableHardness.lean
+    status: proved
+    note: The same for complexes of arbitrary dimension.
+  - source: Theorem 2
+    lean: NeuralCodes.perfectMorseThree_complete
+    module: ../../papers/1803.11516/NeuralCodes/PerfectMatching.lean
+    status: proved
+    note: It is NP-complete to decide whether a complex of dimension at most three, given by the table
+      of its nonempty faces, has a perfect Morse matching.
+  - source: Collapsibility and perfect Morse matchings
+    lean: NeuralCodes.paperCollapsible_iff_hasPerfectMorseMatching
+    module: ../../papers/1803.11516/NeuralCodes/PerfectMatching.lean
+    status: proved
+    note: A complex on a finite vertex set is collapsible if and only if its face poset, with the empty
+      face, has an acyclic matching without critical faces.
+literature:
+  survey_row: 170
+  coverage: full
+  review_base: 724bc4be492ffb122467b2c64f6a4974e658e649
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - convex-geometry
+  source_evidence:
+  - 'https://arxiv.org/abs/1211.6254 (TeX e-print: Theorems 1 and 2 and the introduction)'
+  formalization_credit: Paper package 1803.11516 (NeuralCodes)
+  audit_files:
+  - papers/1803.11516/Audit.lean

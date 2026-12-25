@@ -3,17 +3,23 @@ module
 public import Trapezoid.Comparison
 public import Trapezoid.RegularCorollary
 public import Trapezoid.RegularExamples
+public import TopComb.RegularMaps.LowerBounds
 
 @[expose] public section
 
 /-!
-# The cases of Theorem 9 that follow from the paper's results
+# Theorem 9
 
-Theorem 9 (Blagojević, Cohen, Crabb, Lück and Ziegler, cited) states
+Theorem 9 (Blagojević, Cohen, Crabb, Lück and Ziegler, arXiv:2004.12350, Theorem 6.16 (1)) states
 `n(d,k) ≥ (d − e − 1)(k − α(k)) + e(α(k) − ε(k)) + k` for `d = 2^t + e`, `0 ≤ e < 2^t`; the
-right-hand side is `theorem9Bound d k`. Its proof uses Stiefel–Whitney classes and is not
-formalized. The exact values and lower bounds of `regularDimension` proved in the package give it
-in these cases:
+right-hand side is `theorem9Bound d k`.
+
+* `theorem_9`: the theorem for all `d ≥ 1` and all `k`, from the theorem on the dimension of regular
+  maps in the library (`TopComb.RegularMaps.le_finrank_of_isRegular`), whose proof uses
+  Stiefel–Whitney classes.
+
+Some cases also follow from the exact values and lower bounds of `regularDimension` proved in this
+package, without characteristic classes:
 
 * `theorem_9_le_three`: `k ≤ 3`, every `d ≥ 1` (the bound is `1`, `d + 1`, `d + 2` for
   `k = 1, 2, 3`, the values of `regularDimension`);
@@ -25,6 +31,19 @@ in these cases:
 namespace Trapezoid
 
 open TauCeti
+
+/-- **Theorem 9 of arXiv:2109.05985** (Blagojević, Cohen, Crabb, Lück and Ziegler,
+arXiv:2004.12350, Theorem 6.16 (1)): `n(d,k) ≥ (d − e − 1)(k − α(k)) + e(α(k) − ε(k)) + k` for
+`d = 2^t + e` with `0 ≤ e < 2^t`. -/
+theorem theorem_9 {d : ℕ} (hd : 1 ≤ d) (k : ℕ) : theorem9Bound d k ≤ regularDimension d k := by
+  obtain ⟨f, hf⟩ := exists_at_regularDimension d k
+  have h1 : 2 ^ Nat.log 2 d ≤ d := Nat.pow_log_le_self 2 (by omega)
+  have h2 : d < 2 ^ (Nat.log 2 d + 1) := Nat.lt_pow_succ_log_self (by norm_num) d
+  rw [pow_succ] at h2
+  have h := TopComb.RegularMaps.le_finrank_of_isRegular (d := d) (t := Nat.log 2 d)
+    (e := d - 2 ^ Nat.log 2 d) (by simp) (by omega) (by omega) (k := k) (f := f) hf
+  rw [TopComb.RegularMaps.sum_digits_two, finrank_euclideanSpace_fin] at h
+  exact h
 
 /-- **Theorem 9 of arXiv:2109.05985 for `k ≤ 3`**: `n(d,k)` is at least the bound of
 Blagojević, Cohen, Crabb, Lück and Ziegler for `d ≥ 1` and `k ≤ 3`. -/

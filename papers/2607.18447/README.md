@@ -33,6 +33,11 @@ machine-readable form.
 | Section 2, `R_{conv X}(X) ≤ J_s(V) diam X` | `relChebyshevRadius_convexHull_le` | [`Jung.lean`](NormedGH/Jung.lean) |
 | Section 2, `R_Y(X) = R_Y(conv X)` | `relChebyshevRadius_convexHull` | [`Jung.lean`](NormedGH/Jung.lean) |
 | Section 2, `J_s(V)` over convex sets | `relJungConst_eq_sSup_convex` | [`Jung.lean`](NormedGH/Jung.lean) |
+| Section 2, `J(V) ≤ n/(n+1)` (Bohnenblust, cited) | `jungConst_le_finrank_div` | [`JungValues.lean`](NormedGH/JungValues.lean) |
+| Section 2, `J(ℓ₁ⁿ) = n/(n+1)` and Hadamard matrices (Dol'nikov, cited) | `jungConst_l1_eq_iff` | [`JungValues.lean`](NormedGH/JungValues.lean) |
+| Section 2, `J(ℓ₁ⁿ) ≤ (n-1)/n` for even `n` (Dol'nikov, cited) | `jungConst_l1_le_of_even` | [`JungValues.lean`](NormedGH/JungValues.lean) |
+| Section 2, `J(V) = 1/√2` for Hilbert spaces of infinite dimension (Routledge, cited) | `jungConst_eq_one_div_sqrt_two` | [`JungValues.lean`](NormedGH/JungValues.lean) |
+| Section 2, `J_s(ℓ_∞ⁿ) = (n-1)/n` (Berdyshev, cited) | `relJungConst_pi` | [`JungValues.lean`](NormedGH/JungValues.lean) |
 | Remark 2.7 | `remark_2_7` | [`Jung.lean`](NormedGH/Jung.lean) |
 | Theorem 3.1 | `theorem_3_1` | [`Weak.lean`](NormedGH/Weak.lean) |
 | Lemma 3.2 | `lemma_3_2` | [`Weak.lean`](NormedGH/Weak.lean) |
@@ -53,9 +58,9 @@ machine-readable form.
 **Not formalized:** Theorem 2.4 (Burago, Burago, Ivanov, cited), since the Gromov–Hausdorff distance
 is defined by correspondences; Theorem 2.6 (Gulevich, cited), which the proof of Theorem 3.1 here
 does not use, and the Gulevich number `G(V)` with the measure of nonconvexity `λ(X)` of Section 2,
-which only Theorem 2.6 uses; Theorem 2.9 (Klee, Garkavi, cited) and the values of Jung constants
-quoted from the literature in Section 2 (inner-product spaces, Bohnenblust, Amir, Dol'nikov,
-Routledge, Berdyshev), which no proof here uses; Remarks 2.5 and 2.8, which are remarks on notation
+which only Theorem 2.6 uses; Theorem 2.9 (Klee, Garkavi, cited) and the remaining values
+and bounds of Jung constants quoted from the literature in Section 2 (inner-product spaces of finite
+dimension, Amir), which no proof here uses; Remarks 2.5 and 2.8, which are remarks on notation
 and on the literature; Remark 4.5, whose examples are illustrated by figures without proofs;
 Problem 4.6, which is open.
 
@@ -235,6 +240,7 @@ is the output of a run.
 ```
 NormedGH.lean               root module; imports the files below
 NormedGH/Jung.lean          Chebyshev radii, J, J_s, intersection property; Section 2, Remark 2.7
+NormedGH/JungValues.lean    values and bounds of Jung constants quoted in Section 2
 NormedGH/Webster.lean       Lemma 3.4
 NormedGH/Weak.lean          Lemmas 3.2, 3.3, Theorem 3.1, Corollary 3.5
 NormedGH/NerveLemma.lean    Lemma 5.1

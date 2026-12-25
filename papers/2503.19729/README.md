@@ -298,6 +298,15 @@ linear functionals on `W`; `theorem_5_2` and `theorem_5_2_le` do not assume `n ‚
 balls of the torus are preconnected, a continuous function that changes sign on one has a zero
 there.
 
+### Related results
+
+Positive harmonic functions, after C. Carath√©odory (1911):
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Moment vectors of the probability measures on the circle form the convex hull of the trigonometric moment curve; uniqueness on the boundary | `mem_trigMomentBody_iff_exists_measure`, `measure_eq_of_frontier` | [`PositiveHarmonic.lean`](ZeroMeanRoots/PositiveHarmonic.lean) |
+| Fourier constants of positive harmonic functions on the disk; uniqueness on the boundary | `mem_trigMomentBody_iff_exists_harmonic`, `exists_eq_sum_poissonKernel_of_frontier` | [`PositiveHarmonic.lean`](ZeroMeanRoots/PositiveHarmonic.lean) |
+
 ## Dependencies
 
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
@@ -370,6 +379,7 @@ ZeroMeanRoots/FiniteSubsampling.lean            Subsampling and the zero moment 
 ZeroMeanRoots/IntegrableCubature.lean           Cubature for integrable monomials
 ZeroMeanRoots/SupportCubature.lean              Odd-degree cubature in the support
 ZeroMeanRoots/SpectralBall.lean                 Zeros in balls on the flat torus
+ZeroMeanRoots/PositiveHarmonic.lean    Fourier constants of positive harmonic functions
 ```
 
 ## License and authorship

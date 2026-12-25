@@ -5,6 +5,8 @@
 | Pages | Statements | Lean |
 | --- | --- | --- |
 | 32 | Degree of a cylinder extension, up to one orientation sign | [Section1](Section1.lean), `lemma_2_1` |
+| 32, 36, 38 | Theorems 2.1 and 2.1′ and Corollaries 2.1, 2.2 and 2.8 for locally and globally connected fixed sets | [PrintedForm](PrintedForm.lean), `theorem_2_1_connected`, `theorem_2_1_prime_connected`, `corollary_2_1_connected`, `corollary_2_2_connected`, `corollary_2_8_connected` |
+| 39 | Compact Lie groups with a torus that lies in no stabilizer, and the action of `O(3)` on `S²` | [MaximalTorusComparison](MaximalTorusComparison.lean), `corollary_2_9_torus`, `corollary_2_9_lieRank`, `exists_degree_ne_of_transitive` |
 | 32–35 | Theorems 2.1 and 2.1′ and Lemma 2.2 for finite groups with multiple orbit types | [Mixed](Mixed.lean), [MixedPartition](MixedPartition.lean), [OrbitModulus](OrbitModulus.lean), `theorem_2_1_mixed`, `theorem_2_1_prime_mixed`, `lemma_2_2_mixed` |
 | 32, 36, 38 | Rank conditions for representation spheres | [Orthogonal](Orthogonal.lean), `theorem_2_1_orthogonal`, `corollary_2_1_orthogonal`, `corollary_2_2_orthogonal`, `corollary_2_8_orthogonal` |
 | 32 | Theorems 2.1 and 2.1′ for topological actions with free complement | [Topological](Topological.lean), `theorem_2_1_topological`, `theorem_2_1_prime_topological` |
@@ -46,7 +48,10 @@ multiple of the orders of all finite subgroups, equal to zero for unbounded orde
 
 ## Differences from the book
 
-* For the mixed-orbit results fix upper bounds `n(H)` for the covering dimensions
+* Theorem 2.1 in `PrintedForm` has the condition of the book: `ConnectedUpToDim H M S` says that
+  `Sᴴ` is locally and globally `k`-connected for every `k < dim Mᴴ`. The extension over the cylinder
+  is prescribed on the frontiers of slices, so that no higher connectivity is used.
+* For the other mixed-orbit results fix upper bounds `n(H)` for the covering dimensions
   of `Mᴴ`. At each stabilizer outside the closed invariant set `N`, the target fixed
   set must be a Euclidean neighbourhood retract, nonempty and connected through
   dimension `n(H) − 1`. This works for a representation sphere if the fixed subspace
@@ -141,7 +146,8 @@ and `q ∣ r`. Taking `r = z = 1` and `p, q > 1` illustrates the role of the sph
 
 ## Not formalized
 
-The local connectivity formulation for general metric fixed sets remains open.
-The group assumptions in Corollary 2.9 and the interpretation of the modulus beyond
-the cases above need comparison with the text. Compactness and failure of total
-disconnectedness alone do not ensure unbounded finite subgroup orders.
+Corollary 2.9 for infinite compact Lie groups is proved if some torus lies in no stabilizer outside
+the homotopy set. For `O(3)` acting on `S²` the identity and the antipodal map are equivariant and
+have degrees 1 and −1, so that a condition on the stabilizers is needed. A congruence for general
+stabilizers is not included. Compactness and failure of total disconnectedness alone do not ensure
+unbounded finite subgroup orders.

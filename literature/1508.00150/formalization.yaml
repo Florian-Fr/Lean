@@ -3,7 +3,10 @@ version: v0.4
 project:
   name: What makes a neural code convex? in Lean
   description: Characterizes neural codes without local obstructions; for every simplicial complex there
-    is a unique minimal code with no local obstructions. Theorem 1.3 (the minimal code) and Lemma 1.4.
+    is a unique minimal code with no local obstructions. Codes that contain all intersections of facets
+    are convex, and these are the convex codes on at most four neurons. Theorem 1.3, Lemma 1.4, Corollary
+    1.6, Propositions 1.7 and 1.8, Lemma 2.5, Proposition 2.6 and parts of Supplementary Texts S1 and
+    S3.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -25,12 +28,14 @@ sources:
   year: 2017
   venue: SIAM Journal on Applied Algebra and Geometry 1(1), 222–238
   url: https://arxiv.org/abs/1508.00150
-  location: Theorem 1.3 (the minimal code) and Lemma 1.4.
+  location: Theorem 1.3, Lemma 1.4, Corollary 1.6, Propositions 1.7 and 1.8, Lemma 2.5, Proposition 2.6
+    and parts of Supplementary Texts S1 and S3.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Theorem 1.3 (the minimal code) and Lemma 1.4.
+  scope: Theorem 1.3, Lemma 1.4, Corollary 1.6, Propositions 1.7 and 1.8, Lemma 2.5, Proposition 2.6 and
+    parts of Supplementary Texts S1 and S3.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -46,6 +51,46 @@ status:
     file: ../../papers/1803.11516/NeuralCodes/MinimumCode.lean
     sorry_count: 0
     axioms: *id001
+  - declaration: NeuralCodes.Code.IsMaxInterComplete.locallyGood
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.isConvex_iff_isMaxInterComplete
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.locallyGood_iff_isMaxInterComplete
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.Code.IsMaxInterComplete.isConvex
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.Code.IsMaxInterComplete.exists_realization
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.exists_realization_two
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.exists_realization_two_of_disjoint
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.minimumCode_eq_maxIntersections
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.isConvex_iff_of_minimumCode_eq
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: NeuralCodes.lt_of_isConvexRealizable
+    file: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    sorry_count: 0
+    axioms: *id001
 automation:
   methods:
   - method: agent
@@ -58,11 +103,12 @@ fidelity:
     U_σ ∩ U_i ≠ ∅ for i ∈ τ; pair by pair the notions differ, but “no local obstruction” is equivalent
     under both (Proposition 4.8 of the paper; proposition_2_18 of 1803.11516). Codes contain the empty
     word throughout, including in the uniqueness range, as the paper always assumes (§1.1). The explicit
-    description of the minimal code holds by definition of minimumCode.
+    description of the minimal code holds by definition of minimumCode. The paper takes Proposition 1.8
+    from Cruz, Giusti, Itskov and Kronholm. The Lean proof cuts a ball by half-spaces and assigns the
+    caps to the intersections of facets.
 review:
   status: agent-reviewed
-  notes: Statement-level comparison recorded in the literature survey; the differences are confirmed by
-    the maintainer.
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
@@ -71,7 +117,7 @@ alignment:
     module: ../../papers/1803.11516/NeuralCodes/MinimumCode.lean
     status: proved
     note: For every simplicial complex K there is a unique code D with ∅ ∈ D and simplicial complex K
-      such that a code C ∋ ∅ with complex K has no local obstruction iff D ⊆ C. The code is K's nonempty
+      such that a code C ∋ ∅ with complex K has no local obstruction iff D ⊆ C. The code is K’s nonempty
       faces with noncontractible link, together with ∅, as in the printed “Moreover”.
   - source: Lemma 1.4
     lean: NeuralCodes.lemma_1_4
@@ -79,17 +125,69 @@ alignment:
     status: proved
     note: Every nonempty word of the minimal code lies in some facet and is the intersection of the facets
       containing it.
+  - source: Corollary 1.6
+    lean: NeuralCodes.Code.IsMaxInterComplete.locallyGood
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: A max-intersection-complete code has no local obstruction.
+  - source: Proposition 1.7
+    lean: NeuralCodes.isConvex_iff_isMaxInterComplete
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: For n ≤ 4 a code is convex iff it is max-intersection-complete.
+  - source: Proposition 1.7 (no local obstruction)
+    lean: NeuralCodes.locallyGood_iff_isMaxInterComplete
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: For n ≤ 4 a code has no local obstruction iff it is max-intersection-complete.
+  - source: Proposition 1.8
+    lean: NeuralCodes.Code.IsMaxInterComplete.isConvex
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: Max-intersection-complete codes are convex.
+  - source: Proposition 1.8 (dimension)
+    lean: NeuralCodes.Code.IsMaxInterComplete.exists_realization
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: With k facets there is an open convex realization in ℝ^(k+1).
+  - source: Lemma 2.5
+    lean: NeuralCodes.exists_realization_two
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: A code with ∅ and a unique maximal word is realized by open convex sets in the plane.
+  - source: Proposition 2.6
+    lean: NeuralCodes.exists_realization_two_of_disjoint
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: A code with ∅ and pairwise disjoint facets is realized by open convex sets in the plane.
+  - source: Supplementary Text S1 (minimal code)
+    lean: NeuralCodes.minimumCode_eq_maxIntersections
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: For n ≤ 4 the minimal code consists of ∅ and the intersections of facets.
+  - source: Supplementary Text S1 (last proposition)
+    lean: NeuralCodes.isConvex_iff_of_minimumCode_eq
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: If the minimal code consists of all intersections of facets, convexity and max-intersection-completeness
+      agree.
+  - source: Supplementary Text S3 (k-dimensional faces)
+    lean: NeuralCodes.lt_of_isConvexRealizable
+    module: ../../papers/1803.11516/NeuralCodes/MaxIntersection.lean
+    status: proved
+    note: If every k + 1 neurons lie in a common word and the full word is missing, a realization by convex
+      sets has dimension greater than k.
 literature:
   survey_row: 103
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: 00b09250e
   publication_approved: true
   source_basis: primary
   topics:
   - convex-geometry
   source_evidence:
-  - 'https://arxiv.org/abs/1508.00150v4 (TeX and PDF of v4, 21 December 2016: Theorem 1.3 and Lemma 1.4,
-    p. 4; §1.1; Proposition 4.8 in §4.2; read on 2026-12-21)'
+  - 'https://arxiv.org/abs/1508.00150v4 (TeX and PDF of v4: Theorem 1.3, Lemma 1.4, Corollary 1.6, Propositions
+    1.7 and 1.8, Lemma 2.5, Proposition 2.6, Supplementary Texts S1 and S3)'
   - Bibliography of arXiv:1803.11516 (journal reference)
   formalization_credit: Paper package 1803.11516 (NeuralCodes)
   audit_files:

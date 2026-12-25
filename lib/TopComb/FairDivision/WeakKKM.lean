@@ -24,8 +24,6 @@ gives membership in the closed preference sets.
 @[expose] public section
 
 -- Use the set of barycentric coordinates as in `TopComb.FairDivision.KKM`.
-set_option linter.deprecated false
-
 noncomputable section
 
 open Set Metric Filter
@@ -147,7 +145,7 @@ that at least `r` guests prefer some piece of positive length at every partition
 theorem isWeakKKMCover_iff (hrn : r ≤ n)
     (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) :
     IsWeakKKMCover r A ↔ (∀ i j, IsClosed (A i j)) ∧
-      ∀ x ∈ stdSimplex ℝ (Fin (d + 1)),
+      ∀ x ∈ simplex (Fin (d + 1)),
         r ≤ (Finset.univ.filter fun i => ∃ j, x ∈ A i j ∧ 0 < x j).card := by
   constructor
   · intro h
@@ -200,14 +198,14 @@ on pieces of positive length. The resulting partition works for every
 allowed set of absences. -/
 theorem weighted_matching_after_deletions (hkr : d + 1 ≤ r) (hrn : r ≤ n)
     (w : Fin n → Fin (d + 1) → (Fin (d + 1) → ℝ) → ℝ)
-    (hcont : ∀ i j, ContinuousOn (w i j) (stdSimplex ℝ (Fin (d + 1))))
-    (hw : ∀ i j x, x ∈ stdSimplex ℝ (Fin (d + 1)) → 0 ≤ w i j x)
-    (hadm : ∀ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
+    (hcont : ∀ i j, ContinuousOn (w i j) (simplex (Fin (d + 1))))
+    (hw : ∀ i j x, x ∈ simplex (Fin (d + 1)) → 0 ≤ w i j x)
+    (hadm : ∀ x ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
       ∃ i ∈ S, ∃ j, 0 < w i j x ∧ 0 < x j) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ C : Finset (Fin n),
+    ∃ x ∈ simplex (Fin (d + 1)), ∀ C : Finset (Fin n),
       C.card ≤ ⌈((r : ℝ) - (d + 1 : ℕ)) / (d + 1 : ℕ)⌉₊ →
         ∃ π : Fin (d + 1) ↪ Fin n, ∀ j, π j ∉ C ∧ 0 < w (π j) j x := by
-  let P := stdSimplex ℝ (Fin (d + 1))
+  let P := simplex (Fin (d + 1))
   let a (i j) (x : Fin (d + 1) → ℝ) := w i j x * x j
   let f (i) (x : Fin (d + 1) → ℝ) := ∑ j, a i j x
   have ha (i j x) (hx : x ∈ P) : 0 ≤ a i j x := mul_nonneg (hw i j x hx) (hx.1 j)
@@ -279,12 +277,12 @@ The point `x` is independent of the set `C` of absent guests. The injection
 `π` assigns piece `j` to a guest outside `C` who prefers that piece at `x`. -/
 theorem weak_kkm_after_deletions (hkr : d + 1 ≤ r) (hrn : r ≤ n)
     (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hA : IsWeakKKMCover r A) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ C : Finset (Fin n),
+    ∃ x ∈ simplex (Fin (d + 1)), ∀ C : Finset (Fin n),
       C.card ≤ ⌈((r : ℝ) - (d + 1 : ℕ)) / (d + 1 : ℕ)⌉₊ →
         ∃ π : Fin (d + 1) ↪ Fin n, ∀ j, π j ∉ C ∧ x ∈ A (π j) j := by
   let δ (m : ℕ) : ℝ := 1 / ((m : ℝ) + 1)
   have hδlim : Tendsto δ atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  have hex (m : ℕ) : ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ C : Finset (Fin n),
+  have hex (m : ℕ) : ∃ x ∈ simplex (Fin (d + 1)), ∀ C : Finset (Fin n),
       C.card ≤ ⌈((r : ℝ) - (d + 1 : ℕ)) / (d + 1 : ℕ)⌉₊ →
         ∃ π : Fin (d + 1) ↪ Fin n, ∀ j, π j ∉ C ∧ 0 < preferenceWeight (A (π j) j) (δ m) x := by
     apply weighted_matching_after_deletions hkr hrn (fun i j => preferenceWeight (A i j) (δ m))
@@ -295,7 +293,7 @@ theorem weak_kkm_after_deletions (hkr : d + 1 ≤ r) (hrn : r ≤ n)
       obtain ⟨i, hi, hij⟩ := mem_iUnion₂.mp hj
       exact ⟨i, hi, j, preferenceWeight_pos_of_mem (by unfold δ; positivity) hij, hp⟩
   choose x hx hmatch using hex
-  obtain ⟨p, hp, φ, hφ, hlim⟩ := (isCompact_stdSimplex ℝ (Fin (d + 1))).tendsto_subseq hx
+  obtain ⟨p, hp, φ, hφ, hlim⟩ := (compact_simplex (Fin (d + 1))).tendsto_subseq hx
   refine ⟨p, hp, fun C hC => ?_⟩
   have hfre : ∃ᶠ m in atTop, ∃ π : Fin (d + 1) ↪ Fin n, ∀ j,
       π j ∉ C ∧ 0 < preferenceWeight (A (π j) j) (δ (φ m)) (x (φ m)) :=
@@ -317,7 +315,7 @@ theorem weak_kkm_after_deletions (hkr : d + 1 ≤ r) (hrn : r ≤ n)
 choose a different guest for each piece so the corresponding sets intersect. -/
 theorem weak_kkm (hkn : d + 1 ≤ n) (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hA : IsWeakKKMCover (d + 1) A) :
-    ∃ π : Fin (d + 1) ↪ Fin n, (stdSimplex ℝ (Fin (d + 1)) ∩ ⋂ j, A (π j) j).Nonempty := by
+    ∃ π : Fin (d + 1) ↪ Fin n, (simplex (Fin (d + 1)) ∩ ⋂ j, A (π j) j).Nonempty := by
   obtain ⟨x, hx, hmatch⟩ := weak_kkm_after_deletions le_rfl hkn A hA
   obtain ⟨π, hπ⟩ := hmatch ∅ (by simp)
   exact ⟨π, x, hx, mem_iInter.mpr fun j => (hπ j).2⟩
@@ -334,7 +332,7 @@ def cakeCuts (x : Fin k → ℝ) (i : Fin (k + 1)) : ℝ :=
 
 /-- The endpoints of the consecutive pieces corresponding to a point of the
 simplex, as in arXiv:2110.03600, Section 2. Zero lengths give coincident cuts. -/
-theorem cakeCuts_spec {x : Fin k → ℝ} (hx : x ∈ stdSimplex ℝ (Fin k)) :
+theorem cakeCuts_spec {x : Fin k → ℝ} (hx : x ∈ simplex (Fin k)) :
     cakeCuts x 0 = 0 ∧ cakeCuts x (Fin.last k) = 1 ∧ Monotone (cakeCuts x) ∧
       ∀ j : Fin k, cakeCuts x j.succ - cakeCuts x j.castSucc = x j := by
   refine ⟨by simp [cakeCuts], ?_, ?_, fun j => ?_⟩
@@ -352,7 +350,7 @@ At each partition, any `n-r+1` guests include one who prefers a piece
 of positive length. The chosen partition precedes the choice of absentees. -/
 theorem fair_partition_after_deletions (hkr : d + 1 ≤ r) (hrn : r ≤ n)
     (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hc : ∀ i j, IsClosed (A i j))
-    (hh : ∀ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
+    (hh : ∀ x ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
       ∃ i ∈ S, ∃ j, x ∈ A i j ∧ 0 < x j) :
     ∃ u : Fin (d + 2) → ℝ, u 0 = 0 ∧ u (Fin.last (d + 1)) = 1 ∧ Monotone u ∧
       ∀ C : Finset (Fin n), C.card ≤ ⌈((r : ℝ) - (d + 1 : ℕ)) / (d + 1 : ℕ)⌉₊ →

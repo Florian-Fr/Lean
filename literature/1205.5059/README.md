@@ -7,9 +7,8 @@ Source: arXiv:1205.5059 — https://arxiv.org/abs/1205.5059
 
 Formalized in this collection; the authors of the paper were not involved.
 
-A smooth unit complex multiplier annihilating a finite integrable family, with applications to
-smooth orthogonalization. Unit-interval annihilation (weaker endpoint requirements than Theorem
-1.1), including a quantitative bound from the collection's paper.
+A smooth, compactly supported real phase g with ∫ fⱼ e^{ig} = 0 for finitely many integrable
+functions, with applications to smooth orthogonalization. Theorem 1.1 and Corollaries 1.2 and 1.3.
 
 Formalization: papers/1906.04417; library TopComb.
 
@@ -23,6 +22,11 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Paper | Lean | Status | Note |
 | --- | --- | --- | --- |
+| Theorem 1.1 | `TopComb.lazarev_lieb_compact_support` | proved | For integrable complex functions f₁,…,fₙ on (0,1) there is a smooth real function g with compact support in (0,1) such that every fⱼ e^{ig} has integral zero. |
+| Corollary 1.2 | `TopComb.exists_smooth_phase_euclidean` | proved | The same on ℝᴺ, N ≥ 1, with a smooth real function g. |
+| Corollary 1.3 | `TopComb.exists_smooth_phases_orthogonal_euclidean` | proved | For functions in L²(ℝᴺ) there are smooth real functions gⱼ such that the functions fⱼ e^{i gⱼ} are pairwise orthogonal. |
+| Corollary 1.3 (general form) | `TopComb.exists_smooth_phases_orthogonal` | proved | The version for functions in L² of a measure space with a real function q whose level sets have measure zero; the phases are smooth functions of q. |
+| Theorem 1.1 (general form) | `TopComb.exists_smooth_phase` | proved | The version for integrable functions on a measure space with a real function q whose level sets have measure zero; the phase is a smooth compactly supported function of q. |
 | Theorem 1.1 (weaker conclusion) | `NonlinearLL.lazarev_lieb_unbounded` | proved-weaker | Paper gives g∈C_c^∞(0,1;ℝ) with ∫fⱼe^{ig}=0. Lean gives a unit-circle-valued smooth h on [0,1] for complex interval-integrable data; SmoothCircleMap in Spaces.lean requires ContDiffOn and unit norm, not h=1 near the endpoints. |
 | Theorem 1.1 (quantitative variant, weaker endpoint condition) | `NonlinearLL.lazarev_lieb` | proved-weaker | Also bounds the library's W¹,¹ quantity by 1+2πn; this bound is not asserted in the 2013 paper, and does not impose compact support on a phase. |
 
@@ -30,28 +34,33 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean | Source | Audit |
 | --- | --- | --- |
+| `TopComb.lazarev_lieb_compact_support` | [Lean file](../../lib/TopComb/HobbyRice/SmoothPhase.lean) | [Audit](../../lib/Audit/HobbyRiceSmoothPhase.lean) |
+| `TopComb.exists_smooth_phase_euclidean` | [Lean file](../../lib/TopComb/HobbyRice/SmoothPhase.lean) | [Audit](../../lib/Audit/HobbyRiceSmoothPhase.lean) |
+| `TopComb.exists_smooth_phases_orthogonal_euclidean` | [Lean file](../../lib/TopComb/HobbyRice/SmoothPhase.lean) | [Audit](../../lib/Audit/HobbyRiceSmoothPhase.lean) |
+| `TopComb.exists_smooth_phases_orthogonal` | [Lean file](../../lib/TopComb/HobbyRice/SmoothPhase.lean) | [Audit](../../lib/Audit/HobbyRiceSmoothPhase.lean) |
+| `TopComb.exists_smooth_phase` | [Lean file](../../lib/TopComb/HobbyRice/SmoothPhase.lean) | [Audit](../../lib/Audit/HobbyRiceSmoothPhase.lean) |
 | `NonlinearLL.lazarev_lieb_unbounded` | [Lean file](../../papers/1906.04417/NonlinearLL/Main.lean) | [Audit](../../papers/1906.04417/Audit.lean) |
 | `NonlinearLL.lazarev_lieb` | [Lean file](../../papers/1906.04417/NonlinearLL/Main.lean) | [Audit](../../papers/1906.04417/Audit.lean) |
 
 ## Differences from the paper
 
-Printed compactly supported real phase, hence multiplier equal to 1 in neighborhoods of both
-endpoints, is stronger than the Lean smooth-circle-map conclusion. The Lean theorem works directly
-for complex data, which the paper notes by taking real and imaginary parts.
+The Lean theorems work directly for complex data, which the paper notes by taking real and imaginary
+parts.
+
+The proof differs from the paper: it does not pass through Theorem 2.1, which is the special case
+used in the paper's own proof and has no separate Lean statement.
+
+Corollaries 1.2 and 1.3 are stated on ℝᴺ with N ≥ 1, as the paper implicitly does; the dimension is
+written N + 1 in Lean.
 
 The bound ‖h‖_{W^{1,1}} ≤ 1 + 2πn added by NonlinearLL.lazarev_lieb is Corollary 1.4 of
 arXiv:1906.04417 (F. Frick, M. Superdock), where the theorem is stated in the form of that paper's
 Theorem 1.2; it is not part of the 2013 paper.
 
-The Lean h is C^∞ on the closed interval [0, 1] (ContDiffOn) with |h| = 1 there; it can be written
-e^{ig} with g smooth on [0, 1], but g is not asserted to have compact support in (0, 1).
-
 
 ## Not formalized
 
-- Compactly supported phase conclusion, Corollary 1.2 on ℝᴺ and Corollary 1.3 on smooth
-  orthogonalization in L²(ℝᴺ), separate Theorem 2.1 and auxiliary results are not mapped.
-- Theorem 2.1 is the special case used in the paper's own proof; it has no separate Lean statement.
+- Theorem 2.1 is a special case and has no separate Lean statement.
 
 ## Sources consulted
 

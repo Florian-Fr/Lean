@@ -14,6 +14,8 @@ public import GeodesicComplexity.TetraBound
 public import GeodesicComplexity.OctaBound
 public import GeodesicComplexity.Unfolding
 public import GeodesicComplexity.StarConvex
+public import GeodesicComplexity.PolynomialStrata
+public import GeodesicComplexity.TetraUpper
 
 /-!
 # Geodesic complexity of the octahedron, and an algorithm for cut loci on convex polyhedra

@@ -12,7 +12,9 @@ public import ColorfulKomiya.ProductSimplex
 public import ColorfulKomiya.Separated
 public import ColorfulKomiya.SimplexFaces
 public import ColorfulKomiya.General
+public import ColorfulKomiya.NoProjectivePlane
 public import ColorfulKomiya.BalancedCoalitions
+public import ColorfulKomiya.BalancedGames
 public import ColorfulKomiya.AdmissibleSubfamilies
 public import ColorfulKomiya.DualCoalitions
 

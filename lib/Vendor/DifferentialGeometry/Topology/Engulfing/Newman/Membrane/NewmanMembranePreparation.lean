@@ -1,3 +1,8 @@
+/-
+This file is modified. Source: qinz1yang/differential-geometry at revision
+260d78bde1734eea2c25ed8b015c254d680f481f. The changes are listed in
+`Vendor/DifferentialGeometry/MODIFICATIONS.md`: connectivity of a pair in Newman's theorem.
+-/
 module
 
 public import DifferentialGeometry.Topology.Engulfing.Newman.Induction.NewmanProblem
@@ -379,12 +384,11 @@ theorem exists_newmanPreparedMembrane {n p q : ℕ}
         x.1 ∈ (coneSplit (Fin.last (q + 1))).lowerRoof (coneVertices v) → F x ∈ P.openSet := by
     cases q with
     | zero =>
-      let : PathConnectedSpace M := P.connectivity.pathConnectedSpace
       exact exists_vertex_cone_membrane P.source P.source_finite v hv hf P.openSet
-        P.connectivity.nonempty P.map
+        P.connectivity.joined P.map
     | succ r =>
       exact exists_face_cone_membrane P.source P.source_finite v hv hf P.openSet P.map hboundary
-        (P.connectivity.inside r (by omega)) (P.connectivity.ambient (r + 1) (by omega))
+        (P.connectivity.compress r (by omega))
   obtain ⟨F, hF, hroof⟩ := hmembrane
   refine ⟨⟨v, hv, hvs, hf, hprincipal, F, hF, hroof, ?_⟩⟩
   intro x hx

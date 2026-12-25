@@ -148,6 +148,7 @@ machine-readable form.
 | Corollary 6.13, finite interval sums with infinite deaths | `nonempty_persistencePartialMatching_of_interleaving_with_essential`, `persistenceBottleneckDistance_le_interleavingDist_with_essential` | [`PersistenceEssentialFinite.lean`](MetricReconstruction/PersistenceEssentialFinite.lean) |
 | Corollary 6.13, open and closed Rips bottleneck stability on totally bounded spaces | `corollary_6_13_closed_totallyBounded`, `corollary_6_13_open_totallyBounded`, `nonempty_openClosedRipsDiagramMatching_zero` | [`RipsDiagramStability.lean`](MetricReconstruction/RipsDiagramStability.lean) |
 | Corollary 6.13, algebraic stability for arbitrary q-tame modules | `nonempty_persistenceFiniteDiagramMatching_of_qTame_interleaving`, `nonempty_persistenceDiagramMatching_of_qTame_interleaving`, `persistenceDiagramBottleneckDistance_le_interleavingDist` | [`PersistenceTameDiagramStability.lean`](MetricReconstruction/PersistenceTameDiagramStability.lean) |
+| Algebraic stability for q-tame modules indexed by ℝ (Chazal, Cohen-Steiner, Glisse, Guibas, Oudot, 2009), with the existence of diagrams | `hasIntervalMatching_of_interleaving`, `intervalBottleneckDistance_le_interleavingDist`, `IsRealQTame.exists_isIntervalDiagram`, `IsIntervalDiagram.hasIntervalMatching_zero` | [`PersistenceRealLineStability.lean`](MetricReconstruction/PersistenceRealLineStability.lean), [`PersistenceRealLineExistence.lean`](MetricReconstruction/PersistenceRealLineExistence.lean) |
 | Corollary 6.13, full undecorated diagrams and the finite-essential splitting | `persistenceDiagramBar_locallyFinite`, `persistenceDiagramBottleneckDistance_eq_max` | [`PersistenceTameFullDiagram.lean`](MetricReconstruction/PersistenceTameFullDiagram.lean) |
 | Corollary 6.13, upper truncation preserves interleavings and labels below the cutoff | `IsQTamePersistenceModule.truncateAt`, `persistenceTruncateAtInterleaving`, `persistenceFiniteDiagramLabelTruncateAtEquiv`, `persistenceFiniteDiagramLabelTruncateAtEquiv_bar` | [`PersistenceTameTruncation.lean`](MetricReconstruction/PersistenceTameTruncation.lean) |
 | Corollary 6.13, stability for eventually zero q-tame modules | `nonempty_persistenceFiniteDiagramMatching_of_interleaving`, `persistenceFiniteDiagramBottleneckDistance_le_interleavingDist` | [`PersistenceTameFiniteDiagramStability.lean`](MetricReconstruction/PersistenceTameFiniteDiagramStability.lean) |
@@ -810,6 +811,18 @@ homotopy inverses.
 | thickenings with dense high-dimensional laws are incomplete | `not_completeSpace_of_forall_exists` | [`Completeness.lean`](MetricReconstruction/Completeness.lean) |
 | Adams–Mirth, Theorem 4.5. For a Euclidean subset of reach at least τ and 0 < r < τ, the ambient and intrinsic Čech thickenings with open or closed balls are homotopy equivalent to the set; the printed proof gives a strong deformation retraction onto the Dirac copy, which is the form proved here. The paper uses scale 2r. | `PositiveReach.adams_mirth_theorem_4_5_ambient_lt`, `PositiveReach.adams_mirth_theorem_4_5_ambient_le`, `PositiveReach.adams_mirth_theorem_4_5_intrinsic_lt`, `PositiveReach.adams_mirth_theorem_4_5_intrinsic_le` | [`PositiveReachCech.lean`](MetricReconstruction/PositiveReachCech.lean) |
 
+### Related results
+
+Stability of persistence diagrams and Hausmann's theorem:
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Cohen-Steiner, Edelsbrunner and Harer (2007): stability of the diagrams of sublevel sets, distance functions and homology inference | `sublevel_bottleneckDistance_le_norm`, `infDist_bottleneckDistance_le`, `homology_inference` | [`SublevelStability.lean`](MetricReconstruction/SublevelStability.lean) |
+| Chazal, de Silva and Oudot (arXiv:1207.3885): q-tameness and stability for Dowker and ambient Čech filtrations | `isQTameReal_dowker`, `isQTameReal_ambientCech`, `ambientCech_bottleneckDistance_le` | [`GeometricComplexStability.lean`](MetricReconstruction/GeometricComplexStability.lean) |
+| Stability for metric spaces with functions, after Chazal et al. (2009) | `isQTameReal_functionRips`, `functionRips_bottleneckDistance_le` | [`GeometricComplexStability.lean`](MetricReconstruction/GeometricComplexStability.lean) |
+| q-tameness of Vietoris–Rips filtrations and countable dimension in the open convention (arXiv:1207.3885) | `isQTame_vietorisRipsLe_realization`, `rank_homology_vietorisRipsLt_le_aleph0` | [`OpenRipsCountable.lean`](MetricReconstruction/OpenRipsCountable.lean) |
+| Hausmann (1995): Vietoris–Rips complexes of complete and compact Riemannian manifolds at small scales | `nonempty_homotopyEquiv_realization_vietorisRipsLt`, `exists_realization_vietorisRipsLt_scale` | [`HausmannRealization.lean`](MetricReconstruction/HausmannRealization.lean) |
+
 ## Dependencies
 
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
@@ -1001,6 +1014,9 @@ MetricReconstruction/RipsOpenBarcode.lean  Exact finite open Rips barcodes and s
 MetricReconstruction/PersistenceEssentialFinite.lean  Finite interval sum matching with infinite deaths
 MetricReconstruction/RipsDiagramStability.lean  All-degree bottleneck stability of open and closed Rips thickenings
 MetricReconstruction/PersistenceTameDiagramStability.lean  Algebraic stability of full undecorated q-tame diagrams
+MetricReconstruction/PersistenceRealLineDiagram.lean  Diagrams of persistence modules indexed by the real numbers
+MetricReconstruction/PersistenceRealLineStability.lean  Algebraic stability for modules indexed by the real numbers
+MetricReconstruction/PersistenceRealLineExistence.lean  Existence and uniqueness of these diagrams
 MetricReconstruction/PersistenceTameFullDiagram.lean  Full diagram and independent bottleneck bounds for its two parts
 MetricReconstruction/PersistenceTameTruncation.lean  Common upper truncation and preservation of bars before the cutoff
 MetricReconstruction/PersistenceTameFiniteDiagramStability.lean  Canonical diagram matching for eventually zero q-tame modules
@@ -1068,6 +1084,11 @@ MetricReconstruction/OpenReconstruction.lean    Reconstruction on a half-open sc
 MetricReconstruction/OpenVietoris.lean          Open covers, ambient Čech and induced maps
 MetricReconstruction/PositiveReach.lean         Euclidean Rips thickenings below the reach
 MetricReconstruction/PositiveReachCech.lean     Čech reconstruction below the reach
+MetricReconstruction/RealPersistence.lean              persistence modules over the real numbers
+MetricReconstruction/SublevelStability.lean            stability for sublevel sets of functions
+MetricReconstruction/GeometricComplexStability.lean    stability for Dowker, Čech and witness complexes
+MetricReconstruction/OpenRipsCountable.lean            Vietoris–Rips homology of totally bounded spaces
+MetricReconstruction/HausmannRealization.lean          Hausmann's theorem for Riemannian manifolds
 ```
 
 ## License and authorship

@@ -9,7 +9,7 @@ public import TauCeti.Analysis.Convex.SimplicialComplex.Interpolation
 /-!
 # PL collars from projective maps
 
-The radial structure around a point `c` (the cone neighbourhoods of Weber's Step B, `HW/FKTW12`)
+The radial structure around a point `c` (the cone neighbourhoods of Weber's Step B)
 is not PL: the map `(y, t) ↦ c + t (y - c)` is bilinear. It is **projective** after the change of
 parameter `t ↦ (1 - θ t)⁻¹`: `projR c θ (y, t) = c + (1 - θ t)⁻¹ • (y - c)` has a common
 denominator, so it carries convex hulls of point sets with `1 - θ t > 0` onto convex hulls

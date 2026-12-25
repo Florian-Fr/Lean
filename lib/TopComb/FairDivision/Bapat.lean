@@ -29,9 +29,6 @@ ordering contributes `±1`. This signed form is the version of Bapat's theorem s
 noncomputable section
 
 -- The fair-division library uses Mathlib's set-valued standard simplex.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Finset Matrix Geometry
 open scoped BigOperators
 
@@ -69,7 +66,7 @@ theorem sum_powerset_sum_piFinset {α R : Type*} [Fintype α] [DecidableEq α] [
     rw [h', h]
     by_cases hA : A = Finset.univ
     · simp [hA]
-    · rw [if_neg hA, if_neg (fun h0 => hA (Finset.compl_eq_empty_iff A |>.mp h0))]
+    · rw [ite_eq_right hA, ite_eq_right (fun h0 => hA (Finset.compl_eq_empty_iff A |>.mp h0))]
   calc ∑ S ∈ (Finset.univ : Finset α).powerset, (-1 : R) ^ (Fintype.card α - S.card) *
         ∑ φ ∈ Fintype.piFinset (fun _ => S), F φ
       = ∑ S ∈ (Finset.univ : Finset α).powerset, ∑ φ : α → α,
@@ -197,7 +194,7 @@ theorem orientation_comp_perm (w : Fin (n + 1) → Fin (n + 1) → ℝ)
   rcases Int.units_eq_one_or (Equiv.Perm.sign τ) with h | h <;> simp [h, Left.sign_neg]
 
 theorem det_ne_zero_of_mem_facetOrderings {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1))) {w : Fin (n + 1) → Fin (n + 1) → ℝ}
+    (hspace : T.space = simplex (Fin (n + 1))) {w : Fin (n + 1) → Fin (n + 1) → ℝ}
     (hw : w ∈ facetOrderings T) : (Matrix.of w).det ≠ 0 := by
   classical
   obtain ⟨hinj, hface⟩ := hw
@@ -210,7 +207,7 @@ theorem det_ne_zero_of_mem_facetOrderings {T : SimplicialComplex ℝ (Fin (n + 1
   exact ((Matrix.isUnit_iff_isUnit_det _).mp hunit).ne_zero
 
 theorem orientation_mul_self {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1))) {w : Fin (n + 1) → Fin (n + 1) → ℝ}
+    (hspace : T.space = simplex (Fin (n + 1))) {w : Fin (n + 1) → Fin (n + 1) → ℝ}
     (hw : w ∈ facetOrderings T) : orientation w * orientation w = 1 := by
   unfold orientation
   rcases lt_or_gt_of_ne (det_ne_zero_of_mem_facetOrderings hspace hw) with h | h
@@ -259,7 +256,7 @@ theorem cons_mem_facetOrderings {r : Fin (n + 1) → Fin (n + 2) → ℝ} {x : F
     (Fin.cons x r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T ↔
       x ∉ Finset.univ.image r ∧ Function.Injective r ∧
         insert x (Finset.univ.image r) ∈ T.faces := by
-  simp only [facetOrderings, Set.mem_setOf_eq, Fin.cons_injective_iff, image_cons,
+  simp only [facetOrderings, Set.mem_ofPred_eq, Fin.cons_injective_iff, image_cons,
     Finset.mem_image, Finset.mem_univ, true_and, Set.mem_range, and_assoc]
 
 theorem ridge_mem_faces {r : Fin (n + 1) → Fin (n + 2) → ℝ} {x : Fin (n + 2) → ℝ}
@@ -270,7 +267,7 @@ theorem ridge_mem_faces {r : Fin (n + 1) → Fin (n + 2) → ℝ} {x : Fin (n + 
   rw [Finset.card_image_of_injective _ hr, Finset.card_univ, Fintype.card_fin]
 
 /-- **Two facets on a ridge have opposite orientations.** -/
-theorem det_cons_mul_det_cons_neg (hspace : T.space = stdSimplex ℝ (Fin (n + 2)))
+theorem det_cons_mul_det_cons_neg (hspace : T.space = simplex (Fin (n + 2)))
     {r : Fin (n + 1) → Fin (n + 2) → ℝ} {x y : Fin (n + 2) → ℝ} (hxy : x ≠ y)
     (hx : (Fin.cons x r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T)
     (hy : (Fin.cons y r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T) :
@@ -316,7 +313,7 @@ theorem det_cons_mul_det_cons_neg (hspace : T.space = stdSimplex ℝ (Fin (n + 2
     exact key (firstRowDet r) hχρ hxp hyp
 
 /-- **At most two facets on a ridge**, in the form used for the pairing. -/
-theorem eq_of_three_apexes (hspace : T.space = stdSimplex ℝ (Fin (n + 2)))
+theorem eq_of_three_apexes (hspace : T.space = simplex (Fin (n + 2)))
     {r : Fin (n + 1) → Fin (n + 2) → ℝ} {x y z : Fin (n + 2) → ℝ}
     (hx : (Fin.cons x r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T)
     (hy : (Fin.cons y r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T)
@@ -376,7 +373,7 @@ theorem det_cons_of_coord_zero {r : Fin (n + 1) → Fin (n + 2) → ℝ} (hr : �
     Fin.succAbove_zero]
   congr 2
 
-theorem coord_pos_of_cons (hspace : T.space = stdSimplex ℝ (Fin (n + 2)))
+theorem coord_pos_of_cons (hspace : T.space = simplex (Fin (n + 2)))
     {r : Fin (n + 1) → Fin (n + 2) → ℝ} (hr : ∀ k, r k 0 = 0) {x : Fin (n + 2) → ℝ}
     (hx : (Fin.cons x r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T) : 0 < x 0 := by
   have h0 := det_ne_zero_of_mem_facetOrderings hspace hx
@@ -386,7 +383,7 @@ theorem coord_pos_of_cons (hspace : T.space = stdSimplex ℝ (Fin (n + 2)))
   exact lt_of_le_of_ne hnn (fun h => h0 (by rw [← h, zero_mul]))
 
 /-- A ridge on the facet `x₀ = 0` has only one apex. -/
-theorem eq_of_coord_zero (hspace : T.space = stdSimplex ℝ (Fin (n + 2)))
+theorem eq_of_coord_zero (hspace : T.space = simplex (Fin (n + 2)))
     {r : Fin (n + 1) → Fin (n + 2) → ℝ} (hr : ∀ k, r k 0 = 0) {x y : Fin (n + 2) → ℝ}
     (hx : (Fin.cons x r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T)
     (hy : (Fin.cons y r : Fin (n + 2) → Fin (n + 2) → ℝ) ∈ facetOrderings T) : y = x := by
@@ -469,7 +466,7 @@ theorem sum_tailDet_succAbove (hfin : T.faces.Finite) (g : (Fin (n + 2) → ℝ)
 lies in two facets of opposite orientations, and a boundary ridge in another facet `x_c = 0` makes
 the coordinate `c` of `g` vanish. -/
 theorem sum_tailDet_eq_sum_filter (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 2))) (g : (Fin (n + 2) → ℝ) → Fin (n + 2) → ℝ)
+    (hspace : T.space = simplex (Fin (n + 2))) (g : (Fin (n + 2) → ℝ) → Fin (n + 2) → ℝ)
     (hsupp : ∀ v ∈ T.vertices, ∀ a, v a = 0 → g v a = 0) :
     ∑ w ∈ facetOrderingsFinset T hfin, orientation w * tailDet g (Fin.tail w) =
       ∑ w ∈ facetOrderingsFinset T hfin with ∀ k : Fin (n + 1), w k.succ 0 = 0,
@@ -511,7 +508,7 @@ theorem sum_tailDet_eq_sum_filter (hfin : T.faces.Finite)
       _ (hc _ (Finset.mem_image_of_mem _ (Finset.mem_univ k)))
   have hother : ∀ w ∈ facetOrderingsFinset T hfin, ∀ h : P w,
       ι w = Fin.cons h.choose (Fin.tail w) :=
-    fun w _ h => dif_pos h
+    fun w _ h => dite_eq_left h
   refine Finset.sum_involution (fun w _ => ι w) ?_ ?_ ?_ ?_
   · intro w hw
     have hwW := (Finset.mem_filter.mp hw).1
@@ -524,7 +521,7 @@ theorem sum_tailDet_eq_sum_filter (hfin : T.faces.Finite)
       linear_combination (tailDet g (Fin.tail w)) * sign_add_sign_of_mul_neg hneg
     · have h0 := hzero w hw hP
       simp only [hf] at h0
-      simp only [ι, dif_neg hP, h0, add_zero]
+      simp only [ι, dite_eq_right hP, h0, add_zero]
   · intro w hw hfw
     have hwW := (Finset.mem_filter.mp hw).1
     by_cases hP : P w
@@ -540,7 +537,7 @@ theorem sum_tailDet_eq_sum_filter (hfin : T.faces.Finite)
     · rw [hother w hwW hP]
       refine Finset.mem_filter.mpr ⟨mem_facetOrderingsFinset.mpr hP.choose_spec.2, ?_⟩
       simpa only [Fin.cons_succ, Fin.tail] using hB
-    · simp only [ι, dif_neg hP]
+    · simp only [ι, dite_eq_right hP]
       exact hw
   · intro w hw
     have hwW := (Finset.mem_filter.mp hw).1
@@ -566,13 +563,13 @@ theorem sum_tailDet_eq_sum_filter (hfin : T.faces.Finite)
         (Ne.symm hP.choose_spec.1) (Ne.symm hne')
       rw [← this, Fin.cons_self_tail]
     · change ι (ι w) = w
-      simp only [ι, dif_neg hP]
+      simp only [ι, dite_eq_right hP]
 
 /-- **The boundary term.** The facet orderings whose ridge `w₁, …, w_{n+1}` lies in the facet
 `x₀ = 0` correspond to the facet orderings of the triangulation induced on that facet, with the
 same orientation. -/
 theorem sum_filter_eq_sum_facetBoundaryComplex (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 2))) (g : (Fin (n + 2) → ℝ) → Fin (n + 2) → ℝ) :
+    (hspace : T.space = simplex (Fin (n + 2))) (g : (Fin (n + 2) → ℝ) → Fin (n + 2) → ℝ) :
     ∑ w ∈ facetOrderingsFinset T hfin with ∀ k : Fin (n + 1), w k.succ 0 = 0,
         orientation w * tailDet g (Fin.tail w) =
       ∑ r ∈ facetOrderingsFinset (facetBoundaryComplex T 0) (finite_facetBoundaryComplex hfin 0),
@@ -688,8 +685,8 @@ end Stokes
 
 section Main
 
-/-- `stdSimplex ℝ (Fin 1)` is the single point `1`. -/
-theorem eq_one_of_mem_stdSimplex_fin_one {v : Fin 1 → ℝ} (hv : v ∈ stdSimplex ℝ (Fin 1)) :
+/-- `simplex (Fin 1)` is the single point `1`. -/
+theorem eq_one_of_mem_stdSimplex_fin_one {v : Fin 1 → ℝ} (hv : v ∈ simplex (Fin 1)) :
     v = fun _ => 1 := by
   have h := hv.2
   rw [Fin.sum_univ_one] at h
@@ -701,7 +698,7 @@ vertices of a triangulation `T` of the standard simplex to vectors with coordina
 with `g(v)_a = 0` whenever `v_a = 0`. Then the sum over all facet orderings `w` of the
 orientation of `w` times `det[g(w₀), …, g(w_n)]` is `(n + 1)! s^{n+1}`. -/
 theorem sum_sign_mul_det : ∀ (n : ℕ) (T : SimplicialComplex ℝ (Fin (n + 1) → ℝ))
-    (hfin : T.faces.Finite), T.space = stdSimplex ℝ (Fin (n + 1)) →
+    (hfin : T.faces.Finite), T.space = simplex (Fin (n + 1)) →
     ∀ (g : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ) (s : ℝ),
     (∀ v ∈ T.vertices, ∀ a, v a = 0 → g v a = 0) → (∀ v ∈ T.vertices, ∑ a, g v a = s) →
     ∑ w ∈ facetOrderingsFinset T hfin, orientation w * (Matrix.of fun k => g (w k)).det =
@@ -709,7 +706,7 @@ theorem sum_sign_mul_det : ∀ (n : ℕ) (T : SimplicialComplex ℝ (Fin (n + 1)
   | 0, T, hfin, hspace, g, s, _, hsum => by
     classical
     set e : Fin 1 → ℝ := fun _ => 1 with he
-    have heΔ : e ∈ stdSimplex ℝ (Fin 1) := by
+    have heΔ : e ∈ simplex (Fin 1) := by
       refine ⟨fun _ => zero_le_one, ?_⟩
       simp [he]
     obtain ⟨t, ht, -⟩ := T.mem_space_iff.mp (hspace ▸ heΔ)
@@ -733,7 +730,7 @@ theorem sum_sign_mul_det : ∀ (n : ℕ) (T : SimplicialComplex ℝ (Fin (n + 1)
     rw [Fin.sum_univ_one] at h1
     simpa [orientation, Matrix.det_fin_one, he] using h1
   | n + 1, T, hfin, hspace, g, s, hsupp, hsum => by
-    have hspace' : (facetBoundaryComplex T 0).space = stdSimplex ℝ (Fin (n + 1)) :=
+    have hspace' : (facetBoundaryComplex T 0).space = simplex (Fin (n + 1)) :=
       (space_facetBoundaryComplex hfin hspace 0).trans (geometry_stdSimplex_eq n)
     have ih := sum_sign_mul_det n (facetBoundaryComplex T 0) (finite_facetBoundaryComplex hfin 0)
       hspace' (fun y (a : Fin (n + 1)) => g (coordLift n 0 y) a.succ) s
@@ -826,7 +823,7 @@ triangulation of the standard simplex, the sum over the facet orderings `w` of t
 `w` times the sign of the color permutation `j ↦ c_j(w_j)` (zero if it is not a permutation) is
 `(n + 1)!`. -/
 theorem sum_sign_mul_colorDet {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = simplex (Fin (n + 1)))
     (c : Fin (n + 1) → (Fin (n + 1) → ℝ) → Fin (n + 1)) (hc : ∀ j, IsSpernerLabeling T (c j)) :
     ∑ w ∈ facetOrderingsFinset T hfin, orientation w * colorDet c w = (n + 1).factorial := by
   classical
@@ -885,7 +882,7 @@ of the standard simplex `Δ_n`, there are at least `(n + 1)!` pairs of a facet `
 ordering `v₀, …, v_n` of its vertices such that `{c₀(v₀), …, c_n(v_n)}` is the set of all
 colors. -/
 theorem factorial_le_ncard_colorful {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = simplex (Fin (n + 1)))
     (c : Fin (n + 1) → (Fin (n + 1) → ℝ) → Fin (n + 1)) (hc : ∀ j, IsSpernerLabeling T (c j)) :
     (n + 1).factorial ≤ {p : Finset (Fin (n + 1) → ℝ) × (Fin (n + 1) → Fin (n + 1) → ℝ) |
       p.1 ∈ T.faces ∧ p.1.card = n + 1 ∧ Finset.univ.image p.2 = p.1 ∧
@@ -904,7 +901,7 @@ theorem factorial_le_ncard_colorful {T : SimplicialComplex ℝ (Fin (n + 1) → 
         Finset.univ.image (fun j => c j (p.2 j)) = Finset.univ} =
       (fun w => (Finset.univ.image w, w)) '' (B : Set (Fin (n + 1) → Fin (n + 1) → ℝ)) := by
     ext ⟨σ, v⟩
-    simp only [Set.mem_setOf_eq, Set.mem_image, Finset.mem_coe, B, W, Finset.mem_filter,
+    simp only [Set.mem_ofPred_eq, Set.mem_image, Finset.mem_coe, B, W, Finset.mem_filter,
       mem_facetOrderingsFinset, Prod.mk.injEq]
     constructor
     · rintro ⟨hσ, hcard, himg, hcol⟩
@@ -944,7 +941,7 @@ theorem factorial_le_ncard_colorful {T : SimplicialComplex ℝ (Fin (n + 1) → 
 triangulation of the standard simplex, some facet has an ordering `v₀, …, v_n` of its vertices
 such that `{c₀(v₀), …, c_n(v_n)}` is the set of all colors. -/
 theorem exists_colorful_facet {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = simplex (Fin (n + 1)))
     (c : Fin (n + 1) → (Fin (n + 1) → ℝ) → Fin (n + 1)) (hc : ∀ j, IsSpernerLabeling T (c j)) :
     ∃ σ ∈ T.faces, σ.card = n + 1 ∧ ∃ v : Fin (n + 1) → Fin (n + 1) → ℝ,
       Finset.univ.image v = σ ∧ Finset.univ.image (fun j => c j (v j)) = Finset.univ := by

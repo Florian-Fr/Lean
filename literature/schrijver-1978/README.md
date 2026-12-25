@@ -11,7 +11,7 @@ Stable n-subsets in a cyclically ordered set induce a Kneser subgraph with the s
 as Kneser graphs, and this induced subgraph is vertex-critical. Theorems 2–3. Theorem 1 supplies the
 Gale-type geometric ingredient through vendored PaperLib.
 
-Formalization: TopComb; Theorem 1 uses vendored PaperLib..
+Formalization: TopComb; Theorem 1 uses vendored PaperLib.
 
 **Review status:** Statement-level comparison; the differences listed here are the formalizers'
 reading and have not yet been confirmed by the maintainer.

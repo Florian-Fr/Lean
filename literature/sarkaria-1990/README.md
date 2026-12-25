@@ -11,7 +11,7 @@ Generalizes the chromatic theorem from pairwise disjoint subsets to j-wise disjo
 sharp threshold. The j=2 special case currently matched; the j-wise form is not established by this
 comparison.
 
-Formalization: TopComb; AI coding agents under the direction of Florian Frick..
+Formalization: TopComb; AI coding agents under the direction of Florian Frick.
 
 **Review status:** Statement-level comparison; the differences listed here are the formalizers'
 reading and have not yet been confirmed by the maintainer.

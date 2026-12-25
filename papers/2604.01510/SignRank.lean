@@ -8,6 +8,7 @@ public import SignRank.VC
 public import SignRank.GHDUpper
 public import SignRank.Rips
 public import SignRank.GHD
+public import SignRank.GHDLogBound
 public import SignRank.Subcomplex
 public import SignRank.Height
 public import SignRank.Hadamard
@@ -21,6 +22,7 @@ public import SignRank.PlaneSignRank
 public import SignRank.VCvsCoindex
 public import SignRank.Questions
 public import SignRank.FLM
+public import SignRank.OrderTypes
 
 /-!
 # A ℤ₂–topological framework for sign-rank lower bounds

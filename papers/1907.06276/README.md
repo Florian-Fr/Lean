@@ -65,9 +65,9 @@ machine-readable form.
 | §5, `VR^m(S¹; 2π/3) ≃ S³` | `vrm_two_pi_div_three` | [`Proposition30.lean`](ThickeningsOrbitopes/Proposition30.lean) |
 
 **Not formalized:** Theorem 8 (Adamaszek–Adams, cited), the homotopy types of `VR(S¹; r)`, which
-the proofs of Theorems 1 and 2 here do not use; Conjecture 6 (open), stated as a definition;
-Conjecture 22 for `k ≥ 2` (open), except for `k = 2` at `r = 2π/3` (Proposition 30); it is stated
-as a definition.
+the proofs of Theorems 1 and 2 here do not use; Conjecture 6, which was proved by Moy (Theorem 2 of
+[arXiv:2206.03539](https://arxiv.org/abs/2206.03539)) and is stated here as a definition; Conjecture 22
+for `k ≥ 2`, except for `k = 2` at `r = 2π/3` (Proposition 30); it is stated as a definition.
 
 ## Definitions
 

@@ -3,8 +3,7 @@ version: v0.4
 project:
   name: A Note on Vertex List Colouring in Lean
   description: Sufficient list-coloring condition via independent transversals and bounds on conflicts.
-    Theorem 2, independent transversal bound; paper gives a stronger domination criterion (Theorem 3)
-    and list-coloring consequence (Corollary 4).
+    Theorems 2 and 3 and Corollary 4.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -19,14 +18,12 @@ sources:
   year: 2001
   venue: Combinatorics, Probability and Computing 10(4), 345–347
   url: https://doi.org/10.1017/S0963548301004758
-  location: Theorem 2, independent transversal bound; paper gives a stronger domination criterion (Theorem
-    3) and list-coloring consequence (Corollary 4).
+  location: Theorems 2 and 3 and Corollary 4.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Theorem 2, independent transversal bound; paper gives a stronger domination criterion (Theorem
-    3) and list-coloring consequence (Corollary 4).
+  scope: Theorems 2 and 3 and Corollary 4.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -36,6 +33,18 @@ status:
   main_results:
   - declaration: FairSplittings.theorem_5_4
     file: ../../papers/1809.03268/FairSplittings/Haxell.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_independentTransversal_of_degree_le
+    file: ../../lib/TopComb/Combinatorics/IndependentTransversal.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_independentTransversal_of_not_dominated
+    file: ../../lib/TopComb/Combinatorics/IndependentTransversal.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_listColoring_of_colorDegree_le
+    file: ../../lib/TopComb/Combinatorics/IndependentTransversal.lean
     sorry_count: 0
     axioms: *id001
 automation:
@@ -50,7 +59,8 @@ fidelity:
     is a simple graph on a finite vertex type and the partition V₁ ⊔ ⋯ ⊔ V_m is given by a map c : V →
     Fin m with V_j = c⁻¹(j). The statement compared is the restatement in Theorem 5.4 of arXiv:1809.03268,
     where it is proved from the topological Hall theorem (TopComb.TopologicalHall.exists_image_eq_univ)
-    and the connectivity of the independence complex.'
+    and the connectivity of the independence complex. In Theorem 2 and Corollary 4 the Lean statements
+    assume k ≥ 1. The domination in Theorem 3 only uses edges between different classes.'
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
@@ -64,10 +74,28 @@ alignment:
     note: For a graph on a finite type with each nonempty part of size ≥2Δ(G), produces independent set
       meeting every part; choosing one vertex of the set per part produces an independent transversal.
       Current main file and guard checked.
+  - source: Theorem 2
+    lean: TopComb.exists_independentTransversal_of_degree_le
+    module: ../../lib/TopComb/Combinatorics/IndependentTransversal.lean
+    status: proved
+    note: A graph of maximal degree at most k, k ≥ 1, with vertex classes of at least 2k elements has
+      an independent transversal, given as a choice of one vertex per class.
+  - source: Theorem 3
+    lean: TopComb.exists_independentTransversal_of_not_dominated
+    module: ../../lib/TopComb/Combinatorics/IndependentTransversal.lean
+    status: proved
+    note: If for every nonempty set I of classes no set of at most 2(|I| − 1) vertices of these classes
+      dominates their union by edges between different classes, there is an independent transversal.
+  - source: Corollary 4
+    lean: TopComb.exists_listColoring_of_colorDegree_le
+    module: ../../lib/TopComb/Combinatorics/IndependentTransversal.lean
+    status: proved
+    note: Lists of at least 2k colors suffice if every color of the list of v is in the lists of at most
+      k neighbors of v, k ≥ 1.
 literature:
   survey_row: 41
-  coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  coverage: full
+  review_base: 0e4be4462ff3ae7840c4ded8357a6a52af94c10d
   publication_approved: true
   source_basis: primary
   topics:
@@ -83,4 +111,5 @@ literature:
     for the venue)
   formalization_credit: papers/1809.03268; library TopComb
   audit_files:
+  - lib/Audit/HaxellMatching.lean
   - papers/1809.03268/Audit.lean

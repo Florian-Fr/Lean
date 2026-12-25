@@ -15,9 +15,6 @@ piecewise affine extension consequently preserves every coordinate face.
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Geometry
 open scoped BigOperators
 
@@ -47,25 +44,25 @@ theorem labelingMap_eq_sum (hfin : T.faces.Finite)
   exact (labelingMap T hfin ℓ).combination s hs w hw0 hw1
 
 theorem labelingMap_mem (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1)))
     (ℓ : (Fin (n + 1) → ℝ) → Fin (n + 1))
-    {x : Fin (n + 1) → ℝ} (hx : x ∈ stdSimplex ℝ (Fin (n + 1))) :
-    labelingMap T hfin ℓ x ∈ stdSimplex ℝ (Fin (n + 1)) := by
+    {x : Fin (n + 1) → ℝ} (hx : x ∈ simplex (Fin (n + 1))) :
+    labelingMap T hfin ℓ x ∈ simplex (Fin (n + 1)) := by
   obtain ⟨s, hs, hxs⟩ := T.mem_space_iff.mp (hspace ▸ hx)
   obtain ⟨w, hw0, hw1, hwx⟩ := Finset.mem_convexHull'.mp hxs
   rw [labelingMap_eq_sum hfin ℓ hs hw0 hw1 hwx]
-  exact (convex_stdSimplex ℝ _).sum_mem hw0 hw1
-    (fun v _ => single_mem_stdSimplex ℝ (ℓ v))
+  exact (convex_simplex _).sum_mem hw0 hw1
+    (fun v _ => single_mem_simplex (ℓ v))
 
 theorem labelingMap_zero_coordinate (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1)))
     {ℓ : (Fin (n + 1) → ℝ) → Fin (n + 1)} (hℓ : IsSpernerLabeling T ℓ)
-    {x : Fin (n + 1) → ℝ} (hx : x ∈ stdSimplex ℝ (Fin (n + 1)))
+    {x : Fin (n + 1) → ℝ} (hx : x ∈ simplex (Fin (n + 1)))
     (i : Fin (n + 1)) (hxi : x i = 0) : labelingMap T hfin ℓ x i = 0 := by
   classical
   obtain ⟨s, hs, hxs⟩ := T.mem_space_iff.mp (hspace ▸ hx)
   obtain ⟨w, hw0, hw1, hwx⟩ := Finset.mem_convexHull'.mp hxs
-  have hvΔ : ∀ v ∈ s, v ∈ stdSimplex ℝ (Fin (n + 1)) :=
+  have hvΔ : ∀ v ∈ s, v ∈ simplex (Fin (n + 1)) :=
     fun v hv => hspace ▸ T.subset_space hs hv
   have hsum : ∑ v ∈ s, w v * v i = 0 := by
     have := congrArg (fun z => z i) hwx
@@ -102,19 +99,19 @@ theorem labelingMap_zero_of_not_mem_image (hfin : T.faces.Finite)
 
 /-- Every convex combination of the label maps is a surjection of the simplex. -/
 theorem weighted_labelingMap_surjective {m : ℕ} (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1)))
     (ℓ : Fin m → (Fin (n + 1) → ℝ) → Fin (n + 1))
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j))
     (a : Fin m → ℝ) (ha0 : ∀ j, 0 ≤ a j) (ha1 : ∑ j, a j = 1)
-    {p : Fin (n + 1) → ℝ} (hp : p ∈ stdSimplex ℝ (Fin (n + 1))) :
-    ∃ x ∈ stdSimplex ℝ (Fin (n + 1)),
+    {p : Fin (n + 1) → ℝ} (hp : p ∈ simplex (Fin (n + 1))) :
+    ∃ x ∈ simplex (Fin (n + 1)),
       ∑ j, a j • labelingMap T hfin (ℓ j) x = p := by
   apply simplex_surjective (f := fun x => ∑ j, a j • labelingMap T hfin (ℓ j) x)
   · apply continuousOn_finsetSum
     intro j _
     exact (hspace ▸ (labelingMap T hfin (ℓ j)).continuousOn).const_smul (a j)
   · intro x hx
-    exact (convex_stdSimplex ℝ _).sum_mem (fun j _ => ha0 j) ha1
+    exact (convex_simplex _).sum_mem (fun j _ => ha0 j) ha1
       (fun j _ => labelingMap_mem hfin hspace (ℓ j) hx)
   · intro x hx i hi
     simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -125,7 +122,7 @@ theorem weighted_labelingMap_surjective {m : ℕ} (hfin : T.faces.Finite)
 
 /-- Sperner's existence theorem, with a full-dimensional fully labeled facet. -/
 theorem sperner (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1)))
     (ℓ : (Fin (n + 1) → ℝ) → Fin (n + 1)) (hℓ : IsSpernerLabeling T ℓ) :
     ∃ s ∈ T.facets, s.card = n + 1 ∧ s.image ℓ = Finset.univ := by
   classical

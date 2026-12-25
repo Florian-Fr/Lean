@@ -75,6 +75,7 @@ paper, a partition and its complement are counted once. This convention is confi
 | Labeled version of Theorem 4 | `radon_law` | [`RadonLaw.lean`](Youden/RadonLaw.lean) |
 | Radon-split and convex-position events are Borel | `isClosed_radonPartition`, `isOpen_convexPosition` | [`RadonMeasurable.lean`](Youden/RadonMeasurable.lean) |
 | Radon partitions as separations of the Gale dual | `IsGaleDual.radon_iff_strictSeparation`, `IsGaleDual.generalPosition` | [`GaleSeparations.lean`](Youden/GaleSeparations.lean) |
+| Ambiguous and extreme vectors of separable dichotomies, separating surfaces (T. M. Cover, 1965) | `Cover.card_ambiguous`, `Cover.card_extreme`, `Cover.sum_card_extreme`, `Cover.card_surfaceSeparations` | [`CoverAmbiguous.lean`](Youden/CoverAmbiguous.lean) |
 
 For `0 < k < n`, `youden n k` also equals the probability that the mean falls strictly between the
 `k`th and `(k+1)`st largest observations. `radon_law` is the law of each individual Radon split.

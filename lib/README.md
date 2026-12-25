@@ -13,10 +13,11 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 6,744 modules, about 1,810,000 lines, plus 199 vendored PaperLib modules;
+* 7,788 modules, about 2,105,000 lines, plus 199 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
-* 525 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
-  5 and Brown's theorem on bicollared spheres;
+* 799 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
+  5, Brown's theorem on bicollared spheres and the smooth h-cobordism theorem, with a form for
+  noncompact strips;
 * no `sorry`, no `axiom`: every result depends only on `propext`, `Classical.choice` and
   `Quot.sound` (the files `Audit/*.lean` check the main results; `scripts/verify.sh` replays every
   module through Lean's kernel).
@@ -1335,6 +1336,8 @@ checks their main results, `Audit/PolytopeSphere.lean` those of `Sphere.lean` an
   `r`-fold van Kampen–Flores theorem (`van_kampen_flores`); almost
   `r`-embeddings `IsAlmostEmb`, the constraint lemma (`constraint_lemma`), join powers of almost
   embeddings (Blagojević–Frick–Ziegler).
+* `NumberTheory/PrimePowSix.lean`: `6` is the smallest integer `≥ 2` that is not a prime power
+  (`six_le_of_not_isPrimePow`, `not_isPrimePow_six`). [Audit](Audit/PrimePowSix.lean).
 * `Tverberg/MultiRadon.lean`: `k` Radon pairs of a continuous map `Δ_n → ℝ^d` such that no member
   of a family `F` with `χ(KG^{2^k}(F)) ≤ m` lies in an intersection `σ_1^± ∩ ⋯ ∩ σ_k^±`
   (`exists_radonPairs_of_admissibleOdd`, Theorem 4.1 of arXiv:2210.15423), from the
@@ -1977,28 +1980,14 @@ Audit: `Audit/HWSB8.lean`.
   two simplices with at most `d + 1` vertices, at most one coincidence for `d + 2`;
 * `TopComb.HW.exists_plEmb_of_two_mul_add_one_le`: Step B for `2n + 1 ≤ d`.
 
-`HW/FKTScaffold.lean`, `HW/FKTTrace.lean`, `HW/FKTConeNbhd.lean`, `HW/FKTW12.lean` (Step B by
-Weber's §6: the scaffold, the traces, the conical neighbourhood and the ball `N`):
+`HW/FKTScaffold.lean`, `HW/FKTTrace.lean` (Step B: the scaffold and the traces):
 
 * `TopComb.HW.exists_plEmb_of_prop7`: the conclusion of `FKTStmt` from Weber's Prop. 7
   (`WeberProp7Stmt`, a hypothesis), by adding simplices in order of increasing dimension
   (`exists_plEmb_of_weberAdd`, `weberAdd_of_prop7`); `injOn_union_of_clean` (embedding test),
   `mem_openFace_of_double` (double pairs of the first bad pair lie in the open faces);
 * `TopComb.HW.exists_trace_in_convex`: a collapsible cone over a compact polyhedron in a convex
-  cell, meeting the boundary only in the polyhedron (Weber's Lemmas 3–4 in a convex cell);
-* `TopComb.HW.exists_cone_nbhd_vertex`, `TopComb.HW.exists_cone_nbhd_of_weber`
-  (`HW/FKTConeNbhd.lean`): the part of `|L| ∪ σ` mapped into a small cube around `f(v)`, `v` a
-  vertex of `σ`, is a cone from `v` (W1 for a common vertex);
-* `TopComb.HW.exists_tube_nbhd`, `TopComb.HW.exists_tube_nbhd_of_weber` (`HW/FKTW12.lean`): W1 at
-  a simplex `γ` of a triangulation on which `f` is affine. Weber's neighbourhood
-  `N = {TubeFrame.gauge λ δ ≤ 1}` of `f(γ)` (free sum of the shrunken image simplex and a small
-  cube, `TubeFrame`, `exists_tubeFrame`), with `∂N` the join of `f(∂γ_λ)` and a cube sphere
-  (`TubeFrame.gauge_eq_one_iff`, `TubeFrame.bijOn_link`, `gauge_eq_one_iff_mem_homothety`); for
-  small `δ` the part of `|L| ∪ σ` mapped into `N` is the cone from the barycentre of `γ`
-  (`exists_cone_of_gauge`), and so is Weber's slice (`slice_cone`);
-* `TopComb.HW.join_form`, `TopComb.HW.join_form_of_mem`, `TopComb.HW.bijOn_linkMap`
-  (`HW/FKTW12.lean`, W2): the star of `γ` meets `∂N` in the join of `f(∂γ_λ)` and the radial
-  lift of the link of `γ` (Weber's join form, here without Lickorish's cone unknotting).
+  cell, meeting the boundary only in the polyhedron (Weber's Lemmas 3–4 in a convex cell).
 
 Audit: `Audit/HWM4b.lean`.
 
@@ -2049,358 +2038,27 @@ general position):
 
 Audit: `Audit/HWSB4.lean`.
 
-`HW/FKTProp5.lean` (Step B by Weber's §6, piece W6: Weber's Prop. 5):
+`HW/FKTCollar.lean`, `HW/FKTFace.lean`, `HW/FKTSlice.lean`, `HW/FKTWeberGP.lean`,
+`HW/FKTWeberDisj.lean`, `HW/FKTLemma5Balls.lean`, `HW/FKTLinkBall.lean`, `HW/FKTLemma5Sub.lean`,
+`HW/FKTLemma5Prop7.lean`, `HW/FKTLemma6.lean` (Step B: general pieces, used by the single-ball proof):
 
-* `TopComb.HW.normal_suspCompl`: in the model `Sᵏ − Sⁱ ⊆ S(U × W)` (sup norm, `Sⁱ` in `U × 0`),
-  the normal part of the `r`-fold suspension `suspCompl r f` of `f : S(V) → Sᵏ − Sⁱ` is the
-  product suspension of the normal part of `f` (Prop. 5); `homotopic_iff_normal` (the normal part
-  is a homotopy equivalence `Sᵏ − Sⁱ ≃ W − 0`);
-* `TopComb.HW.homotopic_suspCompl`, `homotopic_of_homotopic_suspCompl`,
-  `exists_homotopic_suspCompl`: with Freudenthal, the suspension is a bijection on homotopy
-  classes of maps into the complements in the stable range;
-* `TopComb.HW.weberProp5_rel`: the relative form in the cube model used in Lemma 6.
-
-`HW/FKTProp4Model.lean`, `HW/FKTProp4.lean` (piece W5: Weber's Prop. 4, the reflection trick):
-
-* `TopComb.HW.weberProp4`: for PL spheres `Sᵃ, Sᵇ` in a PL sphere `Sᵈ` (`a ≥ 1`,
-  `d − 3 ≥ max (a, b)`) and a PL ball `Bᵈ ⊆ Sᵈ` meeting them in proper balls, with `Sᵃ ∩ Sᵇ` in
-  the interior of `Bᵈ`: a PL self-homeomorphism of `Bᵈ` fixing `∂Bᵈ` disjoins `Bᵈ ∩ Sᵃ` from
-  `Sᵇ`, and the new sphere `S*ᵃ` bounds, in every ball `J` with `∂J = Sᵈ`, a proper ball disjoint
-  from any given proper ball bounded by `Sᵇ`;
-* the model (`crossSphere (d+1)`, hemispheres, the mirror `x₀ ↦ −x₀`):
-  `exists_relMove_model`, `exists_disjoint_balls_model` (the swept ball `exists_sweep`, by a
-  fibrewise PL stretch), `exists_le_mul_of_isPLOn` (PL functions with the same zero set on a
-  convex cell are comparable), `exists_relBoundary_homeo` (Alexander trick rel boundary).
-
-`HW/FKTLemma4.lean` (part of piece W4: Weber's Lemma 4 in a convex cell with a face):
-
-* `TopComb.HW.exists_trace_with_face`: in a convex cell `D` with a convex face `F`, a compact
-  polyhedron `X` of dimension `≤ k` meeting the complement of the interior of `D` only in `F` lies
-  in the cone `C` from a generic apex in `F`, which collapses onto the apex, has dimension
-  `≤ k + 1`, meets the complement of the interior only in `F` (in the cone over that part of `X`),
-  and meets given polyhedra of dimension `≤ mⱼ` only in `X` (`2k + 2`, `k + mⱼ + 2 ≤ dim F`);
-  `DimLE.preimage_affine`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTCollar.lean` (piece W4, step 1: the collar of `∂N` for Weber's Lemma 5):
-
-* `TopComb.HW.IsGaugeAt.isCompactPolyhedron_level`: the level sets of a PL gauge are compact
-  polyhedra; `TubeFrame.isPiecewiseAffineOn_gauge`: Weber's gauge is PL;
-  `isCompactPolyhedron_image_of_isSubOf`: images of unions of simplices are compact polyhedra.
-* `TopComb.HW.eventually_radial_shell`: for small `δ`, the part of `f(X)` in the shell
-  `{(1+θ)⁻¹ ≤ G ≤ (1-θ)⁻¹}` around `∂N` is the projective image of `(f(X) ∩ ∂N) × [-1,1]`.
-* `TopComb.HW.eventually_weberCollar`: for small `δ`, `∂N` has a two-sided product collar with
-  outer side `{G ≥ 1}` and top `{G = (1-θ)⁻¹}` in which the images of finitely many unions of
-  simplices are products, agreeing as a map of sets with the projective collar over given
-  subpolyhedra of `∂N`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTChart.lean` (piece W4, step 2: Weber's Lemma 4 in the outer part `B₂ᵖ` of a simplex):
-
-* `TopComb.HW.exists_trace_star`: the generic cone in a region star-shaped from an affinely
-  parametrized open family of apexes.
-* `TopComb.HW.exists_trace_far`: a compact polyhedron `X` of dimension `≤ k` in
-  `conv s ∩ {G ≥ 1}` (`G` PL, homogeneous about a centre of a face `γ`, `> 1` on the facets
-  opposite `γ`; `2k + 2 ≤ #(s ∖ γ)`) lies in a collapsible compact polyhedron of dimension `≤ k + 1`
-  in that set, meeting `{G = 1}` and the facets of `conv s` only in `X`. Proof: an explicit PL
-  chart onto (far facets) `× [0,1]` (projective collar and a fibrewise PL lift).
-* `TopComb.HW.exists_farChart`: that chart, with the rays through a given subpolyhedron of the
-  far facets; `TopComb.HW.exists_trace_of_chart`: the generic cone through a PL chart of a model
-  star-shaped from an open family of apexes.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTFace.lean` (piece W4: Weber's Lemma 4 in the outer part `B₂ᵖ = σ ∩ {G ∘ f ≥ 1}` of a face
-`σ` of `K`):
-
-* `TopComb.HW.homExt`, `TopComb.HW.one_le_homExt_iff`, `TopComb.HW.homExt_lineMap`: the
-  homogeneous extension `x ↦ G (f (b + ε (x - b))) / ε` of `G ∘ f` from the centre `b`; for small
-  `ε` it is homogeneous along the segments from `b` and has the level sets of `G ∘ f`.
-* `TopComb.HW.exists_trace_face`: for `f` PL and injective on `face σ`, radial from `b` on
-  `f⁻¹ N`, a compact polyhedron `X ⊆ f(σ) ∩ {G ≥ 1}` of dimension `≤ k`
-  (`2k + 2 ≤ #{i ∈ σ | b i = 0}`) lies in a collapsible compact polyhedron of dimension `≤ k + 1`
-  in `f(σ) ∩ {G ≥ 1}`, meeting `{G = 1}` and the images of the facets of `σ` only in `X`.
-  `TopComb.HW.exists_trace_far` (`HW/FKTChart.lean`) now takes any centre `b` of `γ`
-  (`TopComb.HW.IsCentre`).
-* `TopComb.HW.weberSlice`, `TopComb.HW.image_weberSlice_inter_subset`: Weber's slice of a face
-  `τ` of `K`, the rays in `τ` from `b` through the link part `τ ∩ f⁻¹ S`; it meets `∂N` inside
-  the link sphere `S`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTSlice.lean` (piece W4: Weber's `C₁`, Lemma 4 in the outer part `τ₂` of Weber's slice):
-
-* `TopComb.HW.projMap`, `TopComb.HW.exists_pwProj_interp`: projective maps `x ↦ (ℓ x)⁻¹ • A x`
-  carry simplices onto the convex hulls of the vertex images, so the vertex interpolation of an
-  injective piecewise projective map is an injective PL map with the same images of chosen
-  subpolyhedra.
-* `TopComb.HW.oppProj`, `TopComb.HW.radFar`: the projection from the carrier face of `b` onto the
-  opposite face, and the radial projection from `b` onto the far facets.
-* `TopComb.HW.exists_trace_slice`, `TopComb.HW.exists_trace_slice_face`: for a link part `Λ`
-  mapped bijectively onto the opposite face by `oppProj`, a compact polyhedron `X` of dimension
-  `≤ k` in the outer part of the slice through `Λ` (`2k + 2 ≤ #{i ∈ τ | b i = 0}`) lies in a
-  collapsible compact polyhedron of dimension `≤ k + 1` in that part, meeting `∂N` and the
-  (images of the) facets of `τ` only in `X`. Proof: the chart of `HW/FKTChart.lean` composed with
-  the PL inverse of the interpolated `oppProj`, onto the convex cell `face (τ ∖ γ) × [0,1]`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTSliceWeber.lean` (piece W4: Weber's `C₁` in the situation of Lemma 5):
-
-* `TopComb.HW.face_subset_affineSpan`, `TopComb.HW.exists_add_smul_mem_convexHull`,
-  `TopComb.HW.bary_ne_zero_iff`: a simplex `γ ⊆ face ρ` with `#γ = #ρ` spans the plane of `ρ`
-  and is a neighbourhood of its barycentre there, so the carrier of the barycentre is `ρ`.
-* `TopComb.HW.exists_wedge`, `TopComb.HW.sum_sdiff_pos_of_link`,
-  `TopComb.HW.injOn_oppProj_link`, `TopComb.HW.subset_image_oppProj_link`: the link part
-  `face τ ∩ f⁻¹ S` of Weber's neighbourhood misses `face ρ` and is mapped bijectively onto the
-  opposite face `face (τ ∖ ρ)` by `oppProj`; `TubeFrame.isCompactPolyhedron_link`.
-* `TopComb.HW.exists_trace_slice_weber`: Weber's `C₁` for `f` affine on a subdivision of `K` with
-  Weber's invariant, `γ` top-dimensional in a face `ρ ⊆ τ` of `K`, and all small `δ`, without
-  hypotheses on the link part.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTCubeSphere.lean` (piece W4: Weber's Lemma 3 in the link sphere, the trace `C₃`):
-
-* `TopComb.HW.cubeRad`, `TopComb.HW.exists_pl_cubeRad`: the radial projection onto a cube sphere
-  `sphere c R` (sup norm) is projective on the cones over the facets; on a compact polyhedron
-  where it is injective it has an injective PL interpolation with the same images.
-* `TopComb.HW.exists_trace_cubeSphere` (Lemma 3 with general position): a compact polyhedron
-  `Y ⊆ sphere c R` of dimension `≤ k`, `2k + 3 ≤ M`, lies in a collapsible compact polyhedron
-  `C ⊆ sphere c R` of dimension `≤ k + 1` with `C ∩ Zⱼ ⊆ Y` for sets `Zⱼ` of dimension `≤ mⱼ`,
-  `k + mⱼ + 3 ≤ M` (the radial projection of the cone from a generic apex).
-* `TopComb.HW.TubeFrame.sec`, `TopComb.HW.TubeFrame.exists_trace_link`: the affine section of
-  the transversal coordinates, and Weber's `C₃` with (vi) in the link sphere `Φ.link δ`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTExterior.lean` (piece W4: Weber's Lemma 4 in `ℝ^m − N̊`, the trace `C₄`):
-
-* `TopComb.HW.sweepMap`, `TopComb.HW.sweepMap_eq_projMap`: the sweep
-  `(x, u) ↦ c + D⁻¹ (x - c)`, `D = max u (‖x - c‖ / R + u / 2)`, from `x` (`u = 1`) out along the
-  ray from `c` to the cube sphere `sphere c R` (`u = 0`); projective on polyhedral pieces.
-* `TopComb.HW.exists_trace_exterior` (Lemma 4 outside a convex body, with general position): for
-  a bounded convex `N` with interior points and a compact polyhedron `X` of dimension `≤ k`,
-  `2k + 3 ≤ d`, missing the interior of `N`, a collapsible compact polyhedron `C ⊇ X` of dimension
-  `≤ k + 1` meeting `N` and given bounded sets `Zⱼ` (dimension `≤ mⱼ`, `k + mⱼ + 2 ≤ d`) only in
-  `X`. Proof: the sweep of `X` from a generic interior point (it collapses onto its far end, by
-  the PL interpolation of the sweep and the collapse of `X × [0, 1]`), and Lemma 3 in the cube
-  sphere for the far end.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTWeberGP.lean` (piece W4: the general position (vi)–(vii) of Weber's Lemma 5 in Weber's
-situation):
-
-* `TopComb.HW.TubeFrame.dimLE_inter_link`, `TopComb.HW.dimLE_image_face_link`: a plane through
-  the vertices of the frame meets the link sphere in dimension `≤ dim - #γ`; the link part of a
-  face `T` of `K` has dimension `≤ #T - #γ - 1` (Weber's `dim V ≤ q - r - 1`).
-* `TopComb.HW.TubeFrame.convex_gauge_le`, `TopComb.HW.IsGaugeAt.inter_interior_eq_empty`:
-  Weber's `N` is a bounded convex body, and `{G ≥ 1}` misses its interior.
-* `TopComb.HW.exists_trace_link_weber`, `TopComb.HW.weber_vi`: Weber's `C₃` with (vi)
-  (`C₃ ∩ f(σ) = C₂ ∩ S`, `C₃ ∩ f(τ) = C₁ ∩ S`, `C₃` meets the link parts of given faces only in
-  `Y`); `TopComb.HW.exists_trace_exterior_weber`, `TopComb.HW.weber_vii`: Weber's `C₄` with (vii)
-  (`C₄ ∩ N ⊆ X`, `C₄ ∩ f(τ₂) = C₁`, `C₄ ∩ f(B₂ᵖ) = C₂`, `C₄` meets the images of given faces
-  only in `X`); `TopComb.HW.weber_gp_arith`: the dimension conditions from `3n + 3 ≤ 2d`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTProduct.lean` (piece W4: the traces `C₁`, `C₂` of Weber's Lemma 5 as products along the
-collar of `∂N`):
-
-* `TopComb.HW.cylCap`, `TopComb.HW.cylCap_props`: in a two-sided collar of `L`, a cylinder
-  `κ (A × [0,1])` over `A ⊆ L` with a cap `C' ⊆ {g ≥ 1}` meeting the top in `κ (A × 1)` collapses
-  when `C'` does, is a product along the collar lines and meets `L` in `A`.
-* `TopComb.HW.SliceRadial.slice_rescale_subset`, `TopComb.HW.SliceRadial.subset_slice_rescale`:
-  beyond the top `{G = (1-θ)⁻¹}` of the collar, the outer part of Weber's slice is the outer
-  slice for the rescaled gauge `Φ.gauge (λ (1-θ)⁻¹) (δ (1-θ)⁻¹)`.
-* `TopComb.HW.exists_trace_face_product`, `TopComb.HW.exists_trace_slice_product`: Weber's `C₂`
-  (in `f(B₂ᵖ)`) and `C₁` (in `f(τ₂)`) as a collar cylinder over a given base `A ⊆ ∂N` plus the
-  trace (Lemma 4) of the part beyond the collar: collapsible, of dimension `≤ k + 1`, products
-  along the collar with base `A`, meeting `∂N` in `A` and the facets only in
-  `X ∪ κ (A × [0,1])`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTNbhdFn.lean` (piece W4: the neighbourhood function along the collar of `∂N`):
-
-* `TopComb.RelRegNbhd.IsTwoSidedCollar.half`: the half `κ (y, t / 2)` of a two-sided collar is
-  again a two-sided collar.
-* `TopComb.HW.isNbhdFn_collarFn`: for a zero set `C` that is a product along the collar lines on
-  `[0,1]`, a PL neighbourhood function constant along the lines of the half collar (pulled back
-  from the level `1/2`, with a ramp to a constant below the collar), with zero set `C` on the
-  outer side.
-* `TopComb.HW.isPLInteriorPoint_of_mem_interior`, `TopComb.HW.isPLManifold_closedBall`: interior
-  points of a region of `ℝ^m` are PL interior points; a cube is a PL `m`-manifold (the region `Q`,
-  reaching below the collar).
-* `TopComb.HW.eventually_relSublevel_ball_of_product`: the relative sublevel ball
-  `{g ≥ 0, ψ ≤ ε}` for a collapsible zero set that is a product along the collar is a PL ball
-  with boundary the level set together with its trace on `L`.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTWeberDisj.lean` (piece W4: the disjointness of (vi)–(vii) of Weber's Lemma 5 as stated):
-
-* `TopComb.HW.image_inter_inter_subset`, `TopComb.HW.prop7_face_hyps`: in the situation of
-  Prop. 7, a face `T` of `L` that meets `σ` cleanly and does not contain `τ` (the faces of `Q`,
-  and those not adjacent to `σ`) has `f(T) ∩ f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)`.
-* `TopComb.HW.image_face_inter_link_eq_empty`, `TopComb.HW.disjoint_image_outerSlice`: the
-  common face misses the link sphere and the outer slice `f(τ₂)`.
-* `TopComb.HW.disjoint_link_of_inter`, `TopComb.HW.disjoint_union_of_inter`: `Y` and
-  `X = C₁ ∪ C₂ ∪ C₃` miss `f(T)`.
-* `TopComb.HW.weber_vi_disjoint`, `TopComb.HW.weber_vii_disjoint`: Weber's `C₃ ∩ f₁(V) = ∅` and
-  `C₄ ∩ f₁(Q) = ∅` (and `C₄` misses the images of the faces not adjacent to `σ^p`).
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTLemma6.lean` (piece W7: the parts of Weber's Lemma 6 that do not use the ball `J`):
-
-* `TopComb.HW.WeberLemma5Concl`: the conclusion a)–f) of Weber's Lemma 5 as a statement (the
-  interface for Lemma 6, used only as a hypothesis); d) read as "`J` meets `f(T)` only in
-  `f(σ ∩ T)`".
 * `TopComb.HW.starMove`, `TopComb.HW.winv_starMove`, `TopComb.HW.injOn_starMove`,
   `TopComb.HW.clean_starMove`: the move `Ψ ∘ f` on the closed star of `σ` keeps Weber's
   invariant, the injectivity on `|L|` and the clean pairs, under explicit support conditions on
-  `Ψ`; `TopComb.HW.support_inter_subset`: Weber's support `J ∪ (J' * c)` satisfies them.
-* `TopComb.HW.inter_coneSet`, `TopComb.HW.TubeFrame.inter_joinSet_base`: cones over a level set
-  of a gauge, and joins `∂Δ_λ * A` in `∂N`, meet in the cone (join) over the intersection.
-* `TopComb.HW.TubeFrame.weber_lemma6_one`, `TopComb.HW.weber_lemma6_two`,
-  `TopComb.HW.weber_lemma6_two_of_concl`: 1) and 2) of Lemma 6 from the cone and join structure
-  and from the disjoint ball of Prop. 4.
-
-Audit: `Audit/HWW45.lean`.
-
-`HW/FKTL6Emb.lean`, `HW/FKTL6Join.lean`, `HW/FKTL6JoinBd.lean`, `HW/FKTL6Move.lean`,
-`HW/FKTL6Cone.lean`, `HW/FKTL6Span.lean`, `HW/FKTL6DM.lean`, `HW/FKTL6DMSucc.lean`,
-`HW/FKTL6Base.lean`, `HW/FKTLemma6Main.lean` (piece W7, the input of Lemma 6 proved, not cited,
-and Lemma 6 assembled):
-
-* `TopComb.HW.exists_relEmb_of_isProperBallPair`: the PWZ step in a proper ball pair `(B, D)` of
-  codimension `≥ 3`: a proper map `[-1,1]^j → B ∖ D`, a PL embedding on the boundary, is
-  homotopic rel `∂` in `B ∖ D` to a proper PL embedding (`j + 3 ≤ dim B`,
-  `dim D + 2j + 3 ≤ 2 dim B`, `3j + 3 ≤ 2 dim B`; Zeeman's unknotting and `pwzStdWR`);
-  `IsStdBallPair.exists_cubeChart`.
-* `TopComb.HW.joinSet_eq_image`, `TopComb.HW.joinIntEquiv` (`HW/FKTL6Join.lean`): the internal
-  join `A * B` (as in `∂N = f(∂γ_λ) * S`) is the image of the external join of `PLMfd/Join.lean`
-  under `(u, v, t) ↦ u + v`, and PL homeomorphic to it when the join coordinates are unique;
-  `IsPLSphere.joinInt_ball`, `IsPLBallE.joinInt`: such joins of PL spheres and balls are PL balls.
-* `TopComb.HW.plBoundary_joinSet_sphere`, `TopComb.HW.IsProperBallPair.joinSet_sphere`
-  (`HW/FKTL6JoinBd.lean`): for a PL sphere `S` and a PL ball `T` with unique join coordinates,
-  `∂(S * T) = S * ∂T`, and `(S * T, S * A)` is a proper ball pair if `(T, A)` is (standard in
-  codimension `≥ 3`, `…_std`); through the join chart `exists_joinChart`
-  (`crossBall (n + c) = crossBall n * crossSphere c`); `TubeFrame.isJoinInj_base`: `∂Δ_λ * A` has
-  unique join coordinates for `A` in the link sphere.
-* `TopComb.HW.exists_relMove` (`HW/FKTL6Move.lean`): the move rel `∂` from two ball pairs: for
-  a PL ball `J`, a ball `Bd ⊆ ∂J`, proper pairs `(Bd, Q)`, `(Bd, Q')` with `∂Q = ∂Q'` and
-  `(J, P₀)`, `(J, P₁)` with `∂P₀ ∩ Bd = Q`, `∂P₁ = (∂P₀ ∖ Bd) ∪ Q'` (codimension `≥ 3`), a PL
-  self-homeomorphism of `J`, the identity on `∂J ∖ Bd`, carries `Bd, Q, P₀` onto `Bd, Q', P₁`.
-* `TopComb.HW.exists_coneMove` (`HW/FKTL6Cone.lean`): the conical extension of such a move from
-  `J` to `W = J ∪ coneSet c J'` (`J'` mapped onto itself), the identity outside `W`: injective,
-  PL on `W`, with an inverse of the same form; `isPLOn_union_of_eq_id`: it is PL beyond `W` where
-  it fixes `W ∩ closure (Y ∖ W)`; `exists_weberMove`: both steps in Weber's situation
-  (`J ⊆ {G ≥ 1}`, `J' = J ∩ {G = 1} ⊆ ∂J`, `Bd ⊆ J'`, `G` a gauge about `c`).
-* `TopComb.HW.exists_properBall_of_relMap`, `TopComb.HW.exists_properBall_of_homotopy`
-  (`HW/FKTL6Span.lean`): the PWZ step in a proper ball pair `(B, D)` of codimension `≥ 3` gives a
-  proper ball of `B` missing `D` bounded by `g(∂[-1,1]^j)`; a PL sphere `γ(∂[-1,1]^p)` in
-  `∂J ∖ D` homotopic in `∂J ∖ D` to the boundary of a disk `κ : [-1,1]^p → J ∖ D` bounds a proper
-  ball of `J` missing `D` (radial collar in the cube chart of `(J, D)`);
-  `exists_newBall_of_linkHomotopy`: with the ball `Dₐ` of Prop. 4 and a homotopy rel `∂Q` in
-  `Bd ∖ ∂Dᵇ` from `H|Q` to a PL embedding onto `Q'`, `(∂P₀ ∖ Bd) ∪ Q'` bounds a proper ball of
-  `J` missing `Dᵇ`.
-* `TopComb.HW.exists_disjoiningMove_zero` (`HW/FKTL6DM.lean`): the disjoining move of Weber's
-  Lemma 6 when the common face is a vertex (`r = 0`, `Bd = B`): Prop. 4, the PWZ step in
-  `(Bd, Bd ∩ ∂Dᵇ)` and the step above give `Q'` with `∂Q' = ∂Q` missing `∂Dᵇ`, and `P₁` missing
-  `Dᵇ` with `∂P₁ = (∂P₀ ∖ Bd) ∪ Q'`.
-* `TopComb.HW.exists_disjoiningMove_succ` (`HW/FKTL6DMSucc.lean`, with `HW/FKTL6Desc.lean`,
-  `HW/FKTL6Model.lean`, `HW/FKTL6Link.lean`, `HW/FKTL6Desusp.lean`, `HW/FKTL6LinkMove.lean`): the
-  disjoining move for `r ≥ 1` (`Bd = Δ * B`, `Q = Δ * A`): `exists_linkMove`, the link step, makes
-  `H|Q` homotopic rel `∂Q` in `Bd ∖ A_q` to a PL embedding onto `Δ * A'` (the collapse
-  `joinModel` of the cube of `ℝᵘ × (ℝʳ × ℝᶜ)` onto `Δ * B`, `exists_linkTheta`, Freudenthal
-  injectivity, `weberProp5_rel`, a radial correction and the PWZ step in `(B, A_q)`; the homotopy
-  descends from the product cube by `continuousOn_of_comp_image`).
-* `TopComb.HW.weber_lemma6` (`HW/FKTLemma6Main.lean`, with `HW/FKTL6Base.lean`): Weber's Lemma 6
-  from a)–f) of Lemma 5 for given `J, J', B` (`WeberLemma5Props`), the structure of `f` near `N`
-  (`WeberTubeForm`, the form of W1, W2) and three further properties of `J` (`WeberLemma5Extra`:
-  the double points on `∂J` lie in `∂N`; the images of the faces of the star of `σ` not
-  containing `σ`, and the frontier of `W = J ∪ (J' * c)` in the image of the star, meet `J` only
-  in `∂J` off the interior of `Δ * B`): a move `Ψ` with `IsStarMove` (`exists_lemma6Move`: (DM)
-  for `r = 0` and `r ≥ 1`, then `exists_weberMove`; `TubeFrame.isPLSphere_base`: `∂Δ_λ` is a PL
-  sphere) whose `starMove` keeps Weber's invariant and the clean pairs `(σ, Tⱼ)` and has 1)
-  (`f₂'(B₁ᵖ) ∩ f₂'(B₁^q) ⊆ Δ_λ`) and 2) (`f₂'(B₂ᵖ) ∩ f₂'(τ₂) = ∅`).
-* `TopComb.HW.exists_weberTubeForm`, `TopComb.HW.weber_lemma6_of_subdiv`
-  (`HW/FKTTubeForm.lean`): `WeberTubeForm` from W1, W2 for `f` affine on a subdivision with
-  Weber's invariant and `γ` in `σ ∩ τ`, for all small `δ` (cones for the faces that meet `σ`
-  cleanly or contain `σ ∩ τ`), and Weber's Lemma 6 without that hypothesis.
-* `TopComb.HW.exists_trace_exterior_product` (`HW/FKTExteriorProduct.lean`): Weber's `C₄` as a
-  collar cylinder over `C₃` with a cap beyond the collar (the exterior trace for the rescaled
-  gauge; `exists_trace_exterior_bdd`, `HW/FKTExterior.lean`, bounds the trace, so that the cap
-  lies in a cube `Q` chosen before the collar), a product along the collar of `∂N`.
-* `TopComb.HW.exists_weberE`, `TopComb.HW.TubeFrame.exists_weberB` (`HW/FKTLemma5Balls.lean`):
-  the two balls of Weber's `J` (collar-ball form): `E`, the
-  relative sublevel ball of `C₄` (a PL `m`-ball with explicit boundary, a product along the half
-  collar, inside any neighbourhood of `C₄`), and `B`, a sublevel ball of `C₃` in the link sphere
-  (`TubeFrame.isPLSphere_link`) meeting given submanifolds in proper balls when `C₃` meets them
-  collapsibly (`eventually_sublevel_properPair`, `IsPLSphere.isPLInteriorPoint`).
-* `TopComb.HW.exists_linkBall_weber` (`HW/FKTLinkBall.lean`): the link part `f(Λ_σ)` of a face
-  is a PL `(#(σ ∖ ρ) - 1)`-ball whose boundary lies in the images of the facets `σ ∖ {i}`,
-  `i ∈ σ ∖ ρ` (chart `oppProj` onto `face (σ ∖ ρ)`; `isPLBallE_face`, `notMem_plBoundary_face`),
-  and Lemma 3 in it: Weber's traces `C_σ`, `C_τ` of the link double set (Weber's "admissibly
-  collapsible" read as `C₂ ∩ ∂N = C_σ`, `C₁ ∩ ∂N = C_τ`); `TopComb.HW.exists_linkBall_point`: a point of `f(Λ_σ)`
-  off the images of the facets (the traces for `k = 0`).
-* `TopComb.HW.exists_weberTraces` (`HW/FKTLemma5Traces.lean`): Weber's `C_σ`, `C_τ`, `C₁`, `C₂`,
-  `C₃` with this reading: `C₂ ⊆ f(B₂ᵖ)`, `C₁ ⊆ f(τ₂)` products along the
-  collar over `C_σ`, `C_τ` (the double set is a product over `Y` in the shell,
-  `SliceRadial.mem_projR`), `C₃ ⊆ S` with `C₃ ∩ f(Λ_σ) = C_σ`, `C₃ ∩ f(Λ_τ) = C_τ` and (vi);
-  `IsTwoSidedCollar.mem_cyl_of_product` gives the base hypothesis of `exists_weberE` ((vii)).
-* `TopComb.HW.TubeFrame.isPLSphere_level`, `TopComb.HW.TubeFrame.eventually_bottom_ball`
-  (`HW/FKTLemma5Bottom.lean`): `∂N = ∂Δ_λ * S` is a PL `(m - 1)`-sphere, and the bottom
-  `E ∩ ∂N` of Weber's ball `E` is a PL `(m - 1)`-ball around `C₃` for small `ε`.
-* `TopComb.HW.isPLBallE_union_collar` (`HW/FKTLemma5J.lean`): the collar ball taken for Weber's
-  `J`: for a PL ball `E` on the outer side of a two-sided collar, a product along
-  the half collar, and a PL ball `D ⊆ L` containing `E ∩ L`, `J = E ∪ κ (D × [0, η])` is a PL
-  ball with `J ∩ L = D ⊆ ∂J` (the collar shift and `IsPLBallE.union_of_face`).
-* `TopComb.HW.isProperBallPair_union_collar`, `TopComb.HW.eventually_weberE_properPair`,
-  `TopComb.HW.weberSlice_ball` (`HW/FKTLemma5Pairs.lean`, `HW/FKTLemma5Sub.lean`,
-  `HW/FKTSliceBall.lean`, `HW/FKTSliceImage.lean`): b), c) of Lemma 5 for collared submanifolds `V`: the ball `E` meets
-  `V` in a proper ball, and so does `J` (the slab pair, Lemma 19 along the face `κ ((E ∩ L) × η)`);
-  collars restrict to `V`; `f(face σ)` and Weber's slice (the cone from `b` over its far end) are
-  PL balls with known interior points.
-* `TopComb.HW.exists_sliceV_weber`, `TopComb.HW.faceV_collar` (`HW/FKTSliceV.lean`): in Weber's
-  situation, for small `δ`, the image `V` of Weber's slice of `τ` is a PL ball meeting `∂N` in
-  `f(Λ_τ)` and `{G ≥ 1}` in `f(τ₂)`, and the collar of `∂N` restricts to collars of `∂N ∩ V` in
-  `V` and in `f(face σ)` (the manifolds of b), c) of Lemma 5).
-* `TopComb.HW.TubeFrame.joinSet_base_ball`, `TopComb.HW.eventually_weberLemma5Props`
-  (`HW/FKTLemma5Props.lean`): `Δ * B` is a PL ball with boundary `Δ * ∂B`; a), d), e), f) of
-  Lemma 5 for the collar ball `J = E ∪ κ ((Δ * B) × [0, η])` and `J' = Δ * B` (with `E` inside
-  the complement of the closure of `∂N ∖ Δ * B`, so `E ∩ ∂N ⊆ Δ * B`), and `WeberLemma5Props`
-  once b), c) hold; the properties `double` and `star` of `WeberLemma5Extra` for this `J`
-  (`notMem_plBoundary_of_subset`, `mem_plBoundary_union_collar_side`: the side
-  `κ (Δ × [0, η])` of the collar lies in `∂J`, `TubeFrame.base_subset_closure_compl`).
-* `TopComb.HW.isPLBallE_union_coneSet`, `TopComb.HW.weberLemma5Extra_frontier`
-  (`HW/FKTLemma5Frontier.lean`): `W = J ∪ (J' * c)` is a PL ball whose boundary lies off the
-  interior of `J'` and the cone over it, for every `J` with a) of Lemma 5; hence the property
-  `frontier` of `WeberLemma5Extra` when `J' = Δ * B`.
-* `TopComb.HW.eventually_unionCollar_properPair` (`HW/FKTLemma5BC.lean`): b), c) of Lemma 5 for
-  the collar ball: `(J, J ∩ V)` is a proper ball pair for every collared PL manifold `V` with
-  collapsible traces of `C₄` and interior zero points, given the pair `(Δ * B, (Δ * B) ∩ V)`;
-  these pairs for the image of Weber's slice (`(Δ * B) ∩ V = B ∩ f(Λ_τ)`) and for `f(face σ)`
-  (`Δ * (B ∩ f(Λ_σ))`); `TopComb.HW.eventually_weberLemma5_collar`: a)–f) of Lemma 5
-  (`WeberLemma5Props`) and `WeberLemma5Extra` for the collar ball, for all small `ε` and all
-  `0 < η < 1/2`, from the data of `C₄`, `B`, the collar and the two manifolds `V`.
-* `TopComb.HW.eventually_weberLemma5_prop7`, `TopComb.HW.weber_lemma6_prop7`
-  (`HW/FKTLemma5Prop7.lean`): Lemma 5 (`WeberLemma5Props`, `WeberLemma5Extra`) in the situation
-  of Prop. 7 for all small `δ`, from general position (i) (the dimension bounds of the double
-  sets `X`, `Y`; `X` is shown to be a compact polyhedron), with `σ` maximal and, for each face
-  `T` disjoint from `σ`, `f(T) ∩ f(τ)` in the images of the facets of `τ` up to a set of
-  dimension `≤ dim T + dim τ - d` (missed by the trace `C₁`; `exists_tgp_of_mem` for `T ∈ S`);
-  the double points of `(σ, τ)` miss the images of the facets (`notMem_facet_of_double`);
-  `Δ * A` a PL ball for a ball `A` of any dimension in the link sphere
-  (`TubeFrame.joinSet_base_ball_of_link`); Lemma 6 with Lemma 5 discharged, in Weber's range
-  `3n + 3 ≤ 2d` for `0 ≤ k ≤ p + q - r - d`. The traces of Lemma 4 in charts and in Weber's
-  slice (`exists_trace_of_chart_gp`, `exists_trace_slice`, `exists_trace_slice_product`,
-  `exists_weberTraces`) miss given sets of small dimension except in the double set.
+  `Ψ`;
+* `TopComb.HW.isPLBallE_face`, `TopComb.HW.notMem_plBoundary_face`,
+  `TopComb.HW.dimLE_closedFace`: closed faces of the standard simplex are PL balls of the expected
+  dimension; `TopComb.HW.isCompactPolyhedron_image_of_isSubOf`: images of unions of simplices are
+  compact polyhedra;
+* `TopComb.HW.eventually_sublevel_ball`, `TopComb.HW.eventually_sublevel_properPair`: small
+  sublevel sets of a neighbourhood function of a collapsible polyhedron are PL balls and meet
+  submanifolds in proper balls; `IsPLSphere.isPLInteriorPoint`;
+* `TopComb.HW.image_inter_inter_subset`, `TopComb.HW.prop7_face_hyps`: in the situation of
+  Prop. 7, a face `T` of `L` that meets `σ` cleanly and does not contain `τ` has
+  `f(T) ∩ f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)`; `TopComb.HW.notMem_facet_of_double`: the double points of
+  `(σ, τ)` miss the images of the facets;
+* `TopComb.HW.oppProj`, `TopComb.HW.radFar`, `TopComb.HW.weberSlice`, `TopComb.HW.outerSlice`:
+  projections of a face from a point, and Weber's slices.
 
 Audit: `Audit/HWW45.lean`.
 
@@ -2421,7 +2079,7 @@ Weber's Lemma 5 is a regular neighbourhood meeting the boundary `∂N`):
 Audit: `Audit/RelRegNbhd.lean`.
 
 `PLTop/ProjCollar.lean` (namespace `TopComb.ProjCollar`; neutral, for W1/W4: the collar of `∂N` in
-which the radial cones of `HW/FKTW12.lean` are products):
+which the radial cones of Weber's Step B are products):
 
 * `TopComb.ProjCollar.projR c θ (y, t) = c + (1 - θ t)⁻¹ • (y - c)` is projective;
   `projR_sum`: it carries convex combinations to convex combinations (reweighted);
@@ -2623,12 +2281,16 @@ reduced. The arrangement and equivariance arguments in
 source ranges and SHA-256 digests. The extracted code forms the Lean library
 `TopCombDG` of this package.
 
-`Vendor/DifferentialGeometry/` holds 525 modules of the same project at the same revision: the
-import closure of the topological Poincaré theorem in dimension at least 5
-(`DifferentialGeometry.Topology.poincare_high_dim_topological`) and of Brown's theorem on bicollared
-spheres (`DifferentialGeometry.Topology.exists_side_disks_of_height_collar`). Five declarations
-whose names also occur in TauCeti are renamed, in four files; the other files are copied unmodified.
-The [`README.md`](Vendor/DifferentialGeometry/README.md) there lists the changes, and
+`Vendor/DifferentialGeometry/` holds 799 modules. 797 are from the same project at the same
+revision: the import closure of the topological Poincaré theorem in dimension at least 5
+(`DifferentialGeometry.Topology.poincare_high_dim_topological`), of Brown's theorem on bicollared
+spheres (`DifferentialGeometry.Topology.exists_side_disks_of_height_collar`) and of the smooth
+h-cobordism theorem (`DifferentialGeometry.Topology.hcobordism_strip`). Of these, 755 are copied
+unmodified. In four files, declarations whose names also occur in TauCeti are renamed; in 38 files,
+and in 2 files written here, the h-cobordism theorem is generalized to strips that are not compact
+but controlled at the end (`DifferentialGeometry.Topology.hcobordism_strip_of_tame`). The
+[`README.md`](Vendor/DifferentialGeometry/README.md) and
+[`MODIFICATIONS.md`](Vendor/DifferentialGeometry/MODIFICATIONS.md) there list the changes, and
 [`LICENSE`](Vendor/DifferentialGeometry/LICENSE), [`NOTICE`](Vendor/DifferentialGeometry/NOTICE) and
 `SHA256SUMS` record the license, the upstream attribution and the digests. They form the Lean
 library `DifferentialGeometry` of this package, with the upstream options.
@@ -2912,10 +2574,11 @@ says why both stay (the others have been merged):
   (`Cohomology/Configurations.lean`) with the arguments in the opposite order: the connectivity
   results of the catalogue (`Conf_n(ℝ^d)`) are stated for the first, which does not need the
   cohomology imports of the second; not yet merged.
-* `simplex K` (`Index/FlagComplex.lean`, the probability simplex in `K → ℝ`) and `Simplex N`
-  (`Basic/Defs.lean`) are two definitions of the same simplex; `Simplex N`
-  is the `Δ_N` of the deleted products, used by most of the library. Mathlib's `stdSimplex ℝ K`
-  has the same definition but is deprecated in favour of the type `StdSimplex`, a different model.
+* `simplex K` (`Basic/ProbabilitySimplex.lean`, the probability simplex in `K → ℝ`, for any finite
+  type `K`; used by `FairDivision/` and the flag complexes) and `Simplex N` (`Basic/Defs.lean`) are two definitions of the same simplex; `Simplex N` is the `Δ_N` of the deleted
+  products, used by most of the library. Mathlib's `stdSimplex ℝ K` has the same definition but is
+  deprecated in favor of the type `Convexity.StdSimplex`, a different model; the library compares it with
+  `simplex K` by `simplexEquivStdSimplex` and `range_weights_eq_simplex`.
 * `ConnectedCover.ConnectedBelow` (`Index/Connectivity.lean`: maps from spheres are
   nullhomotopic), Mathlib's `IsNConnected` and PaperLib's `IsConnBelow` (homotopy groups): the
   last two are bridged by `isConnBelow_succ_iff_isNConnected`; the first is a different
@@ -4685,6 +4348,833 @@ mass (`exists_orthant_eq_of_equipartPropK`). Hence the bound of Mani-Levitska, V
 These are used by `papers/1701.04955` (Theorem 2.2). `Audit/Masses.lean` checks these results and
 guards their axioms.
 
+`MassPartition/HamSandwich.lean` states the ham sandwich theorem in Mathlib's terms:
+`exists_hyperplane_bisecting` for `d ≥ 1` finite measures on `ℝ^d` for which every affine hyperplane
+is null, and `exists_hyperplane_bisecting_of_absolutelyContinuous` for finite measures absolutely
+continuous with respect to Lebesgue measure: some affine hyperplane has half of each measure on each
+side. It is Theorem 3.1.1 of Matoušek's book (`books/using-borsuk-ulam`). `Audit/HamSandwich.lean`
+checks both statements.
+
+## Further results on fair division, mass partitions and necklaces
+
+* `FairDivision/PriceEquilibrium.lean`: Gale's theorem on price equilibria for `d + 1` traders and
+  `d + 1` indivisible goods, from the colorful KKM theorem (`exists_price_equilibrium`).
+* `FairDivision/RentalHarmony.lean`: cake cutting, chore division and rental harmony, also if
+  tenants only avoid a most expensive room when a room is free, with approximate forms and Simmons'
+  procedure on a triangulation with owners (F. E. Su, 1999).
+* `FairDivision/SecretiveGuest.lean`: fair division with more participants than pieces, a secretive
+  guest, absent tenants, and rent (arXiv:2110.03600).
+* `FairDivision/HalvingSearch.lean`: Tucker's lemma for the integer points of the crosspolytope and
+  approximate consensus halvings with cuts at multiples of `1 / M` (after F. W. Simmons and F. E.
+  Su, 2003).
+* `MassPartition/StoneTukey.lean`: the Stone–Tukey theorem for odd families of functions and for
+  linear families, for measures and for arbitrary sets; bisection by polynomials and by spheres.
+* `MassPartition/CombinedReductions.lean`: the two reductions of arXiv:1001.0193 combined.
+* `MassPartition/MomentCurve/EmptyRegions.lean`: `d` hyperplanes leave at least `2^d - d² - 1` open
+  regions free of points of a finite set on the moment curve; partitions of such sets into 16 parts
+  in dimension four (D. Avis, 1984).
+* `Necklace/MinimalCuts.lean`: the number `(k - 1) q` of cuts in the necklace theorem is best
+  possible.
+* `Necklace/Quotas.lean`: the necklace theorem for arbitrary numbers of beads, with prescribed
+  advantages if the remainders are `0`, `1` or `k - 1` (arXiv:1704.02921).
+* `Necklace/CircularBisection.lean`: bisections of circular necklaces with `⌈q / 2⌉` arcs, their
+  sharpness, and the continuous form (C. H. Goldberg and D. B. West, 1985).
+* `Necklace/Checkerboard.lean`: checkerboard bisections of the colored `d`-cube with `k` cuts for
+  odd `d`, the sharpness, and the absence of a bound for even `d` (N. Alon and D. B. West, 1986).
+* `Necklace/ProportionalCuts.lean`: two cuts capture a given fraction of each of two colors.
+* `Kneser/CycleSplitting.lean`: fair splittings of colored cycles by two sets (arXiv:1704.02921).
+
+The audit files are `Audit/PriceEquilibrium.lean`, `RentalHarmony.lean`, `SecretiveGuest.lean`,
+`HalvingSearch.lean`, `StoneTukey.lean`, `CombinedReductions.lean`, `EmptyRegions.lean`,
+`MinimalCuts.lean`, `NecklaceQuotas.lean`, `CircularBisection.lean`, `NecklaceBisections.lean` and
+`CycleSplitting.lean`.
+
+## Stiefel–Whitney classes and the spaces (X × X × S^k)/±
+
+* `StiefelWhitney/Family.lean`, `FamilyMaps.lean`, `FamilyLocal.lean`: vector bundles over a compact
+  Hausdorff space as continuous families of orthogonal projections: sums, pullbacks,
+  complements, isomorphisms and local triviality.
+* `StiefelWhitney/FamilyProjective.lean`, `FamilyLerayHirsch.lean`: the projective bundle and its
+  mod-2 cohomology.
+* `StiefelWhitney/Classes.lean`, `Whitney.lean`, `Dual.lean`, `Multiples.lean`: the mod-2
+  Stiefel–Whitney classes, naturality, the Whitney sum formula, the dual classes and the classes of
+  multiples of a bundle.
+* `WreathSquare/`: the orbit space of `X × X × S^k` under `(x, y, s) ↦ (y, x, -s)`, a bundle over
+  `ℝP^k` with fiber `X × X`: vanishing of its mod-2 cohomology above degree `2n + k`, and the
+  theorem that `f^k u ≠ 0` for a class `u` that restricts to `a × a ≠ 0` on a fiber.
+* `Cohomology/DoubleCover/TransferSequence.lean`, `Cohomology/ModTwo/ProductDegrees.lean`,
+  `CrossSquare.lean`, `CohomologyRing.lean`: the transfer sequence of a double cover, degrees of
+  products, the external square of a class, and the total mod-2 cohomology ring.
+* `WreathSquare/Diagonal.lean`, `DiagonalInjective.lean`, `Retract.lean`: the map
+  `δ : X × ℝP^k → (X × X × S^k)/±`, `(x, [s]) ↦ [x, x, s]`; for a compact Euclidean neighborhood
+  retract `X` without cohomology above degree `n` the restriction along `δ` is injective in the
+  degrees above `2n` for large `k`; `(X × X × S^k)/±` is a Euclidean neighborhood retract if `X` is.
+* `StiefelWhitney/FamilyDescent.lean`, `CanonicalLine.lean`, `Twist.lean`: descent of maps of vector
+  bundles along quotient maps, the canonical line bundle over `ℝP^k`, and the tensor product `E ⊗ L`
+  with the line bundle of a double cover: `w(E ⊗ L) = ∑ w_i(E) (1 + w₁(L))^{r-i}`.
+* `StiefelWhitney/TwoRegular.lean`: a continuous map `ℝ^d → W`, `d ≥ 1`, that takes different points
+  to linearly independent vectors exists only for `dim W ≥ d + 1`.
+* `WreathSquare/Bundle.lean`: the wreath square `S²E` of a vector bundle, a bundle over
+  `(X × X × S^k)/±` with fiber `E_x ⊕ E_y`: maps out of it, functoriality, its class on `X × X`,
+  `w(S²(E ⊕ E')) = w(S²E) w(S²E')` and `w(S²ℝ) = 1 + f`.
+* `WreathSquare/DiagonalClasses.lean`: the class of `S²E` on the diagonal `X × ℝP^k` and the
+  normalized class `w(S²E) (1 + f)^{n-r}`.
+* `StiefelWhitney/Powers.lean`: integral powers of the total class; `w(E)^{2^s} = 1` for large `s`,
+  and the dual classes of `l E` are the components of `w(E)^{-l}`.
+  `Combinatorics/BinomialParity.lean`: the parity of `C(z, k)` for integers `z`.
+* `WreathSquare/TowerBundle.lean`, `KeyLemma.lean`, `TowerClasses.lean`: the bundles of rank `2^m`
+  over the iterated spaces `(X × X × S^k)/±`, starting from a point; the Key Lemma of Blagojević,
+  Cohen, Crabb, Lück and Ziegler (arXiv:2004.12350, 6.6) on the top classes of sums of these bundles
+  and its consequences 6.9, 6.10 and 6.12, dual classes of large degree that are not zero.
+* `RegularMaps/LowerBounds.lean`: lower bounds for the dimension of the target of `k`-regular,
+  `ℓ`-skew and `k`-regular-`ℓ`-skew maps on `ℝ^d` (Theorem 6.16 of the same paper), for `ℓ`-skew and
+  `k`-regular-`ℓ`-skew maps that are only continuously differentiable. `RegularMaps/Basic.lean` and
+  `AffineIndependence.lean` have the definitions; `PointMaps.lean`, `DimensionBounds.lean` and
+  `BinaryDigits.lean` deduce the bounds from dual Stiefel–Whitney classes, with
+  `StiefelWhitney/DualProducts.lean` for pullbacks and external direct sums.
+* `RegularMaps/BoundComparison.lean`, `Corollaries.lean`: the bounds of Theorems 5.14, 5.18, 5.22,
+  5.26 and 5.28 of the same paper as consequences.
+* `RegularMaps/Complex.lean`: the bounds for complex `k`-regular maps on `ℝ^{2c-1}` and complex
+  `ℓ`-skew maps on `ℂ^c` (Theorem 6.23); for `k = 2` the bound is attained.
+  `RegularMaps/AffineIndependenceOver.lean`: affinely independent affine subspaces over a field.
+* `WreathSquare/TowerDoubles.lean`: dual classes of even multiples of the bundles (6.20–6.22).
+  `WreathSquare/TowerQuotient.lean`: the iterated spaces are the orbit spaces of products of
+  `2^m - 1` spheres by the iterated wreath products of `ℤ/2` (Definition 2.1).
+* `Cohomology/DoubleCover/Norm.lean`: the norm `Hʲ(E; 𝔽₂) → H²ʲ(B; 𝔽₂)` of a principal double
+  cover `E → B` with its pullback, its naturality and its value on a sum (`DoubleCover.norm`). The
+  value on a class of the base is `N(p^* c) = ∑ᵢ w₁ʲ⁻ⁱ Sqⁱ c` (`NormSquares.lean`).
+* `Cohomology/ModTwo/SteenrodSquares.lean`: the Steenrod squares `Height.sq` over the field `𝔽₂`
+  with the Cartan formula, and their agreement with `CupOne.sq` (`SquaresComparison.lean`).
+* `WreathSquare/PowerOperation.lean`, `PowerDiagonal.lean`: the power operation `P : Hʲ(X) →
+  H²ʲ((X × X × S^k)/±)` (`powerOp`). It restricts to `a × a` on the fibres and to `∑ᵢ tʲ⁻ⁱ Sqⁱ a`
+  on `X × ℝP^k`.
+* `Cohomology/DoubleCover/TransferRing.lean`, `Cohomology/ModTwo/HomogeneousBasis.lean`: the
+  transfer sequence and the projection formula of a double cover in total cohomology; homogeneous
+  bases.
+* `WreathSquare/Additive.lean`, `AdditiveAlgebra.lean`, `AdditiveDegrees.lean`: the additive basis
+  `P(v_i) f^j`, `T(v_i × v_j)`, `T'(v_i × v_j)` of the cohomology of `(X × X × S^k)/±` (Theorem 3.6
+  of the same paper) and its dimensions, for spaces with finite-dimensional cohomology groups.
+  `AdditiveInjective.lean`: maps that are injective in cohomology induce injective maps (Corollary
+  3.8). `AdditiveInclusion.lean`: independence of `k` in degrees less than `k`.
+* `WreathSquare/Detection.lean`, `PowerProducts.lean`: classes of degree less than `k` are detected
+  on a fibre and on the diagonal; the products of the elements of the basis, with `P(ab) = P(a)
+  P(b)`.
+* `WreathSquare/TotalClass.lean`, `TotalClassDiagonal.lean`: the Stiefel–Whitney classes of the
+  wreath square `S²E`: `w(S²E) = ∑_{r<s} T(w_r × w_s) + ∑_r P(w_r)(1 + f)^{n-r}` and `w_{2n}(S²E) =
+  P(w_n(E))` (Theorem 7.16, Corollaries 7.17 and 7.18 of the same paper), and a form of the formula
+  of Wu for `Sqⁱ w_j`.
+* `WreathSquare/TowerAlgebra.lean`, with `TowerMonomials.lean` and `TowerSplitBasis.lean`: the
+  cohomology ring of the iterated spaces `Q_m`, `H* = A ⊕ I` with the subalgebra
+  `A ≅ 𝔽₂[V_1, …, V_m]/(V_1^d, …, V_m^d)` and `A I ⊆ I`, and a subalgebra on which the reduction to
+  `A` is multiplicative (after 3.10 and 3.11 of the same paper). `TowerIdeals.lean`: for finite `d`
+  and `m ≥ 2` no ideal is a complement of `A`, by Poincaré duality of `Q_m`.
+* `WreathSquare/TowerReduction.lean`: the reduction of `w(ξ)^c` to this polynomial ring and its
+  coefficients. `TowerDualDegrees.lean`, `TowerDualProducts.lean`, `TowerSums.lean`,
+  `TowerSumPairs.lean`: nonzero dual Stiefel–Whitney classes in given degrees over the spaces `Q_m`
+  and their products, after 5.5–5.13, 5.17 and 5.21 of the same paper.
+* `ConfigurationBundle/Basic.lean`, `AssociatedBundle.lean`: the vector bundle `ξ_{ℝ^d,n}` of rank
+  `n` over the space of `n`-element subsets of `ℝ^d`, with total space `F(ℝ^d, n) ×_{𝔖_n} ℝ^n`.
+  `MonomialMap.lean`: an `n`-regular map of `ℝ^d` given by monomials. `PairMap.lean`,
+  `TowerMap.lean`: maps from products of the spaces `Q_m` that pull `ξ_{ℝ^d,n}` back to sums of the
+  bundles over `Q_m`. `DualClasses.lean`: the nonzero dual Stiefel–Whitney classes of 5.5–5.7,
+  5.11–5.13, 5.17 (1), (2), (3), (5), (6) and 5.21 of the same paper over configuration spaces.
+* `Algebra/TruncatedPolynomialRing.lean`: the rings `K[X_i]/(X_i^d)` and their monomial bases.
+* `WreathSquare/HomologyClasses.lean`, `HomologyBasis.lean`: the basis of the homology of
+  `(X × X × S^k)/±` for `k ≥ 1` that belongs to a homogeneous basis of `H_*(X; 𝔽₂)`, the dual of the
+  basis in cohomology, and maps that are surjective in homology (3.7 and 3.9 of the same paper for
+  finite `d`). `Cohomology/ModTwo/HomologyPairing.lean`: the pairing of the total cohomology and
+  homology over `𝔽₂`; `g_*` is surjective if and only if `g^*` is injective.
+* `StiefelWhitney/TautologicalSplitting.lean`: the splitting `π^*E ≅ E' ⊕ L` of a bundle over its
+  projective bundle. `StiefelWhitney/UniversalBundle.lean`: the universal bundle over the
+  Grassmannian of a Euclidean space, whose mod-2 cohomology groups are finite dimensional.
+
+* `WreathSquare/InfiniteEuclidean`, `InfiniteSquare`, `InfiniteTower`: the sphere `S^∞`, the spaces
+  `(X × X × S^∞)/±`, and the contractible space `Pe(ℝ^∞, 2^m)` with the free action of the iterated
+  wreath product `𝒮_m` of `ℤ/2`; Theorem 4.1 of arXiv:2004.12350 for `d = ∞`.
+* `WreathSquare/SylowRestriction`, `SylowWreath`, `SylowGroupCohomology`: restriction to subgroups
+  of odd index is injective in mod-2 cohomology; `𝒮_m` is a Sylow 2-subgroup of `Sym(2^m)`; the
+  statements for the group cohomology of Mathlib.
+* `WreathSquare/ElementaryAbelianDetection`, `ElementaryAbelianRegular`: the mod-2 cohomology of
+  `𝒮_m` and of all finite symmetric groups is detected by elementary abelian 2-subgroups; `Sym(2^m)`
+  is detected by the regular subgroup `(ℤ/2)^m` and by `Sym(2^{m-1}) × Sym(2^{m-1})`.
+* `WreathSquare/ElementaryAbelianExample`: for `m ≥ 3` a nonzero class of `H³(𝒮_m; 𝔽₂)` that
+  restricts to zero on `𝒮_{m-1} × 𝒮_{m-1}` and on the regular subgroup.
+* `WreathSquare/InfiniteComparison`: `Pe(ℝ^{k+1}, 2^m)/𝒮_m` has the cohomology of `𝒮_m` in the
+  degrees less than `k`.
+* `WreathSquare/InfinitePower`, `ElementaryAbelianImage`, `ElementaryAbelianComplement`: the
+  restriction of `H*(𝒮_m; 𝔽₂)` to the regular subgroup has the invariants of the unitriangular group
+  as its image; `H*(𝒮_m; 𝔽₂) = 𝔽₂[V_1, …, V_m] ⊕ I` with the kernel `I`, and `V_1 ⋯ V_m · I = 0`.
+* `StiefelWhitney/ProjectiveFibration`, `RepresentationBundle`, `GroupClasses`: Stiefel–Whitney
+  classes from Grothendieck's relation on a projective bundle over any base space; the classes of
+  the bundle `P ×_G U` of an orthogonal representation, and the classes `w_i(U) ∈ Hⁱ(BG; 𝔽₂)`.
+* `WreathSquare/PermutationBundle`, `PermutationClasses`, `PermutationTowerClass`: the classes of the
+  permutation representation of `𝔖_n`; they restrict to the Dickson invariants on `(ℤ/2)^m` and to
+  `V_1 ⋯ V_m` on `𝒮_m` (arXiv:2004.12350, Lemma 3.13).
+* `WreathSquare/TowerRepresentations`, `TowerAssociatedBundles`: the permutation representation of
+  `𝒮_m` on the vectors with sum zero is the sum of representations of the dimensions `1, 2, …,
+  2^{m-1}`; the bundles of these over `Pe(ℝ^d, 2^m)/𝒮_m`, `d ≤ ∞`, and their classes of the highest
+  degree (Lemmas 6.1–6.3 of arXiv:2004.12350).
+* `WreathSquare/KeyLemmaConverse`: the condition of the Key Lemma is necessary and sufficient.
+  `WreathSquare/EpicycleEmbedding`: the Ptolemaic epicycles are an embedding, `d ≤ ∞`.
+* `ConfigurationBundle/InverseBundles`, `EquivariantStiefel`: equivariant maps from a configuration
+  space to the space of linearly independent `k`-tuples correspond to inverses of the bundle
+  `ξ_{X,k}`, over `ℝ` and `ℂ` (Lemmas 5.3 and 5.25 of arXiv:2004.12350).
+* `WreathSquare/SignGroupCohomology`, `DicksonRestriction`, `PermutationKernel`:
+  `H*((ℤ/2)^m; 𝔽₂) = 𝔽₂[y_1, …, y_m]`, and the restriction from `H*(𝔖_{2^m}; 𝔽₂)` has the ring of
+  Dickson invariants as its image; the kernel of the restriction from `𝔖_{2^{m+1}}` to
+  `𝔖_{2^m} × 𝔖_{2^m}` is generated by one class (Lemmas 3.12 and 3.14).
+* `WreathSquare/WeylGroupRestriction`: conjugation is homotopic to the identity on `BG`; the image
+  of a restriction is invariant under the Weyl group, for all coefficients; Sylow `p`-subgroups
+  detect mod-`p` cohomology, and elementary abelian ones detect that of `𝔖_n` for `n < p²`.
+* `WreathPower/CyclicComplex`: cochain complexes with an action of a cyclic group and their
+  equivariant cohomology by the periodic resolution.
+* `WreathPower/Normalization`, `WreathPower/NormalizedCochains`, `WreathPower/Decomposition`:
+  simplicial vector spaces of finite type and finite dimension are finite direct sums of normalized
+  cochains and normalized cocycles of simplices.
+* `WreathPower/Periodicity`, `WreathPower/CyclicPowers`: a class of the equivariant cohomology of a
+  cyclic power `Yᵖ` is zero if it is zero on `Yᵖ` and on the diagonal.
+* `WreathPower/GroupCochains`, `WreathPower/WreathDetection`: the cohomology of `G ≀ ℤ/p` in
+  characteristic `p` is detected by `Gᵖ` and `G × ℤ/p`, for all prime numbers `p`.
+* `WreathPower/Products`: detection for a group `G` implies detection for `G × K`.
+* `WreathPower/ElementaryAbelian`, `WreathPower/SymmetricGroups`: Quillen's theorem that the
+  cohomology of `𝔖_n` mod `p` is detected by the elementary abelian `p`-subgroups; the detection of
+  `𝔖_{p^m}` by the translations of `(ℤ/p)^m` and the product of `p` copies of `𝔖_{p^{m-1}}`.
+  These are Lemma 7.19 and Theorems 7.20 (1) and 7.21 of arXiv:2004.12350.
+* `WreathPower/PowerClass.lean`: the power `P(v)` in the mod-`p` cohomology of `G ≀ ℤ/p` of a class
+  `v` of even degree of `G`, and, for a homomorphism `a : G → ℤ/p` with a section, a nonzero class of
+  degree `2p + 2` that restricts to zero on `G^p` and on `K × ℤ/p` if `a` is trivial on `K`
+  (`exists_ne_zero_of_character`).
+  `WreathPower/SylowExample.lean`: for every prime `p` and `m ≥ 3` a nonzero class of degree `2p + 2`
+  in the mod-`p` cohomology of a Sylow `p`-subgroup of `Sym(p^m)` that restricts to zero on the
+  regular subgroup `(ℤ/p)^m` and on the product of `p` Sylow subgroups of `Sym(p^{m-1})`
+  (`exists_ne_zero_triangularPerms`).
+* `WreathSquare/InfiniteComplement.lean`: the complement `I` of the polynomial ring in
+  `H*(𝒮_m; 𝔽₂)`, defined by the additive basis for finite `d`, is the kernel of the restriction to the
+  regular subgroup (`infiniteComplement_eq_ker`).
+* `ConfigurationBundle/FourPointClasses.lean`: the dual Stiefel–Whitney classes of `ξ_{ℝ^d,4}` in
+  `𝔽₂[V_1, V_2]/(V_1^d, V_2^d)`, with the expansions for `d = 3` and `d = 6` (Remarks 5.8 and 5.9 of
+  arXiv:2004.12350). `ConfigurationBundle/ProjectiveProducts.lean`: `ξ_{ℝ^d,2n}` pulls back to a
+  product of the bundles `ℝ ⊕ γ` over `(ℝP^{d-1})^n`, and the dual class of degree `(d - 1)n` pulls
+  back to the product of the classes `u_i^{d-1}` (Remark 5.10).
+* `WreathSquareSpectral/WreathSquares.lean`: for every space `X` the Serre spectral sequences with
+  coefficients in `𝔽₂` of `(X × X) ×_{ℤ/2} S^k → ℝP^k`, `k ≥ 0`, and of
+  `(X × X) ×_{ℤ/2} S^∞ → ℝP^∞` collapse at `E₂` (`degenerates_wreathSquare`,
+  `degenerates_infiniteWreathSquare`; Theorem 3.4 and Corollary 3.5 of arXiv:2004.12350).
+  `WreathSquareSpectral/SpectralSequences.lean`: the terms `E₂^{r,s}` of both spectral sequences
+  (Lemmas 3.2 and 3.3), and `E₂ ≅ E_∞` for degenerate spectral sequences.
+  `WreathSquareSpectral/ModuleStructure.lean`: bases of the terms `E₂^{r,s}` over `ℝP^∞` and the
+  operation of `H^*(ℝP^∞; 𝔽₂)`.
+* `WreathSquareSpectral/RestrictionMaps.lean`: the morphism from the Serre spectral sequence of
+  `(X × X) ×_{ℤ/2} S^∞ → ℝP^∞` to that of `(X × X) ×_{ℤ/2} S^k → ℝP^k` is an isomorphism on
+  `E₂^{r,s}` for `r < k` and injective for `r = k`; the target is zero for `r > k`
+  (`bijective_restrictionMap`, `injective_restrictionMap`, `subsingleton_finitePage`).
+  `WreathSquareSpectral/RestrictionDimensions.lean`: the difference of the dimensions in the column
+  `k` (`finrank_topColumn`; the numbers `b(d, X)` in Section 3.3 of arXiv:2004.12350).
+* `WreathSquareSpectral/BaseChange.lean`, `BundleMaps.lean`: the morphism of Serre spectral
+  sequences for a map of bundles over a map of the base spaces (`baseChangeMap`,
+  `bundleSequenceMap`), the comparison of degenerate columns (`columnDegenerates_of_baseChange`),
+  and its values on the classes `wⁿ u` (`IsAssociatedBundle.bundleSequenceMap_powerClass`).
+* `WreathSquareSpectral/TensorSquare.lean`: `V ⊗ V` as a module over the group algebra of `ℤ/2`, for
+  a free module `V` with an ordered basis, with the grading (`tensorSquareEquiv`).
+* `WreathSquareSpectral/AssociatedCharts.lean`, `AssociatedPages.lean`: for a bundle with fibre `F`
+  associated with a covering `E → B` with group `Γ`, `E₂^{r,s} ≅ H^r(B; ℋ^s(F; k))`, and
+  `E₂^{r,s} ≅ H^r(Γ; H^s(F; k))` if `E` is contractible (`IsAssociatedBundle.pageEquiv`,
+  `IsAssociatedBundle.pageEquivGroupCohomology`).
+* `WreathSquareSpectral/TwistedPages.lean`: for double covers by a space with the cohomology of a
+  point or of a sphere, the columns of `E₂` in terms of the invariant classes and the norms of the
+  fibre, and the collapse at `E₂` if every invariant class of the fibre is the restriction of a
+  class of the total space (`IsAssociatedBundle.degenerates_of_acyclic`,
+  `IsAssociatedBundle.degenerates_of_sphere`). `InvolutionCochains.lean`,
+  `InvolutionPowers.lean`, `VectorSpaceCochains.lean`, `EquivariantPages.lean`,
+  `CoverCochains.lean` and `Collapse.lean` treat the equivariant cochains. `ClassAction.lean`: the
+  characteristic class `w` of the double cover operates on `E₂` by `w · (wⁿ u) = w^{n+1} u`.
+* `WreathSquareSpectral/SquareClasses.lean`, `SquareBundles.lean`: classes of `X × X` that are
+  invariant under the exchange `τ` of the factors: every invariant class is `a × a + m + τ^* m`,
+  with `a = 0` in odd degrees, without finiteness conditions on `X`
+  (`exists_cross_self_add_norm`), and is the restriction of a class of the total space
+  (`exists_restriction_eq`).
+* `WreathSquare/TransferFrobenius`: the transfer of a double cover commutes with the powers
+  `y ↦ y^{2^a}`; if `w(E)^{2^a} = 1`, then `w(S²E)^{2^a} = (1 + f)^{n 2^a}`.
+* `WreathSquare/CharacterCovers`: the double cover of a character `G → {1, -1}`; its class is
+  natural, and a formula for the transfer of the class of a character of the kernel.
+* `WreathSquare/ConfigurationHeight`: the orbit space of `F(ℝ^d, 2^{m+1})` for the iterated wreath
+  product has a class `f` of degree one with `f^{2^{a+m}} = 0` for `1 ≤ d ≤ 2^a`.
+* `WreathSquare/ConfigurationSquare`: `w(ξ_{ℝ^d,n})^{2^a} = 1` for `1 ≤ d ≤ 2^a` and all `n`, for
+  the bundle `ξ_{ℝ^d,n}` over the space of unordered configurations. If `d + 1` is a power of two,
+  then `w(ξ_{ℝ^d,n}^{⊕(d+1)}) = 1` (Theorem 5.17 (4) of arXiv:2004.12350).
+* `WreathSquare/HilbertBundle`: Stiefel–Whitney classes of a vector bundle in a trivial bundle with
+  fibre a Hilbert space, by the relation in the cohomology of the projective bundle.
+* `WreathSquare/InfiniteBundle`: the wreath square `S²E` of a vector bundle over
+  `(X × X × S^∞)/±`; its restriction to `(X × X × S^k)/±` is the wreath square for `S^k`.
+* `WreathSquare/InfiniteTotalClass`: the power operation `P(a)` over `(X × X × S^∞)/±` for every
+  space `X`, and the total Stiefel–Whitney class of `S²E` (Theorem 7.16 and Corollary 7.18 of
+  arXiv:2004.12350).
+
+The audit files are `Audit/StiefelWhitneyClasses.lean`, `WreathSquare.lean`,
+`WreathSquareDiagonal.lean`, `WreathSquareBundle.lean`, `WreathSquareKeyLemma.lean`,
+`WreathSquarePower.lean`, `WreathSquareAdditive.lean`, `WreathSquareClasses.lean`,
+`WreathSquareTowerAlgebra.lean`, `WreathSquareHomology.lean`, `WreathSquareInfinite.lean`,
+`ConfigurationBundle.lean`, `ConfigurationSpacesComplements.lean`, `WreathSquareSpectral.lean`,
+`WreathSquareRestriction.lean`,
+`ConfigurationBundlePowers.lean`, `WreathSquareInfiniteBundle.lean`,
+`WreathPower.lean`, `WreathPowerExample.lean`, `WreathSquareInfiniteComplement.lean`,
+`ConfigurationBundleExamples.lean`, `PermutationBundleClasses.lean`, `RegularMapsModTwo.lean`,
+`RegularMapsComplex.lean` and `RegularMapsCorollaries.lean`.
+
+## Rings of invariants over finite fields and the Weyl groups of `(ℤ/p)^m`
+
+`TopComb/InvariantTheory/`, namespace `TopComb.InvariantTheory`. The names for the field `𝔽₂` in the
+notation of arXiv:2004.12350 are in `TopComb.InvariantTheory.ModTwo`.
+
+* `Dickson.lean`: the ring of invariants of `GL_m(𝔽_q)` is the polynomial ring on the Dickson
+  invariants. `Unitriangular.lean`: that of the unitriangular groups is the polynomial ring on the
+  orbit products `∏_c (x_j + ∑ c_i x_i)` (theorem of Mùi). `DicksonRelations.lean`: the relations
+  between these invariants. `DicksonModTwo.lean`: the case `q = 2`, Theorems 7.12 and 7.13 and
+  Proposition 7.14 of arXiv:2004.12350.
+* `RegularBundle.lean`: the Stiefel–Whitney classes of the regular representation of `(ℤ/2)^m` are
+  the Dickson invariants (Theorem 7.15 of the same paper), for the bundle `⊗ᵢ (1 ⊕ Lᵢ)` over a space
+  with line bundles `L₁, …, L_m`, in particular over `(ℝP^k)^m`.
+* `ProjectivePolynomialRing.lean`: `H*((ℝP^∞)^m; 𝔽₂) ≅ 𝔽₂[y_1, …, y_m]`.
+  `WreathSquare/InfiniteEuclidean.lean`: the space `ℝ^∞`, its unit sphere, `ℝP^∞` and the
+  contractible configuration spaces `F(ℝ^∞, n)`.
+  `RegularBundleInfinite.lean`: the class `1 + ∑ d_{m,i}(y)` of `(ℝP^∞)^m`; it is the only class whose
+  images under classifying maps are the total Stiefel–Whitney classes of these bundles (Theorem 7.15).
+* `RegularBundleAssociated.lean`: over any space `X` the total space of `⊗ᵢ (1 ⊕ Lᵢ)` is
+  `P ×_{E_m} ℝ[E_m]`, where `P` is the fibre product of the double covers of the line bundles and
+  `E_m = (ℤ/2)^m`. `StiefelWhitney/AssociatedTotalSpace.lean`: `P ×_G U` is homeomorphic to the total
+  space of a bundle with an equivariant family of linear isomorphisms from `U` to its fibres.
+* `TranslationNormalizer.lean`: the Weyl group of the translations of `(ℤ/n)^m` in the group of all
+  permutations is `GL_m(ℤ/n)`. `SylowNormalizer.lean`: the triangular permutations of `(ℤ/p)^m` are
+  a Sylow subgroup and an iterated wreath product, and the Weyl group there is the unitriangular
+  group (Lemmas 7.24 and 7.25 of the same paper). `WeylInvariants.lean`: the rings of invariants of
+  these Weyl groups. `UnitriangularSylow.lean`: the unitriangular group is a Sylow subgroup of
+  `GL_m(𝔽_q)`.
+
+The audit files are `Audit/DicksonInvariants.lean`, `Audit/RegularRepresentationInfinite.lean` and
+`Audit/RegularBundleAssociated.lean`.
+
+## Extension into locally connected spaces, maximal rank, and maps of degree prime to p
+
+* [`Dimension/LocallyConnectedExtension.lean`](TopComb/Dimension/LocallyConnectedExtension.lean)
+  proves the Kuratowski–Dugundji theorem: a map from a closed subset `A` of a metrizable space `X`
+  with `dim (X ∖ A) ≤ n` to a locally `(n − 1)`-connected metrizable space extends to a
+  neighbourhood of `A`, and to `X` if the target is also `(n − 1)`-connected.
+* [`TransformationGroups/LocallyConnectedExtension.lean`](TopComb/TransformationGroups/LocallyConnectedExtension.lean)
+  is the equivariant form for actions of compact Lie groups with finitely many orbit types outside
+  `A`, with conditions on the fixed point sets of the target.
+* [`CW/FiniteCWTypeUniverse.lean`](TopComb/CW/FiniteCWTypeUniverse.lean) shows that the Euler
+  characteristic of spaces of finite CW type is a homotopy invariant for spaces in different
+  universes.
+* [`CompactLie/MaximalRankEuler.lean`](TopComb/CompactLie/MaximalRankEuler.lean) proves `χ(G/K) =
+  [N(T) : N(T) ∩ K]` for a closed subgroup `K` of a compact Lie group `G` that contains a maximal
+  torus `T`, with the Euler characteristic of singular homology.
+* `GroupTheory/ConjugatePairs.lean`, `IsometryComponents.lean`: representations whose irreducible
+  components are conjugate in pairs under the Galois group (`IsometryRep.ConjugateInPairs`), for
+  orthogonal and unitary representations.
+* `EquivariantHomotopy/HomotopyRepDegree/PGroupDimensions.lean`,
+  `EquivariantHopf/RealSpheres/PGroupMaps.lean`: for a finite `p`-group there is an equivariant map
+  `S(V) → S(W)` of degree prime to `p` if and only if `dim Vᴴ = dim Wᴴ` for all subgroups `H`.
+  `UnitSphereDegree.lean` has the degree for unit spheres of orthogonal representations.
+* `EquivariantHopf/RealSpheres/ConjugateComponents.lean`: the theorem of Atiyah and Tall in the form
+  of Kushkuley and Balanov, Theorems 5.7R and 5.7C: such a map exists if and only if the irreducible
+  components of `V` and `W` are conjugate in pairs.
+* `TransformationGroups/StratumExtension.lean`, `StratumCover.lean`,
+  `Index/EquivHopf/OrbitTypeComparison.lean`: equivariant extension and comparison of the degrees of
+  equivariant maps to a sphere, for finite groups, with a dimension bound for each orbit type
+  outside a closed set.
+* `TransformationGroups/ComparisonLocallyConnected/`: the comparison of these degrees for targets
+  whose fixed sets are locally and globally connected below the dimensions of the fixed sets of the
+  source (Kushkuley and Balanov, Theorem 2.1); the difference as an integral combination of orbit
+  sizes; the degree of the composition with the antipodal map. The audit file is
+  `Audit/ComparisonLocallyConnected.lean`.
+* `Index/OrbitDegree/`: the degrees of two equivariant maps from a closed manifold with a locally
+  linear action of a finite group to the unit sphere of an orthogonal representation, on all fixed
+  sets at once (the same book, Theorem 3.1). `Model.lean`, `NormalModelExists.lean`: linear models of
+  the normal directions of a fixed set and their existence. `LocalChange.lean`, `TubeExtension.lean`,
+  `Coefficient.lean`: the change of a map near one orbit and its effect on all these degrees.
+  `OrbitInduction.lean`, `TypeSum.lean`: the difference of the degrees as a sum over orbit types.
+  `CoefficientTransport.lean`, `Concordance.lean`, `Stabilization.lean`, `Transport.lean`: translation
+  of local degrees by group elements. `FixedDimension.lean`, `LocallyLinear.lean`: dimensions of fixed
+  sets; smooth actions of finite groups are locally linear. `PGroup.lean`: for `p`-groups the degree
+  modulo `p` is given by the degree on the fixed points. The audit file is
+  `Audit/OrbitDegreeFormula.lean`.
+* `Index/EquivHopf/FixedSphereDegree.lean`, `Index/DegreeFactorization.lean`: degrees for actions
+  that are free outside the fixed points; maps that factor through a space of smaller dimension or
+  without homology in the top degree have degree 0.
+* `GroupTheory/SelfNormalizingPrime.lean`, `InducedPrimeSemidirect.lean`,
+  `TransformationGroups/SelfNormalizingExtension.lean`, `JoinSphereAction.lean`: semidirect products
+  of groups of prime order, their induced representations, maps that are prescribed on the fixed set
+  of a self-normalizing subgroup, and joins of actions on spheres.
+
+The audit files are `Audit/LocallyConnectedExtension.lean`, `MaximalRankEuler.lean`,
+`ConjugateComponents.lean` and `OrbitTypeComparison.lean`.
+
+## Paths of simplices, metric complexes, dimension and embeddings
+
+* `Nerve/StrongCoreUnique.lean`: the complex without dominated vertices that is reached from a
+  simplicial complex by deletions of dominated vertices is unique up to isomorphism
+  (`FacetNerve.exists_iso_of_strongCollapse`). After Matoušek, *LC reductions yield isomorphic
+  simplicial complexes* (2008).
+* `Simplicial/Homology/ColorfulFace.lean`: the topological Hall theorem with a hypothesis on
+  homology (`SetChain.exists_face_image_eq_univ`) and colorful cliques
+  (`SetChain.exists_colorful_clique`). After Meshulam, *The clique complex and hypergraph matching*
+  (2001).
+* `Connectivity/CliqueHomology.lean`: vanishing homology of the clique complex of a graph in which
+  small sets of vertices have common neighbours
+  (`CliqueConn.isZero_singularHomology_cliqueComplex_of_commonNbr`). After Meshulam (2001).
+* `Combinatorics/DoorPath.lean`: paths through rooms with at most two doors (`exists_isDoorPath`).
+* `FairDivision/KuhnAlgorithm.lean`: the path to a fully labelled cell in the standard subdivision
+  of the simplex (`KuhnAlgorithm.exists_isDoorPath`) and to approximate fixed points
+  (`KuhnAlgorithm.exists_path_to_approximate_fixed_point`). After Kuhn, *Simplicial approximation of
+  fixed points* (1968).
+* `Combinatorics/Pseudomanifold/RainbowDegree.lean`, `Polytope/RainbowDegree.lean`: a lower bound
+  with vertex degrees for the number of label sets of fully labelled simplices, for pseudomanifolds
+  (`Pseudomanifold.numVertices_add_le_rainbowColorSets`) and simplicial polytopes
+  (`Polytope.ncard_extremePoints_add_le_rainbowColorSets`). After Meunier, *Sperner labellings: a
+  combinatorial approach* (2006).
+* `BorsukUlamSignRank.lean`: finite sets of points on the sphere whose inner products with margin
+  determine the dimension of every sign realization
+  (`BorsukUlam.exists_finset_isMarginRealization_iff`). After Hatami, Hosseini and Meng, *A
+  Borsuk–Ulam lower bound for sign-rank and its applications* (2023).
+* `Spaces/FullyNormal.lean`: a T₁ space is fully normal if and only if it is paracompact and
+  Hausdorff (`isFullyNormal_iff_paracompactSpace`). After Stone, *Paracompactness and product
+  spaces* (1948).
+* `Spaces/UncountableProducts.lean`: a product of nonempty metric spaces is normal if and only if
+  all but countably many factors are compact (`normalSpace_pi_iff`). After Stone (1948).
+* `Embedding/WeakSeparation.lean`: a criterion with finitely many affine functionals for linear
+  embeddings of simplicial complexes
+  (`WeakSeparation.IsWeaklySeparated.isEmbedding_realizationMap`).
+* `Embedding/BrucknerSphere.lean`: Brückner's 3-sphere with eight vertices, a linear embedding in ℝ⁴
+  (`Bruckner.isClosedEmbedding_realizationMap`), and a proof that it is not polytopal
+  (`Bruckner.not_strictly_supported`). After Mihalisin and Williams, *Nonconvex embeddings of the
+  exceptional simplicial 3-spheres with 8 vertices* (2002).
+* `Planar/TopologicalMinors.lean`: topological minors, and planar graphs contain no subdivision of
+  K₅ or K₃,₃ (`IsPlanarGraph.not_isTopologicalMinorOf`).
+* `Simplicial/MetricRealization.lean`: the metric topology on a simplicial complex, and the homotopy
+  equivalence given by the identity map from the weak to the metric topology
+  (`MetricRealization.homotopyEquiv`). After Dowker, *Topology of metric complexes* (1952).
+* `Dimension/EpsilonMaps.lean`: covering dimension of compact metric spaces through maps with small
+  fibres onto finite complexes (`hasCoveringDimLE_iff_forall_exists_surjective_realization`) and
+  through small displacements into finite unions of simplices
+  (`IsCompact.hasCoveringDimLE_iff_forall_exists_displacement`). After Alexandroff, *Über den
+  allgemeinen Dimensionsbegriff* (1928).
+* `Embedding/IndependentEmbeddings.lean`: compact k-independent subsets of ℝⁿ and their embeddings
+  in ℝⁿ⁻ᵏ (`IsIndependentSet.exists_isClosedEmbedding_sdiff`), and embeddings with independent image
+  in Euclidean space (`exists_independent_embedding`) and in ℓ²
+  (`exists_isEmbedding_linearIndependent`). After Borsuk, *On the k-independent subsets of the
+  Euclidean space and of the Hilbert space* (1957).
+
+The audit files are `Audit/StrongCoreUnique.lean`, `CliqueHomology.lean`, `KuhnAlgorithm.lean`,
+`RainbowDegree.lean`, `BorsukUlamSignRank.lean`, `ProductSpaces.lean`, `BrucknerSphere.lean`,
+`TopologicalMinors.lean`, `MetricRealization.lean`, `EpsilonMaps.lean` and
+`IndependentEmbeddings.lean`.
+
+## Constructive proofs, halfspace depth, degrees of manifolds and zeros of odd maps
+
+* `FairDivision/SpernerPath.lean`, `Simplicial/TuckerPath.lean`: the path-following proofs of
+  Sperner's lemma (Cohen 1967) for every finite geometric triangulation of the simplex
+  (`SpernerPath.exists_isDoorPath`) and of Tucker's lemma (Freund and Todd 1981)
+  (`TuckerPath.exists_isForcedPath`).
+* `Convex/HalfspaceDepth.lean`: the theorems of Grünbaum (1960) on halfspace depth: the centerpoint
+  theorem for finite measures (`depthRegion_nonempty`), and the bounds `(n/(n+1))ⁿ` and `1/e` for
+  halfspaces through the centroid of a convex body (`centroid_mem_depthRegion`,
+  `centroid_mem_depthRegion_exp`).
+* `Dimension/SpernerInvariance.lean`: a covering theorem for the simplex, Brouwer's fixed point
+  theorem, and the invariance of domain and of dimension from Sperner's lemma, after Sperner (1928)
+  (`SpernerInvariance.exists_mem_iInter`, `SpernerInvariance.isOpen_image`,
+  `SpernerInvariance.finrank_eq_of_homeomorph`).
+* `GromovHausdorff/OptimalCorrespondence.lean`: optimal correspondences realize the Gromov–Hausdorff
+  distance (`exists_isometry_hausdorffDist_eq`) and give shortest curves (`dist_optimalCurve`,
+  `exists_geodesic`), after Ivanov, Iliadis and Tuzhilin (arXiv:1603.08850).
+* `Index/BrouwerMappings.lean`: the theorems of Brouwer (1911) on the degree of maps of manifolds
+  (`BrouwerMappings.existsUnique_degree`, `BrouwerMappings.degree_eq_sum_localIndex`), with their
+  consequences for vector fields and fixed points of maps of spheres.
+* `Index/OrthogonalHeight.lean`, `StiefelWhitney/SphereBundle.lean`: for `N = 2^r m`, `m` odd, the
+  group `O(N)` with the involution `g ↦ -g` has height `2^r - 1`, and so has `SO(N)` for `r ≥ 1`
+  (`ht_antipodalO`, `ht_antipodalSO`); orthonormal sections of a bundle with trivial Stiefel–Whitney
+  classes after a pullback that is injective in cohomology
+  (`ProjectionBundle.HasRank.exists_orthonormal_sections`).
+* `OddMaps/SimplexHulls.lean`, `OddMaps/SimplexHullsExamples.lean`,
+  `OddMaps/OrthogonalSimplex.lean`: zeros in the convex hulls of images of small sets under odd maps
+  `S^{n-1} → ℝ^{m+n-1}`, `m ≤ 2^r ≤ n`, after Crabb (arXiv:2108.10705)
+  (`OddMaps.exists_zero_hull_of_le_two_pow`, `OddMaps.exists_rotation_zero_mem_convexHull`,
+  `OddMaps.exists_odd_map_avoiding_zero_of_diam_le`).
+
+The audit files are `Audit/SpernerTuckerPaths.lean`, `HalfspaceDepth.lean`,
+`SpernerInvariance.lean`, `OptimalCorrespondence.lean`, `BrouwerMappings.lean` and
+`OrthogonalHeight.lean`.
+
+## Kneser hypergraphs, box complexes and zero-sum problems
+
+* `Kneser/SeparatedSets.lean`: Kneser hypergraphs of almost `s`-stable sets (Meunier,
+  arXiv:0912.4748). `Kneser/UnequalMultiplicities.lean`, `SmallIntersections.lean`: a prescribed
+  number of disjoint sets for each color, and monochromatic families with small pairwise
+  intersections (Alon, Frankl and Lovász, 1986), with `Combinatorics/TuranSystem.lean` and
+  `CliqueSupersaturation.lean`.
+* `Kneser/AlternationNumber.lean`: the lower bound for chromatic numbers of Kneser hypergraphs by
+  the alternation number, for every uniformity (Alishahi and Hajiabolhassan, arXiv:1302.5394), with
+  `Kneser/MultipleKneser.lean`, `Kneser/StableTwoPowers.lean` and `Index/AlternationCoindex.lean`
+  for multiple Kneser graphs, stable sets, colorful subgraphs and circular chromatic numbers.
+* `Combinatorics/NikodymIdeal.lean`, `Kneser/StableIdeal.lean`: an ideal of subsets of `ℕ` with the
+  Nikodým property from stable Kneser hypergraphs (Alon, Drewnowski and Łuczak, 2009).
+* `Index/BoxComplexRetraction.lean`, `CompleteBipartiteBound.lean`: the Lovász complex as a
+  deformation retract of the box complex, and the index for graphs without `K_{ℓ,m}` (Csorba, Lange,
+  Schurr and Wassmer, arXiv:math/0310339).
+* `Hom/BoxComplexHomotopy.lean`, `EquivariantComparison/FreePosetMap.lean`: `B₀(G)` as a suspension,
+  and free `ℤ/2`-complexes as box complexes (Csorba, arXiv:math/0406118).
+* `Index/PrescribedBipartition.lean`, `ColorfulGraphFamilies.lean`, `MycielskiBoxComplex.lean`,
+  `BorsukGraph.lean`, `LocalColoringGraph.lean`, `AlternatingColors.lean`,
+  `Combinatorics/WideColoring.lean`: colorful complete bipartite subgraphs with prescribed colors on
+  the two sides, and the coindex of the graphs they apply to (Simonyi and Tardos,
+  arXiv:math/0407075 and arXiv:math/0512019).
+* `Combinatorics/ThresholdGraph.lean`, `TriangleFreeIndependence.lean`: threshold graphs and the
+  threshold dimension (Chvátal and Hammer, 1977). `Combinatorics/ZeroSumCopies.lean`: zero-sum
+  copies of disjoint unions of a hypergraph (Caro, 1991).
+
+The audit files are `Audit/SeparatedKneser.lean`, `KneserIntersections.lean`,
+`AlternationNumber.lean`, `NikodymIdeal.lean`, `BoxComplexRetraction.lean`,
+`BoxComplexHomotopy.lean`, `ColorfulBipartiteSubgraphs.lean`, `ThresholdGraphs.lean` and
+`ZeroSumCopies.lean`.
+
+## Convexity, hyperplane arrangements and point configurations
+
+* `LinAlg/StrongGenPosCriterion.lean`, `StrongGenPosPolynomial.lean`: strong general position from
+  few conditions, and a polynomial that shows that it is generic (Perles–Sigron, arXiv:1409.2899).
+* `Convex/VeryColorfulCaratheodory.lean`, `ColorfulKirchberger.lean`, `FirstSelection.lean`: the
+  very colorful Carathéodory theorem, versions of the colorful theorem with a prescribed point and
+  for cones (Bárány), the colorful Kirchberger–Tverberg theorem, and a point in a positive fraction
+  of all simplices.
+* `Convex/SteinitzConfinement.lean`, `LevySteinitz.lean`, `SteinitzInterior.lean`: Steinitz' lemma
+  on bounded partial sums, the Lévy–Steinitz theorem on the sums of rearrangements, and interior
+  points of convex hulls with at most `2 d` points.
+* `Convex/VertexFacetProduct.lean`, `HannerPolytopes.lean`: the Figiel–Lindenstrauss–Milman
+  inequality for a polytope between two balls and its sharpness for centrally symmetric polytopes
+  (Milo, arXiv:2504.13571).
+* `Arrangement/HyperplaneRealization.lean`, `HyperplaneRealizationCount.lean`,
+  `HyperplaneSeparationCount.lean`: set systems realized by points and hyperplanes; for `n` subsets
+  of an `n`-element set the least dimension is between `n / 32` and `(1 / 2 + o(1)) n` (Alon, Frankl
+  and Rödl, 1985). `Arrangement/ChirotopeCovectors.lean`: the chirotope determines the covectors.
+* `Arrangement/VoronoiInversion.lean`: nearest-site and farthest-site Voronoi diagrams from the
+  convex hull of the inverted sites (Brown, 1979).
+* `Combinatorics/SeparatingCapacity.lean`: the separating capacity of a hyperplane and the
+  probability of ambiguous generalization (Cover, 1965).
+* `SphericalCodes/SpherePacking.lean`: the density of sphere packings is bounded by spherical codes;
+  the bound `2 ^ (-0.599 n)` of Kabatiansky and Levenshtein.
+* `Configuration/`: rank bounds for design matrices, Kelly's theorem over fields of characteristic
+  zero with quantitative forms, configurations with many special flats, and sets with few directions
+  (Dvir, Saraf and Wigderson, arXiv:1211.0330). The constants for lines and flats are better than
+  those of `Geometry/SylvesterGallai/`, which has the forms with several colors.
+* `PhaseRetrieval/Subspaces.lean`, `HyperplaneExamples.lean`: phase and norm retrieval by subspaces
+  and hyperplanes (Botelho-Andrade, Casazza, Cheng, Haas and Tran, arXiv:1703.02678).
+
+The audit files are `Audit/StrongGenPosCriterion.lean`, `VeryColorfulCaratheodory.lean`,
+`SteinitzTheorems.lean`, `VertexFacetProducts.lean`, `HyperplaneRealizations.lean`,
+`VoronoiInversion.lean`, `SeparatingCapacity.lean`, `SpherePacking.lean`,
+`DesignMatrixConfigurations.lean` and `PhaseRetrievalHyperplanes.lean`.
+
+## Annihilating phases, phase retrieval and random matrices
+
+* `HobbyRice/Measure.lean`: the Hobby–Rice theorem for finite nonatomic measures on an interval,
+  with cut points and with a counter of sign changes.
+* `HobbyRice/SmoothPhase.lean`: the Lazarev–Lieb theorem: finitely many integrable functions are
+  annihilated by a phase `e^{ig}` with `g` smooth and compactly supported; smooth orthogonalization
+  in `L²(ℝᴺ)`.
+* `PhaseRetrieval/Frames.lean`: the complement property and the minimal number of vectors for phase
+  retrieval, real and complex (Balan–Casazza–Edidin).
+* `PhaseRetrieval/ComplexGeneric.lean`, `PhaseRetrieval/ComplexGenericVectors.lean`: `M ≥ 4N − 2`
+  generic vectors in `ℂᴺ` retrieve phase; for `M ≥ 2N` and almost every family the vectors
+  determined up to a phase contain an open dense set.
+* `Circle/ZeroMeanMeasure.lean`: a function whose translates under a finite group sum to zero is
+  nonnegative on a set of measure at least `1/|G|` (Tabachnikov), and Babenko's extremal problem for
+  trigonometric polynomials with mean zero.
+* `Probability/KantorovichRubinsteinTight.lean`: Kantorovich–Rubinstein duality for tight
+  probability measures on arbitrary metric spaces, and the total variation distance as a transport
+  distance.
+* `LinAlg/Rodrigues.lean`, `LinAlg/SkewSymmetricExp.lean`: Rodrigues' formula in every dimension,
+  the decomposition of skew-symmetric matrices, and the logarithm of rotations and motions
+  (Gallier–Xu).
+* `LinAlg/LiebTrace.lean`: joint convexity of the relative entropy of positive definite matrices and
+  Lieb's theorem for the trace exponential of random symmetric matrices.
+* `Probability/MatrixBernstein.lean`: Bernstein's inequality for sums of independent random
+  symmetric matrices.
+* `Probability/RandomGraphSpectra.lean`: the spectra of the adjacency matrix and of the normalized
+  Laplacian of a random graph with independent edges (Chung–Radcliffe).
+
+The audit files are `Audit/HobbyRiceMeasure.lean`, `HobbyRiceSmoothPhase.lean`,
+`PhaseRetrievalFrames.lean`, `ZeroMeanMeasure.lean`, `KantorovichRubinsteinTight.lean`,
+`SkewSymmetricExp.lean` and `RandomGraphSpectra.lean`.
+
+## Gromov–Hausdorff distances, metric measure spaces and persistence
+
+* `GromovHausdorff/Simplex.lean`: the Gromov–Hausdorff distance of a bounded metric space to a
+  simplex, a space with one nonzero distance, as an infimum over partitions
+  (`two_mul_correspondenceEGHDist_simplex`) and over extreme points
+  (`two_mul_correspondenceEGHDist_simplex_extreme`); simplexes with more points
+  (`two_mul_correspondenceEGHDist_simplex_of_card_lt`). After Ivanov and Tuzhilin, arXiv:1907.03828.
+* `GromovHausdorff/Ultrametric.lean`: minimal spanning trees of finite metric spaces, the
+  characterization of ultrametric spaces by their minimal spanning trees
+  (`isUltrametricDist_iff_isGreatest_edgeLength`) and the distance of a finite ultrametric space to
+  a simplex (`two_mul_correspondenceEGHDist_simplex_ultrametric`).
+* `GromovHausdorff/RegularPolygon.lean`: Gromov–Hausdorff distances between the vertex sets of
+  regular polygons with the arc length metric, if one number of vertices divides the other
+  (`correspondenceEGHDist_regularPolygon_of_dvd`) and for the 2-gon and the triangle. After Talipov,
+  arXiv:2210.09971.
+* `Persistence/CorrespondenceInterleaving.lean`: morphisms of persistent homology induced by
+  multivalued maps of filtered simplicial complexes (`Persistence.multivaluedHomologyMap`) and
+  interleavings from correspondences (`Persistence.interleavingOfCorrespondence`). After Chazal, de
+  Silva and Oudot, arXiv:1207.3885.
+* `Persistence/GeometricComplexes.lean`: Dowker, ambient Čech, witness and Rips filtrations and
+  their interleavings (`Persistence.dowkerInterleaving`,
+  `Persistence.nonempty_interleaving_ambientCech`, `Persistence.witnessInterleaving`,
+  `Persistence.ripsInterleaving`), Rips filtrations of metric spaces with a function
+  (`Persistence.functionRipsInterleaving`), and Dowker duality at one scale
+  (`Persistence.nonempty_homotopyEquiv_dowkerComplex`).
+* `Homology/IsolatedEdges.lean`: a lower bound for the dimension of the first homology of a
+  simplicial complex by infinitely many edges that lie in no triangle
+  (`card_le_rank_homology_one_of_isolatedEdges`).
+* `Rips/InfiniteHomology.lean`: a compact metric space with uncountable-dimensional first homology
+  of its Vietoris–Rips complexes at every scale of an interval, and a totally bounded space with
+  infinite-dimensional homology for the open convention.
+* `GromovHausdorff/SpaceTopology.lean`: the topology of the space of isometry classes of compact
+  metric spaces: density of finite spaces (`GHSpace.dense_finite`), contractibility
+  (`GHSpace.contractibleSpace`), rays and cubes, and the absence of local compactness
+  (`GHSpace.not_locallyCompactSpace`).
+* `GromovHausdorff/EdwardsDistance.lean`: the distance of D. A. Edwards between compact metric
+  spaces by almost isometries, its comparison with the Gromov–Hausdorff distance
+  (`edwardsDist_le_two_mul_dist`), and the metric space of isometry classes with this distance
+  (`EdwardsSpace`).
+* `GromovHausdorff/MetricMeasure.lean`: the Gromov–Wasserstein distance of metric measure spaces
+  (`gromovWassersteinDist`) and the distance of Sturm (`transportationDist`): distance zero and
+  isomorphism (`gromovWassersteinDist_eq_zero_iff`), equality for the exponent infinity
+  (`transportationDist_top_eq`), the comparison with the Gromov–Hausdorff distance
+  (`ghDist_le_gromovWassersteinDist_top`) and the equality of the topologies
+  (`tendsto_gromovWassersteinDist_iff`). After F. Mémoli.
+* `Persistence/LeadingIndices.lean`: last indices of the vectors of a subspace and dimensions
+  (`finrank_inf_supported`), the pairing of two ordered bases by a linear map (`IsPaired`), and the
+  reduction of columns (`isPaired_iff_of_reduced`).
+* `Persistence/SimplexPairing.lean`: positive simplices and the pairing of the simplices of a
+  filtered finite complex (`IsPersistencePair`), the formula for persistent Betti numbers
+  (`finrank_range_homologyMap_eq`, `finrank_range_persistentHomologyDiagram_map`) and the reduction
+  of the boundary matrix (`isPersistencePair_iff_of_reduced`). After Edelsbrunner, Letscher and
+  Zomorodian.
+* `Nerve/RelationFibers.lean`: a relation between two posets, possibly infinite, with contractible
+  fibers on both sides gives a homotopy equivalence of the order complexes
+  (`Nerve.nonempty_homotopyEquiv_of_relation`), with the form for simplicial complexes
+  (`Nerve.nonempty_homotopyEquiv_realization_of_relation`).
+* `Rips/GeodesicSpaces.lean`: Hausmann’s conditions on short geodesics (`Rips.HasShortGeodesics`)
+  and his theorem that the Vietoris–Rips complex at a small scale is homotopy equivalent to the
+  space (`Rips.nonempty_homotopyEquiv_vietorisRipsComplex_of_hasShortGeodesics`).
+
+The audit files are `Audit/GromovHausdorffRegularPolygon.lean`, `GromovHausdorffSimplex.lean`,
+`GromovHausdorffSpaceTopology.lean`, `GromovWasserstein.lean`, `PersistenceGeometricComplexes.lean`,
+`RipsGeodesicSpaces.lean` and `SimplexPairing.lean`.
+
+## Neural ideals and orbitopes
+
+* `NeuralIdeal/Basic.lean`: the neural ideal of a code over `𝔽₂`, pseudomonomials, and membership of
+  multilinear polynomials.
+* `NeuralIdeal/ReceptiveFields.lean`: the relations of Types 1 to 6 between neural ideals and
+  receptive fields, with codes for which the converses of Types 4 to 6 do not hold
+  (arXiv:1803.03204).
+* `NeuralIdeal/Homomorphisms.lean`: the ring homomorphisms that preserve neural ideals are the
+  compositions of bit flips, permutations and restrictions; their effect on codes, realizations and
+  canonical forms (arXiv:1612.06150).
+* `Nerve/OpenConvexNerve.lean`: the nerve theorem for convex sets that are open in their union.
+* `MetricThickening/Circle/OrbitopeEdges.lean`: the segment between two points of the symmetric
+  moment curve is an exposed edge of the Barvinok–Novik orbitope for arcs shorter than `2π(k -
+  1)/(2k - 1)` and not a face for longer arcs (arXiv:1003.4528).
+
+The audit files are `Audit/NeuralIdeal.lean`, `OpenConvexNerve.lean` and `OrbitopeEdges.lean`.
+
+## Enclosing balls, Sylvester–Gallai theorems and circles
+
+* Jung, *Über den kleinsten Kreis, der eine ebene Figur einschließt* (J. reine angew. Math. 137,
+  1910). [`SmallestDisk`](TopComb/Convex/SmallestDisk.lean) proves the construction of the smallest
+  enclosing circle from the triples of points, for compact sets and in every dimension
+  (`Jung.isGreatest_circumradius_card_eq`), and the description of the points on this circle.
+  [Audit](Audit/SmallestDisk.lean).
+* Dekster, *An extension of Jung's theorem* (1985), for compact sets.
+  [`JungExtension`](TopComb/Convex/JungExtension.lean) proves that a compact set of small diameter
+  contains the vertices of a simplex with long edges and the circumcenter in its interior, with
+  sharp bounds; [`JungGram`](TopComb/Convex/JungGram.lean) has the linear algebra.
+  [Audit](Audit/JungExtension.lean).
+* Dekster, *The Jung theorem for spherical and hyperbolic spaces* (Acta Math. Hungar. 67, 1995).
+  [`JungSpherical`](TopComb/Convex/JungSpherical.lean) and
+  [`JungHyperbolic`](TopComb/Convex/JungHyperbolic.lean) prove Theorem 2 with the case of equality,
+  and the sharpness, on the sphere for circumradius at most `π/2`.
+  [`HyperbolicSpace`](TopComb/Geometry/HyperbolicSpace.lean) defines hyperbolic space as a proper
+  metric space on the hyperboloid. [Audit](Audit/JungConstantCurvature.lean).
+* Enclosing balls in normed spaces. [`BallIntersection`](TopComb/Convex/BallIntersection.lean): the
+  radius `n/(n+1) · D` in dimension `n` and projections of norm at most `2 - 2/n` onto hyperplanes,
+  with the optimality of both constants, after Bohnenblust (1938).
+  [Audit](Audit/BallIntersection.lean). [`EnclosingBallL1`](TopComb/Convex/EnclosingBallL1.lean):
+  the space `ℓ₁ⁿ` and Hadamard matrices of order `n + 1`, after Dol'nikov (1987).
+  [Audit](Audit/EnclosingBallL1.lean).
+  [`EnclosingBallHilbert`](TopComb/Convex/EnclosingBallHilbert.lean): the radius `D/√2` in Hilbert
+  space, after Routledge (1952). [Audit](Audit/EnclosingBallHilbert.lean).
+  [`EnclosingBallSup`](TopComb/Convex/EnclosingBallSup.lean): centers in the closed convex hull in
+  `ℓ_∞ⁿ`, after Berdyshev (1998). [Audit](Audit/EnclosingBallSup.lean).
+* Barak, Dvir, Wigderson and Yehudayoff,
+  [*Rank bounds for design matrices with applications to combinatorial geometry and locally
+  correctable codes*](https://arxiv.org/abs/1009.4375).
+  [`SylvesterGallai/`](TopComb/Geometry/SylvesterGallai/Points.lean) proves the fractional
+  Sylvester–Gallai theorems for lines, for sets with many collinear triples, for flats, and for
+  points of several colors, over fields of characteristic zero. [Audit](Audit/SylvesterGallai.lean).
+* Szulkin's partition of `ℝ³` into round circles (Amer. Math. Monthly 90, 1983).
+  [`CirclePartition`](TopComb/Geometry/CirclePartition.lean) proves it.
+  [Audit](Audit/CirclePartition.lean).
+
+## Further results on antipodal maps, fair division and Vietoris–Rips complexes
+
+* Volovikov, *Borsuk–Ulam implies Brouwer: a direct construction revisited* (2008).
+  [`BorsukUlamBrouwer`](TopComb/BorsukUlamBrouwer.lean) derives Brouwer's fixed point theorem from
+  the Borsuk–Ulam theorem by this construction
+  (`BorsukUlam.exists_fixedPoint_of_antipodal_coincidence`).
+  [Audit](Audit/BorsukUlamBrouwer.lean).
+* Dubins and Schwarz, *Equidiscontinuity of Borsuk–Ulam functions* (Pacific J. Math. 95, 1981).
+  [`DubinsSchwarz`](TopComb/Discontinuity/DubinsSchwarz.lean) proves Theorem 1, the sharp lower
+  bound for the modulus of discontinuity of a function from a ball to its boundary sphere, and
+  Corollaries 2, 3 and 7. [Audit](Audit/DubinsSchwarz.lean).
+* Fan's combinatorial lemma (Ann. of Math. 56, 1952) for every finite centrally symmetric
+  triangulation of a sphere, after Prescott and Su,
+  [*A constructive proof of Ky Fan's generalization of Tucker's
+  lemma*](https://arxiv.org/abs/math/0310444). [`FanLemma`](TopComb/Simplicial/FanLemma.lean) proves
+  `CSTriangulation.odd_ncard_posAlternating`, the bound on the number of labels and Tucker's lemma.
+  [Audit](Audit/FanLemma.lean).
+* Matsushita, [*Some examples of non-tidy spaces*](https://arxiv.org/abs/1404.5848).
+  [`TwistedProducts`](TopComb/Index/TwistedProducts.lean) proves Theorem 1.2: the Stiefel–Whitney
+  height of `X ×_{ℤ/2} Sⁿ` is `ht X + n`. [`NonTidySpaces`](TopComb/Index/NonTidySpaces.lean) proves
+  Theorem 1.1, free `ℤ/2`-spaces of height `n` and coindex `1`, and Theorem 2.3.
+  [Audit](Audit/NonTidySpaces.lean).
+* The index of Fadell and Husseini for `(ℤ/2)^k` over `𝔽₂`.
+  [`Additivity`](TopComb/Index/FadellHusseini/Additivity.lean) proves `index_mul_le_of_cover`;
+  [`BourginYang`](TopComb/Index/FadellHusseini/BourginYang.lean) bounds the index, the genus and the
+  covering dimension of zero sets on products of spheres, and
+  [`StiefelZeros`](TopComb/Index/FadellHusseini/StiefelZeros.lean) the covering dimension of zero
+  sets on Stiefel manifolds. [Audit](Audit/BourginYang.lean).
+* Rutherfoord, [*On the Lazarev–Lieb extension of the Hobby–Rice
+  theorem*](https://arxiv.org/abs/1212.5759).
+  [`PhaseEnergy`](TopComb/HobbyRice/PhaseEnergy.lean) proves Theorem 8: for `p > 1` the energies of
+  the smooth phases that annihilate a function have no bound in terms of its norm.
+  [Audit](Audit/PhaseEnergy.lean).
+* Shchepin, *On a problem of L. A. Tumarkin* (1974).
+  [`UrysohnWidth`](TopComb/AntipodalCoincidence/UrysohnWidth.lean) proves that the `k`-th Urysohn
+  width of `Sⁿ` is its diameter exactly for `k ≤ n / 2` (`urysohnWidth_sphere_eq_two_iff`).
+  [Audit](Audit/UrysohnWidth.lean).
+* Babson, [*Meunier conjecture*](https://arxiv.org/abs/1209.0102).
+  [`PrescribedLabelCounts`](TopComb/FairDivision/PrescribedLabelCounts.lean) proves that several
+  Sperner colorings of one subdivision of a simplex have a face with prescribed numbers of colors
+  (`exists_face_label_counts`). [Audit](Audit/PrescribedLabelCounts.lean).
+* Atanassov, *On Sperner's lemma* (Studia Sci. Math. Hungar. 32, 1996).
+  [`TopologicalSperner`](TopComb/Polytope/TopologicalSperner.lean) proves the theorem on polygons
+  (`atanassov`) and the bound `n - d` for triangulations of polytopes given by a homeomorphism.
+  [Audit](Audit/TopologicalSperner.lean).
+* Su, *Rental harmony: Sperner's lemma in fair division* (Amer. Math. Monthly 106, 1999).
+  [`RentalRebates`](TopComb/FairDivision/RentalRebates.lean) has the statements on negative rents
+  and approximate chore division. [Audit](Audit/RentalRebates.lean).
+* Simmons and Su, *Consensus-halving via theorems of Borsuk–Ulam and Tucker* (Math. Social Sci. 45,
+  2003). [`TeamSplitting`](TopComb/FairDivision/TeamSplitting.lean) proves consensus halving for
+  finite signed measures, the necessity of `n` cuts and the Team-Splitting theorem.
+  [Audit](Audit/TeamSplitting.lean).
+* The optimality in the colored Tverberg theorem of type B, after Vrećica and Živaljević (1994).
+  [`TypeBTight`](TopComb/ColoredTverberg/TypeBTight.lean) constructs `k ≤ d` color classes of
+  `2r - 2` points in `ℝᵈ` without `r` disjoint rainbow sets whose hulls meet.
+  [Audit](Audit/TypeBTight.lean).
+* Adams, Bush and Virk, [*The connectivity of Vietoris–Rips complexes of
+  spheres*](https://arxiv.org/abs/2407.15818).
+  [`BallIntersection`](TopComb/Rips/BallIntersection.lean) proves that `VR(X; r)` is `k`-connected
+  if any `2k + 2` open balls of radius `r` meet, and Theorem 6.1;
+  [`OpenSphere`](TopComb/Rips/OpenSphere.lean) bounds the connectivity of `VR(Sⁿ; π - δ)` by
+  covering numbers. Audits: [`RipsBallIntersection`](Audit/RipsBallIntersection.lean) and
+  [`RipsOpenSphere`](Audit/RipsOpenSphere.lean).
+
+## Further results on Tverberg partitions and representations with the Borsuk–Ulam property
+
+* Sarkaria, *A generalized van Kampen–Flores theorem* (Proc. Amer. Math. Soc. 111, 1991).
+  [`JWiseVanKampenFlores`](TopComb/Tverberg/JWiseVanKampenFlores.lean) proves `sarkaria_theorem`
+  (Theorem 1.3) for maps on the `(s - 1)`-skeleton of a simplex and `j`-wise disjoint faces, and
+  `sarkaria_van_kampen_flores` (Theorem 1.5), for prime powers.
+  [Audit](Audit/JWiseVanKampenFlores.lean).
+* Bukh, Loh and Nivasch, [*Classifying unavoidable Tverberg
+  partitions*](https://arxiv.org/abs/1611.01078).
+  [`UnavoidableTypes`](TopComb/Por/UnavoidableTypes.lean) proves Theorem 1.2 and both halves of
+  Conjecture 1.3, which is a theorem of Pór and contains Theorem 1.4.
+  [`StretchedGrid`](TopComb/Por/StretchedGrid.lean) proves Theorem 4.15: points of the box of the
+  stretched grid that are pairwise far apart have exactly `((r - 1)!)^d` Tverberg partitions. The
+  proof uses [`SeparatedPoints`](TopComb/Por/SeparatedPoints.lean) and
+  [`PositiveContinuation`](TopComb/LinAlg/PositiveContinuation.lean).
+  [`TverbergPartitions`](TopComb/Convex/TverbergPartitions.lean) defines the set of Tverberg
+  partitions and [`ColorfulCount`](TopComb/Combinatorics/ColorfulCount.lean) counts colorful
+  types. Audits: [types](Audit/UnavoidableTverbergTypes.lean),
+  [count](Audit/StretchedBoxTverberg.lean).
+* Soberón, [*Equal coefficients and tolerance in coloured Tverberg
+  partitions*](https://arxiv.org/abs/1204.1202).
+  [`EqualCoefficients`](TopComb/ColoredTverberg/EqualCoefficients.lean): Theorem 1 with the
+  optimality of the number of classes, the count of Section 4, Theorem 2 and Corollary 3.
+  [`BalancedRadon`](TopComb/ColoredTverberg/BalancedRadon.lean): Theorem 5 and Corollary 8.
+  [`TolerantCaratheodory`](TopComb/Convex/TolerantCaratheodory.lean): the tolerant colorful
+  Carathéodory theorem under a group action. [Audit](Audit/EqualCoefficients.lean).
+* Bajmóczy and Bárány, *On a common generalization of Borsuk's and Radon's theorem* (Acta Math.
+  Acad. Sci. Hungar. 34, 1979). [`OppositePoints`](TopComb/Convex/OppositePoints.lean): opposite
+  points of convex bodies for continuous maps (`exists_opposite_points`) and set-valued maps
+  (`exists_opposite_points_setValued`), and disjoint faces of polytopes
+  (`exists_disjoint_exposed_faces`). [Audit](Audit/OppositePoints.lean).
+* Vučić and Živaljević, *Note on a conjecture of Sierksma* (Discrete Comput. Geom. 9, 1993).
+  [`ManySplittings`](TopComb/Necklace/ManySplittings.lean) proves the lower bound for the number
+  of fair necklace splittings (`many_necklace_splittings`). [Audit](Audit/ManySplittings.lean).
+* Reay, *Twelve general position points always form three intersecting tetrahedra* (Discrete Math.
+  28, 1979). [`TwelvePoints`](TopComb/Tverberg/TwelvePoints.lean) proves
+  `exists_three_tetrahedra`, with a common interior point. [Audit](Audit/TwelvePoints.lean).
+* Sarkaria, *Tverberg partitions and Borsuk–Ulam theorems* (Pacific J. Math. 196, 2000).
+  [`JoinRepresentation`](TopComb/Volovikov/JoinRepresentation.lean) defines representations with
+  the Borsuk–Ulam property and treats elementary abelian groups (Theorem 4).
+  [`CyclicRepresentation`](TopComb/Volovikov/CyclicRepresentation.lean) treats cyclic groups
+  (Theorem 2), and
+  [`JoinRepresentationComposite`](TopComb/Volovikov/JoinRepresentationComposite.lean) groups whose
+  order is not a prime power (2.9.1 and Theorem 5). The degrees of the maps come from
+  [`WeightSphere`](TopComb/LensSpace/WeightSphere.lean), the maps of joins from
+  [`GroupJoinMaps`](TopComb/Volovikov/GroupJoinMaps.lean). Audits: [free and elementary
+  abelian](Audit/JoinRepresentation.lean), [cyclic and symmetric](Audit/RepresentationJoins.lean).
+
+## Further results on hypergraphs, matchings and families of sets
+
+* `Combinatorics/IndependentTransversal.lean`: P. E. Haxell's theorems on independent transversals
+  and list colorings (*A note on vertex list colouring*):
+  `exists_independentTransversal_of_not_dominated`, `exists_independentTransversal_of_degree_le`,
+  `exists_listColoring_of_colorDegree_le`.
+* `Combinatorics/IndependentMatchingWidth.lean`: Hall's theorem for hypergraphs of R. Aharoni and
+  P. Haxell, `MatchingWidth.exists_disjoint_representatives_of_independent`, and the corollary for
+  hyperedges of bounded size.
+* `Combinatorics/HaxellMatching.lean`: Haxell's condition for matchings in bipartite hypergraphs,
+  `exists_matching_of_transversal_bound`, and an example that shows that its bound is best
+  possible.
+* `Combinatorics/DeBruijnErdos.lean`: the theorem of N. G. de Bruijn and P. Erdős on sets that
+  contain every pair of points once, with the case of equality: near pencils and projective
+  planes.
+* `Combinatorics/ErdosKoRado.lean`: the theorems of P. Erdős, C. Ko and R. Rado for antichains and
+  for families with at least `k` common elements of any two members.
+* `Combinatorics/RainbowMatching.lean`: rainbow matchings in bipartite graphs; A. A. Drisko's
+  theorem on transversals of row-Latin rectangles, `exists_transversal_of_rowLatin`, and an
+  example that shows that `2n - 1` rows are necessary.
+* `Combinatorics/RainbowMatchingExtremal.lean`: the extremal cases of the theorems of Drisko and
+  of Erdős, Ginzburg and Ziv, after R. Aharoni, D. Kotlar and R. Ziv:
+  `exists_cycle_of_not_exists_rainbowMatching`, `forall_sum_ne_zero_iff`.
+* `Combinatorics/ExchangeFamily.lean`, `ExchangeFamilyConstruction.lean`,
+  `ExchangeFamilyUpper.lean`: lower and upper bounds for families of finite sets with exchange
+  properties, after P. Frankl, J. Pach and D. Pálvölgyi.
+* `Combinatorics/PiercingTwoIntervals.lean`: families of 2-intervals with `k` pairwise disjoint
+  members and piercing number at least `3k`, and separated ones with piercing number at least
+  `2k`: the bounds of G. Tardos and T. Kaiser are best possible.
+* `Combinatorics/IndependentSetBrooks.lean`: independent sets of at least `n / Δ` vertices in
+  graphs of maximal degree `Δ ≥ 3` without a complete graph on `Δ + 1` vertices, a consequence of
+  the theorem of R. L. Brooks.
+* `Combinatorics/FurediProjectivePlanes.lean`: Z. Füredi's bound `τ* ≤ (r - 1) ν + q / r` for
+  hypergraphs of rank `r ≥ 3` with at most `q` disjoint projective planes of order `r - 1`.
+
+The audit files are `Audit/HaxellMatching.lean` (also for the first two modules),
+`DeBruijnErdos.lean`, `ErdosKoRado.lean`, `RainbowMatching.lean`, `RainbowMatchingExtremal.lean`,
+`ExchangeFamily.lean`, `PiercingTwoIntervals.lean` and `FurediProjectivePlanes.lean`.
+
 ## Reductions and the configuration space / test map scheme for `k` hyperplanes
 
 `MassPartition/Reductions.lean` and `MassPartition/Scheme.lean` (namespace
@@ -5257,8 +5747,34 @@ for its action (`map_smul_iff_coord`); `WithBot.succ` sends the index `⊥` of t
 `0`, `n` to `n + 1` and `⊤` to `⊤`.
 
 `Audit/GroupGenus.lean` checks the public results and guards their transitive axioms.
+
+**The genus of principal actions, and free parts of spheres.** `Index/PrincipalGenus.lean`: for a free
+action of a compact group `G` on `M`, the least number of open sets that cover `M/G` such that the
+orbit map is a trivial bundle over each of them (Schwarz); comparison with `GroupGenus`.
+`PrincipalGenusCategory.lean`: it is the sectional category of the orbit map and at most the
+Lusternik–Schnirelmann category of `M/G`. `PrincipalGenusBound.lean`: for a nontrivial compact Lie
+group the genus of an `(N − 1)`-connected free `G`-space is at least `(N + 1)/(dim G + 1)`.
+`SphereSubsetGenus.lean`: lower bounds for the free part of a sphere (A. Kushkuley and Z. Balanov,
+*Geometric Methods in Degree Theory for Equivariant Maps*, Theorem 5.2). `CompactSubsetGenus.lean`:
+compact invariant subsets with the same bound. `SphericalConeChains.lean`
+and `Geometry/SphericalCone.lean`: cones in spheres, their contractible neighbourhoods and chains of
+saturated cones. `Dimension/DifferentiableImages.lean` and
+`Connectivity/DifferentiableImageComplement.lean`: sets covered by countably many differentiable
+images of subsets of `ℝᵈ`; the complement of a closed set of this kind in `ℝᴺ` is
+`(N − d − 2)`-connected, and the same for spheres. The audit file is `Audit/SphereSubsetGenus.lean`.
 `scripts/verify-group-genus.sh` builds these six modules, runs the audit and replays them
 through Lean's kernel; `--skip-replay` runs the build and audit only.
+
+**The genus of spheres of spherical harmonics** (Theorem 5.3 of the same book).
+`RealAlg/HarmonicPolynomials.lean`: linear substitutions, second order operators and the spaces
+`H(n, l)` of homogeneous harmonic polynomials. `CompactLie/SpecialOrthogonalTorus.lean`: conjugation
+of skew matrices into the standard torus of `SO(2m + 1)`; the rotations of finite order lie in
+countably many pieces of dimension `2m²`. `CompactLie/HarmonicRepresentation.lean`,
+`HarmonicWeights.lean`, `HarmonicWeightCount.lean`, `HarmonicLowDegree.lean`: the representation of
+`SO(n)`, `n = 2m + 1`, on `H(n, l)`, its dimension and the largest dimension of the fixed space of a
+rotation that is not the identity. `Index/RotationSphereGenus.lean`, `HarmonicSphereGenus.lean`:
+lower bounds for the genus of the free part of the sphere of a representation of `SO(2m + 1)`, in
+particular of `H(n, l)`. The audit file is `Audit/SphericalHarmonics.lean`.
 
 **Covering dimension.** `TopComb/Dimension/` (namespaces `TopComb`, `TopComb.GroupGenus`,
 `TopComb.GIndex`, `TopComb.Z2`) defines the Čech–Lebesgue covering dimension and bounds the genus
@@ -8205,6 +8721,30 @@ through the scoped instances `Cech.quotientGroupMulAction` and `Cech.fixedPoints
 
 The audit is `Audit/CechBorel.lean`.
 
+### Borel's formula for elementary abelian `p`-groups (G. E. Bredon, Section III.10, p. 165)
+
+`TopComb/Cech/BorelFormulaElementary/`. Let `G ≅ (ℤ_p)ᵏ` act on a paracompact Hausdorff finitistic
+space which is a mod `p` Čech cohomology `n`-sphere, and let `X^H` be an `r(H)`-sphere, `r(H) = −1`
+for `X^H = ∅`. Then `n − r(G) = ∑_H (r(H) − r(G))` over the subgroups of index `p`. For a mod `p`
+disk with an action of `C × D`, `C` and `D` of order `p`, the ranks of the orbit space `X/C`
+relative to the fixed set of `C` are computed, and Theorem VII.1.6 for the action of `D` on `X/C`
+gives the formula for two factors: the classes of `X/C` extend to the Borel construction of `D`,
+because classes of the Borel construction of `C` extend to `C × D`. A summation in the modular
+lattice of the subgroups gives the formula for `G`. Spheres are treated by the cone, which is
+finitistic. Audit: `Audit/BorelFormulaElementary.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Shapiro's lemma for a factor of `C × D` | `CechBorel.isIso_shapiro_factor` | `Cech/BorelFormulaElementary/SubgroupShapiro.lean` |
+| `Ȟⁿ_D(X/C, B/C; ρ) ≅ Ȟⁿ_{C × D}(X, B; ρ)` for `C` free outside `B` | `CechBorel.bijective_orbitFactorMap` | `Cech/BorelFormulaElementary/OrbitFactor.lean` |
+| `X/C` relative to `X^C` is totally nonhomologous to zero for `D` | `CechBorel.totallyNonhomologous_orbitFactor` | `Cech/BorelFormulaElementary/FactorLifts.lean` |
+| The formula for `C × D` | `CechBorel.sub_eq_sum_of_factors` | `Cech/BorelFormulaElementary/TwoFactors.lean` |
+| Summation in a finite modular lattice | `Cech.sub_eq_sum_covBy` | `Cech/BorelFormulaElementary/Disks.lean` |
+| The cone of a finitistic space is finitistic | `Cech.finitistic_mappingCylinder_const` | `Cech/BorelFormulaElementary/Cone.lean` |
+| A contractible space relative to an `r`-sphere is an `(r + 1)`-disk | `Cech.isModCohomologyDisk_of_contractible` | `Cech/BorelFormulaElementary/Cone.lean` |
+| Borel's formula for disks | `Cech.borel_formula_disk`, `Cech.exists_borel_formula_disk` | `Cech/BorelFormulaElementary/Disks.lean`, `Cech/BorelFormulaElementary/Spheres.lean` |
+| Borel's formula for spheres | `Cech.exists_isFixedSphereDimension`, `Cech.borel_formula_sphere` | `Cech/BorelFormulaElementary/Spheres.lean` |
+
 ## Remarks on Smith sequences and Borel's formula (G. E. Bredon, Sections III.5, III.7, III.10)
 
 `Cech/SmithDiskLadder.lean` gives the ladders (3.6) and (3.7) between the Smith sequences of `τ^i`
@@ -8893,6 +9433,43 @@ whose equivalence class depends only on the equivariant homotopy class of `ψ`.
 
 The audits are `Audit/CylinderBundle.lean` and `Audit/TubeTheorem.lean`.
 
+## Plumbing according to a tree (G. E. Bredon, Section V.8)
+
+For a finite simple graph `T` on `Fin k` the plumbing `P^{2n}(T)`, `n = m + 1`, is a quotient of `k`
+copies of the tangent disk bundle of `Sⁿ`, plumbed at the points `(cos(πj/k), sin(πj/k), 0)` of the
+circle fixed by `O(n − 1)`. It is a compact Hausdorff `O(n − 1)`-space and a topological
+`2n`-manifold with boundary: at a point over the boundary of two plumbing disks the corner
+`{|x| ≤ 1 or |y| ≤ 1}` of `ℝⁿ × ℝⁿ` is straightened. The boundary is a closed `(2n − 1)`-manifold,
+and by van Kampen's theorem and induction along a tree it is simply connected for `n ≥ 3`. In
+integral Čech cohomology the Mayer–Vietoris argument along the tree gives `Hⁿ(P) ≅ ∏_v Hⁿ(E_v)`, and
+the filtration of `(P, ∂P)` by the points that are unit vectors in some of the copies gives a basis
+of `Hⁿ(P, ∂P)` by the Thom classes of the copies, extended by zero. By van Kampen's theorem
+`P^{2n}(T)` is simply connected for `n ≥ 2`. The class `u_v` restricts to `e V` on the copy `v`,
+where `e = ±(1 + (−1)ⁿ)` is read off from the cohomology of the unit tangent bundle of `Sⁿ`, and to
+`±V` on the copies adjacent to `v`; along a tree the signs can be normalized. The exact sequence of
+`(P, ∂P)` gives `Hⁱ(∂P)` as kernel and cokernel of this matrix. For the graph `E₈` the determinant
+is `1`, and `∂P^{2n}(E₈)` is homeomorphic to `S^{2n−1}` for `n ≥ 3`. Namespace `TopComb`.
+
+| Result | Lean | File (in `TransformationGroups/PlumbingTree/`) |
+| --- | --- | --- |
+| charts of the tangent disk bundle over disjoint disks about `k` centres | `TangentDisk.nodeChart`, `TangentDisk.nodeChart_disjoint`, `TangentDisk.nodeChart_smul` | `Charts.lean` |
+| the plumbing, its boundary and the action of `O(n − 1)` | `GraphPlumbing`, `GraphPlumbing.mk_eq_iff`, `GraphPlumbing.piece_mem_boundary_iff` | `Basic.lean` |
+| manifolds with a given boundary; the corner is straightened | `IsBordered`, `isBordered_cornerSet` | `Bordered.lean` |
+| `P^{2n}(T)` is a manifold with boundary `∂P^{2n}(T)` | `GraphPlumbing.isBordered`, `GraphPlumbingBoundary.isLocallyEuclidean` | `Manifold.lean` |
+| the fixed points of a reflection | `GraphPlumbing.fixedPointsHomeomorph`, `GraphPlumbing.extend_mem_boundary_iff` | `Fixed.lean` |
+| induction along a finite tree | `isTree_induction` | `TreeInduction.lean` |
+| the boundary is simply connected for `n ≥ 3` | `GraphPlumbingBoundary.simplyConnectedSpace` | `BoundaryConnected.lean` |
+| maps, excision and exact sequences of Čech cohomology of pairs | `pull`, `exact_pull`, `exists_connecting`, `bijective_pull_of_union` | `PairClasses.lean` |
+| the cohomology of `(E, S)` and `E` for the tangent disk bundle | `TangentDisk.exists_isGen_unit`, `TangentDisk.exists_isGen_bundle`, `TangentDisk.collapse_eq_collapse` | `BundleClasses.lean` |
+| the cohomology of `P` and of `(P, ∂P)` | `GraphPlumbing.bijective_restrict`, `GraphPlumbing.subsingleton_coh`, `GraphPlumbing.relative_classes` | `ClassesOfPairs.lean` |
+| `P^{2n}(T)` is simply connected for `n ≥ 2` | `GraphPlumbing.simplyConnectedSpace` | `SimplyConnected.lean` |
+| the Euler number of the tangent bundle of `Sⁿ` | `TangentDisk.nonempty_coh_unitVectors`, `TangentDisk.euler_eq` | `EulerNumber.lean` |
+| the matrix of `Hⁿ(P, ∂P) → Hⁿ(P)` | `plumbingMatrix`, `GraphPlumbing.restrict_thomClass`, `GraphPlumbing.exists_bases` | `IntersectionMatrix.lean` |
+| the cohomology of the boundary | `GraphPlumbingBoundary.cohomology`, `GraphPlumbingBoundary.isIntCohomologySphere_iff` | `BoundaryClasses.lean` |
+| the graph `E₈` | `det_plumbingMatrix_eEight`, `GraphPlumbingBoundary.nonempty_homeomorph_sphere_eEight` | `EEight.lean` |
+
+The audit is `Audit/PlumbingTree.lean`.
+
 ## Brieskorn varieties and orthogonal spaces (G. E. Bredon, Sections V.9–V.11)
 
 Lemma V.9.1, Theorem V.9.4, Corollary V.9.5, Proposition V.10.1 and Theorem V.11.3 (pp. 273–290).
@@ -9234,6 +9811,306 @@ for `G_n = U(n)` and `Sp(n)`, by families of Gram matrices of pairs of vectors. 
 | local smoothness and the degree; the two classes | `UnitaryKnot.isLocallySmooth_iff`, `UnitaryKnot.exists_two_classes` | `Classes.lean` |
 | homeomorphisms of the pair, complex conjugation | `UnitaryKnot.equivalent_comap_iff`, `UnitaryKnot.exists_conj_homeomorph` | `Orientation.lean` |
 
+## Orientations of `O(n)`-knot manifolds (G. E. Bredon, Section VI.7)
+
+`TransformationGroups/KnotOrientations/` (11 modules). For an `O(n)`-knot manifold `M` over a pair
+`(X, Σ)` an orientation of `Σ` (for `n` even) or of `X` (for `n` odd) induces an orientation of `M`;
+there are four orientations; two oriented knot manifolds are equivalent if and only if their
+oriented pairs are. On the way: compact contractible manifolds with boundary are orientable, the
+orbit map is smooth, and the comparison diffeomorphisms of tubes are ends of equivariant isotopies.
+The audit is `Audit/KnotOrientations.lean`.
+
+| Result | Name | File |
+| --- | --- | --- |
+| Orientation of `M` from `Σ`, `n` even | `IsKnotOrbitMap.existsUnique_orientation_of_even` | `TransformationGroups/KnotOrientations/Orientations.lean` |
+| Orientation of `M` from `X`, `n` odd | `IsKnotOrbitMap.existsUnique_orientation_of_odd` | `TransformationGroups/KnotOrientations/Orientations.lean` |
+| Contractible manifolds with boundary are orientable | `nonempty_orientation_of_contractible` | `TransformationGroups/KnotOrientations/Orientable.lean` |
+| Four orientations | `IsKnotOrbitMap.card_knotOrientation` | `TransformationGroups/KnotOrientations/Triples.lean` |
+| Oriented knot manifolds and oriented pairs | `KnotOrientation.isEquivalent_iff` | `TransformationGroups/KnotOrientations/OrientedPairs.lean` |
+| Equivariant isotopies between tubes | `TubeIsotopic.exists_diffeotopy` | `TransformationGroups/KnotOrientations/EquivariantIsotopies.lean` |
+
+## Groups of involutions of spheres (G. E. Bredon, Section VI.8)
+
+`TopComb/TransformationGroups/SphereInvolutions/` and `TopComb/Smooth/CollarFunction.lean`,
+`TopComb/Smooth/SphereCollar.lean`. Smooth involutions of `Sⁿ` with oriented fixed point set of
+dimension `k`, `0 < k < n`, their connected sums along invariant charts, and `L`-equivalence by
+involutions of `Sⁿ × [0, 1]`. The classes form an abelian group. Each object is the linear one with
+an involution of `ℝⁿ`, linear outside the unit ball, inserted along an invariant chart; for
+`L`-equivalence the insertion is made along an invariant tube in `Sⁿ × ℝ`. Audit:
+`Audit/SphereInvolutions.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Orientations of fixed point sets of involutions | `FixedOrientation` | `TransformationGroups/SphereInvolutions/Orientation.lean` |
+| Smooth involutions are linear near a fixed point | `exists_linearizing_chart` | `TransformationGroups/SphereInvolutions/InvolutionActions.lean` |
+| The fixed point set of a smooth involution of `ℝᴺ` is orientable | `nonempty_fixedOrientation_euclidean` | `TransformationGroups/SphereInvolutions/AcyclicFixedSets.lean` |
+| Connected sums exist and are well defined | `SphereInvolution.exists_isConnectedSum`, `SphereInvolution.IsConnectedSum.equivalent` | `TransformationGroups/SphereInvolutions/GluedSum.lean`, `TransformationGroups/SphereInvolutions/Group.lean` |
+| Invariant collars of `Sⁿ × [0, 1]` | `exists_flattening` | `TransformationGroups/SphereInvolutions/Flattening.lean` |
+| `L`-equivalence is compatible with connected sums | `SphereInvolution.IsSum.lEquivalent` | `TransformationGroups/SphereInvolutions/TubeInsertion.lean` |
+| Objects `L`-equivalent to the linear one bound involutions of the disc | `SphereInvolution.lEquivalent_linear_iff` | `TransformationGroups/SphereInvolutions/ZeroCriterion.lean` |
+| `A # (-A)` represents zero | `SphereInvolution.IsSum.lEquivalent_linear_of_neg` | `TransformationGroups/SphereInvolutions/Inverse.lean` |
+| The group `Φₖⁿ` | `SphereInvolution.Phi.addCommGroup` | `TransformationGroups/SphereInvolutions/Group.lean` |
+
+### Smooth involutions of homotopy spheres (G. E. Bredon, Section VI.8, pp. 338-340)
+
+`TopComb/TransformationGroups/HomotopySphereInvolutions/`. The groups `Θ_kⁿ` of smooth involutions
+of homotopy spheres of dimension `n ≥ 5` with oriented fixed point set of dimension `0 < k < n`:
+`L`-equivalence classes with the connected sum. An equivariant cobordism with product ends and no
+relative homology gives an `L`-equivalence, by the h-cobordism theorem and an invariant
+gradient-like field. Connected sums respect `L`-equivalence by a sum of cylinders along an invariant
+tube; the class of `(Σ, T)` is zero if and only if `T` extends to a smooth involution of the disc.
+Audit: `Audit/HomotopySphereInvolutions.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| The objects of `Θ_kⁿ`, `L`-equivalence, connected sums | `HomotopySphereInvolution`, `HomotopySphereInvolution.LEquivalent`, `HomotopySphereInvolution.IsConnectedSum` | `TransformationGroups/HomotopySphereInvolutions/Basic.lean` |
+| Unions of manifolds along open subsets | `exists_gluing` | `TransformationGroups/HomotopySphereInvolutions/Gluing.lean` |
+| Invariant h-cobordisms are `L`-equivalences | `SmoothInvolution.lEquivalent_of_strip`, `SmoothInvolution.lEquivalent_of_ends` | `TransformationGroups/HomotopySphereInvolutions/Bridge.lean`, `TransformationGroups/HomotopySphereInvolutions/OpenEnds.lean` |
+| Connected sums along given charts exist and do not depend on the charts | `HomotopySphereInvolution.exists_isSumAlong`, `SmoothInvolution.IsSumAlong.equivalent` | `TransformationGroups/HomotopySphereInvolutions/SumTopology.lean`, `TransformationGroups/HomotopySphereInvolutions/SumMaps.lean` |
+| Fixed point sets are connected | `HomotopySphereInvolution.isPreconnected_fixed` | `TransformationGroups/HomotopySphereInvolutions/FixedSets.lean` |
+| Connected sums respect `L`-equivalence, associativity, inverse | `HomotopySphereInvolution.IsConnectedSum.lEquivalent`, `HomotopySphereInvolution.IsConnectedSum.assoc`, `HomotopySphereInvolution.IsConnectedSum.lEquivalent_linear` | `TransformationGroups/HomotopySphereInvolutions/Group.lean` |
+| The group `Θ_kⁿ` | `HomotopySphereInvolution.Theta.addCommGroup`, `HomotopySphereInvolution.Theta.mk_eq_add` | `TransformationGroups/HomotopySphereInvolutions/Group.lean` |
+| Classes that are zero, multiples of a class | `HomotopySphereInvolution.Theta.mk_eq_zero_iff_exists_involution`, `HomotopySphereInvolution.Theta.nsmul_mk_eq_zero_iff` | `TransformationGroups/HomotopySphereInvolutions/Group.lean` |
+| The injective homomorphism `Φ_kⁿ → Θ_kⁿ` and its image | `HomotopySphereInvolution.Theta.ofPhi`, `HomotopySphereInvolution.Theta.ofPhi_injective`, `HomotopySphereInvolution.Theta.mem_range_ofPhi` | `TransformationGroups/HomotopySphereInvolutions/SphereClasses.lean` |
+| Classes that are zero, by involutions of the disc | `HomotopySphereInvolution.Theta.mk_eq_zero_iff_extendsOverDisc` | `TransformationGroups/HomotopySphereInvolutions/SphereClasses.lean` |
+| The fixed point set of a connected sum | `SmoothInvolution.IsSumAlong.exists_fixed` | `TransformationGroups/HomotopySphereInvolutions/SumFixedPoints.lean` |
+
+### Brieskorn manifolds as smooth manifolds with involutions (G. E. Bredon, Sections V.9–V.11 and VI.8)
+
+`TopComb/TransformationGroups/BrieskornManifolds/`. The Brieskorn manifold `W_a ⊆ ℂ^ι` of positive
+integers `a_i` is a closed smooth manifold of dimension `n = 2 |ι| - 3`, a regular level set in
+`ℂ^ι`. For `a_k = 2` the change of the sign of `z_k` is a smooth involution `T`; its fixed set is
+the zero set of `z_k`, along which `z_k` is regular. `W_a` and the fixed set are orientable. The
+manifold with the exponents `(p, q, 2, …, 2)`, `p` prime to `q` and to `2`, is simply connected if
+it has at least two entries `2`: the last coordinates give a space of Gram matrices as in Theorem
+V.11.1. `W_a` is homeomorphic to `Sⁿ` in two cases: for `(p, q, 2, …, 2)` with `p`, `q` odd and
+prime to each other and `n ≥ 5`, by Corollary V.9.5 and the topological Poincaré theorem
+(`nonempty_homeomorph_sphere_of_isIntCohomologySphere`); for `(p, 2, …, 2)` with `p` odd, an odd
+number of entries `2` and `n ≥ 3`, by Corollary V.9.3
+(`nonempty_homeomorph_brieskorn_sphere_of_odd`).
+
+For a smooth involution `T` of any `n`-manifold with connected fixed set of dimension `n - 2`, and a
+smooth complex function `γ` with `γ T = -γ` that is regular along the fixed set, each fixed point
+has arbitrarily small invariant charts that preserve given orientations and in which `γ` is a
+positive multiple of the last two coordinates, up to a complex conjugation that is the same for all
+fixed points.
+
+For the exponents `(3, 5, 2, …, 2)` and `(3, 2, …, 2)` with `m + 2` entries, `m ≥ 2`, and `a_k = 2`,
+the rational cohomology of a page of `z_k/|z_k|` in degree `m` has dimension `8` and `2`. The
+monodromy `θ` satisfies `θ¹⁵ = 1` and `θ³ = 1` and has no invariant subspaces except `0` and the
+whole space, and the pairing of the two half circles of pages gives a `θ`-invariant bilinear form
+that is not zero. These are page data in the sense of
+`TransformationGroups/InvolutionOrder/SumsData.lean`. Audit: `Audit/BrieskornManifolds.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Smooth structure of a regular level set with model `ℝⁿ` | `Manifold.IsRegularLevel.euclideanCharts`, `Manifold.IsRegularLevel.isManifold_euclideanCharts` | `TransformationGroups/BrieskornManifolds/LevelSetCharts.lean` |
+| Maps to `W_a` are smooth if and only if they are smooth in `ℂ^ι`; tangent spaces | `Brieskorn.contMDiff_iff`, `Brieskorn.exists_tangentIncl_eq_iff` | `TransformationGroups/BrieskornManifolds/SmoothStructure.lean` |
+| The change of the sign of `z_k` and its fixed set | `Brieskorn.signChange`, `Brieskorn.contMDiff_signChange`, `Brieskorn.zeroSetHomeomorph`, `Brieskorn.isConnected_fixed` | `TransformationGroups/BrieskornManifolds/CoordinateInvolution.lean` |
+| Fixed sets with a trivial normal bundle are orientable | `nonempty_fixedOrientation_of_ker` | `TransformationGroups/BrieskornManifolds/NormalOrientation.lean` |
+| `W_a` and the fixed set are orientable | `Brieskorn.nonempty_orientation`, `Brieskorn.nonempty_fixedOrientation` | `TransformationGroups/BrieskornManifolds/Orientations.lean` |
+| `W_a` is simply connected for `(p, q, 2, …, 2)` | `Brieskorn.simplyConnectedSpace` | `TransformationGroups/BrieskornManifolds/SimplyConnected.lean` |
+| `W_a` is homeomorphic to `Sⁿ` | `Brieskorn.nonempty_homeomorph_sphere`, `Brieskorn.nonempty_homeomorph_sphere_of_odd` | `TransformationGroups/BrieskornManifolds/HomotopySphere.lean` |
+| Charts in which `γ` is the pair of the last two coordinates | `exists_chart_lastPlane`, `exists_positive_chart_lastPlane` | `TransformationGroups/BrieskornManifolds/AdaptedCharts.lean`, `TransformationGroups/BrieskornManifolds/PositiveCharts.lean` |
+| These charts for `W_a` | `Brieskorn.exists_positive_chart_coord` | `TransformationGroups/BrieskornManifolds/CoordinateCharts.lean` |
+| The coordinate `z_k` defines the fixed set of `T`; adapted positive charts | `Brieskorn.isDefiningFunction_coord`, `Brieskorn.exists_isAdaptedChart_coord`, `exists_positive_isAdaptedChart` | `TransformationGroups/BrieskornManifolds/CoordinatePages.lean` |
+| Page data of a rotating phase | `RotatingPhase.exists_pageData`, `RotatingPhase.pageRotation_restrict`, `RotatingPhase.pageRotation_irreducible` | `TransformationGroups/BrieskornManifolds/RotatingPageData.lean` |
+| Page data of `W_a` for `(3, 5, 2, …, 2)` and `(3, 2, …, 2)` | `Brieskorn.pageData_three_five`, `Brieskorn.pageData_three` | `TransformationGroups/BrieskornManifolds/CoordinatePages.lean` |
+
+### Orbit spaces of Brieskorn varieties (G. E. Bredon, Section VII.4, pp. 391–392)
+
+`TopComb/TransformationGroups/BrieskornQuotients/`. The circle acts semifreely on
+`W_{p,q}^{4n+1} = {u^p + v^q + ∑ zₖ² = 0}` and `ℤ_p` acts on `u`. For an invariant tube `U` of the
+fixed circle the results determine the cohomology rings of `X = (W - U)/S¹` and of the fixed set `F`
+of `ℤ_p` on `X`, and the restriction between them. The general part computes the cohomology ring of
+the orbit space of a free circle action from the Gysin sequence, and the cohomology of the
+complement of a tube in a cohomology sphere. Audit: `Audit/BrieskornQuotients.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Orbit space of a free circle action on a cohomology sphere | `Cech.CircleQuotient.isTruncatedGenerator_euler` | `TransformationGroups/BrieskornQuotients/EulerPowers.lean` |
+| The ring `R[x, y]/(xⁿ - q y, y²)` of an orbit space | `Cech.CircleQuotient.exists_algEquiv` | `TransformationGroups/BrieskornQuotients/TorsionRing.lean` |
+| Integral cohomology of `W_{(k,2,…,2)}` | `cohomology_brieskorn_of_even`, `isIntCohomologySphere_brieskorn_of_odd` | `TransformationGroups/BrieskornQuotients/VarietyCohomology.lean` |
+| Complement of a tube of a circle in a cohomology sphere | `Cech.isIntCohomologySphere_compl_tube` | `TransformationGroups/BrieskornQuotients/TubeComplement.lean` |
+| The invariant tube `{\|z\|² < \|v\|^q} ≈ S¹ × ℝ⁴ⁿ` | `RotVariety.exists_tubeHomeomorph` | `TransformationGroups/BrieskornQuotients/InvariantTube.lean` |
+| `F(ℤ_p, X) ≈ W_q^{4n-1}/S¹` | `RotVariety.fixedHomeomorph` | `TransformationGroups/BrieskornQuotients/OrbitSpace.lean` |
+| The rings of `X` and `F`, and the degrees `1`, `q` | `RotVariety.exists_integral_rings`, `exists_restriction_eq`, `exists_restriction_eq_mul` | `TransformationGroups/BrieskornQuotients/FixedSetCohomology.lean` |
+| `F ∼_p ℂP^{2n-1} ∼_p X` | `RotVariety.isCohomologyProjectiveSpace_mod` | `TransformationGroups/BrieskornQuotients/FixedSetCohomology.lean` |
+
+### Pages of Brieskorn manifolds (G. E. Bredon, Sections V.9 and VI.8)
+
+`TopComb/TransformationGroups/BrieskornPages/`. A coordinate `z_k` of a Brieskorn manifold `W_a`
+divides `W_a` into pages, the points with `z_k = 0` or `z_k/|z_k|` a given point of the circle. The
+circle action rotates the pages; the rotation by `2π` is the monodromy. For the exponents
+`(3, 5, 2, …, 2)` and `(3, 2, …, 2)` the rational Čech cohomology of a page in the middle degree has
+dimension `8` and `2`, and the monodromy has order dividing `15` and `3` and no invariant subspaces
+except `0` and the whole space. The product `δ(x ∪ y)` of classes on two complementary arcs of pages
+is invariant under the monodromy, and it is not zero for suitable `x`, `y`. Audit:
+`Audit/BrieskornPages.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Cohomology of `{f(u) + z² ≥ 0}` and `{f(u) + z³ ≥ 0}` | `WeightedCone.isConcentrated_addPow_two`, `WeightedCone.isConcentrated_addPow_three` | `TransformationGroups/BrieskornPages/ConeCohomology.lean` |
+| Norm relation for the roots of unity | `WeightedCone.sum_rootMap_pow_eq_zero` | `TransformationGroups/BrieskornPages/NormRelation.lean` |
+| Restriction from an arc of pages to a page | `RotatingPhase.bijective_restrict_page` | `TransformationGroups/BrieskornPages/RotatingPhase.lean` |
+| The product on complementary arcs is invariant | `RotatingPhase.starProduct_rot` | `TransformationGroups/BrieskornPages/RotatingPhase.lean` |
+| Pages for `(3, 5, 2, …, 2)` and `(3, 2, …, 2)` | `Brieskorn.page_three_five`, `Brieskorn.page_three` | `TransformationGroups/BrieskornPages/BrieskornPage.lean` |
+| The product on complementary arcs is not zero | `Brieskorn.isLinked` | `TransformationGroups/BrieskornPages/BrieskornLinking.lean` |
+
+### The order of the involutions of Brieskorn spheres (G. E. Bredon, Theorems VI.8.3 and VI.8.4)
+
+`TopComb/TransformationGroups/InvolutionOrder/BrieskornOrder.lean`. Let `W_a` be a Brieskorn
+manifold of dimension `n = 2m + 1`, `m ≥ 2`, that is homeomorphic to `Sⁿ`, let `a_k = 2`, and let
+`T` be the change of the sign of `z_k`. For the exponents `(3, 5, 2, …, 2)` and `(3, 2, …, 2)` no
+iterated connected sum of `(W_a, T)` with itself is the end of a smooth involution of `ℝⁿ⁺¹` that is
+a cone outside of a compact set. Hence the class of `(W_a, T)` in the group `Θ_{n−2}ⁿ` has infinite
+order, for all orientations of `W_a` and of the fixed set. This is Theorem VI.8.4 of the book and
+the case `n = k` of Theorem VI.8.3. Audit: `Audit/BrieskornOrder.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| The involution of a Brieskorn sphere; ends of involutions of `ℝⁿ⁺¹` | `Brieskorn.sphereInvolution`, `Brieskorn.IsConeEnd` | `TransformationGroups/InvolutionOrder/BrieskornOrder.lean` |
+| An involution that represents zero is the end of an involution of `ℝⁿ⁺¹` | `Brieskorn.isConeEnd_of_mk_eq_zero` | `TransformationGroups/InvolutionOrder/BrieskornOrder.lean` |
+| Iterated connected sums that are not such ends | `Brieskorn.exists_not_isConeEnd`, `Brieskorn.exists_not_isConeEnd_three_five`, `Brieskorn.exists_not_isConeEnd_three` | `TransformationGroups/InvolutionOrder/BrieskornOrder.lean` |
+| Infinite order from iterated sums | `Brieskorn.addOrderOf_eq_zero_of_isConeEnd` | `TransformationGroups/InvolutionOrder/BrieskornOrder.lean` |
+| Infinite order for `(3, 5, 2, …, 2)` and `(3, 2, …, 2)` | `Brieskorn.addOrderOf_three_five`, `Brieskorn.addOrderOf_three` | `TransformationGroups/InvolutionOrder/BrieskornOrder.lean` |
+
+### Involutions with fixed sets of high codimension (G. E. Bredon, Theorem VI.8.6)
+
+`TopComb/TransformationGroups/InvolutionOrder/Odd*.lean`. Let `T` be an involution of a homotopy
+sphere `S` of dimension `n = 2m + 1` whose fixed set has dimension `d < m`, and let `γ : S → ℂ` be a
+smooth function with `γ T = -γ` such that `Re γ` is regular at its zeros. If the pairing
+`(x, y) ↦ ev(δ(x ∪ T^* y))` on `Ȟᵐ({Re γ ≥ 0}; ℚ)` is positive definite for a linear form `ev` on
+`Ȟⁿ(S; ℚ)` and this space is not zero, then `T` is not the end of a smooth involution of `ℝⁿ⁺¹`:
+otherwise `Re γ` extends to an odd function on `ℝⁿ⁺¹` that is regular at its zeros, and the classes
+that extend over its half spaces are isotropic. Positive pairings add under connected sums, so the
+class of `T` in `Θ_dⁿ` has infinite order. For the Brieskorn manifolds with the exponents
+`(3, 5, 2, …, 2)`, `m` odd, the form is invariant under an endomorphism `h` of order 15 without
+invariant subspaces, symmetric, and has a vector `e ≠ 0` orthogonal to `h e`, `h² e` and `h⁴ e`;
+these properties determine it up to a factor, and it is definite. Audit:
+`Audit/InvolutionOrderOdd.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| The Mayer–Vietoris connecting map and maps that exchange the two pieces | `Cech.mvConnecting_naturality_swap` | `TransformationGroups/InvolutionOrder/OddMayerVietoris.lean` |
+| The pairing of two closed sets that cover a space; its symmetry; classes with product zero | `closedPairing`, `closedPairing_naturality_swap`, `closedPairing_eq_zero` | `TransformationGroups/InvolutionOrder/OddPairing.lean` |
+| Pushes along a real function | `exists_isPush_real` | `TransformationGroups/InvolutionOrder/OddPush.lean` |
+| Odd functions that are regular at their zeros, for a fixed set of dimension less than half | `exists_odd_regular` | `TransformationGroups/InvolutionOrder/OddTransversality.lean` |
+| Half spaces of an odd function that extends over `ℝⁿ⁺¹` | `subsingleton_half_of_involution`, `subsingleton_half_of_end` | `TransformationGroups/InvolutionOrder/OddFilling.lean`, `TransformationGroups/InvolutionOrder/OddFunction.lean` |
+| Positive pairings and connected sums | `IsPositivePairing`, `HasPositivePairing`, `SmoothInvolution.IsSumAlong.hasPositivePairing`, `HasPositivePairing.not_end` | `TransformationGroups/InvolutionOrder/OddSums.lean` |
+| Invariant charts adapted to an odd function | `SmoothInvolution.exists_adapted_chart` | `TransformationGroups/InvolutionOrder/OddChart.lean` |
+| Invariant symmetric forms of an endomorphism of order fifteen | `exists_pos_of_order_fifteen` | `TransformationGroups/InvolutionOrder/OddDefiniteForm.lean` |
+| Changes of several signs on `W_a`: fixed set, orientation, homotopy to the identity | `Brieskorn.signsChange`, `Brieskorn.nonempty_fixedOrientation_signs`, `Brieskorn.homotopic_signsMap_odd` | `TransformationGroups/InvolutionOrder/OddSignChanges.lean` |
+| A map from a half of `W_a` to `S^m` that is injective on `Ȟᵐ` | `Brieskorn.halfSphereMap`, `Brieskorn.pullClass_halfSphereMap_ne_zero` | `TransformationGroups/InvolutionOrder/OddBrieskornClass.lean` |
+| The definite form for `(3, 5, 2, …, 2)` | `Brieskorn.exists_isPositivePairing` | `TransformationGroups/InvolutionOrder/OddBrieskornForm.lean` |
+| Infinite order | `HomotopySphereInvolution.addOrderOf_eq_zero_of_isPositivePairing`, `Brieskorn.addOrderOf_signsInvolution` | `TransformationGroups/InvolutionOrder/OddTheorem.lean` |
+
+### Page data of connected sums of involutions (G. E. Bredon, Section VI.8)
+
+`TopComb/TransformationGroups/InvolutionOrder/Sums*.lean`. Let `T` be an involution of a homotopy
+sphere `S` of dimension `n = 2m + 1`, `m ≥ 2`, with fixed set of codimension two, and `γ : S → ℂ` a
+function that defines the fixed set. The rational cohomology of the pages of the phase `γ/|γ|`, with
+its monodromy and pairing, is described by copies of one vector space. For a connected sum along
+charts in which `γ` is a positive multiple of a linear map, two maps onto the summands that preserve
+the phases show that the copies of the summands together describe the pages of the sum. Audit:
+`Audit/InvolutionOrderSums.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Page data, adapted charts, defining functions | `PageData`, `IsAdaptedChart`, `IsDefiningFunction` | `TransformationGroups/InvolutionOrder/SumsData.lean` |
+| The collapse of a homotopy sphere along a chart is an isomorphism in the top cohomology | `bijective_pullClass_chartCollapse` | `TransformationGroups/InvolutionOrder/SumsTopClass.lean` |
+| The maps of a connected sum to its summands and a common linear form on the top cohomology | `IsSumGluing.exists_isSumCollapse`, `IsSumCollapse.exists_ev` | `TransformationGroups/InvolutionOrder/SumsCollapse.lean` |
+| The cohomology of the sectors of a connected sum; page data with index set `ι₁ ⊕ ι₂` | `IsSumCollapse.bijective_sector`, `IsSumCollapse.exists_pageData` | `TransformationGroups/InvolutionOrder/SumsPages.lean` |
+| The defining function of a connected sum | `IsSumGluing.exists_function` | `TransformationGroups/InvolutionOrder/SumsFunction.lean` |
+| Page data of involutions and of their connected sums; involutions that extend over `ℝⁿ⁺¹` | `HasPageData`, `IsSumGluing.hasPageData`, `HasPageData.subsingleton_of_involution` | `TransformationGroups/InvolutionOrder/SumsTheorem.lean` |
+| Sums of involutions of homotopy spheres, `r`-fold sums | `SmoothInvolution.IsSumAlong.hasPageData`, `HomotopySphereInvolution.exists_iterated_hasPageData` | `TransformationGroups/InvolutionOrder/SumsInvolutions.lean` |
+
+### Pages of a filling and invariant isotropic subspaces (G. E. Bredon, Section VI.8)
+
+`TopComb/TransformationGroups/InvolutionOrder/Arcs*.lean` and `IsotropicSubspaces.lean`. A phased
+space is a space with a circle-valued function outside a closed set, the binding. Let `Y` be a
+compact phased space with a collar, with boundary `S`, whose interior is an oriented manifold of
+dimension `2m + 2`. Under vanishing conditions on `Y` and its binding, the classes of degree `m` of
+a page of `S` that extend over the page of `Y` form a subspace that is invariant under the monodromy
+and isotropic for the pairing `δ(x ∪ y)`, and it is zero only if the page has no cohomology in
+degree `m`. If the monodromy and the pairing are sums of equal copies of an irreducible isometry of
+finite order and of one form `β ≠ 0`, the number of copies is zero. Audit:
+`Audit/InvolutionOrderArcs.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Classes that vanish on a collar | `Cech.injective_restrictMap_of_collar` | `TransformationGroups/InvolutionOrder/ArcsCollar.lean` |
+| Extension of classes between open sets of a manifold | `AlexanderDuality.surjective_cechMap_of_restrictMap` | `TransformationGroups/InvolutionOrder/ArcsDuality.lean` |
+| The pairing of two sectors is natural | `IsPhasedMap.pairing_naturality` | `TransformationGroups/InvolutionOrder/ArcsSectors.lean` |
+| Extension of classes off a sector | `PhasedCollar.exists_extension` | `TransformationGroups/InvolutionOrder/ArcsFilling.lean` |
+| Extendable classes of arcs and pages | `PhasedCollar.map_extendable_eq` | `TransformationGroups/InvolutionOrder/ArcsLagrangian.lean` |
+| Extendable classes are isotropic | `PhasedCollar.pairing_eq_zero_of_mem` | `TransformationGroups/InvolutionOrder/ArcsLagrangian.lean` |
+| Extendable classes vanish only if the page has no cohomology | `PhasedCollar.subsingleton_of_extendable_eq_bot` | `TransformationGroups/InvolutionOrder/ArcsLagrangian.lean` |
+| Fillings of a phased space with irreducible monodromy | `PhasedCollar.subsingleton_page`, `PhasedCollar.subsingleton_page_of_arcs` | `TransformationGroups/InvolutionOrder/ArcsLagrangian.lean`, `TransformationGroups/InvolutionOrder/ArcsCircle.lean` |
+| The monodromy as a deformation around the circle | `PhasedSpace.pullClass_monodromy` | `TransformationGroups/InvolutionOrder/ArcsCircle.lean` |
+| Invariant isotropic subspaces | `eq_bot_of_isotropic`, `eq_bot_of_isotropic_of_cyclic` | `TransformationGroups/InvolutionOrder/IsotropicSubspaces.lean` |
+
+### The fixed set at infinity of an involution of a euclidean space (G. E. Bredon, Section VI.8)
+
+`TopComb/TransformationGroups/InvolutionOrder/Filling*.lean`. Let `S` be diffeomorphic to `S²ᵐ⁺¹`,
+`m ≥ 1`, and let `K ⊆ S` be the connected zero set of a smooth complex function `γ` that is regular
+along `K`. Suppose that `K` is the fixed set at infinity of a smooth involution `J` of `ℝ²ᵐ⁺²` with
+fixed set `F`. Then there is a smooth complex function on `ℝ²ᵐ⁺²` with zero set `F`, regular along
+`F`, that is equal to `γ` on all spheres of large radius. It is constructed from a section of the
+field of complex lines that is given by the normal planes of `F`; by the theorem of P. A. Smith, `F`
+has no nontrivial double covers, which gives the rotations of these planes. So a large ball is a
+phased space with a collar, its pages can be pushed off `F`, and the theorem on the pages of a
+filling gives conditions under which the pages of `S` have no rational cohomology in degree `m`.
+Audit: `Audit/InvolutionOrderFilling.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Sections of fields of complex lines | `exists_lineSection`, `exists_lineSection_eq_const` | `TransformationGroups/InvolutionOrder/FillingLineField.lean` |
+| Continuous choices of a sign | `exists_continuous_choice` | `TransformationGroups/InvolutionOrder/FillingRotation.lean` |
+| The quotient of a map by its complex line field | `exists_quotient`, `exists_contDiff_of_quotient` | `TransformationGroups/InvolutionOrder/FillingQuotient.lean` |
+| The dimension of a connected fixed set | `finrank_fixedSpace_eq` | `TransformationGroups/InvolutionOrder/FillingFixedSet.lean` |
+| A complex function with zero set the fixed set of an involution | `exists_defining_function` | `TransformationGroups/InvolutionOrder/FillingDefining.lean` |
+| Pushes off the zero set of a complex function | `exists_isPush` | `TransformationGroups/InvolutionOrder/FillingPush.lean` |
+| The ball as a phased space with a collar; pushes of its pages | `coneCollar`, `coneCollar_exists_push` | `TransformationGroups/InvolutionOrder/FillingCollar.lean` |
+| The fixed set is a Euclidean neighborhood retract | `isENR_fixed_euclidean` | `TransformationGroups/InvolutionOrder/FillingFixedCohomology.lean` |
+| Rational cohomology of compact retracts of the fixed set | `subsingleton_cohomology_retract_fixed` | `TransformationGroups/InvolutionOrder/FillingFixedCohomology.lean` |
+| Pages of the fixed set at infinity | `subsingleton_page_of_involution` | `TransformationGroups/InvolutionOrder/FillingTheorem.lean` |
+
+## Smooth semifree circle actions on disks (G. E. Bredon, Theorem VI.9.1)
+
+`TransformationGroups/SemifreeDisks/` (25 modules). Smooth semifree circle actions on disks. A
+linear ball about a fixed point is expanded equivariantly over a contractible sublevel set of an
+invariant function whose fixed point set is a disk; the orbit space of the free part is an
+h-cobordism with a product structure near the fixed points, to which the h-cobordism theorem for
+tame strips applies. A collar flow of the closed ball carries the result to actions on `Dⁿ` that are
+smooth up to the boundary. The audit is `Audit/SemifreeDisks.lean`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Semifree circle actions on `Dⁿ`, `n ≥ 7`, that fix a disk are orthogonal | `SemifreeDisks.exists_orthogonal_ball_of_isSmoothEmbedding`, `SemifreeDisks.exists_orthogonal_ball_of_fixedPoint` | `TransformationGroups/SemifreeDisks/BallLinearization.lean` |
+| The same for contractible sublevel sets with simply connected boundary | `SemifreeDisks.FixedDisk.exists_linearization` | `TransformationGroups/SemifreeDisks/DiskLinearization.lean` |
+| Equivariant expansion of a linear ball | `SemifreeDisks.exists_equivariant_diffeomorph_of_linearBall` | `TransformationGroups/SemifreeDisks/LinearBallExpansion.lean` |
+| Equivariant h-cobordism theorem on the free part of a strip | `SemifreeDisks.exists_equivariant_diffeomorph_of_orbit_strip` | `TransformationGroups/SemifreeDisks/FreePart.lean` |
+| Smooth extension from the closed ball, with parameters | `SemifreeDisks.exists_contDiff_extension_closedBall` | `TransformationGroups/SemifreeDisks/BallExtension.lean` |
+
+## Smooth semifree circle actions on homotopy spheres (G. E. Bredon, Corollaries VI.9.2, VI.9.3)
+
+`TransformationGroups/SemifreeSpheres/` (9 modules). Smooth semifree circle actions on homotopy
+spheres whose fixed point set is a twisted sphere. An invariant flow makes one of the two fixed
+disks linear in an orthogonal chart; the complement of the unit ball of this chart is contractible,
+and the theorem for contractible sublevel sets of `SemifreeDisks` makes it a linear ball. The
+complement of a fixed point is therefore equivariantly diffeomorphic to `ℂʳ × ℝᵏ`, and the
+stereographic projection gives the topological equivalence with an orthogonal action. The audit is
+`Audit/SemifreeSpheres.lean`.
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Semifree circle actions on homotopy `n`-spheres, `n ≥ 7`, that fix a twisted sphere are unions of two linear disks | `SemifreeSpheres.IsTwistedSphere.exists_union_of_disks` | `TransformationGroups/SemifreeSpheres/HomotopySpheres.lean` |
+| They are topologically orthogonal, by a diffeomorphism outside a point | `SemifreeSpheres.IsTwistedSphere.exists_homeomorph_orthogonal` | `TransformationGroups/SemifreeSpheres/HomotopySpheres.lean` |
+| Semifree orthogonal representations of the circle are `ℂʳ × ℝᵏ` | `SemifreeSpheres.exists_standard_coordinates` | `TransformationGroups/SemifreeSpheres/StandardRep.lean` |
+| Smooth extension of an immersed closed ball in a compact manifold | `SemifreeSpheres.exists_ball_extension` | `TransformationGroups/SemifreeSpheres/EmbeddedDisks.lean` |
+| The closed unit ball in a chart is a smoothly embedded manifold with boundary | `SemifreeSpheres.isSmoothEmbedding_chart_symm` | `TransformationGroups/SemifreeSpheres/EmbeddedDisks.lean` |
+
 ## Closed manifolds recognized as spheres (G. E. Bredon, Corollary V.9.3 and Theorem V.11.4)
 
 `TopComb/TransformationGroups/HomotopySpheres/`. A simply connected closed `n`-manifold with the
@@ -9252,6 +10129,27 @@ is homeomorphic to `Sⁿ` by the vendored topological Poincaré theorem
 | Theorem V.11.4 without wild points | `nonempty_homeomorph_knotSpace_sphere` | `TransformationGroups/HomotopySpheres/KnotManifolds.lean` |
 
 The audit is `Audit/HomotopySpheres.lean`.
+
+## Knot manifolds with one wild point (G. E. Bredon, Theorem V.11.4)
+
+`TopComb/TransformationGroups/WildPoints/`. A contractible `n`-manifold, `n ≥ 5`, with
+neighbourhoods of infinity whose shells and whose complements are simply connected is homeomorphic
+to `ℝⁿ`. The proof covers the manifold by an open cell and the image of a neighbourhood of infinity,
+chart by chart, with the engulfing theorem of Newman for 2-connected pairs
+(`Vendor/DifferentialGeometry`). It applies to the complement of the point over `w` in the knot
+manifold `M^{2n+k}(Σ)`, when `Σ` has no wild point besides `w`: the parts of `M^{2n+k}(Σ)` over
+shells around `w` are simply connected, and the complement is contractible because `M^{2n+k}(Σ)` is
+a cohomology sphere.
+
+| Result | Lean name | File |
+| --- | --- | --- |
+| contractible manifolds with 2-connected pairs at infinity are Euclidean spaces, `n ≥ 5` | `nonempty_homeomorph_euclideanSpace_of_ends` | `TransformationGroups/WildPoints/EndEngulfing.lean` |
+| contractible manifolds with simply connected shells at infinity are Euclidean spaces, `n ≥ 5` | `nonempty_homeomorph_euclideanSpace_of_simplyConnected_ends` | `TransformationGroups/WildPoints/PairConnectivity.lean` |
+| parts of amenable spaces over contractible open sets are simply connected | `BoundaryCollar.simplyConnectedSpace_preimage` | `TransformationGroups/WildPoints/Shells.lean` |
+| the complement of a point in a cohomology sphere is contractible | `contractibleSpace_compl_singleton` | `TransformationGroups/WildPoints/Spheres.lean` |
+| Theorem V.11.4 with at most one wild point | `nonempty_homeomorph_knotSpace_sphere_of_subsingleton_wildPoints` | `TransformationGroups/WildPoints/Spheres.lean` |
+
+The audit is `Audit/WildPoints.lean`.
 
 ## Contractible manifolds bounded by a sphere and linear actions (G. E. Bredon, Corollaries V.2.2 and V.2.3)
 
@@ -9737,6 +10635,28 @@ manifolds are classified by their pairs. Audit: `Audit/SmoothKnots.lean`.
 | Classification | `SmoothKnotManifold.exists_equiv_classes` | `TransformationGroups/SmoothKnots/Classification.lean` |
 | Isotopic tubes, on a compact subset, differ by an equivariant diffeomorphism | `TubeIsotopic.exists_diffeomorph` | `TransformationGroups/SmoothTubes/AmbientIsotopy.lean` |
 
+### `O(n)`-manifolds with boundary over the half disk (G. E. Bredon, Section VI.7, pp. 336–337)
+
+`TopComb/TransformationGroups/HalfDiskKnots/`: `O(n)`-spaces over the half disk `D₊^{k+4}` with
+orbit types `O(n)/O(n)` on a properly flat submanifold `W^{k+1}` of the spherical part `B`,
+`O(n)/O(n - 1)` on `B - W` and `O(n)/O(n - 2)` off `B` (Bredon, Section VI.7, pp. 336–337). Such a
+space is the space of a family of Gram matrices, and the family extends to the ball by reflection.
+The invariants of the extension on the double of `W` are, for connected `W`, `±1` exactly when the
+space is a locally smooth manifold with boundary the part over `D^{k+3}`. Audit:
+`Audit/HalfDiskKnots.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Invariants at points exchanged by a symmetry agree up to a sign independent of the family | `BoundaryCollar.exists_unit_knotDegree_symm` | `TransformationGroups/HalfDiskKnots/Mirror.lean` |
+| Orientations of manifolds with a reflection | `OrientationCover.nonempty_homologicalOrientation_of_reflection` | `TransformationGroups/HalfDiskKnots/Orientation.lean` |
+| Acyclic spaces of Gram matrices | `GramSpace.isModCohomologyDisk`, `GramSpace.isAcyclic` | `TransformationGroups/HalfDiskKnots/Acyclic.lean` |
+| The double of a properly flat submanifold is locally flat and orientable | `IsProperlyFlat.isLocallyFlatAt_double`, `IsProperlyFlat.exists_orientation_double` | `TransformationGroups/HalfDiskKnots/Double.lean` |
+| Families with invariants `±1` exist and are unique | `IsProperlyFlat.exists_isGramFamily_isUnit`, `IsProperlyFlat.gramSpaceOver_equivalent` | `TransformationGroups/HalfDiskKnots/Invariant.lean` |
+| Linear boundary slices over the flat part | `IsProperlyFlat.exists_isLinearBoundarySlice` | `TransformationGroups/HalfDiskKnots/BoundaryPart.lean` |
+| The boundary of a locally smooth manifold with boundary is locally smooth | `IsLocallySmoothWithBoundary.isLocallySmooth_boundary` | `TransformationGroups/HalfDiskKnots/BoundaryRestriction.lean` |
+| Existence and uniqueness of `M(W)` | `IsProperlyFlat.exists_locallySmooth`, `IsProperlyFlat.equivalent_of_locallySmooth` | `TransformationGroups/HalfDiskKnots/Theorems.lean` |
+| The boundary of `M(W)` | `IsProperlyFlat.boundary_equivalent`, `IsProperlyFlat.exists_boundary_equivariantHomeomorph` | `TransformationGroups/HalfDiskKnots/Theorems.lean` |
+
 ## Fixed point sets and explicit examples for `O(n)`-spaces over balls (G. E. Bredon, Exercises V.3, V.5)
 
 `TransformationGroups/KnotSpaceExamples/`: the fixed point set of a locally smooth `O(n)`-space over
@@ -10139,6 +11059,22 @@ their nerves, with a combinatorial model of `EG`. Audit: `Audit/CechBorelCohomol
 | Restriction to the fixed set (VII.1.5) | `bijective_toFixed`, `injective_toFixed` | `CechBorel/Localization.lean` |
 | Ranks (VII.1.6) | `finrank_HG_le`, `tsum_rankENat_fixed_eq_iff`, `smulCohomologyMap_eq_id` | `CechBorel/Ranks.lean`, `FibreAction.lean` |
 
+### Independence of the universal bundle (G. E. Bredon, Section VII.1, p. 370)
+
+`TopComb/BorelCech/UniversalBundleComparison.lean` and `UniversalBundles.lean`. Let `G` be a compact
+Hausdorff group and `E` a compact Hausdorff free `G`-space with the Čech cohomology of a point in
+the degrees `< N`. Then `Ȟⁿ(E ×_G X, E ×_G A; M) ≅ Ȟⁿ_G(X, A; M)` for `n < N`, natural in `(X, A)`
+and `E`. Both groups are compared with `Ȟⁿ_G(E × X, E × A; M)` by the theorem of Vietoris and Begle.
+Audit: `Audit/UniversalBundles.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| `Ȟⁿ(Z/G, B/G; M) ≅ Ȟⁿ_G(Z, B; M)` for a free action of a compact group | `BorelCech.bijective_fromOrbits_of_free` | `BorelCech/UniversalBundleComparison.lean` |
+| `Ȟⁿ_G(X, A; M) ≅ Ȟⁿ_G(E × X, E × A; M)` for `n < N` | `BorelCech.bijective_mapSnd` | `BorelCech/UniversalBundles.lean` |
+| The isomorphism and its characterization | `BorelCech.universalBundleEquiv`, `BorelCech.mapOver_universalBundleEquiv` | `BorelCech/UniversalBundles.lean` |
+| Naturality | `BorelCech.universalBundleEquiv_naturality` | `BorelCech/UniversalBundles.lean` |
+| Maps of universal bundles | `BorelCech.bijective_mapOver_of_free` | `BorelCech/UniversalBundles.lean` |
+
 ## Actions of groups of odd prime order (G. E. Bredon, Sections VII.2 and VII.9)
 
 `TopComb/CechBorel/OddPrime*.lean`. Rank inequalities in degrees of one parity for actions of groups
@@ -10183,7 +11119,8 @@ subgroups and of `ℤ₂` on projective spaces with their fixed point sets, the 
 | `S⁴` without a free orbit: cohomology of `S²`, fixed spheres, degrees | `isIntCohomologySphere_orbitComplement`, `nonempty_fixedPoints_orbitComplement`, `exists_degree_orbitComplement` | `OrbitComplement` |
 
 **`TopComb/CechBorel/InvolutionExamples/`**: smooth involutions `(x, y) ↦ (τ x, φ(x) y)` on products
-of spheres and the involution `A ↦ A⁻¹` of `SU(3)`, with their fixed point sets.
+of spheres, the involution `A ↦ A⁻¹` of `SU(3)` and the canonical involution of `SU(3)/SO(3)`, with
+their fixed point sets. The audit for `SU(3)/SO(3)` is `Audit/SpecialUnitaryQuotient.lean`.
 
 | Result | Name | File |
 |---|---|---|
@@ -10194,6 +11131,11 @@ of spheres and the involution `A ↦ A⁻¹` of `SU(3)`, with their fixed point 
 | `F ≈ ℂP³` on `S⁴ × Sᵐ`, `m ≥ 5` | `exists_fourSphereInvolution`, `fixedFourSphereHomeomorph` | `FourSphere` |
 | Fixed points of `A ↦ A⁻¹` on `SU(3)` | `fixedInverseHomeomorph` | `SpecialUnitaryInverse` |
 | `SU(3) ∼ S³ × S⁵` over `ℤ` and `ℤ_p` | `Cech.isOddSphereProduct_specialUnitaryGroup_three`, `Cech.isCohomologySphereProduct_specialUnitaryGroup_three` | `SpecialUnitaryCohomology` |
+| `SU(3)/SO(3)` as the space of the symmetric matrices in `SU(3)` | `quotientSymmetricHomeomorph` | `SpecialUnitaryQuotient` |
+| The involution `A SO(3) ↦ Ā SO(3)`: smoothness, `F ≈ point + ℝP²` | `contMDiff_canonicalInvolution`, `fixedConjHomeomorph` | `SpecialUnitaryQuotient` |
+| Parametrization of the symmetric matrices in `SU(3)` | `cylinderPoint`, `exists_cylinderPoint`, `cylinderPoint_eq` | `SymmetricUnitaryColumn` |
+| `SU(3)/SO(3) ∼₂ S² × S³` | `isCohomologySphereProduct_specialUnitaryQuotient` | `SpecialUnitaryQuotientRing` |
+| The suspension isomorphism commutes with products | `Cech.exists_segSuspension_cup` | `Cech/SegmentSuspensionCup.lean` |
 
 ## Circle actions on cohomology projective spaces (G. E. Bredon, Section VII.5)
 
@@ -10292,6 +11234,169 @@ properties (`TransformationGroups/InvolutionCylinder*.lean`). Audit:
 | Orientability from integral cohomology without elements of order 2 | `Cech.isOrientable_compl_of_forall_two_smul` | `TransformationGroups/InvolutionCylinderOrientation.lean` |
 | Fixed points of 2-groups | `fixedPoints_cylinder_isManifoldWithBoundary` | `TransformationGroups/InvolutionCylinder.lean` |
 | Involutions on `Sⁿ × I` | `involution_sphere_cylinder` | `TransformationGroups/InvolutionCylinder.lean` |
+
+## Characteristic classes, localization and the index for circle actions (G. E. Bredon, Section VI.9)
+
+General results that are used for circle actions on closed manifolds with a tangent bundle that is
+stably trivial on the complement of a point.
+
+### Chern classes and Thom classes of complex vector bundles
+
+`TopComb/ChernClasses/`. For a complex vector bundle of rank `r` over an arbitrary space, given as a
+continuous family of orthogonal projections, the Leray–Hirsch theorem for the projective bundle
+holds with coefficients in any commutative ring, and the Chern classes are defined by Grothendieck's
+relation. The sum formula, the formula for the tensor product with a line bundle and the classes of
+the conjugate bundle are proved without the splitting principle. The Thom class is the restriction
+of the class `C_E(x)` of the projective completion `P(E ⊕ ℂ)`; its restriction to the zero section
+is the top Chern class, and Thom classes are multiplicative for sums. The odd power sums of a
+complexification vanish over a field of characteristic zero. A complex vector bundle over a sphere
+of dimension `2m ≥ 2` whose power sum `s_m` vanishes over such a field is stably trivial. Audit:
+`Audit/ChernClasses.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| The sum formula | `ComplexProjectionBundle.HasRank.totalChern_sum`, `ComplexProjectionBundle.HasRank.chernClass_sum` | `ChernClasses/Whitney.lean` |
+| The Chern polynomial of `E ⊗ L` | `ComplexProjectionBundle.Twisting.chernPoly_eq` | `ChernClasses/Twist.lean` |
+| The Chern classes of the conjugate bundle | `ComplexProjectionBundle.HasRank.chernClass_conjugate` | `ChernClasses/Conjugate.lean` |
+| The Thom class restricts to the top Chern class | `ComplexProjectionBundle.HasRank.zeroSection_thomClass` | `ChernClasses/ThomClass.lean` |
+| Power sums; the class of a power series | `ComplexProjectionBundle.HasRank.powerSum`, `ComplexProjectionBundle.HasRank.classSeries` | `ChernClasses/PowerSums.lean`, `ChernClasses/MultiplicativeClasses.lean` |
+| Bundles over even spheres with `s_m = 0` | `stably_trivial_of_powerSum_eq_zero`, `stably_trivial_of_sphere` | `ChernClasses/EvenSpheres.lean` |
+
+### Signs and genera of circle actions
+
+`TopComb/CircleSigns/`. The contributions of the fixed components of a circle action to the
+equivariant `Â`-genus are rational functions whose poles are roots of unity and which vanish at `0`
+and at infinity; if the principal parts of their sum cancel, the sum is zero. The signs in the
+expansions at a root of unity `z` are compared on the components `N` of the fixed set of `z²`: on a
+connected manifold of dimension at least three whose tangent bundle is stably trivial on the
+complement of a point, the product of the signs is the same for all fixed components in `N`, for a
+fixed orientation of the part for the eigenvalue `−1` of `z²`, which exists. Audit:
+`Audit/CircleSigns.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Vanishing of the sum of the contributions | `sum_genus_eq_zero`, `sum_localCoeff_one_eq_zero` | `CircleSigns/GenusVanishing.lean` |
+| Null-homotopic loops of rotations | `even_sum_of_rotation_homotopy` | `CircleSigns/RotationLoops.lean` |
+| Parity of the change of the weights | `IsWeightSquare.even_sum_iff` | `CircleSigns/SignParity.lean` |
+| Transport along the fixed points of `w` | `exists_transport`, `exists_weightSquare` | `CircleSigns/TangentTransport.lean` |
+| Framings on complements of points | `exists_tangentFraming_compl` | `CircleSigns/FramingMoves.lean` |
+| The sign lemma | `prod_sign_eq` | `CircleSigns/SignLemma.lean` |
+| Orientation of the part for `−1` | `exists_minusOrientation` | `CircleSigns/SignLemma.lean` |
+
+### Localization at the fixed points of a circle action
+
+`TopComb/StageLocalization/`. For a circle action on a compact Hausdorff space `Y` whose fixed set
+has finitely many components `F_j` with equivariant tubes, the integral over `Y` of a class of
+`S(ℂᴺ⁺¹) ×_{S¹} Y` is the sum of the integrals over the `F_j` of the classes `b_j` with
+`b_j ⌣ e_j = α|F_j`, for large `N`; for classes of lower degree the sum is zero. There is a version
+for the components in an invariant submanifold. For smooth actions on closed manifolds the fixed
+components, their tubes and the splittings of their normal bundles into complex bundles `ν_i` of
+positive weights `k_i` are constructed. The Euler class of a tube is the product of the values
+`C_{ν_i}(k_i u)` of the Chern polynomials, and the classes `b_j` exist and are unique in large
+degrees. Audit: `Audit/StageLocalization.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Localization formula | `exists_sum_integral_eq`, `exists_sum_integral_eq_zero` | `StageLocalization/Formula.lean` |
+| Localization in an invariant submanifold | `exists_sum_submanifold_eq`, `exists_sum_submanifold_eq_zero` | `StageLocalization/Submanifold.lean` |
+| Isolated fixed points | `exists_isolated_eq`, `exists_isolated_eq_zero` | `StageLocalization/IsolatedPoints.lean` |
+| Division by the Euler class | `exists_existsUnique_cup_euler`, `exists_existsUnique_cup_chernClass` | `StageLocalization/EulerInverse.lean`, `StageLocalization/StageChern.lean` |
+| Splitting of circle vector bundles by positive weights | `exists_weight_splitting` | `StageLocalization/WeightSplitting.lean` |
+| Fixed components, tubes and weights | `exists_fixedPoint_weightModels` | `StageLocalization/FixedTubes.lean` |
+| Chern polynomial over the stages | `chernPoly_stageBundle`, `pull_pointIncl_chernClass` | `StageLocalization/StageChern.lean` |
+| Normal bundles in fixed sets of subgroups | `WeightModel.fixedModel`, `WeightModel.evenClass_euler_eq_mul` | `StageLocalization/NormalTubes.lean` |
+
+### Tangent bundles of circle actions over the finite stages
+
+`TopComb/StageTangent/`. The complexified tangent bundle of a closed manifold `M` with a smooth
+circle action is realized as an equivariant subbundle of a trivial bundle with a conjugation. It
+extends to the finite stages `S(ℂᴺ⁺¹) ×_{S¹} M`, and along the fixed set of an element `w` of the
+circle it is the sum of the eigenbundles. A multiplicative class of the eigenbundles is defined over
+the stage. Its restriction to a fixed point component is computed with an explicit sign from the
+Chern polynomials of the parts of the weights `m ≥ 1`, which form the normal bundle. If the tangent
+bundle of `M` is stably trivial on the complement of a point, then the power sums `s_k(TM ⊗ ℂ)`
+vanish for `k ≥ 1` with `2k ≠ dim M`; for `dim M = 4n` the coefficient of `s_{2n}` in the class for
+`w = 1` is not zero. Audit: `Audit/StageTangent.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Tangent models | `TangentModel`, `exists_tangentModel` | `StageTangent/TangentModels.lean` |
+| Bundles over the stages | `CircleBundle.stage`, `CircleBundle.polyOf_stage_eq_prod` | `StageTangent/StageExtension.lean`, `StageTangent/StageWeights.lean` |
+| Normal bundles of the fixed components | `exists_fixedPoint_tangentModels` | `StageTangent/TangentTubes.lean` |
+| The class of the fixed set of an element | `CircleBundle.localClass`, `CircleBundle.coeff_localClass_mem` | `StageTangent/LocalClass.lean` |
+| Its restriction to a fixed component | `RealStructure.map_localClass`, `CircleBundle.map_liftedClass_two` | `StageTangent/LiftedClass.lean` |
+| Almost parallelizable manifolds | `TangentModel.powerSum_eq_zero`, `TangentModel.coeff_tangentSeries` | `StageTangent/AlmostParallelizable.lean` |
+
+### The genus of an almost parallelizable manifold with a circle action
+
+`TopComb/GenusLocalization/`. Let `M` be a closed connected smooth manifold of dimension `4n`,
+`n ≥ 1`, whose tangent bundle is stably trivial on the complement of a point. If `M` has a
+nontrivial smooth circle action, then the power sum `s_{2n}(TM ⊗ ℂ)` in `H⁴ⁿ(M; ℂ)` vanishes. For
+these manifolds this is the theorem of M. Atiyah and F. Hirzebruch on the `Â`-genus. The
+contributions of the fixed components to the localization formula are expanded at the roots of unity
+`z`. Over each component `N` of the fixed set of `z²` the principal parts cancel; the signs are
+controlled by a class of the normal bundle of `N` over a finite stage of the Borel construction.
+Audit: `Audit/GenusLocalization.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Vanishing of the top power sum | `powerSum_tangentModel_eq_zero` | `GenusLocalization/PowerSumVanishing.lean` |
+| Principal parts of all contributions | `sum_localCoeff_fixedPoints_eq_zero` | `GenusLocalization/PowerSumVanishing.lean` |
+| Principal parts over one component `N` | `sum_localCoeff_eq_zero` | `GenusLocalization/ComponentSums.lean` |
+| Laurent coefficients as integrals over a stage | `exists_localCoeff_eq` | `GenusLocalization/LocalContributions.lean` |
+| Class of the normal bundle of `N` with its signs | `exists_normalClass` | `GenusLocalization/NormalEuler.lean` |
+| Vanishing of cohomology above the dimension | `eq_zero_of_finrank_lt` | `GenusLocalization/FixedIntegrals.lean` |
+
+### The index of framed manifolds
+
+`TopComb/FramedManifolds/`. The index of a space with respect to a linear functional `μ` on its real
+cohomology of degree `2m` is the signature of the form `a ↦ μ(a ⌣ a)` on the cohomology of degree
+`m`; for a closed oriented manifold and the evaluation on the fundamental class it is the index of
+the manifold. The index is additive for unions with an acyclic intersection and for disjoint unions.
+A closed oriented smooth manifold of dimension `4n`, `n ≥ 1`, with a stably trivial tangent bundle
+has index zero: a framing gives a collapse map to an odd sphere, a multiple of it is null-homotopic
+since the homotopy groups of odd spheres are torsion groups above the dimension, the level set of a
+regular value of a null-homotopy is a bordism, and the index of its end is zero. Audit:
+`Audit/FramedManifolds.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| The index of a space and of a pair | `cupIndex`, `pairIndex` | `FramedManifolds/Index.lean` |
+| Additivity; disjoint unions | `cupIndex_eq_add`, `cupIndex_eq_sum` | `FramedManifolds/Index.lean`, `FramedManifolds/Parallelizable.lean` |
+| Bordisms from null-homotopies of collapse maps | `exists_bordism` | `FramedManifolds/NullBordism.lean` |
+| Framed tubes in the open cube | `exists_framedTube` | `FramedManifolds/FramedTube.lean` |
+| The index of the end of a bordism is zero | `cupIndex_eq_zero_of_bordism` | `FramedManifolds/EndIndex.lean` |
+| Homotopy groups of odd spheres are torsion groups | `isAddTorsion_homotopyGroup_sph` | `FramedManifolds/StableStems.lean` |
+| The spaces `K(ℤ, m)`, `m` odd, in characteristic zero | `eilenbergMacLaneIsSphere_odd` | `FramedManifolds/StableStems.lean` |
+| Stably parallelizable manifolds have index zero | `cupIndex_eq_zero_of_isStablyTrivial`, `cupIndex_topEval_eq_zero` | `FramedManifolds/Parallelizable.lean` |
+
+### The index of fillings of circle actions (Theorem VI.9.4)
+
+`TopComb/CircleBoundaryIndex/`. Let `S` be a closed oriented smooth manifold of dimension `4n - 1`
+that is homotopy equivalent to the sphere, with a nontrivial smooth circle action. If `W` and `W'`
+are compact oriented smooth circle manifolds with boundary `S` and with trivial tangent bundles,
+then `τ(W) = τ(W')`. The interiors of `W` and `W'` have equivariant collars and are glued along them
+to a closed circle manifold `Y` with the index `τ(W) - τ(W')`, whose tangent bundle is stably
+trivial outside of a point. By the theorem on the genus of such manifolds `s_{2n}(TY ⊗ ℂ) = 0`. The
+stable tangent bundle of `Y` is the pull-back of a bundle over `S⁴ⁿ`; its complexification is stably
+trivial, twice its clutching map is null-homotopic, and the connected sum `Y # Y` is stably
+parallelizable. Its index `2τ(Y)` is zero. Audit: `Audit/CircleBoundaryIndex.lean`.
+
+| Result | Declaration | File |
+| --- | --- | --- |
+| Index of two parallelizable fillings | `fillingIndex_eq`, `fillingIndex_eq_of_diffeomorph` | `CircleBoundaryIndex/SphereFillings.lean` |
+| Circle actions on almost parallelizable manifolds: index `0` | `cupIndex_eq_zero_of_circleAction` | `CircleBoundaryIndex/SphereFillings.lean` |
+| Homotopy spheres without a point, `d ≥ 3` | `contractibleSpace_compl_of_homotopyEquiv_sphere` | `CircleBoundaryIndex/SphereFillings.lean` |
+| Almost parallelizable manifolds with `s_{2n} = 0`: index `0` | `TangentModel.cupIndex_eq_zero` | `CircleBoundaryIndex/PowerSumIndex.lean` |
+| Union of two fillings | `exists_closed_of_fillings` | `CircleBoundaryIndex/Fillings.lean` |
+| Equivariant smooth collars of the boundary | `exists_equivariant_smoothCollar` | `CircleBoundaryIndex/EquivariantCollar.lean` |
+| Gluing along open collars | `OpenCollar.exists_gluing` | `CircleBoundaryIndex/OpenCollars.lean` |
+| Additivity of the index | `OpenCollar.exists_cupIndex_eq_add` | `CircleBoundaryIndex/CollarCohomology.lean` |
+| Framings outside of a point | `OpenCollar.hasFraming_compl_point` | `CircleBoundaryIndex/FramedGluing.lean` |
+| Index of the connected sum `Y # Y` | `exists_cupIndex_double` | `CircleBoundaryIndex/DoubleIndex.lean` |
+| Framing of `Y # Y` | `IsBallComparison.hasFraming_double` | `CircleBoundaryIndex/DoubleFraming.lean` |
+| Bundles over the sphere with a given clutching map | `exists_clutchingBundle` | `CircleBoundaryIndex/ClutchingBundles.lean` |
+| Stably trivial complexifications | `exists_stable_homotopy`, `homotopic_one_of_double` | `CircleBoundaryIndex/StableClutching.lean` |
 
 ## Fixed sets on cohomology projective spaces (G. E. Bredon, Sections VII.2–VII.5)
 
@@ -11906,6 +13011,19 @@ these results and guard their axioms.
 * In `TransformationGroups/`, `SectionFrontier.lean` joins local sections over disjoint
   open subsets of the base. When the closures cover and the omitted subset has smaller
   dimension, `SectionDimension.lean` gives the dimension of the section and its closure.
+* `Dimension/HopfExtension/` proves Hopf's extension theorem on paracompact Hausdorff spaces:
+  if `dim X ≤ n + 1`, `A` is closed and `Ȟⁿ⁺¹(X, A; ℤ) = 0`, every map `A → Sⁿ` extends to `X`
+  (`HopfExtension.exists_extension_to_sphere`, for all `n ≥ 0`). Hence covering dimension is
+  detected by integral Čech cohomology of closed pairs
+  (`hasCoveringDimLE_iff_forall_subsingleton_cohomology`), and `dim (X × ℝᵈ) = dim X + d` for
+  every metrizable space `X` (`coveringDim_prod_euclideanSpace`).
+* `Dimension/MetrizableDecomposition.lean` proves that a metrizable space has `dim X < n` if and
+  only if it is a union of `n` subspaces of dimension at most zero, without separability.
+  `Dimension/MetrizableFrontier.lean` deduces small frontiers, simultaneously on countably many
+  locally closed strata, and `Ind X = dim X` for metrizable `X`.
+* `TransformationGroups/WeylDimension.lean` gives `dim X = dim (X/G) + dim G` for free actions of
+  compact Lie groups on metrizable spaces, and for orbit strata
+  `dim (X_(H)/G) + dim (G/H) ≤ dim X` and `dim (X_(H)/G) + dim (N(H)/H) ≤ dim X^H`.
 * `TransformationGroups/FreeOrbitDimension.lean` identifies the dimension of the
   preimage of any subset under a free compact Lie orbit projection with the dimension
   of its product with the group. It gives upper bounds and cases of additivity.
@@ -12750,6 +13868,513 @@ Finite groups. Namespaces `TopComb`, `TopComb.HomotopyRep`. Paths are relative t
   the assumptions and the statements of the equivariant Hopf theorem for groups `K` with `n(K) = 0`, and the
   suspension isomorphism in degree zero.
 * Audit: `Audit/OrientedEquivalences.lean`.
+
+## Classes of equivariant extensions and the equivariant Hopf theorem for general targets
+
+Paths are relative to `EquivariantHopf/ExtensionClasses/`. The statements in the notation of
+A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, Section 5.3,
+are in the package of that book.
+
+* `Classification.lean` classifies the equivariant extensions `U → V` of a map on `B` for a relative
+  free `W`-complex `(U, B)` of dimension `n` and an `(n − 1)`-connected `V` with `πₙ V ≅ ℤ`: by the
+  equivariant cohomology of `(U, B)`, and by classes `ωⁿ(f, g)` in `Hⁿ(U, B; ℤ)` for finite `W`.
+  `PairClass.lean`, `WeightedNorm.lean` and `Difference.lean` contain the classes of pairs, the
+  action of `ω = ∑ ε(w⁻¹) w`, and the difference cochains.
+* `OrbitTypes.lean` classifies the `G`-maps `X → Y` for a compact Lie group `G` by their classes in
+  the cohomology of the fixed point sets, with a condition on each fixed point set.
+  `AbsoluteClass.lean` is the case of one free pair, and `InfiniteGroups.lean` that of infinite
+  compact Lie groups.
+* `CodimensionOne.lean` shows that this condition holds for locally smooth actions with oriented
+  fixed point sets if `N(H) ∩ K ≠ H` for the isotropy groups `K > H` whose fixed point sets have
+  codimension one in `X^H`, for example for nilpotent groups. `ManifoldPairs.lean`,
+  `ComponentOrbits.lean` and `FixedCharts.lean` treat the cohomology of pairs in closed manifolds,
+  the components of the principal part, and the charts of fixed point sets.
+* `SphereExamples.lean` computes the homotopy classes of maps on a sphere that are invariant under
+  the antipodal map (two classes in even dimensions) or under a reflection (one class).
+
+* `RelativeOrbitTypes.lean` treats the equivariant extensions `X → Y` of a map on `A` for a relative
+  `G`-complex `(X, A)`: their existence, their classification up to equivariant homotopy relative to
+  `A` by classes in `H^{n(H)}(X^H, A^H; ℤ)`, and for one isotropy group by classes in
+  `H^{n(H)}(X^H, X^{>H} ∪ A^H; ℤ)`. Only the isotropy groups of the points of `X ∖ A` occur.
+  `TripleClass.lean` contains the classes for one free pair relative to a subspace, and
+  `RelativeGluing.lean` the induction over the orbit types of `X ∖ A`.
+* `RelativeDegrees.lean` shows when an equivariant homotopy on `A` between two maps extends to `X`, in
+  terms of the classes on the fixed point sets (degrees, for manifolds). `RelativeDimension.lean`
+  derives the assumptions from the covering dimension of the sets `X^H ∖ A`.
+
+The audit files are `Audit/ExtensionClasses.lean`, `Audit/ExtensionClassesManifolds.lean` and
+`Audit/ExtensionClassesRelative.lean`.
+
+## Equivariant triangulations of closed smooth manifolds
+
+Paths are relative to `EquivariantTriangulation/`.
+
+* `Manifold.lean`: a closed smooth manifold with a smooth action of a finite group `G`, free or not,
+  has a finite `G`-equivariant triangulation up to homeomorphism, in which a regular sublevel of a
+  smooth invariant function is a subcomplex (`exists_equivariant_triangulation`).
+  `LipschitzApproximation.lean` and `SmoothFunctions.lean` treat limits of PL maps in the Lipschitz
+  norm. `Model.lean`, `Straighten.lean`, `Attach.lean` and `Charts.lean` build the polyhedron by
+  attaching polytopes of equivariant charts, after J. H. C. Whitehead.
+* `InvariantPolyhedron.lean`: triangulations of a compact polyhedron that are invariant under a
+  finite linear group, with a given finite family of subpolyhedra as subcomplexes. The proof is
+  adapted from the same source as `PLMfd/EquivariantTriangulation.lean`.
+* `CWStructure.lean`: a space with a finite equivariant triangulation is a `G`-CW complex, in
+  particular every closed smooth manifold with a smooth action of a finite group
+  (`nonempty_gCWComplex_of_smooth`).
+
+The audit file is `Audit/EquivariantTriangulationSmooth.lean`.
+
+## Degrees of equivariant maps for compact Lie groups
+
+Paths are relative to `Index/OrbitDegreeCompact/`. A compact Lie group acts on a closed manifold,
+locally smoothly, and orthogonally on a sphere of the same dimension (Kushkuley and Balanov, §3.1).
+
+* `FiniteWeylGroup.lean`, `WeylAction.lean`, `GenericIsotropy.lean`, `WeylCoefficient.lean`: the
+  degrees on the fixed set of a subgroup `H` with finite Weyl group `W(H)`. The group `W(H)` acts
+  locally linearly on this set, finitely many isotropy groups occur, and the difference of two
+  degrees is a sum over the isotropy groups that contain `H`.
+* `TorusElements.lean`, `TorusDegree.lean`: for a torus action the degree of an equivariant map is
+  determined by the degree on the fixed set of the torus and proportional to it. A torus has elements
+  of prime order with the same fixed points, for infinitely many primes.
+* `MaximalTorusDegree.lean`: the difference of two degrees as a sum over the orbit types of maximal
+  rank, with the Euler characteristics `χ(G/K)`.
+* `NormalModelCompact.lean`: existence of the normal models for closed subgroups.
+  `ModelRestriction.lean`, `RowTransfer.lean`, `CoefficientTransfer.lean`: restriction and transfer
+  of degree data along homeomorphisms of the fixed sets.
+* `HomotopyExtension.lean`: extension of an equivariant homotopy on a closed invariant set to a
+  homotopy in the representation space, for the relative forms.
+
+The audit file is `Audit/OrbitDegreeCompact.lean`.
+
+## Relations between the degrees on fixed sets for finite groups
+
+Paths are relative to `Index/OrbitDegreeCorollaries/`. The actions are locally linear actions of
+finite groups on closed manifolds (Kushkuley and Balanov, Corollaries 3.6–3.10).
+
+* `Collapse.lean`: the equivariant collapse of a manifold to the unit sphere of `ℝ ⊕ T` at a fixed
+  point with tangent representation `T`, of degree `±1` on the fixed sets
+  (`OrbitDegree.LinearTube.collapse`, `degree_collapse`). The group need not be finite.
+  `TargetManifold.lean`: degrees of equivariant maps to a manifold with a fixed point.
+* `DivisibleOrbits.lean`, `SphereCongruence.lean`, `LocalDegreeCongruence.lean`: congruences for
+  these degrees modulo common divisors of the orbit sizes.
+* `ModelComparison.lean`, `CoefficientCongruence.lean`, `ChainModels.lean`,
+  `ChainCoefficients.lean`: congruences and equalities for products of the coefficients of normal
+  models along chains of isotropy groups.
+* `InvariantSubspaces.lean`, `GenericVectors.lean`: equivariant maps between invariant subspaces of
+  two orthogonal representations.
+
+The audit file is `Audit/OrbitDegreeCorollaries.lean`.
+
+## One family of integers for the degrees on all fixed sets of maximal rank
+
+Paths are relative to `Index/OrbitDegreeMaximalRank/`. A compact Lie group with a maximal torus `T`
+acts on a closed manifold and orthogonally on a sphere (Kushkuley and Balanov, Theorem 3.2).
+
+* `MaximalRankFormula.lean`: one family of integers gives the differences of the degrees of two
+  equivariant maps on the fixed sets of all subgroups of maximal rank
+  (`OrbitDegreeMaximalRank.exists_degree_sub_eq_sum_of_maximalRank`).
+* `AdmissibleMaps.lean`, `AdmissibleChange.lean`, `AdmissibleInduction.lean`: an induction over
+  orbits for equivariant maps of a finite group with values in prescribed subspaces, applied to the
+  Weyl group of `T` and `M^T`.
+* `LocalData.lean`, `RestrictedModel.lean`, `RestrictedDegree.lean`, `RestrictedRows.lean`: linear
+  charts of `M^T` in which the isotropy groups are contained in that of the centre; normal models
+  and degrees restricted to `M^T`.
+* `CollapseTarget.lean`: dimensions of connected fixed sets of closed subgroups, and the collapse
+  onto a sphere for a compact group.
+
+The audit file is `Audit/OrbitDegreeMaximalRank.lean`.
+
+## Relations between the coefficients of normal models for compact Lie groups
+
+Paths are relative to `Index/OrbitDegreeCompactCorollaries/`. A compact Lie group acts on a closed
+manifold and orthogonally on a sphere (Kushkuley and Balanov, Corollaries 3.7–3.10).
+
+* `SemifreeTorus.lean`, `SemifreeDegree.lean`: the degree of an equivariant map for a semi-free
+  action of an infinite group is a multiple of its degree on the fixed set.
+* `FiniteIndexCongruence.lean`, `GenericVectors.lean`, `IsotropyCongruence.lean`: congruences for
+  products of coefficients of normal models modulo the order of a finite relative Weyl group.
+* `NormalModelPair.lean`: pairs of normal models with multiplicative coefficients for abelian groups.
+* `CommutativeWeyl.lean`: restriction of normal models to the fixed set of a subgroup and its Weyl
+  group; finiteness of the isotropy groups of an abelian group on a compact manifold.
+
+The audit file is `Audit/OrbitDegreeCompactCorollaries.lean`.
+
+The files in `Index/OrbitDegreeRelative/` concern maps that are equivariantly homotopic over a
+closed invariant set.
+
+* `HomotopyExtension.lean`: extension of equivariant homotopies into representation spheres over a
+  closed invariant set, for compact Lie groups.
+* `WeylCongruence.lean`, `CoefficientCongruence.lean`: local degrees of equivariant maps on fixed
+  vectors modulo the order of a finite Weyl group, and the congruence of the products of
+  coefficients modulo the order of `W(K, H)` for subgroups `H` that need not be normal in `K`.
+* `ChartPoints.lean`, `ChainModels.lean`: isotropy groups of the vectors of a linear chart, and
+  normal models with multiplicative coefficients for a chain of normal subgroups.
+* `NilpotentCondition.lean`: for compact nilpotent Lie groups the classes of highest degree in the
+  equivariant cohomology of the fixed sets are detected without the group action
+  (`lieTopDegreeCondition_of_isNilpotent`).
+
+The audit file is `Audit/OrbitDegreeRelative.lean`.
+
+The files in `Index/SubmanifoldThom/` treat a closed smooth oriented submanifold `N` of an oriented
+manifold `M`.
+
+* `AdaptedChart.lean`, `ChartValue.lean`, `ThomClass.lean`: charts adapted to `N` and the integral
+  Thom class with value one on the normal fibres. The normal coordinates come first in the
+  orientation of `M`.
+* `OpenSupport.lean`, `PointCap.lean`, `TubeCap.lean`: existence and uniqueness of this class, and
+  its cap product with the fundamental classes of `M` along compact subsets of `N`, relative to an
+  arbitrary open set (`IsThomClass.capOnSupport_fundamentalClassOn`).
+* `OrthogonalDisc.lean`: smoothly embedded discs of complementary dimension that are orthogonal to
+  `N` at a given point and meet `N` in this point only (`exists_orthogonal_disc`).
+
+The audit file is `Audit/SubmanifoldThom.lean`.
+
+The files in `TransformationGroups/NonprincipalTube/` construct foliated neighbourhoods of the points
+with larger isotropy group, for a smooth action of a finite group on a compact manifold and in the
+fixed point set of a subgroup.
+
+* `Displacement.lean`: the product of the squared displacements in an equivariant embedding, with a
+  lower bound for the gradient of its logarithm.
+* `EulerField.lean`, `CutoffField.lean`, `FlowLines.lean`, `EndPoint.lean`: the normalized gradient
+  flow of this product, convergence of its lines and the continuous end point map.
+* `SymbolBounds.lean`, `FlatReparametrization.lean`: bounds for iterated derivatives with powers of a
+  weight function, and smooth extension of exponentially convergent curves to the end point.
+* `Tube.lean`: the invariant function and the foliated tube (`exists_isFoliatedTube`).
+
+The audit file is `Audit/NonprincipalTube.lean`.
+
+The files in `Index/RegularDomain/` treat domains `{h ≥ 0}` in compact smooth manifolds with
+boundary: `Structure.lean` and `Param.lean` give the smooth structure with boundary, `Double.lean`
+the double and a finite equivariant triangulation, and `Cut.lean` an invariant domain in the
+complement of a closed invariant set for a smooth action of a finite group. The audit file is
+`Audit/RegularDomain.lean`.
+
+The files in `Index/TangentRotation/` construct an equivariant map `S² × S³ → S⁵` of degree ±2 for a
+semi-free action of the circle, with fixed sets of dimension 3 and 1. The audit file is
+`Audit/TangentRotation.lean`.
+
+The files in `TransformationGroups/NonprincipalImages/` treat the union of the nonprincipal orbits
+of a smooth action of a compact Lie group on a closed manifold with connected orbit space. It is
+the image of a closed manifold of the same dimension under a smooth map; the manifold is a disjoint
+union of spheres (`Resolution.lean`). `SlicePieces.lean` has a smooth parametrization of the cosets
+of a closed subgroup near the identity. The audit file is `Audit/NonprincipalImages.lean`.
+
+The files in `TransformationGroups/CompactNonprincipalTube/` treat smooth actions of compact Lie
+groups on closed manifolds. Let `A` be a closed invariant set for which `x ∈ A` depends only on the
+isotropy group of `x`, for example the union of the nonprincipal orbits. There is an invariant
+function `F ≥ 0` with zero set `A`, smooth outside `A` and with `exp(-1/F)` smooth, whose small
+sublevel sets are foliated by smooth curves from the level to `A`, with a continuous equivariant
+end point map (`exists_isFoliatedTube_of_stabilizer` in `Tube.lean`). `ConicSets.lean` and
+`OrbitTypeCones.lean` show that the blow-ups of `A` are cones; `DistanceIntegral.lean`,
+`RegularizedDistance.lean` and `FlatFunctions.lean` contain a regularized power of the distance to
+an arbitrary closed set in a Euclidean space, with bounds for all derivatives; `RadialField.lean`,
+`RadialFlow.lean`, `RadialEndPoint.lean` and `RadialTube.lean` contain the normalized gradient
+flow. The audit file is `Audit/CompactNonprincipalTube.lean`.
+
+The files in `TransformationGroups/CompactFixedTube/` contain the corresponding result for the
+action of the normalizer `N(H)` of a closed subgroup `H` on the set `M^H` of its fixed points, with
+the set `M^{>H}` of the points of `M^H` whose isotropy group is larger than `H` in the place of `A`
+(`exists_isFoliatedTube_fixed` in `Tube.lean`). `FixedChart.lean` describes `M^H` near a point by a
+linear slice, and `LargerIsotropy.lean` shows that `M^{>H}` is closed and that its blow-ups are
+cones. `FixedRetraction.lean` and `FixedRadialTube.lean` contain the retraction to `M^H` and the
+tube. The audit file is `Audit/CompactFixedTube.lean`.
+
+The files in `EquivariantZeros/` construct equivariant maps on `M × [0, 1]` with finitely many
+zeros, for a finite group acting locally linearly on a compact space `M` and orthogonally on `V`.
+If `dim M^K ≤ dim S(V)^K` for the isotropy groups `K` outside a closed invariant set `A`, two
+equivariant maps from `M` to `S(V)` with an equivariant homotopy over `A` extend to `M × [0, 1]`
+such that each zero has product form in the directions normal to the fixed set
+(`CylinderZeros.lean`). The files in `Index/ProjectiveCollapse/` treat the involution `[z₀ : z₁ :
+z₂] ↦ [z₀ : -z₁ : -z₂]` of the complex projective plane and an equivariant map of degree `±1` to
+`S⁴ ⊂ ℝ ⊕ ℂ²`; the dimension of the fixed set of the source is larger than that of the target. The
+audit files are `Audit/EquivariantZeros.lean` and `Audit/ProjectiveCollapse.lean`.
+
+## Orientations of the fixed sets of finite `p`-groups for odd `p`
+
+Paths are relative to `Index/FixedSetOrientation/`.
+
+* `Orientability.lean`, with `RepresentationCharts.lean` and `LocalOrientationMap.lean`: for odd `p`
+  the connected fixed sets of positive dimension of a finite `p`-group that acts locally linearly on
+  an oriented manifold are orientable (`nonempty_orientedFixedSet`).
+* `EmbeddingIndex.lean`, `EquivariantEmbedding.lean`: an equivariant open embedding of a
+  representation of a `p`-group, `p` odd, into itself and its restriction to the fixed vectors have
+  the same local index.
+* `UnitSpheres.lean`, `DiagonalSpheres.lean`: fixed vectors, degrees on fixed sets and concordance of
+  the orientations for unit spheres of sums of characters.
+* `FreeCoefficient.lean`: the coefficient of a normal model for a subgroup `K` that acts freely
+  outside the fixed vectors is prime to `|K|`.
+
+The audit file is `Audit/FixedSetOrientation.lean`.
+
+## Equivariant maps of degree prime to `p` from manifolds to spheres
+
+Paths are relative to `Index/PrimeDegree/`. A finite `p`-group acts locally linearly on a closed
+manifold and orthogonally on a sphere of the same dimension (Kushkuley and Balanov, Theorem 5.8 and
+Corollary 5.5).
+
+* `FixedSetDegrees.lean`, `FixedSetCriterion.lean`: the degrees and the dimensions of the fixed sets
+  for an equivariant map of degree prime to `p`.
+* `SubgroupAction.lean`, `OrbitExtension.lean`: extension of a map of the fixed set of a maximal
+  isotropy group to an equivariant map to a unit sphere.
+* `NormalRepresentation.lean`: equivariant maps of degree prime to `p` from the representation at a
+  fixed point; a comparison of the normal representations with the dimensions of the fixed sets.
+
+The audit file is `Audit/PrimeDegree.lean`.
+
+## Equivariant maps from manifolds to spheres of representations
+
+Paths are relative to `EquivariantHopf/ManifoldClassification/`. A finite group acts locally
+linearly on a closed manifold and orthogonally on a sphere (Kushkuley and Balanov, Theorem 5.5).
+
+* `SphereTargets.lean`, `LocalStep.lean`, `Realization.lean`: extension of equivariant maps from
+  closed invariant sets, and realization of prescribed changes of the degrees on the fixed sets.
+* `DegreeClass.lean`, `Classification.lean`, `OtherTypes.lean`: the classification up to equivariant
+  homotopy by these degrees, under a condition on top cohomology (`OrbitDegree.TopDegreeCondition`,
+  condition (5.25) of the book), and the equivalence of this condition with the classification for
+  one isotropy group.
+* `CodimensionOne.lean`: the condition holds for nilpotent groups whose action is compatible with
+  the orientations.
+
+The audit file is `Audit/ManifoldClassification.lean`.
+
+## Equivariant maps from manifolds to spheres for compact Lie groups
+
+Paths are relative to `EquivariantHopf/CompactClassification/`. A compact Lie group acts on a closed
+manifold and orthogonally on a sphere (Kushkuley and Balanov, Theorem 5.5).
+
+* `Extension.lean`: extension of equivariant maps if `dim M^H ≤ dim S^H + dim W(H)`.
+* `DegreeCondition.lean`, `Classification.lean`: classification of equivariant maps by the degrees
+  on the fixed sets with finite Weyl group, under a condition on cohomology.
+* `AdmissibleChange.lean`, `Realization.lean`, `MaximalRankRows.lean`: realization of arbitrary
+  families of integers by the degrees on the fixed sets of all subgroups of maximal rank.
+* `OrbitTypeClosure.lean`: the set of points whose orbit types do not occur outside a closed
+  invariant set is closed.
+
+The audit file is `Audit/CompactClassification.lean`.
+
+## Configurations that are not contained in one hyperplane
+
+Paths are relative to `HyperplaneCut/`. Coefficients are `𝔽₂` unless stated otherwise.
+
+* `RelativeTransfer.lean`: the transfer of a finite covering of pairs, with coefficients in a module
+  over a commutative ring, its naturality and the projection formula.
+* `ThomClass.lean`: Thom classes and the Thom isomorphism for local products of pairs over
+  arbitrary bases.
+* `Pattern.lean`: orbit spaces of families of points in which prescribed pairs of points differ,
+  the maps between them and the finite coverings among these maps.
+* `FiberPair.lean`: the cohomology of `(ℝ^ι, nonconstant vectors)`.
+* `NormalBundle.lean`, `Gysin.lean`: the configurations in one hyperplane, their normal bundle, the
+  Gysin map and its exact sequence, naturality and compatibility with transfers.
+* `Transfers.lean`, `Product.lean`: the Gysin map vanishes on the transfers of the classes that come
+  from the product of the configuration spaces of two colours.
+* `Sheets.lean`: the coverings by coloured configurations have `n.choose a` sheets.
+* `Euclidean.lean`: the exact sequence for `F(ℝ^d, n)/𝔖_n`; for the plane the restriction to the
+  configurations that are not contained in a line `{x₀ = c}` is injective if `n` is not a power
+  of `2`, and otherwise its kernel has dimension at most one.
+
+The audit file is `Audit/HyperplaneCut.lean`.
+
+## Degrees modulo two of maps that commute with involutions
+
+Paths are relative to `Index/InvolutionDegree/`.
+
+* `Degree.lean` and `IntegralDegree.lean`: for closed connected manifolds with smooth involutions,
+  the degree modulo two of an equivariant map is the sum of the degrees on the components of the
+  fixed set that have the dimension `k` of the connected fixed set of the target, if all components
+  have dimension at most `k` (`InvolutionDegree.degreeModTwo_eq_sum`). The same holds for the parity
+  of integral degrees (`degree_eq_sum_degreeModTwo`, `degree_eq_sum_degree`), and
+  `degreeModTwo_eq_degree` compares the two degrees. The proof uses the transfer of invariant
+  classes modulo two to the fixed set on singular chains (`IsTransfer`).
+* `ProjectiveExample.lean`: an equivariant map of odd degree from the product of a sphere and a real
+  projective space to a sphere, constant on the component of dimension `k`. It shows that the bound
+  on the dimensions is needed (`not_exists_coefficients`).
+
+The audit file is `Audit/InvolutionDegree.lean`.
+
+## The Leray–Schauder degree and equivariant compact vector fields
+
+Paths are relative to `LeraySchauder/`. The application to Chapter 4 of A. Kushkuley and Z. Balanov,
+*Geometric Methods in Degree Theory for Equivariant Maps*, is in the package of that book.
+
+* `CompactMap.lean`, `WindingNumber.lean` and `Degree.lean` define the Leray–Schauder degree and the
+  winding number of a compact vector field on the boundary of a bounded open set in a real normed
+  space (`windingNumber`, `degree`), with existence of zeros, homotopy invariance, additivity,
+  excision, the odd mapping theorem and agreement with the Brouwer degree in finite dimension.
+  `SubspaceReduction.lean` computes them in a finite-dimensional subspace.
+* `FreeZeros.lean` and `EquivariantComparison.lean` compare Brouwer degrees of equivariant maps on an
+  invariant region modulo the order of a finite group that acts freely outside a closed set
+  (`card_dvd_brouwerDegree_sub`), without a hypothesis on the boundary.
+* `CyclicComparison.lean` and `OneOrbitType.lean` compare winding numbers of equivariant compact
+  vector fields (`card_dvd_windingNumber_sub`, `index_dvd_windingNumber_sub`).
+* `FiniteOrder.lean` and `NearbySubspace.lean` treat isometries near one of finite order, and
+  finite-dimensional subspaces that are invariant under one action and almost invariant under
+  another. `SubmanifoldFixedPoints.lean`: a linear isometry that maps a connected smooth submanifold
+  to itself and fixes a nonempty relatively open part of it fixes all of it.
+
+* `FixedRows.lean`, `IsotropyModel.lean`, `IsolatedZeros.lean` and `OrbitTypeZeros.lean` compute the
+  degrees of an equivariant map between orthogonal representations of a finite group on all fixed
+  spaces at the same time (`exists_rowDegree_eq_sum`), from local models at isolated orbits of
+  zeros.
+* `OrbitTypeComparison.lean` and `OrbitTypeWinding.lean` give the relative formula for two maps that
+  are equivariantly homotopic on a closed set, for several orbit types, in finite dimension and for
+  compact fields `(f₁, y - f₂)` from `V × E` to `W × E` (`exists_rowDegree_sub_eq_sum`,
+  `exists_rowWinding_sub_eq_sum`, `dvd_windingNumber_prod_sub`). `OrbitTypeProduct.lean` treats the
+  product with a representation.
+* `FixedWinding.lean` compares the winding numbers of an equivariant field on the spaces of vectors
+  fixed by subgroups of a finite group (`exists_fixedWinding_eq_sum`, `dvd_fixedWinding_sub`,
+  `dvd_windingNumber_sub_fixedWinding_top`).
+* `TorusWinding.lean` proves that a torus does not change the winding number
+  (`windingNumber_eq_fixedWinding_of_isTorus`) and the congruence for a subgroup with finite Weyl
+  group (`dvd_fixedWinding_sub_relIndex`).
+* `RelatedFields.lean`, `FixedSpaceExcess.lean`, `PrimeOrderGroups.lean`, `FixedSpaceLimit.lean` and
+  `TorusFields.lean` compare the winding number of an equivariant field with the winding number on
+  the vectors fixed by a torus, which is a limit of subgroups of prime order.
+* `CompactIsotropy.lean`, `FixedRowFormula.lean` and `CompactFieldFormula.lean` express the
+  difference of the winding numbers of two equivariant fields for a compact Lie group by the Euler
+  characteristics of orbits (`RelatedFields.dvd_windingNumber_sub_of_isMaximalTorus`).
+
+The audit files are `Audit/LeraySchauder.lean`, `Audit/LeraySchauderOrbitTypes.lean` and
+`Audit/LeraySchauderCompact.lean`.
+
+## Cells of the space of unordered configurations
+
+Paths are relative to `ConfigurationCells/`. The cells of `F(ℝ^d, n)/𝔖_n` come from the
+lexicographic order of the points; for `d = 2` they were used by D. B. Fuks (1970).
+
+* `Charts.lean` constructs an open convex chart around each cell.
+* `Bound.lean` proves that the dimension of the mod-2 cohomology group of degree `i` is at most the
+  number of cells of codimension `i`, that the Euler characteristics agree, and that the groups
+  vanish above the degree `(d − 1)(n − 1)`.
+* `FourPoints.lean` proves that for four points of the plane the dimensions are at most 1 in the
+  degrees `0, …, 3` and 0 in the other degrees.
+* The proofs use `Attach.lean` (attaching a contractible open set along a sphere), `ConvexLink.lean`,
+  `MayerVietoris.lean`, `SignClass.lean` (the map to `ℝP¹` given by the Vandermonde product) and
+  `PlaneLoops.lean`.
+* `Rays.lean`: for cells of consecutive codimensions, the tuples in the chart of the second cell
+  that a permutation moves into the first cell form the preimage of an open ray, or there are none;
+  `rayPerms l a` is the set of the permutations for which there are such tuples.
+* `DualClass.lean`, with `ConnectingClass.lean`: the class of a cell on the union of the charts of
+  at most its codimension; its restriction to the link of the cell of `a` is not zero if and only if
+  `rayPerms l a` has an odd number of elements (`exists_dualClass`).
+* `LinkSurjective.lean`, `Pairing.lean`: attaching a chart that removes a class, and the bound for
+  the Betti numbers by the cells that are left when suitable pairs of cells are removed, for all
+  `d`.
+* `BinaryWords.lean`, `ColumnWords.lean`, `ColumnIncidence.lean`: words of positive integers in
+  pairs, the word of column sizes of a cell in the plane, and the incidence numbers in the plane as
+  binomial coefficients.
+* `PlaneBetti.lean`: the dimension of `Hⁱ(F(ℝ², n)/𝔖_n; 𝔽₂)` is at most the number of multisets of
+  powers of `2` with sum `n` and `n - i` elements (`finrank_plane_le`), the upper bound in a theorem
+  of D. B. Fuks (1970).
+* `ConnectingSum.lean`: the Mayer–Vietoris connecting map for a finite union of disjoint closed sets
+  is the sum of the connecting maps of these sets; naturality.
+* `CellConnecting.lean`, `LinkClass.lean`: the connecting map of a cell in the union of the charts of
+  codimension at most `j`, the relation between the restrictions to the links of the cells of
+  codimension `j + 1`, and the class of the link of a cell.
+* `CellCoboundary.lean`, `CellBetti.lean`: the complex of the cells of `F(ℝ^d, n)/𝔖_n` with the
+  parities of `rayPerms l a` as incidence numbers. Its cohomology has the dimensions of the mod-2
+  cohomology of the space, for all `d` (`finrank_unordered_add_rank`,
+  `nonempty_linearEquiv_cohomology`).
+* `PlaneEquality.lean`: `dim Hⁱ(F(ℝ², n)/𝔖_n; 𝔽₂)` is the number of multisets of powers of `2` with
+  sum `n` and `n - i` elements (`finrank_plane`); the group of degree `n - 1` is not zero if and only
+  if `n` is a power of `2` (`nontrivial_plane_iff`).
+* `Stabilization.lean`: the map `F(ℝ^d, n)/𝔖_n → F(ℝ^d, n + 1)/𝔖_{n+1}` that adds a point, and its
+  effect on the classes of the cells.
+* `PlaneStability.lean`: for `d = 2` this map induces a surjective map in mod-2 cohomology, and an
+  isomorphism if `n` is even.
+* `CellTrees.lean`, `CellTreeFaces.lean`: trees of level `d`, that is, iterated words, with a
+  boundary (one group is divided into two) and the divisions of a word into two complementary
+  subwords.
+* `TypeTrees.lean`, `RayTrees.lean`: the cells of `F(ℝ^d, N + 1)` correspond to the full trees of
+  level `d`, and the incidence numbers of the unordered cells are the multiplicities in the
+  boundary of a tree (`card_rayPerms`).
+* `LetterWords.lean`, `MultisetLetters.lean`: a pairing of the words over a set of letters with
+  divisions; the letters given by multisets, with the parity of products of binomial coefficients.
+* `TreePairs.lean`, `GeneratorTrees.lean`: pairs of trees and critical trees for all levels, by
+  recursion (`TreePairing.word`, `treePairing`), and the sequences of indices of the critical
+  trees.
+* `PairingBetti.lean`: if the coboundary vanishes at the cells without pair, their numbers are the
+  Betti numbers (`CellPairing.finrank_unordered_eq`).
+* `EuclideanBetti.lean`, `EuclideanHomology.lean`: `dim Hⁱ(F(ℝ^{d+1}, n)/𝔖_n; 𝔽₂)` is the number
+  of multisets of sequences `1 ≤ i₁ ≤ ⋯ ≤ i_s ≤ d` with total weight `∑ 2 ^ s = n` and total
+  degree `i`, where a sequence has the degree `i₁ + 2 i₂ + ⋯ + 2^{s-1} i_s`
+  (`finrank_unorderedEuclidean`); the same for homology (`finrank_homology_unorderedEuclidean`).
+
+The audit files are `Audit/ConfigurationCells.lean`, `Audit/ConfigurationCellsPlane.lean`,
+`Audit/ConfigurationCellsEquality.lean` and `Audit/ConfigurationCellsDimensions.lean`.
+
+Paths are relative to `ConfigurationRestriction/`. The modules compare the unordered configurations
+with pairs of configurations of half the number of points, and with the Ptolemaic epicycles.
+
+* `LeadingMonomials.lean`: the products `∏ w_{2^m-2^j}^{e_j}` with `∑ e_j ≤ d - 1` are linearly
+  independent in the mod-2 cohomology of `Pe(ℝ^d, 2^m)/𝒮_m`.
+* `LineHomotopy.lean`, `EpicycleMap.lean`: straight-line homotopies of families of unordered
+  configurations; the map `ρ_m : Pe(ℝ^d, 2^m)/𝒮_m → F(ℝ^d, 2^m)/𝔖_{2^m}` given by the epicycles, its
+  recursion up to homotopy, and the pullback of the classes `w_i(ξ_{ℝ^d,2^m})`.
+* `SumClasses.lean`: `w_n(ξ_{ℝ^d,n}) = 0`, and `w_i(ξ_{ℝ^d,a+b})` restricts to zero on pairs of
+  configurations for `i ≥ a + b - 1`.
+* `ConditionalInjectivity.lean`: `ρ_m` is injective in mod-2 cohomology for all `m` if the kernels of
+  the restrictions to pairs of `2^m` points have dimension at most `C(m + d - 1, m + 1)`.
+* `SeparatedConfigurations.lean`, `SplitCells.lean`, `SplitCocycles.lean`: for all `d` and `a + b = n`
+  a class that restricts to zero on pairs of configurations of `a` and `b` points is represented by a
+  cocycle of the complex of the cells that is zero on all `l` with `l c = 0`, `c` the gap after `a`
+  points; the kernel of `cellClassMap` is the image of the coboundary map.
+* `CocycleCriterion.lean`: the criterion for injectivity in terms of the dimensions of the spaces of
+  these cocycles modulo coboundaries.
+* `PlaneKernel.lean`: for `d = 2` the kernel has dimension one, and `ρ_m` is injective in mod-2
+  cohomology for all `m` (Theorem 4.1 of arXiv:2004.12350 for `d = 2`).
+* `TreeSplitting.lean`: cocycles of the complex of the cells that vanish at the critical cells are
+  coboundaries (`CellPairing.mem_range_coboundary`), and the number of the critical cells whose
+  words do not split in the middle is at most `C(m + k, m + 1)` (`card_critical_le`).
+* `AllDimensions.lean`: for `d = k + 1 ≥ 2` and all `m` the map given by the Ptolemaic epicycles
+  induces an injective map in mod-2 cohomology (`pull_orbitSphereEpicycles_injective`), and the
+  kernel of the restriction to pairs of configurations of `2^m` points has the dimension
+  `C(m + k, m + 1)` (`finrank_ker_halfMap_eq`).
+
+The audit files are `Audit/ConfigurationRestriction.lean` and
+`Audit/ConfigurationRestrictionAll.lean`.
+
+The files in `ConfigurationProducts/` treat the map `(C_d(2^m)/𝔖 × C_d(2^m)/𝔖) ×_{ℤ/2} C_d(2) →
+C_d(2^{m+1})/𝔖` induced by the structural map of the little cubes operad. It corresponds, up to
+homotopy, to a map of unordered configurations in `ℝ^d` through which the map of the Ptolemaic
+epicycles factors (`Comparison.lean`), and it is surjective in mod-2 homology for `d ≥ 2`
+(`Surjectivity.lean`). `SwapSquare.lean` contains the spaces `(X × X) ×_{ℤ/2} E`, and
+`SphereCubes.lean` an explicit `ℤ/2`-homotopy equivalence of `C_d(2)` with the sphere `S^{d-1}`.
+The audit file is `Audit/ConfigurationProducts.lean`.
+
+For `2 ≤ d < ∞` the direct sum `T_d` of the groups `H_i(C_d(n)/𝔖_n; 𝔽₂)` is a commutative graded
+algebra with the product given by the little cubes operad (`ProductRing.lean`), and a polynomial
+ring with one variable for each sequence `1 ≤ i₁ ≤ ⋯ ≤ i_s ≤ d - 1`, `s ≥ 0`
+(`exists_polynomialRing` in `PolynomialRing.lean`, with a criterion for polynomial generators).
+`CubePairs.lean` contains the maps `C_d(a)/𝔖 × C_d(b)/𝔖 → C_d(a + b)/𝔖` and their homotopies,
+`CrossProducts.lean` the properties of the cross product in mod-2 homology, `JointKernel.lean` a
+bound for the classes whose restrictions to all pairs of configurations vanish, and
+`Decomposables.lean` the decomposable classes. The audit file is
+`Audit/ConfigurationProductsRing.lean`.
+
+## Operads and little cubes
+
+Paths are relative to `LittleCubes/`.
+
+* `Operad.lean`: operads in topological spaces with k-continuous structural maps, `𝔖`-free operads,
+  and the category of operads.
+* `BlockPermutations.lean`: the group of block permutations of `n₁ + ⋯ + n_k` letters as a product
+  of wreath products, and the equivariance of the structural map of an operad.
+* `EndomorphismOperad.lean`: the endomorphism operad of a based space, and the actions of an operad
+  on a space as families of maps `X^n × O(n) → X`.
+* `Cubes.lean`: little cubes as products of increasing affine maps, and the spaces of configurations
+  of little cubes with disjoint interiors.
+* `CubesOperad.lean`: the little cubes operad; it is `𝔖`-free.
+* `Evaluation.lean`: the evaluation at the centres of the cubes is an equivariant homotopy
+  equivalence from `C_d(n)` to the space of ordered configurations `F(ℝ^d, n)`.
+* `LoopSpaces.lean`: the action of the little cubes operad on `d`-fold loop spaces.
+* `WreathTowers.lean`: towers of products with an action of the iterated wreath products of `ℤ/2`,
+  and their invariance under equivariant homotopy equivalences.
+* `CubeEpicycles.lean`: the little cubes epicycles `Ce(ℝ^d, 2^m)`, the equivariant map to
+  `C_d(2^m)`, and the equivariant homotopy equivalence with the products of spheres `Pe(ℝ^d, 2^m)`.
+* `InfiniteCubes.lean`: the little cubes operad `C_∞` with the colimit topology, and the little
+  cubes epicycles for `d = ∞`.
+
+The audit file is `Audit/LittleCubes.lean`.
 
 ## Additive invariants of pointed `G`-complexes of finite type (T. tom Dieck, IV.1), and an example in Bredon homology
 

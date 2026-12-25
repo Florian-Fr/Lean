@@ -13,7 +13,7 @@ the r-metastable dimension range. The main sufficiency theorem; the converse fol
 deleted-product map construction.
 
 Formalization: IntersectionPatterns (papers/1607.01003); AdmissiblePrescribable (papers/2612.02152);
-TopComb..
+TopComb.
 
 **Review status:** Statement-level comparison; the differences listed here are the formalizers'
 reading and have not yet been confirmed by the maintainer.

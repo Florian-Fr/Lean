@@ -179,6 +179,7 @@ public import NeuralCodes.PadFormula
 public import NeuralCodes.PatternAction
 public import NeuralCodes.PatternMatch
 public import NeuralCodes.PatternMove
+public import NeuralCodes.PerfectMatching
 public import NeuralCodes.Polygon
 public import NeuralCodes.PolygonCancel
 public import NeuralCodes.PolygonGraft
@@ -278,3 +279,7 @@ public import NeuralCodes.WordReduction
 public import NeuralCodes.Writer
 public import NeuralCodes.WriterLogic
 public import NeuralCodes.WriterLoop
+public import NeuralCodes.ConvexSets
+public import NeuralCodes.Feedforward
+public import NeuralCodes.MaxIntersection
+public import NeuralCodes.WegnerCollapse

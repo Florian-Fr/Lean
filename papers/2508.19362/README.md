@@ -91,8 +91,8 @@ allowed. Together with `GC`, the planner form "every geodesic motion planner has
 partitions `E : Fin m → Set (X × X)` with a GMPR on each part. This encoding is confirmed by the
 author.
 
-**Simplices.** `Δ i` is the standard simplex `{t ∈ ℝ^{i+1} | t ≥ 0, ∑ t = 1}`, Mathlib's
-`stdSimplex ℝ (Fin (i + 1))`. An embedded simplex `EmbSimplex X i` is a topological embedding
+**Simplices.** `Δ i` is the standard simplex `{t ∈ ℝ^{i+1} | t ≥ 0, ∑ t = 1}`, the library's
+`TopComb.simplex (Fin (i + 1))`. An embedded simplex `EmbSimplex X i` is a topological embedding
 `Δ i → X × X`. `relint F` is the image of the points of `Δ i` with all coordinates positive; by
 `relint_eq_image_intrinsicInterior` this is the image of the relative interior of `Δ i` in the sense
 of Definition 2.2 (Mathlib's `intrinsicInterior`, the interior in the affine span). `F` is a face of
@@ -246,6 +246,15 @@ closed sets on which the signs of a finite family of polynomials are locally con
 to the folded endpoint coordinates and the squared-distance comparisons, it gives five domains
 for continuous choices of geodesics. See the [proof of Theorem 1.1](docs/Octahedron.md).
 
+### Related results
+
+The regular tetrahedron, after D. M. Davis (arXiv:2306.11059):
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Sections given by polynomials on sign patterns are continuous on `d + 1` locally closed sets | `exists_strata_of_section` | [`PolynomialStrata.lean`](GeodesicComplexity/PolynomialStrata.lean) |
+| The geodesic complexity of the regular tetrahedron is 3 or 4 | `tetrahedron_GC_upper`, `tetrahedron_GC_eq` | [`TetraUpper.lean`](GeodesicComplexity/TetraUpper.lean) |
+
 ## Dependencies
 
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
@@ -324,6 +333,8 @@ GeodesicComplexity/OctaUpper.lean              distance formula and Section 3.3.
 GeodesicComplexity/OctaBound.lean              Theorem 1.1
 Audit.lean                                     statements and axiom checks
 scripts/verify.sh                              verification of this package
+GeodesicComplexity/PolynomialStrata.lean    locally closed strata for sections given by polynomials
+GeodesicComplexity/TetraUpper.lean          the upper bound for the regular tetrahedron
 ```
 
 ## License and authorship

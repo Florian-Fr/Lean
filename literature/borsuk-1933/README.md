@@ -13,7 +13,7 @@ odd degree, antipodal coincidence (also lower-dimensional targets), and closed-c
 
 Formalization: TopComb: Satz II uses vendored PaperLib.OctahedralTucker through a wrapper; Satz I
 derives sphere degree from vendored Brouwer degree; Satz III is an independent formal derivation
-from Satz II, so not entirely vendored..
+from Satz II, so not entirely vendored.
 
 **Review status:** Statement-level comparison; the differences listed here are the formalizers'
 reading and have not yet been confirmed by the maintainer.

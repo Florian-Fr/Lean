@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Box complexes, neighborhood complexes, and the chromatic number in Lean
+  description: The Lovász complex of a graph is a strong ℤ/2-deformation retract of its box complex, and
+    a graph without K_{ℓ,m} has a box complex of index at most ℓ + m − 3. The K_{ℓ,m}-theorem with sharpness
+    (Section 4) and the deformation retraction (Section 5).
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Box complexes, neighborhood complexes, and the chromatic number
+  authors:
+  - Péter Csorba
+  - Carsten Lange
+  - Ingo Schurr
+  - Arnold Wassmer
+  id: arXiv:math/0310339
+  type: article
+  year: 2004
+  venue: Journal of Combinatorial Theory, Series A 108(1), 159–168
+  url: https://arxiv.org/abs/math/0310339
+  location: The K_{ℓ,m}-theorem with sharpness (Section 4) and the deformation retraction (Section 5).
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: The K_{ℓ,m}-theorem with sharpness (Section 4) and the deformation retraction (Section 5).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.Lovasz.succ_ind_boxComplex_add_two_le_of_free
+    file: ../../lib/TopComb/Index/CompleteBipartiteBound.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.Lovasz.ind_boxComplex_top
+    file: ../../lib/TopComb/Index/CompleteBipartiteBound.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.Lovasz.exists_equivariant_deformationRetraction
+    file: ../../lib/TopComb/Index/BoxComplexRetraction.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: The graph need not be connected. The paper embeds L(G) as a subcomplex of the shore subdivision
+    after a choice of one set in each pair {A, CN(A)}, and retracts in several steps. In Lean the embedding
+    cuts the weighted chain of closed sets at total weight 1/2 and the homotopy is given by a formula.
+    The bound follows from the count of the closed sets with fewer than ℓ elements or fewer than m common
+    neighbors in a chain; the paper also derives it through its halved doubled Lovász complex.
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Section 4, K_{ℓ,m}-theorem
+    lean: TopComb.Lovasz.succ_ind_boxComplex_add_two_le_of_free
+    module: ../../lib/TopComb/Index/CompleteBipartiteBound.lean
+    status: proved
+    note: For ℓ, m ≥ 1 and a finite graph G without K_{ℓ,m} as a subgraph, (ind B(G) + 1) + 2 ≤ ℓ + m
+      with ind ∅ = −1; this is ind B(G) ≤ ℓ + m − 3.
+  - source: Section 4, sharpness
+    lean: TopComb.Lovasz.ind_boxComplex_top
+    module: ../../lib/TopComb/Index/CompleteBipartiteBound.lean
+    status: proved
+    note: ind B(K_{d+2}) = d. With d = ℓ + m − 3 and TopComb.Lovasz.free_completeBipartiteGraph_top (K_n
+      contains no K_{ℓ,m} for n < ℓ + m) the bound is attained by K_{ℓ+m−1}.
+  - source: Section 5, deformation retraction
+    lean: TopComb.Lovasz.exists_equivariant_deformationRetraction
+    module: ../../lib/TopComb/Index/BoxComplexRetraction.lean
+    status: proved
+    note: 'There are equivariant maps i : |L(G)| → |B(G)| and r : |B(G)| → |L(G)|, i an embedding, r ∘
+      i = id, and a homotopy from the identity to i ∘ r that is equivariant at every time and fixes the
+      image of i.'
+literature:
+  survey_row: 227
+  coverage: full
+  review_base: caffe70a167dc62b54e746ac5b4d04f8a88427cb
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - colorings
+  source_evidence:
+  - https://arxiv.org/abs/math/0310339 (TeX e-print, all sections)
+  formalization_credit: TopComb; AI coding agents under the direction of Florian Frick
+  audit_files:
+  - lib/Audit/BoxComplexRetraction.lean

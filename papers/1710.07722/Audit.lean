@@ -373,3 +373,65 @@ info: 'ColorfulKomiya.ichiishi_dual_kkms' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms ColorfulKomiya.ichiishi_dual_kkms
+
+#check ColorfulKomiya.exists_disjoint_of_fractional_bound
+/--
+info: 'ColorfulKomiya.exists_disjoint_of_fractional_bound' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.exists_disjoint_of_fractional_bound
+
+#check ColorfulKomiya.exists_disjoint_of_no_projectivePlane
+/--
+info: 'ColorfulKomiya.exists_disjoint_of_no_projectivePlane' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.exists_disjoint_of_no_projectivePlane
+
+#check ColorfulKomiya.pierces_of_no_projectivePlane
+/--
+info: 'ColorfulKomiya.pierces_of_no_projectivePlane' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.pierces_of_no_projectivePlane
+
+/-! The core of a balanced game without side payments. -/
+
+#check @ColorfulKomiya.IsGame
+
+/--
+info: 'ColorfulKomiya.IsGame' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.IsGame
+
+#check @ColorfulKomiya.IsBalancedGame
+
+/--
+info: 'ColorfulKomiya.IsBalancedGame' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.IsBalancedGame
+
+#check @ColorfulKomiya.core
+
+/--
+info: 'ColorfulKomiya.core' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.core
+
+#check @ColorfulKomiya.core_nonempty_of_isBalancedGame
+
+/--
+info: 'ColorfulKomiya.core_nonempty_of_isBalancedGame' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulKomiya.core_nonempty_of_isBalancedGame

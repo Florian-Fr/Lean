@@ -364,3 +364,28 @@ each. -/
 /-- info: 'GeodesicComplexity.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms GeodesicComplexity.theorem_1_1
+
+#check GeodesicComplexity.exists_strata_of_section
+/-- info: 'GeodesicComplexity.exists_strata_of_section' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.exists_strata_of_section
+
+#check GeodesicComplexity.Tetrahedron.exists_pair_strata
+/-- info: 'GeodesicComplexity.Tetrahedron.exists_pair_strata' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.Tetrahedron.exists_pair_strata
+
+#check GeodesicComplexity.tetrahedron_GC
+/-- info: 'GeodesicComplexity.tetrahedron_GC' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.tetrahedron_GC
+
+#check GeodesicComplexity.tetrahedron_GC_upper
+/-- info: 'GeodesicComplexity.tetrahedron_GC_upper' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.tetrahedron_GC_upper
+
+#check GeodesicComplexity.tetrahedron_GC_eq
+/-- info: 'GeodesicComplexity.tetrahedron_GC_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms GeodesicComplexity.tetrahedron_GC_eq

@@ -50,4 +50,10 @@ echo "Library module for Füredi's rank bound: build, axioms and kernel replay"
 lake --wfail build TopComb.Combinatorics.Furedi
 lake env lean -DwarningAsError=true ../../lib/Audit/Furedi.lean
 lake env "${LEANCHECKER:-leanchecker}" -v TopComb.Combinatorics.Furedi
+echo "Library modules for Füredi's theorem with projective planes: build, axioms and kernel replay"
+lake --wfail build TopComb.Combinatorics.FurediProjectivePlanes
+lake env lean -DwarningAsError=true ../../lib/Audit/FurediProjectivePlanes.lean
+for m in TopComb.Combinatorics.IndependentSetBrooks TopComb.Combinatorics.FurediProjectivePlanes; do
+  lake env "${LEANCHECKER:-leanchecker}" -v "$m"
+done
 echo "Paper verification passed."

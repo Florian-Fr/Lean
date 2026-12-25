@@ -16,9 +16,6 @@ the mass that its columns can carry.
 -/
 
 -- This package follows the paper's set-valued standard simplex convention.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 noncomputable section
 
 open Set
@@ -104,11 +101,11 @@ after every possible secret choice. Admissibility permits a fixed relabeling
 of the simplex coordinates, which is needed for rental and dual KKM covers. -/
 theorem weighted_matching (m : ℕ) (π : Equiv.Perm (Fin (m + 1)))
     (w : Fin m → Fin (m + 1) → (Fin (m + 1) → ℝ) → ℝ)
-    (hcont : ∀ i j, ContinuousOn (w i j) (stdSimplex ℝ (Fin (m + 1))))
-    (hnonneg : ∀ i j x, x ∈ stdSimplex ℝ (Fin (m + 1)) → 0 ≤ w i j x)
-    (hadm : ∀ i x, x ∈ stdSimplex ℝ (Fin (m + 1)) →
+    (hcont : ∀ i j, ContinuousOn (w i j) (simplex (Fin (m + 1))))
+    (hnonneg : ∀ i j x, x ∈ simplex (Fin (m + 1)) → 0 ≤ w i j x)
+    (hadm : ∀ i x, x ∈ simplex (Fin (m + 1)) →
       ∃ j, 0 < w i j x ∧ 0 < x (π.symm j)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
+    ∃ x ∈ simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
       ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, 0 < w i (σ i) x := by
   classical
   by_cases hm : m = 0
@@ -122,30 +119,30 @@ theorem weighted_matching (m : ℕ) (π : Equiv.Perm (Fin (m + 1)))
     w i j x * x (π.symm j)
   let d (i : Fin m) (x : Fin (m + 1) → ℝ) := ∑ j, a i j x
   let q (i : Fin m) (j : Fin (m + 1)) (x : Fin (m + 1) → ℝ) := a i j x / d i x
-  have ha0 (i j) (x) (hx : x ∈ stdSimplex ℝ (Fin (m + 1))) : 0 ≤ a i j x :=
+  have ha0 (i j) (x) (hx : x ∈ simplex (Fin (m + 1))) : 0 ≤ a i j x :=
     mul_nonneg (hnonneg i j x hx) (hx.1 _)
-  have hdpos (i) (x) (hx : x ∈ stdSimplex ℝ (Fin (m + 1))) : 0 < d i x := by
+  have hdpos (i) (x) (hx : x ∈ simplex (Fin (m + 1))) : 0 < d i x := by
     obtain ⟨j, hwj, hxj⟩ := hadm i x hx
     exact Finset.sum_pos' (fun k _ => ha0 i k x hx)
       ⟨j, Finset.mem_univ _, mul_pos hwj hxj⟩
-  have hq0 (i j) (x) (hx : x ∈ stdSimplex ℝ (Fin (m + 1))) : 0 ≤ q i j x :=
+  have hq0 (i j) (x) (hx : x ∈ simplex (Fin (m + 1))) : 0 ≤ q i j x :=
     div_nonneg (ha0 i j x hx) (hdpos i x hx).le
-  have hqsum (i) (x) (hx : x ∈ stdSimplex ℝ (Fin (m + 1))) : ∑ j, q i j x = 1 := by
+  have hqsum (i) (x) (hx : x ∈ simplex (Fin (m + 1))) : ∑ j, q i j x = 1 := by
     change (∑ j, a i j x / d i x) = 1
     rw [← Finset.sum_div]
     exact div_self (hdpos i x hx).ne'
-  have hacont (i j) : ContinuousOn (a i j) (stdSimplex ℝ (Fin (m + 1))) :=
+  have hacont (i j) : ContinuousOn (a i j) (simplex (Fin (m + 1))) :=
     (hcont i j).mul (continuous_apply (π.symm j)).continuousOn
-  have hdcont (i) : ContinuousOn (d i) (stdSimplex ℝ (Fin (m + 1))) :=
+  have hdcont (i) : ContinuousOn (d i) (simplex (Fin (m + 1))) :=
     continuousOn_finsetSum _ (fun j _ => hacont i j)
-  have hqcont (i j) : ContinuousOn (q i j) (stdSimplex ℝ (Fin (m + 1))) :=
+  have hqcont (i j) : ContinuousOn (q i j) (simplex (Fin (m + 1))) :=
     (hacont i j).div (hdcont i) (fun x hx => (hdpos i x hx).ne')
   let g (x : Fin (m + 1) → ℝ) (k : Fin (m + 1)) := (∑ i, q i (π k) x) / m
-  have hgcont : ContinuousOn g (stdSimplex ℝ (Fin (m + 1))) := by
+  have hgcont : ContinuousOn g (simplex (Fin (m + 1))) := by
     apply continuousOn_pi.mpr
     intro k
     exact (continuousOn_finsetSum _ (fun i _ => hqcont i (π k))).div_const _
-  have hgmap : MapsTo g (stdSimplex ℝ (Fin (m + 1))) (stdSimplex ℝ (Fin (m + 1))) := by
+  have hgmap : MapsTo g (simplex (Fin (m + 1))) (simplex (Fin (m + 1))) := by
     intro x hx
     constructor
     · intro k
@@ -156,7 +153,7 @@ theorem weighted_matching (m : ℕ) (π : Equiv.Perm (Fin (m + 1)))
         exact (Equiv.sum_comp π (fun j => q i j x)).trans (hqsum i x hx)
       simp only [hperm, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, mul_one]
       exact div_self hmpos.ne'
-  have hgface : ∀ x ∈ stdSimplex ℝ (Fin (m + 1)), ∀ k, x k = 0 → g x k = 0 := by
+  have hgface : ∀ x ∈ simplex (Fin (m + 1)), ∀ k, x k = 0 → g x k = 0 := by
     intro x _ k hk
     simp [g, q, a, hk]
   obtain ⟨x, hx, hgb⟩ := simplex_surjective hgcont hgmap hgface (barycenter_mem (ι := Fin (m + 1)))

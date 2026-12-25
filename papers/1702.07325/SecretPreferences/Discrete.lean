@@ -21,9 +21,6 @@ one-cent error margins (`theorem_1_one_cent`).
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set
 open scoped BigOperators
 
@@ -35,7 +32,7 @@ which every nonempty set of `k` labelings shows at least `k + 1` labels. Consequ
 label `j₀` is removed, the labelings can be matched bijectively to the remaining labels, each to a
 label it shows on `σ`. -/
 theorem theorem_1_discrete {m : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (m + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (m + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = TopComb.simplex (Fin (m + 1)))
     (ℓ : Fin m → (Fin (m + 1) → ℝ) → Fin (m + 1)) (hℓ : ∀ j, IsSpernerLabeling T (ℓ j)) :
     ∃ σ ∈ T.faces, σ.card = m + 1 ∧
       (∀ S : Finset (Fin m), S.Nonempty →
@@ -45,7 +42,7 @@ theorem theorem_1_discrete {m : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (m
   by_cases hm : m = 0
   · subst m
     obtain ⟨σ, hσ, hcard, -⟩ := sperner hfin hspace (fun _ => 0) (fun v hv => by
-      have hvΔ : v ∈ stdSimplex ℝ (Fin 1) := hspace ▸ T.vertices_subset_space hv
+      have hvΔ : v ∈ TopComb.simplex (Fin 1) := hspace ▸ T.vertices_subset_space hv
       have h1 := hvΔ.2
       simp only [Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton] at h1
       rw [h1]
@@ -103,30 +100,30 @@ labels `ℓ i` are Sperner labelings, and on the boundary the chosen room is fre
 `e_k` the chosen room is `k + 1`, the paper's `π(k) = k + 1`. -/
 theorem corner_relabeling {m : ℕ} (hm : 0 < m)
     (D : Fin m → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D i p).Nonempty)
-    (hfree : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → ∀ j, p j = 0 → j ∈ D i p) :
-    ∃ ℓ : Fin m → (Fin (m + 1) → ℝ) → Fin (m + 1), ∀ i, ∀ v ∈ stdSimplex ℝ (Fin (m + 1)),
+    (hne : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D i p).Nonempty)
+    (hfree : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → ∀ j, p j = 0 → j ∈ D i p) :
+    ∃ ℓ : Fin m → (Fin (m + 1) → ℝ) → Fin (m + 1), ∀ i, ∀ v ∈ TopComb.simplex (Fin (m + 1)),
       0 < v (ℓ i v) ∧ finRotate (m + 1) (ℓ i v) ∈ D i v ∧
         ((∃ j, v j = 0) → v (finRotate (m + 1) (ℓ i v)) = 0) := by
   classical
   let π := finRotate (m + 1)
   let ℓ : Fin m → (Fin (m + 1) → ℝ) → Fin (m + 1) := fun i v =>
-    if h : v ∈ stdSimplex ℝ (Fin (m + 1)) ∧ ∃ j, v j = 0 then
+    if h : v ∈ TopComb.simplex (Fin (m + 1)) ∧ ∃ j, v j = 0 then
       Classical.choose (exists_pos_rotate_zero hm h.1 h.2)
-    else if h' : v ∈ stdSimplex ℝ (Fin (m + 1)) then π.symm (Classical.choose (hne i v h'))
+    else if h' : v ∈ TopComb.simplex (Fin (m + 1)) then π.symm (Classical.choose (hne i v h'))
     else 0
   refine ⟨ℓ, fun i v hv => ?_⟩
   by_cases hb : ∃ j, v j = 0
-  · have h : v ∈ stdSimplex ℝ (Fin (m + 1)) ∧ ∃ j, v j = 0 := ⟨hv, hb⟩
+  · have h : v ∈ TopComb.simplex (Fin (m + 1)) ∧ ∃ j, v j = 0 := ⟨hv, hb⟩
     have hspec := Classical.choose_spec (exists_pos_rotate_zero hm h.1 h.2)
     have hℓ : ℓ i v = Classical.choose (exists_pos_rotate_zero hm h.1 h.2) := by
-      simp only [ℓ, dif_pos h]
+      simp only [ℓ, dite_eq_left h]
     rw [hℓ]
     exact ⟨hspec.1, hfree i v hv _ hspec.2, fun _ => hspec.2⟩
-  · have h : ¬ (v ∈ stdSimplex ℝ (Fin (m + 1)) ∧ ∃ j, v j = 0) := fun h => hb h.2
+  · have h : ¬ (v ∈ TopComb.simplex (Fin (m + 1)) ∧ ∃ j, v j = 0) := fun h => hb h.2
     have hspec := Classical.choose_spec (hne i v hv)
     have hℓ : ℓ i v = π.symm (Classical.choose (hne i v hv)) := by
-      simp only [ℓ, dif_neg h, dif_pos hv]
+      simp only [ℓ, dite_eq_right h, dite_eq_left hv]
     rw [hℓ]
     push Not at hb
     refine ⟨lt_of_le_of_ne (hv.1 _) (Ne.symm (hb _)), ?_, fun ⟨j, hj⟩ => absurd hj (hb j)⟩
@@ -139,11 +136,11 @@ roommate takes, the known roommates can be assigned bijectively to the other roo
 to a room that they accept at a division of the rent within `ε` of `p`. No closedness of the
 preferences is assumed. -/
 theorem theorem_1_one_cent {m : ℕ} (D : Fin m → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D i p).Nonempty)
-    (hfree : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → ∀ j, p j = 0 → j ∈ D i p)
+    (hne : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D i p).Nonempty)
+    (hfree : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → ∀ j, p j = 0 → j ∈ D i p)
     {ε : ℝ} (hε : 0 < ε) :
-    ∃ p ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1), ∃ e : Fin m ≃ {j // j ≠ j₀},
-      ∀ i, ∃ q ∈ stdSimplex ℝ (Fin (m + 1)), dist q p ≤ ε ∧ (e i : Fin (m + 1)) ∈ D i q := by
+    ∃ p ∈ TopComb.simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1), ∃ e : Fin m ≃ {j // j ≠ j₀},
+      ∀ i, ∃ q ∈ TopComb.simplex (Fin (m + 1)), dist q p ≤ ε ∧ (e i : Fin (m + 1)) ∈ D i q := by
   classical
   by_cases hm : m = 0
   · subst m
@@ -153,12 +150,12 @@ theorem theorem_1_one_cent {m : ℕ} (D : Fin m → (Fin (m + 1) → ℝ) → Se
     exact ⟨e, fun i => i.elim0⟩
   obtain ⟨ℓ, hℓ⟩ := corner_relabeling (Nat.pos_of_ne_zero hm) D hne hfree
   obtain ⟨T, hfin, hspace, hmesh⟩ := TopComb.FairDivision.exists_fine_triangulation m hε
-  have hvΔ : ∀ v ∈ T.vertices, v ∈ stdSimplex ℝ (Fin (m + 1)) :=
+  have hvΔ : ∀ v ∈ T.vertices, v ∈ TopComb.simplex (Fin (m + 1)) :=
     fun v hv => hspace ▸ T.vertices_subset_space hv
   obtain ⟨σ, hσ, -, -, hmatch⟩ := theorem_1_discrete hfin hspace ℓ
     (fun i v hv => (hℓ i v (hvΔ v hv)).1)
   obtain ⟨p, hp⟩ := T.nonempty_of_mem_faces hσ
-  have hσΔ : ∀ v ∈ σ, v ∈ stdSimplex ℝ (Fin (m + 1)) :=
+  have hσΔ : ∀ v ∈ σ, v ∈ TopComb.simplex (Fin (m + 1)) :=
     fun v hv => hspace ▸ T.subset_space hσ hv
   refine ⟨p, hσΔ p hp, fun j₀ => ?_⟩
   let π := finRotate (m + 1)

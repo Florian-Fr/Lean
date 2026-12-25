@@ -314,6 +314,8 @@ lemma exists_dir {i : ℕ} {d : Fin i → Fin n} {hd : Injective d} {σ : Fin n 
     linarith
   obtain ⟨t₀⟩ : Nonempty (Δ i) := ⟨barycenter i⟩
   refine ⟨f t₀, fun t => ?_⟩
+  have : PreconnectedSpace (Δ i) :=
+    Subtype.preconnectedSpace (TopComb.convex_simplex _).isPreconnected
   have := hf t
   rwa [hloc.apply_eq_of_isPreconnected isPreconnected_univ (mem_univ t) (mem_univ t₀)] at this
 

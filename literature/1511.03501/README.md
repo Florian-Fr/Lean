@@ -13,7 +13,7 @@ dimension 2r+1 for non-prime-power multiplicity. Theorems 1.1 (with its conseque
 topological Tverberg conjecture), 1.3(a), and 1.5 (the zero algebraic intersection criterion),
 within the compared encoding.
 
-Formalization: TverbergCounterexamples (papers/1502.00947); TopComb and AdmissiblePrescribable..
+Formalization: TverbergCounterexamples (papers/1502.00947); TopComb and AdmissiblePrescribable.
 
 **Review status:** Statement-level comparison; the differences listed here are the formalizers'
 reading and have not yet been confirmed by the maintainer.

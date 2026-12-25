@@ -8,9 +8,7 @@ points to a noncollinear trapezoid or sends three points to a line. The formaliz
 version 2 of the paper ([arXiv:2109.05985v2](https://arxiv.org/abs/2109.05985v2)) and covers
 Theorems 1 and 3, Corollaries 2, 4, 7 and 11, Lemmas 5, 6 and 10, Definition 8, equations (1)
 and (2), the elementary examples of Section 3 and the observation of Cohen and Handel quoted
-there, the numerical comparison with Theorem 9, and the cases of Theorem 9 that follow from these
-results. Theorem 9 in general, which the paper cites from another work, is listed under "Not
-formalized".
+there, Theorem 9, which the paper cites from another work, and the numerical comparison with it.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -36,19 +34,21 @@ machine-readable form.
 | Section 3 (Cohen–Handel, cited), configurations to frames | `cohen_handel` | [`CohenHandel.lean`](Trapezoid/CohenHandel.lean) |
 | Equation (2), weighted evaluation map | `weightedEvaluation_injOn`, `boltyansky_ryzhkov_shashkin` | [`WeightedEvaluation.lean`](Trapezoid/WeightedEvaluation.lean) |
 | Comparison with Theorem 9 | `theorem9Bound_four`, `comparison_two_pow_sub_two`, `unbounded_comparison_equal`, `comparison_large_two_pow` | [`Comparison.lean`](Trapezoid/Comparison.lean) |
-| Theorem 9 (BCCLZ, cited), the cases `k ≤ 3`, `d = 1`, and `k = 4` with `2^t − e ≤ ρ̄(d)` | `theorem_9_le_three`, `theorem_9_line`, `theorem_9_four` | [`TheoremNine.lean`](Trapezoid/TheoremNine.lean) |
+| Theorem 9 (Blagojević, Cohen, Crabb, Lück and Ziegler, cited) | `theorem_9` | [`TheoremNine.lean`](Trapezoid/TheoremNine.lean) |
+| Theorem 9 for `k ≤ 3`, `d = 1`, and `k = 4` with `2^t − e ≤ ρ̄(d)`, from the results above | `theorem_9_le_three`, `theorem_9_line`, `theorem_9_four` | [`TheoremNine.lean`](Trapezoid/TheoremNine.lean) |
 
-**Not formalized:** Theorem 9 in general, the bound of Blagojević, Cohen, Crabb, Lück and Ziegler
-(BCCLZ), which the paper cites from another work. The comparisons of §3 are arithmetic about its
-formula: `theorem9Bound` is the right-hand side `(d−e−1)(k−α(k)) + e(α(k)−ε(k)) + k`, and
-`theorem9Bound_four`, `comparison_two_pow_sub_two`, `unbounded_comparison_equal` and
-`comparison_large_two_pow` compare it, for `k = 4`, with the bound of Corollary 11: the two bounds
-agree at every `d = 2^ℓ − 2` for `ℓ ≥ 2`; on powers of two from 32 onward, the quoted bound equals
-`3*d+1` and is stronger. No lower bound on `n(d,k)` is derived from Theorem 9. Conversely, the cases
-of Theorem 9 that follow from the results above are proved: `theorem_9_le_three` (`k ≤ 3`, where the
-bound is `1`, `d + 1`, `d + 2`, the values of `n(d,k)`), `theorem_9_line` (`d = 1`, the bound
-`k = n(1,k)`) and `theorem_9_four` (`k = 4` when `2^t − e ≤ ρ̄(d)`, from Corollary 11). The author
-has confirmed that leaving Theorem 9 in general unformalized is fine.
+**Theorem 9.** The bound of Blagojević, Cohen, Crabb, Lück and Ziegler, which the paper cites, is
+Theorem 6.16 (1) of [arXiv:2004.12350](https://arxiv.org/abs/2004.12350). It is proved in the
+library with Stiefel–Whitney classes (`TopComb.RegularMaps.le_finrank_of_isRegular`), and
+`theorem_9` is its form for `n(d,k)`, for all `d ≥ 1` and all `k`. `theorem9Bound` is the
+right-hand side `(d−e−1)(k−α(k)) + e(α(k)−ε(k)) + k`, and `theorem9Bound_four`,
+`comparison_two_pow_sub_two`, `unbounded_comparison_equal` and `comparison_large_two_pow` compare
+it, for `k = 4`, with the bound of Corollary 11: the two bounds agree at every `d = 2^ℓ − 2` for
+`ℓ ≥ 2`; on powers of two from 32 onward, the bound of Theorem 9 equals `3*d+1` and is stronger.
+Three cases of Theorem 9 also follow from the results above without characteristic classes:
+`theorem_9_le_three` (`k ≤ 3`, where the bound is `1`, `d + 1`, `d + 2`, the values of `n(d,k)`),
+`theorem_9_line` (`d = 1`, the bound `k = n(1,k)`) and `theorem_9_four` (`k = 4` when
+`2^t − e ≤ ρ̄(d)`, from Corollary 11).
 
 ## Definitions
 
@@ -106,6 +106,8 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/Index/Products/Hopf.lean`: Hopf's theorem for two and three spheres and its
   configuration-space form (`TopComb.hopf`, `TopComb.hopf3`, `TopComb.hopf_conf₂`), corollaries
   of the library's Borsuk–Ulam theorem for products of spheres;
+* `TopComb/RegularMaps/LowerBounds.lean`: the lower bound for the dimension of the target of
+  `k`-regular maps (`TopComb.RegularMaps.le_finrank_of_isRegular`), for Theorem 9;
 * `TopComb/Combinatorics/Binary.lean`: binary digits and Lucas's criterion for odd binomial
   coefficients (`TopComb.DisjointBits`, `TopComb.odd_choose_iff_disjointBits`);
 * `TopComb/BorsukUlam.lean`: spheres and the antipodal action;
@@ -148,7 +150,7 @@ Trapezoid/RegularExamples.lean       the small examples of Section 3
 Trapezoid/CohenHandel.lean           the equivariant configuration-to-frame map of Section 3
 Trapezoid/WeightedEvaluation.lean    equation (2) and the Boltyansky–Ryzhkov–Shashkin bound
 Trapezoid/Comparison.lean            the comparison with Theorem 9
-Trapezoid/TheoremNine.lean           the cases of Theorem 9 that follow from the package
+Trapezoid/TheoremNine.lean           Theorem 9
 Audit.lean                           statements and axiom checks
 scripts/verify.sh                    verification of this package
 ```

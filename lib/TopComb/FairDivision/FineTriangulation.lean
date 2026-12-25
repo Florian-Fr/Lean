@@ -24,9 +24,6 @@ distance by the factor `n / (n + 1)` (`exists_subdivision_mesh_le`).
 noncomputable section
 
 -- The fair-division library uses Mathlib's set-valued standard simplex.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Finset Geometry.SimplicialComplex
 open scoped BigOperators
 
@@ -57,7 +54,7 @@ theorem finite_simplexComplex (n : ℕ) : (simplexComplex n).faces.Finite :=
     fun _ hs => Finset.mem_powerset.mpr hs.2
 
 theorem space_simplexComplex (n : ℕ) :
-    (simplexComplex n).space = stdSimplex ℝ (Fin (n + 1)) := by
+    (simplexComplex n).space = simplex (Fin (n + 1)) := by
   classical
   rw [← geometry_stdSimplex_eq, ← Geometry.SimplexTriangulation.convexHull_finset_simplexVertex]
   ext x
@@ -69,7 +66,7 @@ theorem space_simplexComplex (n : ℕ) :
     exact ⟨_, ⟨⟨_, Finset.mem_image_of_mem _ (Finset.mem_univ 0)⟩, subset_rfl⟩, hx⟩
 
 theorem dist_le_one_of_mem_stdSimplex {p q : Fin (n + 1) → ℝ}
-    (hp : p ∈ stdSimplex ℝ (Fin (n + 1))) (hq : q ∈ stdSimplex ℝ (Fin (n + 1))) :
+    (hp : p ∈ simplex (Fin (n + 1))) (hq : q ∈ simplex (Fin (n + 1))) :
     dist p q ≤ 1 := by
   rw [dist_eq_norm]
   refine (pi_norm_le_iff_of_nonneg zero_le_one).mpr (fun j => ?_)
@@ -126,10 +123,10 @@ theorem dist_centroid_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] 
 distances at most `δ` has a finite subdivision, by coning from the centroids, whose faces have
 vertex distances at most `n / (n + 1) * δ`. -/
 theorem exists_subdivision_mesh_le {K : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : K.faces.Finite) (hspace : K.space = stdSimplex ℝ (Fin (n + 1))) {δ : ℝ}
+    (hfin : K.faces.Finite) (hspace : K.space = simplex (Fin (n + 1))) {δ : ℝ}
     (hδ : ∀ s ∈ K.faces, ∀ u ∈ s, ∀ v ∈ s, dist u v ≤ δ) :
     ∃ L : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ), L.faces.Finite ∧
-      L.space = stdSimplex ℝ (Fin (n + 1)) ∧
+      L.space = simplex (Fin (n + 1)) ∧
       ∀ t ∈ L.faces, ∀ u ∈ t, ∀ v ∈ t, dist u v ≤ n / (n + 1) * δ := by
   classical
   have : Finite K.faces := hfin.to_subtype
@@ -203,12 +200,12 @@ theorem exists_subdivision_mesh_le {K : Geometry.SimplicialComplex ℝ (Fin (n +
 triangulation all of whose faces have vertex distances (equivalently, diameters) at most `ε`. -/
 theorem exists_fine_triangulation (n : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ), T.faces.Finite ∧
-      T.space = stdSimplex ℝ (Fin (n + 1)) ∧ ∀ s ∈ T.faces, ∀ u ∈ s, ∀ v ∈ s, dist u v ≤ ε := by
+      T.space = simplex (Fin (n + 1)) ∧ ∀ s ∈ T.faces, ∀ u ∈ s, ∀ v ∈ s, dist u v ≤ ε := by
   set q : ℝ := n / (n + 1) with hqdef
   have hq0 : 0 ≤ q := by positivity
   have hq1 : q < 1 := by rw [hqdef, div_lt_one (by positivity)]; linarith
   have step : ∀ N : ℕ, ∃ T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ), T.faces.Finite ∧
-      T.space = stdSimplex ℝ (Fin (n + 1)) ∧ ∀ s ∈ T.faces, ∀ u ∈ s, ∀ v ∈ s, dist u v ≤ q ^ N := by
+      T.space = simplex (Fin (n + 1)) ∧ ∀ s ∈ T.faces, ∀ u ∈ s, ∀ v ∈ s, dist u v ≤ q ^ N := by
     intro N
     induction N with
     | zero =>

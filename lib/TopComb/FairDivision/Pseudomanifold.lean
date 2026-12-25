@@ -31,9 +31,6 @@ The geometric arguments are elementary.
 noncomputable section
 
 -- The fair-division library uses Mathlib's set-valued standard simplex.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Filter Topology
 open scoped BigOperators
 
@@ -84,7 +81,7 @@ theorem subset_of_pos_weights {K : Geometry.SimplicialComplex ℝ E} {s t : Fins
   intro v hv
   by_contra hvt
   have := heq v hv
-  simp only [u', hvt, if_false] at this
+  simp only [u', hvt, ite_false] at this
   exact (hw0 v hv).ne' this
 
 /-- Points of a finite complex close to `x` lie in faces whose hull contains `x`. -/
@@ -162,19 +159,19 @@ theorem sum_coord_of_supportedIn {I : Finset (Fin (n + 1))} {v : Fin (n + 1) →
     (hv : ∀ i ∉ I, v i = 0) : ∑ i ∈ I, v i = ∑ i, v i :=
   Finset.sum_subset (Finset.subset_univ I) (fun i _ hi => hv i hi)
 
-theorem coord_le_one {p : Fin (n + 1) → ℝ} (hp : p ∈ stdSimplex ℝ (Fin (n + 1))) (i : Fin (n + 1)) :
+theorem coord_le_one {p : Fin (n + 1) → ℝ} (hp : p ∈ simplex (Fin (n + 1))) (i : Fin (n + 1)) :
     p i ≤ 1 :=
   hp.2 ▸ Finset.single_le_sum (fun j _ => hp.1 j) (Finset.mem_univ i)
 
 variable {T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
 
-theorem mem_stdSimplex_of_mem_face (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem mem_stdSimplex_of_mem_face (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces) {v : Fin (n + 1) → ℝ} (hv : v ∈ s) :
-    v ∈ stdSimplex ℝ (Fin (n + 1)) :=
+    v ∈ simplex (Fin (n + 1)) :=
   hspace ▸ T.subset_space hs hv
 
 /-- A face supported in `I` has at most `#I` vertices. -/
-theorem card_le_of_supportedIn (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem card_le_of_supportedIn (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces) {I : Finset (Fin (n + 1))}
     (hsI : SupportedIn I s) : s.card ≤ I.card := by
   classical
@@ -195,7 +192,7 @@ theorem card_le_of_supportedIn (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
 lies in a face supported in `I` with `#I` vertices. For `I = univ` this is purity of dimension
 `n`. -/
 theorem exists_face_card_eq_of_supportedIn (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1))) (I : Finset (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1))) (I : Finset (Fin (n + 1)))
     {t : Finset (Fin (n + 1) → ℝ)} (ht : t ∈ T.faces) (htI : SupportedIn I t) :
     ∃ s ∈ T.faces, t ⊆ s ∧ SupportedIn I s ∧ s.card = I.card := by
   classical
@@ -216,7 +213,7 @@ theorem exists_face_card_eq_of_supportedIn (hfin : T.faces.Finite)
   have hxs : x ∈ convexHull ℝ (s : Set (Fin (n + 1) → ℝ)) :=
     (convex_convexHull ℝ _).sum_mem (fun v hv => (hw0 v hv).le) hw1
       (fun v hv => subset_convexHull ℝ _ hv)
-  have hxΔ : x ∈ stdSimplex ℝ (Fin (n + 1)) := hspace ▸ T.convexHull_subset_space hs hxs
+  have hxΔ : x ∈ simplex (Fin (n + 1)) := hspace ▸ T.convexHull_subset_space hs hxs
   have hxI : ∀ i ∉ I, x i = 0 := by
     intro i hi
     simp only [x, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
@@ -233,10 +230,10 @@ theorem exists_face_card_eq_of_supportedIn (hfin : T.faces.Finite)
     simp only [y, AffineMap.homothety_apply, vsub_eq_sub, vadd_eq_add, smul_sub, sub_smul,
       one_smul]
     abel
-  have hyΔ : ∀ i : I, y i ∈ stdSimplex ℝ (Fin (n + 1)) := by
+  have hyΔ : ∀ i : I, y i ∈ simplex (Fin (n + 1)) := by
     intro i
     rw [hy_eq]
-    exact convex_stdSimplex ℝ _ hxΔ (single_mem_stdSimplex ℝ _) (by linarith) hr0.le (by ring)
+    exact convex_simplex _ hxΔ (single_mem_simplex _) (by linarith) hr0.le (by ring)
   have hy_dist : ∀ i : I, dist (y i) x < ε := by
     intro i
     have hnorm : ‖(Pi.single (i : Fin (n + 1)) (1 : ℝ) : Fin (n + 1) → ℝ) - x‖ ≤ 1 := by
@@ -244,7 +241,7 @@ theorem exists_face_card_eq_of_supportedIn (hfin : T.faces.Finite)
       rw [Real.norm_eq_abs, Pi.sub_apply]
       have h1 := hxΔ.1 j
       have h2 := coord_le_one hxΔ j
-      have he := single_mem_stdSimplex ℝ (i : Fin (n + 1))
+      have he := single_mem_simplex (i : Fin (n + 1))
       have h3 := he.1 j
       have h4 := coord_le_one he j
       exact abs_sub_le_iff.mpr ⟨by linarith, by linarith⟩
@@ -302,7 +299,7 @@ theorem exists_face_card_eq_of_supportedIn (hfin : T.faces.Finite)
 
 /-- The vertices of a face of a triangulation of the simplex are linearly independent: they are
 affinely independent and lie in the hyperplane of coordinate sum one. -/
-theorem linearIndependent_face (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem linearIndependent_face (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces) :
     LinearIndependent ℝ ((↑) : s → (Fin (n + 1) → ℝ)) := by
   rw [linearIndependent_iff']
@@ -320,7 +317,7 @@ theorem linearIndependent_face (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
 
 /-- Every vector is a combination of the vertices of a facet, with coefficients summing to the
 coordinate sum of the vector. -/
-theorem exists_expansion (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem exists_expansion (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces) (hcard : s.card = n + 1)
     (u : Fin (n + 1) → ℝ) :
     ∃ C : (Fin (n + 1) → ℝ) → ℝ, ∑ v ∈ s, C v • v = u ∧ ∑ v ∈ s, C v = ∑ i, u i := by
@@ -344,7 +341,7 @@ theorem exists_expansion (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
   rw [← Finset.mul_sum, (mem_stdSimplex_of_mem_face hspace hs hv).2, mul_one]
 
 /-- A linear functional vanishing on a facet vanishes. -/
-theorem linearMap_eq_zero_of_facet (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem linearMap_eq_zero_of_facet (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces) (hcard : s.card = n + 1)
     (χ : (Fin (n + 1) → ℝ) →ₗ[ℝ] ℝ) (hχ : ∀ v ∈ s, χ v = 0) (u : Fin (n + 1) → ℝ) :
     χ u = 0 := by
@@ -356,7 +353,7 @@ theorem linearMap_eq_zero_of_facet (hspace : T.space = stdSimplex ℝ (Fin (n + 
 `σ' = insert a' ρ` be distinct facets through the ridge `ρ`. No linear functional vanishing on
 `ρ` is positive at both apexes `a` and `a'`: otherwise a point just off the centroid of `ρ`
 towards `a'` would lie in both facets. -/
-theorem not_same_side (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem not_same_side (hspace : T.space = simplex (Fin (n + 1)))
     {ρ σ σ' : Finset (Fin (n + 1) → ℝ)} {a a' : Fin (n + 1) → ℝ} (hρ : ρ ∈ T.faces)
     (hσ : σ ∈ T.faces) (hσ' : σ' ∈ T.faces) (hσeq : σ = insert a ρ) (hσ'eq : σ' = insert a' ρ)
     (ha : a ∉ ρ) (ha' : a' ∉ ρ) (hne : a ≠ a') (hcard : σ.card = n + 1)
@@ -364,7 +361,7 @@ theorem not_same_side (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
     (hχa' : 0 < χ a') : False := by
   classical
   obtain ⟨C, hC, hCsum⟩ := exists_expansion hspace hσ hcard a'
-  have ha'Δ : a' ∈ stdSimplex ℝ (Fin (n + 1)) :=
+  have ha'Δ : a' ∈ simplex (Fin (n + 1)) :=
     mem_stdSimplex_of_mem_face hspace hσ' (hσ'eq ▸ Finset.mem_insert_self a' ρ)
   rw [ha'Δ.2] at hCsum
   -- the coefficient of the apex `a` is positive
@@ -400,24 +397,24 @@ theorem not_same_side (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
     intro v _
     by_cases hv : v = a'
     · simp [W', hv, ht0]
-    · simp only [W', hv, if_false]
+    · simp only [W', hv, ite_false]
       exact mul_pos (by linarith) (inv_pos.mpr hkR)
   have hW'1 : ∑ v ∈ σ', W' v = 1 := by
     rw [hσ'eq, Finset.sum_insert ha']
     have hρsum : ∑ v ∈ ρ, W' v = ∑ v ∈ ρ, (1 - t) * k⁻¹ :=
       Finset.sum_congr rfl (fun v hv => by
-        simp only [W', show v ≠ a' from fun h => ha' (h ▸ hv), if_false])
+        simp only [W', show v ≠ a' from fun h => ha' (h ▸ hv), ite_false])
     rw [hρsum, Finset.sum_const, nsmul_eq_mul, ← hkdef]
-    simp only [W', if_true]
+    simp only [W', ite_true]
     field_simp
     ring
   let b₀ : Fin (n + 1) → ℝ := ∑ v ∈ ρ, k⁻¹ • v
   have hE1 : ∑ v ∈ σ', W' v • v = t • a' + (1 - t) • b₀ := by
     rw [hσ'eq, Finset.sum_insert ha']
-    simp only [W', if_true, b₀, Finset.smul_sum, smul_smul]
+    simp only [W', ite_true, b₀, Finset.smul_sum, smul_smul]
     congr 1
     exact Finset.sum_congr rfl (fun v hv => by
-      simp only [show v ≠ a' from fun h => ha' (h ▸ hv), if_false])
+      simp only [show v ≠ a' from fun h => ha' (h ▸ hv), ite_false])
   have hE2 : ∑ v ∈ σ, W v • v = (1 - t) • b₀ + t • a' := by
     simp only [W, add_smul, Finset.sum_add_distrib, mul_smul, ← Finset.smul_sum, hC]
     congr 2
@@ -427,9 +424,9 @@ theorem not_same_side (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
     refine Finset.mem_convexHull'.mpr ⟨W, fun v hv => ?_, ?_, rfl⟩
     · rw [hσeq, Finset.mem_insert] at hv
       rcases hv with rfl | hv
-      · simp only [W, ha, if_false, mul_zero, zero_add]
+      · simp only [W, ha, ite_false, mul_zero, zero_add]
         exact mul_nonneg ht0.le hCa.le
-      · simp only [W, hv, if_true]
+      · simp only [W, hv, ite_true]
         exact (ht v hv).le
     · simp only [W, Finset.sum_add_distrib, ← Finset.mul_sum, hCsum]
       rw [Finset.sum_ite_mem, Finset.inter_eq_right.mpr hρσ, Finset.sum_const, nsmul_eq_mul,
@@ -456,7 +453,7 @@ theorem exists_apex {E : Type*} [DecidableEq E] {ρ σ : Finset E} (h : ρ ⊆ �
 
 /-- The apex coordinate of a facet `insert a ρ`: a linear functional vanishing on `ρ` and equal to
 one at `a`. -/
-theorem exists_apex_functional (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem exists_apex_functional (hspace : T.space = simplex (Fin (n + 1)))
     {ρ : Finset (Fin (n + 1) → ℝ)} {a : Fin (n + 1) → ℝ} (hσ : insert a ρ ∈ T.faces)
     (ha : a ∉ ρ) (hcard : (insert a ρ).card = n + 1) :
     ∃ φ : (Fin (n + 1) → ℝ) →ₗ[ℝ] ℝ, (∀ v ∈ ρ, φ v = 0) ∧ φ a = 1 := by
@@ -469,7 +466,7 @@ theorem exists_apex_functional (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
   · have hv' : v ∈ insert a ρ := Finset.mem_insert_of_mem hv
     have hva : v ≠ a := fun h => ha (h ▸ hv)
     have e : b.coord ⟨a, Finset.mem_insert_self a ρ⟩ (b ⟨v, hv'⟩) = 0 := by
-      rw [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply, if_neg]
+      rw [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right]
       intro h
       exact hva (congrArg Subtype.val h)
     rwa [hb] at e
@@ -479,7 +476,7 @@ theorem exists_apex_functional (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
 
 /-- Two facets through a ridge whose apexes are on the positive side of one linear functional
 vanishing on the ridge coincide. -/
-theorem eq_of_same_side (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem eq_of_same_side (hspace : T.space = simplex (Fin (n + 1)))
     {ρ σ σ' : Finset (Fin (n + 1) → ℝ)} (hρ : ρ ∈ T.faces) (hρcard : ρ.card = n)
     (hσ : σ ∈ T.faces ∧ ρ ⊆ σ ∧ σ.card = n + 1) (hσ' : σ' ∈ T.faces ∧ ρ ⊆ σ' ∧ σ'.card = n + 1)
     (χ : (Fin (n + 1) → ℝ) →ₗ[ℝ] ℝ) (hχρ : ∀ v ∈ ρ, χ v = 0)
@@ -503,7 +500,7 @@ theorem eq_of_same_side (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
   · exact (not_same_side hspace hρ hσ.1 hσ'.1 rfl rfl hb hb' hne hσ.2.2 χ hχρ hχa hχa').elim
 
 /-- **At most two facets on a ridge.** -/
-theorem encard_incidentFacets_le_two (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem encard_incidentFacets_le_two (hspace : T.space = simplex (Fin (n + 1)))
     {ρ : Finset (Fin (n + 1) → ℝ)} (hρ : T.toPreAbstractSimplicialComplex.IsRidge n ρ) :
     (T.toPreAbstractSimplicialComplex.incidentFacets n ρ).encard ≤ 2 := by
   classical
@@ -549,7 +546,7 @@ theorem encard_incidentFacets_le_two (hspace : T.space = stdSimplex ℝ (Fin (n 
 
 /-- **A ridge in a coordinate hyperplane lies in at most one facet**: all facets lie on the
 nonnegative side of the hyperplane. -/
-theorem encard_incidentFacets_le_one_of_coord (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+theorem encard_incidentFacets_le_one_of_coord (hspace : T.space = simplex (Fin (n + 1)))
     {ρ : Finset (Fin (n + 1) → ℝ)} (hρ : ρ ∈ T.faces) (hρcard : ρ.card = n) {c : Fin (n + 1)}
     (hc : ∀ v ∈ ρ, v c = 0) :
     (T.toPreAbstractSimplicialComplex.incidentFacets n ρ).encard ≤ 1 := by
@@ -578,7 +575,7 @@ coordinate hyperplane has its centroid in the relative interior of the simplex; 
 simplex just beyond the centroid, away from the apex of one facet on `ρ`, lie in a second facet
 on `ρ`. -/
 theorem exists_coord_eq_zero_of_isBoundaryRidge (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1))) {ρ : Finset (Fin (n + 1) → ℝ)}
+    (hspace : T.space = simplex (Fin (n + 1))) {ρ : Finset (Fin (n + 1) → ℝ)}
     (h : T.toPreAbstractSimplicialComplex.IsBoundaryRidge n ρ) :
     ∃ c, ∀ v ∈ ρ, v c = 0 := by
   classical
@@ -603,7 +600,7 @@ theorem exists_coord_eq_zero_of_isBoundaryRidge (hfin : T.faces.Finite)
   have hb₀ρ : b₀ ∈ convexHull ℝ (ρ : Set (Fin (n + 1) → ℝ)) :=
     (convex_convexHull ℝ _).sum_mem (fun v hv => (hw0 v hv).le) hw1
       (fun v hv => subset_convexHull ℝ _ hv)
-  have hb₀Δ : b₀ ∈ stdSimplex ℝ (Fin (n + 1)) := hspace ▸ T.convexHull_subset_space hρT hb₀ρ
+  have hb₀Δ : b₀ ∈ simplex (Fin (n + 1)) := hspace ▸ T.convexHull_subset_space hρT hb₀ρ
   have hb₀pos : ∀ c, 0 < b₀ c := by
     intro c
     obtain ⟨v, hv, hvc⟩ := hall c
@@ -612,7 +609,7 @@ theorem exists_coord_eq_zero_of_isBoundaryRidge (hfin : T.faces.Finite)
     exact Finset.sum_pos' (fun u hu => mul_nonneg (hw0 u hu).le
       ((mem_stdSimplex_of_mem_face hspace hρT hu).1 c))
       ⟨v, hv, mul_pos (hw0 v hv) (lt_of_le_of_ne (hvnn c) (Ne.symm hvc))⟩
-  have ha₁Δ : a₁ ∈ stdSimplex ℝ (Fin (n + 1)) :=
+  have ha₁Δ : a₁ ∈ simplex (Fin (n + 1)) :=
     mem_stdSimplex_of_mem_face hspace hτT (Finset.mem_insert_self a₁ ρ)
   obtain ⟨ε, hε, hball⟩ := exists_ball_faces hfin b₀
   let q : ℝ → Fin (n + 1) → ℝ := fun t => b₀ - t • (a₁ - b₀)
@@ -631,7 +628,7 @@ theorem exists_coord_eq_zero_of_isBoundaryRidge (hfin : T.faces.Finite)
     nhdsWithin_le_nhds ((Filter.eventually_all.2 hev1).and hev2)
   obtain ⟨t, ⟨hqpos, hqdist⟩, ht0⟩ := (hev.and self_mem_nhdsWithin).exists
   have ht0 : 0 < t := ht0
-  have hqΔ : q t ∈ stdSimplex ℝ (Fin (n + 1)) := by
+  have hqΔ : q t ∈ simplex (Fin (n + 1)) := by
     refine ⟨fun c => (hqpos c).le, ?_⟩
     simp only [q, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Finset.sum_sub_distrib,
       ← Finset.mul_sum, hb₀Δ.2, ha₁Δ.2]
@@ -672,7 +669,7 @@ section Boundary
 
 /-- PaperLib's standard simplex is Mathlib's. -/
 theorem geometry_stdSimplex_eq (n : ℕ) :
-    Geometry.stdSimplex n = stdSimplex ℝ (Fin (n + 1)) := by
+    Geometry.stdSimplex n = simplex (Fin (n + 1)) := by
   ext x
   rw [Geometry.mem_stdSimplex_iff]
   rfl
@@ -682,7 +679,7 @@ variable {n : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (n + 2) → ℝ)}
 /-- The boundary ridges in a coordinate hyperplane triangulate the corresponding facet of the
 simplex. -/
 theorem space_facetBoundaryComplex (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 2))) (c : Fin (n + 2)) :
+    (hspace : T.space = simplex (Fin (n + 2))) (c : Fin (n + 2)) :
     (Geometry.facetBoundaryComplex T c).space = Geometry.stdSimplex n := by
   classical
   let f := Geometry.coordDropLinearMap n c
@@ -698,7 +695,7 @@ theorem space_facetBoundaryComplex (hfin : T.faces.Finite)
     obtain ⟨τ, hτ, -, ⟨ρ, -, hρc, hτρ⟩, rfl⟩ := Geometry.mem_facetBoundaryComplex_iff.mp hω
     rw [himage] at hyω
     obtain ⟨z, hz, rfl⟩ := hyω
-    have hzΔ : z ∈ stdSimplex ℝ (Fin (n + 2)) := hspace ▸ T.convexHull_subset_space hτ hz
+    have hzΔ : z ∈ simplex (Fin (n + 2)) := hspace ▸ T.convexHull_subset_space hτ hz
     have hzc : z c = 0 := by
       obtain ⟨w, -, -, hwz⟩ := Finset.mem_convexHull'.mp hz
       rw [← hwz]
@@ -708,7 +705,7 @@ theorem space_facetBoundaryComplex (hfin : T.faces.Finite)
     exact Geometry.coordDrop_mem_stdSimplex (by rw [geometry_stdSimplex_eq]; exact hzΔ) hzc
   · intro hy
     let x := Geometry.coordLift n c y
-    have hxΔ : x ∈ stdSimplex ℝ (Fin (n + 2)) := by
+    have hxΔ : x ∈ simplex (Fin (n + 2)) := by
       rw [← geometry_stdSimplex_eq]
       exact Geometry.coordLift_mem_stdSimplex_iff.mpr hy
     have hxc : x c = 0 := Geometry.coordLift_self n c y
@@ -783,7 +780,7 @@ theorem isWeakPseudomanifold_and_isBoundaryTriangulated : ∀ (n : ℕ)
 /-- A finite geometric triangulation of the standard simplex, as a PaperLib
 `Geometry.SimplexTriangulation`. -/
 def toSimplexTriangulation {n : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1))) :
+    (hfin : T.faces.Finite) (hspace : T.space = simplex (Fin (n + 1))) :
     Geometry.SimplexTriangulation n where
   toSimplicialComplex := T
   finite_faces := hfin
@@ -798,7 +795,7 @@ simplex: a Sperner labeling has an odd number of fully labeled facets. This is t
 statement of §2 of arXiv:1702.07325 and Lemma 3.1 of arXiv:1701.04955; the proof is PaperLib's
 door-counting argument, applied through `toSimplexTriangulation`. -/
 theorem odd_ncard_fullyLabeled {n : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = simplex (Fin (n + 1)))
     (ℓ : (Fin (n + 1) → ℝ) → Fin (n + 1)) (hℓ : IsSpernerLabeling T ℓ) :
     Odd {σ ∈ T.faces | σ.card = n + 1 ∧ σ.image ℓ = Finset.univ}.ncard := by
   classical

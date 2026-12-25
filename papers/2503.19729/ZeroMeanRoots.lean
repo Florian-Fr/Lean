@@ -23,6 +23,7 @@ public import ZeroMeanRoots.FiniteSubsampling
 public import ZeroMeanRoots.IntegrableCubature
 public import ZeroMeanRoots.SpectralBall
 public import ZeroMeanRoots.SupportCubature
+public import ZeroMeanRoots.PositiveHarmonic
 
 /-!
 # Roots of real-valued zero mean maps

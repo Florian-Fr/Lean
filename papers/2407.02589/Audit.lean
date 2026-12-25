@@ -161,3 +161,31 @@ import Youden
 /-- info: 'Youden.IsGaleDual.generalPosition' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms Youden.IsGaleDual.generalPosition
+
+/-! ### Ambiguous and extreme vectors of separable dichotomies -/
+
+#check Youden.Cover.card_linearSeparations
+#check Youden.Cover.card_surfaceSeparations
+#check Youden.Cover.card_ambiguous
+#check Youden.Cover.card_extreme
+#check Youden.Cover.sum_card_extreme
+
+/-- info: 'Youden.Cover.card_linearSeparations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Youden.Cover.card_linearSeparations
+
+/-- info: 'Youden.Cover.card_surfaceSeparations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Youden.Cover.card_surfaceSeparations
+
+/-- info: 'Youden.Cover.card_ambiguous' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Youden.Cover.card_ambiguous
+
+/-- info: 'Youden.Cover.card_extreme' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Youden.Cover.card_extreme
+
+/-- info: 'Youden.Cover.sum_card_extreme' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Youden.Cover.sum_card_extreme

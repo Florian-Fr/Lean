@@ -1,3 +1,8 @@
+/-
+This file is modified. Source: qinz1yang/differential-geometry at revision
+260d78bde1734eea2c25ed8b015c254d680f481f. The changes are listed in
+`Vendor/DifferentialGeometry/MODIFICATIONS.md`: connectivity of a pair in Newman's theorem.
+-/
 module
 
 public import DifferentialGeometry.Topology.Engulfing.ProtectedPolyhedron
@@ -82,7 +87,7 @@ theorem exists_enclosing_core_with_connectivity (hpn : p + 3 ≤ n)
           right_inv := fun _ => rfl }
       continuous_toFun := by fun_prop
       continuous_invFun := by fun_prop }
-  refine ⟨C, hCcompact, hBC, hCU, hnonempty, ?_, ?_⟩
+  refine ⟨C, hCcompact, hBC, hCU, .of_nullhomotopic hnonempty ?_ ?_⟩
   · intro k hk f
     exact he.nullhomotopic_map_compl_halfDisk_of_homotopyEquiv_sphere (by omega) eM f
   · intro k hk f

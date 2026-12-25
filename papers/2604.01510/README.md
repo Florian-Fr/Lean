@@ -231,6 +231,18 @@ rank half is confirmed by the author.
 `d`-dimensional, as the paper implicitly does; the constant is `c = 8`. This convention is confirmed
 by the author.
 
+### Related results
+
+Consequences of Theorem 33 for results of J. E. Goodman and R. Pollack (*Upper bounds for
+configurations and polytopes in ℝ^d*, 1986) and of N. Alon, P. Frankl and V. Rödl (*Geometrical
+realization of set systems and probabilistic communication complexity*, 1985):
+
+| Result | Lean | File |
+| --- | --- | --- |
+| At most `n^(d(d+1)n)` order types of `n ≥ 87` labelled points in `ℝ^d`, and an explicit bound for all `n` | `ncard_orderTypes_le`, `ncard_orderTypes_le_explicit` | [`OrderTypes.lean`](SignRank/OrderTypes.lean) |
+| At most `n^(d(d+1)n)` labelled polytopes with `n ≥ 87` vertices in `ℝ^d` | `ncard_labelledPolytopes_le` | [`OrderTypes.lean`](SignRank/OrderTypes.lean) |
+| Set systems realized by points and hyperplanes: Theorem 1.1 (ii) and the lower bound of Corollary 1.3 | `two_pow_le_entropy`, `half_sub_lt_realizationDim` | [`OrderTypes.lean`](SignRank/OrderTypes.lean) |
+
 ## Dependencies
 
 This package requires [`lib/`](../../lib/README.md) and
@@ -287,6 +299,7 @@ SignRank/VC.lean               Definition 25, Theorem 26, Proposition 6, the cha
 SignRank/GHDUpper.lean         Fact 16
 SignRank/Rips.lean             Definition 19, Lemma 18, Theorem 21, Claim 23
 SignRank/GHD.lean              Lemma 20, Theorem 17, Lemma 5 and the remark after it, Theorems 4, 3
+SignRank/GHDLogBound.lean      the bound (1) of Hatami, Hosseini and Meng, sign rank with margin
 SignRank/Subcomplex.lean       Lemma 22: the subcomplex VR^t(Q_n, k), Steps 1–3 of its proof
 SignRank/Height.lean           the intersection family 𝓘(A) and the height h(A)
 SignRank/Random.lean           Lemma 30, Theorem 29 (height bound)
@@ -300,7 +313,9 @@ SignRank/PlaneSignRank.lean    the sign rank half of Proposition 34, Proposition
 SignRank/VCvsCoindex.lean      Proposition 8
 SignRank/Questions.lean        Questions 7, 9, 37, Conjecture 39, Question 9 implies Conjecture 39
 SignRank/FLM.lean              Theorem 38
+SignRank/OrderTypes.lean       order types, labelled polytopes and set systems (related results)
 Audit.lean                     statements and axiom checks
+AuditGHDLogBound.lean          the same for GHDLogBound.lean
 scripts/verify.sh              verification of this package
 ```
 

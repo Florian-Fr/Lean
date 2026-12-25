@@ -19,9 +19,6 @@ with a secretive roommate*); moved here from its package `papers/1702.07325`.
 -/
 
 -- Mathlib's set-valued standard simplex, as in the rest of `TopComb.FairDivision`.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 noncomputable section
 
 open Set Filter
@@ -55,7 +52,7 @@ theorem exists_finRotate_exit {n : ℕ} (hn : 2 ≤ n) (S : Finset (Fin n))
 
 /-- Some room has positive price because the total rent is one. -/
 theorem exists_pos_coordinate {n : ℕ} {p : Fin (n + 1) → ℝ}
-    (hp : p ∈ stdSimplex ℝ (Fin (n + 1))) : ∃ k, 0 < p k := by
+    (hp : p ∈ simplex (Fin (n + 1))) : ∃ k, 0 < p k := by
   by_contra! h
   have hz : ∀ k, p k = 0 := fun k => le_antisymm (h k) (hp.1 k)
   have hs := hp.2
@@ -65,7 +62,7 @@ theorem exists_pos_coordinate {n : ℕ} {p : Fin (n + 1) → ℝ}
 /-- On the boundary, a cyclicly adjacent pair consists of a positively
 priced room followed by a free room. -/
 theorem exists_pos_rotate_zero {m : ℕ} (hm : 0 < m) {p : Fin (m + 1) → ℝ}
-    (hp : p ∈ stdSimplex ℝ (Fin (m + 1))) (hfree : ∃ j, p j = 0) :
+    (hp : p ∈ simplex (Fin (m + 1))) (hfree : ∃ j, p j = 0) :
     ∃ k, 0 < p k ∧ p (finRotate (m + 1) k) = 0 := by
   classical
   let S : Finset (Fin (m + 1)) := Finset.univ.filter (fun k => 0 < p k)
@@ -87,11 +84,11 @@ theorem exists_pos_rotate_zero {m : ℕ} (hm : 0 < m) {p : Fin (m + 1) → ℝ}
 The result includes price vectors with several free rooms. -/
 theorem free_mem_demand {m : ℕ}
     (D : (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ p ∈ stdSimplex ℝ (Fin (m + 1)), (D p).Nonempty)
-    (hclosed : ∀ j, IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D p})
-    (hmiserly : ∀ p ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j, p j = 0 →
+    (hne : ∀ p ∈ simplex (Fin (m + 1)), (D p).Nonempty)
+    (hclosed : ∀ j, IsClosed {p | p ∈ simplex (Fin (m + 1)) ∧ j ∈ D p})
+    (hmiserly : ∀ p ∈ simplex (Fin (m + 1)), ∀ j, p j = 0 →
       ∀ k ∈ D p, p k = 0)
-    {p : Fin (m + 1) → ℝ} (hp : p ∈ stdSimplex ℝ (Fin (m + 1)))
+    {p : Fin (m + 1) → ℝ} (hp : p ∈ simplex (Fin (m + 1)))
     {j : Fin (m + 1)} (hpj : p j = 0) : j ∈ D p := by
   classical
   by_cases hm : m = 0
@@ -106,7 +103,7 @@ theorem free_mem_demand {m : ℕ}
   have huj : u j = 0 := by simp [u]
   have huk (k : Fin (m + 1)) (hkj : k ≠ j) : 0 < u k := by
     simpa [u, hkj] using inv_pos.mpr hmpos
-  have hu : u ∈ stdSimplex ℝ (Fin (m + 1)) := by
+  have hu : u ∈ simplex (Fin (m + 1)) := by
     constructor
     · intro k
       by_cases hkj : k = j
@@ -118,11 +115,11 @@ theorem free_mem_demand {m : ℕ}
   have hpath : Continuous (fun t : ℝ => (1 - t) • p + t • u) := by fun_prop
   have hmem : Ioc (0 : ℝ) 1 ⊆
       (fun t : ℝ => (1 - t) • p + t • u) ⁻¹'
-        {q | q ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D q} := by
+        {q | q ∈ simplex (Fin (m + 1)) ∧ j ∈ D q} := by
     intro t ht
     have ht0 : 0 ≤ 1 - t := sub_nonneg.mpr ht.2
-    have hq : (1 - t) • p + t • u ∈ stdSimplex ℝ (Fin (m + 1)) :=
-      convex_stdSimplex ℝ _ hp hu ht0 ht.1.le (by ring)
+    have hq : (1 - t) • p + t • u ∈ simplex (Fin (m + 1)) :=
+      convex_simplex _ hp hu ht0 ht.1.le (by ring)
     obtain ⟨k, hk⟩ := hne _ hq
     have hqj : ((1 - t) • p + t • u) j = 0 := by simp [hpj, huj]
     have hqk := hmiserly _ hq j hqj k hk

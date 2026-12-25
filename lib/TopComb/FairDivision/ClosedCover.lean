@@ -18,9 +18,6 @@ distance estimates to the limit places all its choices in the closed sets.
 -/
 
 -- This package follows the paper's set-valued standard simplex convention.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 noncomputable section
 
 open Set Metric Filter
@@ -68,14 +65,14 @@ allows the cyclic relabeling used for rental and dual KKM preferences. -/
 theorem closed_cover_matching (m : ℕ) (π : Equiv.Perm (Fin (m + 1)))
     (C : Fin m → Fin (m + 1) → Set (Fin (m + 1) → ℝ))
     (hclosed : ∀ i j, IsClosed (C i j))
-    (hadm : ∀ i x, x ∈ stdSimplex ℝ (Fin (m + 1)) →
+    (hadm : ∀ i x, x ∈ simplex (Fin (m + 1)) →
       ∃ j, x ∈ C i j ∧ 0 < x (π.symm j)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
+    ∃ x ∈ simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
       ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, x ∈ C i (σ i) := by
   let δ (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
   have hδpos (n : ℕ) : 0 < δ n := by positivity
   have hδlim : Tendsto δ atTop (𝓝 0) := tendsto_one_div_add_atTop_nhds_zero_nat
-  have hex (n : ℕ) : ∃ x ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
+  have hex (n : ℕ) : ∃ x ∈ simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
       ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, 0 < preferenceWeight (C i (σ i)) (δ n) x := by
     apply weighted_matching m π (fun i j => preferenceWeight (C i j) (δ n))
     · exact fun i j => (continuous_preferenceWeight (C i j) (δ n)).continuousOn
@@ -84,7 +81,7 @@ theorem closed_cover_matching (m : ℕ) (π : Equiv.Perm (Fin (m + 1)))
       obtain ⟨j, hC, hj⟩ := hadm i x hx
       exact ⟨j, preferenceWeight_pos_of_mem (hδpos n) hC, hj⟩
   choose x hx hmatch using hex
-  obtain ⟨p, hp, φ, hφ, hlim⟩ := (isCompact_stdSimplex ℝ (Fin (m + 1))).tendsto_subseq hx
+  obtain ⟨p, hp, φ, hφ, hlim⟩ := (compact_simplex (Fin (m + 1))).tendsto_subseq hx
   refine ⟨p, hp, fun j₀ => ?_⟩
   have hfre : ∃ᶠ n in atTop, ∃ σ : Fin m ≃ {j // j ≠ j₀},
       ∀ i, 0 < preferenceWeight (C i (σ i)) (δ (φ n)) (x (φ n)) :=

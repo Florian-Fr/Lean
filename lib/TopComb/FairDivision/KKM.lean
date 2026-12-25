@@ -22,9 +22,6 @@ The cover sets live in the ambient coordinate space `Fin (d + 1) → ℝ`, and t
 -/
 
 -- Mathlib's set-valued standard simplex, as in the rest of `TopComb.FairDivision`.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 noncomputable section
 
 open Set
@@ -34,7 +31,7 @@ namespace TopComb.FairDivision
 
 /-- The face supported on a set of labels. In particular the empty face is empty. -/
 def simplexFace {d : ℕ} (I : Finset (Fin (d + 1))) : Set (Fin (d + 1) → ℝ) :=
-  {x | x ∈ stdSimplex ℝ (Fin (d + 1)) ∧ ∀ j, j ∉ I → x j = 0}
+  {x | x ∈ simplex (Fin (d + 1)) ∧ ∀ j, j ∉ I → x j = 0}
 
 /-- A closed KKM cover: every face is covered by sets bearing its own labels. -/
 structure IsKKMCover {d : ℕ} (C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)) : Prop where
@@ -45,14 +42,14 @@ structure IsKKMCover {d : ℕ} (C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)) :
 outside that face, and the full simplex is covered. -/
 structure IsDualKKMCover {d : ℕ} (C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)) : Prop where
   isClosed : ∀ j, IsClosed (C j)
-  cover : ∀ x ∈ stdSimplex ℝ (Fin (d + 1)), ∃ j, x ∈ C j
+  cover : ∀ x ∈ simplex (Fin (d + 1)), ∃ j, x ∈ C j
   face_cover : ∀ I, I ≠ Finset.univ → ∀ x, x ∈ simplexFace I →
     ∃ j, j ∉ I ∧ x ∈ C j
 
 /-- The face condition of a KKM cover gives an acceptable positive coordinate. -/
 theorem IsKKMCover.exists_pos {d : ℕ}
     {C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)} (hC : IsKKMCover C)
-    {x : Fin (d + 1) → ℝ} (hx : x ∈ stdSimplex ℝ (Fin (d + 1))) :
+    {x : Fin (d + 1) → ℝ} (hx : x ∈ simplex (Fin (d + 1))) :
     ∃ j, x ∈ C j ∧ 0 < x j := by
   classical
   let I : Finset (Fin (d + 1)) := Finset.univ.filter (fun j => 0 < x j)
@@ -69,7 +66,7 @@ cover condition used by the matching theorem. -/
 theorem isKKMCover_iff {d : ℕ}
     (C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)) :
     IsKKMCover C ↔ (∀ j, IsClosed (C j)) ∧
-      ∀ x ∈ stdSimplex ℝ (Fin (d + 1)), ∃ j, x ∈ C j ∧ 0 < x j := by
+      ∀ x ∈ simplex (Fin (d + 1)), ∃ j, x ∈ C j ∧ 0 < x j := by
   constructor
   · intro hC
     exact ⟨hC.isClosed, fun _ hx => hC.exists_pos hx⟩
@@ -85,7 +82,7 @@ theorem isKKMCover_iff {d : ℕ}
 /-- Every labelled set in a dual KKM cover contains its opposite facet. -/
 theorem IsDualKKMCover.mem_of_eq_zero {d : ℕ}
     {C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)} (hC : IsDualKKMCover C)
-    {x : Fin (d + 1) → ℝ} (hx : x ∈ stdSimplex ℝ (Fin (d + 1)))
+    {x : Fin (d + 1) → ℝ} (hx : x ∈ simplex (Fin (d + 1)))
     {j : Fin (d + 1)} (hxj : x j = 0) : x ∈ C j := by
   classical
   have hproper : Finset.univ.erase j ≠ (Finset.univ : Finset (Fin (d + 1))) := by
@@ -106,7 +103,7 @@ theorem IsDualKKMCover.mem_of_eq_zero {d : ℕ}
 boundary points where more than one coordinate vanishes. -/
 theorem IsDualKKMCover.exists_rotate_pos {d : ℕ} (hd : 0 < d)
     {C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)} (hC : IsDualKKMCover C)
-    {x : Fin (d + 1) → ℝ} (hx : x ∈ stdSimplex ℝ (Fin (d + 1))) :
+    {x : Fin (d + 1) → ℝ} (hx : x ∈ simplex (Fin (d + 1))) :
     ∃ j, x ∈ C j ∧ 0 < x ((finRotate (d + 1)).symm j) := by
   by_cases hz : ∃ j, x j = 0
   · obtain ⟨k, hk, hzero⟩ := exists_pos_rotate_zero hd hx hz
@@ -120,7 +117,7 @@ closed-cover version): one point supports all choices of an omitted label. -/
 theorem strong_colorful_kkm {d : ℕ}
     (C : Fin d → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hC : ∀ i, IsKKMCover (C i)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+    ∃ x ∈ simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
       ∃ σ : Fin d ≃ {j // j ≠ j₀}, ∀ i, x ∈ C i (σ i) := by
   apply closed_cover_matching d (Equiv.refl _) C (fun i => (hC i).isClosed)
   intro i x hx
@@ -131,7 +128,7 @@ closed-cover version). -/
 theorem strong_dual_colorful_kkm {d : ℕ}
     (C : Fin d → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hC : ∀ i, IsDualKKMCover (C i)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+    ∃ x ∈ simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
       ∃ σ : Fin d ≃ {j // j ≠ j₀}, ∀ i, x ∈ C i (σ i) := by
   apply closed_cover_matching d (finRotate (d + 1)) C (fun i => (hC i).isClosed)
   intro i x hx
@@ -142,7 +139,7 @@ in `C i (τ i)` for a permutation `τ` (Gale's theorem; arXiv:1701.04955, Theore
 theorem colorful_kkm {d : ℕ}
     (C : Fin (d + 1) → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hC : ∀ i, IsKKMCover (C i)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)),
+    ∃ x ∈ simplex (Fin (d + 1)),
       ∃ τ : Equiv.Perm (Fin (d + 1)), ∀ i, x ∈ C i (τ i) := by
   obtain ⟨x, hx, hsecret⟩ :=
     strong_colorful_kkm (fun i => C i.castSucc) (fun i => hC i.castSucc)
@@ -153,7 +150,7 @@ theorem colorful_kkm {d : ℕ}
 theorem dual_colorful_kkm {d : ℕ}
     (C : Fin (d + 1) → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hC : ∀ i, IsDualKKMCover (C i)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)),
+    ∃ x ∈ simplex (Fin (d + 1)),
       ∃ τ : Equiv.Perm (Fin (d + 1)), ∀ i, x ∈ C i (τ i) := by
   obtain ⟨x, hx, hsecret⟩ :=
     strong_dual_colorful_kkm (fun i => C i.castSucc) (fun i => hC i.castSucc)

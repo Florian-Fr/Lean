@@ -8,8 +8,8 @@ Source: https://www.mathnet.ru/eng/dan38394 — https://www.mathnet.ru/eng/dan38
 Formalized in this collection; the authors of the paper were not involved.
 
 Determines the dimensional threshold at which the Urysohn width of a Euclidean-metric sphere is less
-than its diameter; obtains antipodal coincidence at the critical dimension. Positive antipodal
-coincidence consequence of the Urysohn-width theorem, not its sharpness or metric-width formulation.
+than its diameter; obtains antipodal coincidence at the critical dimension. The unnumbered theorem
+on Urysohn widths, both directions, with antipodal coincidence and sharpness.
 
 Formalization: TopComb library.
 
@@ -23,30 +23,36 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Paper | Lean | Status | Note |
 | --- | --- | --- | --- |
-| Theorem (positive coincidence direction, pp. 42–43) | `TopComb.AntipodalCoincidence.exists_antipodal_coincidence` | proved-weaker | The printed unnumbered theorem gives width 2 at k≤n/2 and width <2 at k>n/2. Its proof explicitly establishes that each continuous map from S^(2k) to a k-dimensional simplicial complex identifies antipodes. Lean proves this coincidence for all n≥2k with n≥1, for finite abstract simplicial targets; it does not express Urysohn width itself. |
+| Theorem (pp. 42–43) | `TopComb.AntipodalCoincidence.urysohnWidth_sphere_eq_two_iff` | proved | For n ≥ 1 the k-th Urysohn width of the unit sphere Sⁿ, with the Euclidean distance, equals 2 if and only if k ≤ n/2. |
+| Theorem (k > n/2) | `TopComb.AntipodalCoincidence.urysohnWidth_sphere_lt_two` | proved | For k > n/2 the width is less than 2. |
+| Sharpness construction | `TopComb.AntipodalCoincidence.exists_map_without_antipodal_coincidence` | proved | For n < 2k there are a finite complex K of dimension at most k and a continuous map Sⁿ → \|K\| that identifies no two antipodal points. |
+| Antipodal coincidence (step of the proof) | `TopComb.AntipodalCoincidence.exists_antipodal_coincidence` | proved | For n ≥ 1 and 2k ≤ n every continuous map from Sⁿ to a finite simplicial complex of dimension at most k identifies two antipodal points. |
 
 ## Proof locations and audits
 
 | Lean | Source | Audit |
 | --- | --- | --- |
+| `TopComb.AntipodalCoincidence.urysohnWidth_sphere_eq_two_iff` | [Lean file](../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean) | [Audit](../../lib/Audit/UrysohnWidth.lean) |
+| `TopComb.AntipodalCoincidence.urysohnWidth_sphere_lt_two` | [Lean file](../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean) | [Audit](../../lib/Audit/UrysohnWidth.lean) |
+| `TopComb.AntipodalCoincidence.exists_map_without_antipodal_coincidence` | [Lean file](../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean) | [Audit](../../lib/Audit/UrysohnWidth.lean) |
 | `TopComb.AntipodalCoincidence.exists_antipodal_coincidence` | [Lean file](../../lib/TopComb/AntipodalCoincidence/Theorem.lean) | [Audit](../../lib/Audit/AntipodalCoincidence.lean) |
 
 ## Differences from the paper
 
-The finite target restriction and coincidence formulation avoid a metric-width definition; the
-printed width theorem also quantifies the width and establishes sharpness.
+The width is the infimum, over continuous maps to finite simplicial complexes of dimension at most
+k, of the supremum of the diameters of the fibres.
 
-K is an abstract simplicial complex on a finite vertex type whose faces have at most k+1 vertices,
-|K| its realization in barycentric coordinates and Sⁿ the unit sphere in ℝ^(n+1); the hypotheses are
-2k ≤ n and n ≥ 1. The case n = 0 is excluded since a map from S⁰ onto two vertices has no
-coincidence. The proof restricts to the equatorial sphere of dimension 2⌊n/2⌋ and, for n = 2k,
-passes to fine edgewise subdivisions of K.
+For sharpness the target is a cone over a join of k copies of three points, which is a triangulation
+of a product of k triods.
+
+K is an abstract simplicial complex on a finite vertex type, |K| its realization in barycentric
+coordinates and Sⁿ the unit sphere of ℝ^(n+1). The case n = 0 is excluded for the coincidence, since
+a map from S⁰ onto two vertices has none.
 
 
 ## Not formalized
 
-- Urysohn-width equality/inequality as such, the sharpness construction S^(2n+1) → product of n+1
-  triods avoiding antipodal coincidences, and the auxiliary bouquet lemma.
+- The auxiliary bouquet lemma as a separate statement.
 
 ## Sources consulted
 

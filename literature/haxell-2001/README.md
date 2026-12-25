@@ -7,9 +7,8 @@ Source: doi:10.1017/S0963548301004758 — https://doi.org/10.1017/S0963548301004
 
 Formalized in this collection; the authors of the paper were not involved.
 
-Sufficient list-coloring condition via independent transversals and bounds on conflicts. Theorem 2,
-independent transversal bound; paper gives a stronger domination criterion (Theorem 3) and
-list-coloring consequence (Corollary 4).
+Sufficient list-coloring condition via independent transversals and bounds on conflicts. Theorems 2
+and 3 and Corollary 4.
 
 Formalization: papers/1809.03268; library TopComb.
 
@@ -24,12 +23,18 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Paper | Lean | Status | Note |
 | --- | --- | --- | --- |
 | Theorem 2 | `FairSplittings.theorem_5_4` | proved | For a graph on a finite type with each nonempty part of size ≥2Δ(G), produces independent set meeting every part; choosing one vertex of the set per part produces an independent transversal. Current main file and guard checked. |
+| Theorem 2 | `TopComb.exists_independentTransversal_of_degree_le` | proved | A graph of maximal degree at most k, k ≥ 1, with vertex classes of at least 2k elements has an independent transversal, given as a choice of one vertex per class. |
+| Theorem 3 | `TopComb.exists_independentTransversal_of_not_dominated` | proved | If for every nonempty set I of classes no set of at most 2(\|I\| − 1) vertices of these classes dominates their union by edges between different classes, there is an independent transversal. |
+| Corollary 4 | `TopComb.exists_listColoring_of_colorDegree_le` | proved | Lists of at least 2k colors suffice if every color of the list of v is in the lists of at most k neighbors of v, k ≥ 1. |
 
 ## Proof locations and audits
 
 | Lean | Source | Audit |
 | --- | --- | --- |
 | `FairSplittings.theorem_5_4` | [Lean file](../../papers/1809.03268/FairSplittings/Haxell.lean) | [Audit](../../papers/1809.03268/Audit.lean) |
+| `TopComb.exists_independentTransversal_of_degree_le` | [Lean file](../../lib/TopComb/Combinatorics/IndependentTransversal.lean) | [Audit](../../lib/Audit/HaxellMatching.lean) |
+| `TopComb.exists_independentTransversal_of_not_dominated` | [Lean file](../../lib/TopComb/Combinatorics/IndependentTransversal.lean) | [Audit](../../lib/Audit/HaxellMatching.lean) |
+| `TopComb.exists_listColoring_of_colorDegree_le` | [Lean file](../../lib/TopComb/Combinatorics/IndependentTransversal.lean) | [Audit](../../lib/Audit/HaxellMatching.lean) |
 
 ## Differences from the paper
 
@@ -41,14 +46,13 @@ c : V → Fin m with V_j = c⁻¹(j). The statement compared is the restatement 
 arXiv:1809.03268, where it is proved from the topological Hall theorem
 (TopComb.TopologicalHall.exists_image_eq_univ) and the connectivity of the independence complex.
 
+In Theorem 2 and Corollary 4 the Lean statements assume k ≥ 1. The domination in Theorem 3 only uses
+edges between different classes.
+
 
 ## Not formalized
 
-- Corollary 4 is the list-coloring theorem in the abstract: build a graph on vertex-color pairs with
-  edges joining equal colors at adjacent vertices; the degree bound k and parts of size 2k yield the
-  result via Theorem 2. No separately guarded wrapper was identified.
-- Theorem 3 has a total-domination condition on each union of parts, not merely the maximum-degree
-  bound. Check whether a guarded version exists.
+No omissions identified among the main results compared.
 
 ## Sources consulted
 

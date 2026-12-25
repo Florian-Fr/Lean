@@ -9,9 +9,6 @@ public import Mathlib.Topology.Order.DenselyOrdered
 @[expose] public section
 
 -- The paper uses the set-valued coordinate model of the standard simplex.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 /-!
 # Rental preferences and free rooms
 
@@ -39,11 +36,11 @@ The result includes price vectors with several free rooms. The proof is
 `TopComb.FairDivision.free_mem_demand` in the shared library. -/
 theorem free_mem_demand {m : ℕ}
     (D : (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ p ∈ stdSimplex ℝ (Fin (m + 1)), (D p).Nonempty)
-    (hclosed : ∀ j, IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D p})
-    (hmiserly : ∀ p ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j, p j = 0 →
+    (hne : ∀ p ∈ TopComb.simplex (Fin (m + 1)), (D p).Nonempty)
+    (hclosed : ∀ j, IsClosed {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D p})
+    (hmiserly : ∀ p ∈ TopComb.simplex (Fin (m + 1)), ∀ j, p j = 0 →
       ∀ k ∈ D p, p k = 0)
-    {p : Fin (m + 1) → ℝ} (hp : p ∈ stdSimplex ℝ (Fin (m + 1)))
+    {p : Fin (m + 1) → ℝ} (hp : p ∈ TopComb.simplex (Fin (m + 1)))
     {j : Fin (m + 1)} (hpj : p j = 0) : j ∈ D p :=
   TopComb.FairDivision.free_mem_demand D hne hclosed hmiserly hp hpj
 
@@ -51,16 +48,16 @@ theorem free_mem_demand {m : ℕ}
 last roommate's demand, and every room that roommate could choose can be removed. -/
 theorem secretive_roommate {m : ℕ}
     (D : Fin m → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D i p).Nonempty)
+    (hne : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D i p).Nonempty)
     (hclosed : ∀ i j,
-      IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D i p})
-    (hmiserly : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) →
+      IsClosed {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D i p})
+    (hmiserly : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) →
       ∀ j, p j = 0 → ∀ k ∈ D i p, p k = 0) :
-    ∃ p ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
+    ∃ p ∈ TopComb.simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
       ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, (σ i : Fin (m + 1)) ∈ D i p := by
   let C : Fin m → Fin (m + 1) → Set (Fin (m + 1) → ℝ) :=
-    fun i j => {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D i p}
-  have hadm : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) →
+    fun i j => {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D i p}
+  have hadm : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) →
       ∃ j, p ∈ C i j ∧ 0 < p ((finRotate (m + 1)).symm j) := by
     intro i p hp
     by_cases hz : ∃ j, p j = 0
@@ -79,12 +76,12 @@ theorem secretive_roommate {m : ℕ}
 choose a demanded room at the prices supplied by the secretive theorem. -/
 theorem rental_harmony {m : ℕ}
     (D : Fin (m + 1) → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D i p).Nonempty)
+    (hne : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D i p).Nonempty)
     (hclosed : ∀ i j,
-      IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D i p})
-    (hmiserly : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) →
+      IsClosed {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D i p})
+    (hmiserly : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) →
       ∀ j, p j = 0 → ∀ k ∈ D i p, p k = 0) :
-    ∃ p ∈ stdSimplex ℝ (Fin (m + 1)),
+    ∃ p ∈ TopComb.simplex (Fin (m + 1)),
       ∃ τ : Equiv.Perm (Fin (m + 1)), ∀ i, τ i ∈ D i p := by
   obtain ⟨p, hp, hsecret⟩ := secretive_roommate (fun i => D i.castSucc)
     (fun i => hne i.castSucc) (fun i => hclosed i.castSucc)
@@ -94,7 +91,7 @@ theorem rental_harmony {m : ℕ}
 /-- Relabelling coordinates preserves the normalized price simplex. -/
 theorem mem_stdSimplex_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
     (e : ι ≃ κ) {p : κ → ℝ} :
-    (fun i => p (e i)) ∈ stdSimplex ℝ ι ↔ p ∈ stdSimplex ℝ κ := by
+    (fun i => p (e i)) ∈ TopComb.simplex ι ↔ p ∈ TopComb.simplex κ := by
   constructor
   · intro hp
     refine ⟨fun j => ?_, ?_⟩
@@ -107,11 +104,11 @@ theorem mem_stdSimplex_comp_equiv {ι κ : Type*} [Fintype ι] [Fintype κ]
 and roommates, derived from the secretive theorem above by relabelling. -/
 theorem exists_prices_perm_mem_demand {ι : Type*} [Fintype ι] [Nonempty ι]
     (D : ι → (ι → ℝ) → Set ι)
-    (hne : ∀ i p, p ∈ stdSimplex ℝ ι → (D i p).Nonempty)
-    (hclosed : ∀ i j, IsClosed {p | p ∈ stdSimplex ℝ ι ∧ j ∈ D i p})
-    (hmiserly : ∀ i p, p ∈ stdSimplex ℝ ι →
+    (hne : ∀ i p, p ∈ TopComb.simplex ι → (D i p).Nonempty)
+    (hclosed : ∀ i j, IsClosed {p | p ∈ TopComb.simplex ι ∧ j ∈ D i p})
+    (hmiserly : ∀ i p, p ∈ TopComb.simplex ι →
       ∀ j, p j = 0 → ∀ k ∈ D i p, p k = 0) :
-    ∃ p ∈ stdSimplex ℝ ι, ∃ τ : Equiv.Perm ι, ∀ i, τ i ∈ D i p := by
+    ∃ p ∈ TopComb.simplex ι, ∃ τ : Equiv.Perm ι, ∀ i, τ i ∈ D i p := by
   classical
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Fintype.card_ne_zero (α := ι))
   let e : ι ≃ Fin (m + 1) := Fintype.equivFinOfCardEq hm
@@ -119,16 +116,16 @@ theorem exists_prices_perm_mem_demand {ι : Type*} [Fintype ι] [Nonempty ι]
   have hF : Continuous F := by fun_prop
   let D' : Fin (m + 1) → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)) :=
     fun i p => {j | e.symm j ∈ D (e.symm i) (F p)}
-  have hne' : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D' i p).Nonempty := by
+  have hne' : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D' i p).Nonempty := by
     intro i p hp
     obtain ⟨j, hj⟩ := hne (e.symm i) (F p) ((mem_stdSimplex_comp_equiv e).mpr hp)
     exact ⟨e j, by simpa [D'] using hj⟩
   have hclosed' : ∀ i j,
-      IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D' i p} := by
+      IsClosed {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D' i p} := by
     intro i j
     simpa [D', F, mem_stdSimplex_comp_equiv] using
       (hclosed (e.symm i) (e.symm j)).preimage hF
-  have hmiserly' : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) →
+  have hmiserly' : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) →
       ∀ j, p j = 0 → ∀ k ∈ D' i p, p k = 0 := by
     intro i p hp j hpj k hk
     have hzero : F p (e.symm j) = 0 := by simpa [F] using hpj

@@ -17,9 +17,6 @@ and the same barycentric coordinates.
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Geometry
 open scoped BigOperators
 
@@ -84,7 +81,7 @@ theorem VertexInterpolation.exists_weights
 simplex. This compares affine spans directly, avoiding a dimension calculation. -/
 theorem card_face_le {n : ℕ}
     {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces) : s.card ≤ n + 1 := by
   classical
   let b : Finset (Fin (n + 1) → ℝ) := Finset.univ.image (fun i => Pi.single i (1 : ℝ))
@@ -93,8 +90,8 @@ theorem card_face_le {n : ℕ}
   have hsub : (s : Set (Fin (n + 1) → ℝ)) ⊆
       ↑(affineSpan ℝ (b : Set (Fin (n + 1) → ℝ))) := by
     intro v hv
-    have hvΔ : v ∈ stdSimplex ℝ (Fin (n + 1)) := hspace ▸ T.subset_space hs hv
-    rw [← convexHull_rangle_single_eq_stdSimplex, ← hb] at hvΔ
+    have hvΔ : v ∈ simplex (Fin (n + 1)) := hspace ▸ T.subset_space hs hv
+    rw [← convexHull_range_single_eq_simplex, ← hb] at hvΔ
     exact convexHull_subset_affineSpan _ hvΔ
   exact ((T.indep hs).card_le_card_of_subset_affineSpan hsub).trans
     ((Finset.card_image_le).trans_eq (by simp))
@@ -102,7 +99,7 @@ theorem card_face_le {n : ℕ}
 /-- A full-dimensional face of a triangulation of the simplex is a facet. -/
 theorem mem_facets_of_card_eq {n : ℕ}
     {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = simplex (Fin (n + 1)))
     {s : Finset (Fin (n + 1) → ℝ)} (hs : s ∈ T.faces)
     (hcard : s.card = n + 1) : s ∈ T.facets := by
   refine T.mem_facets.mpr ⟨hs, ?_⟩

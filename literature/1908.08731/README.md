@@ -11,7 +11,7 @@ Extends the counterexamples to the topological Tverberg conjecture and the r-fol
 conjecture, using dimension-independent equivariant maps for symmetric groups of non-prime-power
 degree. Theorems 1.1, 1.4, 2.2, Corollary 1.3(a,b) and numerical example in Remark 1.2(c).
 
-Formalization: TverbergCounterexamples (papers/1502.00947); TopComb.AKS and AdmissiblePrescribable..
+Formalization: TverbergCounterexamples (papers/1502.00947); TopComb.AKS and AdmissiblePrescribable.
 
 **Review status:** Statement-level comparison; the differences listed here are the formalizers'
 reading and have not yet been confirmed by the maintainer.

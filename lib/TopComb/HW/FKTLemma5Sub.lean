@@ -1,16 +1,18 @@
 module
 
-public import TopComb.HW.FKTLemma5Pairs
 public import TopComb.HW.FKTLinkBall
+public import TopComb.MW.Main.Unknotting
+public import TopComb.Unknot.FaceGlue
+public import TopComb.Unknot.RelExtension
 
 @[expose] public section
 
 /-!
 # Step B of Weber's theorem: collared submanifolds for b), c) of Lemma 5 (W4)
 
-The proper pairs of `HW/FKTLemma5Pairs.lean` need submanifolds `V` (the images `f(face σ)` and
-`f` of Weber's slice of `τ`) in which the collar of `∂N` restricts to a collar of `∂N ∩ V`, and
-whose interior points are known.
+The proper pairs of Weber's Lemma 5 need submanifolds `V` (the images `f(face σ)` and `f` of Weber's
+slice of `τ`) in which the collar of `∂N` restricts to a collar of `∂N ∩ V`, and whose interior
+points are known.
 
 * `RelRegNbhd.IsTwoSidedCollar.restrict`: a two-sided collar of `L` in `Q` restricts to one of
   `L ∩ V` in `V ⊆ Q` when the collar lines over `L ∩ V` stay in `V` and the points of `V` in the

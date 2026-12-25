@@ -584,3 +584,51 @@ info: 'NormedGH.ivanov_mikhailov_tuzhilin_9_6' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms NormedGH.ivanov_mikhailov_tuzhilin_9_6
+
+#check NormedGH.jungConst_le_finrank_div
+/--
+info: 'NormedGH.jungConst_le_finrank_div' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.jungConst_le_finrank_div
+
+#check NormedGH.jungConst_l1_eq_iff
+/--
+info: 'NormedGH.jungConst_l1_eq_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.jungConst_l1_eq_iff
+
+#check NormedGH.jungConst_l1_le_of_even
+/--
+info: 'NormedGH.jungConst_l1_le_of_even' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.jungConst_l1_le_of_even
+
+#check NormedGH.jungConst_l1_of_isHadamard
+/--
+info: 'NormedGH.jungConst_l1_of_isHadamard' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.jungConst_l1_of_isHadamard
+
+#check NormedGH.jungConst_eq_one_div_sqrt_two
+/--
+info: 'NormedGH.jungConst_eq_one_div_sqrt_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.jungConst_eq_one_div_sqrt_two
+
+#check NormedGH.relJungConst_pi
+/--
+info: 'NormedGH.relJungConst_pi' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NormedGH.relJungConst_pi

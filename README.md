@@ -84,6 +84,7 @@ explains where the formal statements differ from the printed ones.
 | [`books/transformation-groups`](books/transformation-groups/) | T. tom Dieck, *Transformation Groups*, de Gruyter Studies in Mathematics 8, Walter de Gruyter, Berlin and New York, 1987; ISBN 3-11-009745-1 | `transformationGroupsTomDieck` | `lib/` |
 | [`books/degree-theory-equivariant-maps`](books/degree-theory-equivariant-maps/) | A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, Lecture Notes in Mathematics 1632, Springer, Berlin and Heidelberg, 1996. ISBN 3-540-61529-6 | `degreeTheoryKushkuleyBalanov` | `lib/` |
 | [`books/combinatorial-algebraic-topology`](books/combinatorial-algebraic-topology/) | D. Kozlov, *Combinatorial Algebraic Topology*, Algorithms and Computation in Mathematics 21, Springer, 2008, ISBN 978-3-540-71961-8 | `combinatorialAlgebraicTopology` | `lib/` |
+| [`books/equivariant-cohomology-configuration-spaces`](books/equivariant-cohomology-configuration-spaces/) | P. V. M. Blagojević, F. R. Cohen, M. C. Crabb, W. Lück and G. M. Ziegler, *Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art*, Lecture Notes in Mathematics 2282, Springer, 2021, ISBN 978-3-030-84137-9, [doi:10.1007/978-3-030-84138-6](https://doi.org/10.1007/978-3-030-84138-6); [arXiv:2004.12350](https://arxiv.org/abs/2004.12350) | `configurationSpacesModTwo` | `lib/` |
 
 ## The library
 
@@ -92,68 +93,18 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and a few further modules: 6,744 modules, about 1,810,000 lines, plus 199 modules
-vendored from the PaperLib library of
+catalogue use, and further modules: 7,788 modules, about 2,105,000 lines, plus 199 modules vendored
+from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
 [leanprover/cslib](https://github.com/leanprover/cslib) and
 [cslib-community/cslib-frontier](https://github.com/cslib-community/cslib-frontier)
 (`lib/Vendor/Cslib`, `lib/Vendor/CslibFrontier`), and one module adapted from
 [qinz1yang/differential-geometry](https://github.com/qinz1yang/differential-geometry)
-(`lib/Vendor/TopCombDG`), and 525 modules vendored from the same project
-(`lib/Vendor/DifferentialGeometry`). The further modules, each with its imports, are
-`TopComb.ColoredTverberg` (with the modules under it), `TopComb.MetricThickening.Measure`,
-`TopComb.Cech.Cohomology`, `TopComb.Cech.Finitistic`, `TopComb.Cech.FinitisticOrbit`,
-`TopComb.Cech.Pullback`, `TopComb.Smith.TripleSequence`, `TopComb.Smith.SigmaNaturality`,
-`TopComb.Smith.QuotientTripleCohomology`, `TopComb.Cech.SmithSequence`,
-`TopComb.MetricThickening.Isometry`, `TopComb.Index.Dihedral.Unshielded`,
-`TopComb.KTheory.BottTensor`, `TopComb.KTheory.BundleSum`, `TopComb.KTheory.BundleRange`,
-`TopComb.PLMfd.CrossSphereMesh`, `TopComb.Index.FadellHusseini.VolovikovIndex`,
-`TopComb.Volovikov.InfiniteExample`, `TopComb.Volovikov.SerreRows`,
-`TopComb.Cohomology.Grassmann.Stong`, `TopComb.Cohomology.Grassmann.WronskianBound`,
-`TopComb.Adams.ComplexCliffordPencil`, `TopComb.Adams.ComplexHopf`, `TopComb.Adams.MatrixPencil`,
-`TopComb.Adams.ProjectiveCell`, `TopComb.Adams.ProjectiveRestriction`,
-`TopComb.BurnsideRing.Connected`, `TopComb.BurnsideRing.MarkExpansion`,
-`TopComb.BurnsideRing.RationalIdempotents`, `TopComb.Cech.PeriodicHomeomorphism`,
-`TopComb.Cohomology.DeRham.Periods`, `TopComb.Cohomology.Grassmann.CategoricalCover`,
-`TopComb.Cohomology.Grassmann.HeightBounds`, `TopComb.Cohomology.Grassmann.MaximalPower`,
-`TopComb.Convex.Expectation`, `TopComb.Convex.HellyBounded`, `TopComb.Convex.MinimaxDeterminant`,
-`TopComb.Convex.StrictKirchberger`, `TopComb.Convex.UniformApproximation`,
-`TopComb.Dimension.FreeSphereMaps`, `TopComb.FairDivision.ConsensusHalving`,
-`TopComb.FairDivision.Multilabeled`, `TopComb.FairDivision.WeakKKM`,
-`TopComb.Index.Hyperoctahedral.ExistsZero`, `TopComb.Index.OrbitCoincidence`,
-`TopComb.Index.SeparatedRanks`, `TopComb.Kneser.ColorfulParts`, `TopComb.Manifold.CompactCircle`,
-`TopComb.Manifold.StrongWhitney.CompactWhitney`, `TopComb.MassPartition.Atomic`,
-`TopComb.MassPartition.DihedralPowers`, `TopComb.MassPartition.DimensionDrop`,
-`TopComb.MassPartition.OrthantMarginal`, `TopComb.MassPartition.ThirdBisector`,
-`TopComb.MetricThickening.LipschitzBarycenter`, `TopComb.MetricThickening.PowerDiameter`,
-`TopComb.MetricThickening.Reach`, `TopComb.MetricThickening.ReachBall`,
-`TopComb.MetricThickening.ReachNormal`, `TopComb.MetricThickening.ReachVariance`,
-`TopComb.Nerve.CoverMorphism`, `TopComb.Nerve.Dowker`, `TopComb.Nerve.FacetNerve`,
-`TopComb.Nerve.StrongCore`, `TopComb.Riemannian.Jung.PlanarJung`,
-`TopComb.Homotopy.Freudenthal.StableStem`, `TopComb.Cohomology.Grassmann.TwoInFour`,
-`TopComb.Cohomology.Grassmann.TwoInEight`, `TopComb.TransformationGroups.ReductionHomotopyProduct`,
-`TopComb.Probability.RandomGraph.Kahle`, `TopComb.Tverberg.HellCounting`,
-`TopComb.Dimension.CentralPoint`, `TopComb.Combinatorics.Ryser`,
-`TopComb.Combinatorics.MatchingWidthPartial`, `TopComb.Combinatorics.MatchingConnectivity`,
-`TopComb.SpectralSequence.Homological`,
-`TopComb.TransformationGroups.SmoothBundles.EquivariantBundleIff`,
-`TopComb.BorelCech.FiniteGroupsConnecting`, `TopComb.GCW.ObstructionLie.DiscreteTheorems`,
-`TopComb.BurnsideRingLie.Finiteness`, `TopComb.TransformationGroups.LocalOrbitTypes`,
-`TopComb.TransformationGroups.CircleDescent`, `TopComb.Cech.FixedSphereParity`,
-`TopComb.Cech.PrimeSphere`, `TopComb.Cech.FreeSphereSubgroups`,
-`TopComb.EquivariantHomotopy.TorusRepInfinite.Classification`,
-`TopComb.CompactLie.HomogeneousEuler`, `TopComb.TransformationGroups.SliceAtPoint`,
-`TopComb.EquivariantRetracts.FixedPointCriterion`,
-`TopComb.TransformationGroups.ContractibleOrbits`, `TopComb.GCW.FixedWhitehead`,
-`TopComb.Cech.PeriodicCover`, `TopComb.TransformationGroups.CompactSmoothEmbedding`,
-`TopComb.TransformationGroups.CompactCollar`, `TopComb.BurnsideRingLie.ClopenMarks`,
-`TopComb.TransformationGroups.SmoothActions.FixedPointLinearization`,
-`TopComb.TransformationGroups.FiniteStabilizers`, `TopComb.Cech.TransferInvariants`,
-`TopComb.CechBorel.ProjectiveFixedComponents`,
-`TopComb.TransformationGroups.TwistedClassifyingMaps`, `TopComb.Cech.RelativePeriodicCover` and
-`TopComb.BurnsideRingLie.PrimeParameters`. The library's `Audit/` files check the axioms of its main
-results.
+(`lib/Vendor/TopCombDG`), and 799 modules vendored from the same project
+(`lib/Vendor/DifferentialGeometry`). The further modules contain results of general use and results
+from the literature; [`lib/README.md`](lib/README.md) describes them. The library's `Audit/` files
+check the axioms of its main results.
 
 ## The Catalogue of Topological Bounds
 
@@ -166,7 +117,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (135 papers); the authors of these papers were not involved. Each
+formalized in this collection (168 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the

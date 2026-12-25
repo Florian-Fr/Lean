@@ -83,7 +83,7 @@ of `|K|` (no result uses it).
 | `Δ(j, k)` | `TopComb.MassPartition.massDelta`, `TopComb.MassPartition.MassEquipartPropK` | [`MassPartition/Masses.lean`](../../lib/TopComb/MassPartition/Masses.lean) |
 | `⌈j(2^k − 1)/k⌉` | `TopComb.MassPartition.ramosBound` | [`MassPartition/Masses.lean`](../../lib/TopComb/MassPartition/Masses.lean) |
 | Sperner coloring of a triangulation of `Δ_d` | `IsSpernerColoring`, `TopComb.FairDivision.IsSpernerLabeling` | [`Sperner.lean`](FairDivisionKKM/Sperner.lean) |
-| points of the simplex | `stdSimplex` | [`Results.lean`](FairDivisionKKM/Results.lean) |
+| points of the simplex | `TopComb.simplex` | [`Results.lean`](FairDivisionKKM/Results.lean) |
 | KKM and dual KKM covers | `TopComb.FairDivision.IsKKMCover`, `TopComb.FairDivision.IsDualKKMCover`, `TopComb.FairDivision.simplexFace` | [`FairDivision/KKM.lean`](../../lib/TopComb/FairDivision/KKM.lean) |
 | `d`-polytope, its faces and vertices | `Convex.IsPolytope` with nonempty interior in `EuclideanSpace ℝ (Fin d)`, `Convex.IsFace`, `Set.extremePoints` | [`Polytopal.lean`](FairDivisionKKM/Polytopal.lean) |
 | Sperner coloring of a triangulation of a polytope, rainbow facet | `IsPolytopeSpernerColoring`, `IsRainbowFacet` | [`Polytopal.lean`](FairDivisionKKM/Polytopal.lean) |
@@ -156,7 +156,7 @@ is given by the cumulative function `F` of the black beads, any function continu
 The window `[x, x + b] ⊆ [0, k]` is balanced if `F (x + b) - F x = b / k · (F k - F 0)`.
 
 **Simplex.** Points of the simplex (prices, lengths of consecutive cake pieces) are points of
-Mathlib's `stdSimplex ℝ (Fin (d + 1))`.
+the library's `TopComb.simplex (Fin (d + 1))`.
 
 **KKM covers.** The KKM and dual KKM covers are the library's `IsKKMCover` and `IsDualKKMCover`,
 stated with faces `simplexFace`. Their sets are subsets of the ambient space `Fin (d + 1) → ℝ`,

@@ -580,3 +580,67 @@ info: 'ZeroMeanRoots.putinar_theorem_2' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms ZeroMeanRoots.putinar_theorem_2
+
+#check ZeroMeanRoots.mem_trigMomentBody_iff_exists_measure
+/--
+info: 'ZeroMeanRoots.mem_trigMomentBody_iff_exists_measure' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.mem_trigMomentBody_iff_exists_measure
+
+#check ZeroMeanRoots.measure_eq_of_frontier
+/--
+info: 'ZeroMeanRoots.measure_eq_of_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.measure_eq_of_frontier
+
+#check ZeroMeanRoots.mem_trigMomentBody_iff_exists_harmonic
+/--
+info: 'ZeroMeanRoots.mem_trigMomentBody_iff_exists_harmonic' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.mem_trigMomentBody_iff_exists_harmonic
+
+#check ZeroMeanRoots.exists_eq_sum_poissonKernel_of_frontier
+/--
+info: 'ZeroMeanRoots.exists_eq_sum_poissonKernel_of_frontier' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.exists_eq_sum_poissonKernel_of_frontier
+
+#check ZeroMeanRoots.IsPositiveHarmonic.exists_eq_halfPoisson
+/--
+info: 'ZeroMeanRoots.IsPositiveHarmonic.exists_eq_halfPoisson' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.IsPositiveHarmonic.exists_eq_halfPoisson
+
+#check ZeroMeanRoots.isPositiveHarmonic_halfPoisson
+/--
+info: 'ZeroMeanRoots.isPositiveHarmonic_halfPoisson' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.isPositiveHarmonic_halfPoisson
+
+#check ZeroMeanRoots.hasFourierConstants_halfPoisson
+/--
+info: 'ZeroMeanRoots.hasFourierConstants_halfPoisson' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.hasFourierConstants_halfPoisson
+
+#check ZeroMeanRoots.HasFourierConstants.unique
+/--
+info: 'ZeroMeanRoots.HasFourierConstants.unique' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ZeroMeanRoots.HasFourierConstants.unique

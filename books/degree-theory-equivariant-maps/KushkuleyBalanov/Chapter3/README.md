@@ -7,20 +7,28 @@
 | 44, 49 | Relative Weyl groups, normalizer indices, finiteness at maximal rank | [Normalizer](Normalizer.lean), `card_relativeWeyl_mul`, `remark_3_1`, `remark_3_1_maximalRank` |
 | 45, 71 | Orbit types with equal fixed dimensions and the gcd of their orbit sizes | [EqualTypes](EqualTypes.lean), `mem_equalDimensionTypes_iff`, `corollary_3_12_of_coveringDim` |
 | 47, 49–50 | Stabilization of fixed sets along a dense chain, torus comparison, equality when no stabilizer has maximal rank | [Torus](Torus.lean), `proposition_3_1_a`, `corollary_3_3_a_of_dim`, `corollary_3_5_of_no_maximalRank` |
+| 45–48 | Theorem 3.1 and Corollaries 3.1 and 3.2 for finite groups: normal maps, coefficients `α`, all fixed sets at once | [DegreeFormula](DegreeFormula.lean), `theorem_3_1`, `theorem_3_1_normalizer`, `theorem_3_1_of_normal`, `corollary_3_1`, `corollary_3_2` |
 | 48 | Degree comparison on the whole manifold under fixed-set dimension bounds | [Comparison](Comparison.lean), [EqualTypes](EqualTypes.lean), `theorem_3_1_bottom_equal_types`, `corollary_3_2_a_of_notMem_equalDimensionTypes` |
+| 48 | Example for the condition on the dimensions in Theorem 3.1 and Corollary 3.2(a) | [InvolutionExample](InvolutionExample.lean), `InvolutionExample.example_3_1` |
 | 48, 51–53 | A case of Theorem 3.1: simultaneous formulas on joins with two and three orbit types | [Semifree](Semifree.lean), [Chain](Chain.lean), `corollary_3_1_free_block`, `theorem_3_1_semifree`, `theorem_3_1_three_types` |
 | 48, 51–52 | Restriction to a face, degrees of normal maps, reduction modulo a prime | [JoinComparison](JoinComparison.lean), [NormalDegree](NormalDegree.lean), `corollary_3_7_join`, `corollary_3_7_sign`, `corollary_3_2_b_of_two_rows` |
 | 54–56 | Cap product on excisive triads and detection of local degree at a point | [Cap](Cap.lean), `lemma_3_1`, `lemma_3_2_point`, `lemma_3_3_point`, `lemma_3_4_point` |
-| 55 | Supported Thom cap in products, open tubes and oriented vector bundles (Lemma 3.2 in part) | [ProductCap](ProductCap.lean), [ThomProduct](ThomProduct.lean), [TubeCap](TubeCap.lean), [LocalTubeCap](LocalTubeCap.lean), [ThomTube](ThomTube.lean), [ThomBundle](ThomBundle.lean), `lemma_3_2_product`, `lemma_3_2_closed_tube`, `lemma_3_2`, `lemma_3_2_bundle` |
+| 55 | Supported Thom cap in products, open tubes and oriented vector bundles (cases of Lemma 3.2) | [ProductCap](ProductCap.lean), [ThomProduct](ThomProduct.lean), [TubeCap](TubeCap.lean), [LocalTubeCap](LocalTubeCap.lean), [ThomTube](ThomTube.lean), [ThomBundle](ThomBundle.lean), `lemma_3_2_product`, `lemma_3_2_closed_tube`, `lemma_3_2`, `lemma_3_2_bundle` |
+| 55–57 | Lemma 3.2 for closed submanifolds and Lemma 3.5 for a family of submanifolds | [SubmanifoldDegree](SubmanifoldDegree.lean), `lemma_3_2_submanifold`, `IsAdaptedFamily`, `lemma_3_5_a`, `lemma_3_5_b`, `lemma_3_5_b_general` |
 | 55–56 | Thom class of a linear subspace and vanishing of local degree | [LinearThom](LinearThom.lean), `linearThom_restrict`, `lemma_3_3_submodule`, `lemma_3_4_submodule` |
 | 56–57 | Normal-rank vanishing in a trivial tube, separate from Lemma 3.5(a), and equal normal ranks in a trivial tube (Lemma 3.5(b)) | [NormalSlice](NormalSlice.lean), [NormalDisc](NormalDisc.lean), `lemma_3_5_a_tube`, `lemma_3_5_b_tube`, `tubeNormalMap_eq_zero_iff` |
 | 58–60 | Smooth invariant defining function for the nonprincipal locus on an orthogonal sphere | [Product](Product.lean), `lemma_3_6_orthogonal_principal`, `lemma_3_7_orthogonal` |
+| 58–60 | Lemma 3.6, Lemma A, continuity in Remark 3.2 and Remark 3.3 on compact manifolds | [InvariantFoliation](InvariantFoliation.lean), `lemma_3_6`, `InvariantFoliation`, `lemma_A`, `remark_3_2`, `remark_3_3` |
+| 60 | Remark 3.3 for compact Lie groups | [InvariantFoliationFixed](InvariantFoliationFixed.lean), `remark_3_3_compact`, `remark_3_3_compact_function` |
+| 60 | Remark 3.4: Lemma 3.6, Lemma A and the projection for compact Lie groups | [InvariantFoliationCompact](InvariantFoliationCompact.lean), `remark_3_4_lemma_3_6`, `remark_3_4_lemma_A`, `remark_3_4_projection`, `remark_3_4_orbit_types` |
+| 60 | Remark 3.4: two circles in the torus without a function as in Lemma 3.6 | [SubmanifoldFamilies](SubmanifoldFamilies.lean), `SubmanifoldFamilies.remark_3_4_example` |
 | 60 | Invariant tubes, radial arcs and retraction for semifree orthogonal actions | [SphereTube](SphereTube.lean), `lemma_A_orthogonal`, `remark_3_2_orthogonal`, `sphereTube_strong_deformation` |
 | 60 | Regular neighbourhoods of the higher-isotropy set in a fixed sphere | [StratumProduct](StratumProduct.lean), `remark_3_3_orthogonal_sphere`, `exists_stratumProduct_neighborhood` |
 | 60–61 | Retractions for intersecting fixed spheres and dimensions of projected traces | [ArrangementTube](ArrangementTube.lean), [TubeDimension](TubeDimension.lean), [ArrangementPosition](ArrangementPosition.lean), `exists_higherIsotropy_strong_deformation`, `lemma_B_arrangement` |
 | 61 | General position for a finite family of subspaces | [RegularDimension](RegularDimension.lean), [GeneralPosition](GeneralPosition.lean), `lemma_B_dimension_of_transverse`, `lemma_B_approx`, `lemma_B` |
 | 61 | General position with prescribed values | [RelativePosition](RelativePosition.lean), [FreeComplement](FreeComplement.lean), `lemma_B_relative`, `lemma_B_free_complement` |
-| 62–70 | Ingredient of Lemma 3.8 (not formalized): relative cylinder construction with free complement | [CylinderPosition](CylinderPosition.lean), `lemma_3_8_cylinder_regions`, `lemma_3_8_cylinder_ends` |
+| 62–63 | Lemma 3.8 for `dim Mᴷ ≤ dim Sᴷ`, relative to a closed invariant set | [CylinderZeros](CylinderZeros.lean), `lemma_3_8`, `lemma_3_8_vi`, `ZeroConditions` |
+| 62–70 | Lemma 3.8, case or ingredient: relative cylinder construction with free complement | [CylinderPosition](CylinderPosition.lean), `lemma_3_8_cylinder_regions`, `lemma_3_8_cylinder_ends` |
 | 62–70 | Lemma 3.8, case or ingredient: Preservation of local models at prescribed zeros | [ProtectedCylinder](ProtectedCylinder.lean), `lemma_3_8_cylinder_local`, [CylinderModel](CylinderModel.lean), `lemma_3_8_cylinder_model` |
 | 62–70 | Lemma 3.8, case or ingredient: Semifree representation spheres | [SemifreeCylinder](SemifreeCylinder.lean), `lemma_3_8_semifree_prescribed`, [SemifreeExtension](SemifreeExtension.lean), `lemma_3_8_semifree` |
 | 62–70 | Lemma 3.8, case or ingredient: Local contributions in the semifree case | [RegularIndex](RegularIndex.lean), [NormalIndex](NormalIndex.lean), [NormalContribution](NormalContribution.lean), `HasNormalGerms.fixedContribution` |
@@ -29,7 +37,16 @@
 | 62–70 | Lemma 3.8, case or ingredient: Compatible models for three stabilizers | [ChainCylinder](ChainCylinder.lean), `lemma_3_8_chain_deficit`, `lemma_3_8_chain_relative`, `lemma_3_8_three_stabilizers` |
 | 62–70 | Lemma 3.8, case or ingredient: Zero types, including empty fixed spheres | [ChainZeros](ChainZeros.lean), `lemma_3_8_three_zeros`, `EqualZeroRanks` |
 | 62–70 | Lemma 3.8, case or ingredient: The two successive normal factors | [ChainContribution](ChainContribution.lean), `HasNormalGerms.chainContribution` |
-| 62–70 | Ingredients of Lemma 3.8 (not formalized): gluing over translates, and induction from assumed fixed-set extensions | [StratumExtension](StratumExtension.lean), `existsUnique_stratumExtension`, `IsStratumExtension.bijOn_newTrace`, `lemma_3_8_cylinder_of_finiteTraceSteps`, [StratumInduction](StratumInduction.lean), `lemma_3_8_of_typeModelSteps`, [StratumCylinder](StratumCylinder.lean), `lemma_3_8_cylinder_fixedModels`, `lemma_3_8_cylinder_zeroGerms` |
+| 62–70 | Lemma 3.8, case or ingredient: gluing over translates, and induction from assumed fixed-set extensions | [StratumExtension](StratumExtension.lean), `existsUnique_stratumExtension`, `IsStratumExtension.bijOn_newTrace`, `lemma_3_8_cylinder_of_finiteTraceSteps`, [StratumInduction](StratumInduction.lean), `lemma_3_8_of_typeModelSteps`, [StratumCylinder](StratumCylinder.lean), `lemma_3_8_cylinder_fixedModels`, `lemma_3_8_cylinder_zeroGerms` |
+| 50, 54 | Theorems 3.2 and 3.2′ with one family of integers for all subgroups of maximal rank | [CompactDegreeFamily](CompactDegreeFamily.lean), `theorem_3_2`, `theorem_3_2_maximalRank`, `theorem_3_2'`, `theorem_3_2'_maximalRank` |
+| 51 | Corollary 3.6 for compact Lie groups | [CompactTargets](CompactTargets.lean), `corollary_3_6_maximalRank`, `corollary_3_6_compact`, `corollary_3_6_a`, `corollary_3_6_vanishing`, `corollary_3_6_torus`, `corollary_3_6_e_torus`, `corollary_3_6_e_degree`, `corollary_3_6_e_formula` |
+| 51–53 | Corollaries 3.6–3.10 for finite groups: maps to manifolds, semi-free actions, relations between the coefficients, chains of orbit types | [DegreeCorollaries](DegreeCorollaries.lean), `corollary_3_6`, `corollary_3_7_a`, `corollary_3_7_b`, `corollary_3_8`, `corollary_3_9`, `corollary_3_10`; Corollary 3.10 for a target manifold: [DegreeCorollariesTarget](DegreeCorollariesTarget.lean), `corollary_3_10_target` |
+| 51–54 | Corollaries 3.6 (relative form) and 3.7–3.10 for compact Lie groups | [CompactCorollaries](CompactCorollaries.lean), `corollary_3_6_relative`, `corollary_3_7_c`, `corollary_3_7_d`, `corollary_3_8_compact`, `corollary_3_9_compact`, `corollary_3_10_compact` |
+| 51–54 | Corollaries 3.7–3.10 in relative form; Corollary 3.8 with the orbit types in `O_*(M, N)` only | [RelativeCorollaries](RelativeCorollaries.lean), `corollary_3_7_a_relative`, `corollary_3_7_b_relative`, `corollary_3_7_d_relative`, `corollary_3_8_equalDimension`, `corollary_3_8_compact_equalDimension`, `corollary_3_8_relative`, `corollary_3_9_relative`, `corollary_3_10_relative`, `corollary_3_10_relative_compact`, and the forms with `_target` |
+| 52 | Example for the condition on the isotropy groups in Corollary 3.9 | [ChainExample](ChainExample.lean), `ChainExample.example_3_9` |
+| 53 | Example for the condition on the isotropy groups in Corollary 3.10 | [IncomparableExample](IncomparableExample.lean), `IncomparableExample.example_3_10` |
+| 49–51 | Example for the conditions on dimensions in 3.2(a), 3.3(a), 3.7(d) and 5.3(a) | [BlowDownExample](BlowDownExample.lean), `BlowDownExample.example_3_2_a`, `BlowDownExample.example_3_7_d`, `BlowDownExample.example_5_3_a` |
+| 49–50, 53–54 | Degree formulas for compact Lie groups: tori, subgroups with finite Weyl group, maximal rank, relative form | [CompactDegreeFormula](CompactDegreeFormula.lean), `corollary_3_3`, `corollary_3_4`, `corollary_3_4_types`, `theorem_3_2_a`, `theorem_3_2_b`, `theorem_3_2_c`, `corollary_3_5`, `theorem_3_2'_a`, `theorem_3_2'_b`, `theorem_3_2'_c` |
 | 72 | Counting torus-fixed cosets, Euler characteristic of homogeneous spaces | [Normalizer](Normalizer.lean), [Euler](Euler.lean), `lemma_3_9_fixed_cosets`, `lemma_3_9_of_le_normalizer`, `lemma_3_9_of_finiteIndex`, `lemma_3_9_iff_multiplicativity` |
 
 ## The simultaneous degree formula
@@ -108,7 +125,11 @@ trivialization at each point of A. It does not require a global trivialization.
 
 ## Differences from the book
 
-* The simultaneous formulas are a case of Theorem 3.1: the orthogonal joins with free
+* Theorem 3.1 assumes `dim Mᴷ ≤ dim Sᴷ` for the stabilizers `K` and counts the points of `G/K` that are
+  fixed by `H`, with the coefficient of the corresponding conjugate of `H`, in place of
+  `α(K, H) |N(H, K)|`. The two forms agree for normal `H` and for `H = K`; see `theorem_3_1_normalizer`.
+  The proof does not use Lemma 3.8.
+* The simultaneous formulas on joins are cases of Theorem 3.1: the orthogonal joins with free
   normal factors described above.
   The case of Corollary 3.2(b) is the arithmetic implication from a two-row formula.
   The normal degree comparison for compact Lie groups uses continuous orthogonal
@@ -128,10 +149,11 @@ trivialization at each point of A. It does not require a global trivialization.
   The torus comparison in Corollary 3.3(a) uses finitely many distinct stabilizers
   and a connectivity bound on the target fixed sphere, implied by a strict dimension
   inequality. Corollary 3.5 covers the case of a torus lying in no stabilizer.
-* Lemma 3.1 uses integral singular (co)homology. Lemma 3.2 is formalized for vector
-  bundles, tubes and product tubes, with the pairs above. The relative open set W is
+* Lemma 3.1 uses integral singular (co)homology. Lemma 3.2 is formalized for
+  closed submanifolds and arbitrary W (`lemma_3_2_submanifold`), and separately for vector
+  bundles, tubes and product tubes, with the pairs above. In the latter W is
   the part of the tube over `N ∖ A`, or an open set containing the product tube over
-  `N ∖ A`. A general submanifold with arbitrary W is not covered. The orientation of
+  `N ∖ A`. The orientation of
   the ambient manifold puts the normal coordinates first. The printed lemma cites
   Dold, p. 319, and fixes no order. The other order changes the sign by `(−1)^{nk}`.
   This convention is a reading. For
@@ -142,27 +164,29 @@ trivialization at each point of A. It does not require a global trivialization.
   classes with a cycle from sphere charts proves the vanishing criterion. Lemma
   3.4 needs no chosen complement. These statements use the complement pair of
   the entire inverse image of D.
-* Lemma 3.5 uses a tube given by an open embedding `B × E → M` containing all
+* Lemma 3.5 is formalized for a family of submanifolds in `SubmanifoldDegree.lean`. The
+  results of `NormalDisc.lean` use a tube given by an open embedding `B × E → M` containing all
   zeros and a splitting `V ≃ D × F` with both target factors of positive rank.
   Inside the tube the inverse image of `D × {0}` must lie in the zero section.
   If `dim E > dim F` the degree vanishes (`lemma_3_5_a_tube`). Here the zero
   section has smaller dimension than `D × {0}`, so this is a separate normal-rank
   vanishing lemma and not a case of Lemma 3.5(a). The printed Lemma 3.5(a) treats
-  the opposite inequality under condition (c) and is not formalized. Lemma 3.5(b)
-  is formalized in part, without the further strata of the printed hypotheses.
+  the opposite inequality under condition (c); it is `lemma_3_5_a`. The tube version
+  of Lemma 3.5(b) has no further strata.
   For equal ranks and a path-connected
   base, nonzero degree forces the inverse image to be the whole zero section
   in this tube. Each normal slice has nonzero local degree, and at some centre
   the full map vanishes. Excision and the exact sequence of a triple give
   injectivity for extension of supports into the zero section in positive
   degrees through the normal rank.
-* Lemmas 3.6 and 3.7 use a product of squared displacements on a representation
-  sphere. The manifold differential is nonzero on all sufficiently small positive
+* Lemma 3.6, Lemma A, the continuity in Remark 3.2 and Remark 3.3 are in
+  `InvariantFoliation.lean` for smooth actions on compact manifolds. The remaining items
+  concern representation spheres. There Lemmas 3.6 and 3.7 use a product of squared
+  displacements. The manifold differential is nonzero on all sufficiently small positive
   levels. Passing to the image group accommodates ineffective actions. For
   Lemma 3.7 a directional-derivative estimate for this product takes the place
   of items (iii) and (iv), which concern the book's function.
-* Lemma A and Remarks 3.2 and 3.3 are formalized in part, for representation
-  spheres only. The radial foliation in Lemma A and Remark 3.2 uses a finite semifree
+* On representation spheres the radial foliation in Lemma A and Remark 3.2 uses a finite semifree
   orthogonal action with nontrivial image. Orthogonal projection to the moving directions gives the radius. The
   punctured closed tube is homeomorphic to its smoothly embedded frontier times
   `(0,r]`. Normalized projection to the fixed space is smooth on the open tube
@@ -179,9 +203,8 @@ trivialization at each point of A. It does not require a global trivialization.
   by smooth curves of Lemma A. In place of smoothness on each orbit
   stratum the dimension proof uses finitely many differentiable pieces.
 * For a maximal torus `T`, Lemma 3.9 counts the fixed cosets for all closed `K ≥ T`.
-  The Euler characteristic formula is proved for `T ≤ K ≤ N(T)` and for closed
-  finite-index subgroups. The general formula is reduced to multiplicativity for
-  the bundle with fibre `K/T` over `G/K`.
+  The Euler characteristic formula is `lemma_3_9` in [MaximalRank](MaximalRank.lean), for
+  singular homology, with a form for Čech cohomology and one for `rank K = rank G`.
 
 ## General position and prescribed maps
 
@@ -219,7 +242,9 @@ dimension zero under every time slice of the deformation.
 
 ## Cylinder and induction in Lemma 3.8
 
-Lemma 3.8 is not formalized. The results below are ingredients of its proof.
+Lemma 3.8 is proved in [`CylinderZeros.lean`](CylinderZeros.lean) under the condition `dim Mᴷ ≤ dim
+Sᴷ` for the stabilizers `K`. The results below are separate cases and ingredients of the printed
+proof; `lemma_3_8` does not use them.
 
 Let a finite group act smoothly on a compact metrizable manifold M without
 boundary and by linear isometries on the target. Extend on `M × I` using
@@ -365,24 +390,24 @@ of the required kind on its stabilizer’s fixed cylinder.
 
 ## Not formalized
 
-Lemma 3.8 (pp. 62–70) is formalized only in the cases above. For semifree actions and
-for three stabilizers on representation spheres, the maps have the product form of
-condition (iii) at the zeros and satisfy condition (v). Conditions (i), (ii), (iv) and
-(vi) are not stated, and the normal index is not identified with the coefficient `α`.
-The extendable normal sphere pairs defining `O_**` and the general coefficient `α`
-require compatible choices along the strata. This also affects Proposition 3.1(b).
-Beyond the chain of three stabilizers on representation spheres, Lemma 3.8 requires
-compatible relative Weyl maps near the zeros of earlier stages, especially where the
-fixed sets of incomparable subgroups meet. The treatment of
-spurious orbit types and the identification of the general local-degree coefficients
-are open. Other
-open cases include Lemma 3.2 with general nested ambient supports, Lemma 3.5(a),
-the nested hypotheses of Lemma 3.5(b) beyond trivial tubes and the smooth foliation for
-intersecting strata in Lemma A and Remarks 3.2–3.4. Lemma B on an independent
-manifold with boundary would require control in boundary charts.
+Lemma 3.8 (pp. 62–70) is formalized under the condition `dim Mᴷ ≤ dim Sᴷ`; the treatment on pp.
+64–66 of the orbit types with `dim Mᴷ > dim Sᴷ` is not included. The set `O_**` is not defined; it
+agrees with `O_*` under this condition. Proposition 3.1(b) is not included. Other open cases are the
+bound for the dimension in Remark 3.2 on manifolds, and Remark 3.4 for families of submanifolds with
+a condition on their intersections. Lemma B on an independent manifold with boundary would require
+control in boundary charts.
 
-Theorem 3.1 in general and Theorems 3.2 and 3.2′ require simultaneous control
-of the contributions on every fixed set. This also limits Corollaries 3.1–3.10
-and 3.12 beyond the cases above. Corollary 3.11 requires mod-two degree for
-possibly nonorientable fixed components. The general case of Lemma 3.9 requires
-Euler characteristic multiplicativity for the flag bundle.
+Theorems 3.2 and 3.2′ and Corollaries 3.3–3.5 for compact Lie groups are in
+[`CompactDegreeFormula.lean`](CompactDegreeFormula.lean). One family of integers `b(K)` for all
+subgroups `H` of maximal rank is in [`CompactDegreeFamily.lean`](CompactDegreeFamily.lean).
+Corollary 3.6 is in [`DegreeCorollaries.lean`](DegreeCorollaries.lean) for finite groups and in
+[`CompactTargets.lean`](CompactTargets.lean) for compact Lie groups. Corollaries 3.7–3.10 are in
+[`DegreeCorollaries.lean`](DegreeCorollaries.lean) for finite groups and in
+[`CompactCorollaries.lean`](CompactCorollaries.lean) for compact Lie groups.
+Corollary 3.12 is formalized in the cases above.
+
+Corollary 3.11 is in [`InvolutionDegree.lean`](InvolutionDegree.lean), with degrees modulo two for
+manifolds and fixed components that need not be orientable (`corollary_3_11`), and for integral
+degrees (`corollary_3_11_oriented`, `corollary_3_11_integral`). The components of the fixed set of
+`M` have at most the dimension of the fixed set of `N`; `corollary_3_11_dimension_condition` shows
+that this condition is needed.

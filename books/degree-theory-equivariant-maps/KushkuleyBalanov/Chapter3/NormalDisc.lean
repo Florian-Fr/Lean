@@ -54,7 +54,7 @@ include hp hq hj hz hs
 /-- **Normal-rank vanishing in a trivial tube**, separate from Lemma 3.5(a).
 If the source normal rank exceeds the target normal rank, the local degree
 vanishes. Here the zero section has smaller dimension than `D × {0}`, the
-opposite inequality to the printed Lemma 3.5(a), which is not formalized.
+opposite inequality to the printed Lemma 3.5(a), which is `lemma_3_5_a`.
 The preimage within the tube may be any closed subset of the zero section. -/
 theorem lemma_3_5_a_tube (hr : finrank ℝ F < finrank ℝ E) :
     o.localDegree o' hh f 0 = 0 := by

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Analysis.Convex.StdSimplex
+public import TopComb.Basic.ProbabilitySimplex
 public import Mathlib.Tactic
 
 /-!
@@ -11,11 +11,6 @@ will be closed subsets of this simplex, allowing ties.
 -/
 
 @[expose] public section
-
--- The paper uses the set of barycentric coordinates, rather than the bundled
--- convex-space simplex. Keep Mathlib's legacy set API throughout this package.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
 
 open Set
 open scoped BigOperators
@@ -28,13 +23,13 @@ variable {ι : Type*} [Fintype ι]
 noncomputable def barycenter (ι : Type*) [Fintype ι] : ι → ℝ :=
   fun _ => (Fintype.card ι : ℝ)⁻¹
 
-theorem barycenter_mem [Nonempty ι] : barycenter ι ∈ stdSimplex ℝ ι := by
+theorem barycenter_mem [Nonempty ι] : barycenter ι ∈ simplex ι := by
   constructor
   · intro i
     exact inv_nonneg.mpr (Nat.cast_nonneg _)
   · simp [barycenter, Fintype.card_ne_zero]
 
-theorem simplex_nonempty [Nonempty ι] : (stdSimplex ℝ ι).Nonempty :=
+theorem simplex_nonempty [Nonempty ι] : (simplex ι).Nonempty :=
   ⟨barycenter ι, barycenter_mem⟩
 
 end TopComb.FairDivision

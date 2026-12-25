@@ -226,8 +226,9 @@ theorem exists_isFaceCarriedSubdivision_boundaryComplex [DecidableEq E]
       IsFaceCarriedSubdivision (boundaryComplex P)
         (simplexBoundary (insert w (faceVertices P H))) κ ∧
       (∀ b ∈ insert w (faceVertices P H),
-        faceCarriedSub (boundaryComplex P) κ {b} = simplex {b}) ∧
-      faceCarriedSub (boundaryComplex P) κ (faceVertices P H) = simplex (faceVertices P H) := by
+        faceCarriedSub (boundaryComplex P) κ {b} = PreAbstractSimplicialComplex.simplex {b}) ∧
+      faceCarriedSub (boundaryComplex P) κ (faceVertices P H) =
+        PreAbstractSimplicialComplex.simplex (faceVertices P H) := by
   obtain ⟨hσ, hσc⟩ := card_faceVertices_of_isFacet hP hsimp hd hH
   obtain ⟨w, hwσ, hw, κ, hκ⟩ := exists_isFaceCarriedSubdivision_simplexBoundary
     (isCombinatorialSphere_boundaryComplex hP hsimp hd1 hd) hσ (by omega)

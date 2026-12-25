@@ -1,3 +1,8 @@
+/-
+This file is modified. Source: qinz1yang/differential-geometry at revision
+260d78bde1734eea2c25ed8b015c254d680f481f. The changes are listed in
+`Vendor/DifferentialGeometry/MODIFICATIONS.md`: connectivity of a pair in Newman's theorem.
+-/
 module
 
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
@@ -398,8 +403,8 @@ theorem exists_face_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     (hf : Finset.univ.image v ∈ K.faces)
     (U : Set M) (f : C(K.space, M))
     (hboundary : ∀ x : K.space, x.1 ∈ simplexBoundary v → f x ∈ U)
-    (hU : ∀ b : C(sphere (0 : EuclideanSpace ℝ (Fin (q + 1))) 1, U), b.Nullhomotopic)
-    (hM : ∀ b : C(sphere (0 : EuclideanSpace ℝ (Fin (q + 2))) 1, M), b.Nullhomotopic) :
+    (hc : ∀ g : C(Disk (q + 1), M), (∀ x ∈ diskSphere (q + 1), g x ∈ U) →
+      Nonempty (DiskMembrane g U)) :
     ∃ F : C((coneAttachmentComplex K v hv hf).space, M),
       (∀ x : K.space, F (coneAttachmentSourceMap K v hv hf x) = f x) ∧
       ∀ x : (coneAttachmentComplex K v hv hf).space,
@@ -424,7 +429,7 @@ theorem exists_face_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
   obtain ⟨G, hG₀, hG₁⟩ := exists_affine_cone_membrane_glue
     (coneVertices v) (coneVertices_independent v hv) (Fin.last (q + 2))
     ((coneBaseComplex_finite_faces K hK).isCompact_biUnion
-      (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)) hattach U f₀ hb₀ hU hM
+      (fun s _ => s.finite_toSet.isCompact_convexHull ℝ)) hattach U f₀ hb₀ hc
   have hspace : (coneAttachmentComplex K v hv hf).space =
       (coneBaseComplex K).space ∪ convexHull ℝ (range (coneVertices v)) := by
     rw [coneAttachmentComplex_space, coneBaseComplex_space]
@@ -464,19 +469,18 @@ theorem cone_vertex_roof (v : Fin 1 → E) :
       exact ⟨Fin.last 1, by decide, coneVertices_last v⟩
   rw [simplexFacet, hverts, convexHull_singleton]
 
-theorem exists_vertex_cone_membrane {M : Type*} [TopologicalSpace M] [PathConnectedSpace M]
+theorem exists_vertex_cone_membrane {M : Type*} [TopologicalSpace M]
     (K : SimplicialComplex ℝ E) (hK : K.faces.Finite)
     (v : Fin 1 → E) (hv : AffineIndependent ℝ v)
     (hf : Finset.univ.image v ∈ K.faces)
-    (U : Set M) (hU : U.Nonempty) (f : C(K.space, M)) :
+    (U : Set M) (hU : ∀ x : M, ∃ y ∈ U, Joined x y) (f : C(K.space, M)) :
     ∃ F : C((coneAttachmentComplex K v hv hf).space, M),
       (∀ x : K.space, F (coneAttachmentSourceMap K v hv hf x) = f x) ∧
       ∀ x : (coneAttachmentComplex K v hv hf).space,
         x.1 ∈ (coneSplit (Fin.last 1)).lowerRoof (coneVertices v) → F x ∈ U := by
   let x₀ : K.space := ⟨v 0, K.subset_space hf
     (Finset.mem_image.mpr ⟨0, Finset.mem_univ _, rfl⟩)⟩
-  obtain ⟨y, hy⟩ := hU
-  obtain ⟨p⟩ := PathConnectedSpace.joined (f x₀) y
+  obtain ⟨y, hy, ⟨p⟩⟩ := hU (f x₀)
   let f₀ : C((coneBaseComplex K).space, M) := f.comp
     ⟨(coneBaseHomeomorph K).symm, (coneBaseHomeomorph K).symm.continuous⟩
   let H : C(convexHull ℝ (range (coneVertices v)), M) := p.toContinuousMap.comp

@@ -488,6 +488,7 @@ facets. This reading is confirmed by the author.
 | polynomial time generation of the face table | `Cook.query_test`, `Cook.faceOutput_polyTime`, `Cook.faceOutput_encodes` | [`QueryMachine.lean`](NeuralCodes/QueryMachine.lean) |
 | hardness with bounded row sizes | `Cook.collapseThree_hard`, `Cook.greatnessFive_hard` | [`TableHardness.lean`](NeuralCodes/TableHardness.lean) |
 | NP-completeness in dimension at most three | `collapseThree_complete` | [`BoundedCollapse.lean`](NeuralCodes/BoundedCollapse.lean) |
+| NP-completeness of perfect Morse matchings in dimension at most three (Tancer, arXiv:1211.6254, Theorem 2) | `perfectMorseThree_complete`, `hasPerfectMorseMatching_iff` | [`PerfectMatching.lean`](NeuralCodes/PerfectMatching.lean) |
 | size of the joint link certificate | `LinkCert.link_sum`, `LinkCert.length_bound` | [`LinkSize.lean`](NeuralCodes/LinkSize.lean) |
 | validity of the joint link certificate | `LinkCert.iff_certificate` | [`LinkCompleteness.lean`](NeuralCodes/LinkCompleteness.lean) |
 | polynomial time checking of sparse codes | `LinkCert.sparse_machine` | [`SparseCheck.lean`](NeuralCodes/SparseCheck.lean) |
@@ -650,6 +651,18 @@ empty word. For a binary input of length `k`, including a malformed one, `SAT.ou
 uses the same face tape bound with `m = k + 1` and `n = k + 2`. The local greatness tape
 has at most four times that length. The separate polynomial time theorem for generating
 tables uses the uniform walks and the four-column test above.
+
+### Related results
+
+Related results on convex codes and nerves of convex sets:
+
+| Result | Lean | File |
+| --- | --- | --- |
+| Franke and Muthiah (arXiv:1711.03185): every code has a realization by convex sets, in dimension `k - 1` for `k` nonempty words; the bound is optimal | `isConvexRealizable_card_sub_one`, `isLeast_codimOneCode` | [`ConvexSets.lean`](NeuralCodes/ConvexSets.lean) |
+| Giusti and Itskov (arXiv:1310.3796): contractible links and the no-go theorem, for convex sets that are open in the stimulus space; codes of feedforward networks | `Realization.isContractible_link_of_notMem`, `not_isRelOpenConvex_of_restrict`, `feedforwardCode_ne_of_restrict`, `exists_feedforwardCode_maximalWords_eq` | [`Feedforward.lean`](NeuralCodes/Feedforward.lean) |
+| A code with the properties of the no-go theorem that is realized by convex sets, not all of them open | `exists_restrict_isConvexRealizable` | [`Feedforward.lean`](NeuralCodes/Feedforward.lean) |
+| Curto et al. (arXiv:1508.00150): max intersection-complete codes are convex; on at most four neurons the two properties agree | `Code.IsMaxInterComplete.isConvex`, `isConvex_iff_isMaxInterComplete` | [`MaxIntersection.lean`](NeuralCodes/MaxIntersection.lean) |
+| Wegner (1975): nerves of convex sets in `ℝ^d` are `d`-collapsible, and `d`-collapsible complexes are `d`-Leray | `dCollapsible_nerveSets`, `DCollapsible.isLeray`, `isLeray_nerveSets` | [`WegnerCollapse.lean`](NeuralCodes/WegnerCollapse.lean) |
 
 ## Dependencies
 
@@ -875,6 +888,7 @@ NeuralCodes/SparseSyntax.lean        syntax of sparse codeword tables
 NeuralCodes/SparseCount.lean         testing the number of active bits
 NeuralCodes/SparseCheck.lean         polynomial time verification with syntax checks
 NeuralCodes/BoundedCollapse.lean     NP-completeness in dimension at most three
+NeuralCodes/PerfectMatching.lean     NP-completeness of perfect Morse matchings
 NeuralCodes/SparseGreat.lean         NP-completeness at fixed sparsity at least five
 NeuralCodes/CounterCmd.lean              counter programs and their execution
 NeuralCodes/CounterCopy.lean             clearing, copying and iterating registers
@@ -975,6 +989,10 @@ NeuralCodes/RecognitionHardness.lean     undecidability and completeness in Sect
 NeuralCodes/PromisedInstances.lean       reductions on valid lists of exact sizes
 Audit.lean                        statements and axiom checks
 scripts/verify.sh                 verification of this package
+NeuralCodes/ConvexSets.lean         realizations by convex sets that need not be open
+NeuralCodes/Feedforward.lean        one-layer feedforward networks
+NeuralCodes/MaxIntersection.lean    max intersection-complete codes
+NeuralCodes/WegnerCollapse.lean     d-collapsible and d-Leray nerves
 ```
 
 ## License and authorship

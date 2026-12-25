@@ -7,8 +7,7 @@ Source: doi:10.1016/0001-8708(87)90055-7 — https://doi.org/10.1016/0001-8708(8
 Formalized in this collection; the authors of the paper were not involved.
 
 Discrete and continuous fair splitting of a multicolored necklace among any positive number of
-recipients. The existence assertions in Theorems 1.1, 1.2 and 2.1, including the measure form of
-Theorem 1.2.
+recipients. Theorems 1.1, 1.2 and 2.1 with the statements that the number of cuts is best possible.
 
 Formalization: TopComb library.
 
@@ -27,6 +26,8 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Theorem 1.2 | `TopComb.Necklace.necklace_unitInterval` | proved | d probability measures on [0, 1] without atoms (IsProbabilityMeasure, NullSingletonClass) and q ≥ 1 thieves: there are cuts 0 = t₀ ≤ ⋯ ≤ t_{(q−1)d+1} = 1, repetitions allowed, and an assignment of the closed pieces [t_j, t_{j+1}] to the thieves giving each thief 1/q of every measure. This is the printed statement, with continuity of the measures read as absence of atoms. |
 | Theorem 1.2 (measures on ℝ) | `TopComb.Necklace.necklace_measures` | proved | The same conclusion for atomless probability measures on ℝ with μ([0, 1]) = 1, the cut sequence being a real IsCutSeq from 0 to 1; derived from TopComb.Necklace.splits through the cumulative distribution functions. |
 | Theorem 1.2 (as Theorem 6.6.1 of Matoušek, Using the Borsuk–Ulam theorem) | `UsingBorsukUlam.theorem_6_6_1` | proved | The book package's statement, identical to TopComb.Necklace.necklace_unitInterval and proved by it. |
+| Theorem 1.1 (best possible) | `TopComb.Necklace.exists_necklace_forall_isSplitting_le` | proved | For a ≥ 1 there is a necklace with k a beads of each of q types, the types in consecutive order, for which every k-splitting has at least (k − 1) q cuts. |
+| Theorems 1.2 and 2.1 (best possible) | `TopComb.Necklace.exists_measures_forall_cuts_le` | proved | For the uniform distributions on d consecutive intervals, which form an interval coloring, every division that gives each of q thieves 1/q of each measure has at least (q − 1) d cuts. |
 
 ## Proof locations and audits
 
@@ -37,6 +38,8 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.Necklace.necklace_unitInterval` | [Lean file](../../lib/TopComb/Necklace/Measures.lean) | [Audit](../../lib/Audit/MatousekChapters1to4.lean) |
 | `TopComb.Necklace.necklace_measures` | [Lean file](../../lib/TopComb/Necklace/Measures.lean) | [Audit](../../lib/Audit/MatousekChapters1to4.lean) |
 | `UsingBorsukUlam.theorem_6_6_1` | [Lean file](../../books/using-borsuk-ulam/UsingBorsukUlam/Chapter6.lean) | [Audit](../../books/using-borsuk-ulam/AuditChapter6.lean) |
+| `TopComb.Necklace.exists_necklace_forall_isSplitting_le` | [Lean file](../../lib/TopComb/Necklace/MinimalCuts.lean) | [Audit](../../lib/Audit/MinimalCuts.lean) |
+| `TopComb.Necklace.exists_measures_forall_cuts_le` | [Lean file](../../lib/TopComb/Necklace/MinimalCuts.lean) | [Audit](../../lib/Audit/MinimalCuts.lean) |
 
 ## Differences from the paper
 
@@ -53,8 +56,8 @@ points, of measure zero for atomless measures.
 
 ## Not formalized
 
-- Sharpness assertions in Theorems 1.1 and 2.1 and the paper's additional analytic results have not
-  been mapped to guarded names.
+- Propositions 3.1 and 3.2, the steps of the proof, are not stated separately in the form of the
+  paper; TopComb.Necklace.splits has its own proof by prime powers and gluing.
 
 ## Sources consulted
 

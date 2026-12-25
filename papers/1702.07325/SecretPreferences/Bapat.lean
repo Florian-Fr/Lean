@@ -18,9 +18,6 @@ color permutation, sum to exactly `(d+1)!`.
 -/
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 namespace SecretPreferences
 
 /-- **Bapat's colorful Sperner lemma** (Theorem 3.5 of arXiv:1701.04955): for `n + 1` Sperner
@@ -28,7 +25,7 @@ labelings `c₀, …, c_n` of a finite triangulation of the standard simplex, th
 and an ordering `v₀, …, v_n` of its vertices such that `{c₀(v₀), …, c_n(v_n)}` consists of all
 `n + 1` colors. -/
 theorem bapat {n : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (c : Fin (n + 1) → (Fin (n + 1) → ℝ) → Fin (n + 1)) (hc : ∀ j, IsSpernerLabeling T (c j)) :
     ∃ σ ∈ T.faces, σ.card = n + 1 ∧ ∃ v : Fin (n + 1) → Fin (n + 1) → ℝ,
       Finset.univ.image v = σ ∧ Finset.univ.image (fun j => c j (v j)) = Finset.univ :=
@@ -39,7 +36,7 @@ theorem bapat {n : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ
 pairs `(σ, v)` of a facet `σ` and an ordering `v₀, …, v_n` of its vertices such that
 `{c₀(v₀), …, c_n(v_n)}` consists of all `n + 1` colors. -/
 theorem bapat_count {n : ℕ} {T : Geometry.SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (c : Fin (n + 1) → (Fin (n + 1) → ℝ) → Fin (n + 1)) (hc : ∀ j, IsSpernerLabeling T (c j)) :
     (n + 1).factorial ≤ {p : Finset (Fin (n + 1) → ℝ) × (Fin (n + 1) → Fin (n + 1) → ℝ) |
       p.1 ∈ T.faces ∧ p.1.card = n + 1 ∧ Finset.univ.image p.2 = p.1 ∧

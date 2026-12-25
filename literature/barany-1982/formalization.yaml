@@ -3,7 +3,7 @@ version: v0.4
 project:
   name: A generalization of Carathéodory's theorem in Lean
   description: Colorful Carathéodory theorem, with additional consequences in convex geometry. Theorem
-    2.1 in the finite-set, origin-centered form.
+    2.1, its versions with a prescribed point and for convex cones, and a point in many simplices.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -18,12 +18,13 @@ sources:
   year: 1982
   venue: Discrete Mathematics 40(2–3), 141–152
   url: https://doi.org/10.1016/0012-365X(82)90115-7
-  location: Theorem 2.1 in the finite-set, origin-centered form.
+  location: Theorem 2.1, its versions with a prescribed point and for convex cones, and a point in many
+    simplices.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Theorem 2.1 in the finite-set, origin-centered form.
+  scope: Theorem 2.1, its versions with a prescribed point and for convex cones, and a point in many simplices.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -33,6 +34,22 @@ status:
   main_results:
   - declaration: ColorfulKomiya.theorem_3_1
     file: ../../papers/1710.07722/ColorfulKomiya/ColorfulCaratheodory.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_mem_convexHull_insert_range
+    file: ../../lib/TopComb/Convex/VeryColorfulCaratheodory.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_mem_span_nnreal_range
+    file: ../../lib/TopComb/Convex/VeryColorfulCaratheodory.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.card_le_card_filter_mem_convexHull_range
+    file: ../../lib/TopComb/Convex/VeryColorfulCaratheodory.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_choose_sub_le_card_filter_mem_convexHull
+    file: ../../lib/TopComb/Convex/FirstSelection.lean
     sorry_count: 0
     axioms: *id001
 automation:
@@ -45,7 +62,9 @@ fidelity:
   divergences: The Lean statement has finite input sets and normalizes a=0. Generality in the paper is
     recovered by translation and ordinary Carathéodory; no separate wrapper was located. The finite-set
     form is the one stated in Theorem 3.1 of arXiv:1710.07722, where it is derived from the colorful polytopal
-    KKMS theorem of that paper; the introduction there states the theorem for arbitrary subsets.
+    KKMS theorem of that paper; the introduction there states the theorem for arbitrary subsets. The results
+    other than Theorem 2.1 are compared with their restatements in arXiv:2108.08804, arXiv:math/0506003
+    and arXiv:1107.3380; their numbers in the paper are not confirmed.
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
@@ -59,10 +78,34 @@ alignment:
     note: For k+1 finite sets X_i in ℝᵏ with 0 in every convex hull, selects one x_i from each with 0
       in the hull of the selections. The printed sets can be arbitrary and the point a arbitrary; ordinary
       Carathéodory reduces each set to finite and translation sends a to 0.
+  - source: Version with a prescribed point
+    lean: TopComb.exists_mem_convexHull_insert_range
+    module: ../../lib/TopComb/Convex/VeryColorfulCaratheodory.lean
+    status: proved
+    note: For at least d sets with x in every convex hull and any point v, points z_i of the sets with
+      x in the convex hull of v and the z_i.
+  - source: Version for convex cones
+    lean: TopComb.exists_mem_span_nnreal_range
+    module: ../../lib/TopComb/Convex/VeryColorfulCaratheodory.lean
+    status: proved
+    note: For at least d nonempty sets in dimension d whose convex cones contain x, points z_i of the
+      sets whose convex cone contains x.
+  - source: Number of rainbow simplices
+    lean: TopComb.card_le_card_filter_mem_convexHull_range
+    module: ../../lib/TopComb/Convex/VeryColorfulCaratheodory.lean
+    status: proved
+    note: If x lies in the convex hulls of all sets but A_i, at least |A_i| choices of one point from
+      each set have x in their convex hull.
+  - source: A point in many simplices
+    lean: TopComb.exists_choose_sub_le_card_filter_mem_convexHull
+    module: ../../lib/TopComb/Convex/FirstSelection.lean
+    status: proved
+    note: For n points in dimension d, some point lies in at least (d+1)^(-d) (C(n,d+1) - (d^2/d!) n^d)
+      simplices; the error term is explicit.
 literature:
   survey_row: 39
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: dd151d7d0de827675640fc039705960448ef6f97
   publication_approved: true
   source_basis: primary
   topics:
@@ -71,6 +114,9 @@ literature:
   - https://www.sciencedirect.com/science/article/pii/0012365X82901157/pdf#page=1 (Theorem 2.1, p. 141)
   - https://www.sciencedirect.com/science/article/pii/0012365X82901157
   - https://arxiv.org/abs/1710.07722 (Theorem 3.1 and introduction, restatement attributed to the paper)
-  formalization_credit: papers/1710.07722
+  - https://arxiv.org/abs/2108.08804
+  - https://arxiv.org/abs/math/0506003
+  formalization_credit: papers/1710.07722 and lib/TopComb/Convex
   audit_files:
+  - lib/Audit/VeryColorfulCaratheodory.lean
   - papers/1710.07722/Audit.lean

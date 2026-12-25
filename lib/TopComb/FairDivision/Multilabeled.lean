@@ -15,8 +15,6 @@ labelings and labels on a single face.
 noncomputable section
 
 -- The triangulation API uses the set of barycentric coordinates.
-set_option linter.deprecated false
-
 open Geometry Finset
 
 namespace TopComb.FairDivision
@@ -26,11 +24,11 @@ variable {d m : ℕ} {T : SimplicialComplex ℝ (Fin (d + 1) → ℝ)}
 /-- There is a face on which the labeling incidences support a nonnegative
 matrix with prescribed probability vectors as row and column sums. -/
 theorem exists_label_transport (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (d + 1)))
+    (hspace : T.space = simplex (Fin (d + 1)))
     (ℓ : Fin m → (Fin (d + 1) → ℝ) → Fin (d + 1))
     (hℓ : ∀ i, IsSpernerLabeling T (ℓ i))
-    {a : Fin m → ℝ} (ha : a ∈ stdSimplex ℝ (Fin m))
-    {b : Fin (d + 1) → ℝ} (hb : b ∈ stdSimplex ℝ (Fin (d + 1))) :
+    {a : Fin m → ℝ} (ha : a ∈ simplex (Fin m))
+    {b : Fin (d + 1) → ℝ} (hb : b ∈ simplex (Fin (d + 1))) :
     ∃ s ∈ T.faces, ∃ w : Fin m → Fin (d + 1) → ℝ, (∀ i j, 0 ≤ w i j) ∧
       (∀ i, ∑ j, w i j = a i) ∧ (∀ j, ∑ i, w i j = b j) ∧
       ∀ i j, j ∉ s.image (ℓ i) → w i j = 0 := by
@@ -47,14 +45,14 @@ theorem exists_label_transport (hfin : T.faces.Finite)
     rw [labelingMap_zero_of_not_mem_image hfin (ℓ i) hs hxs hj, mul_zero]
 
 private theorem uniform_mem {n : ℕ} (hn : 0 < n) :
-    (fun _ : Fin n => (1 : ℝ) / n) ∈ stdSimplex ℝ (Fin n) := by
+    (fun _ : Fin n => (1 : ℝ) / n) ∈ simplex (Fin n) := by
   refine ⟨fun _ => by positivity, ?_⟩
   simp only [sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp
 
 private theorem quota_mem {n : ℕ} (hm : 0 < m) (hn : 0 < n) (k : Fin m → ℕ)
     (hk : ∀ i, 0 < k i) (hs : ∑ i, k i = m + n - 1) :
-    (fun i => ((k i : ℝ) - 1 + 1 / m) / n) ∈ stdSimplex ℝ (Fin m) := by
+    (fun i => ((k i : ℝ) - 1 + 1 / m) / n) ∈ simplex (Fin m) := by
   refine ⟨fun i => div_nonneg (add_nonneg ?_ (by positivity)) (by positivity), ?_⟩
   · exact sub_nonneg.mpr (by exact_mod_cast hk i)
   · have hsum : ∑ i, (k i : ℝ) + 1 = (m : ℝ) + n := by
@@ -77,7 +75,7 @@ private theorem quota_le {n k : ℕ} (hm : 0 < m) (hn : 0 < n)
 /-- Meunier–Su, Theorem 2.1(1). One face attains all the prescribed
 multiplicities of distinct labels, and every label occurs. -/
 theorem multilabeled_sperner_rows (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (d + 1)))
+    (hspace : T.space = simplex (Fin (d + 1)))
     (ℓ : Fin m → (Fin (d + 1) → ℝ) → Fin (d + 1))
     (hℓ : ∀ i, IsSpernerLabeling T (ℓ i))
     (hm : 0 < m) (k : Fin m → ℕ) (hk : ∀ i, 0 < k i) (hs : ∑ i, k i = m + d) :
@@ -97,7 +95,7 @@ theorem multilabeled_sperner_rows (hfin : T.faces.Finite)
 /-- Meunier–Su, Theorem 2.1(2). Each label occurs on the chosen face
 under at least the specified number of different labelings. -/
 theorem multilabeled_sperner_columns (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (d + 1)))
+    (hspace : T.space = simplex (Fin (d + 1)))
     (ℓ : Fin m → (Fin (d + 1) → ℝ) → Fin (d + 1))
     (hℓ : ∀ i, IsSpernerLabeling T (ℓ i))
     (hm : 0 < m) (k : Fin (d + 1) → ℕ) (hk : ∀ j, 0 < k j) (hs : ∑ j, k j = m + d) :

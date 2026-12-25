@@ -8,9 +8,8 @@ Source: doi:10.1007/BF01139914 — https://doi.org/10.1007/BF01139914
 Formalized in this collection; the authors of the paper were not involved.
 
 Extremal properties of periodic Chebyshev systems invariant under a cyclic translation, in
-particular zero-mean trigonometric polynomials. A consequence of the main theorem: zero-mean
-trigonometric polynomials of degree at most d have a root on every closed arc of normalized length
-d/(d+1).
+particular zero-mean trigonometric polynomials. The measure formula for trigonometric polynomials,
+the lower bound for invariant Chebyshev systems, and the consequences for zeros on arcs.
 
 Formalization: papers/2503.19729.
 
@@ -24,6 +23,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Paper | Lean | Status | Note |
 | --- | --- | --- | --- |
+| Unnumbered Theorem, equation (15), trigonometric polynomials | `TopComb.isLeast_measure_nonneg_trigPoly` | proved | The least measure of {f ≥ 0} for real trigonometric polynomials f of degree at most d with mean zero on the circle of length T is T/(d+1). The minimum is attained. |
+| Unnumbered Theorem, equation (15), lower bound for Chebyshev systems | `TopComb.le_measure_nonneg_of_chebyshev` | proved-weaker | For a space of continuous functions that is invariant under the rotation by T/(d+1) and in which nonconstant functions take each value at most 2d times, {f ≥ 0} has measure at least T/(d+1) for every f of mean zero. |
+| Lower bound for sparse trigonometric polynomials | `TopComb.le_measure_nonneg_trigPoly` | proved | The bound T/m if no frequency is divisible by m. |
 | Unnumbered Theorem, equation (15) (trigonometric zero-arc consequence) | `ZeroMeanRoots.theorem_2_1` | proved | Spectrum contained in {1,...,d} (hence zero mean) on circumference-one circle; root in every closed arc of length d/(d+1). Original infimum formula for measure of nonnegative set is 2π/(d+1) over zero-mean polynomials for translation-invariant Chebyshev systems. A root-free closed arc forces one sign on an open neighborhood, contradicting the lower bound applied to the opposite sign. |
 | Unnumbered Theorem, zero-arc consequence (spectrum form) | `ZeroMeanRoots.trigPoly_exists_zero_arc` | proved-weaker | A stronger form of the trigonometric consequence: the frequencies may be any set S of positive integers with \|S\| ≤ d, and every such polynomial has a zero on every closed arc of length d/(d+1) of S¹ = ℝ/ℤ. Like theorem_2_1 it does not give the measure formula (15). |
 | Zero-arc form for Chebyshev spaces (Theorem 4.2 of arXiv:2503.19729, attributed there to the paper) | `ZeroMeanRoots.babenko_chebyshev_volume` | proved-weaker | A (2d+1)-dimensional space W of continuous functions on S¹ containing the constants, in which every nonconstant function takes each value at most 2d times, has a closed arc of length d/(d+1) on which every f ∈ W of mean zero (arc-length measure) has a zero. Translation invariance is not assumed, and only one arc is asserted; for a translation-invariant W this gives a zero on every such arc. The printed theorem concerns the infimum of the measure of nonnegative sets for cyclically invariant Chebyshev systems, which is not stated. |
@@ -33,6 +35,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean | Source | Audit |
 | --- | --- | --- |
+| `TopComb.isLeast_measure_nonneg_trigPoly` | [Lean file](../../lib/TopComb/Circle/ZeroMeanMeasure.lean) | [Audit](../../lib/Audit/ZeroMeanMeasure.lean) |
+| `TopComb.le_measure_nonneg_of_chebyshev` | [Lean file](../../lib/TopComb/Circle/ZeroMeanMeasure.lean) | [Audit](../../lib/Audit/ZeroMeanMeasure.lean) |
+| `TopComb.le_measure_nonneg_trigPoly` | [Lean file](../../lib/TopComb/Circle/ZeroMeanMeasure.lean) | [Audit](../../lib/Audit/ZeroMeanMeasure.lean) |
 | `ZeroMeanRoots.theorem_2_1` | [Lean file](../../papers/2503.19729/ZeroMeanRoots/Babenko.lean) | [Audit](../../papers/2503.19729/Audit.lean) |
 | `ZeroMeanRoots.trigPoly_exists_zero_arc` | [Lean file](../../papers/2503.19729/ZeroMeanRoots/Babenko.lean) | [Audit](../../papers/2503.19729/Audit.lean) |
 | `ZeroMeanRoots.babenko_chebyshev_volume` | [Lean file](../../papers/2503.19729/ZeroMeanRoots/Chebyshev.lean) | [Audit](../../papers/2503.19729/Audit.lean) |
@@ -40,10 +45,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Differences from the paper
 
-The original theorem determines an infimum of Lebesgue measures of nonnegative sets, also for
-general cyclically invariant Chebyshev systems, and an extremal functional constant e(Φ_n)=n+1
-(equation (16)). The Lean result only establishes the zero-arc consequence for trigonometric
-polynomials.
+The formula (15) is proved for trigonometric polynomials, and its lower bound also for
+rotation-invariant spaces of Chebyshev type; the lower bound follows from averaging over the
+rotations by multiples of T/(d+1).
 
 In ZeroMeanRoots.theorem_2_1 the circle is S¹ = ℝ/ℤ, the arcs are the images of [a, a + d/(d+1)],
 and a trigonometric polynomial of degree at most d and mean zero is ∑_{k=1}^{d} (a_k sin 2πkt + b_k
@@ -53,8 +57,8 @@ by Babenko's method.
 
 ## Not formalized
 
-- The measure formula (15), extremizers and sharpness, general Chebyshev systems, functional
-  constant (16) and quadrature lemma are not captured by this declaration.
+- Sharpness of (15) for general cyclically invariant Chebyshev systems, the functional constant
+  e(Φₙ) = n + 1 in (16), and the quadrature lemma.
 
 ## Sources consulted
 

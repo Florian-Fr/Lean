@@ -2,9 +2,9 @@
 version: v0.4
 project:
   name: An extremal problem for polynomials in Lean
-  description: 'Extremal properties of periodic Chebyshev systems invariant under a cyclic translation,
-    in particular zero-mean trigonometric polynomials. A consequence of the main theorem: zero-mean trigonometric
-    polynomials of degree at most d have a root on every closed arc of normalized length d/(d+1).'
+  description: Extremal properties of periodic Chebyshev systems invariant under a cyclic translation,
+    in particular zero-mean trigonometric polynomials. The measure formula for trigonometric polynomials,
+    the lower bound for invariant Chebyshev systems, and the consequences for zeros on arcs.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -19,14 +19,14 @@ sources:
   year: 1984
   venue: Mathematical Notes 35(3), 181–186; Russian original Matematicheskie Zametki 35(3), 349–356
   url: https://doi.org/10.1007/BF01139914
-  location: 'A consequence of the main theorem: zero-mean trigonometric polynomials of degree at most
-    d have a root on every closed arc of normalized length d/(d+1).'
+  location: The measure formula for trigonometric polynomials, the lower bound for invariant Chebyshev
+    systems, and the consequences for zeros on arcs.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: 'A consequence of the main theorem: zero-mean trigonometric polynomials of degree at most d have
-    a root on every closed arc of normalized length d/(d+1).'
+  scope: The measure formula for trigonometric polynomials, the lower bound for invariant Chebyshev systems,
+    and the consequences for zeros on arcs.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -34,6 +34,18 @@ status:
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: TopComb.isLeast_measure_nonneg_trigPoly
+    file: ../../lib/TopComb/Circle/ZeroMeanMeasure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.le_measure_nonneg_of_chebyshev
+    file: ../../lib/TopComb/Circle/ZeroMeanMeasure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.le_measure_nonneg_trigPoly
+    file: ../../lib/TopComb/Circle/ZeroMeanMeasure.lean
+    sorry_count: 0
+    axioms: *id001
   - declaration: ZeroMeanRoots.theorem_2_1
     file: ../../papers/2503.19729/ZeroMeanRoots/Babenko.lean
     sorry_count: 0
@@ -57,19 +69,36 @@ automation:
       an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
-  divergences: The original theorem determines an infimum of Lebesgue measures of nonnegative sets, also
-    for general cyclically invariant Chebyshev systems, and an extremal functional constant e(Φ_n)=n+1
-    (equation (16)). The Lean result only establishes the zero-arc consequence for trigonometric polynomials.
-    In ZeroMeanRoots.theorem_2_1 the circle is S¹ = ℝ/ℤ, the arcs are the images of [a, a + d/(d+1)],
-    and a trigonometric polynomial of degree at most d and mean zero is ∑_{k=1}^{d} (a_k sin 2πkt + b_k
-    cos 2πkt). All the Lean statements are proved by the topological argument of arXiv:2503.19729, not
-    by Babenko's method.
+  divergences: The formula (15) is proved for trigonometric polynomials, and its lower bound also for
+    rotation-invariant spaces of Chebyshev type; the lower bound follows from averaging over the rotations
+    by multiples of T/(d+1). In ZeroMeanRoots.theorem_2_1 the circle is S¹ = ℝ/ℤ, the arcs are the images
+    of [a, a + d/(d+1)], and a trigonometric polynomial of degree at most d and mean zero is ∑_{k=1}^{d}
+    (a_k sin 2πkt + b_k cos 2πkt). All the Lean statements are proved by the topological argument of arXiv:2503.19729,
+    not by Babenko's method.
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
+  - source: Unnumbered Theorem, equation (15), trigonometric polynomials
+    lean: TopComb.isLeast_measure_nonneg_trigPoly
+    module: ../../lib/TopComb/Circle/ZeroMeanMeasure.lean
+    status: proved
+    note: The least measure of {f ≥ 0} for real trigonometric polynomials f of degree at most d with mean
+      zero on the circle of length T is T/(d+1). The minimum is attained.
+  - source: Unnumbered Theorem, equation (15), lower bound for Chebyshev systems
+    lean: TopComb.le_measure_nonneg_of_chebyshev
+    module: ../../lib/TopComb/Circle/ZeroMeanMeasure.lean
+    status: proved-weaker
+    note: For a space of continuous functions that is invariant under the rotation by T/(d+1) and in which
+      nonconstant functions take each value at most 2d times, {f ≥ 0} has measure at least T/(d+1) for
+      every f of mean zero.
+  - source: Lower bound for sparse trigonometric polynomials
+    lean: TopComb.le_measure_nonneg_trigPoly
+    module: ../../lib/TopComb/Circle/ZeroMeanMeasure.lean
+    status: proved
+    note: The bound T/m if no frequency is divisible by m.
   - source: Unnumbered Theorem, equation (15) (trigonometric zero-arc consequence)
     lean: ZeroMeanRoots.theorem_2_1
     module: ../../papers/2503.19729/ZeroMeanRoots/Babenko.lean
@@ -104,7 +133,7 @@ alignment:
 literature:
   survey_row: 54
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: 20bc43843649f5621fe982ae26a7122d85f340f2
   publication_approved: true
   source_basis: primary
   topics:
@@ -118,4 +147,5 @@ literature:
     paper; reference list for title, venue, volume and pages)
   formalization_credit: papers/2503.19729
   audit_files:
+  - lib/Audit/ZeroMeanMeasure.lean
   - papers/2503.19729/Audit.lean

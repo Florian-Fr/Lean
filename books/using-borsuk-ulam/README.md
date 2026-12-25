@@ -389,7 +389,7 @@ Theorem*", and in addition:
 * `Nerve/TwoCones.lean`, `Nerve/Gluing.lean` and the vendored PaperLib's
   `ContiguityRealization.lean`: a complex covered by two contractible subcomplexes is the
   suspension of their intersection, and contiguous simplicial maps are homotopic;
-* `MassPartition/Masses.lean` and `Connectivity/` with `Spaces/QuotientJoinTopology.lean`: the ham
+* `MassPartition/HamSandwich.lean` and `Connectivity/` with `Spaces/QuotientJoinTopology.lean`: the ham
   sandwich theorem for measures and the connectivity of joins;
 * the vendored PaperLib's Kneser and Schrijver graphs, the Hurewicz theorem and stellar moves of
   combinatorial spheres, and TauCeti's realizations, subdivisions and homotopy extension;

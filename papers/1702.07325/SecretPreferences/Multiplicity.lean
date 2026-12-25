@@ -15,9 +15,6 @@ The genericity condition in Theorem 2 then forces a full-dimensional facet.
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Geometry
 open scoped BigOperators Pointwise
 
@@ -53,12 +50,12 @@ theorem mult_isLatticePoint
 
 /-- The sum of `m` Sperner label maps is onto `m • Δ`, including `m = 0`. -/
 theorem sum_labelingMap_surjective (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (ℓ : Fin m → (Fin (n + 1) → ℝ) → Fin (n + 1))
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j))
     {y : Fin (n + 1) → ℝ}
-    (hy : y ∈ (m : ℝ) • stdSimplex ℝ (Fin (n + 1))) :
-    ∃ x ∈ stdSimplex ℝ (Fin (n + 1)), ∑ j, labelingMap T hfin (ℓ j) x = y := by
+    (hy : y ∈ (m : ℝ) • TopComb.simplex (Fin (n + 1))) :
+    ∃ x ∈ TopComb.simplex (Fin (n + 1)), ∑ j, labelingMap T hfin (ℓ j) x = y := by
   obtain ⟨p, hp, hpy⟩ := Set.mem_smul_set.mp hy
   by_cases hm : m = 0
   · subst m
@@ -94,11 +91,11 @@ theorem sum_labelingMap_mem_convexHull (hfin : T.faces.Finite)
 /-- Surjectivity already gives a face whose multiplicity hull contains the
 specified point; no genericity is needed for this statement. -/
 theorem exists_face_mult_hull (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (ℓ : Fin m → (Fin (n + 1) → ℝ) → Fin (n + 1))
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j))
     {y : Fin (n + 1) → ℝ}
-    (hy : y ∈ (m : ℝ) • stdSimplex ℝ (Fin (n + 1))) :
+    (hy : y ∈ (m : ℝ) • TopComb.simplex (Fin (n + 1))) :
     ∃ s ∈ T.faces, y ∈ convexHull ℝ (mult ℓ '' (s : Set _)) := by
   obtain ⟨x, hx, hxy⟩ := sum_labelingMap_surjective hfin hspace ℓ hℓ hy
   obtain ⟨s, hs, hxs⟩ := T.mem_space_iff.mp (hspace ▸ hx)
@@ -107,11 +104,11 @@ theorem exists_face_mult_hull (hfin : T.faces.Finite)
 /-- **Theorem 2**: a generic point of the scaled simplex belongs to the
 multiplicity hull of a full-dimensional triangulation face. -/
 theorem thm2 (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (ℓ : Fin m → (Fin (n + 1) → ℝ) → Fin (n + 1))
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j))
     {y : Fin (n + 1) → ℝ}
-    (hy : y ∈ (m : ℝ) • stdSimplex ℝ (Fin (n + 1)))
+    (hy : y ∈ (m : ℝ) • TopComb.simplex (Fin (n + 1)))
     (hgen : ∀ S : Finset (Fin (n + 1) → ℝ), S.card ≤ n →
       (∀ s ∈ S, IsLatticePoint m s) → y ∉ convexHull ℝ (S : Set _)) :
     ∃ s ∈ T.faces, s.card = n + 1 ∧
@@ -130,11 +127,11 @@ theorem thm2 (hfin : T.faces.Finite)
 
 /-- Theorem 2 with the paper's explicit maximal-face conclusion. -/
 theorem thm2_facet (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (ℓ : Fin m → (Fin (n + 1) → ℝ) → Fin (n + 1))
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j))
     {y : Fin (n + 1) → ℝ}
-    (hy : y ∈ (m : ℝ) • stdSimplex ℝ (Fin (n + 1)))
+    (hy : y ∈ (m : ℝ) • TopComb.simplex (Fin (n + 1)))
     (hgen : ∀ S : Finset (Fin (n + 1) → ℝ), S.card ≤ n →
       (∀ s ∈ S, IsLatticePoint m s) → y ∉ convexHull ℝ (S : Set _)) :
     ∃ s ∈ T.facets, s.card = n + 1 ∧

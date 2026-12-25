@@ -13,8 +13,7 @@ simplices, for the pairs `(T, τ)` with `τ ⊄ T`: `f(T) ∩ f(τ)` lies in the
 of `τ` up to a set of dimension `≤ dim T + dim τ - d`. The assembly of Prop. 7 has to keep this
 along the moves of Lemma 6.
 
-* `GenPos f T τ`: that property, in the form of the hypotheses `hgp`, `hTgp` of
-  `weber_lemma6_prop7_gp`.
+* `GenPos f T τ`: that property.
 * `genPos_of_vertexGeneric`: a vertex-generic map affine on a subdivision of `K` is in general
   position on every pair `(T, τ)` with `τ ⊄ T` (the start map; vertex-generic values are dense,
   `exists_vertexGeneric_approx`). Through `finrank_inf_le_of_vertexGeneric`: the affine spans of

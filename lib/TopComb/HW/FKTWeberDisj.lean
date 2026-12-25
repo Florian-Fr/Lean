@@ -1,33 +1,24 @@
 module
 
-public import TopComb.HW.FKTProduct
+public import TopComb.HW.FKTWeberGP
+public import TopComb.MW.PLB.GenPos
 
 @[expose] public section
 
 /-!
-# Step B of Weber's theorem: the disjointness of (vi)–(vii) of Lemma 5 as stated (W4)
+# Step B of Weber's theorem: faces that meet `σ` cleanly miss the double points (W4)
 
-`weber_vi` and `weber_vii` (`HW/FKTWeberGP.lean`) give Weber's `C₃` and `C₄` meeting the images
-of given faces `T` of `K` only in `Y = (C₁ ∪ C₂) ∩ S` resp. in `X = C₁ ∪ C₂ ∪ C₃` ([We67, §6],
-(vi), (vii) of the proof of Lemma 5). Weber states `C₃ ∩ f₁(V) = ∅` (`V` the link of `η^r` in
-the faces of `Q`, the faces of the star of `σ^r` that precede `σ^q`) and that `C₄` misses
-`f₁(Q)` and the images of the faces not adjacent to `σ^p`. Here it is shown that `Y` and `X` miss
-those images, so these hold as stated.
-
-The reason: a face `T` of `L` that precedes `τ = σ^q`, or is disjoint from `σ = σ^p`, meets `σ`
-cleanly, and `f` is injective on `|L|`; so `f(T) ∩ f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)`
-(`image_inter_inter_subset`). The common face `ρ = σ ∩ τ` (Weber's `σ^r`) misses the link sphere
-`S` (`image_face_inter_link_eq_empty`) and the outer slice `τ₂` (`disjoint_image_outerSlice`),
-while the traces meet `S` and the faces of `σ`, `τ` only in double points of `f(σ) ∩ f(τ)`.
+A face `T` of `L` that precedes `τ = σ^q`, or is disjoint from `σ = σ^p`, meets `σ` cleanly, and `f`
+is injective on `|L|`; so `f(T) ∩ f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)` (`image_inter_inter_subset`). This is
+the reason for the disjointness in (vi), (vii) of the proof of Weber's Lemma 5 ([We67, §6]).
 
 * `image_inter_inter_subset`, `image_inter_subset_boundary_left`,
   `image_inter_subset_boundary_right`, `clean_of_disjoint`, `not_subset_of_rank_lt`,
-  `not_subset_of_disjoint`: the faces of `Q` and the faces not adjacent to `σ` in the situation
-  of `WeberProp7Stmt`.
-* `image_face_inter_link_eq_empty`, `disjoint_image_outerSlice`: `f(ρ)` misses `S` and `f(τ₂)`.
-* `disjoint_link_of_inter`, `disjoint_union_of_inter`: `Y` and `X` miss `f(T)`.
-* `weber_vi_disjoint`, `weber_vii_disjoint`: **(vi) `C₃ ∩ f₁(V) = ∅` and (vii) 1) `C₄` misses
-  `f₁(Q)` and the images of the faces not adjacent to `σ^p`**, as stated by Weber.
+  `not_subset_of_disjoint`, `prop7_face_hyps`: the faces of `Q` and the faces not adjacent to `σ`
+  in the situation of `WeberProp7Stmt`.
+* `disjoint_image_outerSlice`: `f(σ ∩ τ)` misses the image of the outer slice.
+* `disjoint_link_of_inter`, `disjoint_union_of_inter`: `Y = (C₁ ∪ C₂) ∩ S` and
+  `X = C₁ ∪ C₂ ∪ C₃` miss `f(T)`.
 -/
 
 noncomputable section
@@ -130,19 +121,7 @@ theorem not_subset_of_notMem {S : Set (Finset (Fin (N + 1)))} {σ T : Finset (Fi
     (hσS : σ ∉ S) (hdown : ∀ τ ∈ S, ∀ τ' ⊆ τ, τ'.Nonempty → τ' ∈ S) (hσ : σ.Nonempty)
     (hT : T ∈ S) : ¬ σ ⊆ T := fun h => hσS (hdown T hT σ h hσ)
 
-/-! ### The common face misses the link sphere and the outer slice -/
-
-/-- **The common face misses the link sphere.** If `γ ∈ L₁` has at least as many vertices as the
-face `ρ` of `K` (`γ` top-dimensional in `ρ`), then `f(ρ) ∩ S = ∅` (Weber: `S^{m-r-1}` does not
-meet `f₁(σ^r)`). -/
-theorem image_face_inter_link_eq_empty {K : Cx N} {L₁ : SimplicialComplex ℝ (Fin (N + 1) → ℝ)}
-    (hL₁ : IsSubdiv K L₁) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hfL : AffOn L₁ f)
-    {γ : Finset (Fin (N + 1) → ℝ)} (hγ : γ ∈ L₁.faces) {m : ℕ}
-    (Φ : TubeFrame (fun e : γ => f e.1) m) [Nonempty γ] {lam δ : ℝ} (hδ : 0 < δ)
-    {ρ : Finset (Fin (N + 1))} (hρK : ρ ∈ K.faces)
-    (hfar : FarCond L₁ f (face ρ) (bary γ) (Φ.gauge lam δ)) (hcard : #ρ ≤ #γ) :
-    f '' face ρ ∩ Φ.link δ = ∅ :=
-  (dimLE_image_face_link hL₁ hfL hγ Φ hδ hρK hfar).eq_empty (by omega)
+/-! ### The common face misses the outer slice -/
 
 /-- The outer slice from a point `b` of a convex set `F` through a set `Λ` missing `F` misses
 `F`. -/
@@ -211,66 +190,6 @@ theorem disjoint_union_of_inter {f : (Fin (N + 1) → ℝ) → Fin d → ℝ}
   · exact h1 y hy1 hyT
   · exact h1 y (hC₂b ⟨hy2, hTσ ⟨hyT, hC₂ hy2⟩⟩) hyT
   · exact Set.disjoint_left.1 hC₃ hy3 hyT
-
-/-! ### (vi) and (vii) 1) as stated -/
-
-/-- **(vi) of Lemma 5 as stated: `C₃ ∩ f₁(V) = ∅`** ([We67, §6]). In the situation of
-`weber_vi`, let moreover `C₁` and `C₂` meet the link sphere `S` only in `f(σ) ∩ f(τ)` (the double
-set), let `S` miss `f(σ ∩ τ)` (`image_face_inter_link_eq_empty`), and let the faces `Tⱼ` satisfy
-`f(Tⱼ) ∩ f(σ) ∩ f(τ) ⊆ f(σ ∩ τ)` (for the faces of `Q`: `image_inter_inter_subset`). Then `C₃`
-can be chosen as in `weber_vi` and **disjoint from every `f(Tⱼ)`**; since `C₃ ⊆ S`, this is
-`C₃ ∩ f₁(V) = ∅` for `f₁(V) = ⋃ⱼ f(Tⱼ) ∩ S`. -/
-theorem weber_vi_disjoint {K : Cx N} {L₁ : SimplicialComplex ℝ (Fin (N + 1) → ℝ)}
-    (hL₁ : IsSubdiv K L₁) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hfL : AffOn L₁ f)
-    {γ : Finset (Fin (N + 1) → ℝ)} (hγ : γ ∈ L₁.faces) {m : ℕ}
-    (Φ : TubeFrame (fun e : γ => f e.1) m) [Nonempty γ] {lam δ : ℝ} (hδ : 0 < δ)
-    {X : Set (Fin (N + 1) → ℝ)} (hfar : FarCond L₁ f X (bary γ) (Φ.gauge lam δ))
-    {σ τ : Finset (Fin (N + 1))} (hσK : σ ∈ K.faces) (hτK : τ ∈ K.faces) (hσX : face σ ⊆ X)
-    (hτX : face τ ⊆ X) {C₁ C₂ : Set (Fin d → ℝ)} (hC₁ : C₁ ⊆ f '' face τ)
-    (hC₂ : C₂ ⊆ f '' face σ) (h12 : C₁ ∩ f '' face σ ⊆ C₂) (h21 : C₂ ∩ f '' face τ ⊆ C₁)
-    (hC₁S : C₁ ∩ Φ.link δ ⊆ f '' face σ) (hC₂S : C₂ ∩ Φ.link δ ⊆ f '' face τ)
-    (hρS : f '' face (σ ∩ τ) ∩ Φ.link δ = ∅)
-    {k : ℤ} (hYp : IsCompactPolyhedron ((C₁ ∪ C₂) ∩ Φ.link δ))
-    (hYne : ((C₁ ∪ C₂) ∩ Φ.link δ).Nonempty) (hYk : DimLE ((C₁ ∪ C₂) ∩ Φ.link δ) k)
-    (hk : 2 * k + 3 ≤ m) (hσk : k + #σ + 1 ≤ d) (hτk : k + #τ + 1 ≤ d) {r : ℕ}
-    (T : Fin r → Finset (Fin (N + 1))) (hTK : ∀ j, T j ∈ K.faces) (hTX : ∀ j, face (T j) ⊆ X)
-    (hTk : ∀ j, k + #(T j) + 1 ≤ d)
-    (hTQ : ∀ j, f '' face (T j) ∩ f '' face σ ∩ f '' face τ ⊆ f '' face (σ ∩ τ)) :
-    ∃ C₃ : Set (Fin d → ℝ), (∃ z, Collapses C₃ {z}) ∧ IsCompactPolyhedron C₃ ∧
-      DimLE C₃ (k + 1) ∧ (C₁ ∪ C₂) ∩ Φ.link δ ⊆ C₃ ∧ C₃ ⊆ Φ.link δ ∧
-      C₃ ∩ f '' face σ = C₂ ∩ Φ.link δ ∧ C₃ ∩ f '' face τ = C₁ ∩ Φ.link δ ∧
-      ∀ j, Disjoint C₃ (f '' face (T j)) := by
-  obtain ⟨C₃, hcol, hp, hk', hYC, hCS, hσ, hτ, hT⟩ := weber_vi hL₁ hfL hγ Φ hδ hfar hσK hτK
-    hσX hτX hC₁ hC₂ h12 h21 hYp hYne hYk hk hσk hτk T hTK hTX hTk
-  refine ⟨C₃, hcol, hp, hk', hYC, hCS, hσ, hτ, fun j => Set.disjoint_left.2 fun y hy hyT => ?_⟩
-  exact Set.disjoint_left.1 (disjoint_link_of_inter hC₁ hC₂ hC₁S hC₂S hρS (hTQ j))
-    (hT j ⟨hy, hyT⟩) hyT
-
-/-- **(vii) 1) of Lemma 5 as stated: `C₄` misses `f₁(Q)` and the images of the faces not
-adjacent to `σ^p`** ([We67, §6]). In the situation of `weber_vii`, if `X = C₁ ∪ C₂ ∪ C₃` misses
-`f(Tⱼ)` (`disjoint_union_of_inter`), then `C₄` can be chosen as in `weber_vii` and disjoint from
-every `f(Tⱼ)`. -/
-theorem weber_vii_disjoint {K : Cx N} {L₁ : SimplicialComplex ℝ (Fin (N + 1) → ℝ)}
-    (hL₁ : IsSubdiv K L₁) {f : (Fin (N + 1) → ℝ) → Fin d → ℝ} (hfL : AffOn L₁ f)
-    {ι : Type*} [Fintype ι] [Nonempty ι] {a : ι → Fin d → ℝ} {m : ℕ} (Φ : TubeFrame a m)
-    {lam δ : ℝ} (hlam : 0 < lam) (hδ : 0 < δ) {σ τ : Finset (Fin (N + 1))}
-    (hσK : σ ∈ K.faces) (hτK : τ ∈ K.faces) {C₁ C₂ C₃ A₁ A₂ : Set (Fin d → ℝ)}
-    (hA₁ : A₁ ⊆ f '' face τ) (hA₂ : A₂ ⊆ f '' face σ) (hC₁ : C₁ ⊆ A₁) (hC₂ : C₂ ⊆ A₂)
-    (h1 : (C₂ ∪ C₃) ∩ A₁ ⊆ C₁) (h2 : (C₁ ∪ C₃) ∩ A₂ ⊆ C₂) {k : ℤ}
-    (hXp : IsCompactPolyhedron (C₁ ∪ C₂ ∪ C₃)) (hXne : (C₁ ∪ C₂ ∪ C₃).Nonempty)
-    (hXk : DimLE (C₁ ∪ C₂ ∪ C₃) k) (hk : 2 * k + 3 ≤ d)
-    (hXG : ∀ y ∈ C₁ ∪ C₂ ∪ C₃, 1 ≤ Φ.gauge lam δ y) (hσk : k + #σ + 1 ≤ d)
-    (hτk : k + #τ + 1 ≤ d) {r : ℕ} (T : Fin r → Finset (Fin (N + 1)))
-    (hTK : ∀ j, T j ∈ K.faces) (hTk : ∀ j, k + #(T j) + 1 ≤ d)
-    (hXT : ∀ j, Disjoint (C₁ ∪ C₂ ∪ C₃) (f '' face (T j))) :
-    ∃ C₄ : Set (Fin d → ℝ), (∃ z, Collapses C₄ {z}) ∧ IsCompactPolyhedron C₄ ∧
-      DimLE C₄ (k + 1) ∧ C₁ ∪ C₂ ∪ C₃ ⊆ C₄ ∧
-      C₄ ∩ {y | Φ.gauge lam δ y ≤ 1} ⊆ C₁ ∪ C₂ ∪ C₃ ∧ C₄ ∩ A₁ = C₁ ∧ C₄ ∩ A₂ = C₂ ∧
-      ∀ j, Disjoint C₄ (f '' face (T j)) := by
-  obtain ⟨C₄, hcol, hp, hk', hXC, hN, hA₁', hA₂', hT⟩ := weber_vii hL₁ hfL Φ hlam hδ hσK hτK
-    hA₁ hA₂ hC₁ hC₂ h1 h2 hXp hXne hXk hk hXG hσk hτk T hTK hTk
-  refine ⟨C₄, hcol, hp, hk', hXC, hN, hA₁', hA₂', fun j => Set.disjoint_left.2 fun y hy hyT => ?_⟩
-  exact Set.disjoint_left.1 (hXT j) (hT j ⟨hy, hyT⟩) hyT
 
 /-! ### The faces of `Q` and the faces not adjacent to `σ` in the situation of Prop. 7 -/
 

@@ -3,8 +3,8 @@ version: v0.4
 project:
   name: On a common generalization of Borsuk's and Radon's theorem in Lean
   description: Generalizes Borsuk–Ulam and Radon to convex polytope boundaries and opposite support faces;
-    extends to compact convex bodies and set-valued maps. Only the topological Radon theorem for a simplex,
-    a special case of Theorem 1, is formalized.
+    extends to compact convex bodies and set-valued maps. Theorems 1–4 for polytopes, convex bodies and
+    set-valued maps, and the corollary on facets for simplices.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -20,12 +20,14 @@ sources:
   year: 1979
   venue: Acta Mathematica Academiae Scientiarum Hungaricae 34(3–4), 347–350
   url: https://doi.org/10.1007/BF01896131
-  location: Only the topological Radon theorem for a simplex, a special case of Theorem 1, is formalized.
+  location: Theorems 1–4 for polytopes, convex bodies and set-valued maps, and the corollary on facets
+    for simplices.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Only the topological Radon theorem for a simplex, a special case of Theorem 1, is formalized.
+  scope: Theorems 1–4 for polytopes, convex bodies and set-valued maps, and the corollary on facets for
+    simplices.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -33,6 +35,22 @@ status:
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: TopComb.exists_disjoint_exposed_faces
+    file: ../../lib/TopComb/Convex/OppositePoints.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_opposite_points
+    file: ../../lib/TopComb/Convex/OppositePoints.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_opposite_points_setValued
+    file: ../../lib/TopComb/Convex/OppositePoints.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_mem_image_facets
+    file: ../../lib/TopComb/Convex/OppositePoints.lean
+    sorry_count: 0
+    axioms: *id001
   - declaration: ColorfulBU.theorem_4_1
     file: ../../papers/2309.14539/ColorfulBU/Simplex.lean
     sorry_count: 0
@@ -52,17 +70,41 @@ automation:
       an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
-  divergences: 'The survey''s attribution of a simplex theorem is narrower than the primary paper; Theorem
-    1 is for arbitrary polytopes. Lean requires continuity on the full simplex rather than just boundary
-    (extension to Euclidean target is possible), and does not provide general opposite-face/point statements.
-    Of the three simplex forms, ColorfulBU.theorem_4_1 is the strongest: the two faces are complementary,
-    spanned by a set J of vertices and by its complement, with points x, y in them and f x = f y.'
+  divergences: 'The statements follow the description of Theorems 1–4 in an earlier comparison with the
+    printed paper; the wording of these declarations has not been compared with the print. The domain
+    is a compact convex set in a real vector space of finite dimension greater than that of the target;
+    Theorem 1 asks for a polytope with interior points, given as the convex hull of a finite set. ColorfulBU.theorem_4_1
+    is the strongest of the simplex forms: the two faces are complementary.'
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
+  - source: Theorem 1
+    lean: TopComb.exists_disjoint_exposed_faces
+    module: ../../lib/TopComb/Convex/OppositePoints.lean
+    status: proved
+    note: A continuous map from the boundary of a (d+1)-dimensional polytope to ℝᵈ maps points of two
+      disjoint faces to one point; the faces are the two support faces of a linear functional.
+  - source: Theorems 2, 2′ and 3
+    lean: TopComb.exists_opposite_points
+    module: ../../lib/TopComb/Convex/OppositePoints.lean
+    status: proved
+    note: A continuous map from the boundary of a compact convex set of dimension d + 1 to ℝᵈ identifies
+      two points at which some nonzero linear functional attains its maximum and its minimum.
+  - source: Theorem 4
+    lean: TopComb.exists_opposite_points_setValued
+    module: ../../lib/TopComb/Convex/OppositePoints.lean
+    status: proved
+    note: 'The same for upper semicontinuous maps with nonempty compact convex values: the values at two
+      opposite points intersect.'
+  - source: Corollary on the images of the facets, for simplices
+    lean: TopComb.exists_mem_image_facets
+    module: ../../lib/TopComb/Convex/OppositePoints.lean
+    status: proved
+    note: The images of the facets of a (d+1)-simplex under a continuous map from its boundary to ℝᵈ have
+      a common point.
   - source: Theorem 1 (simplex case)
     lean: ColorfulBU.theorem_4_1
     module: ../../papers/2309.14539/ColorfulBU/Simplex.lean
@@ -84,7 +126,7 @@ alignment:
 literature:
   survey_row: 12
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: 6d2e9fe98
   publication_approved: true
   source_basis: primary
   topics:
@@ -95,9 +137,10 @@ literature:
   - J. Matoušek, Using the Borsuk–Ulam Theorem, Theorem 5.1.2 (topological Radon theorem, attributed to
     this paper)
   - https://arxiv.org/abs/1605.05141 (Skopenkov, §1.1)
-  formalization_credit: Paper package papers/2309.14539 (ColorfulBU), AI coding agents under the direction
-    of Florian Frick
+  formalization_credit: TopComb and paper package papers/2309.14539 (ColorfulBU); AI coding agents under
+    the direction of Florian Frick
   audit_files:
   - books/using-borsuk-ulam/AuditChapter5.lean
+  - lib/Audit/OppositePoints.lean
   - lib/Audit/Tverberg.lean
   - papers/2309.14539/Audit.lean

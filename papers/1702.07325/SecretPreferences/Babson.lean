@@ -13,9 +13,6 @@ on a face containing that preimage.
 @[expose] public section
 
 noncomputable section
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set Geometry
 open scoped BigOperators
 
@@ -24,7 +21,7 @@ namespace SecretPreferences
 /-- Theorem 3 (Babson's theorem): the requested label counts can be attained
 simultaneously whenever they are positive and sum to `n + m`. -/
 theorem thm3 {n m : ℕ} {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (n + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = TopComb.simplex (Fin (n + 1)))
     (ℓ : Fin m → (Fin (n + 1) → ℝ) → Fin (n + 1))
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j))
     (k : Fin m → ℕ) (hk : ∀ j, 0 < k j) (hsum : ∑ j, k j = n + m) :
@@ -51,7 +48,7 @@ theorem thm3 {n m : ℕ} {T : SimplicialComplex ℝ (Fin (n + 1) → ℝ)}
   obtain ⟨x, hx, heq⟩ := weighted_labelingMap_surjective hfin hspace ℓ hℓ a ha0 ha1
     (barycenter_mem (ι := Fin (n + 1)))
   obtain ⟨s, hs, hxs⟩ := T.mem_space_iff.mp (hspace ▸ hx)
-  have hq (j : Fin m) : labelingMap T hfin (ℓ j) x ∈ stdSimplex ℝ (Fin (n + 1)) :=
+  have hq (j : Fin m) : labelingMap T hfin (ℓ j) x ∈ TopComb.simplex (Fin (n + 1)) :=
     labelingMap_mem hfin hspace (ℓ j) hx
   refine ⟨s, hs, fun j => ?_⟩
   let L := s.image (ℓ j)

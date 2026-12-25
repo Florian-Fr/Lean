@@ -464,3 +464,51 @@ axioms are exactly `propext`, `Classical.choice` and `Quot.sound`.
 /-- info: 'SignRank.theorem_38' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms SignRank.theorem_38
+
+/-! ### Order types, labelled polytopes and set systems -/
+
+#check SignRank.ncard_chirotopes_le
+#check SignRank.mem_faceSets_iff
+#check SignRank.faceSets_eq_of_orderType_eq
+#check SignRank.ncard_orderTypes_le_explicit
+#check SignRank.ncard_orderTypes_le
+#check SignRank.ncard_labelledPolytopes_le
+#check SignRank.card_realizableMatrices_le_separations
+#check SignRank.two_pow_le_entropy
+#check SignRank.half_sub_lt_realizationDim
+
+/-- info: 'SignRank.ncard_chirotopes_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.ncard_chirotopes_le
+
+/-- info: 'SignRank.mem_faceSets_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.mem_faceSets_iff
+
+/-- info: 'SignRank.faceSets_eq_of_orderType_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.faceSets_eq_of_orderType_eq
+
+/-- info: 'SignRank.ncard_orderTypes_le_explicit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.ncard_orderTypes_le_explicit
+
+/-- info: 'SignRank.ncard_orderTypes_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.ncard_orderTypes_le
+
+/-- info: 'SignRank.ncard_labelledPolytopes_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.ncard_labelledPolytopes_le
+
+/-- info: 'SignRank.card_realizableMatrices_le_separations' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.card_realizableMatrices_le_separations
+
+/-- info: 'SignRank.two_pow_le_entropy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.two_pow_le_entropy
+
+/-- info: 'SignRank.half_sub_lt_realizationDim' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms SignRank.half_sub_lt_realizationDim

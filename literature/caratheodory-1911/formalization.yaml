@@ -3,9 +3,10 @@ version: v0.4
 project:
   name: Über den Variabilitätsbereich der Fourier’schen Konstanten von positiven harmonischen Funktionen
     in Lean
-  description: The boundary of the trigonometric moment body consists precisely of the barycenters of
-    at most n points of the curve. §12(b)–(d) on boundary points and uniqueness for finitely supported
-    probabilities.
+  description: The Fourier constants of the positive harmonic functions with value 1/2 at the center form
+    the convex hull of the trigonometric moment curve; a boundary point belongs to exactly one such function,
+    a combination of at most n Poisson kernels. §12(b)–(d) on boundary points, for all probability measures,
+    and the statements on positive harmonic functions.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -20,12 +21,14 @@ sources:
   year: 1911
   venue: Rendiconti del Circolo Matematico di Palermo 32, 193–217
   url: https://zenodo.org/records/1428450
-  location: §12(b)–(d) on boundary points and uniqueness for finitely supported probabilities.
+  location: §12(b)–(d) on boundary points, for all probability measures, and the statements on positive
+    harmonic functions.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: §12(b)–(d) on boundary points and uniqueness for finitely supported probabilities.
+  scope: §12(b)–(d) on boundary points, for all probability measures, and the statements on positive harmonic
+    functions.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -41,6 +44,22 @@ status:
     file: ../../papers/2503.19729/ZeroMeanRoots/TrigMoments.lean
     sorry_count: 0
     axioms: *id001
+  - declaration: ZeroMeanRoots.measure_eq_of_frontier
+    file: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ZeroMeanRoots.mem_trigMomentBody_iff_exists_measure
+    file: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ZeroMeanRoots.mem_trigMomentBody_iff_exists_harmonic
+    file: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ZeroMeanRoots.exists_eq_sum_poissonKernel_of_frontier
+    file: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    sorry_count: 0
+    axioms: *id001
 automation:
   methods:
   - method: agent
@@ -50,12 +69,11 @@ automation:
 fidelity:
   divergences: Put θ = 2πt in (8). In (1) the constant term is 1/2. The coordinates in §13 are the averages
     of cos(jθ) and sin(jθ) with positive weights summing to one. Thus no factor of 2 or π is needed in
-    the Lean moments. Lean orders the coordinates by frequency. In §12(d) the competing mass distribution
-    of total mass one is arbitrary. The proof discusses point masses, and §12(e) explicitly discusses
-    continuous distributions. Lean quantifies over finitely supported weights with no cardinality restriction
-    on the competitor. The separate declaration trig_quadrature gives d + 1 nodes throughout the body.
-    For an interior point extend the segment from a point of the curve through the interior point to the
-    boundary and apply (c). This is a consequence, not one of the assertions (b)–(d).
+    the Lean moments. Lean orders the coordinates by frequency. The proof uses the Herglotz representation
+    of holomorphic functions with nonnegative real part, which is in TauCeti. The separate declaration
+    trig_quadrature gives d + 1 nodes throughout the body. For an interior point extend the segment from
+    a point of the curve through the interior point to the boundary and apply (c). This is a consequence,
+    not one of the assertions (b)–(d).
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
@@ -68,16 +86,38 @@ alignment:
     status: proved
     note: For d ≥ 1 a point lies on the boundary exactly when it has a probability representation on at
       most d points.
-  - source: §12(d), pp. 203–204
+  - source: §12(d), pp. 203–204 (point masses)
     lean: ZeroMeanRoots.boundary_exists_unique
     module: ../../papers/2503.19729/ZeroMeanRoots/TrigMoments.lean
-    status: proved-weaker
-    note: The boundary representation is unique among all finitely supported probability weights, without
-      a bound on the size of the competing support.
+    status: proved
+    note: The boundary representation is unique among all finitely supported probability weights.
+  - source: §12(d), pp. 203–204 (all distributions)
+    lean: ZeroMeanRoots.measure_eq_of_frontier
+    module: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    status: proved
+    note: A boundary point is the moment vector of exactly one Borel probability measure on the circle,
+      and this measure has at most d atoms and no other part.
+  - source: Moments of distributions
+    lean: ZeroMeanRoots.mem_trigMomentBody_iff_exists_measure
+    module: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    status: proved
+    note: The moment vectors of the probability measures form the convex hull of the curve.
+  - source: Range of the Fourier constants
+    lean: ZeroMeanRoots.mem_trigMomentBody_iff_exists_harmonic
+    module: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    status: proved
+    note: A point lies in the convex hull of the curve iff it consists of the first d pairs of Fourier
+      constants of a positive harmonic function on the open unit disk with value 1/2 at 0.
+  - source: Uniqueness for boundary points
+    lean: ZeroMeanRoots.exists_eq_sum_poissonKernel_of_frontier
+    module: ../../papers/2503.19729/ZeroMeanRoots/PositiveHarmonic.lean
+    status: proved
+    note: For a boundary point there is exactly one such function, half a convex combination of at most
+      d Poisson kernels.
 literature:
   survey_row: 133
   coverage: mostly
-  review_base: 1e3f4f1331994f6dc70da92a2ffcb40c754df6b3
+  review_base: e0507962d
   publication_approved: true
   source_basis: primary
   topics:

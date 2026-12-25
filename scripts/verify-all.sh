@@ -5,6 +5,8 @@
 # library, with warnings as errors) and replays its own modules through Lean's kernel.
 # LEANCHECKER may name another command for the replay of one module, called as `leanchecker -v MODULE`
 # inside `lake env`; without it every module is replayed with `leanchecker`.
+# With KEEP_GOING=1 a failure does not stop the run: the other packages are checked too, and the
+# script ends with the list of those that failed and exit code 1.
 set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 # `leanchecker A` replays every module whose name has `A` as a prefix, so a module `A` next to a
@@ -32,9 +34,22 @@ if [[ -n "$collisions" ]]; then
   echo "$collisions" >&2
   exit 1
 fi
-"$root/lib/scripts/verify.sh"
+failed=()
+verify() {
+  if [[ -z "${KEEP_GOING:-}" ]]; then
+    "$1/scripts/verify.sh"
+  elif ! "$1/scripts/verify.sh"; then
+    echo "FAILED: ${1#"$root"/}"
+    failed+=("${1#"$root"/}")
+  fi
+}
+verify "$root/lib"
 shopt -s nullglob
 for p in "$root"/papers/*/ "$root"/books/*/ "$root"/examples/*/; do
-  "$p/scripts/verify.sh"
+  verify "${p%/}"
 done
+if [[ ${#failed[@]} -gt 0 ]]; then
+  echo "Failed verifications: ${failed[*]}"
+  exit 1
+fi
 echo "All verifications passed."

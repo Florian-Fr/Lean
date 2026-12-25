@@ -3,7 +3,7 @@ version: v0.4
 project:
   name: A Note on Masspartitions by Hyperplanes in Lean
   description: Reductions for the Grünbaum–Hadwiger–Ramos problem of equipartitions of masses by hyperplanes.
-    Lemma 2.2 (dimension drop).
+    Lemmas 2.1 and 2.2, and the computation that combines them for Corollary 3.1.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -18,12 +18,12 @@ sources:
   year: 2010
   venue: arXiv preprint (dated 31 December 2009)
   url: https://arxiv.org/abs/1001.0193
-  location: Lemma 2.2 (dimension drop).
+  location: Lemmas 2.1 and 2.2, and the computation that combines them for Corollary 3.1.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Lemma 2.2 (dimension drop).
+  scope: Lemmas 2.1 and 2.2, and the computation that combines them for Corollary 3.1.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -37,6 +37,18 @@ status:
     axioms: *id001
   - declaration: TopComb.MassPartition.MassEquipartPropK.dimension_drop
     file: ../../lib/TopComb/MassPartition/DimensionDrop.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.MassPartition.massDelta_succ_le_two_mul
+    file: ../../lib/TopComb/MassPartition/Reductions.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.MassPartition.massDelta_add_le_mul_two_pow
+    file: ../../lib/TopComb/MassPartition/CombinedReductions.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.MassPartition.massDelta_add_le_massDelta_two_pow
+    file: ../../lib/TopComb/MassPartition/CombinedReductions.lean
     sorry_count: 0
     axioms: *id001
 automation:
@@ -53,8 +65,7 @@ fidelity:
     TopComb.MassPartition.massDelta_add_le gives the iterated bound Δ(j, k) + r ≤ Δ(j+r, k).
 review:
   status: agent-reviewed
-  notes: Statement-level comparison recorded in the literature survey; the differences are confirmed by
-    the maintainer.
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
@@ -69,17 +80,34 @@ alignment:
     module: ../../lib/TopComb/MassPartition/DimensionDrop.lean
     status: proved
     note: If (d+1, k, j+1) is admissible then so is (d, k, j).
+  - source: Lemma 2.1
+    lean: TopComb.MassPartition.massDelta_succ_le_two_mul
+    module: ../../lib/TopComb/MassPartition/Reductions.lean
+    status: proved
+    note: Δ(j, k + 1) ≤ Δ(2 j, k), masses counted first.
+  - source: Lemma 2.1, iterated
+    lean: TopComb.MassPartition.massDelta_add_le_mul_two_pow
+    module: ../../lib/TopComb/MassPartition/CombinedReductions.lean
+    status: proved
+    note: Δ(j, k + i) ≤ Δ(2^i j, k).
+  - source: Reduction in the proof of Corollary 3.1
+    lean: TopComb.MassPartition.massDelta_add_le_massDelta_two_pow
+    module: ../../lib/TopComb/MassPartition/CombinedReductions.lean
+    status: proved
+    note: 'For 1 ≤ k ≤ h and r ≤ 2^q: Δ(2^q + r, h) + 2^{h−k} (2^q − r) ≤ Δ(2^{q+1+(h−k)}, k).'
 literature:
   survey_row: 113
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: b5f88cf4aa6688333e7034ecc5f0ddda742df5d8
   publication_approved: true
   source_basis: primary
   topics:
   - fair-division
   source_evidence:
-  - 'https://arxiv.org/abs/1001.0193 (TeX e-print: Lemma 2.2 and the definition of masses; read on 2026-12-21)'
-  formalization_credit: TopComb library (lib/TopComb/MassPartition/DimensionDrop.lean); the conclusion
-    is credited to the paper, the proof is by another route
+  - https://arxiv.org/abs/1001.0193 (TeX e-print, complete)
+  formalization_credit: TopComb library (lib/TopComb/MassPartition/); the conclusions are credited to
+    the paper, the proof of Lemma 2.2 is by another route
   audit_files:
+  - lib/Audit/CombinedReductions.lean
   - lib/Audit/Literature.lean
+  - lib/Audit/MassPartitionScheme.lean

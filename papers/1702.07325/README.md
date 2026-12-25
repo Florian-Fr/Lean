@@ -54,7 +54,7 @@ other sections of 1701.04955 (Sections 2 and 4), which are outside this package.
 
 | Paper | Lean | File |
 | --- | --- | --- |
-| prices and cake-piece lengths | `stdSimplex` | [`Rental.lean`](SecretPreferences/Rental.lean) |
+| prices and cake-piece lengths | `TopComb.simplex` | [`Rental.lean`](SecretPreferences/Rental.lean) |
 | KKM and dual KKM covers | `IsKKMCover`, `IsDualKKMCover`, `simplexFace` | [`FairDivision/KKM.lean`](../../lib/TopComb/FairDivision/KKM.lean) |
 | Sperner labelings | `TopComb.FairDivision.IsSpernerLabeling` | [`FairDivision/Sperner.lean`](../../lib/TopComb/FairDivision/Sperner.lean) |
 | label multiplicities, lattice points | `mult`, `IsLatticePoint` | [`Multiplicity.lean`](SecretPreferences/Multiplicity.lean) |
@@ -62,7 +62,7 @@ other sections of 1701.04955 (Sections 2 and 4), which are outside this package.
 | the point `y = (2 − 3ε, 2ε, ε)` of §6 | `exampleY` | [`Example.lean`](SecretPreferences/Example.lean) |
 
 **Prices.** Prices and cake-piece lengths are points of the standard simplex
-`stdSimplex ℝ (Fin (m + 1))`: nonnegative real coordinates summing to one. For `m` known roommates
+`TopComb.simplex (Fin (m + 1))`: nonnegative real coordinates summing to one. For `m` known roommates
 there are `m+1` rooms.
 
 **Rental preferences.** `D i p` is the set of rooms that roommate `i` accepts at prices `p`, so

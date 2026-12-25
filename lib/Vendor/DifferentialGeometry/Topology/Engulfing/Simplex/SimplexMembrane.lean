@@ -1,3 +1,8 @@
+/-
+This file is modified. Source: qinz1yang/differential-geometry at revision
+260d78bde1734eea2c25ed8b015c254d680f481f. The changes are listed in
+`Vendor/DifferentialGeometry/MODIFICATIONS.md`: connectivity of a pair in Newman's theorem.
+-/
 module
 
 public import DifferentialGeometry.Topology.Engulfing.Newman.Membrane.NewmanMembrane
@@ -425,14 +430,56 @@ theorem exists_affine_cone_membrane {q : ℕ} {M : Type*} [TopologicalSpace M]
     rw [hc₁ x]
     exact (g' ⟨s.roofReflection v hv x.1, hr x.1 x.2⟩).2
 
+/-- The cone membrane for a pair `(M, U)` in which maps of disks with boundary in `U` deform
+into `U`: the disk membrane is composed with a map of the simplex to the disk that carries the facet
+to the base and the opposite roof to the roof. -/
+theorem exists_affine_cone_membrane_of_compress {q : ℕ} {M : Type*} [TopologicalSpace M]
+    (v : Fin (q + 3) → E) (hv : AffineIndependent ℝ v) (a : Fin (q + 3))
+    (U : Set M) (f : C(simplexFacet v a, M))
+    (hboundary : ∀ x : simplexFacet v a, x.1 ∈ (coneSplit a).lowerRoof v → f x ∈ U)
+    (hc : ∀ g : C(Disk (q + 1), M), (∀ x ∈ diskSphere (q + 1), g x ∈ U) →
+      Nonempty (DiskMembrane g U)) :
+    ∃ F : C(convexHull ℝ (range v), M),
+      (∀ x : simplexFacet v a, F ⟨x.1, simplexFacet_subset_convexHull v a x.2⟩ = f x) ∧
+      (∀ x : (coneSplit a).lowerRoof v,
+        F ⟨x.1, (coneSplit a).lowerRoof_subset_simplex v x.2⟩ ∈ U) := by
+  have : Nonempty {i : Fin (q + 3) // i ≠ a} := by
+    obtain ⟨i, hi⟩ := exists_ne a
+    exact ⟨⟨i, hi⟩⟩
+  obtain ⟨e₀, he₀⟩ := exists_simplex_disk_parameterization_of_card (q := q + 1)
+    (facetVertices v a) (facetVertices_independent v hv a) (by simp)
+  let e := e₀.trans (Homeomorph.setCongr (convexHull_facetVertices v a))
+  have he (x) : x ∈ diskSphere (q + 1) ↔ (e x).1 ∈ (coneSplit a).lowerRoof v := by
+    rw [he₀, facet_boundary_eq_inter_roof v hv a]
+    exact and_iff_right (e x).2
+  obtain ⟨m⟩ := hc (f.comp ⟨e, e.continuous⟩) (fun x hx => hboundary _ ((he x).mp hx))
+  have : ContractibleSpace (Disk (q + 2)) :=
+    (convex_closedBall _ _).contractibleSpace ⟨0, by simp⟩
+  have : ContractibleSpace (range (membraneRoof q)) :=
+    have : ContractibleSpace (Disk (q + 1)) :=
+      (convex_closedBall _ _).contractibleSpace ⟨0, by simp⟩
+    (membraneRoof_isClosedEmbedding q).isEmbedding.toHomeomorph.symm.contractibleSpace
+  obtain ⟨F, hF, hr⟩ := exists_affine_cone_membrane v hv a (range (membraneRoof q))
+    ((membraneBase q).comp ⟨e.symm, e.symm.continuous⟩)
+    (fun x hx => (membraneBase_mem_range_membraneRoof_iff q _).mpr
+      ((he _).mpr ((e.apply_symm_apply x).symm ▸ hx)))
+    (fun b => (id_nullhomotopic _).comp_left b) (fun b => (id_nullhomotopic _).comp_left b)
+  refine ⟨m.map.comp F, fun x => ?_, fun x => ?_⟩
+  · exact (congrArg m.map (hF x)).trans
+      ((m.base_eq _).trans (congrArg f (e.apply_symm_apply x)))
+  · obtain ⟨y, hy⟩ := hr x
+    change m.map (F _) ∈ U
+    rw [← hy]
+    exact m.roof_mem y
+
 theorem exists_affine_cone_membrane_glue {q : ℕ} {M : Type*} [TopologicalSpace M]
     (v : Fin (q + 3) → E) (hv : AffineIndependent ℝ v) (a : Fin (q + 3))
     {A : Set E} (hA : IsCompact A)
     (hattach : A ∩ convexHull ℝ (range v) = simplexFacet v a)
     (U : Set M) (f : C(A, M))
     (hboundary : ∀ x : A, x.1 ∈ simplexBoundary (facetVertices v a) → f x ∈ U)
-    (hU : ∀ b : C(sphere (0 : EuclideanSpace ℝ (Fin (q + 1))) 1, U), b.Nullhomotopic)
-    (hM : ∀ b : C(sphere (0 : EuclideanSpace ℝ (Fin (q + 2))) 1, M), b.Nullhomotopic) :
+    (hc : ∀ g : C(Disk (q + 1), M), (∀ x ∈ diskSphere (q + 1), g x ∈ U) →
+      Nonempty (DiskMembrane g U)) :
     ∃ F : C(↥(A ∪ convexHull ℝ (range v)), M),
       (∀ x : A, F ⟨x.1, Or.inl x.2⟩ = f x) ∧
       (∀ x : (coneSplit a).lowerRoof v,
@@ -442,11 +489,11 @@ theorem exists_affine_cone_membrane_glue {q : ℕ} {M : Type*} [TopologicalSpace
     exact inter_subset_left
   let b : C(simplexFacet v a, M) :=
     f.comp ⟨fun x => ⟨x.1, hfa x.2⟩, continuous_subtype_val.subtype_mk _⟩
-  obtain ⟨G, hGb, hGr⟩ := exists_affine_cone_membrane v hv a U b (by
+  obtain ⟨G, hGb, hGr⟩ := exists_affine_cone_membrane_of_compress v hv a U b (by
     intro x hx
     apply hboundary ⟨x.1, hfa x.2⟩
     rw [facet_boundary_eq_inter_roof v hv a]
-    exact ⟨x.2, hx⟩) hU hM
+    exact ⟨x.2, hx⟩) hc
   obtain ⟨F, hF₀, hF₁⟩ := DifferentialGeometry.Topology.exists_continuousMap_union hA
     ((finite_range v).isCompact_convexHull ℝ) f G (by
       intro x hxA hxS
@@ -572,7 +619,8 @@ theorem exists_affine_cone_membrane_on_finite_complex {q d : ℕ}
   classical
   obtain ⟨G, hG₀, hG₁⟩ := exists_affine_cone_membrane_glue v hv a
     (hK.isCompact_biUnion (fun s _ => s.finite_toSet.isCompact_convexHull ℝ))
-    hattach U f hboundary hU hM
+    hattach U f hboundary
+    (fun g hg => exists_diskMembrane_of_nullhomotopic g U hg hU hM)
   obtain ⟨T, J, hT, hspace, hdim, hJ, hJT, hJS, hJref⟩ :=
     exists_finite_complex_adjoin_simplex K hK hd v
   let F : C(T.space, M) := G.comp

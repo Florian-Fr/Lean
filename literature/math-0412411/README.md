@@ -7,8 +7,9 @@ Source: arXiv:math/0412411 — https://arxiv.org/abs/math/0412411
 
 Formalized in this collection; the authors of the paper were not involved.
 
-Studies injectivity of frame-coefficient absolute values modulo global phase in real and complex
-finite dimensions. Generic real phase retrieval and the minimal-count full-spark criterion.
+Injectivity of the absolute values of frame coefficients modulo a global phase, in real and complex
+finite dimensions. The generic real and complex theorems, the complement property, and the lower
+bounds for the number of vectors.
 
 Formalization: TopComb.
 
@@ -26,6 +27,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Corollary 2.6 | `TopComb.PhaseRetrieval.FullSpark.doesPR` | proved | If every r rows are independent and m≥2r−1, measurements recover real vectors modulo sign. |
 | Corollary 2.7(1) | `TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark` | proved | At m=2r−1, phase retrieval holds exactly when every r rows are independent. |
 | Theorem 2.2 (minimal-count open dense locus) | `TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne` | proved | At the threshold the phase-retrieving locus itself is open and dense. |
+| Theorem 2.8 | `TopComb.PhaseRetrieval.retrievesPhase_real_iff_complement_property` | proved | In a real finite-dimensional inner product space a finite family retrieves phase exactly when, for every subset of indices, the subset or its complement spans. |
+| Theorem 2.8 (1)⇒(2), Proposition 3.5 | `TopComb.PhaseRetrieval.RetrievesPhase.complement_property` | proved | The complement property is necessary over ℝ and over ℂ. |
+| Proposition 2.5 | `TopComb.PhaseRetrieval.RetrievesPhase.two_mul_finrank_sub_one_le_card` | proved | A family that retrieves phase in dimension N has at least 2N − 1 vectors. |
+| Proposition 3.6 | `TopComb.PhaseRetrieval.RetrievesPhase.two_mul_finrank_le_card_complex` | proved | Over ℂ and for N ≥ 2 at least 2N vectors are needed. For N = 1 one nonzero vector suffices. |
+| Corollary 2.7(2) | `TopComb.PhaseRetrieval.exists_retrievesPhase_not_linearIndependent` | proved | For N ≥ 2 and M ≥ 2N there are M vectors in ℝᴺ that retrieve phase although some N of them are dependent. |
+| Theorem 2.9 | `TopComb.PhaseRetrieval.exists_open_dense_generic_reconstruction` | proved | For M ≥ N + 1 and an open dense set of families of M real vectors, the vectors x that are determined up to sign contain an open dense set. |
+| Theorem 3.3 | `TopComb.PhaseRetrieval.isOpen_dense_retrievesPhase_complex` | proved | For M ≥ 4N − 2 the families of M vectors in ℂᴺ that retrieve phase form an open dense set. |
+| Theorem 3.3 (openness) | `TopComb.PhaseRetrieval.isOpen_retrievesPhase_complex` | proved | The set of phase retrieving families is open for every M. |
+| Theorem 3.4 | `TopComb.PhaseRetrieval.ae_exists_open_dense_reconstruction_complex` | proved-weaker | For M ≥ 2N and almost every family of M vectors in ℂᴺ, with respect to any additive Haar measure, the vectors determined up to a phase contain an open dense set. The paper says "for a generic frame"; here "generic" is read as "almost every". |
 
 ## Proof locations and audits
 
@@ -35,6 +45,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.PhaseRetrieval.FullSpark.doesPR` | [Lean file](../../lib/TopComb/PhaseRetrieval/Generic.lean) | [Audit](../../lib/Audit/PhaseRetrieval.lean) |
 | `TopComb.PhaseRetrieval.doesPR_rankOne_iff_fullSpark` | [Lean file](../../lib/TopComb/PhaseRetrieval/GenericConverse.lean) | [Audit](../../lib/Audit/PhaseRetrieval.lean) |
 | `TopComb.PhaseRetrieval.isOpen_dense_doesPR_rankOne` | [Lean file](../../lib/TopComb/PhaseRetrieval/GenericTopology.lean) | [Audit](../../lib/Audit/PhaseRetrieval.lean) |
+| `TopComb.PhaseRetrieval.retrievesPhase_real_iff_complement_property` | [Lean file](../../lib/TopComb/PhaseRetrieval/Frames.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.RetrievesPhase.complement_property` | [Lean file](../../lib/TopComb/PhaseRetrieval/Frames.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.RetrievesPhase.two_mul_finrank_sub_one_le_card` | [Lean file](../../lib/TopComb/PhaseRetrieval/Frames.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.RetrievesPhase.two_mul_finrank_le_card_complex` | [Lean file](../../lib/TopComb/PhaseRetrieval/Frames.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.exists_retrievesPhase_not_linearIndependent` | [Lean file](../../lib/TopComb/PhaseRetrieval/Frames.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.exists_open_dense_generic_reconstruction` | [Lean file](../../lib/TopComb/PhaseRetrieval/Frames.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.isOpen_dense_retrievesPhase_complex` | [Lean file](../../lib/TopComb/PhaseRetrieval/ComplexGeneric.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.isOpen_retrievesPhase_complex` | [Lean file](../../lib/TopComb/PhaseRetrieval/ComplexGeneric.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
+| `TopComb.PhaseRetrieval.ae_exists_open_dense_reconstruction_complex` | [Lean file](../../lib/TopComb/PhaseRetrieval/ComplexGenericVectors.lean) | [Audit](../../lib/Audit/PhaseRetrievalFrames.lean) |
 
 ## Differences from the paper
 
@@ -50,15 +69,15 @@ Genericity is read topologically (open dense in (ℝ^M)^N with the product topol
 genericity is algebraic (Zariski open, as described in arXiv:1302.4618). The open dense set used is
 the set of full spark families, the complement of the zero sets of finitely many determinants.
 
+The complex statements use a bound for the Hausdorff dimension of a smooth image instead of the
+dimension count for Grassmannians in the paper.
+
+Theorem 3.1 is the formulation of Theorem 3.3 for the Grassmannian and has no separate statement.
+
 
 ## Not formalized
 
-- Complex frames (§3); the minimum-count obstruction of Proposition 2.5, nonnecessity of full spark
-  for larger m in Corollary 2.7(2), general complement-property equivalence in Theorem 2.8, and
-  generic partial reconstruction below threshold (2.9) not mapped.
-- The necessity of N ≥ 2M − 1 for real phase retrieval was not found as a library statement; the
-  complement-property characterization (Theorem 3 of arXiv:1302.4618, attributed there to this
-  paper) is not formalized as such.
+- Theorem 3.4 with an open dense set of families in place of almost every family.
 
 ## Sources consulted
 

@@ -6,9 +6,6 @@ public import TopComb.FairDivision.KKM
 @[expose] public section
 
 -- The statements use Mathlib's set-valued standard simplex, as `SecretPreferences` does.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 /-!
 # Fair division and generalizations of Sperner- and KKM-type results, Section 3: Sperner and KKM
 
@@ -43,12 +40,12 @@ def IsSpernerColoring (T : Geometry.SimplicialComplex ℝ (Fin (d + 1) → ℝ))
 /-- For a triangulation of the simplex, a Sperner coloring is a Sperner labeling: the smallest
 face containing a vertex is spanned by its positive coordinates. -/
 theorem isSpernerColoring_iff {T : Geometry.SimplicialComplex ℝ (Fin (d + 1) → ℝ)}
-    (hspace : T.space = stdSimplex ℝ (Fin (d + 1))) (c : (Fin (d + 1) → ℝ) → Fin (d + 1)) :
+    (hspace : T.space = TopComb.simplex (Fin (d + 1))) (c : (Fin (d + 1) → ℝ) → Fin (d + 1)) :
     IsSpernerColoring T c ↔ IsSpernerLabeling T c := by
   classical
   constructor
   · intro h v hv
-    have hvs : v ∈ stdSimplex ℝ (Fin (d + 1)) := hspace ▸ T.vertices_subset_space hv
+    have hvs : v ∈ TopComb.simplex (Fin (d + 1)) := hspace ▸ T.vertices_subset_space hv
     have hmem := h v hv (Finset.univ.filter fun i => 0 < v i) ⟨hvs, fun i hi => by
       simp only [Finset.mem_filter, Finset.mem_univ, true_and, not_lt] at hi
       exact le_antisymm hi (hvs.1 i)⟩
@@ -62,7 +59,7 @@ theorem isSpernerColoring_iff {T : Geometry.SimplicialComplex ℝ (Fin (d + 1) �
 /-- **Lemma 3.1 of arXiv:1701.04955** (Sperner's lemma). A Sperner colored triangulation of
 `Δ_d` has a facet exhibiting all `d + 1` colors; in fact, the number of such facets is odd. -/
 theorem lemma_3_1 {T : Geometry.SimplicialComplex ℝ (Fin (d + 1) → ℝ)}
-    (hfin : T.faces.Finite) (hspace : T.space = stdSimplex ℝ (Fin (d + 1)))
+    (hfin : T.faces.Finite) (hspace : T.space = TopComb.simplex (Fin (d + 1)))
     (c : (Fin (d + 1) → ℝ) → Fin (d + 1)) (hc : IsSpernerColoring T c) :
     (∃ σ ∈ T.facets, σ.image c = Finset.univ) ∧
       Odd {σ ∈ T.facets | σ.image c = Finset.univ}.ncard := by
@@ -83,7 +80,7 @@ theorem lemma_3_1 {T : Geometry.SimplicialComplex ℝ (Fin (d + 1) → ℝ)}
 /-- **Theorem 3.2 of arXiv:1701.04955** (Knaster, Kuratowski, Mazurkiewicz). The sets of a closed
 KKM cover of `Δ_d` have a common point. -/
 theorem theorem_3_2 (C : Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hC : IsKKMCover C) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ i, x ∈ C i := by
+    ∃ x ∈ TopComb.simplex (Fin (d + 1)), ∀ i, x ∈ C i := by
   obtain ⟨x, hx, τ, hτ⟩ := colorful_kkm (fun _ => C) fun _ => hC
   exact ⟨x, hx, fun i => by simpa using hτ (τ.symm i)⟩
 

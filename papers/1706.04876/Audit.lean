@@ -8445,3 +8445,195 @@ info: 'MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_le' 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MetricReconstruction.PositiveReach.adams_mirth_theorem_4_5_intrinsic_le
+
+/-! Algebraic stability for persistence modules indexed by the real numbers. -/
+
+#check @MetricReconstruction.IsRealQTame
+
+/--
+info: 'MetricReconstruction.IsRealQTame' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.IsRealQTame
+
+#check @MetricReconstruction.IsIntervalDiagram
+
+/--
+info: 'MetricReconstruction.IsIntervalDiagram' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.IsIntervalDiagram
+
+#check @MetricReconstruction.HasIntervalMatching
+
+/--
+info: 'MetricReconstruction.HasIntervalMatching' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.HasIntervalMatching
+
+#check @MetricReconstruction.intervalBottleneckDistance
+
+/--
+info: 'MetricReconstruction.intervalBottleneckDistance' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.intervalBottleneckDistance
+
+#check @MetricReconstruction.exists_persistenceDiagramLabel_equiv_of_rank_eq
+
+/--
+info: 'MetricReconstruction.exists_persistenceDiagramLabel_equiv_of_rank_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_persistenceDiagramLabel_equiv_of_rank_eq
+
+#check @MetricReconstruction.persistenceRank_eq_ncard_decoratedLabels
+
+/--
+info: 'MetricReconstruction.persistenceRank_eq_ncard_decoratedLabels' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.persistenceRank_eq_ncard_decoratedLabels
+
+#check @MetricReconstruction.hasIntervalMatching_of_interleaving
+
+/--
+info: 'MetricReconstruction.hasIntervalMatching_of_interleaving' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.hasIntervalMatching_of_interleaving
+
+#check @MetricReconstruction.intervalBottleneckDistance_le_interleavingDist
+
+/--
+info: 'MetricReconstruction.intervalBottleneckDistance_le_interleavingDist' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.intervalBottleneckDistance_le_interleavingDist
+
+#check @MetricReconstruction.IsRealQTame.exists_isIntervalDiagram
+
+/--
+info: 'MetricReconstruction.IsRealQTame.exists_isIntervalDiagram' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.IsRealQTame.exists_isIntervalDiagram
+
+#check @MetricReconstruction.IsIntervalDiagram.hasIntervalMatching_zero
+
+/--
+info: 'MetricReconstruction.IsIntervalDiagram.hasIntervalMatching_zero' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.IsIntervalDiagram.hasIntervalMatching_zero
+
+#check MetricReconstruction.persistenceBottleneckDistance_restrictScale_le
+/-- info: 'MetricReconstruction.persistenceBottleneckDistance_restrictScale_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.persistenceBottleneckDistance_restrictScale_le
+
+#check MetricReconstruction.isQTameReal_of_forall_interleaving
+/-- info: 'MetricReconstruction.isQTameReal_of_forall_interleaving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.isQTameReal_of_forall_interleaving
+
+#check MetricReconstruction.isQTameReal_dowker
+/-- info: 'MetricReconstruction.isQTameReal_dowker' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.isQTameReal_dowker
+
+#check MetricReconstruction.isQTameReal_dowker_swap
+/-- info: 'MetricReconstruction.isQTameReal_dowker_swap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.isQTameReal_dowker_swap
+
+#check MetricReconstruction.dowker_bottleneckDistance_le
+/-- info: 'MetricReconstruction.dowker_bottleneckDistance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.dowker_bottleneckDistance_le
+
+#check MetricReconstruction.isQTameReal_ambientCech
+/-- info: 'MetricReconstruction.isQTameReal_ambientCech' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.isQTameReal_ambientCech
+
+#check MetricReconstruction.ambientCech_bottleneckDistance_le
+/-- info: 'MetricReconstruction.ambientCech_bottleneckDistance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.ambientCech_bottleneckDistance_le
+
+#check MetricReconstruction.witness_bottleneckDistance_le
+/-- info: 'MetricReconstruction.witness_bottleneckDistance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.witness_bottleneckDistance_le
+
+#check MetricReconstruction.isQTameReal_functionRips
+/-- info: 'MetricReconstruction.isQTameReal_functionRips' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.isQTameReal_functionRips
+
+#check MetricReconstruction.functionRips_bottleneckDistance_le
+/-- info: 'MetricReconstruction.functionRips_bottleneckDistance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.functionRips_bottleneckDistance_le
+
+#check MetricReconstruction.isQTame_vietorisRipsLe_realization
+/-- info: 'MetricReconstruction.isQTame_vietorisRipsLe_realization' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.isQTame_vietorisRipsLe_realization
+
+#check MetricReconstruction.rank_homology_vietorisRipsLt_le_aleph0
+/-- info: 'MetricReconstruction.rank_homology_vietorisRipsLt_le_aleph0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.rank_homology_vietorisRipsLt_le_aleph0
+
+#check MetricReconstruction.sublevelInterleaving
+/-- info: 'MetricReconstruction.sublevelInterleaving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.sublevelInterleaving
+
+#check MetricReconstruction.sublevel_bottleneckDistance_le
+/-- info: 'MetricReconstruction.sublevel_bottleneckDistance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.sublevel_bottleneckDistance_le
+
+#check MetricReconstruction.sublevel_bottleneckDistance_le_norm
+/-- info: 'MetricReconstruction.sublevel_bottleneckDistance_le_norm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.sublevel_bottleneckDistance_le_norm
+
+#check MetricReconstruction.infDist_bottleneckDistance_le
+/-- info: 'MetricReconstruction.infDist_bottleneckDistance_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.infDist_bottleneckDistance_le
+
+#check MetricReconstruction.rank_eq_of_interleaving
+/-- info: 'MetricReconstruction.rank_eq_of_interleaving' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.rank_eq_of_interleaving
+
+#check MetricReconstruction.homology_inference
+/-- info: 'MetricReconstruction.homology_inference' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.homology_inference
+
+#check MetricReconstruction.nonempty_homotopyEquiv_realization_vietorisRipsLt
+/-- info: 'MetricReconstruction.nonempty_homotopyEquiv_realization_vietorisRipsLt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.nonempty_homotopyEquiv_realization_vietorisRipsLt
+
+#check MetricReconstruction.exists_realization_vietorisRipsLt_scale
+/-- info: 'MetricReconstruction.exists_realization_vietorisRipsLt_scale' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MetricReconstruction.exists_realization_vietorisRipsLt_scale

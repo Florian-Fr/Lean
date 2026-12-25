@@ -3,7 +3,7 @@ version: v0.4
 project:
   name: A Moment Problem in L₁ Approximation in Lean
   description: A simultaneous sign-orthogonality result for a finite family of real integrable functions.
-    The moment theorem for Lebesgue measure on [0,1].
+    The moment theorem for finite nonatomic measures on [0,1].
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -19,12 +19,12 @@ sources:
   year: 1965
   venue: Proceedings of the American Mathematical Society 16(4), 665–670
   url: https://doi.org/10.1090/S0002-9939-1965-0178292-5
-  location: The moment theorem for Lebesgue measure on [0,1].
+  location: The moment theorem for finite nonatomic measures on [0,1].
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: The moment theorem for Lebesgue measure on [0,1].
+  scope: The moment theorem for finite nonatomic measures on [0,1].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -32,6 +32,22 @@ status:
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: TopComb.hobby_rice_measure
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure_counter
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure_of_borel_le
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure_line
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
   - declaration: TopComb.hobby_rice_sign
     file: ../../lib/TopComb/HobbyRice/Theorem.lean
     sorry_count: 0
@@ -47,18 +63,41 @@ automation:
       an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
-  divergences: In (MP) the authors assume a finite nonatomic measure on [0,1] for which every indicated
-    step function is measurable, and n integrable functions. They do not specify a signed measure in this
-    statement. Both Lean declarations fix Lebesgue measure. The cut coordinates in (1) may coincide. The
-    sign is zero at the cuts and alternates on the intervening intervals, starting with +1. Lean uses
-    values ±1 everywhere. Values at finitely many cuts do not affect the integrals. One may reverse all
-    signs and pad the cut list at 1.
+  divergences: The paper assumes a finite nonatomic measure on [0,1] for which every indicated step function
+    is measurable; hobby_rice_measure is for measures on the Borel sets and hobby_rice_measure_of_borel_le
+    for any larger σ-algebra. The cut coordinates in (1) may coincide. The sign is zero at the cuts and
+    alternates on the intervening intervals, starting with +1. The counter form uses values ±1 everywhere;
+    the cuts have measure zero. The Lean proof transports the theorem for Lebesgue measure by the distribution
+    function F(x) = μ[0, x].
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
+  - source: Theorem, p. 669 (step-function form)
+    lean: TopComb.hobby_rice_measure
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved
+    note: For a finite nonatomic measure on [0,1] and n integrable functions there are cut points 0 =
+      t₀ ≤ t₁ ≤ … ≤ tₙ₊₁ = 1 for which the alternating sum of the integrals over the intervals between
+      them vanishes for every function. Cut points may coincide, as in the paper.
+  - source: Theorem, p. 669 (counter form)
+    lean: TopComb.hobby_rice_measure_counter
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved
+    note: The same sign written as (−1)^g for a monotone integer-valued g with 0 ≤ g ≤ n, for a finite
+      nonatomic measure.
+  - source: Theorem, p. 669 (Borel sets measurable)
+    lean: TopComb.hobby_rice_measure_of_borel_le
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved
+    note: The σ-algebra of the measure may be any σ-algebra that contains the Borel sets.
+  - source: Theorem, p. 669 (measures on the line)
+    lean: TopComb.hobby_rice_measure_line
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved
+    note: The statement for a finite nonatomic measure on the real line.
   - source: Theorem, p. 669, sign form
     lean: TopComb.hobby_rice_sign
     module: ../../lib/TopComb/HobbyRice/Theorem.lean
@@ -72,8 +111,8 @@ alignment:
     note: Equivalent sign encoded as (−1)^g for a monotone integer-valued counter bounded by n.
 literature:
   survey_row: 34
-  coverage: mostly
-  review_base: 1e3f4f1331994f6dc70da92a2ffcb40c754df6b3
+  coverage: full
+  review_base: 20bc43843649f5621fe982ae26a7122d85f340f2
   publication_approved: true
   source_basis: primary
   topics:
@@ -84,3 +123,4 @@ literature:
   formalization_credit: TopComb library
   audit_files:
   - lib/Audit/HobbyRice.lean
+  - lib/Audit/HobbyRiceMeasure.lean

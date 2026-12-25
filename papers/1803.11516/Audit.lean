@@ -8256,3 +8256,274 @@ example {q : Rows → Prop} (hq : ComputablePred q) :
   Hardness.cone_promise 3 le_rfl hq
 
 end CellTests
+
+/-! Perfect Morse matchings in dimension at most three. -/
+
+#check @NeuralCodes.HasPerfectMorseMatching
+
+/--
+info: 'NeuralCodes.HasPerfectMorseMatching' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.HasPerfectMorseMatching
+
+#check @NeuralCodes.perfectMorseThree
+
+/--
+info: 'NeuralCodes.perfectMorseThree' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.perfectMorseThree
+
+#check @NeuralCodes.hasPerfectMorseMatching_iff
+
+/--
+info: 'NeuralCodes.hasPerfectMorseMatching_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.hasPerfectMorseMatching_iff
+
+#check @NeuralCodes.paperCollapsible_iff_hasPerfectMorseMatching
+
+/--
+info: 'NeuralCodes.paperCollapsible_iff_hasPerfectMorseMatching' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.paperCollapsible_iff_hasPerfectMorseMatching
+
+#check @NeuralCodes.perfectMorseThree_complete
+
+/--
+info: 'NeuralCodes.perfectMorseThree_complete' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.perfectMorseThree_complete
+
+#check NeuralCodes.isConvexRealizable_card_sub_one
+/--
+info: 'NeuralCodes.isConvexRealizable_card_sub_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.isConvexRealizable_card_sub_one
+
+#check NeuralCodes.exists_isConvexRealizable
+/--
+info: 'NeuralCodes.exists_isConvexRealizable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_isConvexRealizable
+
+#check NeuralCodes.Code.IsConvexRealizable.card_le_one
+/--
+info: 'NeuralCodes.Code.IsConvexRealizable.card_le_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.Code.IsConvexRealizable.card_le_one
+
+#check NeuralCodes.isLeast_codimOneCode
+/--
+info: 'NeuralCodes.isLeast_codimOneCode' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.isLeast_codimOneCode
+
+#check NeuralCodes.exists_not_isConvexRealizable
+/--
+info: 'NeuralCodes.exists_not_isConvexRealizable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_not_isConvexRealizable
+
+#check NeuralCodes.Realization.isContractible_link_of_notMem
+/--
+info: 'NeuralCodes.Realization.isContractible_link_of_notMem' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.Realization.isContractible_link_of_notMem
+
+#check NeuralCodes.not_isRelOpenConvex_of_restrict
+/--
+info: 'NeuralCodes.not_isRelOpenConvex_of_restrict' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.not_isRelOpenConvex_of_restrict
+
+#check NeuralCodes.feedforwardCode_ne_of_restrict
+/--
+info: 'NeuralCodes.feedforwardCode_ne_of_restrict' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.feedforwardCode_ne_of_restrict
+
+#check NeuralCodes.exists_restrict_isConvexRealizable
+/--
+info: 'NeuralCodes.exists_restrict_isConvexRealizable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_restrict_isConvexRealizable
+
+#check NeuralCodes.mem_feedforwardCode_iff_support
+/--
+info: 'NeuralCodes.mem_feedforwardCode_iff_support' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.mem_feedforwardCode_iff_support
+
+#check NeuralCodes.exists_feedforwardCode_maximalWords_eq
+/--
+info: 'NeuralCodes.exists_feedforwardCode_maximalWords_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_feedforwardCode_maximalWords_eq
+
+#check NeuralCodes.maximalWords_nonempty_and_isAntichain
+/--
+info: 'NeuralCodes.maximalWords_nonempty_and_isAntichain' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.maximalWords_nonempty_and_isAntichain
+
+#check NeuralCodes.exists_homotopyEquiv_orthant_diff
+/--
+info: 'NeuralCodes.exists_homotopyEquiv_orthant_diff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_homotopyEquiv_orthant_diff
+
+#check NeuralCodes.existsUnique_maximal_feedforwardCode
+/--
+info: 'NeuralCodes.existsUnique_maximal_feedforwardCode' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.existsUnique_maximal_feedforwardCode
+
+#check NeuralCodes.Code.IsMaxInterComplete.locallyGood
+/--
+info: 'NeuralCodes.Code.IsMaxInterComplete.locallyGood' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.Code.IsMaxInterComplete.locallyGood
+
+#check NeuralCodes.Code.IsMaxInterComplete.exists_realization
+/--
+info: 'NeuralCodes.Code.IsMaxInterComplete.exists_realization' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.Code.IsMaxInterComplete.exists_realization
+
+#check NeuralCodes.Code.IsMaxInterComplete.isConvex
+/--
+info: 'NeuralCodes.Code.IsMaxInterComplete.isConvex' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.Code.IsMaxInterComplete.isConvex
+
+#check NeuralCodes.exists_realization_two
+/--
+info: 'NeuralCodes.exists_realization_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_realization_two
+
+#check NeuralCodes.exists_realization_two_of_disjoint
+/--
+info: 'NeuralCodes.exists_realization_two_of_disjoint' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.exists_realization_two_of_disjoint
+
+#check NeuralCodes.minimumCode_eq_maxIntersections
+/--
+info: 'NeuralCodes.minimumCode_eq_maxIntersections' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.minimumCode_eq_maxIntersections
+
+#check NeuralCodes.isConvex_iff_isMaxInterComplete
+/--
+info: 'NeuralCodes.isConvex_iff_isMaxInterComplete' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.isConvex_iff_isMaxInterComplete
+
+#check NeuralCodes.locallyGood_iff_isMaxInterComplete
+/--
+info: 'NeuralCodes.locallyGood_iff_isMaxInterComplete' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.locallyGood_iff_isMaxInterComplete
+
+#check NeuralCodes.isConvex_iff_of_minimumCode_eq
+/--
+info: 'NeuralCodes.isConvex_iff_of_minimumCode_eq' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.isConvex_iff_of_minimumCode_eq
+
+#check NeuralCodes.lt_of_isConvexRealizable
+/--
+info: 'NeuralCodes.lt_of_isConvexRealizable' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.lt_of_isConvexRealizable
+
+#check NeuralCodes.dCollapsible_nerveSets
+/--
+info: 'NeuralCodes.dCollapsible_nerveSets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.dCollapsible_nerveSets
+
+#check NeuralCodes.DCollapsible.isLeray
+/--
+info: 'NeuralCodes.DCollapsible.isLeray' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.DCollapsible.isLeray
+
+#check NeuralCodes.isLeray_nerveSets
+/--
+info: 'NeuralCodes.isLeray_nerveSets' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.isLeray_nerveSets
+
+#check NeuralCodes.DCollapsible.induced
+/--
+info: 'NeuralCodes.DCollapsible.induced' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms NeuralCodes.DCollapsible.induced

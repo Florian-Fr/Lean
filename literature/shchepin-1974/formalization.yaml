@@ -3,8 +3,8 @@ version: v0.4
 project:
   name: On a problem of L. A. Tumarkin in Lean
   description: Determines the dimensional threshold at which the Urysohn width of a Euclidean-metric sphere
-    is less than its diameter; obtains antipodal coincidence at the critical dimension. Positive antipodal
-    coincidence consequence of the Urysohn-width theorem, not its sharpness or metric-width formulation.
+    is less than its diameter; obtains antipodal coincidence at the critical dimension. The unnumbered
+    theorem on Urysohn widths, both directions, with antipodal coincidence and sharpness.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -20,14 +20,13 @@ sources:
   venue: Soviet Mathematics Doklady 15, 1024–1026; Russian original Doklady Akademii Nauk SSSR 217(1),
     42–43
   url: https://www.mathnet.ru/eng/dan38394
-  location: Positive antipodal coincidence consequence of the Urysohn-width theorem, not its sharpness
-    or metric-width formulation.
+  location: The unnumbered theorem on Urysohn widths, both directions, with antipodal coincidence and
+    sharpness.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Positive antipodal coincidence consequence of the Urysohn-width theorem, not its sharpness or
-    metric-width formulation.
+  scope: The unnumbered theorem on Urysohn widths, both directions, with antipodal coincidence and sharpness.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -35,6 +34,18 @@ status:
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: TopComb.AntipodalCoincidence.urysohnWidth_sphere_eq_two_iff
+    file: ../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AntipodalCoincidence.urysohnWidth_sphere_lt_two
+    file: ../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AntipodalCoincidence.exists_map_without_antipodal_coincidence
+    file: ../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean
+    sorry_count: 0
+    axioms: *id001
   - declaration: TopComb.AntipodalCoincidence.exists_antipodal_coincidence
     file: ../../lib/TopComb/AntipodalCoincidence/Theorem.lean
     sorry_count: 0
@@ -46,30 +57,45 @@ automation:
       an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
-  divergences: The finite target restriction and coincidence formulation avoid a metric-width definition;
-    the printed width theorem also quantifies the width and establishes sharpness. K is an abstract simplicial
-    complex on a finite vertex type whose faces have at most k+1 vertices, |K| its realization in barycentric
-    coordinates and Sⁿ the unit sphere in ℝ^(n+1); the hypotheses are 2k ≤ n and n ≥ 1. The case n = 0
-    is excluded since a map from S⁰ onto two vertices has no coincidence. The proof restricts to the equatorial
-    sphere of dimension 2⌊n/2⌋ and, for n = 2k, passes to fine edgewise subdivisions of K.
+  divergences: The width is the infimum, over continuous maps to finite simplicial complexes of dimension
+    at most k, of the supremum of the diameters of the fibres. For sharpness the target is a cone over
+    a join of k copies of three points, which is a triangulation of a product of k triods. K is an abstract
+    simplicial complex on a finite vertex type, |K| its realization in barycentric coordinates and Sⁿ
+    the unit sphere of ℝ^(n+1). The case n = 0 is excluded for the coincidence, since a map from S⁰ onto
+    two vertices has none.
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
-  - source: Theorem (positive coincidence direction, pp. 42–43)
+  - source: Theorem (pp. 42–43)
+    lean: TopComb.AntipodalCoincidence.urysohnWidth_sphere_eq_two_iff
+    module: ../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean
+    status: proved
+    note: For n ≥ 1 the k-th Urysohn width of the unit sphere Sⁿ, with the Euclidean distance, equals
+      2 if and only if k ≤ n/2.
+  - source: Theorem (k > n/2)
+    lean: TopComb.AntipodalCoincidence.urysohnWidth_sphere_lt_two
+    module: ../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean
+    status: proved
+    note: For k > n/2 the width is less than 2.
+  - source: Sharpness construction
+    lean: TopComb.AntipodalCoincidence.exists_map_without_antipodal_coincidence
+    module: ../../lib/TopComb/AntipodalCoincidence/UrysohnWidth.lean
+    status: proved
+    note: For n < 2k there are a finite complex K of dimension at most k and a continuous map Sⁿ → |K|
+      that identifies no two antipodal points.
+  - source: Antipodal coincidence (step of the proof)
     lean: TopComb.AntipodalCoincidence.exists_antipodal_coincidence
     module: ../../lib/TopComb/AntipodalCoincidence/Theorem.lean
-    status: proved-weaker
-    note: The printed unnumbered theorem gives width 2 at k≤n/2 and width <2 at k>n/2. Its proof explicitly
-      establishes that each continuous map from S^(2k) to a k-dimensional simplicial complex identifies
-      antipodes. Lean proves this coincidence for all n≥2k with n≥1, for finite abstract simplicial targets;
-      it does not express Urysohn width itself.
+    status: proved
+    note: For n ≥ 1 and 2k ≤ n every continuous map from Sⁿ to a finite simplicial complex of dimension
+      at most k identifies two antipodal points.
 literature:
   survey_row: 72
-  coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  coverage: full
+  review_base: 7dfd02062357fa33efa2203f00c7ba5cc867da30
   publication_approved: true
   source_basis: primary
   topics:
@@ -88,3 +114,4 @@ literature:
   formalization_credit: TopComb library
   audit_files:
   - lib/Audit/AntipodalCoincidence.lean
+  - lib/Audit/UrysohnWidth.lean

@@ -19,9 +19,6 @@ vertex labeled `1` twice, a vertex labeled `2` twice or `1` and `2` once, and a 
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set
 open scoped BigOperators Pointwise
 
@@ -192,7 +189,7 @@ theorem one_le_ite_add_ite {p q : Prop} [Decidable p] [Decidable q]
 triangle of the triangulation has vertices `v₁, v₂, v₃` such that `v₁` is labeled `0` twice, `v₂`
 is labeled `1` twice or `0` and `1` once, and `v₃` is labeled `2` at least once. -/
 theorem example_labelings {T : Geometry.SimplicialComplex ℝ (Fin 3 → ℝ)} (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin 3)) (ℓ : Fin 2 → (Fin 3 → ℝ) → Fin 3)
+    (hspace : T.space = TopComb.simplex (Fin 3)) (ℓ : Fin 2 → (Fin 3 → ℝ) → Fin 3)
     (hℓ : ∀ j, IsSpernerLabeling T (ℓ j)) :
     ∃ v₁ v₂ v₃ : Fin 3 → ℝ, {v₁, v₂, v₃} ∈ T.faces ∧ v₁ ≠ v₂ ∧ v₁ ≠ v₃ ∧ v₂ ≠ v₃ ∧
       (ℓ 0 v₁ = 0 ∧ ℓ 1 v₁ = 0) ∧
@@ -200,7 +197,7 @@ theorem example_labelings {T : Geometry.SimplicialComplex ℝ (Fin 3 → ℝ)} (
       (ℓ 0 v₃ = 2 ∨ ℓ 1 v₃ = 2) := by
   classical
   have hε : (0 : ℝ) < 1 / 10 := by norm_num
-  have hy : exampleY (1 / 10) ∈ ((2 : ℕ) : ℝ) • stdSimplex ℝ (Fin 3) := by
+  have hy : exampleY (1 / 10) ∈ ((2 : ℕ) : ℝ) • TopComb.simplex (Fin 3) := by
     refine Set.mem_smul_set.mpr ⟨![17 / 20, 1 / 10, 1 / 20], ⟨fun i => ?_, ?_⟩, ?_⟩
     · fin_cases i <;> norm_num
     · simp [Fin.sum_univ_three]

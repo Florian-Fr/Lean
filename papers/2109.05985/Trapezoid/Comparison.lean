@@ -8,7 +8,8 @@ public import Mathlib.Data.Nat.BitIndices
 /-!
 # Numerical comparisons with the bounds quoted in Section 3
 
-Theorem 9 is the external result of Blagojević, Cohen, Crabb, Lück and Ziegler.
+Theorem 9 is a result of Blagojević, Cohen, Crabb, Lück and Ziegler; it is proved in
+`Trapezoid.TheoremNine`.
 Here we evaluate its stated lower bound and compare it with Corollary 11.
 -/
 

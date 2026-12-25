@@ -15,9 +15,6 @@ without a limiting argument.
 -/
 
 -- This package follows the paper's set-valued standard simplex convention.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 noncomputable section
 
 open Set Metric
@@ -57,9 +54,9 @@ theorem openPreferenceWeight_pos_iff {E : Type*} [PseudoMetricSpace E]
 theorem open_cover_matching (m : ℕ) (π : Equiv.Perm (Fin (m + 1)))
     (U : Fin m → Fin (m + 1) → Set (Fin (m + 1) → ℝ))
     (hopen : ∀ i j, IsOpen (U i j))
-    (hadm : ∀ i x, x ∈ stdSimplex ℝ (Fin (m + 1)) →
+    (hadm : ∀ i x, x ∈ simplex (Fin (m + 1)) →
       ∃ j, x ∈ U i j ∧ 0 < x (π.symm j)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
+    ∃ x ∈ simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
       ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, x ∈ U i (σ i) := by
   obtain ⟨x, hx, hmatch⟩ := weighted_matching m π
     (fun i j => openPreferenceWeight (U i j))

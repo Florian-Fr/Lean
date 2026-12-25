@@ -2,8 +2,8 @@
 version: v0.4
 project:
   name: On zero-sum delta-systems and multiple copies of hypergraphs in Lean
-  description: For k dividing t the zero-sum matching threshold is rt + k − 1. The matching theorem and
-    the upper bound for delta-systems.
+  description: For k dividing t the zero-sum matching threshold is rt + k − 1. The matching theorem, the
+    bounds for delta-systems, and the passage from matchings to multiple copies of a hypergraph.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -18,12 +18,14 @@ sources:
   year: 1991
   venue: Journal of Graph Theory 15(5), 511–521
   url: https://www.academia.edu/96857758/On_zero_sum_delta_systems_and_multiple_copies_of_hypergraphs
-  location: The matching theorem and the upper bound for delta-systems.
+  location: The matching theorem, the bounds for delta-systems, and the passage from matchings to multiple
+    copies of a hypergraph.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: The matching theorem and the upper bound for delta-systems.
+  scope: The matching theorem, the bounds for delta-systems, and the passage from matchings to multiple
+    copies of a hypergraph.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -39,6 +41,14 @@ status:
     file: ../../papers/2310.17065/ZeroSumRamsey/DeltaSystems.lean
     sorry_count: 0
     axioms: *id001
+  - declaration: TopComb.exists_coloring_no_zero_sum_deltaSystem
+    file: ../../lib/TopComb/Combinatorics/ZeroSumCopies.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.HasZeroSumCopies.copies
+    file: ../../lib/TopComb/Combinatorics/ZeroSumCopies.lean
+    sorry_count: 0
+    axioms: *id001
 automation:
   methods:
   - method: agent
@@ -50,9 +60,9 @@ fidelity:
     includes both bounds. The abstract, the lower-bound coloring on rt + k − 2 vertices and the concluding
     induction give the threshold rt + k − 1. For Theorem 2 fix the core, label each remaining (r − q)-set
     by its union with that core and apply the matching theorem. The printed inequality does not prescribe
-    a core. Theorem 3 gives the lower bound (r − q)t + k − 1. In general these bounds do not coincide.
-    The special case t = k of the matching assertion already occurs in Bialostocki and Dierker, Theorem
-    8.
+    a core. Theorem 3 gives the lower bound (r − q)t + k − 1. The upper bound (r − q)t + k + q − 1 is
+    quoted in this form in Theorem D of arXiv:1304.7957. In general these bounds do not coincide. The
+    special case t = k of the matching assertion already occurs in Bialostocki and Dierker, Theorem 8.
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
@@ -71,10 +81,24 @@ alignment:
     status: proved
     note: When 0 ≤ q < r a prescribed q-set can be the common core provided at least (r − q)t + k + q
       − 1 vertices are available.
+  - source: Theorem 3
+    lean: TopComb.exists_coloring_no_zero_sum_deltaSystem
+    module: ../../lib/TopComb/Combinatorics/ZeroSumCopies.lean
+    status: proved
+    note: For k ∣ t, t ≥ 1 and q < r, a set with fewer than (r − q)t + max(q, k − 1) elements has a coloring
+      of its subsets by ℤ/k without a zero-sum delta-system of t sets with r elements and a core with
+      q elements. In the form of Theorem D of arXiv:1304.7957.
+  - source: Theorem 8, reduction to matchings
+    lean: TopComb.HasZeroSumCopies.copies
+    module: ../../lib/TopComb/Combinatorics/ZeroSumCopies.lean
+    status: proved
+    note: If n vertices force a zero-sum copy of a hypergraph H modulo M and N vertices force t disjoint
+      n-sets with sum 0 modulo k, then N vertices force a zero-sum copy of t disjoint copies of H modulo
+      Mk. With N = tn + k − 1 for k ∣ t this is R(tH, ℤ/(Mk)) ≤ t R(H, ℤ/M) + k − 1.
 literature:
   survey_row: 145
   coverage: mostly
-  review_base: 1e3f4f1331994f6dc70da92a2ffcb40c754df6b3
+  review_base: 140ac88ed13871a3a1cd2ff9bc7f25ba256d39fe
   publication_approved: true
   source_basis: primary
   topics:
@@ -82,6 +106,9 @@ literature:
   source_evidence:
   - https://www.academia.edu/96857758/On_zero_sum_delta_systems_and_multiple_copies_of_hypergraphs (journal
     text, abstract p. 511, Theorem B p. 512, Theorems 1–3 and proofs pp. 513–517)
-  formalization_credit: ZeroSumRamsey, paper package 2310.17065
+  - arXiv:1304.7957, Theorem D (both bounds for delta-systems, quoted from Caro and from Caro and Provstgaard)
+  - arXiv:2611.14160, proof of Lemma 3.5 (quotes Theorem 8)
+  formalization_credit: ZeroSumRamsey, paper package 2310.17065, and TopComb
   audit_files:
+  - lib/Audit/ZeroSumCopies.lean
   - papers/2310.17065/Audit.lean

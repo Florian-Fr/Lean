@@ -2,9 +2,9 @@
 version: v0.4
 project:
   name: Equidiscontinuity of Borsuk-Ulam functions in Lean
-  description: Sharp quantitative bounds on how discontinuous a function from a ball to its boundary must
-    be under antipodality conditions. The consequence for odd functions between consecutive-dimensional
-    spheres, including sharpness.
+  description: Sharp lower bounds for the modulus of discontinuity of functions from a ball to its boundary,
+    and between spheres, that preserve antipodality. Lemma 1, Theorem 1, Scholium 1, Corollaries 2, 3
+    and 7, and the topological part of Corollary 4.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -20,12 +20,14 @@ sources:
   year: 1981
   venue: Pacific Journal of Mathematics 95(1), 51–60
   url: https://msp.org/pjm/1981/95-1/pjm-v95-n1-p05-s.pdf
-  location: The consequence for odd functions between consecutive-dimensional spheres, including sharpness.
+  location: Lemma 1, Theorem 1, Scholium 1, Corollaries 2, 3 and 7, and the topological part of Corollary
+    4.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: The consequence for odd functions between consecutive-dimensional spheres, including sharpness.
+  scope: Lemma 1, Theorem 1, Scholium 1, Corollaries 2, 3 and 7, and the topological part of Corollary
+    4.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -33,6 +35,38 @@ status:
   - Classical.choice
   - Quot.sound
   main_results:
+  - declaration: TopComb.zero_notMem_convexHull_image_sphere
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.simplexChord_le_modDisc_ball
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_ball_fixing_boundary_modDisc_eq
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.simplexChord_le_modDisc_sphere
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_odd_sphere_modDisc_eq
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.simplexChord_le_modDisc_of_not_extendable
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_extension_modDisc_le
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_pos_le_modDisc_of_fixing
+    file: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    sorry_count: 0
+    axioms: *id001
   - declaration: QuantifyingDiscontinuity.dubins_schwarz_bound
     file: ../../papers/2511.07636/QuantifyingDiscontinuity/Background.lean
     sorry_count: 0
@@ -48,21 +82,63 @@ automation:
       an axiom audit and a kernel replay.
   notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
 fidelity:
-  divergences: The lower-bound statement is specialized from ball-domain functions that are odd only on
-    the boundary to functions on consecutive spheres that are odd everywhere. Lean uses spherical geodesic
-    distance; paper uses chordal Euclidean distance. The two thresholds correspond by the chord-length
-    transformation 2 sin(θ/2). In Lean the spheres carry the geodesic metric (GeoSphere), f is any function
-    with f(−x) = −f(x) (no continuity assumption), and the modulus of discontinuity modDisc f is the infimum
-    of the δ such that every point has a neighbourhood whose image has diameter at most δ, a value in
-    [0, ∞]. The threshold is r_n = arccos(−1/(n+1)), the geodesic diameter of the vertex set of a regular
-    (n+1)-simplex inscribed in Sⁿ. The proof goes through the critical scale c_{n,n+1} of arXiv:2511.07636
-    and the inequality r_n ≤ c_{n,n+1}.
+  divergences: Corollary 7 is stated for a compact metric space X (a normal space for the attainment)
+    and a closed subset A; the paper has a polyhedron and a subpolyhedron. The modulus of discontinuity
+    modDisc f is the infimum of the δ such that every point has a neighbourhood whose image has diameter
+    at most δ, a value in [0, ∞]; distances are chordal, as in the paper. The versions of the package
+    2511.07636 use the geodesic distance.
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
 alignment:
   result_map: README.md
   statements:
+  - source: Lemma 1
+    lean: TopComb.zero_notMem_convexHull_image_sphere
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: Points of Sⁿ at mutual distances less than the edge length of the inscribed regular (n+1)-simplex
+      do not have the origin in their convex hull.
+  - source: Theorem 1 (lower bound)
+    lean: TopComb.simplexChord_le_modDisc_ball
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: A function from the closed unit ball of ℝⁿ⁺¹ to Sⁿ that maps antipodal boundary points to antipodal
+      points has modulus of discontinuity at least the edge length √(2 + 2/(n+1)) of the inscribed regular
+      simplex.
+  - source: Theorem 1 (attainment), Scholium 1
+    lean: TopComb.exists_ball_fixing_boundary_modDisc_eq
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: Some function from the ball to Sⁿ that is the identity on Sⁿ has exactly this modulus.
+  - source: Corollaries 2 and 3
+    lean: TopComb.simplexChord_le_modDisc_sphere
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: The same lower bound for functions Sⁿ⁺¹ → Sⁿ that preserve antipodality; √3 for n = 1.
+  - source: Scholium 1 for Corollaries 2 and 3
+    lean: TopComb.exists_odd_sphere_modDisc_eq
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: Some odd function Sⁿ⁺¹ → Sⁿ has exactly this modulus.
+  - source: Corollary 7 (lower bound)
+    lean: TopComb.simplexChord_le_modDisc_of_not_extendable
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: If a continuous map from a closed subset A of a compact metric space X to Sⁿ has no continuous
+      extension, every extension to a function has modulus at least the simplex edge length.
+  - source: Corollary 7 (attainment)
+    lean: TopComb.exists_extension_modDisc_le
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved
+    note: Every continuous map from a closed subset of a normal space to Sⁿ extends to a function with
+      modulus at most the simplex edge length.
+  - source: Corollary 4 (topological part)
+    lean: TopComb.exists_pos_le_modDisc_of_fixing
+    module: ../../lib/TopComb/Discontinuity/DubinsSchwarz.lean
+    status: proved-weaker
+    note: If some continuous map A → Sⁿ does not extend to X, the functions X → A that fix A have moduli
+      bounded below by a positive constant.
   - source: Theorem 1 (sphere-domain consequence)
     lean: QuantifyingDiscontinuity.dubins_schwarz_bound
     module: ../../papers/2511.07636/QuantifyingDiscontinuity/Background.lean
@@ -76,23 +152,19 @@ alignment:
     status: proved
     note: Some odd function S^(n+1)→S^n has modulus of discontinuity exactly the angular threshold r_n;
       restriction to a hemisphere yields ball sharpness.
-  - source: Corollary 2 (dimension generalized)
-    lean: QuantifyingDiscontinuity.dubins_schwarz_bound
-    module: ../../papers/2511.07636/QuantifyingDiscontinuity/Background.lean
-    status: proved
-    note: At n=1 this is S²→S¹, with threshold angular 2π/3 corresponding to chordal sqrt(3).
 literature:
   survey_row: 52
   coverage: mostly
-  review_base: 0ab681b4ea1ea4d3fbf12c1bf34480281ab7a885
+  review_base: 23bac30a3b46a134f364bd88e0b94d7e8978c555
   publication_approved: true
   source_basis: primary
   topics:
   - metric-geometry
   source_evidence:
-  - https://msp.org/pjm/1981/95-1/pjm-v95-n1-p05-s.pdf (Theorem 1, Lemma 1, Corollary 2)
+  - https://msp.org/pjm/1981/95-1/pjm-v95-n1-p05-s.pdf (printed paper, read throughout)
   - https://arxiv.org/abs/2511.07636 (Section 2, restatement with the geodesic metric and the constant
     r_n)
-  formalization_credit: papers/2511.07636 and TopComb.Rips.Critical
+  formalization_credit: TopComb library; papers/2511.07636
   audit_files:
+  - lib/Audit/DubinsSchwarz.lean
   - papers/2511.07636/Audit.lean

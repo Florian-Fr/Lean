@@ -23,9 +23,6 @@ labelings of a triangle (`two_labelings`).
 noncomputable section
 
 -- The paper uses Mathlib's set of barycentric coordinates.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set
 open scoped BigOperators
 
@@ -73,7 +70,7 @@ theorem finRotate_threeRoommateRule_mem (a b : Fin 3) :
 labelings of a triangulation of a triangle there is a facet on which each labeling shows at least
 two labels and the two labelings together show all three labels. -/
 theorem two_labelings {T : Geometry.SimplicialComplex ℝ (Fin 3 → ℝ)} (hfin : T.faces.Finite)
-    (hspace : T.space = stdSimplex ℝ (Fin 3)) (ℓ₁ ℓ₂ : (Fin 3 → ℝ) → Fin 3)
+    (hspace : T.space = TopComb.simplex (Fin 3)) (ℓ₁ ℓ₂ : (Fin 3 → ℝ) → Fin 3)
     (h₁ : IsSpernerLabeling T ℓ₁) (h₂ : IsSpernerLabeling T ℓ₂) :
     ∃ σ ∈ T.faces, σ.card = 3 ∧ 2 ≤ (σ.image ℓ₁).card ∧ 2 ≤ (σ.image ℓ₂).card ∧
       σ.image ℓ₁ ∪ σ.image ℓ₂ = Finset.univ := by

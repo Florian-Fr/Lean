@@ -143,6 +143,7 @@ matching is unconstrained. This convention is confirmed by the author.
 | Carathéodory's theorem for any point of `conv X` | `remark_3_2_point` | [`ColorfulCaratheodory.lean`](ColorfulKomiya/ColorfulCaratheodory.lean) |
 | Füredi's bound for every rank `r ≥ 1` | `TopComb.fracMatchingWeight_le_of_rank_le` | [`Combinatorics/Furedi.lean`](../../lib/TopComb/Combinatorics/Furedi.lean) |
 | Shapley's KKMS theorem (*On balanced games without side payments*, 1973) for a closed cover of the simplex. At a common point, nonnegative coalition weights give every player total weight one. In addition, at most as many coalitions as players receive positive weight; this bound is proved here. | `closed_kkms`, `closed_kkms_balanced_subfamily`, `colorful_closed_kkms` | [`BalancedCoalitions.lean`](ColorfulKomiya/BalancedCoalitions.lean) |
+| Scarf's theorem, derived from the KKMS theorem as in Shapley's paper: a balanced game without side payments has a nonempty core. | `core_nonempty_of_isBalancedGame` | [`BalancedGames.lean`](ColorfulKomiya/BalancedGames.lean) |
 | Aharoni–Berger–Briggs–Segal-Halevi–Zerbib ([Theorem 6.8](https://arxiv.org/abs/2011.01053)). On a product of simplices, `bm(n,n₁,…,n_d) ≤ ad(n;n₁,…,n_d)` for positive side sizes. | `RainbowKKM.theorem_6_8` | [`AdmissibleSubfamilies.lean`](ColorfulKomiya/AdmissibleSubfamilies.lean) |
 | Ichiishi's dual closed-cover condition gives a common point for a balanced subfamily. The simplex barycenter belongs to the convex hull of their barycenters. The bound of at most as many coalitions as players, and positive weights, come from the closed KKMS theorem above. | `dual_closed_kkms_balanced_subfamily`, `ichiishi_dual_kkms` | [`DualCoalitions.lean`](ColorfulKomiya/DualCoalitions.lean) |
 
@@ -163,6 +164,14 @@ nonempty edges (`TopComb.fracMatchingWeight_le_of_rank_le` in
 argument of Chan and Lau in the form of Parekh and Pritchard (arXiv:1604.00322, §2);
 `theorem_4_1` is its case `d ≥ 2`.
 
+**Kaiser's second bound.** `pierces_of_no_projectivePlane`
+([`NoProjectivePlane.lean`](ColorfulKomiya/NoProjectivePlane.lean)) proves the sharper
+bound of Kaiser's paper for `d`-intervals: if `d ≥ 3` and there is no projective plane of order `d − 1`, then
+`(d² − d) ν` points suffice. `exists_disjoint_of_no_projectivePlane` is its colorful form. Both use
+Füredi's theorem on fractional matchings and projective planes
+(`TopComb.fracMatchingWeight_le_of_no_projectivePlane` in
+[`FurediProjectivePlanes.lean`](../../lib/TopComb/Combinatorics/FurediProjectivePlanes.lean)).
+
 ## Dependencies
 
 This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`, Mathlib and
@@ -178,7 +187,9 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 
 * Füredi's bound for hypergraphs of bounded rank, `TopComb.fracMatchingWeight_le_of_rank_le`
   ([`Furedi.lean`](../../lib/TopComb/Combinatorics/Furedi.lean), checked by
-  [`Audit/Furedi.lean`](../../lib/Audit/Furedi.lean)).
+  [`Audit/Furedi.lean`](../../lib/Audit/Furedi.lean)), and the bound that takes projective planes
+  into account ([`FurediProjectivePlanes.lean`](../../lib/TopComb/Combinatorics/FurediProjectivePlanes.lean),
+  checked by [`Audit/FurediProjectivePlanes.lean`](../../lib/Audit/FurediProjectivePlanes.lean)).
 
 * [`Surjective.lean`](../../lib/TopComb/Polytope/Surjective.lean),
   [`FineTriangulation.lean`](../../lib/TopComb/Polytope/FineTriangulation.lean),
@@ -226,9 +237,11 @@ ColorfulKomiya/ProductSimplex.lean  the polytope (Δ_k)^d, its vertex faces, the
 ColorfulKomiya/Separated.lean       Theorem 1.3(2), Theorem 1.2 (separated half)
 ColorfulKomiya/SimplexFaces.lean    the simplex Δ_k, its faces, the sets A_T on faces
 ColorfulKomiya/General.lean         Theorem 1.3(1), Theorem 1.2 (first half), Theorem 4.1 (rank)
+ColorfulKomiya/NoProjectivePlane.lean  Kaiser's bound without a projective plane of order d − 1
 Audit.lean               statements and axiom checks
 scripts/verify.sh        verification of this package
 ColorfulKomiya/BalancedCoalitions.lean          Closed KKMS covers
+ColorfulKomiya/BalancedGames.lean               The core of a balanced game
 ColorfulKomiya/AdmissibleSubfamilies.lean       Rainbow KKM on products
 ColorfulKomiya/DualCoalitions.lean              Ichiishi's dual KKMS theorem
 ```

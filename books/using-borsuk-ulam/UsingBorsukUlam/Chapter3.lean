@@ -4,7 +4,7 @@ public import TopComb.Convex.GeneralPositionBisection
 public import TopComb.Convex.HyperplaneTransversal
 public import TopComb.Convex.RainbowPartition
 public import TopComb.Convex.TransversalCompact
-public import TopComb.MassPartition.Masses
+public import TopComb.MassPartition.HamSandwich
 public import TopComb.Necklace.BeadRounding
 public import TopComb.Necklace.Measures
 public import TopComb.Kneser.Product
@@ -38,32 +38,9 @@ theorem theorem_3_1_1 {d : ℕ} (hd : 1 ≤ d) (μ : Fin d → Measure (Euclidea
     (hμ : ∀ i (u : EuclideanSpace ℝ (Fin d)) (a : ℝ), u ≠ 0 → μ i {y | ⟪u, y⟫ = a} = 0) :
     ∃ (u : EuclideanSpace ℝ (Fin d)) (a : ℝ), u ≠ 0 ∧
       ∀ i, μ i {y | a < ⟪u, y⟫} = μ i univ / 2 := by
-  obtain ⟨u, a, h⟩ := MassPartition.massEquipartPropK_ham_sandwich hd μ fun l =>
-    ⟨inferInstance, fun u hu a => hμ l u a hu⟩
-  refine ⟨u 0, a 0, (h ⟨0, by omega⟩).1 0, fun i => ?_⟩
-  have heq := (h i).2 (fun _ => 0) (fun _ => 1)
-  have hpos : MassPartition.affineOrthant u a (fun _ => 0) = {y | a 0 < ⟪u 0, y⟫} := by
-    ext y
-    simp [MassPartition.affineOrthant, Fin.forall_fin_one, Products.walshSign]
-  have hneg : MassPartition.affineOrthant u a (fun _ => 1) = {y | ⟪u 0, y⟫ < a 0} := by
-    ext y
-    simp [MassPartition.affineOrthant, Fin.forall_fin_one, Products.walshSign]
-  rw [hpos, hneg] at heq
-  have hc : Continuous fun y : EuclideanSpace ℝ (Fin d) => ⟪u 0, y⟫ := by fun_prop
-  have hle : μ i {y | ⟪u 0, y⟫ ≤ a 0} = μ i {y | ⟪u 0, y⟫ < a 0} := by
-    refine le_antisymm ?_ (measure_mono fun y (hy : _ < _) => le_of_lt hy)
-    calc μ i {y | ⟪u 0, y⟫ ≤ a 0}
-        ≤ μ i ({y | ⟪u 0, y⟫ < a 0} ∪ {y | ⟪u 0, y⟫ = a 0}) :=
-          measure_mono fun y (hy : _ ≤ _) => hy.lt_or_eq
-      _ ≤ μ i {y | ⟪u 0, y⟫ < a 0} + μ i {y | ⟪u 0, y⟫ = a 0} := measure_union_le _ _
-      _ = μ i {y | ⟪u 0, y⟫ < a 0} := by rw [hμ i _ _ ((h i).1 0), add_zero]
-  have htot : μ i univ = μ i {y | a 0 < ⟪u 0, y⟫} + μ i {y | ⟪u 0, y⟫ ≤ a 0} := by
-    rw [← measure_add_measure_compl (measurableSet_lt measurable_const hc.measurable)]
-    congr 2
-    ext y
-    simp
-  rw [htot, hle, ← heq, ← two_mul, mul_comm, ENNReal.mul_div_cancel_right two_ne_zero
-    ENNReal.ofNat_ne_top]
+  obtain ⟨u, hu, a, h⟩ := MassPartition.exists_hyperplane_bisecting (Nat.one_le_iff_ne_zero.1 hd) μ
+    fun i u hu a => hμ i u a hu
+  exact ⟨u, a, hu, fun i => (h i).1⟩
 
 /-- **Theorem 3.1.2** (ham sandwich theorem for point sets), J. Matoušek, *Using the Borsuk–Ulam
 Theorem*, p. 48. Finite sets `A₁, …, A_d ⊆ ℝ^d` (`d ≥ 1`) are simultaneously bisected by a

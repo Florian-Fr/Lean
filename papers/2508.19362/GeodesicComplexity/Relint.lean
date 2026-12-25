@@ -34,8 +34,6 @@ lemma sum_eq_one_of_mem_affineSpan {i : ℕ} {t : Fin (i + 1) → ℝ} (ht : t �
     affineSpan_le.mpr fun s hs => mem_sumOneHyperplane.mpr hs.2
   exact mem_sumOneHyperplane.mp (this ht)
 
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false in
 /-- **Definitions 2.1 and 2.2** for the standard simplex: its relative interior (the interior in
 its affine hull) is the set of its points with all coordinates positive. -/
 theorem intrinsicInterior_Δ (i : ℕ) :
@@ -52,8 +50,8 @@ theorem intrinsicInterior_Δ (i : ℕ) :
     have hjj' : j' ≠ j := fun h => hj' (h ▸ hj.symm)
     set v : Fin (i + 1) → ℝ := Pi.single j' 1 - Pi.single j 1
     have hv : v ∈ (affineSpan ℝ (Δ i)).direction :=
-      AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ (single_mem_stdSimplex ℝ j'))
-        (subset_affineSpan ℝ _ (single_mem_stdSimplex ℝ j))
+      AffineSubspace.vsub_mem_direction (subset_affineSpan ℝ _ (TopComb.single_mem_simplex j'))
+        (subset_affineSpan ℝ _ (TopComb.single_mem_simplex j))
     let u : ℝ → affineSpan ℝ (Δ i) := fun ε =>
       ⟨ε • v + y, AffineSubspace.vadd_mem_of_mem_direction
         (Submodule.smul_mem _ ε hv) y.2⟩

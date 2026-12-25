@@ -6,7 +6,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Data.ENat.Lattice
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.UnitInterval
-public import Mathlib.Analysis.Convex.StdSimplex
+public import TopComb.Basic.ProbabilitySimplex
 
 @[expose] public section
 
@@ -18,9 +18,8 @@ geodesics, the space `GX` of geodesics with the sup metric, geodesic motion plan
 geodesic complexity), the cut locus of Definition 2.9, and the embedded simplices of Section 2.1
 with their relative interiors (Definition 2.2) and faces (hypothesis (c)(i) of Theorem 2.1).
 
-The standard simplex `Δ i` is Mathlib's `stdSimplex ℝ (Fin (i + 1))`, which is deprecated at
-the pinned Mathlib in favour of a structure `StdSimplex`; the deprecation linter is switched
-off where its lemmas are used.
+The standard simplex `Δ i` is the library's `TopComb.simplex (Fin (i + 1))`, the set of the points
+of `ℝ^{i+1}` with nonnegative coordinates of sum `1`.
 -/
 
 open Set Function Topology unitInterval
@@ -157,13 +156,10 @@ end Geodesics
 
 /-! ### Embedded simplices -/
 
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false in
-/-- The standard simplex `Δ_i = {t ∈ ℝ^{i+1} | t ≥ 0, ∑ t = 1}`, Mathlib's `stdSimplex`. -/
-abbrev Δ (i : ℕ) : Set (Fin (i + 1) → ℝ) := stdSimplex ℝ (Fin (i + 1))
+/-- The standard simplex `Δ_i = {t ∈ ℝ^{i+1} | t ≥ 0, ∑ t = 1}`, the library's
+`TopComb.simplex`. -/
+abbrev Δ (i : ℕ) : Set (Fin (i + 1) → ℝ) := TopComb.simplex (Fin (i + 1))
 
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false in
 lemma mem_Δ {i : ℕ} {t : Fin (i + 1) → ℝ} : t ∈ Δ i ↔ (∀ j, 0 ≤ t j) ∧ ∑ j, t j = 1 := Iff.rfl
 
 /-- An embedding `Δ_i ↪ X × X` of the `i`-dimensional simplex. -/

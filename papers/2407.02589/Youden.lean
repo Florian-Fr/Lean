@@ -2,6 +2,7 @@ module
 
 public import Youden.Corollaries
 public import Youden.Cover
+public import Youden.CoverAmbiguous
 public import Youden.CoverPositionExample
 public import Youden.DavidAsymptotic
 public import Youden.DavidCorollary

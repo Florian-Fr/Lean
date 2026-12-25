@@ -46,26 +46,29 @@ complementary dimension theorem with its converse (Chapter V, Section 2), reduct
 groups, the Straightening Lemma, the Tube Theorem and equivariant maps of homogeneous spaces
 (Chapter V, Sections 3 and 4), the First and Second Classification Theorems, self-equivalences, and
 the classification of the `O(n)`-spaces over `D²` by the spaces `Σ_k^{2n−1}` and the homology of
-lens spaces (Chapter V, Sections 5–7), equivariant plumbing along the graphs `A_k` (Chapter V,
-Section 8), and Brieskorn varieties as integral cohomology spheres and as the spaces `Σ_k^{2n−1}`,
-the deletion of fixed sets, the classification of the `O(n)`-spaces with three orbit types over
-contractible manifolds by means of Alexander duality, the fixed sets of `O(n)`-spaces and the
-cohomology of knot manifolds (Chapter V, Sections 9–11), and for smooth actions invariant tubular
-neighborhoods and their uniqueness, the integration of isotopies to equivariant isotopies,
-equivariant smooth approximation, and Whitney's theorem on even functions with the functional
-structures of certain orbit spaces (Chapter VI, Sections 1–5), smooth structures on special
-`G`-manifolds (Chapter VI, Section 6), the exact sequence of the equivariant K-theory of a
-suspension and the representations at two fixed points of actions of compact Lie groups (Chapter VI,
-Sections 10 and 11), and the equivariant Čech cohomology of actions of groups of prime order and of
-the circle with its localization at the fixed point set, the Leray–Hirsch theorem, and the fixed
-sets on cohomology projective spaces, on Poincaré duality spaces and on products of two spheres,
-with the Steenrod squares and the reduced powers, the theorem on involutions of Section VII.7 and
-the equivariant maps of spheres of Section VII.11 (Chapter VII). All 165 numbered results of
-Chapters 0–III are formalized, all 56 of Chapter IV (Theorem IV.2.1 for solvable groups), 40 of the
-41 of Chapter V, with one more in part, 38 of the 49 of Chapter VI, and all 41 of Chapter VII; the
-rest is listed under "Not formalized". Some statements are formalized in a precise reading or a more
-general form, as explained under "Differences from the book". Page numbers are those of the 1972
-edition.
+lens spaces (Chapter V, Sections 5–7), equivariant plumbing along the graphs `A_k` and along trees,
+with the graph `E₈` (Chapter V, Section 8), and Brieskorn varieties as integral cohomology spheres
+and as the spaces `Σ_k^{2n−1}`, the deletion of fixed sets, the classification of the `O(n)`-spaces
+with three orbit types over contractible manifolds by means of Alexander duality, the fixed sets of
+`O(n)`-spaces and the cohomology of knot manifolds (Chapter V, Sections 9–11), and for smooth
+actions invariant tubular neighborhoods and their uniqueness, the integration of isotopies to
+equivariant isotopies, equivariant smooth approximation, and Whitney's theorem on even functions
+with the functional structures of certain orbit spaces (Chapter VI, Sections 1–5), smooth structures
+on special `G`-manifolds (Chapter VI, Section 6), `O(n)`-knot manifolds (Chapter VI, Section 7),
+groups of smooth involutions on spheres and elements of infinite order given by Brieskorn manifolds
+(Chapter VI, Section 8), semifree circle actions on disks and homotopy spheres and the index as an
+invariant of such an action (Chapter VI, Section 9), the exact sequence of the equivariant K-theory
+of a suspension and the representations at two fixed points of actions of compact Lie groups
+(Chapter VI, Sections 10 and 11), and the equivariant Čech cohomology of actions of groups of prime
+order and of the circle with its localization at the fixed point set, the Leray–Hirsch theorem, and
+the fixed sets on cohomology projective spaces, on Poincaré duality spaces and on products of two
+spheres, with the Steenrod squares and the reduced powers, the theorem on involutions of Section
+VII.7 and the equivariant maps of spheres of Section VII.11 (Chapter VII). All 165 numbered results
+of Chapters 0–III are formalized, all 56 of Chapter IV (Theorem IV.2.1 for solvable groups), 40 of
+the 41 of Chapter V, with one more in part, 44 of the 49 of Chapter VI, with two more in part, and
+all 41 of Chapter VII; the rest is listed under "Not formalized". Some statements are formalized in
+a precise reading or a more general form, as explained under "Differences from the book". Page
+numbers are those of the 1972 edition.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -386,6 +389,7 @@ the book").
 | Corollary III.10.11, semifree circle actions | `corollary_III_10_11_semifree` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
 | Theorem III.10.12, Borel's formula `n + 1 = ∑_H (r(H) + 1)`, with `r(H)` odd | `theorem_III_10_12` | [`BorelFormula.lean`](CompactTransformationGroups/ChapterIII/BorelFormula.lean) |
 | Remark after Theorem III.10.12, Borel's formula with stationary points (p. 165) | `remark_III_10_12` | [`SmithRemarks.lean`](CompactTransformationGroups/ChapterIII/SmithRemarks.lean) |
+| Remark after Theorem III.10.12, Borel's formula for `(ℤ_p)ᵏ` and for mod `p` disks (p. 165) | `remark_III_10_12_elementary`, `remark_III_10_12_elementary_of_pow_eq_one`, `remark_III_10_12_elementary_disk` | [`ElementaryBorelFormula.lean`](CompactTransformationGroups/ChapterIII/ElementaryBorelFormula.lean) |
 | Theorem III.10.13, finite generation of `Ȟ*(X^T, A^T; ℤ)` and `Ȟ*(X*, A*; ℤ)` | `theorem_III_10_13` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
 | Theorem III.10.13, semifree circle actions | `theorem_III_10_13_semifree` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
 | Corollary III.10.14, Theorems III.10.2 and III.10.3 for `Tᵏ`-finitistic spaces without finite type | `corollary_III_10_14_sphere`, `corollary_III_10_14_disk` | [`SmithGysinApplications.lean`](CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean) |
@@ -402,7 +406,6 @@ the book").
 * In Section III.7: the homology diagrams induced by (3.6) and (3.7) (p. 144), the remark after
   Theorem III.7.11 on explicit isomorphisms for spheres, the Example after Theorem III.7.12, and the
   remarks of pp. 147–148 other than the examples `S^∞`, `S^∞ * K` and `(S^∞ * K) × Sⁿ`.
-* The result of Borel for actions of `ℤ_p ⊕ ⋯ ⊕ ℤ_p` mentioned after Theorem III.10.12 (p. 165).
 
 ### Chapter IV
 
@@ -594,6 +597,15 @@ from the book").
 | Theorem V.8.1 for `k = 1`: the unit tangent sphere bundle of `Sⁿ`, the boundary of `P^{2n}(A₁)`, is `Σ_2^{2n−1}` | `theorem_V_8_1_one` | [`PlumbingOne.lean`](CompactTransformationGroups/ChapterV/PlumbingOne.lean) |
 | Remark on Theorem V.8.1 (p. 272), `H_{2m−1}(∂P^{4m}(A_k)) ≈ ℤ_{k+1}` | `remark_V_8_1_homology` | [`HomotopySpheres.lean`](CompactTransformationGroups/ChapterV/HomotopySpheres.lean) |
 | Remark on Theorem V.8.1 (p. 272), `∂P^{4m+2}(A_k) ≈ S^{4m+1}` for even `k` | `remark_V_8_1_sphere` | [`HomotopySpheres.lean`](CompactTransformationGroups/ChapterV/HomotopySpheres.lean) |
+| Section V.8, plumbing `P^{2n}(T)` according to a graph `T`, the action of `O(n − 1)` | `plumbing_tree` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, `P^{2n}(T)` is a `2n`-manifold with boundary; its boundary is a closed `(2n − 1)`-manifold | `plumbing_tree_manifold`, `plumbing_tree_boundary` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, the fixed points of a reflection of `O(n − 1)` on `P^{2n}(T)` are `P^{2(n−1)}(T)` | `plumbing_tree_fixedPoints` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, `∂P^{2n}(T)` is simply connected for a tree `T`, `n ≥ 3` | `plumbing_tree_simplyConnected` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, the cohomology of `P^{2n}(T)` for a tree `T` | `plumbing_tree_cohomology` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, `P^{2n}(T)` is simply connected for a tree `T`, `n ≥ 2` | `plumbing_tree_simplyConnectedSpace` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, the matrix of `P^{2n}(T)` for a tree `T` (p. 271) | `plumbing_tree_matrix` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, the cohomology of `∂P^{2n}(T)`; it is a cohomology sphere if and only if the determinant is `±1` | `plumbing_tree_boundary_cohomology`, `plumbing_tree_determinant` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
+| Section V.8, `∂P^{2n}(E₈)` has the cohomology of `S^{2n−1}`, and is homeomorphic to it for `n ≥ 3` | `plumbing_eEight`, `plumbing_eEight_sphere` | [`PlumbingTrees.lean`](CompactTransformationGroups/ChapterV/PlumbingTrees.lean) |
 | Lemma V.9.1, the orbit space `ℂⁿ/O(n)` | `lemma_V_9_1` | [`Brieskorn.lean`](CompactTransformationGroups/ChapterV/Brieskorn.lean) |
 | Theorem V.9.2, `Σ_k^{2n−1} ≈ W_k^{2n−1}` | `theorem_V_9_2` | [`LensClassification.lean`](CompactTransformationGroups/ChapterV/LensClassification.lean) |
 | p. 275, `W_k^{2n−1}` is an `O(n)`-space over `D²` (used for Theorem V.9.2) | `brieskorn_spaceOver_disk` | [`LensSpaces.lean`](CompactTransformationGroups/ChapterV/LensSpaces.lean) |
@@ -610,6 +622,7 @@ from the book").
 | Theorem V.11.2, `M^{2n+k}(Σ)` is a mod 2, for even `n` an integral cohomology sphere if `Σ` is one | `theorem_V_11_2_mod_two`, `theorem_V_11_2_integral` | [`KnotManifolds.lean`](CompactTransformationGroups/ChapterV/KnotManifolds.lean) |
 | Theorem V.11.3, the fixed set of an `O(n)`-space that is a cohomology sphere | `theorem_V_11_3` | [`OrthogonalSpaces.lean`](CompactTransformationGroups/ChapterV/OrthogonalSpaces.lean) |
 | Theorem V.11.4, the case without wild points | `theorem_V_11_4_locally_flat` | [`HomotopySpheres.lean`](CompactTransformationGroups/ChapterV/HomotopySpheres.lean) |
+| Theorem V.11.4 with at most one wild point | `theorem_V_11_4_one_wild_point` | [`WildPoints.lean`](CompactTransformationGroups/ChapterV/WildPoints.lean) |
 | Theorem V.11.5, the integral cohomology of `M^{2n+1}(Σ)` for odd `n` and a tame knot `Σ`; the branched double covering `M³(Σ)` | `theorem_V_11_5`, `theorem_V_11_5_branched_covering` | [`KnotManifolds.lean`](CompactTransformationGroups/ChapterV/KnotManifolds.lean) |
 | Remarks on Theorem V.11.5 (p. 291), `Hⁿ⁺¹(M^{2n+1}(Σ); ℤ)` is finite | `remark_V_11_5_finite` | [`Remarks.lean`](CompactTransformationGroups/ChapterV/Remarks.lean) |
 | Remarks on Theorem V.11.5 (p. 291), the homology of `M^{2n+1}(Σ)`, `H_n ≅ H₁(M³(Σ))` | `remark_V_11_5_homology`, `remark_V_11_5_homology_branched` | [`Remarks.lean`](CompactTransformationGroups/ChapterV/Remarks.lean) |
@@ -618,11 +631,13 @@ from the book").
 
 * In the correspondence of Theorem V.2.1 for `n − d − 1 = 0`, that the unit sphere of `ℝᵈ⁺¹ × ℝ`
   with an orthogonal action, transitive on `Sᵈ`, satisfies the hypotheses of the theorem.
-* From Section V.8, plumbing along other trees, the homology of its boundary, and the remarks of p.
-  272 on the tree `E₈` and on differentiable structures.
-* Theorem V.11.4 with one wild point, or with finitely many for `k = 1`: the book uses a theorem of
-  Siebenmann on manifolds that are simply connected at infinity. The case without wild points is
-  `theorem_V_11_4_locally_flat`.
+* From Section V.8, that the entries of the matrix of a plumbing are the intersection numbers of the
+  zero sections; that `P^{2n}(T)` is orientable and parallelizable; that the union of the zero
+  sections is a deformation retract of it; smooth structures and the exotic spheres among the
+  boundaries; that `∂P⁴(E₈)` is not simply connected, and its identification with `SO(3)/I`.
+* Theorem V.11.4 with more than one wild point: the book allows finitely many for `k = 1` and
+  changes the knot so that one wild point is left. The case of at most one wild point is
+  `theorem_V_11_4_one_wild_point`.
 * The remark on Theorem V.11.5 that the order of `Hⁿ⁺¹(M^{2n+1}(Σ); ℤ)` is the value at `−1` of the
   Alexander polynomial of the knot.
 * The remark in Exercise V.6 that the results do not hold in the smooth case, and the part of
@@ -630,10 +645,11 @@ from the book").
 
 ### Chapter VI
 
-Chapter VI: 38 of 49 numbered results: Sections VI.1–VI.7, Propositions VI.10.1 and VI.11.1,
-Theorems VI.10.2 and VI.10.3, Corollary VI.10.4, Lemmas VI.8.1, VI.11.2 and VI.11.7, Theorems
-VI.11.3, VI.11.6 and VI.11.8 and Corollaries VI.11.4 and VI.11.5, with the kernels of p. 357 for the
-skeletons `E^{2n−1}`.
+Chapter VI: 44 of 49 numbered results: Sections VI.1–VI.7, Lemma VI.8.1, Theorems VI.8.2 and VI.8.4,
+Theorem VI.9.1, Corollaries VI.9.2 and VI.9.3, Theorem VI.9.4, Section VI.10, and Section VI.11,
+with the kernels of p. 357 for the skeletons `E^{2n−1}`. Of Theorem VI.8.3 the case `n = k` is
+formalized with infinite order, as on p. 341, and of Theorem VI.8.6 the cases `k < n` and
+`k = 2n − 1`; these two results are not counted.
 
 | Book | Lean | File |
 | --- | --- | --- |
@@ -666,7 +682,33 @@ skeletons `E^{2n−1}`.
 | Lemma VI.7.1, the normal bundle of the fixed point set of an `O(n)`-knot manifold is a trivial `O(n)`-bundle | `lemma_VI_7_1` | [`KnotManifolds.lean`](CompactTransformationGroups/ChapterVI/KnotManifolds.lean) |
 | Section VI.7 (p. 334), the pair `(M/G, M^G)` of an `O(n)`-knot manifold | `theorem_VI_7_2_pair` | [`KnotManifolds.lean`](CompactTransformationGroups/ChapterVI/KnotManifolds.lean) |
 | Theorem VI.7.2, the classes of `O(n)`-knot manifolds correspond one-one to the classes of pairs `(X, Σ)`, for `dim X ≥ 4` | `theorem_VI_7_2`, `theorem_VI_7_2_existence`, `theorem_VI_7_2_uniqueness` | [`KnotManifolds.lean`](CompactTransformationGroups/ChapterVI/KnotManifolds.lean) |
+| Section VI.7 (p. 337), an orientation of `Σ` induces an orientation of the `O(n)`-knot manifold `M`, `n` even | `remark_VI_7_orientation_even` | [`KnotOrientations.lean`](CompactTransformationGroups/ChapterVI/KnotOrientations.lean) |
+| Section VI.7 (p. 337), an orientation of the orbit space induces an orientation of `M`, `n` odd | `remark_VI_7_orientation_odd` | [`KnotOrientations.lean`](CompactTransformationGroups/ChapterVI/KnotOrientations.lean) |
+| Section VI.7 (p. 337), the four orientations of an `O(n)`-knot manifold | `remark_VI_7_four_orientations` | [`KnotOrientations.lean`](CompactTransformationGroups/ChapterVI/KnotOrientations.lean) |
+| Section VI.7 (p. 337), oriented `O(n)`-knot manifolds are equivalent if and only if their oriented pairs are | `remark_VI_7_oriented_correspondence` | [`KnotOrientations.lean`](CompactTransformationGroups/ChapterVI/KnotOrientations.lean) |
+| Section VI.7 (p. 336), the `O(n)`-manifold `M(W)` with boundary over the half disk `D₊^{k+4}` | `section_VI_7_half_disk` | [`HalfDisk.lean`](CompactTransformationGroups/ChapterVI/HalfDisk.lean) |
+| Section VI.7 (p. 336), uniqueness of `M(W)`, over the half disk and over homeomorphisms of the pairs `(D₊^{k+4}, W)` | `section_VI_7_half_disk_unique`, `section_VI_7_half_disk_unique_pairs` | [`HalfDisk.lean`](CompactTransformationGroups/ChapterVI/HalfDisk.lean) |
+| Section VI.7 (p. 336), the boundary of `M(W)` is `M(∂W)` | `section_VI_7_half_disk_boundary`, `section_VI_7_half_disk_boundary_equivalent`, `section_VI_7_half_disk_boundary_points` | [`HalfDisk.lean`](CompactTransformationGroups/ChapterVI/HalfDisk.lean) |
+| Section VI.7 (p. 337), `M(W)` is mod 2 acyclic if `W` is, and acyclic if `W` is and `n` is even | `section_VI_7_half_disk_acyclic` | [`HalfDisk.lean`](CompactTransformationGroups/ChapterVI/HalfDisk.lean) |
 | Lemma VI.8.1, the fixed set `F` of a smooth involution on `Sⁿ × I` preserving both ends has the mod 2 cohomology of `Sᵏ × I` with its ends, `−1 ≤ k ≤ n`, and is an orientable manifold with boundary `F₀ ∪ F₁` | `lemma_VI_8_1` | [`Involutions.lean`](CompactTransformationGroups/ChapterVI/Involutions.lean) |
+| Section VI.8 (pp. 337–338), the connected sum of involutions of `Sⁿ` is well defined, and the classes form an abelian semigroup | `remark_VI_8_semigroup` | [`InvolutionGroups.lean`](CompactTransformationGroups/ChapterVI/InvolutionGroups.lean) |
+| Theorem VI.8.2, the `L`-equivalence classes of smooth involutions of `Sⁿ` with oriented fixed set of dimension `k` form an abelian group `Φₖⁿ` under connected sum, `0 < k < n` | `theorem_VI_8_2` | [`InvolutionGroups.lean`](CompactTransformationGroups/ChapterVI/InvolutionGroups.lean) |
+| Section VI.8 (p. 338), the fixed point set of a connected sum is the connected sum of the fixed point sets, topologically | `remark_VI_8_fixed_sets` | [`HomotopySphereInvolutions.lean`](CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean) |
+| Section VI.8 (p. 340), the `L`-equivalence classes of smooth involutions of homotopy `n`-spheres with oriented fixed set of dimension `k` form an abelian group `Θₖⁿ` under connected sum, `n ≥ 5`, `0 < k < n` | `remark_VI_8_homotopy_spheres` | [`HomotopySphereInvolutions.lean`](CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean) |
+| Section VI.8 (p. 340), the homomorphism `Φₖⁿ → Θₖⁿ` is one-to-one, and its image consists of the classes of involutions of manifolds diffeomorphic to `Sⁿ` | `remark_VI_8_homotopy_spheres_hom` | [`HomotopySphereInvolutions.lean`](CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean) |
+| Theorem VI.8.3 for `n = k`, with infinite order (p. 341): the involution of `W₃^{4n+1}` that changes the sign of `z_{2n+1}` represents an element of infinite order in `Θ_{4n−1}^{4n+1}`, `n ≥ 1` | `theorem_VI_8_3_infinite` | [`InvolutionsInfiniteOrder.lean`](CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean) |
+| Theorem VI.8.4, the involution of `W_{3,5}^{2k+1}` that changes the sign of `z_k` represents an element of infinite order in `Θ_{2k−1}^{2k+1}`, `k ≥ 2` | `theorem_VI_8_4` | [`InvolutionsInfiniteOrder.lean`](CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean) |
+| Theorem VI.8.6 for `k = 2n − 1`, `n ≥ 2` | `theorem_VI_8_6_codimension_two` | [`InvolutionsInfiniteOrder.lean`](CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean) |
+| Theorem VI.8.6 for `1 ≤ k < n` | `theorem_VI_8_6_high_codimension` | [`InvolutionsHighCodimension.lean`](CompactTransformationGroups/ChapterVI/InvolutionsHighCodimension.lean) |
+| Theorem VI.9.1, a smooth semifree action of `S¹` on `Dⁿ`, `n ≥ 7`, fixing a `k`-disk is smoothly equivalent to an orthogonal action, `k ≥ 1` | `theorem_VI_9_1` | [`SemifreeDisks.lean`](CompactTransformationGroups/ChapterVI/SemifreeDisks.lean) |
+| Theorem VI.9.1 for `k = 0`, one fixed point | `theorem_VI_9_1_fixedPoint` | [`SemifreeDisks.lean`](CompactTransformationGroups/ChapterVI/SemifreeDisks.lean) |
+| Theorem VI.9.1 for a smooth injective map `Dᵏ → Dⁿ` with injective differentials | `theorem_VI_9_1_of_injective_mfderiv` | [`SemifreeDisks.lean`](CompactTransformationGroups/ChapterVI/SemifreeDisks.lean) |
+| Corollary VI.9.2, a smooth semifree action of `S¹` on a homotopy `n`-sphere, `n ≥ 7`, fixing a twisted `k`-sphere is smoothly equivalent to `D_kⁿ ∪_φ D_kⁿ`, `k ≥ 1` (p. 350) | `corollary_VI_9_2` | [`SemifreeSpheres.lean`](CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean) |
+| Corollary VI.9.2 for `k = 0`, two fixed points | `corollary_VI_9_2_twoFixedPoints` | [`SemifreeSpheres.lean`](CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean) |
+| Corollary VI.9.3, such an action is topologically equivalent to an orthogonal action on `Sⁿ`, by a diffeomorphism outside a point, `k ≥ 1` (p. 350) | `corollary_VI_9_3` | [`SemifreeSpheres.lean`](CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean) |
+| Corollary VI.9.3 for `k = 0`, two fixed points | `corollary_VI_9_3_twoFixedPoints` | [`SemifreeSpheres.lean`](CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean) |
+| Theorem VI.9.4, the index `τ(W)` of a parallelizable `W` with a circle action that extends a nontrivial smooth action on the homotopy sphere `∂W = Σ^{4n−1}` is an invariant of the action on `Σ` (p. 350) | `theorem_VI_9_4` | [`IndexOfFillings.lean`](CompactTransformationGroups/ChapterVI/IndexOfFillings.lean) |
+| Theorem VI.9.4 for two such manifolds with the same boundary | `theorem_VI_9_4_of_eq` | [`IndexOfFillings.lean`](CompactTransformationGroups/ChapterVI/IndexOfFillings.lean) |
 | Proposition VI.10.1, `K_G(SX) → R(G) → K_G(X)` is exact, for real and complex bundles | `proposition_VI_10_1` | [`KTheory.lean`](CompactTransformationGroups/ChapterVI/KTheory.lean) |
 | Section VI.10 (p. 354), the composition `R(G) → K_G(SX) → R(G)` is zero | `remark_VI_10_comp` | [`KTheory.lean`](CompactTransformationGroups/ChapterVI/KTheory.lean) |
 | Section VI.10 (p. 357), the kernels of `R(S¹) → K(E^{2n−1}/S¹)` and `R(ℤ_p) → K(E^{2n−1}/ℤ_p)` | `remark_VI_10_kernel_circle`, `remark_VI_10_kernel_cyclic` | [`KTheory.lean`](CompactTransformationGroups/ChapterVI/KTheory.lean) |
@@ -694,10 +736,16 @@ skeletons `E^{2n−1}`.
 
 **Not formalized:**
 
-* In Section VI.7 the discussion of orientations and the remark on actions of `U(n)` and `Sp(n)`
-  (pp. 336–337), and the `O(n)`-manifolds with boundary over `D₊^{k+4}` (p. 336).
-* Section VI.8 after Lemma VI.8.1, and Section VI.9: they use equivariant connected sums, the
-  Eells–Kuiper invariant, the signature theorem and the h-cobordism theorem.
+* In Section VI.7 the remark on actions of `U(n)` and `Sp(n)` (p. 337), and the differentiable
+  structure of the `O(n)`-manifolds with boundary over `D₊^{k+4}` (p. 336).
+* In Section VI.8 the diffeomorphism of the fixed point set of a connected sum with `Σ₁ # Σ₂` on p.
+  338 (the topological form is `remark_VI_8_fixed_sets`), the group `Θⁿ` of homotopy spheres with
+  its finiteness and the exactness of the sequence of p. 340 in terms of this group, Theorem VI.8.3
+  for `k < n` and its last sentence on the subgroup `Φ_{4k−1}^{4n+1}`, Theorem VI.8.5, and Theorem
+  VI.8.6 for `n < k < 2n − 1`. The proofs of the book use the Eells–Kuiper invariant and the
+  signature theorem.
+* In Section VI.9 the remark on p. 351 on the rational Eells–Kuiper invariant, Corollaries VI.9.5
+  and VI.9.6, and the remark on the groups of semifree circle actions (p. 352).
 * The exercises of Chapter VI other than Exercises VI.1, VI.2 and VI.8–VI.15.
 
 ### Chapter VII
@@ -712,6 +760,7 @@ VII.8.1–VII.8.4, VII.9.1–VII.9.3, VII.10.1, VII.10.2 and VII.11.1–VII.11.4
 | --- | --- | --- |
 | Section VII.1 (p. 370), `Ȟⁿ(X_G^{N+1}, A_G^{N+1}; M) ≅ Ȟⁿ(X_G^N, A_G^N; M)` for `n < N`, and the limit over `N` | `remark_VII_1_stability`, `remark_VII_1_limit` | [`BorelConstruction.lean`](CompactTransformationGroups/ChapterVII/BorelConstruction.lean) |
 | Section VII.1 (p. 370), the limit is the Čech cohomology of the whole pair `(EG ×_G X, EG ×_G A)` | `remark_VII_1_borel` | [`BorelConstruction.lean`](CompactTransformationGroups/ChapterVII/BorelConstruction.lean) |
+| Section VII.1 (p. 370), the groups `Ȟⁿ(X_G, A_G)` do not depend on the universal bundle | `remark_VII_1_universalBundle`, `remark_VII_1_universalBundle_naturality`, `remark_VII_1_universalBundle_map` | [`UniversalBundles.lean`](CompactTransformationGroups/ChapterVII/UniversalBundles.lean) |
 | Section VII.1 (p. 370), for finite `G` the limit is the group of the invariant coverings | `remark_VII_1_finite` | [`BorelConstruction.lean`](CompactTransformationGroups/ChapterVII/BorelConstruction.lean) |
 | Proposition VII.1.1, `Ȟ(X*, A* ∪ F) ≅ Ȟ_G(X, A ∪ F)` for `G` of prime order, any coefficients | `proposition_VII_1_1` | [`CechBorel.lean`](CompactTransformationGroups/ChapterVII/CechBorel.lean) |
 | (1.2), the exact sequence of `X_G`, `F_G` and `(X*, F)` | `equation_VII_1_2` | [`CechBorel.lean`](CompactTransformationGroups/ChapterVII/CechBorel.lean) |
@@ -746,6 +795,7 @@ VII.8.1–VII.8.4, VII.9.1–VII.9.3, VII.10.1, VII.10.2 and VII.11.1–VII.11.4
 | Section VII.4, the action of `O(n)` on `X_n`, `F(G, X_n) = X_k`, and `ℤ_p` on `X_n` with `F = X_k` (p. 390) | `theorem_VII_4_orthogonal_action`, `theorem_VII_4_fixed_reflection_cone`, `theorem_VII_4_cyclic_reflection_cone` | [`Examples.lean`](CompactTransformationGroups/ChapterVII/Examples.lean) |
 | Section VII.4, the conditions on `P¹` in Theorems VII.3.4 and VII.3.6 are needed; `P¹ = 0` on `X_4` (pp. 390–391) | `theorem_VII_4_condition_3_4`, `theorem_VII_4_condition_3_6`, `theorem_VII_4_reduced_power_reflection_cone` | [`Examples.lean`](CompactTransformationGroups/ChapterVII/Examples.lean) |
 | Section VII.4, the circle action on `S⁴` without the orbit of `(1, 1)`, and the degrees `q` and `p` of the 2-spheres `F(ℤ_p)` and `F(ℤ_q)` (p. 391) | `example_VII_4_four_sphere` | [`ExamplesLinear.lean`](CompactTransformationGroups/ChapterVII/ExamplesLinear.lean) |
+| Section VII.4, the Brieskorn example: `ℤ_p` on `X = (W_{p,q}^{4n+1} − U)/S¹` with `Ȟ^*(F; ℤ) ≅ ℤ[x, y]/(xⁿ − q y, y²)` and `F ∼_p ℂP^{2n−1} ∼_p X` (pp. 391–392) | `example_VII_4_brieskorn` | [`BrieskornExample.lean`](CompactTransformationGroups/ChapterVII/BrieskornExample.lean) |
 | Theorem VII.5.1, the fixed set of `S¹` on `X ∼_ℤ Pʰ(n)`, `n` even | `theorem_VII_5_1` | [`ProjectiveSpaces.lean`](CompactTransformationGroups/ChapterVII/ProjectiveSpaces.lean) |
 | Theorem VII.5.2, the first two statements: the components of `ℚP`-type for `S¹` on `X ∼_ℤ ℚPʰ` | `theorem_VII_5_2_quaternionic_type` | [`QuaternionicSpaces.lean`](CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean) |
 | Theorem VII.5.2, the last statement: the cokernel of `Ȟ⁴(X; ℤ) → Ȟ⁴(F₁; ℤ)` for `F₁ ∼_ℤ ℂPᵏ`, `k ≥ 2`, is finite of order prime to 6; `h ≥ 3`, or `h = 2` and `P¹(a) = ±2a²` mod 3 | `theorem_VII_5_2_cokernel` | [`QuaternionicSpaces.lean`](CompactTransformationGroups/ChapterVII/QuaternionicSpaces.lean) |
@@ -776,6 +826,7 @@ VII.8.1–VII.8.4, VII.9.1–VII.9.3, VII.10.1, VII.10.2 and VII.11.1–VII.11.4
 | Section VII.8, a smooth involution on `Sⁿ × Sᵐ` with `F ≈ ℝP³`, `2 ≤ n ≤ m` (p. 413) | `example_VII_8_case_3_real` | [`ExamplesLinear.lean`](CompactTransformationGroups/ChapterVII/ExamplesLinear.lean) |
 | Section VII.8, a smooth involution on `S⁴ × Sᵐ` with `F ≈ ℂP³`, `m ≥ 5` (p. 414) | `example_VII_8_case_3_complex` | [`ExamplesLinear.lean`](CompactTransformationGroups/ChapterVII/ExamplesLinear.lean) |
 | Section VII.8, `SU(3) ∼ S³ × S⁵`, and the involution `A ↦ A⁻¹` with `F ≈ point + ℂP²` (p. 414) | `example_VII_8_special_unitary` | [`ExamplesLinear.lean`](CompactTransformationGroups/ChapterVII/ExamplesLinear.lean) |
+| Section VII.8, `SU(3)/SO(3) ∼₂ S² × S³`, and the canonical involution with `F ≈ point + ℝP²` (p. 414) | `example_VII_8_special_unitary_quotient` | [`SpecialUnitaryQuotient.lean`](CompactTransformationGroups/ChapterVII/SpecialUnitaryQuotient.lean) |
 | Section VII.8, smooth involutions on `Sⁿ × Sᵐ` with `F ≈ S^q + S^r`, if `2^{Φ(n)}` divides `r − q`, and with `F ≈ S^q`, if it divides `q + 1` (p. 415) | `example_VII_8_case_5`, `example_VII_8_case_6` | [`ExamplesLinear.lean`](CompactTransformationGroups/ChapterVII/ExamplesLinear.lean) |
 | Theorem VII.9.1, the seven cases for the fixed set of `ℤ_p`, `p` odd, on `X ∼_p Sⁿ × Sᵐ`, `0 < m` | `theorem_VII_9_1` | [`OddPrimes.lean`](CompactTransformationGroups/ChapterVII/OddPrimes.lean) |
 | Theorem VII.9.1 with its last assertion, for `X = Sⁿ × Sᵐ`: `n = m = 1`, `3` or `7` in the cases (6) and (7) | `theorem_VII_9_1_spheres` | [`HopfInvariant.lean`](CompactTransformationGroups/ChapterVII/HopfInvariant.lean) |
@@ -801,14 +852,15 @@ VII.8.1–VII.8.4, VII.9.1–VII.9.3, VII.10.1, VII.10.2 and VII.11.1–VII.11.4
 * In Section VII.4 the remark that the linear actions give most of the possibilities for `F` (p.
   388), the smoothness of the action of `ℤ_p` on `Cay P²` and the exclusion of `r = 0` for smooth
   actions of `ℤ₃` (p. 390), the homeomorphism of the complement of a tubular neighborhood of the
-  orbit in `S⁴` with `S² × D²` (p. 391), and the examples with `X ∼_p F` (pp. 391–392).
-* In Section VII.8 the examples on `Sⁿ × Sᵐ` with `F ≈ ℂP³` for `5 ≤ n ≤ 8`, and the example
-  `SU(3)/SO(3)` (p. 414).
+  orbit in `S⁴` with `S² × D²` (p. 391), and in the Brieskorn example the homotopy type of `X` and
+  the remark `X ≈ ℂP^{2n−1} × D²` (p. 392).
+* In Section VII.8 the examples on `Sⁿ × Sᵐ` with `F ≈ ℂP³` for `5 ≤ n ≤ 8` (p. 414).
 * In the example on p. 425 (Section VII.10) the remarks on `π_i(F) ⊗ ℚ` and on the Whitehead product
   `π₃ ⊗ π₅ → π₇`.
 * The computations `π₃ˢ ≈ ℤ₂₄` and `π₇ˢ ≈ ℤ₂₄₀` quoted for Theorems VII.11.3 and VII.11.4 (p. 428).
-* The Leray spectral sequence of `X_G^N → BG^N` (p. 370), and the independence of `Ȟ^*(X_G)` of the
-  choice of the universal bundle.
+* The Leray spectral sequence of `X_G^N → BG^N` (p. 370), and that the preimage `E_G^N` of the
+  `N`-skeleton of the base of a universal bundle has the Čech cohomology of a point in the degrees
+  `< N`; this is a hypothesis on the space `E` in `remark_VII_1_universalBundle`.
 * In Exercise VII.17 the similar actions on `S²ⁿ⁺¹ × S³`, `n ≥ 2`.
 
 ## Definitions
@@ -913,6 +965,7 @@ VII.8.1–VII.8.4, VII.9.1–VII.9.3, VII.10.1, VII.10.2 and VII.11.1–VII.11.4
 | `Sp(n)`-spaces over `D⁵` and their class in `H⁴(S⁴; π₃(S³)) ≅ ℤ` (Example V.5.2) | `TopComb.quatDiskOrbitType`, `TopComb.quatClass` | [`QuaternionicDisk.lean`](../../lib/TopComb/TransformationGroups/TwoOrbitExamples/QuaternionicDisk.lean) |
 | `S^{8n−1}` with the linear action of `Sp(n)` as a space over `D⁵` (Example V.5.2) | `TopComb.QuatPairSphere`, `TopComb.quatSphereSpaceOver` | [`QuaternionicSphere.lean`](../../lib/TopComb/TransformationGroups/TwoOrbitExamples/QuaternionicSphere.lean) |
 | `P^{2n}(A_k)` and its boundary (Section V.8) | `TopComb.Plumbing n k`, `TopComb.PlumbingBoundary n k` | [`PlumbingChain.lean`](../../lib/TopComb/TransformationGroups/PlumbingChain.lean) |
+| `P^{2n}(T)` and its boundary for a graph `T` with `k` vertices, `n = m + 1` (Section V.8) | `TopComb.GraphPlumbing m T`, `TopComb.GraphPlumbingBoundary m T` | [`Basic.lean`](../../lib/TopComb/TransformationGroups/PlumbingTree/Basic.lean) |
 | `G`-spaces over `D^{k+1}` as in Exercise V.8, the space of a map `φ : S^k → S²` | `TopComb.OrthogonalDiskClasses`, `TopComb.DefectSpace`, `TopComb.coneClass` | [`OverHigherDisksClasses.lean`](../../lib/TopComb/TransformationGroups/OverHigherDisksClasses.lean) |
 | the diagonal action of `U(n)` on `S^{4n−1}` over `D³` (Exercise V.9) | `TopComb.DiagonalSphere`, `TopComb.diagonalSpaceOver` | [`OverHigherDisksDiagonal.lean`](../../lib/TopComb/TransformationGroups/OverHigherDisksDiagonal.lean) |
 | smooth `G`-vector bundle (Section VI.2) | `TopComb.IsSmoothGVectorBundle`, `TopComb.SmoothGVectorBundle` | [`GBundle.lean`](../../lib/TopComb/TransformationGroups/SmoothTubes/GBundle.lean), [`Uniqueness.lean`](../../lib/TopComb/TransformationGroups/SmoothTubes/Uniqueness.lean) |
@@ -1533,6 +1586,12 @@ a rational Čech cohomology `r(H)`-sphere; for these `H` the conclusion also rec
 odd, which the proof of the book shows (`Ȟⁱ(Z^H/S; ℚ)` is `ℚ` for `i = 0, 2, …, r(H) − 1`); every
 other `H` has `Z^H = ∅` (`r(H) = −1`) and contributes `0`. The statement that `r(H)` is odd is
 confirmed by the maintainer.
+
+**The remark after Theorem III.10.12 for `(ℤ_p)ᵏ`.** Hypotheses as for Theorem III.7.11: `X` is
+paracompact, Hausdorff and finitistic, and a mod `p` Čech cohomology `n`-sphere. The group is
+`Fin k → Multiplicative (ZMod p)`. The numbers `r(H)` form a function on the subgroups with values
+in `ℤ`, `r(H) = −1` for an empty fixed set. The subgroups of index `p` are the members of a finite
+set with this condition.
 
 **The remark after Theorem III.10.12.** The book remarks that the theorem generalizes to actions
 with stationary points and does not print the formula. It is stated as `n − r₀ = ∑_H (r(H) − r₀)`,
@@ -2255,6 +2314,38 @@ all `n`, and the form over `D²` is stated for `n ≥ 2`. The proof compares the
 spaces; for `k = 1` and `n ≥ 2` there is also a proof through the Brieskorn variety and Theorem
 V.9.2 (`theorem_V_8_1_one`); this form is confirmed by the maintainer.
 
+**Section V.8, plumbing according to a tree.** `P^{2n}(T)`, `n ≥ 1`, is constructed for every finite
+simple graph `T` with the vertices `0, …, k − 1`: a quotient of `k` copies of the tangent disk
+bundle of `Sⁿ`, in which the copies `v` and `w` of the ends of an edge are identified by
+`(x, y) ~ (y, x)` over the disk about the `w`-th centre in the copy `v` and the disk about the
+`v`-th centre in the copy `w`. The `j`-th centre is `(cos(πj/k), sin(πj/k), 0)` on the circle of the
+fixed points of `O(n − 1)` (`plumbing_tree`). Bredon remarks on p. 269 that the order of the
+plumbings around this circle has to be specified; here it is the order of the numbers of the
+vertices, and the statements hold for every numbering. `P^{2n}(T)` is a topological manifold with
+boundary; no smooth structure is constructed (`plumbing_tree_manifold`). The manifold statements,
+the action of `O(n − 1)` and the closed boundary (`plumbing_tree_boundary`) hold for every finite
+simple graph and `n ≥ 1`, the fixed points of a reflection (`plumbing_tree_fixedPoints`) for every
+finite simple graph and `n ≥ 2`. For a tree, `∂P^{2n}(T)` is simply connected for `n ≥ 3`
+(`plumbing_tree_simplyConnected`), and the groups of `P^{2n}(T)` are computed for `n ≥ 1` in
+integral Čech cohomology instead of homology: `Hⁿ` is free with one generator for each vertex,
+detected by the restrictions to the copies, `H⁰ = ℤ`, and the other groups vanish
+(`plumbing_tree_cohomology`).
+
+**The matrix of a plumbing.** For a tree, `P^{2n}(T)` is simply connected for `n ≥ 2`
+(`plumbing_tree_simplyConnectedSpace`). The matrix of p. 271 is stated as the matrix of the map
+`Hⁿ(P, ∂P) → Hⁿ(P)` for `n ≥ 2`, in bases with one element for each vertex: the class of a generator
+of `Hⁿ(E, S)` in the copy `v`, extended by zero, and the class that restricts to a generator of
+`Hⁿ(E)` on the copy `w` and to `0` on the others, each up to a sign (`plumbing_tree_matrix`). For
+`n` even it has the entries `2`, `1` and `0`; for `n` odd it is skew-symmetric, with the entry `1`
+in the place `(v, w)` of an edge with `v < w`. The signs are chosen for each tree; along a tree
+every distribution of signs on the edges can be reached. The kernel and the cokernel of this matrix
+are the groups `H^{n−1}(∂P)` and `Hⁿ(∂P)`, `n ≥ 2` (`plumbing_tree_boundary_cohomology`); Bredon
+states the exact sequence in homology. `∂P` is an integral Čech cohomology sphere if and only if the
+determinant is `±1` (`plumbing_tree_determinant`). For `E₈` the determinant is `1`; the statements
+hold for `n` odd as well, where the skew-symmetric matrix also has determinant `1`, while Bredon
+takes `n` even (`plumbing_eEight`). For `n ≥ 3` the boundary is homeomorphic to `S^{2n−1}` as a
+topological manifold (`plumbing_eEight_sphere`).
+
 **Section V.9.** `W_a` is the Brieskorn variety `Σ(a) = {z ∈ ℂⁿ⁺¹ : ∑ z_j^{a_j} = 0, ‖z‖ = 1}`, with
 `a_j > 0`. Lemma V.9.1 is stated as printed for `n ≥ 2`: `A z = A Re z + i A Im z` is the matrix
 action, and `z ↦ (∑ |z_j|², ∑ z_j²)` induces a homeomorphism of `ℂⁿ/O(n)` onto `{(r, μ) : |μ| ≤ r}`
@@ -2294,13 +2385,18 @@ points of `W_0^{2n−1}` are the triples `(z₀, x, y)` with `zⱼ = xⱼ + i y�
 `n ≥ 2` and `k ≥ 1`, with integral singular homology (`corollary_V_9_3`). The homeomorphism with
 `S^{2n−1}` uses the topological Poincaré theorem in the dimension `2n − 1 ≥ 5`; for `n = 3` it is
 also proved with Exercise V.2 (`corollary_V_9_3_three`). Theorem V.11.4 is stated for a submanifold
-`Σ` that is locally flat at every point, that is, without wild points
-(`theorem_V_11_4_locally_flat`); as in Theorem V.11.2, "integral cohomology sphere" refers to Čech
-cohomology and `k ≥ 1`. The book also allows one wild point, and finitely many for `k = 1`. In
-Section I.7 (p. 52) and in the remarks on p. 272 the homeomorphisms with `S^{4m+1}` are stated for
-all `m ≥ 0`, and those on `∂P^{2n}(A_k)` for `k ≥ 1` (`remark_I_7_homeomorphic_sphere`,
-`remark_V_8_1_homology`, `remark_V_8_1_sphere`). The forms `k ≥ 1` of Corollary V.9.3, "without
-wild points" of Theorem V.11.4 and `m ≥ 0` of the remarks are confirmed by the maintainer.
+`Σ` with at most one wild point, for all `k ≥ 1` (`theorem_V_11_4_one_wild_point`), and also
+separately for `Σ` without wild points (`theorem_V_11_4_locally_flat`), with a proof from the
+topological Poincaré theorem; as in Theorem V.11.2, "integral cohomology sphere" refers to Čech
+cohomology and `k ≥ 1`. The book also allows finitely many wild points for `k = 1`. As in the book,
+the complement of the point of `M` over the wild point is contractible and simply connected at
+infinity. For the homeomorphism of this complement with `ℝ^{2n+k}` the book quotes a theorem of
+Siebenmann; the proof here covers the complement by an open cell and a neighborhood of infinity,
+with the engulfing theorem of Newman. In Section I.7 (p. 52) and in the remarks on p. 272 the
+homeomorphisms with `S^{4m+1}` are stated for all `m ≥ 0`, and those on `∂P^{2n}(A_k)` for `k ≥ 1`
+(`remark_I_7_homeomorphic_sphere`, `remark_V_8_1_homology`, `remark_V_8_1_sphere`). The forms
+`k ≥ 1` of Corollary V.9.3, "at most one wild point" of Theorem V.11.4 and `m ≥ 0` of the remarks
+are confirmed by the maintainer.
 
 **Exercise V.1.** `D³ × S¹` is the product of the closed unit ball of `ℝ³` with the circle, with the
 radial collar whose complement is `X₁ = {‖y‖ ≤ 3/4} × S¹`, and `O(n − 1)` and `O(n − 2)` are the
@@ -2334,7 +2430,7 @@ these isotropy types are classified by maps `B − Σ → S^d`, the locally smoo
 degree `±1` on a sphere `S^d` linking `Σ`, and the two degrees are exchanged by a reflection of
 `S^d`. For `U(n)` the two spaces are also exchanged by the complex conjugation of the group, so that
 there is one space up to homeomorphisms over `X` that are equivariant along an automorphism of
-`U(n)`. The statement with exactly two classes is confirmed by the maintainer.
+`U(n)`. These readings and the statement with exactly two classes are confirmed by the maintainer.
 
 **Exercise V.3.** As in Theorem V.10.2, `D^m` is the unit ball of `ℝᵐ`, `m = k + 3`, and `A` is a
 closed subset of `S^{m−1}` which is a `k`-manifold in the induced topology. "Nonorientable" is the
@@ -2495,6 +2591,26 @@ diffeomorphism and the classes of pairs up to diffeomorphism of pairs, which is 
 a Lie group. In Lemma VI.7.1 the normal bundle is given by an arbitrary equivariant open tubular
 neighbourhood with an invariant inner product, and the trivialization is an isometry on the fibres.
 
+**Section VI.7, orientations** (p. 337). Orientations are given by the positive frames of the
+tangent spaces. The orientation of `Σ` is given as an orientation of the fixed point set `M^G`,
+which the orbit map carries onto `Σ`, and the orientation of `S^{k+2}` by that of the orbit space.
+The map of the orbit spaces that is induced by an equivariant diffeomorphism need not be smooth at
+`Σ`; its effect on orientations is read at the points where the orbit map is a submersion. The
+statements hold for all pairs `(X, Σ)` of Theorem VI.7.2, not only for `X = D^{k+3}`. That
+`O(n)/O(n-2)`, `n` odd, has no self-equivalence that reverses the orientation is not a separate
+statement; its use on the page is contained in `remark_VI_7_orientation_odd`. These readings are
+confirmed by the maintainer.
+
+**Section VI.7, manifolds over the half disk.** The submanifold `W ⊂ B` transverse to `∂B` is a
+closed subset that is locally flat in `B`, with half space charts at the points of `∂B`
+(`TopComb.IsProperlyFlat`), and its orientation is a homological orientation of `W - ∂B`. The
+manifold `M(W)` is a topological `O(n)`-manifold with boundary, locally smooth in the sense of
+Theorem V.10.4, and equivalences are equivariant homeomorphisms. The boundary `∂M(W)` is a locally
+smooth `O(n)`-space over `D^{k+3}` with the orbit types given by `∂W`. By Theorem V.10.2 there are
+`2^{r-1}` classes of these over `D^{k+3}` if `k ≥ 1` and `∂W` has `r` components, so `∂M(W) ≈ M(∂W)`
+is stated for connected orientable `∂W`; for `k = 0` it is stated with an equivalence over a
+homeomorphism of `D³`. Acyclicity is that of Čech cohomology.
+
 **Lemma VI.8.1.** Mod 2 cohomology is Čech cohomology, and "has the mod 2 cohomology of" means that
 the groups are isomorphic in every degree; that the restrictions from `F` to `F₀` and to `F₁` are
 isomorphisms is part of the statement. The case `k = −1` is the case of an empty fixed set, as in
@@ -2504,6 +2620,98 @@ IV.4.4. The proof of the orientability uses cohomology with integral coefficient
 in place of the universal coefficient theorem for `k ≠ 1` and the classification of surfaces for `k
 = 1`. The library version is for finite 2-groups acting by `C¹` maps. These readings are confirmed
 by the maintainer.
+
+**Theorem VI.8.2.** An object is a smooth involution of the unit sphere `Sⁿ` with a nonempty fixed
+point set, an orientation of `Sⁿ` and an orientation of the fixed point set as a manifold of
+dimension `k`; orientations are given by the positive frames of the tangent spaces. `L`-equivalence
+is given by a smooth involution of `Sⁿ × [0, 1]` that preserves the ends, with orientations for
+which a positive frame of either object, preceded by a vector in the direction of `[0, 1]`, is
+positive; this expresses the induced orientations of p. 339 and the minus sign there. The theorem is
+proved for all `0 < k < n`; the page assumes `n ≥ 5` and uses the h-cobordism theorem. The condition
+for zero is that the involution is equivalent to the restriction of a smooth involution of `Dⁿ⁺¹`,
+by an equivariant diffeomorphism of `Sⁿ` that preserves the orientations. For `n = 6` and `k = 5`
+the equivalence is needed: if `h` is a diffeomorphism of `S⁶` for which `D⁷ ∪_h D⁷` is an exotic
+sphere and `L` is a reflection, then `h⁻¹Lh` is equivalent to `L` and represents zero, and an
+extension of it to `D⁷` would give an involution of the exotic sphere that exchanges two
+contractible halves, so that this sphere would be the standard one by the h-cobordism theorem. This
+example is not formalized. The proof of the theorem constructs the involutions of `Sⁿ × [0, 1]` and
+of `Dⁿ⁺¹` directly. These readings are confirmed by the maintainer.
+
+**The groups `Θₖⁿ` (p. 340).** An object is a compact smooth manifold of dimension `n` that is
+homotopy equivalent to `Sⁿ`, with a smooth involution whose fixed point set is nonempty, an
+orientation of the manifold and an orientation of the fixed point set as a manifold of dimension
+`k`. `L`-equivalence is given by a smooth involution of the product of the first manifold with
+`[0, 1]`, with orientations as for Theorem VI.8.2; its end at 1 is equivalent to the second object.
+A connected sum is given by an equivariant diffeomorphism with the manifold glued from the
+complements of two points along invariant charts; the relation holds for each choice of charts. The
+manifolds belong to one universe of types, and the set of classes to the next one. The class of an
+object is zero if and only if the object is equivalent to an involution of `Sⁿ` that extends to a
+smooth involution of `Dⁿ⁺¹`. In place of the exact sequence of the page, the homomorphism
+`Φₖⁿ → Θₖⁿ` is shown to be one-to-one, with the classes of manifolds diffeomorphic to `Sⁿ` as image.
+
+**Theorems VI.8.3, VI.8.4 and VI.8.6.** The statements hold for each group structure on the set
+`Θₖⁿ` in which the class of a connected sum is the sum of the classes;
+`remark_VI_8_homotopy_spheres` gives such a structure, and the condition determines it. The page
+does not name the orientations of the Brieskorn manifold and of the fixed point set: the statements
+say that orientations exist and that the order is infinite for all of them. That the Brieskorn
+manifolds are homeomorphic to spheres is part of the statements. In Theorem VI.8.6 the cases
+`k = 2n − 1`, which is Theorem VI.8.4 with `2n − 1` in place of `k`, and `1 ≤ k < n` are formalized.
+
+The proof of Theorem VI.8.4 differs from the one on the page, which uses the classification of
+`O(n)`-knot manifolds and the Eells–Kuiper invariant. Suppose that an iterated connected sum of the
+involution represents zero, so that it is the end of a smooth involution of a euclidean space. The
+coordinate `z_k`, whose zero set is the fixed point set, extends to a complex function whose zero
+set is the fixed point set of this involution. Its values on a ray through the origin of `ℂ` give
+the pages. The rational cohomology classes in the middle degree of a page of the sum that extend
+over the page of the euclidean space form a subspace that is invariant under the monodromy and
+isotropic for a pairing; it is zero only if the page has no cohomology in this degree. For the
+exponents `(3, 5, 2, …, 2)` and `(3, 2, …, 2)` the monodromy is a sum of copies of one map without
+proper invariant subspaces and the pairing is the sum of the corresponding copies of one form, so
+that an invariant isotropic subspace is zero; but the pages do have cohomology in this degree.
+
+The proof of Theorem VI.8.6 for `k < n` also differs from the one on the page, which uses the
+Eells–Kuiper invariant. Suppose that an iterated connected sum of the involution is the end of a
+smooth involution `J` of `ℝ⁴ⁿ`. The real part of the coordinate `z_{2n−1}` changes its sign under
+the involution. Since the fixed point set of `J` has dimension `2k < 2n`, this function extends to a
+smooth function on `ℝ⁴ⁿ` that changes its sign under `J` and is regular at its zeros. The rational
+cohomology classes of degree `2n − 1` of the half `Re z_{2n−1} ≥ 0` of the sum that extend over the
+corresponding half of `ℝ⁴ⁿ` are isotropic for the form `(x, y) ↦ δ(x ∪ T^* y)`, and by duality they
+are zero only if this half has no cohomology in this degree. For the Brieskorn sphere the form is
+definite, and definite forms add under connected sums.
+
+**Theorem VI.9.1.** The disk `Dⁿ` is the closed unit ball of `ℝⁿ` as a smooth manifold with
+boundary, and the fixed point set is the image of a smooth embedding of the closed unit ball of
+`ℝᵏ`, `k ≥ 1`; one fixed point (`k = 0`) is a separate statement. That the interior and the boundary
+of `Dᵏ` lie in the interior and in the boundary of `Dⁿ` follows from the action and is not assumed.
+The case `k = n - 2`, for which the page refers to 6.3 and V.6.2, is included. The equivalence is a
+diffeomorphism of the closed ball, smooth up to the boundary. These readings are confirmed by the
+maintainer.
+
+**Corollaries VI.9.2 and VI.9.3.** The homotopy sphere is a compact smooth manifold `M` that is
+homotopy equivalent to `Sⁿ`, and the action is supposed to be not trivial. The twisted `k`-sphere is
+given by two smooth embeddings of the closed unit ball of `ℝᵏ`, `k ≥ 1`, whose images meet exactly
+in the images of the boundary sphere; two fixed points (`k = 0`) are a separate statement. In
+Corollary VI.9.2 the equivalence with `D_kⁿ ∪_φ D_kⁿ` is stated by two equivariant smooth embeddings
+of `D_kⁿ`, `n = 2r + k`, that cover `M` and are glued by an equivariant diffeomorphism `φ` of the
+boundary sphere. In Corollary VI.9.3 the orthogonal action is that on the unit sphere of
+`ℂʳ × ℝᵏ⁺¹`, the boundary of `D_{k+1}ⁿ⁺¹`, and the exceptional point is a fixed point. The proof of
+Corollary VI.9.3 identifies the complement of a fixed point with `ℂʳ × ℝᵏ` by an equivariant
+diffeomorphism, in place of the extension by coning. These readings are confirmed by the maintainer.
+
+**Theorem VI.9.4.** The homotopy sphere is a closed smooth manifold `S` of dimension `m`,
+`m + 1 = 4n`, that is homotopy equivalent to `Sᵐ`. That the index is an invariant of the action is
+stated for two homotopy spheres `S` and `S'` with an equivariant diffeomorphism that preserves the
+orientations, and for compact manifolds `W` and `W'` with `∂W = S` and `∂W' = S'`;
+`theorem_VI_9_4_of_eq` is the case of the identity of `S`. `W` need not be connected, and `S` is
+identified with `∂W` by an equivariant smooth embedding. An orientation of `W` is a class in
+`H_{4n}(W, ∂W; ℤ)` that is a generator at each interior point, and its boundary is the fundamental
+class of `S`. Parallelizable means that the tangent bundle is trivial, with no condition on the
+action. The index is that of the form `(a, b) ↦ ⟨a ∪ b, [W]⟩` on `H²ⁿ(W, ∂W; ℝ)`. The proof does not
+use Pontriagin classes. In place of the theorem of Atiyah and Hirzebruch for spin manifolds, the
+library proves its case for almost parallelizable manifolds by localization at the fixed points in
+the cohomology of finite stages of the Borel construction. In place of Hirzebruch's formula for the
+index, it uses that a closed manifold with a stably trivial tangent bundle has index 0, for the
+connected sum of two copies of `Y = W ∪ −W'`.
 
 **Section VI.10.** `K_G(X)` is the Grothendieck group of the `G`-vector bundles over `X`, real or
 complex, and `R(G)` is `K_G` of a point. The kernels of p. 357 are stated for `K_G(E^{2n−1})`, which
@@ -2911,6 +3119,14 @@ with the groups of the invariant coverings (`remark_VII_1_finite`). The spaces a
 `E ×_G X`, the orbit space of the diagonal action on `E × X`.
 These readings are confirmed by the maintainer.
 
+**Section VII.1: the universal bundle.** Milnor's join gives the groups `Ȟⁿ_G(X, A; M)`. Another
+universal bundle is represented by a compact Hausdorff space `E` with a free action of the compact
+group `G` and with the Čech cohomology of a point, with coefficients in `M`, in the degrees `< N`.
+The book uses the preimage `E_G^N` of the `N`-skeleton of the base; that it has this property is not
+proved. The isomorphism `Ȟⁿ(E ×_G X, E ×_G A; M) ≅ Ȟⁿ_G(X, A; M)` for `n < N` is given by the
+projections of `E × X`. `X` is paracompact and Hausdorff, `G` and the spaces lie in the lowest
+universe.
+
 **Sections VII.1 and VII.6 for the circle.** Rational coefficients are modules over a commutative
 `ℚ`-algebra, and in Theorems VII.1.6 and VII.6.1 vector spaces over a field of characteristic zero;
 Lemmas VII.6.2 and VII.6.3 are stated for every field and without a condition on `X*`. Proposition
@@ -2973,19 +3189,19 @@ lies in the lowest universe. The class `α ∈ Ȟⁿ(X_{S¹}; ℤ)` is any class
 generator of `Ȟⁿ(X; ℤ)`; it is unique up to an integral multiple of `t^{n/2}`. The integer `cᵢ` is
 the coefficient of the restriction `cᵢ t^{n/2}` of `α` to a point of the component `Fᵢ`. In
 Proposition VII.5.3 it is not used that the number of orbit types is finite and that `X/S¹` is
-finitistic, and for the monomorphism of Proposition VII.5.4 it is not used that `X/S¹` is finitistic. The normal
-representation `∑ η^{mᵢ}` at a fixed point of a locally smooth action is the one of a linear chart
-(`TopComb.BorelCech.HasNormalRepresentation`), and such a chart exists at every fixed point
-(`TopComb.BorelCech.exists_hasNormalRepresentation`). In place of the equivariant class of an
-invariant disk the proof of Theorem VII.5.5 compares, for all prime powers `q`, the number of the
-`mᵢ` divisible by `q` with the dimension of the fixed set of `ℤ_q`, by means of Proposition VII.5.3
-for prime powers. In Proposition VII.5.6 the component `Fⱼ` can be chosen different from `F₀`; the
-proof uses the same congruences in place of the degree of a map `S² → X`, and it includes that the
-component `N` of the fixed set of `ℤ_{mᵢ}` is orientable. In the ring isomorphism of Proposition
-VII.5.4 the book prints the factors `(α − cᵢ t)^{hᵢ+1}`. Since `α` has degree `n`, `t` has degree 2
-and the integer `cᵢ` is defined by `cᵢ t^{n/2}` (p. 395), they are read as `(α − cᵢ
-t^{n/2})^{hᵢ+1}`, which for `n = 2` is the printed formula; an example with `n = 4` is `S⁴ ⊂ ℂ² ⊕ ℝ`
-with `S¹` acting on `ℂ²`. The isomorphism takes `t` to `t` and the variable to `α`
+finitistic, and for the monomorphism of Proposition VII.5.4 it is not used that `X/S¹` is
+finitistic. The normal representation `∑ η^{mᵢ}` at a fixed point of a locally smooth action is the
+one of a linear chart (`TopComb.BorelCech.HasNormalRepresentation`), and such a chart exists at
+every fixed point (`TopComb.BorelCech.exists_hasNormalRepresentation`). In place of the equivariant
+class of an invariant disk the proof of Theorem VII.5.5 compares, for all prime powers `q`, the
+number of the `mᵢ` divisible by `q` with the dimension of the fixed set of `ℤ_q`, by means of
+Proposition VII.5.3 for prime powers. In Proposition VII.5.6 the component `Fⱼ` can be chosen
+different from `F₀`; the proof uses the same congruences in place of the degree of a map `S² → X`,
+and it includes that the component `N` of the fixed set of `ℤ_{mᵢ}` is orientable. In the ring
+isomorphism of Proposition VII.5.4 the book prints the factors `(α − cᵢ t)^{hᵢ+1}`. Since `α` has
+degree `n`, `t` has degree 2 and the integer `cᵢ` is defined by `cᵢ t^{n/2}` (p. 395), they are read
+as `(α − cᵢ t^{n/2})^{hᵢ+1}`, which for `n = 2` is the printed formula; an example with `n = 4` is
+`S⁴ ⊂ ℂ² ⊕ ℝ` with `S¹` acting on `ℂ²`. The isomorphism takes `t` to `t` and the variable to `α`
 (`proposition_VII_5_4_ring`). These readings are confirmed by the maintainer.
 
 **Section VII.7.** Theorem VII.7.1 is stated for Hausdorff spaces, not only for paracompact ones;
@@ -3051,6 +3267,13 @@ primes to the integers the classes `uᵢ` are chosen as a basis modulo decomposa
 are exterior generators is checked modulo every prime. The space `X` lies in the lowest universe.
 These readings are confirmed by the maintainer.
 
+**Section VII.8, `SU(3)/SO(3)`** (p. 414). `SO(3)` is the subgroup of the real matrices in `SU(3)`,
+and the involution is `A SO(3) ↦ Ā SO(3)`. The relation `∼₂` is expressed as in Theorem VII.8.1. The
+page states the example without a proof; the proof here uses the homeomorphism of `SU(3)/SO(3)` with
+the space of the symmetric matrices in `SU(3)`, a parametrization of this space by the mapping
+cylinder of the Hopf map `S³ → S²` times an interval, and the inequality for the ranks of the
+cohomology of the fixed point set.
+
 **Theorems VII.8.3 and VII.8.4.** The spheres are the unit spheres with their standard smooth
 structures, and `∼₂` is expressed as in Theorem VII.8.1. Theorem VII.8.4 is stated for all `n ≤ m`.
 For `n = 1` the product is not simply connected; there the case `k = 1` of Theorem VI.11.6 for
@@ -3083,6 +3306,13 @@ neighborhood of `A`, which is `S² × D²`, the statement is about the open comp
 has the integral cohomology of `S²`. The degrees of the inclusions of `F(ℤ_p)` and `F(ℤ_q)` are the
 factors `q` and `p` of the restrictions `Ȟ²(X; ℤ) → Ȟ²(F; ℤ)`. The proof uses a map `X → S²` in
 place of linking numbers. This reading is confirmed by the maintainer.
+
+**Section VII.4, the Brieskorn example** (pp. 391–392). For distinct primes `p`, `q` and `n ≥ 1` the
+space `X = (W − U)/S¹` is shown to have the integral Čech cohomology ring `ℤ[x]/(x²ⁿ)` of
+`ℂP^{2n−1}`; its homotopy type is not treated. `U` is any open set that contains the fixed circle
+`K`, is invariant under `S¹` and `ℤ_p`, does not meet `W_q^{4n−1}`, and has a homeomorphism with
+`S¹ × ℝ⁴ⁿ` taking `K` to `S¹ × 0`; the set `{|z|² < |v|^q}` is one. The generator `y` of `Ȟ²ⁿ(F; ℤ)`
+is chosen with `xⁿ = q y`.
 
 **Remark before Theorem VII.10.1 (p. 422).** The statement holds for paracompact Hausdorff `X`; that
 the number of orbit types is finite and that `X` is finitistic are not used. "`X/S¹` finitistic" is
@@ -3384,6 +3614,7 @@ CompactTransformationGroups/ChapterIII/SmithGysinParacompact.lean III.10.4, (10.
                                                              paracompact spaces
 CompactTransformationGroups/ChapterIII/SmithGysinApplications.lean III.10.7, III.10.9–III.10.14
 CompactTransformationGroups/ChapterIII/BorelFormula.lean     III.10.12: Borel's formula
+CompactTransformationGroups/ChapterIII/ElementaryBorelFormula.lean p. 165: the formula for (ℤ_p)ᵏ
 CompactTransformationGroups/ChapterIII/SmithRemarks.lean     Remarks on (5.3), III.7, (10.6), III.10.12
 CompactTransformationGroups/ChapterIII/Section8.lean         Section III.8: free actions on spheres
 CompactTransformationGroups/ChapterIII/FreeInvolutions.lean  III.8.3, III.8.4: free involutions
@@ -3440,9 +3671,11 @@ CompactTransformationGroups/ChapterV/OrthogonalSpaces.lean   V.10.1, V.11.3: O(n
 CompactTransformationGroups/ChapterV/KnotSpaces.lean         V.10.2–V.10.4, V.11.1: three orbit types
 CompactTransformationGroups/ChapterV/KnotManifolds.lean      V.11.2, V.11.5: cohomology of knot manifolds
 CompactTransformationGroups/ChapterV/HomotopySpheres.lean    V.9.3, V.11.4 without wild points, p. 52
+CompactTransformationGroups/ChapterV/WildPoints.lean         V.11.4 with at most one wild point
 CompactTransformationGroups/ChapterV/LinearActions.lean      V.2.2, V.2.3, balls of p. 232
 CompactTransformationGroups/ChapterV/PlumbingOne.lean        V.8.1 for k = 1, Example V.5.2
 CompactTransformationGroups/ChapterV/Plumbing.lean           V.8.1: plumbing; Example V.5.2
+CompactTransformationGroups/ChapterV/PlumbingTrees.lean      Section V.8: plumbing along trees
 CompactTransformationGroups/ChapterV/SpecialOrthogonal.lean  Exercises V.2, V.7, V.9.3 for n = 3
 CompactTransformationGroups/ChapterV/ExerciseOne.lean        Exercise V.1
 CompactTransformationGroups/ChapterV/ExercisesKnotSpaces.lean Exercise V.3
@@ -3457,6 +3690,7 @@ CompactTransformationGroups/ChapterVI/FunctionalStructures.lean Section VI.5
 CompactTransformationGroups/ChapterVI/SpecialManifolds.lean         VI.6.2–VI.6.4
 CompactTransformationGroups/ChapterVI/SpecialManifoldCollars.lean   VI.6.1
 CompactTransformationGroups/ChapterVI/KnotManifolds.lean            VI.7.1, VI.7.2
+CompactTransformationGroups/ChapterVI/KnotOrientations.lean   orientations in Section VI.7
 CompactTransformationGroups/ChapterVI/BundleStructures.lean  VI.11.1, Exercise VI.14
 CompactTransformationGroups/ChapterVI/KTheory.lean           VI.10.1 and kernels in K-theory
 CompactTransformationGroups/ChapterVI/Representations.lean  VI.10.2–VI.10.4, VI.11.4, VI.11.5, VI.11.8
@@ -3468,8 +3702,18 @@ CompactTransformationGroups/ChapterVI/ExercisesCyclic.lean Exercise VI.8
 CompactTransformationGroups/ChapterVI/ExercisesStiefel.lean Exercise VI.10
 CompactTransformationGroups/ChapterVI/ExercisesRepresentations.lean Exercises VI.11–VI.13
 CompactTransformationGroups/ChapterVI/Involutions.lean       VI.8.1
+CompactTransformationGroups/ChapterVI/InvolutionGroups.lean   VI.8.2
+CompactTransformationGroups/ChapterVI/HalfDisk.lean         p. 336: manifolds over the half disk
+CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean the groups of p. 340
+CompactTransformationGroups/ChapterVI/InvolutionsHighCodimension.lean VI.8.6 for k < n
+CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean VI.8.4, VI.8.3 and VI.8.6 in part
+CompactTransformationGroups/ChapterVI/SemifreeDisks.lean      VI.9.1
+CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean    VI.9.2, VI.9.3
+CompactTransformationGroups/ChapterVI/IndexOfFillings.lean    VI.9.4
 CompactTransformationGroups/ChapterVII/BorelConstruction.lean Section VII.1: the definition of Ȟ(X_G)
+CompactTransformationGroups/ChapterVII/BrieskornExample.lean Section VII.4: the example of p. 392
 CompactTransformationGroups/ChapterVII/CechBorel.lean        Section VII.1 for groups of prime order
+CompactTransformationGroups/ChapterVII/UniversalBundles.lean p. 370: other universal bundles
 CompactTransformationGroups/ChapterVII/CircleActions.lean    VII.1 and VII.6 for the circle group
 CompactTransformationGroups/ChapterVII/CircleProjectiveSpaces.lean VII.5.3–VII.5.6
 CompactTransformationGroups/ChapterVII/OddPrimes.lean        VII.2.2, VII.9.1: groups of odd prime order
@@ -3490,6 +3734,7 @@ CompactTransformationGroups/ChapterVII/ExamplesLensSpaces.lean  lens spaces, for
 CompactTransformationGroups/ChapterVII/Examples.lean           Section VII.4, `Cay P²`, `X_n`
 CompactTransformationGroups/ChapterVII/ExamplesLinear.lean     VII.4: linear actions; VII.8: examples
 CompactTransformationGroups/ChapterVII/SmoothInvolutions.lean VII.8.3, VII.8.4: smooth involutions
+CompactTransformationGroups/ChapterVII/SpecialUnitaryQuotient.lean VII.8: `SU(3)/SO(3)`
 CompactTransformationGroups/Basic.lean                       the namespace
 CompactTransformationGroups.lean                             imports every module
 Audit*.lean                                                  statements and axiom checks

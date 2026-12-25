@@ -6,9 +6,6 @@ public import TopComb.FairDivision.Bapat
 @[expose] public section
 
 -- The statements use Mathlib's set-valued standard simplex, as `SecretPreferences` does.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 /-!
 # Fair division and generalizations of Sperner- and KKM-type results, Section 3
 
@@ -29,10 +26,10 @@ corresponding declaration there.
 * **Theorem 3.8** (`theorem_3_8`): the strong colorful KKM theorem for closed dual KKM covers.
 * **Corollary 3.9** (`corollary_3_9`): secretive rental harmony (Theorem 1 of arXiv:1702.07325).
 
-Points of the simplex are `x ∈ stdSimplex ℝ (Fin (d + 1))`; covers are the library's
+Points of the simplex are `x ∈ TopComb.simplex (Fin (d + 1))`; covers are the library's
 `TopComb.FairDivision.IsKKMCover` and `IsDualKKMCover`, whose sets live in the ambient space
 `Fin (d + 1) → ℝ` and are closed there. Triangulations of `Δ_d` are finite Mathlib geometric
-simplicial complexes whose space is `stdSimplex ℝ (Fin (d + 1))`, with the library's Sperner
+simplicial complexes whose space is `TopComb.simplex (Fin (d + 1))`, with the library's Sperner
 labelings `TopComb.FairDivision.IsSpernerLabeling`.
 -/
 
@@ -47,12 +44,12 @@ nonempty and closed, some division into consecutive pieces of lengths `x` admits
 `τ` assigning each player `i` a piece `τ i` that player accepts. -/
 theorem corollary_3_4 {d : ℕ}
     (D : Fin (d + 1) → (Fin (d + 1) → ℝ) → Set (Fin (d + 1)))
-    (hne : ∀ i x, x ∈ stdSimplex ℝ (Fin (d + 1)) → (D i x).Nonempty)
+    (hne : ∀ i x, x ∈ TopComb.simplex (Fin (d + 1)) → (D i x).Nonempty)
     (hclosed : ∀ i j,
-      IsClosed {x | x ∈ stdSimplex ℝ (Fin (d + 1)) ∧ j ∈ D i x})
-    (hhungry : ∀ i x, x ∈ stdSimplex ℝ (Fin (d + 1)) →
+      IsClosed {x | x ∈ TopComb.simplex (Fin (d + 1)) ∧ j ∈ D i x})
+    (hhungry : ∀ i x, x ∈ TopComb.simplex (Fin (d + 1)) →
       ∀ j ∈ D i x, 0 < x j) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)),
+    ∃ x ∈ TopComb.simplex (Fin (d + 1)),
       ∃ τ : Equiv.Perm (Fin (d + 1)), ∀ i, τ i ∈ D i x :=
   SecretPreferences.cake_cutting D hne hclosed hhungry
 
@@ -60,7 +57,7 @@ theorem corollary_3_4 {d : ℕ}
 `Δ_d` there are a facet `σ` of `K` and an ordering `v₀, …, v_d` of its vertices such that
 `{c₀(v₀), …, c_d(v_d)}` consists of all `d + 1` colors. -/
 theorem theorem_3_5 {d : ℕ} {K : Geometry.SimplicialComplex ℝ (Fin (d + 1) → ℝ)}
-    (hfin : K.faces.Finite) (hspace : K.space = stdSimplex ℝ (Fin (d + 1)))
+    (hfin : K.faces.Finite) (hspace : K.space = TopComb.simplex (Fin (d + 1)))
     (c : Fin (d + 1) → (Fin (d + 1) → ℝ) → Fin (d + 1)) (hc : ∀ j, IsSpernerLabeling K (c j)) :
     ∃ σ ∈ K.faces, σ.card = d + 1 ∧ ∃ v : Fin (d + 1) → Fin (d + 1) → ℝ,
       Finset.univ.image v = σ ∧ Finset.univ.image (fun j => c j (v j)) = Finset.univ :=
@@ -70,7 +67,7 @@ theorem theorem_3_5 {d : ℕ} {K : Geometry.SimplicialComplex ℝ (Fin (d + 1) �
 `σ` and an ordering `v₀, …, v_d` of its vertices such that `{c₀(v₀), …, c_d(v_d)}` consists of
 all `d + 1` colors. -/
 theorem theorem_3_5_count {d : ℕ} {K : Geometry.SimplicialComplex ℝ (Fin (d + 1) → ℝ)}
-    (hfin : K.faces.Finite) (hspace : K.space = stdSimplex ℝ (Fin (d + 1)))
+    (hfin : K.faces.Finite) (hspace : K.space = TopComb.simplex (Fin (d + 1)))
     (c : Fin (d + 1) → (Fin (d + 1) → ℝ) → Fin (d + 1)) (hc : ∀ j, IsSpernerLabeling K (c j)) :
     (d + 1).factorial ≤ {p : Finset (Fin (d + 1) → ℝ) × (Fin (d + 1) → Fin (d + 1) → ℝ) |
       p.1 ∈ K.faces ∧ p.1.card = d + 1 ∧ Finset.univ.image p.2 = p.1 ∧
@@ -83,7 +80,7 @@ with the remaining labels so that `x` lies in each matched set. -/
 theorem theorem_3_6 {d : ℕ}
     (C : Fin d → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hC : ∀ i, IsKKMCover (C i)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+    ∃ x ∈ TopComb.simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
       ∃ σ : Fin d ≃ {j // j ≠ j₀}, ∀ i, x ∈ C i (σ i) :=
   strong_colorful_kkm C hC
 
@@ -92,12 +89,12 @@ preferences there is a division `x` such that, whichever piece `j₀` a further,
 takes, the `d` players can be given the other pieces bijectively, each a piece they accept. -/
 theorem corollary_3_7 {d : ℕ}
     (D : Fin d → (Fin (d + 1) → ℝ) → Set (Fin (d + 1)))
-    (hne : ∀ i x, x ∈ stdSimplex ℝ (Fin (d + 1)) → (D i x).Nonempty)
+    (hne : ∀ i x, x ∈ TopComb.simplex (Fin (d + 1)) → (D i x).Nonempty)
     (hclosed : ∀ i j,
-      IsClosed {x | x ∈ stdSimplex ℝ (Fin (d + 1)) ∧ j ∈ D i x})
-    (hhungry : ∀ i x, x ∈ stdSimplex ℝ (Fin (d + 1)) →
+      IsClosed {x | x ∈ TopComb.simplex (Fin (d + 1)) ∧ j ∈ D i x})
+    (hhungry : ∀ i x, x ∈ TopComb.simplex (Fin (d + 1)) →
       ∀ j ∈ D i x, 0 < x j) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+    ∃ x ∈ TopComb.simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
       ∃ σ : Fin d ≃ {j // j ≠ j₀}, ∀ i, (σ i : Fin (d + 1)) ∈ D i x :=
   SecretPreferences.secretive_cake_cutting D hne hclosed hhungry
 
@@ -106,7 +103,7 @@ theorem corollary_3_7 {d : ℕ}
 theorem theorem_3_8 {d : ℕ}
     (C : Fin d → Fin (d + 1) → Set (Fin (d + 1) → ℝ))
     (hC : ∀ i, IsDualKKMCover (C i)) :
-    ∃ x ∈ stdSimplex ℝ (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+    ∃ x ∈ TopComb.simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
       ∃ σ : Fin d ≃ {j // j ≠ j₀}, ∀ i, x ∈ C i (σ i) :=
   strong_dual_colorful_kkm C hC
 
@@ -116,12 +113,12 @@ secretive roommate takes, the `m` roommates can be given the other rooms bijecti
 they accept. -/
 theorem corollary_3_9 {m : ℕ}
     (D : Fin m → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D i p).Nonempty)
+    (hne : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D i p).Nonempty)
     (hclosed : ∀ i j,
-      IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D i p})
-    (hmiserly : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) →
+      IsClosed {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D i p})
+    (hmiserly : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) →
       ∀ j, p j = 0 → ∀ k ∈ D i p, p k = 0) :
-    ∃ p ∈ stdSimplex ℝ (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
+    ∃ p ∈ TopComb.simplex (Fin (m + 1)), ∀ j₀ : Fin (m + 1),
       ∃ σ : Fin m ≃ {j // j ≠ j₀}, ∀ i, (σ i : Fin (m + 1)) ∈ D i p :=
   SecretPreferences.secretive_roommate D hne hclosed hmiserly
 

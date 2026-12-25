@@ -8,8 +8,9 @@ Source: doi:10.1137/0606010 — https://doi.org/10.1137/0606010
 Formalized in this collection; the authors of the paper were not involved.
 
 A circle with an even number of beads of every color admits a fair bisection in which each share is
-a union of at most ⌈q/2⌉ arcs, where q is the number of colors. The opened-necklace result
-explicitly stated on p. 95, and the corresponding linear continuous statement.
+a union of at most ⌈q/2⌉ arcs, where q is the number of colors. Theorem 1 with the bound ⌈q/2⌉ and
+its sharpness, Theorem 2 for continuous cumulative functions, the opened necklace, and odd numbers
+of beads.
 
 Formalization: TopComb library.
 
@@ -26,6 +27,11 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Opened necklaces, p. 95 | `TopComb.Necklace.exists_isSplitting` | proved | At two recipients, q colors of even multiplicity give at most q interior cuts and exactly half of each color in each share. |
 | Linear form related to Theorem 2, p. 94 | `TopComb.Necklace.splits` | proved-weaker | For r=2 this gives equal increments of continuous antiderivatives with q cuts; conversion to alternating circular intervals must be supplied. |
 | Opened necklaces, p. 95 | `UsingBorsukUlam.theorem_3_2_2` | proved | A word b : Fin N → Fin d with an even number of stones of each kind has cut positions 0 = c₀ ≤ ⋯ ≤ c_{d+1} = N, repeated cuts allowed (so at most d distinct cuts), and an assignment of the d + 1 pieces to two thieves giving both the same number of stones of each kind. It is the case k = 2 of TopComb.Necklace.exists_isSplitting. |
+| Theorem 1 | `TopComb.Necklace.exists_circular_bisection_of_even` | proved | A circle of beads with even numbers of beads of all q colors has a set with half of the beads of each color such that it and its complement have at most ⌈q/2⌉ arcs. |
+| Theorem 1 with odd numbers of beads | `TopComb.Necklace.exists_circular_bisection` | proved | For every color with an odd number of beads the share with the additional bead can be prescribed. |
+| The bound in Theorem 1 is attained | `TopComb.Necklace.exists_circular_necklace_forall_le` | proved | If the colors are consecutive arcs with 2 a beads each, every such set has at least ⌈q/2⌉ arcs. |
+| Theorem 2 | `TopComb.Necklace.exists_circular_bisection_of_continuous` | proved | For q continuous cumulative functions there are ⌈q/2⌉ intervals that together have half of each total increment, and the complement on the circle consists of ⌈q/2⌉ arcs. |
+| Opened necklaces with odd numbers of beads | `TopComb.Necklace.exists_necklace_bisection_advantage` | proved | With at most q cuts the additional bead of each odd color goes to the prescribed thief. |
 
 ## Proof locations and audits
 
@@ -34,29 +40,27 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.Necklace.exists_isSplitting` | [Lean file](../../lib/TopComb/Necklace/BeadRounding.lean) | [Audit](../../lib/Audit/MatousekChapters1to4.lean) |
 | `TopComb.Necklace.splits` | [Lean file](../../lib/TopComb/Necklace/Alon.lean) | [Audit](../../lib/Audit/Necklace.lean) |
 | `UsingBorsukUlam.theorem_3_2_2` | [Lean file](../../books/using-borsuk-ulam/UsingBorsukUlam/Chapter3.lean) | [Audit](../../books/using-borsuk-ulam/AuditChapter3.lean) |
+| `TopComb.Necklace.exists_circular_bisection_of_even` | [Lean file](../../lib/TopComb/Necklace/CircularBisection.lean) | [Audit](../../lib/Audit/CircularBisection.lean) |
+| `TopComb.Necklace.exists_circular_bisection` | [Lean file](../../lib/TopComb/Necklace/CircularBisection.lean) | [Audit](../../lib/Audit/CircularBisection.lean) |
+| `TopComb.Necklace.exists_circular_necklace_forall_le` | [Lean file](../../lib/TopComb/Necklace/CircularBisection.lean) | [Audit](../../lib/Audit/CircularBisection.lean) |
+| `TopComb.Necklace.exists_circular_bisection_of_continuous` | [Lean file](../../lib/TopComb/Necklace/CircularBisection.lean) | [Audit](../../lib/Audit/CircularBisection.lean) |
+| `TopComb.Necklace.exists_necklace_bisection_advantage` | [Lean file](../../lib/TopComb/Necklace/Quotas.lean) | [Audit](../../lib/Audit/NecklaceQuotas.lean) |
 
 ## Differences from the paper
 
-Page 95 explicitly opens the necklace at the chosen gap. Lean gives q + 1 pieces, allowing empty
-pieces and arbitrary assignments. For a nonempty necklace discard empty pieces and merge adjacent
-pieces with the same recipient. There are at most q changes of recipient.
+An arc of a set of beads is counted by its last bead (TopComb.Necklace.arcEnds). If all beads belong
+to one share, there is no arc end.
 
-Here is the passage back to the circle. With m changes, choose the share that begins at the opening.
-It occupies ⌊m/2⌋ + 1 linear runs. For odd q this is at most ⌈q/2⌉. Keep the first and last runs
-separate if they meet at the opening, so the prescribed gap remains an endpoint. For even q, join
-those runs if they have the same recipient. This leaves at most q/2 circular intervals. This
-argument uses adjacent nonoverlapping intervals and requires no empty interval for the nonempty
-discrete case.
+Theorem 2 is stated for the increments of continuous functions on [0, 1]; signed densities with
+continuous cumulative functions are included. Intervals may be empty.
 
-Theorem 2 permits signed densities with continuous cumulative functions and sum one. The Lean
-theorem splits increments of continuous functions on a segment. The circular interpretation is
-external to that theorem.
+The statements on circles were written from descriptions of the paper and have not been compared
+with the printed text; the statement on opened necklaces has been.
 
 
 ## Not formalized
 
-- No separate Lean statement for circular intervals, their endpoints or degeneracies, the sharpness
-  assertions, Theorem 3 or the algorithmic results.
+- Theorem 3 and the algorithmic results.
 
 ## Sources consulted
 

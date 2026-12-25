@@ -1,5 +1,6 @@
 module
 
+public import TopComb.Basic.ProbabilitySimplex
 public import TopComb.Index.Basic
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 
@@ -8,7 +9,7 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map
 /-!
 # Flag complexes of graphs with a free involution
 
-The probability simplex `simplex K`. `FlagComplex.Data V`: a graph on `V` with an involution that
+`FlagComplex.Data V`: a graph on `V` with an involution that
 preserves adjacency and never joins a vertex to its partner; its flag (clique) complex, as the set
 `FlagComplex.points` of probability vectors supported on cliques and as an abstract simplicial
 complex `FlagComplex.complex` with the induced action; `FlagComplex.RankLE` bounds the size of
@@ -18,31 +19,6 @@ From the formalization of arXiv:2609.10402 (`papers/2609.10402`): `TopologicalFL
 (general part), `TopologicalFLM/Flag.lean` (general part), `TopologicalFLM/FlagComplex.lean`
 (general part).
 -/
-
-noncomputable section
-open Finset Set
-namespace TopComb
-
-variable {I J : Type*} [Fintype I] [Fintype J]
-/-- The closed probability simplex as a subset of the coordinate space. -/
-def simplex (K : Type*) [Fintype K] : Set (K → ℝ) :=
-  {p | (∀ j, 0 ≤ p j) ∧ ∑ j, p j = 1}
-
-theorem coord_le_one {p : J → ℝ} (h : p ∈ simplex J) (j : J) : p j ≤ 1 :=
-  (Finset.single_le_sum (fun k _ => h.1 k) (Finset.mem_univ j)).trans_eq h.2
-
-theorem closed_simplex (K : Type*) [Fintype K] : IsClosed (simplex K) := by
-  have he : simplex K = Set.Ici 0 ∩ {p | ∑ j, p j = 1} := rfl
-  rw [he]
-  exact isClosed_Ici.inter (isClosed_eq (by fun_prop) continuous_const)
-
-theorem compact_simplex (K : Type*) [Fintype K] : IsCompact (simplex K) :=
-  (isCompact_Icc (a := (0 : K → ℝ)) (b := 1)).of_isClosed_subset (closed_simplex K)
-    (fun _ hp => ⟨hp.1, coord_le_one hp⟩)
-
-end TopComb
-
-end
 
 /-!
 ## Graphs with a free involution

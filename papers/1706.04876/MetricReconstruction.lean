@@ -196,11 +196,19 @@ public import MetricReconstruction.PersistenceDecoratedBarcodeRecovery
 public import MetricReconstruction.PersistenceDecoratedBarcodeMatching
 public import MetricReconstruction.PersistenceDecoratedBarcodeIso
 public import MetricReconstruction.PersistenceDecoratedRank
+public import MetricReconstruction.PersistenceRealLineDiagram
+public import MetricReconstruction.PersistenceRealLineStability
+public import MetricReconstruction.PersistenceRealLineExistence
 public import MetricReconstruction.Completeness
 public import MetricReconstruction.OpenReconstruction
 public import MetricReconstruction.OpenVietoris
 public import MetricReconstruction.PositiveReach
 public import MetricReconstruction.PositiveReachCech
+public import MetricReconstruction.RealPersistence
+public import MetricReconstruction.SublevelStability
+public import MetricReconstruction.GeometricComplexStability
+public import MetricReconstruction.OpenRipsCountable
+public import MetricReconstruction.HausmannRealization
 
 /-!
 # Metric reconstruction via optimal transport (arXiv:1706.04876)

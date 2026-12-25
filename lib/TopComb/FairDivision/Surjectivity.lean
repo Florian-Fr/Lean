@@ -16,9 +16,6 @@ operation, and summing the coordinates gives `f x = p`.
 @[expose] public section
 
 -- The paper uses Mathlib's set-valued simplex API.
--- Mathlib deprecates `stdSimplex` for the bundled `StdSimplex`, which has a different type.
-set_option linter.deprecated false
-
 open Set
 open scoped BigOperators
 
@@ -26,34 +23,34 @@ namespace TopComb.FairDivision
 
 theorem simplex_surjective {ι : Type*} [Fintype ι] [Nonempty ι]
     {f : (ι → ℝ) → (ι → ℝ)}
-    (hf : ContinuousOn f (stdSimplex ℝ ι))
-    (hmap : MapsTo f (stdSimplex ℝ ι) (stdSimplex ℝ ι))
-    (hface : ∀ x ∈ stdSimplex ℝ ι, ∀ i, x i = 0 → f x i = 0)
-    {p : ι → ℝ} (hp : p ∈ stdSimplex ℝ ι) :
-    ∃ x ∈ stdSimplex ℝ ι, f x = p := by
+    (hf : ContinuousOn f (simplex ι))
+    (hmap : MapsTo f (simplex ι) (simplex ι))
+    (hface : ∀ x ∈ simplex ι, ∀ i, x i = 0 → f x i = 0)
+    {p : ι → ℝ} (hp : p ∈ simplex ι) :
+    ∃ x ∈ simplex ι, f x = p := by
   classical
   let r : (ι → ℝ) → ι → ℝ := fun x i => max 0 (x i + p i - f x i)
   let s : (ι → ℝ) → ℝ := fun x => ∑ i, r x i
-  have hsum (x : ι → ℝ) (hx : x ∈ stdSimplex ℝ ι) :
+  have hsum (x : ι → ℝ) (hx : x ∈ simplex ι) :
       ∑ i, (x i + p i - f x i) = 1 := by
     rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, hx.2, hp.2, (hmap hx).2]
     norm_num
-  have hs (x : ι → ℝ) (hx : x ∈ stdSimplex ℝ ι) : 0 < s x := by
+  have hs (x : ι → ℝ) (hx : x ∈ simplex ι) : 0 < s x := by
     have : 1 ≤ s x := by
       rw [← hsum x hx]
       exact Finset.sum_le_sum fun i _ => le_max_right _ _
     linarith
-  have hrcont (i : ι) : ContinuousOn (fun x => r x i) (stdSimplex ℝ ι) := by
+  have hrcont (i : ι) : ContinuousOn (fun x => r x i) (simplex ι) := by
     exact continuousOn_const.sup
       (((continuous_apply i).continuousOn.add continuousOn_const).sub
         ((continuous_apply i).comp_continuousOn hf))
-  have hscont : ContinuousOn s (stdSimplex ℝ ι) := by
+  have hscont : ContinuousOn s (simplex ι) := by
     exact continuousOn_finsetSum _ fun i _ => hrcont i
   let g : (ι → ℝ) → (ι → ℝ) := fun x i => r x i / s x
-  have hgcont : ContinuousOn g (stdSimplex ℝ ι) := by
+  have hgcont : ContinuousOn g (simplex ι) := by
     exact continuousOn_pi.mpr fun i =>
       (hrcont i).div hscont (fun x hx => ne_of_gt (hs x hx))
-  have hgmap : MapsTo g (stdSimplex ℝ ι) (stdSimplex ℝ ι) := by
+  have hgmap : MapsTo g (simplex ι) (simplex ι) := by
     intro x hx
     constructor
     · intro i
@@ -62,7 +59,7 @@ theorem simplex_surjective {ι : Type*} [Fintype ι] [Nonempty ι]
       rw [← Finset.sum_div]
       exact div_self (ne_of_gt (hs x hx))
   obtain ⟨x, hx, hfix⟩ := TauCeti.brouwerFixedPoint_compactConvex_continuousOn
-    (isCompact_stdSimplex ℝ ι) (convex_stdSimplex ℝ ι) simplex_nonempty hgcont hgmap
+    (compact_simplex ι) (convex_simplex ι) simplex_nonempty hgcont hgmap
   have hfixi (i : ι) : r x i / s x = x i := congrFun hfix i
   have hraw (i : ι) : 0 ≤ x i + p i - f x i := by
     by_cases hi : x i = 0
