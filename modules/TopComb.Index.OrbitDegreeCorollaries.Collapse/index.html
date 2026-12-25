@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.OrbitDegreeCorollaries.Collapse · TopComb</title>
+<meta name="description" content="Lean module TopComb.Index.OrbitDegreeCorollaries.Collapse of TopComb. The equivariant collapse of a manifold at a fixed point. Let a group G act on a compact Hausdorff space N, and let T be an orthogonal representation of G with an equivariant open …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Index.OrbitDegreeCorollaries.Collapse/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Index.OrbitDegreeCorollaries.Collapse">
+<meta property="og:description" content="Lean module TopComb.Index.OrbitDegreeCorollaries.Collapse of TopComb. The equivariant collapse of a manifold at a fixed point. Let a group G act on a compact Hausdorff space N, and let T be an orthogonal representation of G with an equivariant open …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Index.OrbitDegreeCorollaries.Collapse/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Index.OrbitDegreeCorollaries.Collapse">
+<meta name="twitter:description" content="Lean module TopComb.Index.OrbitDegreeCorollaries.Collapse of TopComb. The equivariant collapse of a manifold at a fixed point. Let a group G act on a compact Hausdorff space N, and let T be an orthogonal representation of G with an equivariant open …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Collapse</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The equivariant collapse of a manifold at a fixed point</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let a group <code>G</code> act on a compact Hausdorff space <code>N</code>, and let <code>T</code> be an orthogonal representation of <code>G</code> with an equivariant open embedding <code>e : T → N</code>. The map to the unit sphere of <code>ℝ ⊕ T</code> which is the inverse of the stereographic projection on the image of <code>e</code> and constant outside this image is equivariant. If the fixed set <code>N^H</code> of a subgroup is a closed connected oriented manifold of positive dimension, its restriction to a map from <code>N^H</code> to the unit sphere of <code>(ℝ ⊕ T)^H</code> has degree <code>1</code> or…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.OrbitDegreeCorollaries.Collapse</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-97ad2ffcdde90dcb">
+<h3><a href="#d-97ad2ffcdde90dcb">TopComb.OrbitDegree.invStereo</a></h3>
+<p>The inverse of the stereographic projection, from <code>T</code> to the unit sphere of <code>ℝ ⊕ T</code>. The origin is mapped to <code>(1, 0)</code>.</p><pre class="source" tabindex="0"><code>def invStereo : C(T, sphere (0 : WithLp 2 (ℝ × T)) 1) where
+  toFun t := ⟨WithLp.toLp 2 ((1 - ‖t‖ ^ 2) / (1 + ‖t‖ ^ 2), (2 / (1 + ‖t‖ ^ 2)) • t), by
+    have h : 0 &lt; 1 + ‖t‖ ^ 2 := by positivity
+    rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one,
+      WithLp.prod_norm_sq_eq_of_L2]
+    change ‖(1 - ‖t‖ ^ 2) / (1 + ‖t‖ ^ 2)‖ ^ 2 + ‖(2 / (1 + ‖t‖ ^ 2)) • t‖ ^ 2 = 1 ^ 2
+    rw [norm_smul, mul_pow]
+    simp only [Real.norm_eq_abs, sq_abs]
+    field_simp
+    ring⟩
+  continuous_toFun := by
+    refine Continuous.subtype_mk ((WithLp.prod_continuous_toLp 2 ℝ T).comp ?_) _
+    have h (t : T) : 1 + ‖t‖ ^ 2 ≠ 0 := by positivity
+    fun_prop (disch := exact h _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45564ac52caa87b9">
+<h3><a href="#d-45564ac52caa87b9">TopComb.OrbitDegree.invStereo_fst</a></h3>
+<pre class="source" tabindex="0"><code>theorem invStereo_fst (t : T) :
+    (invStereo t : WithLp 2 (ℝ × T)).fst = (1 - ‖t‖ ^ 2) / (1 + ‖t‖ ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b9efe65adf63b4c">
+<h3><a href="#d-6b9efe65adf63b4c">TopComb.OrbitDegree.invStereo_snd</a></h3>
+<pre class="source" tabindex="0"><code>theorem invStereo_snd (t : T) :
+    (invStereo t : WithLp 2 (ℝ × T)).snd = (2 / (1 + ‖t‖ ^ 2)) • t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10d0b8240ba2b6e2">
+<h3><a href="#d-10d0b8240ba2b6e2">TopComb.OrbitDegree.stereoPole</a></h3>
+<p>The centre of the stereographic projection.</p><pre class="source" tabindex="0"><code>def stereoPole (T : Type*) [NormedAddCommGroup T] :
+    sphere (0 : WithLp 2 (ℝ × T)) 1 :=
+  ⟨WithLp.toLp 2 (-1, 0), by
+    rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one,
+      WithLp.prod_norm_sq_eq_of_L2]
+    simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57099030f96696d8">
+<h3><a href="#d-57099030f96696d8">TopComb.OrbitDegree.one_add_invStereo_fst</a></h3>
+<pre class="source" tabindex="0"><code>theorem one_add_invStereo_fst (t : T) :
+    1 + (invStereo t : WithLp 2 (ℝ × T)).fst = 2 / (1 + ‖t‖ ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8651f87b1d8e4408">
+<h3><a href="#d-8651f87b1d8e4408">TopComb.OrbitDegree.stereo_invStereo</a></h3>
+<p>The stereographic projection is a left inverse.</p><pre class="source" tabindex="0"><code>theorem stereo_invStereo (t : T) :
+    (1 + (invStereo t : WithLp 2 (ℝ × T)).fst)⁻¹ • (invStereo t : WithLp 2 (ℝ × T)).snd = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-579f95597c6ca608">
+<h3><a href="#d-579f95597c6ca608">TopComb.OrbitDegree.invStereo_ne_stereoPole</a></h3>
+<pre class="source" tabindex="0"><code>theorem invStereo_ne_stereoPole (t : T) : invStereo t ≠ stereoPole T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d3088debeaa76b9">
+<h3><a href="#d-6d3088debeaa76b9">TopComb.OrbitDegree.invStereo_stereo</a></h3>
+<p>The stereographic projection is a right inverse outside the centre.</p><pre class="source" tabindex="0"><code>theorem invStereo_stereo {p : WithLp 2 (ℝ × T)} (hp : ‖p‖ = 1) (h : 1 + p.fst ≠ 0) :
+    (invStereo ((1 + p.fst)⁻¹ • p.snd) : WithLp 2 (ℝ × T)) = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-673d28188ccea690">
+<h3><a href="#d-673d28188ccea690">TopComb.OrbitDegree.tendsto_invStereo</a></h3>
+<p>At infinity the inverse of the stereographic projection tends to the centre.</p><pre class="source" tabindex="0"><code>theorem tendsto_invStereo [FiniteDimensional ℝ T] :
+    Tendsto (invStereo : T → _) (cocompact T) (𝓝 (stereoPole T))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5dca62ee2f7e84cf">
+<h3><a href="#d-5dca62ee2f7e84cf">TopComb.OrbitDegree.suspensionRep</a></h3>
+<p>The orthogonal sum of the trivial representation <code>ℝ</code> and of an orthogonal representation.</p><pre class="source" tabindex="0"><code>def suspensionRep (θ : Γ →* (T ≃ₗᵢ[ℝ] T)) :
+    Γ →* (WithLp 2 (ℝ × T) ≃ₗᵢ[ℝ] WithLp 2 (ℝ × T))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34fa3d333ee2385e">
+<h3><a href="#d-34fa3d333ee2385e">TopComb.OrbitDegree.suspensionRep_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem suspensionRep_apply (θ : Γ →* (T ≃ₗᵢ[ℝ] T)) (g : Γ) (p : WithLp 2 (ℝ × T)) :
+    suspensionRep θ g p = WithLp.toLp 2 (p.fst, θ g p.snd)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdb405d4ef063f90">
+<h3><a href="#d-fdb405d4ef063f90">TopComb.OrbitDegree.mem_fixedVec_suspensionRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_fixedVec_suspensionRep {θ : Γ →* (T ≃ₗᵢ[ℝ] T)} {H : Subgroup Γ}
+    {p : WithLp 2 (ℝ × T)} : p ∈ fixedVec (suspensionRep θ) H ↔ p.snd ∈ fixedVec θ H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b09d5debfb59865">
+<h3><a href="#d-4b09d5debfb59865">TopComb.OrbitDegree.fixedVecSuspensionEquiv</a></h3>
+<p>The fixed vectors of <code>ℝ ⊕ T</code> are the sum of <code>ℝ</code> and of the fixed vectors of <code>T</code>.</p><pre class="source" tabindex="0"><code>def fixedVecSuspensionEquiv (θ : Γ →* (T ≃ₗᵢ[ℝ] T)) (H : Subgroup Γ) :
+    fixedVec (suspensionRep θ) H ≃ₗ[ℝ] ℝ × fixedVec θ H where
+  toFun p := ((p : WithLp 2 (ℝ × T)).fst, ⟨(p : WithLp 2 (ℝ × T)).snd,
+    mem_fixedVec_suspensionRep.mp p.2⟩)
+  invFun p := ⟨WithLp.toLp 2 (p.1, (p.2 : T)), mem_fixedVec_suspensionRep.mpr p.2.2⟩
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5466dc9ce83f48b">
+<h3><a href="#d-a5466dc9ce83f48b">TopComb.OrbitDegree.finrank_fixedVec_suspensionRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_fixedVec_suspensionRep [FiniteDimensional ℝ T] (θ : Γ →* (T ≃ₗᵢ[ℝ] T))
+    (H : Subgroup Γ) : finrank ℝ (fixedVec (suspensionRep θ) H) = finrank ℝ (fixedVec θ H) + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d0c2ad77961c153">
+<h3><a href="#d-0d0c2ad77961c153">TopComb.OrbitDegree.invStereo_rep</a></h3>
+<pre class="source" tabindex="0"><code>theorem invStereo_rep (θ : Γ →* (T ≃ₗᵢ[ℝ] T)) (g : Γ) (t : T) :
+    (invStereo (θ g t) : WithLp 2 (ℝ × T)) = suspensionRep θ g (invStereo t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-acc59e10ab3cc03c">
+<h3><a href="#d-acc59e10ab3cc03c">TopComb.OrbitDegree.fixedInvStereo</a></h3>
+<p>The inverse of the stereographic projection on the fixed vectors is an open embedding.</p><pre class="source" tabindex="0"><code>def fixedInvStereo (θ : Γ →* (T ≃ₗᵢ[ℝ] T)) (H : Subgroup Γ) :
+    OpenPartialHomeomorph (fixedVec θ H) (sphere (0 : fixedVec (suspensionRep θ) H) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42043b6b928dcbe5">
+<h3><a href="#d-42043b6b928dcbe5">TopComb.OrbitDegree.isOpenEmbedding_fixedInvStereo</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpenEmbedding_fixedInvStereo (θ : Γ →* (T ≃ₗᵢ[ℝ] T)) (H : Subgroup Γ) :
+    IsOpenEmbedding (fixedInvStereo θ H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c973c1faa9e95a57">
+<h3><a href="#d-c973c1faa9e95a57">TopComb.OrbitDegree.LinearTube.fullRep</a></h3>
+<p>The representation of <code>G</code> near a fixed point.</p><pre class="source" tabindex="0"><code>def LinearTube.fullRep (τ : LinearTube N T (⊤ : Subgroup G) y) : G →* (T ≃ₗᵢ[ℝ] T) :=
+  τ.rep.comp (Subgroup.topEquiv (G := G)).symm.toMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f3715a078644840">
+<h3><a href="#d-9f3715a078644840">TopComb.OrbitDegree.LinearTube.collapseRep</a></h3>
+<p>The representation <code>ℝ ⊕ T</code> for a linear chart at a fixed point.</p><pre class="source" tabindex="0"><code>def LinearTube.collapseRep (τ : LinearTube N T (⊤ : Subgroup G) y) :
+    G →* (WithLp 2 (ℝ × T) ≃ₗᵢ[ℝ] WithLp 2 (ℝ × T)) :=
+  suspensionRep τ.fullRep</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L250">Source · L250 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeCorollaries.lean#L96">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2865c1de4171b0ec">
+<h3><a href="#d-2865c1de4171b0ec">TopComb.OrbitDegree.LinearTube.apply_fullRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem LinearTube.apply_fullRep (τ : LinearTube N T (⊤ : Subgroup G) y) (g : G) (t : T) :
+    τ.e (τ.fullRep g t) = g • τ.e t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c477854e6e92ad51">
+<h3><a href="#d-c477854e6e92ad51">TopComb.OrbitDegree.LinearTube.fixedVec_fullRep</a></h3>
+<p>The vectors which are fixed by <code>H</code> in the representation of the chart for <code>G</code> are those of the chart for <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem LinearTube.fixedVec_fullRep (τ : LinearTube N T (⊤ : Subgroup G) y) (H : Subgroup G) :
+    fixedVec τ.fullRep H = (τ.restrict (le_top : H ≤ ⊤)).fix</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ca3334b2beb99c0">
+<h3><a href="#d-3ca3334b2beb99c0">TopComb.OrbitDegree.LinearTube.collapse</a></h3>
+<p>The equivariant collapse at a fixed point: the inverse of the stereographic projection on the image of the linear chart, and constant outside.</p><pre class="source" tabindex="0"><code>def LinearTube.collapse (τ : LinearTube N T (⊤ : Subgroup G) y) :
+    C(N, sphere (0 : WithLp 2 (ℝ × T)) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L268">Source · L268 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeCorollaries.lean#L104">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c05f286856cbdba2">
+<h3><a href="#d-c05f286856cbdba2">TopComb.OrbitDegree.LinearTube.collapse_e</a></h3>
+<pre class="source" tabindex="0"><code>theorem LinearTube.collapse_e (t : T) : τ.collapse (τ.e t) = invStereo t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6492255b0e7107dd">
+<h3><a href="#d-6492255b0e7107dd">TopComb.OrbitDegree.LinearTube.collapse_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem LinearTube.collapse_of_notMem {x : N} (hx : x ∉ range τ.e) :
+    τ.collapse x = stereoPole T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfcc014c56c1b5f6">
+<h3><a href="#d-dfcc014c56c1b5f6">TopComb.OrbitDegree.LinearTube.isEquiv_collapse</a></h3>
+<p>The collapse is equivariant.</p><pre class="source" tabindex="0"><code>theorem LinearTube.isEquiv_collapse : IsEquiv τ.collapseRep τ.collapse</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4abdcac5399c8849">
+<h3><a href="#d-4abdcac5399c8849">TopComb.OrbitDegree.LinearTube.degree_collapse</a></h3>
+<p>The degrees of the collapse. Let the fixed set <code>N^H</code> be a closed connected oriented manifold of positive dimension. The collapse at a fixed point of <code>G</code> has degree <code>1</code> or <code>-1</code> as a map from <code>N^H</code> to the unit sphere of <code>(ℝ ⊕ T)^H</code>.</p><pre class="source" tabindex="0"><code>theorem LinearTube.degree_collapse [CompactSpace N] [ContinuousConstSMul G N] {H : Subgroup G}
+    {F : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [ChartedSpace F (fixedSubMulAction H N)] {m : ℕ} (hF : finrank ℝ F = m + 1)
+    [Fact (finrank ℝ (fixedVec τ.collapseRep H) = m + 1 + 1)]
+    (o : HomologicalOrientation (fixedSubMulAction H N) F (m + 1))
+    (oS : HomologicalOrientation (sphere (0 : fixedVec τ.collapseRep H) 1)
+      (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)) :
+    o.degree oS hF (fixedMap H τ.collapse τ.isEquiv_collapse) = 1 ∨
+      o.degree oS hF (fixedMap H τ.collapse τ.isEquiv_collapse) = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/Collapse.lean#L323">Source · L323 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeCorollaries.lean#L112">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.TypeSum/">TopComb.Index.OrbitDegree.TypeSum</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.Concordance/">TopComb.Index.OrbitDegree.Concordance</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.ProdL2</span></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.FixedSetOrientation.EquivariantEmbedding/">TopComb.Index.FixedSetOrientation.EquivariantEmbedding</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.CoefficientCongruence/">TopComb.Index.OrbitDegreeCorollaries.CoefficientCongruence</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.TargetManifold/">TopComb.Index.OrbitDegreeCorollaries.TargetManifold</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeRelative.CoefficientCongruence/">TopComb.Index.OrbitDegreeRelative.CoefficientCongruence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

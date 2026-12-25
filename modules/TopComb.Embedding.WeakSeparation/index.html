@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Embedding.WeakSeparation · TopComb</title>
+<meta name="description" content="Lean module TopComb.Embedding.WeakSeparation of TopComb. Linear embeddings from weakly separating hyperplanes. Let K be the simplicial complex on a finite vertex set V with facets F i, and place the vertices at integer points p v ∈ ℤ^d.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Embedding.WeakSeparation/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Embedding.WeakSeparation">
+<meta property="og:description" content="Lean module TopComb.Embedding.WeakSeparation of TopComb. Linear embeddings from weakly separating hyperplanes. Let K be the simplicial complex on a finite vertex set V with facets F i, and place the vertices at integer points p v ∈ ℤ^d.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Embedding.WeakSeparation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Embedding.WeakSeparation">
+<meta name="twitter:description" content="Lean module TopComb.Embedding.WeakSeparation of TopComb. Linear embeddings from weakly separating hyperplanes. Let K be the simplicial complex on a finite vertex set V with facets F i, and place the vertices at integer points p v ∈ ℤ^d.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">WeakSeparation</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Linear embeddings from weakly separating hyperplanes</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>K</code> be the simplicial complex on a finite vertex set <code>V</code> with facets <code>F i</code>, and place the vertices at integer points <code>p v ∈ ℤ^d</code>. An affine functional <code>h</code> with integer coefficients *weakly separates* the facets <code>F i</code> and <code>F j</code> if <code>h ≥ 0</code> on <code>F i</code> and <code>h ≤ 0</code> on <code>F j</code>, or conversely.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Embedding.WeakSeparation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-152d8527a9eb68b2">
+<h3><a href="#d-152d8527a9eb68b2">TopComb.WeakSeparation.value</a></h3>
+<p>The value at the vertex <code>v</code> of the affine functional with constant term <code>h 0</code> and linear coefficients <code>h 1, …, h d</code>.</p><pre class="source" tabindex="0"><code>def value (p : V → Fin d → ℤ) (h : Fin (d + 1) → ℤ) (v : V) : ℤ := h 0 + ∑ k, h k.succ * p v k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-357ace296b595b21">
+<h3><a href="#d-357ace296b595b21">TopComb.WeakSeparation.IsWeaklySeparated</a></h3>
+<p>The functionals <code>H k</code> separate the facets <code>F i</code> of a simplicial complex with vertices at the integer points <code>p v</code> (see the module docstring).</p><pre class="source" tabindex="0"><code>structure IsWeaklySeparated (p : V → Fin d → ℤ) (F : Fin m → Finset V)
+    (H : Fin n → Fin (d + 1) → ℤ) : Prop where
+  separates : ∀ i j, ∀ v ∈ F i, v ∉ F j → ∃ k,
+    ((∀ u ∈ F i, 0 ≤ value p (H k) u) ∧ (∀ u ∈ F j, value p (H k) u ≤ 0) ∨
+      (∀ u ∈ F i, value p (H k) u ≤ 0) ∧ (∀ u ∈ F j, 0 ≤ value p (H k) u)) ∧
+      value p (H k) v ≠ 0
+  independent : ∀ i, ∀ v ∈ F i, ∃ k,
+    (∀ u ∈ F i, u ≠ v → value p (H k) u = 0) ∧ value p (H k) v ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-599291b86e6cfa76">
+<h3><a href="#d-599291b86e6cfa76">TopComb.WeakSeparation.IsWeight</a></h3>
+<p>The weights of a point on the facet <code>F i</code> of the simplex on <code>V</code>.</p><pre class="source" tabindex="0"><code>structure IsWeight (F : Fin m → Finset V) (i : Fin m) (x : V → ℝ) : Prop where
+  nonneg : ∀ v, 0 ≤ x v
+  sum_eq : ∑ v, x v = 1
+  supp : ∀ v, x v ≠ 0 → v ∈ F i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdbd8121c4f67c6e">
+<h3><a href="#d-cdbd8121c4f67c6e">TopComb.WeakSeparation.sum_mul_value</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_mul_value (h : Fin (d + 1) → ℤ) (x : V → ℝ) :
+    ∑ v, x v * (value p h v : ℝ) =
+      (h 0 : ℝ) * ∑ v, x v + ∑ k : Fin d, (h k.succ : ℝ) * ∑ v, x v * (p v k : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd44088dba1d3cc6">
+<h3><a href="#d-fd44088dba1d3cc6">TopComb.WeakSeparation.IsWeaklySeparated.weight_eq_zero</a></h3>
+<p>If two points with weights on the facets <code>F i</code> and <code>F j</code> have the same image, the weights of the first vanish off <code>F j</code>.</p><pre class="source" tabindex="0"><code>theorem IsWeaklySeparated.weight_eq_zero (hH : IsWeaklySeparated p F H) {i j : Fin m}
+    {x y : V → ℝ} (hx : IsWeight F i x) (hy : IsWeight F j y)
+    (hxy : ∀ k, ∑ v, x v * (p v k : ℝ) = ∑ v, y v * (p v k : ℝ)) {v : V} (hv : v ∉ F j) :
+    x v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e69f53b50f9221c8">
+<h3><a href="#d-e69f53b50f9221c8">TopComb.WeakSeparation.IsWeaklySeparated.weight_eq</a></h3>
+<p>Weak separation gives injectivity. Two points of the simplex on <code>V</code> with weights on facets and with the same image <code>∑ x v • p v</code> are equal.</p><pre class="source" tabindex="0"><code>theorem IsWeaklySeparated.weight_eq (hH : IsWeaklySeparated p F H) {i j : Fin m}
+    {x y : V → ℝ} (hx : IsWeight F i x) (hy : IsWeight F j y)
+    (hxy : ∀ k, ∑ v, x v * (p v k : ℝ) = ∑ v, y v * (p v k : ℝ)) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/BrucknerSphere.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-324c5935475f1276">
+<h3><a href="#d-324c5935475f1276">TopComb.WeakSeparation.realizationMap</a></h3>
+<p>The map from the realization of a simplicial complex <code>K</code> on <code>V</code> to <code>ℝ^d</code> that is affine on every simplex and sends the vertex <code>v</code> to <code>p v</code>.</p><pre class="source" tabindex="0"><code>def realizationMap (K : AbstractSimplicialComplex V) (x : K.Realization) :
+    EuclideanSpace ℝ (Fin d) :=
+  WithLp.toLp 2 fun k =&gt; ∑ v, x.1 v * (p v k : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aab131095d461ceb">
+<h3><a href="#d-aab131095d461ceb">TopComb.WeakSeparation.continuous_realizationMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_realizationMap (K : AbstractSimplicialComplex V) :
+    Continuous (realizationMap p K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eeddfb36a47a5eed">
+<h3><a href="#d-eeddfb36a47a5eed">TopComb.WeakSeparation.IsWeaklySeparated.isEmbedding_realizationMap</a></h3>
+<p>Linear embeddings from weak separation. If the facets of <code>K</code> are the sets <code>F i</code> and finitely many affine functionals separate them, the map that is affine on every simplex and sends the vertex <code>v</code> to <code>p v</code> embeds the realization of <code>K</code> into <code>ℝ^d</code>.</p><pre class="source" tabindex="0"><code>theorem IsWeaklySeparated.isEmbedding_realizationMap (hH : IsWeaklySeparated p F H)
+    {K : AbstractSimplicialComplex V} (hK : K.toPreAbstractSimplicialComplex = ofFacets F) :
+    Topology.IsClosedEmbedding (realizationMap p K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/BrucknerSphere.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7fe58b718a7b7096">
+<h3><a href="#d-7fe58b718a7b7096">TopComb.WeakSeparation.isClosedWeakPseudomanifold_ofFacets</a></h3>
+<p>If the facets <code>F i</code> are pairwise different <code>(d + 1)</code>-sets and every <code>d</code>-element subset of a facet lies in exactly two of them, the complex with these facets is a closed weak <code>d</code>-pseudomanifold.</p><pre class="source" tabindex="0"><code>theorem isClosedWeakPseudomanifold_ofFacets [DecidableEq V] (hinj : Function.Injective F)
+    (hcard : ∀ i, (F i).card = d + 1)
+    (h2 : ∀ i, ∀ v ∈ F i, (univ.filter fun j =&gt; (F i).erase v ⊆ F j).card = 2) :
+    (ofFacets F).IsClosedWeakPseudomanifold d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Embedding/WeakSeparation.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/BrucknerSphere.lean#L23">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Finite</span><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Shellability/">PaperLib.AlgebraicTopology.SimplicialComplex.Shellability</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Pseudomanifold/">PaperLib.AlgebraicTopology.SimplicialComplex.Pseudomanifold</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Embedding.BrucknerSphere/">TopComb.Embedding.BrucknerSphere</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

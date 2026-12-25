@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.NonTidySpaces · TopComb</title>
+<meta name="description" content="Lean module TopComb.Index.NonTidySpaces of TopComb. Free ℤ/2-spaces of coindex one and arbitrary height. For every n ≥ 1 there is a free ℤ/2-space X of Stiefel–Whitney height n and coindex 1 (T. Matsushita, *Some examples of non-tidy spaces*, Math.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Index.NonTidySpaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Index.NonTidySpaces">
+<meta property="og:description" content="Lean module TopComb.Index.NonTidySpaces of TopComb. Free ℤ/2-spaces of coindex one and arbitrary height. For every n ≥ 1 there is a free ℤ/2-space X of Stiefel–Whitney height n and coindex 1 (T. Matsushita, *Some examples of non-tidy spaces*, Math.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Index.NonTidySpaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Index.NonTidySpaces">
+<meta name="twitter:description" content="Lean module TopComb.Index.NonTidySpaces of TopComb. Free ℤ/2-spaces of coindex one and arbitrary height. For every n ≥ 1 there is a free ℤ/2-space X of Stiefel–Whitney height n and coindex 1 (T. Matsushita, *Some examples of non-tidy spaces*, Math.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NonTidySpaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Free <code>ℤ/2</code>-spaces of coindex one and arbitrary height</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For every <code>n ≥ 1</code> there is a free <code>ℤ/2</code>-space <code>X</code> of Stiefel–Whitney height <code>n</code> and coindex <code>1</code> (T. Matsushita, *Some examples of non-tidy spaces*, Math. J. Okayama Univ. 59 (2017), 21–25, arXiv:1404.5848, Theorem 1.1). The spaces are the iterated twisted products of that paper: <code>X₁</code> is the circle with the antipodal action and <code>Xₙ₊₁ = Xₙ ×_{ℤ/2} S¹_b</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.NonTidySpaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-62172ce6d0ce46c5">
+<h3><a href="#d-62172ce6d0ce46c5">TopComb.Z2.AffineModel</a></h3>
+<p>An affine model of a <code>ℤ/2</code>-space <code>X</code>: a real topological vector space <code>V</code> with a map <code>p</code> to <code>X</code> along which maps of the sphere <code>S²</code> lift, with uniqueness, such that points of <code>V</code> over one orbit of <code>X</code> are related by affine maps over the action.</p><pre class="source" tabindex="0"><code>structure AffineModel (X : Type) [TopologicalSpace X] [MulAction ℤˣ X] where
+   
+  V : Type
+  [addCommGroup : AddCommGroup V]
+  [module : Module ℝ V]
+  [topology : TopologicalSpace V]
+  [isTopologicalAddGroup : IsTopologicalAddGroup V]
+  [continuousSMul : ContinuousSMul ℝ V]
+   
+  p : C(V, X)
+  lift : ∀ f : C(Sphere 2, X), ∃ F : C(Sphere 2, V), ∀ x, p (F x) = f x
+  unique : ∀ F F&#39; : C(Sphere 2, V), (∀ x, p (F x) = p (F&#39; x)) → ∀ x₀, F x₀ = F&#39; x₀ →
+    ∀ x, F x = F&#39; x
+  deck : ∀ (g : ℤˣ) (v w : V), p w = g • p v →
+    ∃ A : V →ᴬ[ℝ] V, A v = w ∧ ∀ u, p (A u) = g • p u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17c06f05fbf2bc6a">
+<h3><a href="#d-17c06f05fbf2bc6a">TopComb.Z2.AffineModel.not_coindexGE_two</a></h3>
+<p>A free <code>ℤ/2</code>-space with an affine model has no equivariant map from <code>S²</code>.</p><pre class="source" tabindex="0"><code>theorem AffineModel.not_coindexGE_two {X : Type} [TopologicalSpace X] [MulAction ℤˣ X]
+    [IsCancelSMul ℤˣ X] (M : AffineModel X) : ¬ CoindexGE X 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05811478c3c7b58e">
+<h3><a href="#d-05811478c3c7b58e">TopComb.Z2.circ</a></h3>
+<p>The map <code>t ↦ (sin t, cos t)</code> onto the unit circle.</p><pre class="source" tabindex="0"><code>def circ : C(ℝ, Sphere 1) :=
+  ⟨fun t =&gt; ⟨!₂[Real.sin t, Real.cos t], by
+    rw [mem_sphere_zero_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_two]
+    simp⟩,
+   by
+    refine Continuous.subtype_mk ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i =&gt; ?_)) _
+    fin_cases i
+    · exact Real.continuous_sin
+    · exact Real.continuous_cos⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b29f98b2012db9c">
+<h3><a href="#d-4b29f98b2012db9c">TopComb.Z2.circ_zero</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem circ_zero (t : ℝ) : (circ t : EuclideanSpace ℝ (Fin 2)) 0 = Real.sin t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbf4be80fb655116">
+<h3><a href="#d-fbf4be80fb655116">TopComb.Z2.circ_one</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem circ_one (t : ℝ) : (circ t : EuclideanSpace ℝ (Fin 2)) 1 = Real.cos t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0920eea0b17511c1">
+<h3><a href="#d-0920eea0b17511c1">TopComb.Z2.toCircle</a></h3>
+<p>The unit circle of the plane in the complex numbers, <code>(a, b) ↦ b + a i</code>.</p><pre class="source" tabindex="0"><code>def toCircle : C(Sphere 1, Circle) :=
+  ⟨fun x =&gt; ⟨⟨(x : EuclideanSpace ℝ (Fin 2)) 1, (x : EuclideanSpace ℝ (Fin 2)) 0⟩, by
+    have h := EuclideanSpace.real_norm_sq_eq (x : EuclideanSpace ℝ (Fin 2))
+    rw [mem_sphere_zero_iff_norm.mp x.2, Fin.sum_univ_two] at h
+    rw [Submonoid.unitSphere, Submonoid.mem_mk, Subsemigroup.mem_mk, mem_sphere_zero_iff_norm,
+      ← sq_eq_sq₀ (norm_nonneg _) zero_le_one, ← Complex.normSq_eq_norm_sq, Complex.normSq_mk]
+    linarith⟩,
+   by
+    refine Continuous.subtype_mk (Complex.equivRealProdCLM.symm.continuous.comp
+      (Continuous.prodMk (f := fun x : Sphere 1 =&gt; (x : EuclideanSpace ℝ (Fin 2)) 1)
+        (g := fun x : Sphere 1 =&gt; (x : EuclideanSpace ℝ (Fin 2)) 0) ?_ ?_)) _ &lt;;&gt; fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43b40e852edb661f">
+<h3><a href="#d-43b40e852edb661f">TopComb.Z2.toCircle_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem toCircle_injective : Function.Injective toCircle</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6d165c517c0a6871">
+<h3><a href="#d-6d165c517c0a6871">TopComb.Z2.toCircle_circ</a></h3>
+<pre class="source" tabindex="0"><code>theorem toCircle_circ (t : ℝ) : toCircle (circ t) = Circle.exp t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82df8f2558051e71">
+<h3><a href="#d-82df8f2558051e71">TopComb.Z2.circ_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem circ_eq_iff {s t : ℝ} : circ s = circ t ↔ ∃ m : ℤ, s = t + m * (2 * Real.pi)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a590f3c86d74464">
+<h3><a href="#d-2a590f3c86d74464">TopComb.Z2.circ_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem circ_neg (t : ℝ) : circ (-t) = (flipZero 1).map (circ t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c9cbfdeb2b184a0">
+<h3><a href="#d-9c9cbfdeb2b184a0">TopComb.Z2.circ_add_pi</a></h3>
+<pre class="source" tabindex="0"><code>theorem circ_add_pi (t : ℝ) : circ (t + Real.pi) = (-1 : ℤˣ) • circ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e438cd7673552e1a">
+<h3><a href="#d-e438cd7673552e1a">TopComb.Z2.exists_affine_circ</a></h3>
+<p>A map <code>h</code> of the circle covered by <code>t ↦ ε t + c</code> is covered by such a map that takes a given point <code>t</code> to a given point <code>s</code> over <code>h (circ t)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_affine_circ {h : Sphere 1 → Sphere 1} (ε c : ℝ)
+    (hh : ∀ r, circ (ε * r + c) = h (circ r)) {s t : ℝ} (hs : circ s = h (circ t)) :
+    ∃ A : ℝ →ᴬ[ℝ] ℝ, A t = s ∧ ∀ r, circ (A r) = h (circ r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbdb70d433af3615">
+<h3><a href="#d-fbdb70d433af3615">TopComb.Z2.exists_affine_circ_smul</a></h3>
+<p>The affine maps of the line over the action on the circle.</p><pre class="source" tabindex="0"><code>theorem exists_affine_circ_smul (g : ℤˣ) {s t : ℝ} (hs : circ s = g • circ t) :
+    ∃ A : ℝ →ᴬ[ℝ] ℝ, A t = s ∧ ∀ r, circ (A r) = g • circ r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58467586d06d0382">
+<h3><a href="#d-58467586d06d0382">TopComb.Z2.exists_affine_circ_smul_flip</a></h3>
+<p>The affine maps of the line over the action on the circle, composed with the reflection.</p><pre class="source" tabindex="0"><code>theorem exists_affine_circ_smul_flip (g : ℤˣ) {s t : ℝ}
+    (hs : circ s = g • (flipZero 1).map (circ t)) :
+    ∃ A : ℝ →ᴬ[ℝ] ℝ, A t = s ∧ ∀ r, circ (A r) = g • (flipZero 1).map (circ r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9267f848097e5be4">
+<h3><a href="#d-9267f848097e5be4">TopComb.Z2.locallyPathConnectedSpace_sphere_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem locallyPathConnectedSpace_sphere_two : LocallyPathConnectedSpace (Sphere 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76d7d38bd2837e01">
+<h3><a href="#d-76d7d38bd2837e01">TopComb.Z2.simplyConnectedSpace_sphere_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_sphere_two : SimplyConnectedSpace (Sphere 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b713214ec7276772">
+<h3><a href="#d-b713214ec7276772">TopComb.Z2.exists_lift_circ</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_lift_circ (f : C(Sphere 2, Sphere 1)) :
+    ∃ F : C(Sphere 2, ℝ), ∀ x, circ (F x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8c3789ee63dc86f">
+<h3><a href="#d-f8c3789ee63dc86f">TopComb.Z2.lift_circ_unique</a></h3>
+<pre class="source" tabindex="0"><code>theorem lift_circ_unique {F F&#39; : C(Sphere 2, ℝ)} (h : ∀ x, circ (F x) = circ (F&#39; x)) {x₀ : Sphere 2}
+    (h₀ : F x₀ = F&#39; x₀) (x : Sphere 2) : F x = F&#39; x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8187dca288135ce4">
+<h3><a href="#d-8187dca288135ce4">TopComb.Z2.circleModel</a></h3>
+<p>The line as an affine model of the circle with the antipodal action.</p><pre class="source" tabindex="0"><code>def circleModel : AffineModel (Sphere 1) where
+  V := ℝ
+  p := circ
+  lift := exists_lift_circ
+  unique _ _ h _ h₀ := lift_circ_unique h h₀
+  deck g _ _ h := exists_affine_circ_smul g h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f5846f929be15cf">
+<h3><a href="#d-3f5846f929be15cf">TopComb.Z2.AffineModel.twist</a></h3>
+<p>An affine model of <code>X</code> gives one of <code>X ×_{ℤ/2} S¹_b</code>.</p><pre class="source" tabindex="0"><code>def AffineModel.twist (M : AffineModel X) : AffineModel (TwistProd X (flipZero 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d985087c0562cec4">
+<h3><a href="#d-d985087c0562cec4">TopComb.Z2.coindexGE_twistProd_sphere</a></h3>
+<p><code>coind (X ×_{ℤ/2} Sⁿ_b) ≥ n</code> for nonempty <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem coindexGE_twistProd_sphere (x : X) (n : ℕ) :
+    CoindexGE (TwistProd X (flipZero n)) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca97fd2f4c14fc64">
+<h3><a href="#d-ca97fd2f4c14fc64">TopComb.Z2.FreeSpace</a></h3>
+<p>A Hausdorff space with a free action of <code>ℤ/2</code>.</p><pre class="source" tabindex="0"><code>structure FreeSpace where
+   
+  carrier : Type
+  [topology : TopologicalSpace carrier]
+  [action : MulAction ℤˣ carrier]
+  [t2 : T2Space carrier]
+  [continuous : ContinuousConstSMul ℤˣ carrier]
+  [free : IsCancelSMul ℤˣ carrier]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6659547f215a3ef4">
+<h3><a href="#d-6659547f215a3ef4">TopComb.Z2.circleTower</a></h3>
+<p>The space <code>Xₙ₊₁</code> of T. Matsushita, *Some examples of non-tidy spaces*, arXiv:1404.5848: <code>X₁</code> is the circle with the antipodal action, and <code>Xₙ₊₁ = Xₙ ×_{ℤ/2} S¹_b</code>.</p><pre class="source" tabindex="0"><code>def circleTower : ℕ → FreeSpace
+  | 0 =&gt; ⟨Sphere 1⟩
+  | n + 1 =&gt; ⟨TwistProd (circleTower n).carrier (flipZero 1)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b2f7ff57ad0b0983">
+<h3><a href="#d-b2f7ff57ad0b0983">TopComb.Z2.ht_circleTower</a></h3>
+<p><code>ht Xₙ₊₁ = n + 1</code>.</p><pre class="source" tabindex="0"><code>theorem ht_circleTower (n : ℕ) : ht (circleTower n).carrier = (n + 1 : ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L313">Source · L313 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/NonTidySpaces.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59a6a3d63e58df40">
+<h3><a href="#d-59a6a3d63e58df40">TopComb.Z2.circleTowerModel</a></h3>
+<p>The affine model of <code>Xₙ₊₁</code>, of dimension <code>n + 1</code>.</p><pre class="source" tabindex="0"><code>def circleTowerModel : (n : ℕ) → AffineModel (circleTower n).carrier
+  | 0 =&gt; circleModel
+  | n + 1 =&gt; (circleTowerModel n).twist</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5357bda95d3dfe6">
+<h3><a href="#d-c5357bda95d3dfe6">TopComb.Z2.coind_circleTower</a></h3>
+<p><code>coind Xₙ₊₁ = 1</code>.</p><pre class="source" tabindex="0"><code>theorem coind_circleTower (n : ℕ) : coind (circleTower n).carrier = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L324">Source · L324 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/NonTidySpaces.lean#L74">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a21e2dff5657fcf8">
+<h3><a href="#d-a21e2dff5657fcf8">TopComb.Z2.compactSpace_circleTower</a></h3>
+<p>The spaces <code>Xₙ</code> are compact.</p><pre class="source" tabindex="0"><code>theorem compactSpace_circleTower (n : ℕ) : CompactSpace (circleTower n).carrier</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbcfdffeb46e29ac">
+<h3><a href="#d-bbcfdffeb46e29ac">TopComb.Z2.exists_ht_eq_coind_eq_one</a></h3>
+<p>Theorem 1.1 of T. Matsushita, *Some examples of non-tidy spaces*, Math. J. Okayama Univ. 59 (2017), 21–25, arXiv:1404.5848: for every positive integer <code>n</code> there is a (compact Hausdorff) space with a free involution of Stiefel–Whitney height <code>n</code> and coindex <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_ht_eq_coind_eq_one (n : ℕ) (hn : 0 &lt; n) :
+    ∃ X : FreeSpace, CompactSpace X.carrier ∧ ht X.carrier = n ∧ coind X.carrier = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L351">Source · L351 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/NonTidySpaces.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9c9b34c2793b58dc">
+<h3><a href="#d-9c9b34c2793b58dc">TopComb.Z2.circ_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem circ_surjective : Function.Surjective circ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b547d05926f1b91f">
+<h3><a href="#d-b547d05926f1b91f">TopComb.Z2.exists_nullhomotopic_of_loop</a></h3>
+<p>A null-homotopic loop is the composite of a null-homotopic map of the circle with <code>t ↦ circ (2πt)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_nullhomotopic_of_loop {Y : Type} [TopologicalSpace Y] {x : Y} (ψ : Path x x)
+    (h : ψ.Homotopic (Path.refl x)) : ∃ F : C(Sphere 1, Y), F.Nullhomotopic ∧
+      ∀ t : unitInterval, F (circ (2 * Real.pi * t)) = ψ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fa32394de775d62">
+<h3><a href="#d-7fa32394de775d62">TopComb.Z2.negPath</a></h3>
+<p>The image <code>-γ</code> under the involution of a path <code>γ</code> from <code>x</code> to <code>-x</code>, a path from <code>-x</code> to <code>x</code>.</p><pre class="source" tabindex="0"><code>def negPath {x : X} (γ : Path x ((-1 : ℤˣ) • x)) : Path ((-1 : ℤˣ) • x) x :=
+  (γ.map (continuous_const_smul (-1 : ℤˣ))).cast rfl (neg_one_smul_neg_one_smul x).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L428">Source · L428 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2419f34df4d2801e">
+<h3><a href="#d-2419f34df4d2801e">TopComb.Z2.negPath_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem negPath_apply {x : X} (γ : Path x ((-1 : ℤˣ) • x)) (t : unitInterval) :
+    negPath γ t = (-1 : ℤˣ) • γ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L431">Source · L431 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14a1bb850d6bb955">
+<h3><a href="#d-14a1bb850d6bb955">TopComb.Z2.coindexGE_two_of_path</a></h3>
+<p>If the loop <code>γ · (-γ)</code> of a path <code>γ</code> from <code>x</code> to <code>-x</code> is null-homotopic, then there is an equivariant map from <code>S²</code>.</p><pre class="source" tabindex="0"><code>theorem coindexGE_two_of_path {x : X} (γ : Path x ((-1 : ℤˣ) • x))
+    (h : (γ.trans (negPath γ)).Homotopic (Path.refl x)) : CoindexGE X 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-022eb71773dc34d8">
+<h3><a href="#d-022eb71773dc34d8">TopComb.Z2.CoindexGE.exists_path</a></h3>
+<p>An equivariant map from <code>S²</code> gives a path <code>γ</code> from some <code>x</code> to <code>-x</code> such that the loop <code>γ · (-γ)</code> is null-homotopic.</p><pre class="source" tabindex="0"><code>theorem CoindexGE.exists_path (h : CoindexGE X 2) : ∃ (x : X) (γ : Path x ((-1 : ℤˣ) • x)),
+    (γ.trans (negPath γ)).Homotopic (Path.refl x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L489">Source · L489 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-031100fb3f170ed2">
+<h3><a href="#d-031100fb3f170ed2">TopComb.Z2.coindexGE_two_iff</a></h3>
+<p>Theorem 2.3 of T. Matsushita, *Some examples of non-tidy spaces*, Math. J. Okayama Univ. 59 (2017), 21–25, arXiv:1404.5848: a path-connected free <code>ℤ/2</code>-space <code>X</code> has an equivariant map from <code>S²</code> if and only if the fundamental group of the orbit space has an element <code>α</code> with <code>α² = 1</code> that is not in the image of the fundamental group of <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem coindexGE_two_iff [PathConnectedSpace X] (x₀ : X) :
+    CoindexGE X 2 ↔ ∃ α : FundamentalGroup (Orbits X) (orbitMap X x₀), α * α = 1 ∧
+      α ∉ (FundamentalGroup.map (orbitMap X) x₀).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/NonTidySpaces.lean#L515">Source · L515 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/NonTidySpaces.lean#L84">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.TwistedProducts/">TopComb.Index.TwistedProducts</a><span class="ref muted">TauCeti.AlgebraicTopology.Sphere.SimplyConnected</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.Circle</span><span class="ref muted">Mathlib.Topology.Algebra.ContinuousAffineMap</span><span class="ref muted">Mathlib.Topology.Homotopy.Lifting</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

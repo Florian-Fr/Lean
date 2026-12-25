@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval of TopComb. Orbit spaces after the removal of a product tube. Let a group G act on a space X that is covered by two open invariant subsets O and U, and let U ≅ Z × T equivariantly, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval of TopComb. Orbit spaces after the removal of a product tube. Let a group G act on a space X that is covered by two open invariant subsets O and U, and let U ≅ Z × T equivariantly, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval of TopComb. Orbit spaces after the removal of a product tube. Let a group G act on a space X that is covered by two open invariant subsets O and U, and let U ≅ Z × T equivariantly, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrbitRemoval</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Orbit spaces after the removal of a product tube</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let a group <code>G</code> act on a space <code>X</code> that is covered by two open invariant subsets <code>O</code> and <code>U</code>, and let <code>U ≅ Z × T</code> equivariantly, where <code>G</code> acts trivially on <code>T</code>, such that <code>O ∩ U</code> corresponds to <code>Z' × T</code>. If <code>X/G</code>, <code>Z/G</code> and <code>Z'/G</code> are simply connected, then <code>O/G</code> is simply connected (<code>simplyConnectedSpace_orbit_of_tube</code>). In the applications <code>U</code> is a tube about a fixed point set and <code>O</code> is the complement of the fixed point set.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.SemifreeDisks.OrbitRemoval</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8687ba68644ef37e">
+<h3><a href="#d-8687ba68644ef37e">TopComb.SemifreeDisks.orbitCongr</a></h3>
+<p>An equivariant homeomorphism induces a homeomorphism of the orbit spaces.</p><pre class="source" tabindex="0"><code>def orbitCongr (e : X ≃ₜ Y) (he : ∀ (g : G) x, e (g • x) = g • e x) :
+    orbitRel.Quotient G X ≃ₜ orbitRel.Quotient G Y where
+  toFun := MilnorJoin.onOrbits (e : C(X, Y)) he
+  invFun := MilnorJoin.onOrbits (e.symm : C(Y, X)) fun g y =&gt;
+    e.injective (by
+      change e (e.symm (g • y)) = e (g • e.symm y)
+      rw [he, e.apply_symm_apply, e.apply_symm_apply])
+  left_inv q := by
+    induction q using Quotient.inductionOn with | _ x
+    exact congrArg (Quotient.mk (orbitRel G X)) (e.symm_apply_apply x)
+  right_inv q := by
+    induction q using Quotient.inductionOn with | _ y
+    exact congrArg (Quotient.mk (orbitRel G Y)) (e.apply_symm_apply y)
+  continuous_toFun := map_continuous _
+  continuous_invFun := map_continuous _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-837c7d4d6513cd81">
+<h3><a href="#d-837c7d4d6513cd81">TopComb.SemifreeDisks.orbitCongr_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem orbitCongr_mk (e : X ≃ₜ Y) (he : ∀ (g : G) x, e (g • x) = g • e x) (x : X) :
+    orbitCongr e he (Quotient.mk (orbitRel G X) x) = Quotient.mk (orbitRel G Y) (e x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SemifreeDisks.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-48d9d8e5e906ce13">
+<h3><a href="#d-48d9d8e5e906ce13">TopComb.SemifreeDisks.restrictSub</a></h3>
+<p>The points of the invariant subset <code>L</code> that lie in the invariant subset <code>O</code>.</p><pre class="source" tabindex="0"><code>def restrictSub (O L : SubMulAction G X) : SubMulAction G L where
+  carrier := {x | (x : X) ∈ O}
+  smul_mem&#39; g _ hx := O.smul_mem g hx</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b24577b399b0f6f">
+<h3><a href="#d-7b24577b399b0f6f">TopComb.SemifreeDisks.mem_restrictSub</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem mem_restrictSub {O L : SubMulAction G X} {x : L} :
+    x ∈ restrictSub O L ↔ (x : X) ∈ O</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SemifreeDisks.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f346e93c431079c8">
+<h3><a href="#d-f346e93c431079c8">TopComb.SemifreeDisks.orbitHomeo</a></h3>
+<p>The orbit space of an invariant subset, as a subspace of the orbit space.</p><pre class="source" tabindex="0"><code>def orbitHomeo [ContinuousConstSMul G X] (S : SubMulAction G X) :
+    orbitRel.Quotient G S ≃ₜ ↥(orbitSet S) :=
+  (OrbitPairs.isEmbedding_onOrbits (G := G) (E := S) (P := X)
+    ⟨Subtype.val, continuous_subtype_val⟩ (fun _ _ =&gt; rfl)
+    IsEmbedding.subtypeVal).toHomeomorph.trans (Homeomorph.setCongr (by
+    ext q
+    induction q using Quotient.inductionOn with | _ x
+    refine ⟨?_, fun hx =&gt; ⟨Quotient.mk _ ⟨x, (mk_mem_orbitSet S).1 hx⟩, rfl⟩⟩
+    rintro ⟨y, hy⟩
+    induction y using Quotient.inductionOn with | _ y
+    rw [← hy]
+    exact (mk_mem_orbitSet S).2 y.2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57321fc7e22085fb">
+<h3><a href="#d-57321fc7e22085fb">TopComb.SemifreeDisks.orbitHomeo_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem orbitHomeo_mk [ContinuousConstSMul G X] (S : SubMulAction G X) (x : S) :
+    (orbitHomeo S (Quotient.mk _ x) : orbitRel.Quotient G X) = Quotient.mk _ (x : X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SemifreeDisks.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-974e974f9ec2400e">
+<h3><a href="#d-974e974f9ec2400e">TopComb.SemifreeDisks.orbitProd</a></h3>
+<p>The orbit space of a space <code>X ≅ Z × T</code>, where the group acts trivially on the factor <code>T</code>, is the product of <code>T</code> and the orbit space of <code>Z</code>.</p><pre class="source" tabindex="0"><code>def orbitProd {Z T : Type} [TopologicalSpace Z] [MulAction G Z] [ContinuousConstSMul G Z]
+    [TopologicalSpace T] (e : X ≃ₜ Z × T) (he : ∀ (g : G) x, e (g • x) = (g • (e x).1, (e x).2)) :
+    orbitRel.Quotient G X ≃ₜ T × orbitRel.Quotient G Z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f33c0d17f60372e">
+<h3><a href="#d-6f33c0d17f60372e">TopComb.SemifreeDisks.orbitProd_mk_fst</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem orbitProd_mk_fst {Z T : Type} [TopologicalSpace Z] [MulAction G Z]
+    [ContinuousConstSMul G Z] [TopologicalSpace T] (e : X ≃ₜ Z × T)
+    (he : ∀ (g : G) x, e (g • x) = (g • (e x).1, (e x).2)) (x : X) :
+    (orbitProd e he (Quotient.mk _ x)).1 = (e x).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SemifreeDisks.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c44215cd90285d58">
+<h3><a href="#d-c44215cd90285d58">TopComb.SemifreeDisks.simplyConnectedSpace_orbit_of_tube</a></h3>
+<p>Removing a product tube from an orbit space. Let <code>X</code> be covered by the open invariant sets <code>O</code> and <code>U</code>, and let <code>e : U ≅ Z × T</code> be equivariant for the trivial action on <code>T</code> and carry <code>O ∩ U</code> to <code>Z' × T</code>. If <code>X/G</code>, <code>Z/G</code> and <code>Z'/G</code> are simply connected, so is <code>O/G</code>.</p><pre class="source" tabindex="0"><code>theorem simplyConnectedSpace_orbit_of_tube (O U : SubMulAction G X) (hO : IsOpen (O : Set X))
+    (hU : IsOpen (U : Set X)) (hOU : (O : Set X) ∪ U = univ) (Z&#39; : SubMulAction G Z)
+    (e : U ≃ₜ Z × T) (he : ∀ (g : G) x, e (g • x) = (g • (e x).1, (e x).2))
+    (heO : ∀ x : U, (x : X) ∈ O ↔ (e x).1 ∈ Z&#39;)
+    [SimplyConnectedSpace (orbitRel.Quotient G X)] [SimplyConnectedSpace (orbitRel.Quotient G Z)]
+    [SimplyConnectedSpace (orbitRel.Quotient G Z&#39;)] :
+    SimplyConnectedSpace (orbitRel.Quotient G O)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SemifreeDisks/OrbitRemoval.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SemifreeDisks.lean#L153">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SemifreeDisks.VanKampenRemoval/">TopComb.TransformationGroups.SemifreeDisks.VanKampenRemoval</a><a class="ref" href="../../modules/TopComb.ClassifyingSpaces.OrbitDimension.OrbitTriples/">TopComb.ClassifyingSpaces.OrbitDimension.OrbitTriples</a><a class="ref" href="../../modules/TopComb.ClassifyingSpaces.FiniteSkeleta.RelativeGysin/">TopComb.ClassifyingSpaces.FiniteSkeleta.RelativeGysin</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SemifreeDisks.InvariantSets/">TopComb.TransformationGroups.SemifreeDisks.InvariantSets</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SemifreeDisks.StripRemoval/">TopComb.TransformationGroups.SemifreeDisks.StripRemoval</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

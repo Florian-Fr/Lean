@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CircleBoundaryIndex.StableClutching · TopComb</title>
+<meta name="description" content="Lean module TopComb.CircleBoundaryIndex.StableClutching of TopComb. Clutching maps of bundles with stably trivial complexification. Let R be the bundle over the one-point compactification of E with clutching map α : E ∖ 0 → GL(Z).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CircleBoundaryIndex.StableClutching/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CircleBoundaryIndex.StableClutching">
+<meta property="og:description" content="Lean module TopComb.CircleBoundaryIndex.StableClutching of TopComb. Clutching maps of bundles with stably trivial complexification. Let R be the bundle over the one-point compactification of E with clutching map α : E ∖ 0 → GL(Z).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CircleBoundaryIndex.StableClutching/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CircleBoundaryIndex.StableClutching">
+<meta name="twitter:description" content="Lean module TopComb.CircleBoundaryIndex.StableClutching of TopComb. Clutching maps of bundles with stably trivial complexification. Let R be the bundle over the one-point compactification of E with clutching map α : E ∖ 0 → GL(Z).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StableClutching</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Clutching maps of bundles with stably trivial complexification</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>R</code> be the bundle over the one-point compactification of <code>E</code> with clutching map <code>α : E ∖ 0 → GL(Z)</code>. If <code>R ⊗ ℂ</code> is stably trivial, then <code>α ⊕ α ⊕ 1</code> is homotopic to a constant map on the unit sphere (<code>TopComb.exists_stable_homotopy</code>). By a rotation of <code>Z ⊕ Z</code> the square of <code>α ⊕ 1 ⊕ 1</code> is homotopic to a constant map as well (<code>TopComb.homotopic_sq</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CircleBoundaryIndex.StableClutching</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a5f985dfb4bce6e2">
+<h3><a href="#d-a5f985dfb4bce6e2">TopComb.realPart</a></h3>
+<p>The maps <code>(w₁, w₂, c) ↦ φ(w₁ + i w₂, c)</code>.</p><pre class="source" tabindex="0"><code>def realPart (φ : ComplexProjectionBundle.FiberMap (.id X)
+    ((R.complexify b).sum (.trivial X Q)) (.trivial X Q&#39;)) (x : X) : (V × V) × Q →ₗ[ℝ] Q&#39; where
+  toFun p := φ.op x (WithLp.toLp 2 (Complexify.mkVec b p.1.1 p.1.2, p.2))
+  map_add&#39; p q := by
+    rw [← map_add]
+    refine congrArg (φ.op x) ((WithLp.equiv 2 _).injective (Prod.ext ?_ rfl))
+    change Complexify.mkVec b (p.1.1 + q.1.1) (p.1.2 + q.1.2) =
+      Complexify.mkVec b p.1.1 p.1.2 + Complexify.mkVec b q.1.1 q.1.2
+    simp only [Complexify.mkVec, map_add, smul_add]
+    abel
+  map_smul&#39; c p := by
+    refine Eq.trans ?_ ((φ.op x).map_smul_of_tower c _)
+    refine congrArg (φ.op x) ((WithLp.equiv 2 _).injective (Prod.ext ?_ rfl))
+    change Complexify.mkVec b (c • p.1.1) (c • p.1.2) = c • Complexify.mkVec b p.1.1 p.1.2
+    simp only [Complexify.mkVec, map_smul, smul_add, smul_comm c Complex.I]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a0f145c453e63d0">
+<h3><a href="#d-7a0f145c453e63d0">TopComb.continuous_realPart</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_realPart :
+    Continuous fun p : X × ((V × V) × Q) ↦ realPart b φ p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L872">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b5192e1b0465aa4b">
+<h3><a href="#d-b5192e1b0465aa4b">TopComb.realPart_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem realPart_eq_zero {x : X} {p : (V × V) × Q} (h₁ : p.1.1 ∈ R.fiber x)
+    (h₂ : p.1.2 ∈ R.fiber x) (h : realPart b φ x p = 0) : p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L868">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-57ba55bda7f16efc">
+<h3><a href="#d-57ba55bda7f16efc">TopComb.outerRay</a></h3>
+<p>The maps <code>(t, y) ↦ t⁻¹ y</code>, with the value <code>∞</code> for <code>t = 0</code>.</p><pre class="source" tabindex="0"><code>def outerRay (p : I × sphere (0 : E) 1) : OnePoint E :=
+  open scoped Classical in if (p.1 : ℝ) = 0 then ∞ else (((p.1 : ℝ)⁻¹ • (p.2 : E) : E) : OnePoint E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1031133c2597af7">
+<h3><a href="#d-e1031133c2597af7">TopComb.outerRay_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem outerRay_zero (y : sphere (0 : E) 1) : outerRay (0, y) = ∞</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L864">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f9b6dd8b9f3597c6">
+<h3><a href="#d-f9b6dd8b9f3597c6">TopComb.outerRay_of_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem outerRay_of_ne {p : I × sphere (0 : E) 1} (h : (p.1 : ℝ) ≠ 0) :
+    outerRay p = (((p.1 : ℝ)⁻¹ • (p.2 : E) : E) : OnePoint E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L840">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-17e9666740b15387">
+<h3><a href="#d-17e9666740b15387">TopComb.continuous_outerRay</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_outerRay : Continuous (outerRay (E := E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L836">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d89763f72077013d">
+<h3><a href="#d-d89763f72077013d">TopComb.doubleFamily</a></h3>
+<p>The family <code>α ⊕ α ⊕ 1</code> of automorphisms of <code>Z ⊕ Z ⊕ Q</code>.</p><pre class="source" tabindex="0"><code>def doubleFamily (v : X) : ((Z × Z) × Q) ≃ₗ[ℝ] ((Z × Z) × Q) :=
+  ((unitsFamily α v).prodCongr (unitsFamily α v)).prodCongr (.refl ℝ Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7404b58d3fc7d61">
+<h3><a href="#d-b7404b58d3fc7d61">TopComb.singleFamily</a></h3>
+<p>The family <code>α ⊕ 1 ⊕ 1</code> of automorphisms of <code>Z ⊕ Z ⊕ Q</code>.</p><pre class="source" tabindex="0"><code>def singleFamily (v : X) : ((Z × Z) × Q) ≃ₗ[ℝ] ((Z × Z) × Q) :=
+  ((unitsFamily α v).prodCongr (.refl ℝ Z)).prodCongr (.refl ℝ Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81ea62e7e0a5ea0b">
+<h3><a href="#d-81ea62e7e0a5ea0b">TopComb.isContinuousFamily_doubleFamily</a></h3>
+<pre class="source" tabindex="0"><code>theorem isContinuousFamily_doubleFamily : IsContinuousFamily (doubleFamily Q α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L848">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66b3753c3027e993">
+<h3><a href="#d-66b3753c3027e993">TopComb.isContinuousFamily_singleFamily</a></h3>
+<pre class="source" tabindex="0"><code>theorem isContinuousFamily_singleFamily : IsContinuousFamily (singleFamily Q α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L856">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-89bfe69dd9819689">
+<h3><a href="#d-89bfe69dd9819689">TopComb.rotationFamily</a></h3>
+<p>The rotation of <code>Z ⊕ Z</code> by the angle <code>t</code>, extended by the identity of <code>Q</code>.</p><pre class="source" tabindex="0"><code>def rotationFamily (Z Q : Type) [AddCommGroup Z] [Module ℝ Z] [AddCommGroup Q] [Module ℝ Q]
+    (t : ℝ) : ((Z × Z) × Q) ≃ₗ[ℝ] ((Z × Z) × Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d202b165d3c4801">
+<h3><a href="#d-1d202b165d3c4801">TopComb.isContinuousFamily_rotationFamily</a></h3>
+<pre class="source" tabindex="0"><code>theorem isContinuousFamily_rotationFamily : IsContinuousFamily (rotationFamily Z Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L876">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8515ec95182482cf">
+<h3><a href="#d-8515ec95182482cf">TopComb.homotopic_sq_single</a></h3>
+<p>The square of <code>α ⊕ 1 ⊕ 1</code> is homotopic to <code>α ⊕ α ⊕ 1</code>.</p><pre class="source" tabindex="0"><code>theorem homotopic_sq_single : ((isContinuousFamily_singleFamily Q α).units *
+    (isContinuousFamily_singleFamily Q α).units).Homotopic
+      (isContinuousFamily_doubleFamily Q α).units</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L844">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3703a0976841a6b3">
+<h3><a href="#d-3703a0976841a6b3">TopComb.homotopic_one_of_double</a></h3>
+<p>If <code>α ⊕ α ⊕ 1</code> is homotopic to a constant map and <code>α</code> has the value <code>1</code>, then the square of <code>α ⊕ 1 ⊕ 1</code> is null-homotopic.</p><pre class="source" tabindex="0"><code>theorem homotopic_one_of_double {x₀ : X} (h₀ : α x₀ = 1)
+    (h : ∃ a, (isContinuousFamily_doubleFamily Q α).units.Homotopic (.const _ a)) :
+    ((isContinuousFamily_singleFamily Q α).units *
+      (isContinuousFamily_singleFamily Q α).units).Homotopic 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L211">Source · L211 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L860">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-41f0a611f5d0762f">
+<h3><a href="#d-41f0a611f5d0762f">TopComb.exists_stable_homotopy</a></h3>
+<p>Bundles with stably trivial complexification. Let <code>R</code> be the bundle over the one-point compactification of <code>E</code> with clutching map <code>α</code>. If <code>R ⊗ ℂ</code> is stably trivial, then <code>α ⊕ α ⊕ 1</code> is homotopic to a constant map on the unit sphere.</p><pre class="source" tabindex="0"><code>theorem exists_stable_homotopy {Q&#39; : Type} [NormedAddCommGroup Q&#39;] [InnerProductSpace ℂ Q&#39;]
+    [FiniteDimensional ℂ Q&#39;] {R : ProjectionBundle (OnePoint E) (WithLp 2 (Z × Z))}
+    (h₁ : ∀ (v : E) w, w ∈ R.fiber v ↔ ∃ z, clutchingFrame α v z = w)
+    (h₂ : ∀ w, w ∈ R.fiber ∞ ↔ w.fst = 0) {ι : Type} [Fintype ι]
+    (b : OrthonormalBasis ι ℝ (WithLp 2 (Z × Z)))
+    (φ : ComplexProjectionBundle.FiberMap (.id (OnePoint E))
+      ((R.complexify b).sum (.trivial (OnePoint E) Q)) (.trivial (OnePoint E) Q&#39;))
+    (hd : finrank ℝ ((Z × Z) × Q) = finrank ℝ Q&#39;) :
+    ∃ a, ((isContinuousFamily_doubleFamily Q α).units.comp (unitSphereIncl E)).Homotopic
+      (.const _ a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CircleBoundaryIndex/StableClutching.lean#L235">Source · L235 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/CircleBoundaryIndex.lean#L852">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CircleBoundaryIndex.ClutchingBundles/">TopComb.CircleBoundaryIndex.ClutchingBundles</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CircleBoundaryIndex.DoubleVanishing/">TopComb.CircleBoundaryIndex.DoubleVanishing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

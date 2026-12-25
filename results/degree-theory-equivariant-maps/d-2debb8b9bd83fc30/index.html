@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem 5.8 · Degree theory for equivariant maps · TopComb</title>
+<meta name="description" content="Let a finite p-group G act locally linearly on the closed connected oriented manifold M, let all sets M^H be connected, and let V be an orthogonal representation whose unit sphere has the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/degree-theory-equivariant-maps/d-2debb8b9bd83fc30/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Theorem 5.8 · Degree theory for equivariant maps">
+<meta property="og:description" content="Let a finite p-group G act locally linearly on the closed connected oriented manifold M, let all sets M^H be connected, and let V be an orthogonal representation whose unit sphere has the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/degree-theory-equivariant-maps/d-2debb8b9bd83fc30/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Theorem 5.8 · Degree theory for equivariant maps">
+<meta name="twitter:description" content="Let a finite p-group G act locally linearly on the closed connected oriented manifold M, let all sets M^H be connected, and let V be an orthogonal representation whose unit sphere has the …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/degree-theory-equivariant-maps/">Degree theory for equivariant maps</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Theorem 5.8</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Theorem 5.8</h1>
+<p class="subtitle"><a href="../../../books/degree-theory-equivariant-maps/chapter-5/#row-159">Chapter 5 · Geometric Methods in Degree Theory for Equivariant Maps · ISBN 3-540-61529-6</a></p><p class="lean-name"><code>KushkuleyBalanov.theorem_5_8</code></p>
+<div class="chips"><a href="../../../topics/transformation-groups/" class="area">Transformation groups</a></div>
+<p class="intro">Let a finite <code>p</code>-group <code>G</code> act locally linearly on the closed connected oriented manifold <code>M</code>, let all sets <code>M^H</code> be connected, and let <code>V</code> be an orthogonal representation whose unit sphere has the same positive dimension as <code>M</code>. The fixed sets of positive dimension are oriented. The following conditions are equivalent: (a) <code>dim M^K ≤ dim S(V^K)</code> for the isotropy groups <code>K</code> of the points of <code>M</code>, and there is an equivariant map <code>f : M → S(V)</code> with <code>deg f ≢ 0 (mod p)</code>; (b) for each subgroup <code>H</code> with nonempty <code>M^H</code>: <code>dim M^H = dim S(V^H)</code>, there is a <code>W(H)</code>-equivariant map <code>f_H : M^H → S(V^H)</code> with <code>deg f_H ≢ 0 (mod p)</code>, and for each point <code>x</code> of <code>M^H</code> the representations of <code>H</code> on the normal space of <code>M^H</code> at <code>x</code> and on the orthogonal complement of <code>V^H</code> split into sums of pairwise conjugate irreducible representations; (c) the condition in (b) holds for each minimal orbit type <code>(H)</code> of <code>M</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import KushkuleyBalanov.Chapter5.PrimeDegree
+
+#check KushkuleyBalanov.theorem_5_8</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/degree-theory-equivariant-maps/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem theorem_5_8 (hc : ∀ H : Subgroup G, IsPreconnected (fixedSubMulAction H M : Set M))
+    (ho : ∀ (H : Subgroup G) (m : ℕ), coveringDim (fixedSubMulAction H M) = (m + 1 : ℕ) →
+      Nonempty (OrientedFixedSet M H m))
+    (r : FixedRow ρ M ⊥) :
+    List.TFAE [
+      (∀ x : M, coveringDim (fixedSubMulAction (stabilizer G x) M) ≤
+        coveringDim (fixedSubMulAction (stabilizer G x) (sphere (0 : V) 1))) ∧
+        ∃ (f : C(M, sphere (0 : V) 1)) (hf : ∀ (g : G) x, f (g • x) = g • f x),
+          ¬ r.deg f (isEquiv_of_smul hρ hf) ≡ 0 [ZMOD p],
+      ∀ H : Subgroup G, (fixedSubMulAction H M : Set M).Nonempty → PrimeFixedMap M ρ p H,
+      ∀ H : Subgroup G, IsMinimalOrbitType M H → PrimeFixedMap M ρ p H]</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-degree-theory-equivariant-maps-68">
+<div class="dhead"><h3>Differs from the book · Chapter 5, Theorem 5.8 and Corollary 5.5 (correction)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span><span class="confirmed">Confirmed by the maintainer</span></div>
+<p>Condition (a) includes <code>dim Mᴷ ≤ dim S(Vᴷ)</code> for the isotropy groups <a class="lean" href="../../../modules/KushkuleyBalanov.Chapter3.ChainExample/#d-385d987906982bc0"><code>K</code></a>, and the equality <code>dim Mᴴ = dim S(Vᴴ)</code> is part of conditions (b) and (c). In the book this equality selects the subgroups <a class="lean" href="../../../modules/KushkuleyBalanov.Chapter5.SphericalHarmonics/#d-db5ae8328f1f5a33"><code>H</code></a> to which (b) and (c) apply; the condition (c) in that form does not imply (a) (<a class="lean" href="../../../results/degree-theory-equivariant-maps/d-29f7031bdebefe3d/"><code>PrimeExample.example_5_8</code></a>). This version is confirmed by the maintainer.</p>
+<p class="caption">From the package notes of the book Degree theory for equivariant maps, for the row Theorem 5.8. <a href="../../../books/degree-theory-equivariant-maps/chapter-5/#difference-68">All differences of this book →</a></p>
+</section>
+<section class="diffbox calm" id="difference-degree-theory-equivariant-maps-69">
+<div class="dhead"><h3>Differs from the book · Chapter 5, Theorem 5.8 and Corollary 5.5 (reading)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div>
+<p>The dimension of <code>M</code> is positive, the action is locally linear, and the sets <code>Mᴴ</code> are connected or empty. The orientations of the fixed sets of positive dimension are given as data in Theorem 5.8; they are used only for the implication from (a) to (b). For odd <code>p</code> they exist, and <a class="lean" href="../../../results/degree-theory-equivariant-maps/d-856f0f4588289659/"><code>theorem_5_8_odd</code></a> does not have them as data. A minimal orbit type is the type of a maximal isotropy group. The condition on the normal representations is stated for all points of <code>Mᴴ</code>. The proofs include <code>p = 2</code>.</p>
+<p class="caption">From the package notes of the book Degree theory for equivariant maps, for the row Theorem 5.8. <a href="../../../books/degree-theory-equivariant-maps/chapter-5/#difference-69">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter5/PrimeDegree.lean#L130">Lean source ↗</a>
+<a href="../../../modules/KushkuleyBalanov.Chapter5.PrimeDegree/#d-2debb8b9bd83fc30">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter5KB18.lean#L43">Axiom audit ↗</a></div>
+<h2>Other formalizations of this statement</h2>
+<p class="caption">Declarations that the result table lists for the same printed statement.</p>
+<a class="ref" href="../../../results/degree-theory-equivariant-maps/d-fe5f98550f0f6244/">KushkuleyBalanov.theorem_5_8_dim</a><h2>In the literature</h2>
+<a class="row" href="../../../books/degree-theory-equivariant-maps/chapter-5/#row-159"><small>Chapter 5 · Theorem 5.8 · ISBN 3-540-61529-6</small><h3>Geometric Methods in Degree Theory for Equivariant Maps →</h3><p>A. Kushkuley, Z. Balanov</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter5/PrimeDegree.lean#L130">KushkuleyBalanov.theorem_5_8 ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+KushkuleyBalanov.theorem_5_8+degree-theory-equivariant-maps&amp;body=Revision+a9038c49b33d8e0b2fe3c45a7f0c33842470510d%0AReference%3A+KushkuleyBalanov.theorem_5_8+degree-theory-equivariant-maps%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

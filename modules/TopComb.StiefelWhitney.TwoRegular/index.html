@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StiefelWhitney.TwoRegular · TopComb</title>
+<meta name="description" content="Lean module TopComb.StiefelWhitney.TwoRegular of TopComb. Two-regular maps. If a continuous map f from the sphere S^k to a finite dimensional space W takes antipodal points to linearly independent vectors, then dim W ≥ k + 2 ( …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.TwoRegular/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StiefelWhitney.TwoRegular">
+<meta property="og:description" content="Lean module TopComb.StiefelWhitney.TwoRegular of TopComb. Two-regular maps. If a continuous map f from the sphere S^k to a finite dimensional space W takes antipodal points to linearly independent vectors, then dim W ≥ k + 2 ( …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.TwoRegular/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StiefelWhitney.TwoRegular">
+<meta name="twitter:description" content="Lean module TopComb.StiefelWhitney.TwoRegular of TopComb. Two-regular maps. If a continuous map f from the sphere S^k to a finite dimensional space W takes antipodal points to linearly independent vectors, then dim W ≥ k + 2 ( …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TwoRegular</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Two-regular maps</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>If a continuous map <code>f</code> from the sphere <code>S^k</code> to a finite dimensional space <code>W</code> takes antipodal points to linearly independent vectors, then <code>dim W ≥ k + 2</code> (<code>ProjectionBundle.finrank_ge_of_linearIndependent</code>). In particular a continuous map <code>f</code> from <code>ℝ^d</code>, <code>d ≥ 1</code>, to <code>ℝ^N</code> with <code>f x</code>, <code>f y</code> linearly independent for <code>x ≠ y</code> exists only for <code>N ≥ d + 1</code> (<code>ProjectionBundle.finrank_ge_of_twoRegular</code>). This is the case <code>k = 2</code> of the lower bounds for <code>k</code>-regular maps; see P. V. M. Blagojević, F. R.…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StiefelWhitney.TwoRegular</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-63ec95cb49116344">
+<h3><a href="#d-63ec95cb49116344">TopComb.ProjectionBundle.twoPointOp</a></h3>
+<p>The operator <code>(t, v) ↦ t (f(s) + f(-s)) + ⟨s, v⟩ (f(s) - f(-s))</code>.</p><pre class="source" tabindex="0"><code>def twoPointOp (f : C(Sphere k, W)) :
+    C(Sphere k, WithLp 2 (ℝ × EuclideanSpace ℝ (Fin (k + 1))) →L[ℝ] W) where
+  toFun s := (WithLp.fstL 2 ℝ ℝ (EuclideanSpace ℝ (Fin (k + 1)))).smulRight
+      (f s + f ((-1 : ℤˣ) • s)) +
+    ((innerSL ℝ (sphereVec k s)).comp (WithLp.sndL 2 ℝ ℝ _)).smulRight (f s - f ((-1 : ℤˣ) • s))
+  continuous_toFun := by
+    refine continuous_clm_apply.2 fun v =&gt; ?_
+    have h : Continuous fun s : Sphere k =&gt; (-1 : ℤˣ) • s := continuous_const_smul _
+    change Continuous fun s =&gt; v.fst • (f s + f ((-1 : ℤˣ) • s)) +
+      ⟪sphereVec k s, v.snd⟫ • (f s - f ((-1 : ℤˣ) • s))
+    have hf := f.continuous.comp h
+    exact (continuous_const.smul (f.continuous.add hf)).add
+      (((sphereVec k).continuous.inner continuous_const).smul (f.continuous.sub hf))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb41bced991c4345">
+<h3><a href="#d-fb41bced991c4345">TopComb.ProjectionBundle.twoPointOp_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem twoPointOp_apply (f : C(Sphere k, W)) (s : Sphere k)
+    (v : WithLp 2 (ℝ × EuclideanSpace ℝ (Fin (k + 1)))) :
+    twoPointOp f s v = v.fst • (f s + f ((-1 : ℤˣ) • s)) +
+      ⟪sphereVec k s, v.snd⟫ • (f s - f ((-1 : ℤˣ) • s))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95b65f18dbbc98a9">
+<h3><a href="#d-95b65f18dbbc98a9">TopComb.ProjectionBundle.twoPointOp_factorsThrough</a></h3>
+<pre class="source" tabindex="0"><code>theorem twoPointOp_factorsThrough (f : C(Sphere k, W)) :
+    Function.FactorsThrough (twoPointOp f) (projection k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f4b3468993e9bee">
+<h3><a href="#d-3f4b3468993e9bee">TopComb.ProjectionBundle.twoPointMap</a></h3>
+<p>If <code>f(s)</code> and <code>f(-s)</code> are linearly independent for all <code>s ∈ S^k</code>, then <code>ℝ ⊕ σ</code> has a fibrewise injective linear map to <code>W</code>.</p><pre class="source" tabindex="0"><code>def twoPointMap (f : C(Sphere k, W)) (hf : ∀ s, LinearIndependent ℝ ![f s, f ((-1 : ℤˣ) • s)]) :
+    FiberMap (.id (RP k)) ((trivial (RP k) ℝ).sum (canonicalLine k)) (trivial (RP k) W)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-013c1cb4dd3cedbc">
+<h3><a href="#d-013c1cb4dd3cedbc">TopComb.ProjectionBundle.finrank_ge_of_linearIndependent</a></h3>
+<p>Maps of spheres that take antipodal points to linearly independent vectors. If <code>f(s)</code> and <code>f(-s)</code> are linearly independent for all <code>s ∈ S^k</code>, then the space of values has dimension at least <code>k + 2</code>.</p><pre class="source" tabindex="0"><code>theorem finrank_ge_of_linearIndependent [FiniteDimensional ℝ W] (f : C(Sphere k, W))
+    (hf : ∀ s, LinearIndependent ℝ ![f s, f ((-1 : ℤˣ) • s)]) : k + 2 ≤ finrank ℝ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareBundle.lean#L16">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7814d533597df7ed">
+<h3><a href="#d-7814d533597df7ed">TopComb.ProjectionBundle.finrank_ge_of_twoRegular</a></h3>
+<p>Two-regular maps. If <code>f : ℝ^d → W</code>, <code>d ≥ 1</code>, is continuous and <code>f x</code>, <code>f y</code> are linearly independent for all <code>x ≠ y</code>, then <code>dim W ≥ d + 1</code>. The map <code>x ↦ (1, x)</code> shows that this is sharp.</p><pre class="source" tabindex="0"><code>theorem finrank_ge_of_twoRegular [FiniteDimensional ℝ W] {d : ℕ} (hd : 0 &lt; d)
+    (f : C(EuclideanSpace ℝ (Fin d), W))
+    (hf : ∀ x y, x ≠ y → LinearIndependent ℝ ![f x, f y]) : d + 1 ≤ finrank ℝ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TwoRegular.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareBundle.lean#L21">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StiefelWhitney.CanonicalLine/">TopComb.StiefelWhitney.CanonicalLine</a><a class="ref" href="../../modules/TopComb.StiefelWhitney.Dual/">TopComb.StiefelWhitney.Dual</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConfigurationBundle.ProjectiveProducts/">TopComb.ConfigurationBundle.ProjectiveProducts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

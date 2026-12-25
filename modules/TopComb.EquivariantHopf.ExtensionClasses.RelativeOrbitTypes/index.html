@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes of TopComb. Equivariant extensions of a map on a subcomplex and their classes on fixed point sets. Let (X, A) be a relative G-complex for a compact Lie group G, for example a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes">
+<meta property="og:description" content="Lean module TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes of TopComb. Equivariant extensions of a map on a subcomplex and their classes on fixed point sets. Let (X, A) be a relative G-complex for a compact Lie group G, for example a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes of TopComb. Equivariant extensions of a map on a subcomplex and their classes on fixed point sets. Let (X, A) be a relative G-complex for a compact Lie group G, for example a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RelativeOrbitTypes</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant extensions of a map on a subcomplex and their classes on fixed point sets</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>(X, A)</code> be a relative <code>G</code>-complex for a compact Lie group <code>G</code>, for example a <code>G</code>-complex <code>X</code> with a <code>G</code>-subcomplex <code>A</code>, and let <code>Y</code> be a <code>G</code>-space. The set <code>Φ(G, X ∖ A, Y)</code> consists of the isotropy groups <code>H</code> of the points of <code>X ∖ A</code> with finite <code>W(H) = N(H)/H</code> and <code>π_{n(H)}(Y^H) ≠ 0</code>, where the cells of type <code>G/H</code> of <code>(X, A)</code> have dimension at most <code>n(H) = m(H) + 1 ≥ 1</code> and <code>Y^H</code> is <code>(n(H) - 1)</code>-connected. For these groups let <code>π_{n(H)}(Y^H) ≅ ℤ</code>, let <code>O_H</code> be a generator of…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHopf.ExtensionClasses.RelativeOrbitTypes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9985327a633f88c0">
+<h3><a href="#d-9985327a633f88c0">TopComb.relativeWeylSupport</a></h3>
+<p>The set <code>Φ(G, X ∖ A, Y)</code> of the isotropy groups <code>H</code> of points of <code>X ∖ A</code> with finite <code>W(H)</code> and <code>π_{n(H)}(Y^H) ≠ 0</code>.</p><pre class="source" tabindex="0"><code>def relativeWeylSupport (A : Set X) (Y : Type) [MulAction G Y] [TopologicalSpace Y]
+    (n : Subgroup G → ℕ) : Set (Subgroup G) :=
+  {H | H ∈ isotropyTypesOff G A ∧ (∃ y : MulAction.fixedPoints H Y,
+    Nontrivial (HomotopyGroup (Fin (n H)) (MulAction.fixedPoints H Y) y)) ∧
+      Finite (NormalizerQuotient H)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b12ff3bd3086b6d1">
+<h3><a href="#d-b12ff3bd3086b6d1">TopComb.relativeWeylSupport_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem relativeWeylSupport_subset (A : Set X) [TopologicalSpace Y] (n : Subgroup G → ℕ) :
+    relativeWeylSupport A Y n ⊆ weylSupport X Y n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ba1c5fa0d73bc30">
+<h3><a href="#d-5ba1c5fa0d73bc30">TopComb.relativeWeylSupport_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem relativeWeylSupport_empty [TopologicalSpace Y] (n : Subgroup G → ℕ) :
+    relativeWeylSupport (∅ : Set X) Y n = weylSupport X Y n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-949cbffdac0af6a3">
+<h3><a href="#d-949cbffdac0af6a3">TopComb.RelativeExtensionAssumptions</a></h3>
+<p>The assumptions of the relative form of Theorem 5.4 on a relative <code>G</code>-complex <code>(X, A)</code>, a <code>G</code>-space <code>Y</code> and the integers <code>n(H) = m(H) + 1 ≥ 1</code>. Let <code>H</code> be the isotropy group of a point of <code>X ∖ A</code>. If <code>W(H)</code> is finite, the cells of type <code>G/H</code> have dimension at most <code>n(H)</code> and <code>Y^H</code> is <code>(n(H) - 1)</code>-connected. If <code>W(H)</code> is infinite, these cells have dimension at most <code>q</code> and <code>Y^H</code> is <code>q</code>-connected, for some <code>q</code>. For <code>H</code> in <code>Φ(G, X ∖ A, Y)</code> the group <code>π_{n(H)}(Y^H)</code> is infinite cyclic.</p><pre class="source" tabindex="0"><code>structure RelativeExtensionAssumptions (K : RelGCWComplex.{0, 0} G (univ : Set X) A) (Y : Type)
+    [MulAction G Y] [TopologicalSpace Y] [ContinuousSMul G Y] (m : Subgroup G → ℕ) : Prop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-56692d67acb1de8f">
+<h3><a href="#d-56692d67acb1de8f">TopComb.fixedTrace</a></h3>
+<p>The set <code>A^H</code> as a subspace of <code>X^H</code>.</p><pre class="source" tabindex="0"><code>abbrev fixedTrace (A : Set X) (H : Subgroup G) : Set (MulAction.fixedPoints H X) := (↑) ⁻¹&#39; A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-112bdeffc1d48796">
+<h3><a href="#d-112bdeffc1d48796">TopComb.GMap.eqOn_fixed</a></h3>
+<pre class="source" tabindex="0"><code>theorem GMap.eqOn_fixed {f₁ f₂ : GMap G X Y} (h : EqOn f₁.1 f₂.1 A) (H : Subgroup G) :
+    EqOn (f₁.fixed H) (f₂.fixed H) (fixedTrace A H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74195b23ebb66f07">
+<h3><a href="#d-74195b23ebb66f07">TopComb.fixedDifference</a></h3>
+<p>The class <code>(f₁^H - f₂^H)^* v ∈ Hⁿ(X^H, A^H; ℤ)</code> of two <code>G</code>-maps <code>f₁, f₂ : X → Y</code> that agree on <code>A</code>, for <code>v ∈ Hⁿ(Y^H; ℤ)</code>.</p><pre class="source" tabindex="0"><code>def fixedDifference {f₁ f₂ : GMap G X Y} (h : EqOn f₁.1 f₂.1 A) (H : Subgroup G) {n : ℕ}
+    (v : integralCohomology (MulAction.fixedPoints H Y) n) :
+    integralPairCohomology (fixedTrace A H) n :=
+  differenceClass (GMap.eqOn_fixed h H) v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d7a7e52cdb8deee">
+<h3><a href="#d-8d7a7e52cdb8deee">TopComb.pairToSpace_fixedDifference</a></h3>
+<p><code>j^* (f₁^H - f₂^H)^* v = (f₁^H)^* v - (f₂^H)^* v</code>.</p><pre class="source" tabindex="0"><code>theorem pairToSpace_fixedDifference {f₁ f₂ : GMap G X Y} (h : EqOn f₁.1 f₂.1 A) (H : Subgroup G)
+    {n : ℕ} (v : integralCohomology (MulAction.fixedPoints H Y) n) :
+    pairToSpace (fixedTrace A H) n (fixedDifference h H v) =
+      integralPullback (f₁.fixed H) n v - integralPullback (f₂.fixed H) n v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54c3bd89fe964269">
+<h3><a href="#d-54c3bd89fe964269">TopComb.fixedDifference_eq_zero</a></h3>
+<p><code>G</code>-maps that are <code>G</code>-homotopic relative to <code>A</code> have the same classes.</p><pre class="source" tabindex="0"><code>theorem fixedDifference_eq_zero {f₁ f₂ : GMap G X Y} (h : EqOn f₁.1 f₂.1 A)
+    (hF : EquivariantHomotopicRel G f₁.1 f₂.1 A) (H : Subgroup G) {n : ℕ}
+    (v : integralCohomology (MulAction.fixedPoints H Y) n) : fixedDifference h H v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bca70e8ae43ae29">
+<h3><a href="#d-0bca70e8ae43ae29">TopComb.smul_mem_fixedTrace</a></h3>
+<p>The set <code>A^H</code> is invariant under <code>W(H)</code> for an invariant subspace <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem smul_mem_fixedTrace (hA : ∀ (g : G), ∀ x ∈ A, g • x ∈ A) (H : Subgroup G)
+    (w : NormalizerQuotient H) : ∀ x ∈ fixedTrace A H, w • x ∈ fixedTrace A H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c1c10974ec4e5ed">
+<h3><a href="#d-7c1c10974ec4e5ed">TopComb.mapsTo_translation_fixedTrace</a></h3>
+<p>The translations of <code>X^H</code> preserve <code>A^H</code>, for an invariant subspace <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem mapsTo_translation_fixedTrace (hA : ∀ (g : G), ∀ x ∈ A, g • x ∈ A) (H : Subgroup G)
+    (w : NormalizerQuotient H) :
+    MapsTo (translation (MulAction.fixedPoints H X) w) (fixedTrace A H) (fixedTrace A H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f328fec65c7f9f8d">
+<h3><a href="#d-f328fec65c7f9f8d">TopComb.smul_mem_union_fixedAbove</a></h3>
+<p>The set <code>X^{&gt;H} ∪ A^H</code> is invariant under <code>W(H)</code>, for an invariant subspace <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem smul_mem_union_fixedAbove (hA : ∀ (g : G), ∀ x ∈ A, g • x ∈ A) (H : Subgroup G)
+    (w : NormalizerQuotient H) :
+    ∀ x ∈ fixedTrace (A ∪ fixedAbove H X) H, w • x ∈ fixedTrace (A ∪ fixedAbove H X) H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-004de30c81defc58">
+<h3><a href="#d-004de30c81defc58">TopComb.mapsTo_translation_union_fixedAbove</a></h3>
+<p>The translations of <code>X^H</code> preserve <code>X^{&gt;H} ∪ A^H</code>.</p><pre class="source" tabindex="0"><code>theorem mapsTo_translation_union_fixedAbove (hA : ∀ (g : G), ∀ x ∈ A, g • x ∈ A) (H : Subgroup G)
+    (w : NormalizerQuotient H) : MapsTo (translation (MulAction.fixedPoints H X) w)
+      (fixedTrace (A ∪ fixedAbove H X) H) (fixedTrace (A ∪ fixedAbove H X) H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f197351f80972108">
+<h3><a href="#d-f197351f80972108">TopComb.isClosed_of_mem_isotropyTypesOff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_of_mem_isotropyTypesOff [T2Space X] {H : Subgroup G}
+    (hH : H ∈ isotropyTypesOff G A) : IsClosed (H : Set G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-039254bc2bb659d5">
+<h3><a href="#d-039254bc2bb659d5">TopComb.relativeOrbitComplex</a></h3>
+<p>The relative <code>W(H)</code>-complex <code>(X^H, X^{&gt;H} ∪ A^H)</code> for a closed subgroup <code>H</code>.</p><pre class="source" tabindex="0"><code>def relativeOrbitComplex (hHc : IsClosed (H : Set G)) :
+    RelGCWComplex.{0, 0} (NormalizerQuotient H) (univ : Set (MulAction.fixedPoints H X))
+      (fixedTrace (A ∪ fixedAbove H X) H) :=
+  ((K.isSubcomplex_union_isotropyIn isClosedFamily_aboveFamily).rel.closedWeylPair hHc).copy rfl
+    (preimage_union_isotropyIn (notMem_aboveFamily_of_isClosed hHc)
+      (fun _ ↦ mem_aboveFamily_of_lt) A).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9f247d16a0c2b82f">
+<h3><a href="#d-9f247d16a0c2b82f">TopComb.univ_subset_relativeOrbitComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem univ_subset_relativeOrbitComplex (hHc : IsClosed (H : Set G)) {n : ℕ}
+    (hdim : MulAction.fixedPoints H X ⊆ A ∪ fixedAbove H X ∪ K.skeletonLT n) :
+    univ ⊆ (relativeOrbitComplex K hHc).skeletonLT n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47e251a6604f9b0a">
+<h3><a href="#d-47e251a6604f9b0a">TopComb.fixedTrace_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedTrace_subset (A : Set X) (H : Subgroup G) :
+    fixedTrace A H ⊆ fixedTrace (A ∪ fixedAbove H X) H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd8f143dd282e8a6">
+<h3><a href="#d-dd8f143dd282e8a6">TopComb.RelativeOrbitInjective</a></h3>
+<p>The relative form of the condition (5.25), p. 106, for one subgroup <code>H</code> with finite <code>W(H)</code>, <code>n(H) = q + 1</code> and a generator of <code>H^{n(H)}(Y^H; ℤ) ≅ ℤ</code>: the map <code>𝔥^{n(H)}_{W(H)}(X^H, X^{&gt;H} ∪ A^H; H_{n(H)}(Y^H)) → H^{n(H)}(X^H, A^H; ℤ)</code> is injective.</p><pre class="source" tabindex="0"><code>def RelativeOrbitInjective (hHc : IsClosed (H : Set G)) (hW : Finite (NormalizerQuotient H))
+    (hdim : MulAction.fixedPoints H X ⊆ A ∪ fixedAbove H X ∪ K.skeletonLT (q + 2))
+    (o : CohomologyOrientation (MulAction.fixedPoints H Y) (q + 1)) : Prop :=
+  haveI := discreteTopology_normalizerQuotient hHc
+  Function.Injective ((relativeOrbitComplex K hHc).tripleForgetClass
+    (univ_subset_relativeOrbitComplex K hHc hdim) (fixedTrace_subset A H) o)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L218">Source · L218 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6d1a5316f989c59">
+<h3><a href="#d-a6d1a5316f989c59">TopComb.RelativeOrientations</a></h3>
+<p>A choice of generators <code>O_H</code> of the groups <code>H^{n(H)}(Y^H; ℤ)</code>, for <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>.</p><pre class="source" tabindex="0"><code>abbrev RelativeOrientations (A : Set X) (Y : Type) [MulAction G Y] [TopologicalSpace Y]
+    (m : Subgroup G → ℕ) : Type :=
+  ∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+    CohomologyOrientation (MulAction.fixedPoints H.1 Y) (m H + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L228">Source · L228 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b9d192d1f3fffc33">
+<h3><a href="#d-b9d192d1f3fffc33">TopComb.RelativeExtensionAssumptions.cyclicTarget</a></h3>
+<p>The space <code>Y^H</code> for <code>H</code> in <code>Φ(G, X ∖ A, Y)</code> as a target for obstruction theory.</p><pre class="source" tabindex="0"><code>theorem cyclicTarget (H : relativeWeylSupport A Y (fun H ↦ m H + 1)) :
+    CyclicTarget (MulAction.fixedPoints H.1 Y) (m H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e74422a645447aa">
+<h3><a href="#d-4e74422a645447aa">TopComb.RelativeExtensionAssumptions.nonempty_relativeOrientations</a></h3>
+<p>The groups <code>H^{n(H)}(Y^H; ℤ)</code> are infinite cyclic, for <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_relativeOrientations : Nonempty (RelativeOrientations A Y m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L249">Source · L249 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfe81eab777be46c">
+<h3><a href="#d-dfe81eab777be46c">TopComb.RelativeExtensionAssumptions.exists_extension_union</a></h3>
+<p>A <code>G</code>-map on <code>A ∪ X(𝔉)</code>, for a closed family <code>𝔉</code>, extends to <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem exists_extension_union {𝔉 : Set (Subgroup G)} (h𝔉 : IsClosedFamily 𝔉) (κ : X → Y)
+    (hκ : ContinuousOn κ (A ∪ isotropyIn 𝔉))
+    (hκG : ∀ (g : G), ∀ x ∈ A ∪ isotropyIn (X := X) 𝔉, κ (g • x) = g • κ x) :
+    ∃ f : GMap G X Y, ∀ x ∈ A ∪ isotropyIn (X := X) 𝔉, f.1 x = κ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2faf3edc5ce13d77">
+<h3><a href="#d-2faf3edc5ce13d77">TopComb.RelativeExtensionAssumptions.exists_extension</a></h3>
+<p>Theorem 5.4(a), relative form. Every <code>G</code>-map <code>A → Y</code> extends to a <code>G</code>-map <code>X → Y</code>.</p><pre class="source" tabindex="0"><code>theorem exists_extension (κ : X → Y) (hκ : ContinuousOn κ A)
+    (hκG : ∀ (g : G), ∀ x ∈ A, κ (g • x) = g • κ x) :
+    ∃ f : GMap G X Y, ∀ x ∈ A, f.1 x = κ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L284">Source · L284 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb63b3571a5126a9">
+<h3><a href="#d-fb63b3571a5126a9">TopComb.RelativeExtensionAssumptions.stabilizer_relativeOrbit</a></h3>
+<pre class="source" tabindex="0"><code>theorem stabilizer_relativeOrbit (H : Subgroup G) :
+    ∀ x ∉ fixedTrace (A ∪ fixedAbove H X) H,
+      MulAction.stabilizer (NormalizerQuotient H) x = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-400ff6a6b021e278">
+<h3><a href="#d-400ff6a6b021e278">TopComb.RelativeExtensionAssumptions.exists_gMap_of_weylMap</a></h3>
+<p>Maps on <code>X^H</code> and <code>G</code>-maps. Let <code>f : X → Y</code> be a <code>G</code>-map and <code>H</code> a closed subgroup. A <code>W(H)</code>-map <code>X^H → Y^H</code> which agrees with <code>f^H</code> on <code>X^{&gt;H} ∪ A^H</code> is the restriction of a <code>G</code>-map on <code>A ∪ X(𝔉) ∪ G X^H</code>, for the family <code>𝔉</code> of the subgroups larger than a conjugate of <code>H</code>, which agrees with <code>f</code> on <code>A ∪ X(𝔉)</code>; if the assumptions of Theorem 5.4 hold, it is the restriction of a <code>G</code>-map on <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem exists_gMap_of_weylMap (P : RelativeExtensionAssumptions K Y m) {H : Subgroup G}
+    (hHc : IsClosed (H : Set G)) (f : GMap G X Y)
+    (ψ : C(MulAction.fixedPoints H X, MulAction.fixedPoints H Y))
+    (hψ : ∀ (w : NormalizerQuotient H) x, ψ (w • x) = w • ψ x)
+    (hf : EqOn ψ (f.fixed H) (fixedTrace (A ∪ fixedAbove H X) H)) :
+    ∃ f&#39; : GMap G X Y, f&#39;.fixed H = ψ ∧
+      EqOn f&#39;.1 f.1 (A ∪ isotropyIn (aboveFamily H))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a473f241a47f1d7">
+<h3><a href="#d-7a473f241a47f1d7">TopComb.RelativeExtensionAssumptions.exists_weightedNorm_eq</a></h3>
+<p>Theorem 5.4(b), relative form. Let <code>H</code> be in <code>Φ(G, X ∖ A, Y)</code>, and let <code>f₁, f₂ : X^H → Y^H</code> be <code>W(H)</code>-maps which agree on <code>A^H</code> and whose restrictions to <code>X^{&gt;H} ∪ A^H</code> are <code>W(H)</code>-homotopic relative to <code>A^H</code>. Then <code>(f₁ - f₂)^* O_H = ω_H · β</code> for some <code>β ∈ H^{n(H)}(X^H, A^H; ℤ)</code>, which is the image of a class in <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_weightedNorm_eq (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    [Fintype (NormalizerQuotient H.1)]
+    (hA : ∀ w : NormalizerQuotient H.1, MapsTo (translation (MulAction.fixedPoints H.1 X) w)
+      (fixedTrace A H.1) (fixedTrace A H.1))
+    {f₁ f₂ : C(MulAction.fixedPoints H.1 X, MulAction.fixedPoints H.1 Y)}
+    (hf₁ : ∀ (w : NormalizerQuotient H.1) x, f₁ (w • x) = w • f₁ x)
+    (hf₂ : ∀ (w : NormalizerQuotient H.1) x, f₂ (w • x) = w • f₂ x)
+    (he : EqOn f₁ f₂ (fixedTrace A H.1))
+    (h : I × MulAction.fixedPoints H.1 X → MulAction.fixedPoints H.1 Y)
+    (hc : ContinuousOn h (univ ×ˢ fixedTrace (A ∪ fixedAbove H.1 X) H.1))
+    (hG : ∀ (w : NormalizerQuotient H.1) t, ∀ x ∈ fixedTrace (A ∪ fixedAbove H.1 X) H.1,
+      h (t, w • x) = w • h (t, x))
+    (h0 : ∀ x ∈ fixedTrace (A ∪ fixedAbove H.1 X) H.1, h (0, x) = f₁ x)
+    (h1 : ∀ x ∈ fixedTrace (A ∪ fixedAbove H.1 X) H.1, h (1, x) = f₂ x)
+    (hr : ∀ t, ∀ x ∈ fixedTrace A H.1, h (t, x) = f₁ x) :
+    ∃ u : integralPairCohomology (fixedTrace (A ∪ fixedAbove H.1 X) H.1) (m H + 1),
+      differenceClass he (O H).generator =
+        weightedNorm hA (orientationSign (G := NormalizerQuotient H.1) (O H)) (m H + 1)
+          (pairToPair (fixedTrace_subset A H.1) (m H + 1) u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L340">Source · L340 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3472584674d2568a">
+<h3><a href="#d-3472584674d2568a">TopComb.RelativeExtensionAssumptions.exists_absoluteWeightedNorm_eq_pairToSpace</a></h3>
+<p>Theorem 5.4(b) relative to <code>X^{&gt;H} ∪ A^H</code>. Let <code>H</code> be in <code>Φ(G, X ∖ A, Y)</code>, and let <code>f₁, f₂ : X^H → Y^H</code> be <code>W(H)</code>-maps whose restrictions to <code>X^{&gt;H} ∪ A^H</code> are <code>W(H)</code>-homotopic. Then <code>f₁^* O_H - f₂^* O_H = ω_H · j^* u</code> for some <code>u ∈ H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code> and its image <code>j^* u ∈ H^{n(H)}(X^H; ℤ)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_absoluteWeightedNorm_eq_pairToSpace
+    (H : relativeWeylSupport A Y (fun H ↦ m H + 1)) [Fintype (NormalizerQuotient H.1)]
+    {f₁ f₂ : C(MulAction.fixedPoints H.1 X, MulAction.fixedPoints H.1 Y)}
+    (hf₁ : ∀ (w : NormalizerQuotient H.1) x, f₁ (w • x) = w • f₁ x)
+    (hf₂ : ∀ (w : NormalizerQuotient H.1) x, f₂ (w • x) = w • f₂ x)
+    (h : I × MulAction.fixedPoints H.1 X → MulAction.fixedPoints H.1 Y)
+    (hc : ContinuousOn h (univ ×ˢ fixedTrace (A ∪ fixedAbove H.1 X) H.1))
+    (hG : ∀ (w : NormalizerQuotient H.1) t, ∀ x ∈ fixedTrace (A ∪ fixedAbove H.1 X) H.1,
+      h (t, w • x) = w • h (t, x))
+    (h0 : ∀ x ∈ fixedTrace (A ∪ fixedAbove H.1 X) H.1, h (0, x) = f₁ x)
+    (h1 : ∀ x ∈ fixedTrace (A ∪ fixedAbove H.1 X) H.1, h (1, x) = f₂ x) :
+    ∃ u : integralPairCohomology (fixedTrace (A ∪ fixedAbove H.1 X) H.1) (m H + 1),
+      integralPullback f₁ (m H + 1) (O H).generator -
+          integralPullback f₂ (m H + 1) (O H).generator =
+        absoluteWeightedNorm (MulAction.fixedPoints H.1 X)
+          (orientationSign (G := NormalizerQuotient H.1) (O H)) (m H + 1)
+            (pairToSpace _ (m H + 1) u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L370">Source · L370 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L143">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba04d0283165703f">
+<h3><a href="#d-ba04d0283165703f">TopComb.RelativeExtensionAssumptions.exists_fixedDifference_eq</a></h3>
+<p>Theorem 5.4(c), relative form. Let <code>H</code> be in <code>Φ(G, X ∖ A, Y)</code>, let <code>f₂ : X → Y</code> be a <code>G</code>-map and let <code>β ∈ H^{n(H)}(X^H, A^H; ℤ)</code> be the image of a class in <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code>. There is a <code>G</code>-map <code>f₁ : X → Y</code> which agrees with <code>f₂</code> on <code>A</code> and on <code>X^{&gt;H}</code> and satisfies <code>(f₁^H - f₂^H)^* O_H = ω_H · β</code>.</p><pre class="source" tabindex="0"><code>theorem exists_fixedDifference_eq (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    [Fintype (NormalizerQuotient H.1)]
+    (hA : ∀ w : NormalizerQuotient H.1, MapsTo (translation (MulAction.fixedPoints H.1 X) w)
+      (fixedTrace A H.1) (fixedTrace A H.1))
+    (f₂ : GMap G X Y)
+    (u : integralPairCohomology (fixedTrace (A ∪ fixedAbove H.1 X) H.1) (m H + 1)) :
+    ∃ (f₁ : GMap G X Y) (h : EqOn f₁.1 f₂.1 A), EqOn f₁.1 f₂.1 (fixedAbove H.1 X) ∧
+      fixedDifference h H.1 (O H).generator =
+        weightedNorm hA (orientationSign (G := NormalizerQuotient H.1) (O H)) (m H + 1)
+          (pairToPair (fixedTrace_subset A H.1) (m H + 1) u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L398">Source · L398 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c362259f6cf7c107">
+<h3><a href="#d-c362259f6cf7c107">TopComb.RelativeExtensionAssumptions.exists_pair_weightedNorm</a></h3>
+<p>Theorem 5.4(c), relative form, for maps on <code>X^H</code>. Let <code>H</code> be in <code>Φ(G, X ∖ A, Y)</code>, let <code>f : X^{&gt;H} ∪ A^H → Y^H</code> be a <code>W(H)</code>-map and let <code>β ∈ H^{n(H)}(X^H, A^H; ℤ)</code> be the image of a class in <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code>. Then <code>f</code> has extensions to <code>W(H)</code>-maps <code>f₁, f₂ : X^H → Y^H</code> with <code>(f₁ - f₂)^* O_H = ω_H · β</code>.</p><pre class="source" tabindex="0"><code>theorem exists_pair_weightedNorm (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    [Fintype (NormalizerQuotient H.1)]
+    (hA : ∀ w : NormalizerQuotient H.1, MapsTo (translation (MulAction.fixedPoints H.1 X) w)
+      (fixedTrace A H.1) (fixedTrace A H.1))
+    (f : C(fixedTrace (A ∪ fixedAbove H.1 X) H.1, MulAction.fixedPoints H.1 Y))
+    (hf : ∀ (w : NormalizerQuotient H.1) (x x&#39; : fixedTrace (A ∪ fixedAbove H.1 X) H.1),
+      x&#39;.1 = w • x.1 → f x&#39; = w • f x)
+    (u : integralPairCohomology (fixedTrace (A ∪ fixedAbove H.1 X) H.1) (m H + 1)) :
+    ∃ (f₁ f₂ : C(MulAction.fixedPoints H.1 X, MulAction.fixedPoints H.1 Y))
+      (h : EqOn f₁ f₂ (fixedTrace A H.1)),
+      (∀ (w : NormalizerQuotient H.1) x, f₁ (w • x) = w • f₁ x) ∧
+      (∀ (w : NormalizerQuotient H.1) x, f₂ (w • x) = w • f₂ x) ∧
+      (∀ x : fixedTrace (A ∪ fixedAbove H.1 X) H.1, f₁ x = f x) ∧
+      (∀ x : fixedTrace (A ∪ fixedAbove H.1 X) H.1, f₂ x = f x) ∧
+      differenceClass h (O H).generator =
+        weightedNorm hA (orientationSign (G := NormalizerQuotient H.1) (O H)) (m H + 1)
+          (pairToPair (fixedTrace_subset A H.1) (m H + 1) u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L424">Source · L424 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a56c18a24625f9aa">
+<h3><a href="#d-a56c18a24625f9aa">TopComb.RelativeExtensionAssumptions.pairToPair_surjective</a></h3>
+<p>If the cells of <code>(X, A)</code> in <code>X^{&gt;H}</code> have dimension less than <code>n(H)</code>, every class in <code>H^{n(H)}(X^H, A^H; ℤ)</code> is the image of a class in <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code>.</p><pre class="source" tabindex="0"><code>theorem pairToPair_surjective {H : Subgroup G} (hHc : IsClosed (H : Set G))
+    [Finite (NormalizerQuotient H)] {n : ℕ} (hdim : fixedAbove H X ⊆ A ∪ K.skeletonLT (n + 1)) :
+    Function.Surjective (pairToPair (fixedTrace_subset A H) (n + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L457">Source · L457 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5ba386e752341838">
+<h3><a href="#d-5ba386e752341838">TopComb.RelativeExtensionAssumptions.exists_relativeClasses_equiv</a></h3>
+<p>The extensions over one orbit type. Let <code>H</code> be in <code>Φ(G, X ∖ A, Y)</code>, and let <code>f₁</code> be an extension of a <code>W(H)</code>-map <code>f : X^{&gt;H} ∪ A^H → Y^H</code> to <code>X^H</code>. The <code>W(H)</code>-homotopy classes, relative to <code>X^{&gt;H} ∪ A^H</code>, of the equivariant extensions of <code>f</code> correspond to the elements of <code>𝔥^{n(H)}_{W(H)}(X^H, X^{&gt;H} ∪ A^H; H_{n(H)}(Y^H))</code>.</p><pre class="source" tabindex="0"><code>theorem exists_relativeClasses_equiv (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    {f : C(fixedTrace (A ∪ fixedAbove H.1 X) H.1, MulAction.fixedPoints H.1 Y)}
+    {f₁ : C(MulAction.fixedPoints H.1 X, MulAction.fixedPoints H.1 Y)}
+    (hf₁ : ∀ (w : NormalizerQuotient H.1) x, f₁ (w • x) = w • f₁ x)
+    (h₁ : ∀ x : fixedTrace (A ∪ fixedAbove H.1 X) H.1, f₁ x = f x) :
+    haveI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L478">Source · L478 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd250999b8a2759e">
+<h3><a href="#d-fd250999b8a2759e">TopComb.RelativeExtensionAssumptions.exists_relativeClasses_map</a></h3>
+<p>The extensions over one orbit type in ordinary cohomology. In the situation of <code>exists_relativeClasses_equiv</code> the map <code>g ↦ (g - f₁)^* O_H</code> from the classes of the extensions to <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code> has the image <code>ω_H · H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code>. It is injective if and only if the forgetful map <code>𝔥^{n(H)}_{W(H)}(X^H, X^{&gt;H} ∪ A^H; H_{n(H)}(Y^H)) → H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code> is injective.</p><pre class="source" tabindex="0"><code>theorem exists_relativeClasses_map (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    [Fintype (NormalizerQuotient H.1)]
+    (hB : ∀ w : NormalizerQuotient H.1, MapsTo (translation (MulAction.fixedPoints H.1 X) w)
+      (fixedTrace (A ∪ fixedAbove H.1 X) H.1) (fixedTrace (A ∪ fixedAbove H.1 X) H.1))
+    {f : C(fixedTrace (A ∪ fixedAbove H.1 X) H.1, MulAction.fixedPoints H.1 Y)}
+    {f₁ : C(MulAction.fixedPoints H.1 X, MulAction.fixedPoints H.1 Y)}
+    (hf₁ : ∀ (w : NormalizerQuotient H.1) x, f₁ (w • x) = w • f₁ x)
+    (h₁ : ∀ x : fixedTrace (A ∪ fixedAbove H.1 X) H.1, f₁ x = f x) :
+    haveI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L512">Source · L512 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b028a2db4a132d65">
+<h3><a href="#d-b028a2db4a132d65">TopComb.RelativeExtensionAssumptions.relativeOrbitInjective_iff_kernel</a></h3>
+<p>The relative form of (5.25) and the printed condition. The relative form of (5.25) for <code>H</code> holds if and only if the forgetful map from <code>𝔥^{n(H)}_{W(H)}(X^H, X^{&gt;H} ∪ A^H; H_{n(H)}(Y^H))</code> to <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code> is injective and the kernel of <code>H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ) → H^{n(H)}(X^H, A^H; ℤ)</code> meets <code>ω_H · H^{n(H)}(X^H, X^{&gt;H} ∪ A^H; ℤ)</code> only in <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem relativeOrbitInjective_iff_kernel (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    [Fintype (NormalizerQuotient H.1)]
+    (hB : ∀ w : NormalizerQuotient H.1, MapsTo (translation (MulAction.fixedPoints H.1 X) w)
+      (fixedTrace (A ∪ fixedAbove H.1 X) H.1) (fixedTrace (A ∪ fixedAbove H.1 X) H.1)) :
+    haveI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L547">Source · L547 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54d420baa7c59d6d">
+<h3><a href="#d-54d420baa7c59d6d">TopComb.RelativeExtensionAssumptions.exists_isGHomotopyOnSet_addClass</a></h3>
+<p>The step of the relative form of Theorem 5.4(d) for a subgroup <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>: if the relative form of (5.25) holds for <code>H</code> and <code>(f₁^H - f₂^H)^* O_H = 0</code>, a <code>G</code>-homotopy on <code>A ∪ X(𝔉)</code> which is constant on <code>A</code> extends to one on <code>A ∪ X(𝔉 ∪ (H))</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isGHomotopyOnSet_addClass (H : relativeWeylSupport A Y (fun H ↦ m H + 1))
+    (hinj : RelativeOrbitInjective K (isClosed_of_mem_isotropyTypesOff H.2.1) H.2.2.2
+      (P.dim_le H H.2.1 H.2.2.2) (O H))
+    {𝔉 : Set (Subgroup G)} (h𝔉 : IsClosedFamily 𝔉) (hH : H.1 ∉ 𝔉) (hH&#39; : ∀ L, H.1 &lt; L → L ∈ 𝔉)
+    {f₁ f₂ : GMap G X Y} (he : EqOn f₁.1 f₂.1 A)
+    (hd : fixedDifference he H.1 (O H).generator = 0) {h : I × X → Y}
+    (hh : IsGHomotopyOnSet f₁ f₂ (A ∪ isotropyIn 𝔉) h) (hc : ∀ t, ∀ x ∈ A, h (t, x) = f₁.1 x) :
+    ∃ h&#39;, IsGHomotopyOnSet f₁ f₂ (A ∪ isotropyIn (addClass 𝔉 H.1)) h&#39; ∧
+      ∀ t, ∀ x ∈ A ∪ isotropyIn (X := X) 𝔉, h&#39; (t, x) = h (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L573">Source · L573 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfb8776bec98fc80">
+<h3><a href="#d-bfb8776bec98fc80">TopComb.exists_isGHomotopyOnSet_addClass_of_connected</a></h3>
+<p>The step without obstructions: let <code>H</code> be the isotropy group of a point of <code>X ∖ A</code>. If the cells of type <code>G/H</code> have dimension at most <code>q</code> and <code>Y^H</code> is <code>q</code>-connected, every <code>G</code>-homotopy on <code>A ∪ X(𝔉)</code> extends to one on <code>A ∪ X(𝔉 ∪ (H))</code>.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.exists_isGHomotopyOnSet_addClass_of_connected
+    (K : RelGCWComplex.{0, 0} G (univ : Set X) A) {H : Subgroup G} (hHc : IsClosed (H : Set G))
+    {𝔉 : Set (Subgroup G)} (h𝔉 : IsClosedFamily 𝔉) (hH&#39; : ∀ L, H &lt; L → L ∈ 𝔉) {q : ℕ}
+    (hdim : MulAction.fixedPoints H X ⊆ A ∪ fixedAbove H X ∪ K.skeletonLT (q + 1))
+    (hne : Nonempty (MulAction.fixedPoints H Y))
+    (hY : ∀ k &lt; q + 1, ∀ y : MulAction.fixedPoints H Y,
+      Subsingleton (HomotopyGroup (Fin k) (MulAction.fixedPoints H Y) y))
+    {f₁ f₂ : GMap G X Y} {h : I × X → Y} (hh : IsGHomotopyOnSet f₁ f₂ (A ∪ isotropyIn 𝔉) h) :
+    ∃ h&#39;, IsGHomotopyOnSet f₁ f₂ (A ∪ isotropyIn (addClass 𝔉 H)) h&#39; ∧
+      ∀ t, ∀ x ∈ A ∪ isotropyIn (X := X) 𝔉, h&#39; (t, x) = h (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L603">Source · L603 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-861d07d40fbfa4cd">
+<h3><a href="#d-861d07d40fbfa4cd">TopComb.RelativeExtensionAssumptions.exists_isGHomotopyOnSet_addClass_of_notMem</a></h3>
+<p>For an isotropy group <code>H</code> of a point of <code>X ∖ A</code> that is not in <code>Φ(G, X ∖ A, Y)</code> there are no obstructions: every <code>G</code>-homotopy on <code>A ∪ X(𝔉)</code> extends to one on <code>A ∪ X(𝔉 ∪ (H))</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isGHomotopyOnSet_addClass_of_notMem {H : Subgroup G} (hi : H ∈ isotropyTypesOff G A)
+    (hs : H ∉ relativeWeylSupport A Y (fun H ↦ m H + 1)) {𝔉 : Set (Subgroup G)}
+    (h𝔉 : IsClosedFamily 𝔉) (hH&#39; : ∀ L, H &lt; L → L ∈ 𝔉) {f₁ f₂ : GMap G X Y} {h : I × X → Y}
+    (hh : IsGHomotopyOnSet f₁ f₂ (A ∪ isotropyIn 𝔉) h) :
+    ∃ h&#39;, IsGHomotopyOnSet f₁ f₂ (A ∪ isotropyIn (addClass 𝔉 H)) h&#39; ∧
+      ∀ t, ∀ x ∈ A ∪ isotropyIn (X := X) 𝔉, h&#39; (t, x) = h (t, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L626">Source · L626 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37559dd64a8b5e00">
+<h3><a href="#d-37559dd64a8b5e00">TopComb.RelativeExtensionAssumptions.equivariantHomotopicRel_of_fixedDifference</a></h3>
+<p>Theorem 5.4(d), relative form, sufficiency. Let <code>X ∖ A</code> have finitely many orbit types, let the relative form of (5.25) hold for all <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>, and let <code>f₁, f₂ : X → Y</code> be <code>G</code>-maps which agree on <code>A</code>. If <code>(f₁^H - f₂^H)^* O_H = 0</code> in <code>H^{n(H)}(X^H, A^H; ℤ)</code> for all <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>, then <code>f₁</code> and <code>f₂</code> are <code>G</code>-homotopic relative to <code>A</code>.</p><pre class="source" tabindex="0"><code>theorem equivariantHomotopicRel_of_fixedDifference
+    (hfin : (orbitTypeOf G &#39;&#39; Aᶜ : Set (OrbitType G)).Finite)
+    (hinj : ∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+      RelativeOrbitInjective K (isClosed_of_mem_isotropyTypesOff H.2.1) H.2.2.2
+        (P.dim_le H H.2.1 H.2.2.2) (O H))
+    {f₁ f₂ : GMap G X Y} (he : EqOn f₁.1 f₂.1 A)
+    (hd : ∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+      fixedDifference he H.1 (O H).generator = 0) :
+    EquivariantHomotopicRel G f₁.1 f₂.1 A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L649">Source · L649 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85dbda456fa46fa0">
+<h3><a href="#d-85dbda456fa46fa0">TopComb.RelativeExtensionAssumptions.equivariantHomotopicRel_iff</a></h3>
+<p>Theorem 5.4(d), relative form, classification. Let <code>X ∖ A</code> have finitely many orbit types, and let the relative form of (5.25) hold for all <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>. Two <code>G</code>-maps <code>f₁, f₂ : X → Y</code> which agree on <code>A</code> are <code>G</code>-homotopic relative to <code>A</code> if and only if <code>(f₁^H - f₂^H)^* O_H = 0</code> in <code>H^{n(H)}(X^H, A^H; ℤ)</code> for all <code>H</code> in <code>Φ(G, X ∖ A, Y)</code>.</p><pre class="source" tabindex="0"><code>theorem equivariantHomotopicRel_iff
+    (hfin : (orbitTypeOf G &#39;&#39; Aᶜ : Set (OrbitType G)).Finite)
+    (hinj : ∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+      RelativeOrbitInjective K (isClosed_of_mem_isotropyTypesOff H.2.1) H.2.2.2
+        (P.dim_le H H.2.1 H.2.2.2) (O H))
+    {f₁ f₂ : GMap G X Y} (he : EqOn f₁.1 f₂.1 A) :
+    EquivariantHomotopicRel G f₁.1 f₂.1 A ↔
+      ∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+        fixedDifference he H.1 (O H).generator = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L688">Source · L688 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L178">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d82a70225d1c9a8e">
+<h3><a href="#d-d82a70225d1c9a8e">TopComb.RelativeExtensionAssumptions.relativeOrbitInjective_iff</a></h3>
+<p>Theorem 5.4(d), relative form, the equivalence for one subgroup. Suppose that there is a <code>G</code>-map <code>A → Y</code>. For <code>H</code> in <code>Φ(G, X ∖ A, Y)</code> the relative form of the condition (5.25) holds if and only if any two <code>W(H)</code>-maps <code>f₁, f₂ : X^H → Y^H</code> which agree on <code>X^{&gt;H} ∪ A^H</code> and satisfy <code>(f₁ - f₂)^* O_H = 0</code> in <code>H^{n(H)}(X^H, A^H; ℤ)</code> are <code>W(H)</code>-homotopic relative to <code>X^{&gt;H} ∪ A^H</code>.</p><pre class="source" tabindex="0"><code>theorem relativeOrbitInjective_iff (f : GMap G X Y)
+    (H : relativeWeylSupport A Y (fun H ↦ m H + 1)) :
+    RelativeOrbitInjective K (isClosed_of_mem_isotropyTypesOff H.2.1) H.2.2.2
+        (P.dim_le H H.2.1 H.2.2.2) (O H) ↔
+      ∀ f₁ f₂ : C(MulAction.fixedPoints H.1 X, MulAction.fixedPoints H.1 Y),
+        (∀ (w : NormalizerQuotient H.1) x, f₁ (w • x) = w • f₁ x) →
+        (∀ (w : NormalizerQuotient H.1) x, f₂ (w • x) = w • f₂ x) →
+        EqOn f₁ f₂ (fixedTrace (A ∪ fixedAbove H.1 X) H.1) →
+        (∀ h : EqOn f₁ f₂ (fixedTrace A H.1), differenceClass h (O H).generator = 0) →
+        EquivariantHomotopicRel (NormalizerQuotient H.1) f₁ f₂
+          (fixedTrace (A ∪ fixedAbove H.1 X) H.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L705">Source · L705 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cbd0efcd9649af27">
+<h3><a href="#d-cbd0efcd9649af27">TopComb.exists_homotopic_eqOn_base</a></h3>
+<p>Homotopies over <code>A</code>. Let the restrictions of the <code>G</code>-maps <code>f₁, f₂ : X → Y</code> to <code>A</code> be <code>G</code>-homotopic. Then <code>f₁</code> is <code>G</code>-homotopic to a map <code>f₁'</code> which agrees with <code>f₂</code> on <code>A</code>, by an extension of the given homotopy.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.exists_homotopic_eqOn_base {f₁ f₂ : GMap G X Y} {h : I × X → Y}
+    (hh : IsGHomotopyOnSet f₁ f₂ A h) :
+    ∃ (f₁&#39; : GMap G X Y) (F : f₁.1.Homotopy f₁&#39;.1), (∀ (g : G) t x, F (t, g • x) = g • F (t, x)) ∧
+      (∀ t, ∀ x ∈ A, F (t, x) = h (t, x)) ∧ EqOn f₁&#39;.1 f₂.1 A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L734">Source · L734 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L193">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-76c52a5d59a1a64d">
+<h3><a href="#d-76c52a5d59a1a64d">TopComb.RelativeExtensionAssumptions.isGHomotopic_of_homotopy</a></h3>
+<p>Maps that are <code>G</code>-homotopic on <code>A</code>. Let the restrictions of the <code>G</code>-maps <code>f₁, f₂ : X → Y</code> to <code>A</code> be <code>G</code>-homotopic by <code>h</code>. There is a map <code>f₁'</code> which is <code>G</code>-homotopic to <code>f₁</code> by an extension of <code>h</code> and agrees with <code>f₂</code> on <code>A</code>. For every <code>H</code> and every <code>v ∈ Hⁿ(Y^H; ℤ)</code> the class <code>(f₁'^H - f₂^H)^* v ∈ Hⁿ(X^H, A^H; ℤ)</code> is mapped to <code>(f₁^H)^* v - (f₂^H)^* v</code>. If the relative form of (5.25) holds for all <code>H</code> in <code>Φ(G, X ∖ A, Y)</code> and the classes for <code>v = O_H</code> vanish, then <code>f₁</code> and <code>f₂</code> are <code>G</code>-homotopic.</p><pre class="source" tabindex="0"><code>theorem isGHomotopic_of_homotopy {f₁ f₂ : GMap G X Y} {h : I × X → Y}
+    (hh : IsGHomotopyOnSet f₁ f₂ A h) :
+    ∃ (f₁&#39; : GMap G X Y) (F : f₁.1.Homotopy f₁&#39;.1) (he : EqOn f₁&#39;.1 f₂.1 A),
+      (∀ (g : G) t x, F (t, g • x) = g • F (t, x)) ∧ (∀ t, ∀ x ∈ A, F (t, x) = h (t, x)) ∧
+      (∀ (H : Subgroup G) (n : ℕ) (v : integralCohomology (MulAction.fixedPoints H Y) n),
+        pairToSpace (fixedTrace A H) n (fixedDifference he H v) =
+          integralPullback (f₁.fixed H) n v - integralPullback (f₂.fixed H) n v) ∧
+      ((orbitTypeOf G &#39;&#39; Aᶜ : Set (OrbitType G)).Finite →
+        (∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+          RelativeOrbitInjective K (isClosed_of_mem_isotropyTypesOff H.2.1) H.2.2.2
+            (P.dim_le H H.2.1 H.2.2.2) (O H)) →
+        (∀ H : relativeWeylSupport A Y (fun H ↦ m H + 1),
+          fixedDifference he H.1 (O H).generator = 0) → IsGHomotopic G f₁.1 f₂.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L754">Source · L754 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L188">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4470ab7f117fb39">
+<h3><a href="#d-f4470ab7f117fb39">TopComb.CellExtensionAssumptions.relative</a></h3>
+<p>The assumptions for a subcomplex. Let <code>A</code> be a subcomplex of the <code>G</code>-complex <code>X</code>. If <code>X</code> and <code>Y</code> satisfy the assumptions of Theorem 5.4, the relative complex <code>(X, A)</code> satisfies the assumptions of the relative form.</p><pre class="source" tabindex="0"><code>theorem CellExtensionAssumptions.relative {K : RelGCWComplex.{0, 0} G (univ : Set X) ∅}
+    {m : Subgroup G → ℕ} (P : CellExtensionAssumptions K Y m) (hA : K.IsSubcomplex A ∅) :
+    RelativeExtensionAssumptions hA.rel Y m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L790">Source · L790 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L198">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1713a32733a97e7e">
+<h3><a href="#d-1713a32733a97e7e">TopComb.relativeOrbitInjective_empty_iff</a></h3>
+<p>The case <code>A = ∅</code>. The relative form of the condition (5.25) for <code>A = ∅</code> is the condition (5.25), if there is a <code>W(H)</code>-map <code>X^H → Y^H</code>.</p><pre class="source" tabindex="0"><code>theorem relativeOrbitInjective_empty_iff (K : RelGCWComplex.{0, 0} G (univ : Set X) ∅)
+    {H : Subgroup G} {q : ℕ} (hHc : IsClosed (H : Set G)) (hW : Finite (NormalizerQuotient H))
+    (hdim : MulAction.fixedPoints H X ⊆ fixedAbove H X ∪ K.skeletonLT (q + 2))
+    (hdim&#39; : MulAction.fixedPoints H X ⊆ ∅ ∪ fixedAbove H X ∪ K.skeletonLT (q + 2))
+    [Nonempty (MulAction.fixedPoints H Y)] (T : CyclicTarget (MulAction.fixedPoints H Y) q)
+    (o : CohomologyOrientation (MulAction.fixedPoints H Y) (q + 1))
+    (hex : ∃ f : C(MulAction.fixedPoints H X, MulAction.fixedPoints H Y),
+      ∀ (w : NormalizerQuotient H) x, f (w • x) = w • f x) :
+    RelativeOrbitInjective K hHc hW hdim&#39; o ↔ OrbitInjective K hHc hW hdim o</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/RelativeOrbitTypes.lean#L806">Source · L806 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesRelative.lean#L203">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.ExtensionClasses.OrbitTypes/">TopComb.EquivariantHopf.ExtensionClasses.OrbitTypes</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.ExtensionClasses.RelativeGluing/">TopComb.EquivariantHopf.ExtensionClasses.RelativeGluing</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.ExtensionClasses.TripleClass/">TopComb.EquivariantHopf.ExtensionClasses.TripleClass</a><a class="ref" href="../../modules/TopComb.GCW.BorelCofibration/">TopComb.GCW.BorelCofibration</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.ExtensionClasses.RelativeDegrees/">TopComb.EquivariantHopf.ExtensionClasses.RelativeDegrees</a><a class="ref" href="../../modules/TopComb.EquivariantHopf.ExtensionClasses.RelativeDimension/">TopComb.EquivariantHopf.ExtensionClasses.RelativeDimension</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

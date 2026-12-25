@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterIII.ElementaryBorelFormula · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterIII.ElementaryBorelFormula of the formalization of Compact transformation groups. Chapter III, Section 10: Borel&#39;s formula for elementary abelian p-groups. Bredon, *Introduction to Compact …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterIII.ElementaryBorelFormula/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterIII.ElementaryBorelFormula">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterIII.ElementaryBorelFormula of the formalization of Compact transformation groups. Chapter III, Section 10: Borel&#39;s formula for elementary abelian p-groups. Bredon, *Introduction to Compact …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterIII.ElementaryBorelFormula/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterIII.ElementaryBorelFormula">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterIII.ElementaryBorelFormula of the formalization of Compact transformation groups. Chapter III, Section 10: Borel&#39;s formula for elementary abelian p-groups. Bredon, *Introduction to Compact …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ElementaryBorelFormula</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Chapter III, Section 10: Borel's formula for elementary abelian <code>p</code>-groups</h1>
+
+<p>Bredon, *Introduction to Compact Transformation Groups*, the remark after Theorem 10.12 (p. 165): if <code>G = (ℤ_p)ᵏ</code> acts on a mod <code>p</code> cohomology <code>n</code>-sphere <code>X</code>, then</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterIII.ElementaryBorelFormula</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/ElementaryBorelFormula.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-be65b2dfd36e1f43">
+<h3><a href="#d-be65b2dfd36e1f43">CompactTransformationGroups.remark_III_10_12_elementary_of_pow_eq_one</a></h3>
+<p>Borel's formula for elementary abelian <code>p</code>-groups (the remark after Theorem III.10.12, p. 165), for a finite commutative group <code>G</code> with <code>g ^ p = 1</code> for all <code>g</code>: if <code>X</code> is a mod <code>p</code> Čech cohomology <code>n</code>-sphere, there are integers <code>r(H)</code> such that <code>X^H</code> is empty and <code>r(H) = -1</code>, or <code>X^H</code> is a mod <code>p</code> Čech cohomology <code>r(H)</code>-sphere, for every subgroup <code>H</code>; <code>r(H) ≤ n</code>, the differences <code>n − r(H)</code> are even if <code>p</code> is odd, and <code>n − r(G) = ∑_H (r(H) − r(G))</code>, the sum over the subgroups <code>H</code> of index <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem remark_III_10_12_elementary_of_pow_eq_one {G : Type} [CommGroup G] [Finite G]
+    [MulAction G X] [ContinuousConstSMul G X] (hexp : ∀ g : G, g ^ p = 1) (hX : Finitistic X)
+    {n : ℕ} (hS : IsModCohomologySphere p X n) :
+    ∃ r : Subgroup G → ℤ,
+      (∀ H : Subgroup G, (IsEmpty (fixedPoints H X) ∧ r H = -1) ∨
+        ∃ m : ℕ, r H = m ∧ IsModCohomologySphere p (fixedPoints H X) m) ∧
+      (∀ H, r H ≤ n) ∧ (p ≠ 2 → ∀ H, Even ((n : ℤ) - r H)) ∧
+      ∀ 𝓗 : Finset (Subgroup G), (∀ H, H ∈ 𝓗 ↔ H.index = p) →
+        (n : ℤ) - r ⊤ = ∑ H ∈ 𝓗, (r H - r ⊤)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-be65b2dfd36e1f43/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/ElementaryBorelFormula.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterIIIElementaryBorelFormula.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7f8dfca328588380">
+<h3><a href="#d-7f8dfca328588380">CompactTransformationGroups.remark_III_10_12_elementary</a></h3>
+<p>Borel's formula for <code>(ℤ_p)ᵏ</code> (the remark after Theorem III.10.12, p. 165): if <code>(ℤ_p)ᵏ</code> acts on a paracompact Hausdorff finitistic space <code>X</code> which is a mod <code>p</code> Čech cohomology <code>n</code>-sphere, there are integers <code>r(H)</code> such that <code>X^H</code> is empty and <code>r(H) = -1</code>, or <code>X^H</code> is a mod <code>p</code> Čech cohomology <code>r(H)</code>-sphere, for every subgroup <code>H</code>; <code>r(H) ≤ n</code>, the differences <code>n − r(H)</code> are even if <code>p</code> is odd, and <code>n − r(G) = ∑_H (r(H) − r(G))</code>, the sum over the subgroups <code>H</code> of index <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem remark_III_10_12_elementary {k : ℕ} [MulAction (Fin k → Multiplicative (ZMod p)) X]
+    [ContinuousConstSMul (Fin k → Multiplicative (ZMod p)) X] (hX : Finitistic X)
+    {n : ℕ} (hS : IsModCohomologySphere p X n) :
+    ∃ r : Subgroup (Fin k → Multiplicative (ZMod p)) → ℤ,
+      (∀ H : Subgroup (Fin k → Multiplicative (ZMod p)),
+        (IsEmpty (fixedPoints H X) ∧ r H = -1) ∨
+          ∃ m : ℕ, r H = m ∧ IsModCohomologySphere p (fixedPoints H X) m) ∧
+      (∀ H, r H ≤ n) ∧ (p ≠ 2 → ∀ H, Even ((n : ℤ) - r H)) ∧
+      ∀ 𝓗 : Finset (Subgroup (Fin k → Multiplicative (ZMod p))), (∀ H, H ∈ 𝓗 ↔ H.index = p) →
+        (n : ℤ) - r ⊤ = ∑ H ∈ 𝓗, (r H - r ⊤)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-7f8dfca328588380/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/ElementaryBorelFormula.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterIIIElementaryBorelFormula.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8463064b6cf045a8">
+<h3><a href="#d-8463064b6cf045a8">CompactTransformationGroups.remark_III_10_12_elementary_disk</a></h3>
+<p>Borel's formula for elementary abelian <code>p</code>-groups acting on disks (the remark after Theorem III.10.12, p. 165, for a pair): if <code>A</code> is closed and invariant and <code>(X, A)</code> is a mod <code>p</code> Čech cohomology <code>n</code>-disk, then <code>(X^H, A ∩ X^H)</code> is a mod <code>p</code> Čech cohomology <code>r(H)</code>-disk for every subgroup <code>H</code>, with <code>r(H) ≤ n</code> and <code>n − r(H)</code> even if <code>p</code> is odd, and <code>n − r(G) = ∑_H (r(H) − r(G))</code>, the sum over the subgroups <code>H</code> of index <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem remark_III_10_12_elementary_disk {G : Type} [CommGroup G] [Finite G] [MulAction G X]
+    [ContinuousConstSMul G X] (hexp : ∀ g : G, g ^ p = 1) (hX : Finitistic X) {A : Set X}
+    (hA : IsClosed A) (hA&#39; : ∀ g : G, g • A ⊆ A) {n : ℕ} (hD : IsModCohomologyDisk p X A n) :
+    ∃ r : Subgroup G → ℕ,
+      (∀ H : Subgroup G, IsModCohomologyDisk p (fixedPoints H X) (Subtype.val ⁻¹&#39; A) (r H) ∧
+        r H ≤ n ∧ (p ≠ 2 → Even (n - r H))) ∧
+      ∀ 𝓗 : Finset (Subgroup G), (∀ H, H ∈ 𝓗 ↔ H.index = p) →
+        (n : ℤ) - r ⊤ = ∑ H ∈ 𝓗, ((r H : ℤ) - r ⊤)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-8463064b6cf045a8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterIII/ElementaryBorelFormula.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterIIIElementaryBorelFormula.lean#L23">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Cech.BorelFormulaElementary.Spheres/">TopComb.Cech.BorelFormulaElementary.Spheres</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

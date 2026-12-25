@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GromovHausdorff.MetricMeasure · TopComb</title>
+<meta name="description" content="Lean module TopComb.GromovHausdorff.MetricMeasure of TopComb. The Gromov–Wasserstein distance of metric measure spaces. For probability measures μ on X and ν on Y, TopComb.gromovWassersteinDist p μ ν is half of the infimum, over the couplings π of μ …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GromovHausdorff.MetricMeasure/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GromovHausdorff.MetricMeasure">
+<meta property="og:description" content="Lean module TopComb.GromovHausdorff.MetricMeasure of TopComb. The Gromov–Wasserstein distance of metric measure spaces. For probability measures μ on X and ν on Y, TopComb.gromovWassersteinDist p μ ν is half of the infimum, over the couplings π of μ …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GromovHausdorff.MetricMeasure/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GromovHausdorff.MetricMeasure">
+<meta name="twitter:description" content="Lean module TopComb.GromovHausdorff.MetricMeasure of TopComb. The Gromov–Wasserstein distance of metric measure spaces. For probability measures μ on X and ν on Y, TopComb.gromovWassersteinDist p μ ν is half of the infimum, over the couplings π of μ …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MetricMeasure</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Gromov–Wasserstein distance of metric measure spaces</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For probability measures <code>μ</code> on <code>X</code> and <code>ν</code> on <code>Y</code>, <code>TopComb.gromovWassersteinDist p μ ν</code> is half of the infimum, over the couplings <code>π</code> of <code>μ</code> and <code>ν</code>, of the <code>L^p (π ⊗ π)</code> norm of <code>|d (x, x') - d (y, y')|</code>. The main results are from F. Mémoli, *Gromov–Wasserstein distances and the metric approach to object matching*, Found. Comput. Math. 11 (2011), 417–487, Section 5.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GromovHausdorff.MetricMeasure</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a6bc85b5ea9769a3">
+<h3><a href="#d-a6bc85b5ea9769a3">TopComb.distGap</a></h3>
+<p>The difference of the distances of two pairs of points.</p><pre class="source" tabindex="0"><code>def distGap (z z&#39; : X × Y) : ℝ≥0∞ := edist (dist z.1 z&#39;.1) (dist z.2 z&#39;.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79890a7c279b8236">
+<h3><a href="#d-79890a7c279b8236">TopComb.couplingDistortion</a></h3>
+<p>The distortion of a coupling: the <code>L^p</code> norm of the difference of the distances.</p><pre class="source" tabindex="0"><code>def couplingDistortion (p : ℝ≥0∞) (π : Measure (X × Y)) : ℝ≥0∞ :=
+  eLpNorm (fun q : (X × Y) × (X × Y) ↦ distGap q.1 q.2) p (π.prod π)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d62a0e2a4e5383cc">
+<h3><a href="#d-d62a0e2a4e5383cc">TopComb.gromovWassersteinDist</a></h3>
+<p>The Gromov–Wasserstein distance of two metric spaces with measures: half of the infimum of the distortions of the couplings.</p><pre class="source" tabindex="0"><code>def gromovWassersteinDist (p : ℝ≥0∞) (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
+  (⨅ (π : Measure (X × Y)) (_ : IsCoupling π μ ν), couplingDistortion p π) / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e7c18337299ba14">
+<h3><a href="#d-6e7c18337299ba14">TopComb.crossDist</a></h3>
+<p>The distance between a point of the first and a point of the second space for a metric on the disjoint union.</p><pre class="source" tabindex="0"><code>def crossDist (d : MetricSpace (X ⊕ Y)) (z : X × Y) : ℝ≥0∞ :=
+  letI := d
+  edist (Sum.inl z.1 : X ⊕ Y) (Sum.inr z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d9168c3b8568159">
+<h3><a href="#d-4d9168c3b8568159">TopComb.IsJoinedMetric</a></h3>
+<p>A metric on the disjoint union that extends the metrics of the two spaces.</p><pre class="source" tabindex="0"><code>structure IsJoinedMetric (d : MetricSpace (X ⊕ Y)) : Prop where
+   
+  isometry_inl : letI := d; Isometry (Sum.inl : X → X ⊕ Y)
+   
+  isometry_inr : letI := d; Isometry (Sum.inr : Y → X ⊕ Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c92f7c78e6671e4f">
+<h3><a href="#d-c92f7c78e6671e4f">TopComb.transportationDist</a></h3>
+<p>The transportation distance of two metric spaces with measures: the infimum of the <code>L^p</code> norms of the distance between the two coordinates, over the metrics on the disjoint union that extend both metrics and over the couplings of the measures.</p><pre class="source" tabindex="0"><code>def transportationDist (p : ℝ≥0∞) (μ : Measure X) (ν : Measure Y) : ℝ≥0∞ :=
+  ⨅ (d : MetricSpace (X ⊕ Y)) (_ : IsJoinedMetric d) (π : Measure (X × Y))
+    (_ : IsCoupling π μ ν), eLpNorm (crossDist d) p π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d496196b8227f4f5">
+<h3><a href="#d-d496196b8227f4f5">TopComb.continuous_distGap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_distGap : Continuous fun q : (X × Y) × (X × Y) ↦ distGap q.1 q.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae2724c9e164367d">
+<h3><a href="#d-ae2724c9e164367d">TopComb.aestronglyMeasurable_distGap</a></h3>
+<pre class="source" tabindex="0"><code>theorem aestronglyMeasurable_distGap (ρ : Measure ((X × Y) × (X × Y))) :
+    AEStronglyMeasurable (fun q : (X × Y) × (X × Y) ↦ distGap q.1 q.2) ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccaae2be70203e2d">
+<h3><a href="#d-ccaae2be70203e2d">TopComb.gromovWassersteinDist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_le (hπ : IsCoupling π μ ν) (p : ℝ≥0∞) :
+    gromovWassersteinDist p μ ν ≤ couplingDistortion p π / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3a574da92ede3ad">
+<h3><a href="#d-e3a574da92ede3ad">TopComb.gromovWassersteinDist_lt_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_lt_iff {a : ℝ≥0∞} : gromovWassersteinDist p μ ν &lt; a ↔
+    ∃ π, IsCoupling π μ ν ∧ couplingDistortion p π / 2 &lt; a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b05584074b2a538">
+<h3><a href="#d-8b05584074b2a538">TopComb.transportationDist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem transportationDist_le {d : MetricSpace (X ⊕ Y)} (hd : IsJoinedMetric d)
+    (hπ : IsCoupling π μ ν) (p : ℝ≥0∞) :
+    transportationDist p μ ν ≤ eLpNorm (crossDist d) p π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c113a7625451350">
+<h3><a href="#d-1c113a7625451350">TopComb.gromovWassersteinDist_comm</a></h3>
+<p>The Gromov–Wasserstein distance is symmetric.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_comm (p : ℝ≥0∞) (μ : Measure X) [IsProbabilityMeasure μ]
+    (ν : Measure Y) [IsProbabilityMeasure ν] :
+    gromovWassersteinDist p μ ν = gromovWassersteinDist p ν μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L11">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-86c40f3f9252a7f1">
+<h3><a href="#d-86c40f3f9252a7f1">TopComb.gromovWassersteinDist_triangle</a></h3>
+<p>The triangle inequality for the Gromov–Wasserstein distance.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_triangle [CompleteSpace Z] (hp : 1 ≤ p) (μ : Measure X)
+    (ν : Measure Y) [IsProbabilityMeasure ν] (ρ : Measure Z) :
+    gromovWassersteinDist p μ ρ ≤ gromovWassersteinDist p μ ν + gromovWassersteinDist p ν ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L130">Source · L130 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L16">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1355c46f0164dd8b">
+<h3><a href="#d-1355c46f0164dd8b">TopComb.gromovWassersteinDist_mono_exponent</a></h3>
+<p>The Gromov–Wasserstein distance increases with the exponent.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_mono_exponent (hpq : p ≤ q) (μ : Measure X) [IsProbabilityMeasure μ]
+    (ν : Measure Y) : gromovWassersteinDist p μ ν ≤ gromovWassersteinDist q μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L26">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ccb8bd3a5d2db1f">
+<h3><a href="#d-7ccb8bd3a5d2db1f">TopComb.distGap_le_couplingDistortion_top</a></h3>
+<p>The essential supremum of the difference of distances bounds it on the support of the coupling.</p><pre class="source" tabindex="0"><code>theorem distGap_le_couplingDistortion_top [IsProbabilityMeasure π] {z z&#39; : X × Y}
+    (hz : z ∈ π.support) (hz&#39; : z&#39; ∈ π.support) : distGap z z&#39; ≤ couplingDistortion ∞ π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66a17dc6ae5ba1f4">
+<h3><a href="#d-66a17dc6ae5ba1f4">TopComb.dense_image_support</a></h3>
+<p>The image of the support of a measure is dense in the support of its image.</p><pre class="source" tabindex="0"><code>theorem dense_image_support {W : Type*} [TopologicalSpace W] [HereditarilyLindelofSpace W]
+    [MeasurableSpace W] {σ : Measure W} {ρ : Measure Z} [ρ.IsOpenPosMeasure] {g : W → Z}
+    (hg : MeasurePreserving g σ ρ) : Dense (g &#39;&#39; σ.support)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac3f14b18dd4f81d">
+<h3><a href="#d-ac3f14b18dd4f81d">TopComb.gromovWassersteinDist_eq_zero_iff</a></h3>
+<p>The Gromov–Wasserstein distance of two probability measures of full support on complete separable metric spaces is zero if and only if some isometry of the spaces maps one measure to the other.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_eq_zero_iff [CompleteSpace X] [CompleteSpace Y] (hp : 1 ≤ p)
+    [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] [IsProbabilityMeasure ν] [ν.IsOpenPosMeasure] :
+    gromovWassersteinDist p μ ν = 0 ↔ ∃ e : X ≃ᵢ Y, MeasurePreserving e μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L288">Source · L288 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59eec9ad801e15dd">
+<h3><a href="#d-59eec9ad801e15dd">TopComb.IsJoinedMetric.aestronglyMeasurable_crossDist</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsJoinedMetric.aestronglyMeasurable_crossDist {d : MetricSpace (X ⊕ Y)}
+    (hd : IsJoinedMetric d) (π : Measure (X × Y)) : AEStronglyMeasurable (crossDist d) π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1f92e9db6620299">
+<h3><a href="#d-e1f92e9db6620299">TopComb.gromovWassersteinDist_le_transportationDist</a></h3>
+<p>The Gromov–Wasserstein distance is at most the transportation distance.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_le_transportationDist (hp : 1 ≤ p) (μ : Measure X)
+    [IsProbabilityMeasure μ] (ν : Measure Y) :
+    gromovWassersteinDist p μ ν ≤ transportationDist p μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L381">Source · L381 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L36">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e05fa93d793867a1">
+<h3><a href="#d-e05fa93d793867a1">TopComb.gromovWassersteinDist_le_wassersteinEDist</a></h3>
+<p>For two probability measures on one metric space the Gromov–Wasserstein distance is at most the Wasserstein distance.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_le_wassersteinEDist (hp : 1 ≤ p) (μ μ&#39; : Measure X)
+    [IsProbabilityMeasure μ] : gromovWassersteinDist p μ μ&#39; ≤ wassersteinEDist p μ μ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L390">Source · L390 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L41">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5c7e61f6d191cce6">
+<h3><a href="#d-5c7e61f6d191cce6">TopComb.gromovWassersteinDist_ne_top</a></h3>
+<p>The Gromov–Wasserstein distance of probability measures on compact spaces is finite.</p><pre class="source" tabindex="0"><code>theorem gromovWassersteinDist_ne_top [CompactSpace X] [CompactSpace Y] (p : ℝ≥0∞) (μ : Measure X)
+    [IsProbabilityMeasure μ] (ν : Measure Y) [IsProbabilityMeasure ν] :
+    gromovWassersteinDist p μ ν ≠ ∞</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L396">Source · L396 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b31369a9a2f9815b">
+<h3><a href="#d-b31369a9a2f9815b">TopComb.isCorrespondence_support</a></h3>
+<p>The support of a coupling of measures of full support on compact spaces is a correspondence.</p><pre class="source" tabindex="0"><code>theorem isCorrespondence_support [CompactSpace X] [CompactSpace Y] [μ.IsOpenPosMeasure]
+    [ν.IsOpenPosMeasure] (hπ : IsCoupling π μ ν) : IsCorrespondence π.support</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L414">Source · L414 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c93f911e736a747">
+<h3><a href="#d-9c93f911e736a747">TopComb.correspondenceEGHDist_le_gromovWassersteinDist_top</a></h3>
+<p>The Gromov–Hausdorff distance of compact spaces is at most the Gromov–Wasserstein distance with exponent <code>∞</code> of probability measures of full support.</p><pre class="source" tabindex="0"><code>theorem correspondenceEGHDist_le_gromovWassersteinDist_top [CompactSpace X] [CompactSpace Y]
+    (μ : Measure X) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] (ν : Measure Y)
+    [ν.IsOpenPosMeasure] : correspondenceEGHDist X Y ≤ gromovWassersteinDist ∞ μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L429">Source · L429 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ebbe2667e643a8d">
+<h3><a href="#d-4ebbe2667e643a8d">TopComb.ghDist_le_gromovWassersteinDist_top</a></h3>
+<p>The Gromov–Hausdorff distance of nonempty compact spaces is at most the Gromov–Wasserstein distance with exponent <code>∞</code> of probability measures of full support.</p><pre class="source" tabindex="0"><code>theorem ghDist_le_gromovWassersteinDist_top [CompactSpace X] [Nonempty X] [CompactSpace Y]
+    [Nonempty Y] (μ : Measure X) [IsProbabilityMeasure μ] [μ.IsOpenPosMeasure] (ν : Measure Y)
+    [ν.IsOpenPosMeasure] :
+    ENNReal.ofReal (GromovHausdorff.ghDist X Y) ≤ gromovWassersteinDist ∞ μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L439">Source · L439 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1948c6574652ee49">
+<h3><a href="#d-1948c6574652ee49">TopComb.exists_isJoinedMetric</a></h3>
+<p>A family of pairs of points with distances that differ by at most <code>2 * η</code> gives a common metric in which the points of each pair have distance at most <code>η</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isJoinedMetric {ι : Type*} [Nonempty ι] (z : ι → X × Y) {η : ℝ} (hη : 0 &lt; η)
+    (h : ∀ i j, distGap (z i) (z j) ≤ ENNReal.ofReal (2 * η)) :
+    ∃ d : MetricSpace (X ⊕ Y), IsJoinedMetric d ∧ ∀ w i,
+      crossDist d w ≤ edist w.1 (z i).1 + edist w.2 (z i).2 + ENNReal.ofReal η</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L450">Source · L450 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17dc30e52263fd08">
+<h3><a href="#d-17dc30e52263fd08">TopComb.transportationDist_top_eq</a></h3>
+<p>For the exponent <code>∞</code> the transportation distance and the Gromov–Wasserstein distance agree.</p><pre class="source" tabindex="0"><code>theorem transportationDist_top_eq (μ : Measure X) [IsProbabilityMeasure μ] (ν : Measure Y) :
+    transportationDist ∞ μ ν = gromovWassersteinDist ∞ μ ν</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L470">Source · L470 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-022ccbbd970ff72d">
+<h3><a href="#d-022ccbbd970ff72d">TopComb.exists_transportationDist_lt</a></h3>
+<p>For a probability measure on a compact metric space, a small Gromov–Wasserstein distance forces a small transportation distance.</p><pre class="source" tabindex="0"><code>theorem exists_transportationDist_lt [CompactSpace X] (hp : 1 ≤ p) (hp&#39; : p ≠ ∞) (μ : Measure X)
+    [IsProbabilityMeasure μ] {ε : ℝ≥0∞} (hε : 0 &lt; ε) :
+    ∃ ρ : ℝ≥0∞, 0 &lt; ρ ∧ ∀ (Y : Type*) [MetricSpace Y] [MeasurableSpace Y] [BorelSpace Y]
+      [SecondCountableTopology Y] (ν : Measure Y), gromovWassersteinDist p μ ν &lt; ρ →
+        transportationDist p μ ν &lt; ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L515">Source · L515 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L56">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-da79084299317c5b">
+<h3><a href="#d-da79084299317c5b">TopComb.tendsto_gromovWassersteinDist_iff</a></h3>
+<p>For <code>1 ≤ p &lt; ∞</code>, probability measures converge to a probability measure on a compact metric space for the Gromov–Wasserstein distance if and only if they converge for the transportation distance.</p><pre class="source" tabindex="0"><code>theorem tendsto_gromovWassersteinDist_iff [CompactSpace X] (hp : 1 ≤ p) (hp&#39; : p ≠ ∞)
+    (μ : Measure X) [IsProbabilityMeasure μ] {ι : Type*} {l : Filter ι} {Y : ι → Type*}
+    [∀ i, MetricSpace (Y i)] [∀ i, MeasurableSpace (Y i)] [∀ i, BorelSpace (Y i)]
+    [∀ i, SecondCountableTopology (Y i)] (ν : ∀ i, Measure (Y i)) :
+    Tendsto (fun i ↦ gromovWassersteinDist p μ (ν i)) l (𝓝 0) ↔
+      Tendsto (fun i ↦ transportationDist p μ (ν i)) l (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/GromovHausdorff/MetricMeasure.lean#L695">Source · L695 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/GromovWasserstein.lean#L61">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.Topology.MetricSpace.Correspondence/">PaperLib.Topology.MetricSpace.Correspondence</a><span class="ref muted">Mathlib.MeasureTheory.Measure.Support</span><span class="ref muted">TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic</span><span class="ref muted">Mathlib.MeasureTheory.Measure.FiniteMeasureProd</span><span class="ref muted">Mathlib.Topology.MetricSpace.Gluing</span><span class="ref muted">TauCeti.MeasureTheory.OptimalTransport.Compactness</span><span class="ref muted">TauCeti.MeasureTheory.OptimalTransport.Gluing</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColorfulKomiya.BalancedGames · TopComb</title>
+<meta name="description" content="Lean module ColorfulKomiya.BalancedGames of the formalization of Colorful coverings (arXiv:1710.07722). The core of a balanced game without side payments. H. E. Scarf, *The core of an N person game*, Econometrica 35 (1967), proved that a balanced …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/ColorfulKomiya.BalancedGames/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ColorfulKomiya.BalancedGames">
+<meta property="og:description" content="Lean module ColorfulKomiya.BalancedGames of the formalization of Colorful coverings (arXiv:1710.07722). The core of a balanced game without side payments. H. E. Scarf, *The core of an N person game*, Econometrica 35 (1967), proved that a balanced …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/ColorfulKomiya.BalancedGames/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ColorfulKomiya.BalancedGames">
+<meta name="twitter:description" content="Lean module ColorfulKomiya.BalancedGames of the formalization of Colorful coverings (arXiv:1710.07722). The core of a balanced game without side payments. H. E. Scarf, *The core of an N person game*, Econometrica 35 (1967), proved that a balanced …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ColorfulKomiya/">ColorfulKomiya</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BalancedGames</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1710.07722 &nbsp; / &nbsp; Module</span>
+<h1>The core of a balanced game without side payments</h1>
+
+<p>H. E. Scarf, *The core of an N person game*, Econometrica 35 (1967), proved that a balanced game without side payments has a nonempty core. L. S. Shapley, *On balanced games without side payments*, in: Mathematical Programming, Academic Press (1973), 261–290, derives this from his covering theorem for the simplex, the KKMS theorem (<code>ColorfulKomiya.closed_kkms</code>). This is done here.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ColorfulKomiya.BalancedGames</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/ColorfulKomiya/BalancedGames.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-375cb25083069e22">
+<h3><a href="#d-375cb25083069e22">ColorfulKomiya.IsGame</a></h3>
+<p>A game without side payments with players <code>ι</code>, where <code>V S</code> is the set of payoff vectors that the coalition <code>S</code> can achieve and <code>b i</code> is the largest payoff that the player <code>i</code> can achieve alone. Vectors are indexed by all players, and membership in <code>V S</code> only depends on the players of <code>S</code>.</p><pre class="source" tabindex="0"><code>structure IsGame (V : Finset ι → Set (ι → ℝ)) (b : ι → ℝ) : Prop where
+   
+  isClosed : ∀ S, S.Nonempty → IsClosed (V S)
+   
+  mem_of_le : ∀ S u v, u ∈ V S → (∀ i ∈ S, v i ≤ u i) → v ∈ V S
+   
+  mem_singleton_iff : ∀ i u, u ∈ V {i} ↔ u i ≤ b i
+   
+
+  bounded : ∀ S, ∃ M : ℝ, ∀ u ∈ V S, (∀ i ∈ S, b i ≤ u i) → ∀ i ∈ S, u i ≤ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/ColorfulKomiya/BalancedGames.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/Audit.lean#L410">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31b5833f0e1fa1fd">
+<h3><a href="#d-31b5833f0e1fa1fd">ColorfulKomiya.IsBalancedGame</a></h3>
+<p>A game without side payments is balanced if all players together can achieve every vector that each coalition of a balanced family can achieve. A family is balanced if it has positive weights whose sum over the coalitions containing any given player is one.</p><pre class="source" tabindex="0"><code>def IsBalancedGame [Fintype ι] [DecidableEq ι] (V : Finset ι → Set (ι → ℝ)) : Prop :=
+  ∀ w : Finset ι → ℝ, (∀ S, 0 ≤ w S) → (∀ S, 0 &lt; w S → S.Nonempty) →
+    (∀ i, ∑ S : Finset ι with i ∈ S, w S = 1) →
+      ∀ u, (∀ S, 0 &lt; w S → u ∈ V S) → u ∈ V Finset.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/ColorfulKomiya/BalancedGames.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/Audit.lean#L419">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e8aee27be412e53b">
+<h3><a href="#d-e8aee27be412e53b">ColorfulKomiya.core</a></h3>
+<p>The core of a game without side payments: the vectors that all players together can achieve and that no nonempty coalition can improve for all its members.</p><pre class="source" tabindex="0"><code>def core [Fintype ι] (V : Finset ι → Set (ι → ℝ)) : Set (ι → ℝ) :=
+  {u | u ∈ V Finset.univ ∧ ∀ S : Finset ι, S.Nonempty → ∀ v ∈ V S, ∃ i ∈ S, v i ≤ u i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/ColorfulKomiya/BalancedGames.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/Audit.lean#L428">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d45c433e0d336163">
+<h3><a href="#d-d45c433e0d336163">ColorfulKomiya.core_nonempty_of_isBalancedGame</a></h3>
+<p>A balanced game without side payments has a nonempty core (H. E. Scarf, *The core of an N person game* (1967); derived from the KKMS theorem by L. S. Shapley, *On balanced games without side payments* (1973)).</p><pre class="source" tabindex="0"><code>theorem core_nonempty_of_isBalancedGame [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {V : Finset ι → Set (ι → ℝ)} {b : ι → ℝ} (hV : IsGame V b) (hbal : IsBalancedGame V) :
+    (core V).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/ColorfulKomiya/BalancedGames.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1710.07722/Audit.lean#L437">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1710.07722/">Colorful coverings of polytopes and piercing numbers of colorful d-intervals</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/ColorfulKomiya.BalancedCoalitions/">ColorfulKomiya.BalancedCoalitions</a><span class="ref muted">Mathlib.Topology.MetricSpace.Lipschitz</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

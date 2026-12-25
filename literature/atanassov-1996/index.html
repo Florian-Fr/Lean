@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On Sperner&#39;s lemma · TopComb</title>
+<meta name="description" content="If a triangulated polygon with n vertices is labeled in the manner of Sperner&#39;s lemma, how many small triangles have three different labels? Results from “On Sperner&#39;s lemma” (K. T. Atanassov, 1996), formalized in Lean.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/literature/atanassov-1996/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="On Sperner&#39;s lemma">
+<meta property="og:description" content="If a triangulated polygon with n vertices is labeled in the manner of Sperner&#39;s lemma, how many small triangles have three different labels? Results from “On Sperner&#39;s lemma” (K. T. Atanassov, 1996), formalized in Lean.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/literature/atanassov-1996/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="On Sperner&#39;s lemma">
+<meta name="twitter:description" content="If a triangulated polygon with n vertices is labeled in the manner of Sperner&#39;s lemma, how many small triangles have three different labels? Results from “On Sperner&#39;s lemma” (K. T. Atanassov, 1996), formalized in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/" aria-current="page">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../literature/">Results from the literature</a><span aria-hidden="true">/</span><a href="../../literature/#convex-geometry">Convex and discrete geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Atanassov 1996</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Result from the literature &nbsp; · &nbsp; 1996</span>
+<h1>On Sperner's lemma</h1>
+<p class="authors">K. T. Atanassov</p>
+<p class="citation caption">Studia Scientiarum Mathematicarum Hungarica 32(1), 71–74 (1996). Formalized in this collection; the authors of the paper were not involved.</p>
+<p class="lead">If a triangulated polygon with <math alttext="n"><mi>n</mi></math> vertices is labeled in the manner of Sperner's lemma, how many small triangles have three different labels? For a triangle, Sperner's lemma gives at least one. The paper proves that there are at least <math alttext="n-2"><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></math> for every polygon with <math alttext="n"><mi>n</mi></math> vertices.</p>
+<p class="lead">For polytopes of dimension <math alttext="k"><mi>k</mi></math> with <math alttext="n"><mi>n</mi></math> vertices the paper suggests the bound <math alttext="n-k"><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></math> as a hypothesis. De Loera, Peterson and Su proved it later.</p>
+<div class="actions"><a class="btn" href="https://real-j.mtak.hu/5475/1/StudScientMath_32.pdf">Read paper ↗</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/literature/atanassov-1996/README.md">Page in the repository ↗</a></div>
+<div class="status-line" id="coverage"><b>✓ All main results are formalized</b>
+<a href="#differences">3 differences from the paper</a></div>
+<h2 id="main-results">Main results</h2>
+<section class="thm formalized">
+<div class="thm-head"><h3>Lemma 3, p. 72, and Theorem, p. 74 <span>Sperner's lemma for polygons</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Consider a triangulation of a simple polygon with <math alttext="n"><mi>n</mi></math> vertices and a Sperner labeling of its vertices. Then at least <math alttext="n-2"><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></math> triangles of the triangulation have three different labels.</p>
+<p class="how">The formal statement is for a convex polygon whose triangulation is given by a homeomorphism from a finite simplicial complex, so that the edges can be curved. This contains the case of simple polygons, since a simple polygon can be mapped to a convex one such that sides go to sides.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem atanassov (hE : Module.finrank ℝ E = 2) {P : Set E} (hP : IsPolytope P)
+    (hint : (interior P).Nonempty) {K : Set (Finset V)}
+    (hdown : ∀ A ∈ K, ∀ B ⊆ A, B.Nonempty → B ∈ K) (h : Realization K ≃ₜ P)
+    (hface : ∀ F, IsFace P F → ∀ k : Realization K, (h k : E) ∈ F →
+      ∀ v ∈ supp (k : V → ℝ), ∀ hv : {v} ∈ K, (h (realizationVertex v hv) : E) ∈ F)
+    (c : V → E) (hcV : ∀ v, {v} ∈ K → c v ∈ P.extremePoints ℝ)
+    (hc : ∀ v (hv : {v} ∈ K), ∀ F, IsFace P F → (h (realizationVertex v hv) : E) ∈ F → c v ∈ F) :
+    (P.extremePoints ℝ).ncard ≤ {σ ∈ K | σ.card = 3 ∧ InjOn c (σ : Set V)}.ncard + 2</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Polytope.TopologicalSperner/#d-5df5d06eda524d98">TopComb.Polytope.atanassov →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Hypothesis, p. 74</h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="P"><mi>P</mi></math> be a polytope of dimension <math alttext="k"><mi>k</mi></math> with <math alttext="n"><mi>n</mi></math> vertices. For every triangulation of <math alttext="P"><mi>P</mi></math> and every Sperner labeling, at least <math alttext="n-k"><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></math> simplices of dimension <math alttext="k"><mi>k</mi></math> have <math alttext="k+1"><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></math> different labels.</p>
+<p class="how">The paper states this without a proof. The formal statement has two forms, one for triangulations of <math alttext="P"><mi>P</mi></math> into simplices and one for triangulations that are given by a homeomorphism.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem polytopal_sperner {P : Set E} (hP : Convex.IsPolytope P) (hint : (interior P).Nonempty)
+    (T : SimplicialComplex ℝ E) (hfin : T.faces.Finite) (hspace : T.space = P) (c : E → E)
+    (hcV : ∀ v ∈ T.vertices, c v ∈ P.extremePoints ℝ)
+    (hc : ∀ v ∈ T.vertices, ∀ F, Convex.IsFace P F → v ∈ F → c v ∈ F) :
+    (P.extremePoints ℝ).ncard ≤
+      {σ ∈ T.facets | Set.InjOn c (σ : Set E)}.ncard + Module.finrank ℝ E</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Polytope.Sperner/#d-8430d49fadf73ce7">TopComb.Polytope.polytopal_sperner →</a></p></details></section>
+<details class="fold" id="terms"><summary>Terms used above</summary>
+<dl class="gloss"><dt>Sperner labeling</dt><dd>A labeling of the vertices of the triangulation by the vertices of the polygon or polytope <span class="nb"><math alttext="P"><mi>P</mi></math>.</span> The label of a vertex <math alttext="v"><mi>v</mi></math> is a vertex of the smallest face of <math alttext="P"><mi>P</mi></math> that contains <span class="nb"><math alttext="v"><mi>v</mi></math>.</span> In particular, each vertex of <math alttext="P"><mi>P</mi></math> is labeled by itself.</dd><dt>simple polygon</dt><dd>A polygon whose boundary does not cross itself. It need not be convex.</dd></dl></details>
+
+<h2>More about the formalization</h2>
+<details class="fold differences" id="differences"><summary>Differences from the paper (3)</summary>
+<p class="caption unconfirmed">The differences listed here are the formalizers&#39; reading; they have not yet been confirmed by the maintainer.</p><ol class="difference-list">
+<li id="difference-1"><p>The Theorem of the paper is for simple n-gons that need not be convex. Lean states it for a homeomorphism from a complex to a convex n-gon; a simple n-gon is homeomorphic to a convex one with sides going to sides.</p></li>
+<li id="difference-2"><p>The labels are the vertices of the polygon themselves; the paper uses n distinct labels for the n vertices.</p></li>
+<li id="difference-3"><p>The Hypothesis was proved by De Loera, Peterson and Su (A polytopal generalization of Sperner's lemma, 2002); the Lean proof uses a surjective map from the triangulation to the polytope and pebble sets.</p></li>
+</ol></details><details class="fold" id="further"><summary>All formalized statements (3)</summary>
+<div class="mapping" role="table" aria-label="Printed statements and their Lean declarations">
+<div role="row" class="sr-only"><span role="columnheader">Printed statement</span><span role="columnheader">Lean declaration</span></div>
+<div class="pair" role="row" id="row-1">
+<div role="rowheader"><strong>Lemma 3, p. 72, and Theorem, p. 74</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Polytope.TopologicalSperner/#d-5df5d06eda524d98">TopComb.Polytope.atanassov →</a><p class="doc">For a triangulation of a convex polygon with n vertices, given by a homeomorphism from the realization of a finite simplicial complex for which the sides are unions of edges, a Sperner labeling has at least n − 2 triangles with three different labels.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Polytope/TopologicalSperner.lean#L188">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/TopologicalSperner.lean#L21">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-2">
+<div role="rowheader"><strong>Hypothesis, p. 74, for topological triangulations</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Polytope.TopologicalSperner/#d-6ac7ab626cef9048">TopComb.Polytope.card_le_card_rainbow_of_homeomorph →</a><p class="doc">The bound n − d for a d-dimensional polytope with n vertices whose triangulation is given by a homeomorphism that sends faces to faces.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Polytope/TopologicalSperner.lean#L60">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/TopologicalSperner.lean#L15">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-3">
+<div role="rowheader"><strong>Hypothesis, p. 74, for geometric triangulations</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Polytope.Sperner/#d-8430d49fadf73ce7">TopComb.Polytope.polytopal_sperner →</a><p class="doc">For a polytope P with nonempty interior in a d-dimensional real normed space, a finite triangulation of P, and labels that send each vertex v to a vertex of P in every face that contains v: the number of vertices of P is at most d plus the number of facets on which the labelling is injective.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Polytope/Sperner.lean#L138">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/PolytopeSperner.lean#L52">Axiom audit ↗</a></p></div>
+</div>
+</div>
+<h3 class="subhead">Not included</h3><ul><li>Lemmas 1 and 2, on the parity and the existence of triangles of given types, which are steps of the proof.</li></ul></details>
+<details class="fold" id="checked"><summary>How this was checked</summary>
+<p>Every Lean statement above has a complete proof that Lean’s kernel has checked. The proofs use only Lean’s three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An audit file records this for each of them.</p>
+<p>Compared with the paper itself.</p>
+<h3 class="subhead" id="sources">Sources consulted</h3>
+<ul class="sources"><li><a href="https://real-j.mtak.hu/5475/1/StudScientMath_32.pdf">https://real-j.mtak.hu/5475/1/StudScientMath_32.pdf</a> (volume 32 of the journal, pp. 71–74: Lemmas 1–3, the Theorem and the Hypothesis)</li><li><a href="https://arxiv.org/abs/1708.07175">https://arxiv.org/abs/1708.07175</a> (statement of the hypothesis for polytopes)</li></ul><p class="caption">Formalization: TopComb.</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/literature/atanassov-1996/formalization.yaml">Metadata ↗</a></div><h3 class="subhead">Theorem families</h3>
+<ul><li><a href="../../families/sperner-polytopes/">How many simplices have distinct labels?</a></li></ul></details>
+<div class="chips"><a href="../../topics/convex-geometry/" class="area">Convex and discrete geometry</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+atanassov-1996&amp;body=Revision+a9038c49b33d8e0b2fe3c45a7f0c33842470510d%0AReference%3A+atanassov-1996%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../literature/">All results from the literature →</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

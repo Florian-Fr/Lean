@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FairDivision.SecretiveGuest · TopComb</title>
+<meta name="description" content="Lean module TopComb.FairDivision.SecretiveGuest of TopComb. A secretive guest and rent division for more participants than pieces. P. Soberón, *Fair distributions for more participants than allocations* (arXiv:2110.03600), Theorems 1.2 and 1.5.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FairDivision.SecretiveGuest/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FairDivision.SecretiveGuest">
+<meta property="og:description" content="Lean module TopComb.FairDivision.SecretiveGuest of TopComb. A secretive guest and rent division for more participants than pieces. P. Soberón, *Fair distributions for more participants than allocations* (arXiv:2110.03600), Theorems 1.2 and 1.5.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FairDivision.SecretiveGuest/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FairDivision.SecretiveGuest">
+<meta name="twitter:description" content="Lean module TopComb.FairDivision.SecretiveGuest of TopComb. A secretive guest and rent division for more participants than pieces. P. Soberón, *Fair distributions for more participants than allocations* (arXiv:2110.03600), Theorems 1.2 and 1.5.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SecretiveGuest</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A secretive guest and rent division for more participants than pieces</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>P. Soberón, *Fair distributions for more participants than allocations* (arXiv:2110.03600), Theorems 1.2 and 1.5. The partition into <code>d + 1</code> pieces is a point of the simplex of the piece lengths, and <code>A i j</code> is the set of the partitions at which guest <code>i</code> accepts the piece <code>j</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FairDivision.SecretiveGuest</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-7e7e36ab05cc1ece">
+<h3><a href="#d-7e7e36ab05cc1ece">TopComb.FairDivision.exists_balanced_weights</a></h3>
+<p>Balanced weights. Let <code>w i j</code> be continuous nonnegative weights on the simplex such that at each point any <code>n - r + 1</code> guests include one with a positive weight on a piece of positive length. Then at some point there is a nonnegative matrix <code>q</code>, positive exactly where the weight and the length are, with equal row sums, with column sums at most <code>1</code>, and at least <code>r</code> of them equal to <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_balanced_weights (hr : 0 &lt; r) (hrn : r ≤ n)
+    (w : Fin n → Fin (d + 1) → (Fin (d + 1) → ℝ) → ℝ)
+    (hcont : ∀ i j, ContinuousOn (w i j) (simplex (Fin (d + 1))))
+    (hw : ∀ i j x, x ∈ simplex (Fin (d + 1)) → 0 ≤ w i j x)
+    (hadm : ∀ x ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
+      ∃ i ∈ S, ∃ j, 0 &lt; w i j x ∧ 0 &lt; x j) :
+    ∃ x ∈ simplex (Fin (d + 1)), ∃ q : Fin (d + 1) → Fin n → ℝ, (∀ j i, 0 ≤ q j i) ∧
+      (∀ j i, 0 &lt; q j i ↔ 0 &lt; w i j x ∧ 0 &lt; x j) ∧ (∀ j l, ∑ i, q j i = ∑ i, q l i) ∧
+      (∀ i, ∑ j, q j i ≤ 1) ∧
+      r ≤ (Finset.univ.filter fun i =&gt; ∑ j, q j i = 1).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L9">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e26d77cfde5acded">
+<h3><a href="#d-e26d77cfde5acded">TopComb.FairDivision.weighted_matching_secretive</a></h3>
+<p>The weighted form of the theorem on a secretive guest: at each point any <code>N - d + 1</code> guests include one with a positive weight on a piece of positive length. Then at some point all lengths are positive and, for each piece <code>j₀</code>, the other pieces have a matching into the guests with positive weights.</p><pre class="source" tabindex="0"><code>theorem weighted_matching_secretive {N : ℕ} (hdN : d ≤ N)
+    (w : Fin N → Fin (d + 1) → (Fin (d + 1) → ℝ) → ℝ)
+    (hcont : ∀ i j, ContinuousOn (w i j) (simplex (Fin (d + 1))))
+    (hw : ∀ i j x, x ∈ simplex (Fin (d + 1)) → 0 ≤ w i j x)
+    (hadm : ∀ x ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin N), S.card = N - d + 1 →
+      ∃ i ∈ S, ∃ j, 0 &lt; w i j x ∧ 0 &lt; x j) :
+    ∃ x ∈ simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+      ∃ π : {j // j ≠ j₀} ↪ Fin N, ∀ j, 0 &lt; w (π j) j x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-52a1de70575d1f0b">
+<h3><a href="#d-52a1de70575d1f0b">TopComb.FairDivision.weak_kkm_secretive</a></h3>
+<p>A secretive guest. Let <code>A</code> be a <code>d</code>-weak KKM cover of the simplex of the lengths of <code>d + 1</code> pieces for <code>N ≥ d</code> guests. Then there is a partition <code>x</code> such that for each piece <code>j₀</code> the other <code>d</code> pieces can be given to different guests who accept them at <code>x</code>. A further guest can therefore have any piece they like (arXiv:2110.03600, Theorem 1.2).</p><pre class="source" tabindex="0"><code>theorem weak_kkm_secretive {N : ℕ} (hdN : d ≤ N)
+    (A : Fin N → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hA : IsWeakKKMCover d A) :
+    ∃ x ∈ simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+      ∃ π : {j // j ≠ j₀} ↪ Fin N, ∀ j, x ∈ A (π j) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d4f659a95fe2051c">
+<h3><a href="#d-d4f659a95fe2051c">TopComb.FairDivision.fair_partition_secretive</a></h3>
+<p>Cake division with a secretive guest (Theorem 1.2 of arXiv:2110.03600). There are <code>d + 1</code> pieces and, besides Alice, <code>N ≥ d</code> guests. Guest <code>i</code> prefers the piece <code>j</code> of the partition with the lengths <code>x</code> if <code>x ∈ A i j</code>; these sets are closed, and at each partition any <code>N - d + 1</code> guests include one who prefers a piece of positive length. Then <code>[0, 1]</code> can be cut at points <code>u</code> such that, whichever piece <code>j₀</code> Alice prefers, the other pieces can be given to <code>d</code> different guests who prefer them.</p><pre class="source" tabindex="0"><code>theorem fair_partition_secretive {N : ℕ} (hdN : d ≤ N)
+    (A : Fin N → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hc : ∀ i j, IsClosed (A i j))
+    (hh : ∀ x ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin N), S.card = N - d + 1 →
+      ∃ i ∈ S, ∃ j, x ∈ A i j ∧ 0 &lt; x j) :
+    ∃ u : Fin (d + 2) → ℝ, u 0 = 0 ∧ u (Fin.last (d + 1)) = 1 ∧ Monotone u ∧
+      ∀ j₀ : Fin (d + 1), ∃ π : {j // j ≠ j₀} ↪ Fin N, ∀ j,
+        (fun i : Fin (d + 1) =&gt; u i.succ - u i.castSucc) ∈ A (π j) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L275">Source · L275 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-04d8652c700ce927">
+<h3><a href="#d-04d8652c700ce927">TopComb.FairDivision.isWeakKKMCover_finRotate</a></h3>
+<p>The cyclic shift of closed rental preferences is a weak KKM cover.</p><pre class="source" tabindex="0"><code>theorem isWeakKKMCover_finRotate
+    (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hc : ∀ i j, IsClosed (A i j))
+    (hwill : ∀ p ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
+      ∃ i ∈ S, ∃ j, p ∈ A i j)
+    (hfree : ∀ i, ∀ p ∈ simplex (Fin (d + 1)), ∀ j, p j = 0 → ∀ k, p ∈ A i k → p k = 0) :
+    IsWeakKKMCover r fun i j =&gt; A i (finRotate (d + 1) j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-718c11f2ff62d893">
+<h3><a href="#d-718c11f2ff62d893">TopComb.FairDivision.rent_division_after_deletions</a></h3>
+<p>Rent division with absent tenants (the rental form of Theorem 1.3 of arXiv:2110.03600). There are <code>d + 1</code> rooms and <code>n</code> potential tenants; tenant <code>i</code> accepts the room <code>j</code> at the prices <code>p ∈ A i j</code>, for closed sets <code>A i j</code>. For each price distribution any <code>n - r + 1</code> tenants include one who accepts some room, and if some room is free, a tenant accepts only free rooms. Then there are prices at which, for any at most <code>⌈(r - d - 1) / (d + 1)⌉</code> absent tenants, the rooms can be rented to different present tenants who accept them.</p><pre class="source" tabindex="0"><code>theorem rent_division_after_deletions (hkr : d + 1 ≤ r) (hrn : r ≤ n)
+    (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hc : ∀ i j, IsClosed (A i j))
+    (hwill : ∀ p ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - r + 1 →
+      ∃ i ∈ S, ∃ j, p ∈ A i j)
+    (hfree : ∀ i, ∀ p ∈ simplex (Fin (d + 1)), ∀ j, p j = 0 → ∀ k, p ∈ A i k → p k = 0) :
+    ∃ p ∈ simplex (Fin (d + 1)), ∀ C : Finset (Fin n),
+      C.card ≤ ⌈((r : ℝ) - (d + 1 : ℕ)) / (d + 1 : ℕ)⌉₊ →
+        ∃ π : Fin (d + 1) ↪ Fin n, ∀ j, π j ∉ C ∧ p ∈ A (π j) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L339">Source · L339 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L33">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e77caf4a40404952">
+<h3><a href="#d-e77caf4a40404952">TopComb.FairDivision.rent_division</a></h3>
+<p>Rent division for more tenants than rooms (Theorem 1.5 of arXiv:2110.03600). There are <code>d + 1</code> rooms and <code>n ≥ d + 1</code> potential tenants with closed preferences. For each price distribution any <code>n - d</code> tenants include one who accepts some room, and if some room is free, a tenant accepts only free rooms. Then there are prices and an assignment of all rooms to different tenants such that each of these tenants accepts the assigned room.</p><pre class="source" tabindex="0"><code>theorem rent_division (hdn : d + 1 ≤ n)
+    (A : Fin n → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hc : ∀ i j, IsClosed (A i j))
+    (hwill : ∀ p ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin n), S.card = n - (d + 1) + 1 →
+      ∃ i ∈ S, ∃ j, p ∈ A i j)
+    (hfree : ∀ i, ∀ p ∈ simplex (Fin (d + 1)), ∀ j, p j = 0 → ∀ k, p ∈ A i k → p k = 0) :
+    ∃ p ∈ simplex (Fin (d + 1)), ∃ π : Fin (d + 1) ↪ Fin n, ∀ j, p ∈ A (π j) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L359">Source · L359 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9643cc1f447fd6ae">
+<h3><a href="#d-9643cc1f447fd6ae">TopComb.FairDivision.rent_division_secretive</a></h3>
+<p>Rent division with a secretive tenant (the rental form of Theorem 1.2 of arXiv:2110.03600). There are <code>d + 1</code> rooms and, besides the secretive tenant, <code>N ≥ d</code> potential tenants with closed preferences; any <code>N - d + 1</code> of them include one who accepts some room, and if some room is free, a tenant accepts only free rooms. Then there are prices at which, whichever room <code>j₀</code> the secretive tenant takes, the other rooms can be rented to different tenants who accept them.</p><pre class="source" tabindex="0"><code>theorem rent_division_secretive {N : ℕ} (hdN : d ≤ N)
+    (A : Fin N → Fin (d + 1) → Set (Fin (d + 1) → ℝ)) (hc : ∀ i j, IsClosed (A i j))
+    (hwill : ∀ p ∈ simplex (Fin (d + 1)), ∀ S : Finset (Fin N), S.card = N - d + 1 →
+      ∃ i ∈ S, ∃ j, p ∈ A i j)
+    (hfree : ∀ i, ∀ p ∈ simplex (Fin (d + 1)), ∀ j, p j = 0 → ∀ k, p ∈ A i k → p k = 0) :
+    ∃ p ∈ simplex (Fin (d + 1)), ∀ j₀ : Fin (d + 1),
+      ∃ π : {j // j ≠ j₀} ↪ Fin N, ∀ j, p ∈ A (π j) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/SecretiveGuest.lean#L374">Source · L374 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SecretiveGuest.lean#L45">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FairDivision.WeakKKM/">TopComb.FairDivision.WeakKKM</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

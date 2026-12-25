@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.WreathPower.CyclicComplex · TopComb</title>
+<meta name="description" content="Lean module TopComb.WreathPower.CyclicComplex of TopComb. Cochain complexes with an action of a cyclic group, and their equivariant cohomology. Let C be a cyclic group of order p that acts on a cochain complex M⁰ → M¹ → … of modules, T the action of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.WreathPower.CyclicComplex/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.WreathPower.CyclicComplex">
+<meta property="og:description" content="Lean module TopComb.WreathPower.CyclicComplex of TopComb. Cochain complexes with an action of a cyclic group, and their equivariant cohomology. Let C be a cyclic group of order p that acts on a cochain complex M⁰ → M¹ → … of modules, T the action of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.WreathPower.CyclicComplex/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.WreathPower.CyclicComplex">
+<meta name="twitter:description" content="Lean module TopComb.WreathPower.CyclicComplex of TopComb. Cochain complexes with an action of a cyclic group, and their equivariant cohomology. Let C be a cyclic group of order p that acts on a cochain complex M⁰ → M¹ → … of modules, T the action of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CyclicComplex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cochain complexes with an action of a cyclic group, and their equivariant cohomology</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>C</code> be a cyclic group of order <code>p</code> that acts on a cochain complex <code>M⁰ → M¹ → …</code> of modules, <code>T</code> the action of a generator and <code>N = ∑ Tⁱ</code>. The equivariant cohomology <code>H*(C; M)</code> is the cohomology of the total complex over the periodic resolution of <code>C</code>: a cochain of degree <code>n</code> is a family of elements <code>A m</code> of <code>Mᵐ</code>, <code>m ≤ n</code>, and the differential is made of <code>d</code> and of the maps <code>T − 1</code> and <code>N</code> in turn. This file treats this total complex in an elementary way.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.WreathPower.CyclicComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-39dea987816b6262">
+<h3><a href="#d-39dea987816b6262">TopComb.WreathPower.CyclicComplex</a></h3>
+<p>A cochain complex with an action of the cyclic group of order <code>p</code>; <code>rot</code> is the action of a generator.</p><pre class="source" tabindex="0"><code>structure CyclicComplex (F : Type) [CommRing F] (p : ℕ) where
+   
+  obj : ℕ → Type
+  [addCommGroup : ∀ m, AddCommGroup (obj m)]
+  [module : ∀ m, Module F (obj m)]
+   
+  d : ∀ m, obj m →ₗ[F] obj (m + 1)
+  d_d : ∀ {m : ℕ} (x : obj m), d (m + 1) (d m x) = 0
+   
+  rot : ∀ m, Module.End F (obj m)
+  rot_pow : ∀ m, rot m ^ p = 1
+  rot_d : ∀ {m : ℕ} (x : obj m), rot (m + 1) (d m x) = d m (rot m x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67bd7c9d1ff57f4e">
+<h3><a href="#d-67bd7c9d1ff57f4e">TopComb.WreathPower.CyclicComplex.norm</a></h3>
+<p>The norm <code>N = ∑ Tⁱ</code>.</p><pre class="source" tabindex="0"><code>def norm (m : ℕ) : Module.End F (M.obj m) := ∑ i ∈ range p, M.rot m ^ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9474cc074090e837">
+<h3><a href="#d-9474cc074090e837">TopComb.WreathPower.CyclicComplex.op</a></h3>
+<p>The maps of the periodic resolution: <code>N</code> for even and <code>T − 1</code> for odd indices.</p><pre class="source" tabindex="0"><code>def op (j m : ℕ) : Module.End F (M.obj m) := if Even j then M.norm m else M.rot m - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9806300d72adb3a6">
+<h3><a href="#d-9806300d72adb3a6">TopComb.WreathPower.CyclicComplex.op_of_even</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_of_even {j : ℕ} (h : Even j) (m : ℕ) : M.op j m = M.norm m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df97120947c61fe6">
+<h3><a href="#d-df97120947c61fe6">TopComb.WreathPower.CyclicComplex.op_of_not_even</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_of_not_even {j : ℕ} (h : ¬ Even j) (m : ℕ) : M.op j m = M.rot m - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51f463a05cbb4a80">
+<h3><a href="#d-51f463a05cbb4a80">TopComb.WreathPower.CyclicComplex.op_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_congr {i j : ℕ} (h : Even i ↔ Even j) (m : ℕ) : M.op i m = M.op j m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5bdf68c1362416f">
+<h3><a href="#d-c5bdf68c1362416f">TopComb.WreathPower.CyclicComplex.op_add_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_add_two (j m : ℕ) : M.op (j + 2) m = M.op j m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f67f5b7a99ab47a2">
+<h3><a href="#d-f67f5b7a99ab47a2">TopComb.WreathPower.CyclicComplex.op_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_one (m : ℕ) : M.op 1 m = M.rot m - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b583cb00f7951bfe">
+<h3><a href="#d-b583cb00f7951bfe">TopComb.WreathPower.CyclicComplex.rot_sub_one_mul_norm</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_sub_one_mul_norm (m : ℕ) : (M.rot m - 1) * M.norm m = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ca75db9c81e5ea7">
+<h3><a href="#d-7ca75db9c81e5ea7">TopComb.WreathPower.CyclicComplex.norm_mul_rot_sub_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_mul_rot_sub_one (m : ℕ) : M.norm m * (M.rot m - 1) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8dd9099f6bad529">
+<h3><a href="#d-a8dd9099f6bad529">TopComb.WreathPower.CyclicComplex.op_mul_op</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_mul_op {i j : ℕ} (h : Even i ↔ ¬ Even j) (m : ℕ) : M.op i m * M.op j m = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0cfdd5953f55eac9">
+<h3><a href="#d-0cfdd5953f55eac9">TopComb.WreathPower.CyclicComplex.op_op</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_op {i j : ℕ} (h : Even i ↔ ¬ Even j) {m : ℕ} (x : M.obj m) :
+    M.op i m (M.op j m x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c320e0b7ff6d4113">
+<h3><a href="#d-c320e0b7ff6d4113">TopComb.WreathPower.CyclicComplex.map_op</a></h3>
+<p>A linear map that commutes with the actions commutes with the maps of the resolution.</p><pre class="source" tabindex="0"><code>theorem map_op {N : CyclicComplex F p} {m n : ℕ} (f : M.obj m →ₗ[F] N.obj n)
+    (hf : ∀ x, f (M.rot m x) = N.rot n (f x)) (j : ℕ) (x : M.obj m) :
+    f (M.op j m x) = N.op j n (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d2bd463d044db89">
+<h3><a href="#d-9d2bd463d044db89">TopComb.WreathPower.CyclicComplex.op_d</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_d (j : ℕ) {m : ℕ} (x : M.obj m) : M.op j (m + 1) (M.d m x) = M.d m (M.op j m x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-91b5b673ba26ea55">
+<h3><a href="#d-91b5b673ba26ea55">TopComb.WreathPower.CyclicComplex.cob</a></h3>
+<p>The coboundaries of degree <code>m</code>; in degree <code>0</code> only <code>0</code>.</p><pre class="source" tabindex="0"><code>def cob : ∀ m, Submodule F (M.obj m)
+  | 0 =&gt; ⊥
+  | m + 1 =&gt; LinearMap.range (M.d m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8df41bd626a2cbde">
+<h3><a href="#d-8df41bd626a2cbde">TopComb.WreathPower.CyclicComplex.IsCocycle</a></h3>
+<p>The cocycles of the total complex of degree <code>n</code>.</p><pre class="source" tabindex="0"><code>structure IsCocycle (n : ℕ) (A : ∀ m, M.obj m) : Prop where
+  eq_zero : ∀ m, n &lt; m → A m = 0
+  op_zero : M.op (n + 1) 0 (A 0) = 0
+  d_eq : ∀ m ≤ n, M.d m (A m) = M.op (n - m) (m + 1) (A (m + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abbd214955fa2ee2">
+<h3><a href="#d-abbd214955fa2ee2">TopComb.WreathPower.CyclicComplex.total</a></h3>
+<p>The differential of the total complex, from the families of degree <code>n - 1</code> to those of degree <code>n</code>.</p><pre class="source" tabindex="0"><code>def total (n : ℕ) (B : ∀ m, M.obj m) : ∀ m, M.obj m
+  | 0 =&gt; M.op n 0 (B 0)
+  | m + 1 =&gt; M.d m (B m) + M.op (n - (m + 1)) (m + 1) (B (m + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78e80eb1748fc8cc">
+<h3><a href="#d-78e80eb1748fc8cc">TopComb.WreathPower.CyclicComplex.IsCob</a></h3>
+<p>The coboundaries of the total complex of degree <code>n</code>.</p><pre class="source" tabindex="0"><code>def IsCob (n : ℕ) (A : ∀ m, M.obj m) : Prop :=
+  ∃ B : ∀ m, M.obj m, (∀ m, n ≤ m → B m = 0) ∧ A = M.total n B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-022db50ee7f89e59">
+<h3><a href="#d-022db50ee7f89e59">TopComb.WreathPower.CyclicComplex.mem_cob_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cob_zero {x : M.obj 0} : x ∈ M.cob 0 ↔ x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7dfacab50937068e">
+<h3><a href="#d-7dfacab50937068e">TopComb.WreathPower.CyclicComplex.mem_cob_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cob_succ {m : ℕ} {x : M.obj (m + 1)} : x ∈ M.cob (m + 1) ↔ ∃ y, M.d m y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ede34c3a535b8a8">
+<h3><a href="#d-8ede34c3a535b8a8">TopComb.WreathPower.CyclicComplex.d_eq_zero_of_mem_cob</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_eq_zero_of_mem_cob {m : ℕ} {x : M.obj m} (h : x ∈ M.cob m) : M.d m x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c6d35608fa8eaff">
+<h3><a href="#d-5c6d35608fa8eaff">TopComb.WreathPower.CyclicComplex.op_mem_cob</a></h3>
+<pre class="source" tabindex="0"><code>theorem op_mem_cob (j : ℕ) {m : ℕ} {x : M.obj m} (h : x ∈ M.cob m) : M.op j m x ∈ M.cob m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d4eb30006aff408">
+<h3><a href="#d-1d4eb30006aff408">TopComb.WreathPower.CyclicComplex.total_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_add (n : ℕ) (B B&#39; : ∀ m, M.obj m) :
+    M.total n (B + B&#39;) = M.total n B + M.total n B&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb592f0efc3780cb">
+<h3><a href="#d-eb592f0efc3780cb">TopComb.WreathPower.CyclicComplex.total_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_smul (n : ℕ) (r : F) (B : ∀ m, M.obj m) : M.total n (r • B) = r • M.total n B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a28a71c0854689a">
+<h3><a href="#d-2a28a71c0854689a">TopComb.WreathPower.CyclicComplex.isCob_total</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCob_total {n : ℕ} {B : ∀ m, M.obj m} (h : ∀ m, n ≤ m → B m = 0) :
+    M.IsCob n (M.total n B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01854fb2da0a18e7">
+<h3><a href="#d-01854fb2da0a18e7">TopComb.WreathPower.CyclicComplex.isCob_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCob_zero (n : ℕ) : M.IsCob n 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4d7dcc2731e572c">
+<h3><a href="#d-c4d7dcc2731e572c">TopComb.WreathPower.CyclicComplex.IsCob.add</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.add {n : ℕ} {A A&#39; : ∀ m, M.obj m} (h : M.IsCob n A) (h&#39; : M.IsCob n A&#39;) :
+    M.IsCob n (A + A&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e0b2fb5ea067797">
+<h3><a href="#d-3e0b2fb5ea067797">TopComb.WreathPower.CyclicComplex.IsCob.smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.smul {n : ℕ} {A : ∀ m, M.obj m} (r : F) (h : M.IsCob n A) : M.IsCob n (r • A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d3df63995b748a8">
+<h3><a href="#d-8d3df63995b748a8">TopComb.WreathPower.CyclicComplex.IsCob.neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.neg {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCob n A) : M.IsCob n (-A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f53fb966688af647">
+<h3><a href="#d-f53fb966688af647">TopComb.WreathPower.CyclicComplex.IsCob.sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.sub {n : ℕ} {A A&#39; : ∀ m, M.obj m} (h : M.IsCob n A) (h&#39; : M.IsCob n A&#39;) :
+    M.IsCob n (A - A&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2bd046eae307d08">
+<h3><a href="#d-c2bd046eae307d08">TopComb.WreathPower.CyclicComplex.IsCob.of_sub</a></h3>
+<p>A family that differs from a coboundary by a coboundary is a coboundary.</p><pre class="source" tabindex="0"><code>theorem IsCob.of_sub {n : ℕ} {A A&#39; : ∀ m, M.obj m} (h : M.IsCob n (A - A&#39;)) (h&#39; : M.IsCob n A&#39;) :
+    M.IsCob n A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3234c642de6322d">
+<h3><a href="#d-a3234c642de6322d">TopComb.WreathPower.CyclicComplex.IsCob.sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.sum {n : ℕ} {ι : Type*} {s : Finset ι} {A : ι → ∀ m, M.obj m}
+    (h : ∀ i ∈ s, M.IsCob n (A i)) : M.IsCob n (∑ i ∈ s, A i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5891b125a6a1946b">
+<h3><a href="#d-5891b125a6a1946b">TopComb.WreathPower.CyclicComplex.IsCob.apply_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.apply_eq_zero {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCob n A) {m : ℕ} (hm : n &lt; m) :
+    A m = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fce49b73a5470f2">
+<h3><a href="#d-7fce49b73a5470f2">TopComb.WreathPower.CyclicComplex.IsCob.apply_top</a></h3>
+<p>The top component of a coboundary is a coboundary.</p><pre class="source" tabindex="0"><code>theorem IsCob.apply_top {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCob n A) : A n ∈ M.cob n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bd7082d18a8ce92">
+<h3><a href="#d-7bd7082d18a8ce92">TopComb.WreathPower.CyclicComplex.IsCocycle.sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCocycle.sub {n : ℕ} {A A&#39; : ∀ m, M.obj m} (h : M.IsCocycle n A) (h&#39; : M.IsCocycle n A&#39;) :
+    M.IsCocycle n (A - A&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdc9c2eda765eefd">
+<h3><a href="#d-fdc9c2eda765eefd">TopComb.WreathPower.CyclicComplex.isCocycle_total</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCocycle_total {n : ℕ} {B : ∀ m, M.obj m} (h : ∀ m, n ≤ m → B m = 0) :
+    M.IsCocycle n (M.total n B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2aa272cb6d60f394">
+<h3><a href="#d-2aa272cb6d60f394">TopComb.WreathPower.CyclicComplex.IsCob.isCocycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.isCocycle {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCob n A) : M.IsCocycle n A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92693fda3bb9764f">
+<h3><a href="#d-92693fda3bb9764f">TopComb.WreathPower.CyclicComplex.IsCocycle.d_top</a></h3>
+<p>The top component of a cocycle is a cocycle.</p><pre class="source" tabindex="0"><code>theorem IsCocycle.d_top {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCocycle n A) : M.d n (A n) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-370af3ad02bb2535">
+<h3><a href="#d-370af3ad02bb2535">TopComb.WreathPower.CyclicComplex.IsCocycle.add_two</a></h3>
+<p>The periodicity: a cocycle of degree <code>n</code> is a cocycle of degree <code>n + 2</code>.</p><pre class="source" tabindex="0"><code>theorem IsCocycle.add_two {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCocycle n A) :
+    M.IsCocycle (n + 2) A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-914caaaa17356a9a">
+<h3><a href="#d-914caaaa17356a9a">TopComb.WreathPower.CyclicComplex.IsCob.add_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCob.add_two {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCob n A) : M.IsCob (n + 2) A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L297">Source · L297 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-494bf3edae2426b1">
+<h3><a href="#d-494bf3edae2426b1">TopComb.WreathPower.CyclicComplex.total_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_single (n k : ℕ) (b : M.obj k) (m : ℕ) : M.total n (Pi.single k b) m =
+    if h : m = k then h ▸ M.op (n - k) k b
+      else if h : m = k + 1 then h ▸ M.d k b else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6efa93e4319e3a2">
+<h3><a href="#d-e6efa93e4319e3a2">TopComb.WreathPower.CyclicComplex.total_single_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_single_self (n k : ℕ) (b : M.obj k) :
+    M.total n (Pi.single k b) k = M.op (n - k) k b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L333">Source · L333 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38710ce499836157">
+<h3><a href="#d-38710ce499836157">TopComb.WreathPower.CyclicComplex.total_single_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_single_succ (n k : ℕ) (b : M.obj k) :
+    M.total n (Pi.single k b) (k + 1) = M.d k b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L337">Source · L337 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eea854a1bb40b8b1">
+<h3><a href="#d-eea854a1bb40b8b1">TopComb.WreathPower.CyclicComplex.total_single_of_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_single_of_ne (n k : ℕ) (b : M.obj k) {m : ℕ} (h : m ≠ k) (h&#39; : m ≠ k + 1) :
+    M.total n (Pi.single k b) m = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L341">Source · L341 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0131e5a8787ee754">
+<h3><a href="#d-0131e5a8787ee754">TopComb.WreathPower.CyclicComplex.isCob_total_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCob_total_single {n k : ℕ} (h : k &lt; n) (b : M.obj k) :
+    M.IsCob n (M.total n (Pi.single k b))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b0fd11f61f84390">
+<h3><a href="#d-1b0fd11f61f84390">TopComb.WreathPower.CyclicComplex.isCocycle_single</a></h3>
+<p>An invariant cocycle of <code>Mⁿ</code> as a cocycle of the total complex.</p><pre class="source" tabindex="0"><code>theorem isCocycle_single {n : ℕ} {a : M.obj n} (hd : M.d n a = 0) (hT : M.op 1 n a = 0) :
+    M.IsCocycle n (Pi.single n a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L350">Source · L350 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd195b36cda72c29">
+<h3><a href="#d-dd195b36cda72c29">TopComb.WreathPower.CyclicComplex.isCob_single_d</a></h3>
+<p>The coboundary of an invariant element of <code>Mⁿ</code> as a coboundary of the total complex.</p><pre class="source" tabindex="0"><code>theorem isCob_single_d {n : ℕ} {a : M.obj n} (hT : M.op 1 n a = 0) :
+    M.IsCob (n + 1) (Pi.single (n + 1) (M.d n a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9cc21cad0d85de5">
+<h3><a href="#d-c9cc21cad0d85de5">TopComb.WreathPower.CyclicComplex.ExactAt</a></h3>
+<p>The complex is exact in degree <code>m</code>.</p><pre class="source" tabindex="0"><code>def ExactAt (M : CyclicComplex F p) (m : ℕ) : Prop := ∀ x : M.obj m, M.d m x = 0 → x ∈ M.cob m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2aaf311f667891dd">
+<h3><a href="#d-2aaf311f667891dd">TopComb.WreathPower.CyclicComplex.IsCocycle.exists_clear</a></h3>
+<p>Clearing the top component: if the components of a cocycle beyond <code>k</code> vanish and the component <code>k</code> is a coboundary, then the cocycle can be changed by a coboundary such that the components from <code>k</code> on vanish.</p><pre class="source" tabindex="0"><code>theorem IsCocycle.exists_clear {n k : ℕ} {A : ∀ m, M.obj m} (hA : M.IsCocycle n A)
+    (h : ∀ m, k &lt; m → A m = 0) (hk : A k ∈ M.cob k) :
+    ∃ A&#39;, M.IsCocycle n A&#39; ∧ M.IsCob n (A - A&#39;) ∧ (∀ m, k ≤ m → A&#39; m = 0) ∧
+      ∀ m, m + 1 &lt; k → A&#39; m = A m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L385">Source · L385 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-380700b3be60edfa">
+<h3><a href="#d-380700b3be60edfa">TopComb.WreathPower.CyclicComplex.IsCocycle.d_eq_zero_of_top</a></h3>
+<p>The component of the largest degree is a cocycle.</p><pre class="source" tabindex="0"><code>theorem IsCocycle.d_eq_zero_of_top {n k : ℕ} {A : ∀ m, M.obj m} (hA : M.IsCocycle n A)
+    (h : ∀ m, k &lt; m → A m = 0) : M.d k (A k) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L409">Source · L409 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54b895d638419f47">
+<h3><a href="#d-54b895d638419f47">TopComb.WreathPower.CyclicComplex.IsCocycle.exists_clear_above</a></h3>
+<p>If <code>M</code> is exact in the degrees beyond <code>q</code>, the components of a cocycle beyond <code>q</code> can be cleared.</p><pre class="source" tabindex="0"><code>theorem IsCocycle.exists_clear_above {n q : ℕ} (hM : ∀ m, q &lt; m → M.ExactAt m)
+    {A : ∀ m, M.obj m} (hA : M.IsCocycle n A) :
+    ∃ A&#39;, M.IsCocycle n A&#39; ∧ M.IsCob n (A - A&#39;) ∧ ∀ m, q &lt; m → A&#39; m = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L417">Source · L417 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b4705e497a3e8b6">
+<h3><a href="#d-7b4705e497a3e8b6">TopComb.WreathPower.CyclicComplex.IsCocycle.isCob_of_below</a></h3>
+<p>If <code>M</code> is exact in the degrees below <code>q</code>, then a cocycle without components from <code>q</code> on is a coboundary.</p><pre class="source" tabindex="0"><code>theorem IsCocycle.isCob_of_below {n q : ℕ} (hM : ∀ m, m &lt; q → M.ExactAt m)
+    {A : ∀ m, M.obj m} (hA : M.IsCocycle n A) (h : ∀ m, q ≤ m → A m = 0) : M.IsCob n A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abd44dff271e6edb">
+<h3><a href="#d-abd44dff271e6edb">TopComb.WreathPower.CyclicComplex.isCob_of_exactAt</a></h3>
+<p>If <code>M</code> is exact, so is the total complex.</p><pre class="source" tabindex="0"><code>theorem isCob_of_exactAt (hM : ∀ m, M.ExactAt m) {n : ℕ} {A : ∀ m, M.obj m}
+    (hA : M.IsCocycle n A) : M.IsCob n A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b53caeceab7a50dc">
+<h3><a href="#d-b53caeceab7a50dc">TopComb.WreathPower.CyclicComplex.exists_isCob_sub_single</a></h3>
+<p>Exact columns. Let <code>K</code> be a family of submodules that is preserved by the differential and the action such that the periodic resolution of <code>K</code> is exact. Then every cocycle with values in <code>K</code> differs from an invariant cocycle in <code>Kⁿ</code> by a coboundary.</p><pre class="source" tabindex="0"><code>theorem exists_isCob_sub_single (K : ∀ m, Submodule F (M.obj m))
+    (hd : ∀ m, ∀ x ∈ K m, M.d m x ∈ K (m + 1))
+    (hK : ∀ j m, ∀ x ∈ K m, M.op (j + 1) m x = 0 → ∃ y ∈ K m, x = M.op j m y)
+    {n : ℕ} {A : ∀ m, M.obj m} (hA : M.IsCocycle n A) (hAK : ∀ m, A m ∈ K m) :
+    ∃ a ∈ K n, M.d n a = 0 ∧ M.op 1 n a = 0 ∧ M.IsCob n (A - Pi.single n a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L457">Source · L457 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c63901f885b5114">
+<h3><a href="#d-7c63901f885b5114">TopComb.WreathPower.CyclicComplex.exists_invariant_of_isCob_single</a></h3>
+<p>Exact columns and coboundaries. If the periodic resolution of <code>M</code> is exact and an element <code>a</code> of <code>Mⁿ</code> is a coboundary of the total complex, then <code>a</code> is the coboundary of an invariant element.</p><pre class="source" tabindex="0"><code>theorem exists_invariant_of_isCob_single
+    (hM : ∀ j m, ∀ x : M.obj m, M.op (j + 1) m x = 0 → ∃ y, x = M.op j m y)
+    {n : ℕ} {a : M.obj (n + 1)} (ha : M.IsCob (n + 1) (Pi.single (n + 1) a)) :
+    ∃ b, M.op 1 n b = 0 ∧ M.d n b = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L524">Source · L524 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3de56f28c7a62cc4">
+<h3><a href="#d-3de56f28c7a62cc4">TopComb.WreathPower.CyclicComplex.Hom</a></h3>
+<p>Equivariant cochain maps.</p><pre class="source" tabindex="0"><code>structure Hom (M N : CyclicComplex F p) where
+   
+  app : ∀ m, M.obj m →ₗ[F] N.obj m
+  app_d : ∀ {m : ℕ} (x : M.obj m), app (m + 1) (M.d m x) = N.d m (app m x)
+  app_rot : ∀ {m : ℕ} (x : M.obj m), app m (M.rot m x) = N.rot m (app m x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L609">Source · L609 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e624bad6bef9b9c">
+<h3><a href="#d-0e624bad6bef9b9c">TopComb.WreathPower.CyclicComplex.Hom.app_op</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.app_op (j : ℕ) {m : ℕ} (x : M.obj m) : φ.app m (M.op j m x) = N.op j m (φ.app m x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L619">Source · L619 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-decfe7e985484b12">
+<h3><a href="#d-decfe7e985484b12">TopComb.WreathPower.CyclicComplex.Hom.family</a></h3>
+<p>The image of a family.</p><pre class="source" tabindex="0"><code>def Hom.family (A : ∀ m, M.obj m) : ∀ m, N.obj m := fun m =&gt; φ.app m (A m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L623">Source · L623 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c91059e550b6814">
+<h3><a href="#d-6c91059e550b6814">TopComb.WreathPower.CyclicComplex.Hom.family_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.family_sub (A A&#39; : ∀ m, M.obj m) :
+    φ.family (A - A&#39;) = φ.family A - φ.family A&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L625">Source · L625 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1b193bfa9b7f93d">
+<h3><a href="#d-f1b193bfa9b7f93d">TopComb.WreathPower.CyclicComplex.Hom.family_single</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.family_single (n : ℕ) (a : M.obj n) :
+    φ.family (Pi.single n a) = Pi.single n (φ.app n a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L629">Source · L629 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11304eee1db10201">
+<h3><a href="#d-11304eee1db10201">TopComb.WreathPower.CyclicComplex.Hom.family_total</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.family_total (n : ℕ) (B : ∀ m, M.obj m) :
+    φ.family (M.total n B) = N.total n (φ.family B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L636">Source · L636 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c483bbcf3e276f2">
+<h3><a href="#d-5c483bbcf3e276f2">TopComb.WreathPower.CyclicComplex.Hom.isCocycle</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.isCocycle {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCocycle n A) :
+    N.IsCocycle n (φ.family A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L646">Source · L646 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c993849f1b2ee83">
+<h3><a href="#d-6c993849f1b2ee83">TopComb.WreathPower.CyclicComplex.Hom.isCob</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.isCob {n : ℕ} {A : ∀ m, M.obj m} (h : M.IsCob n A) : N.IsCob n (φ.family A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L652">Source · L652 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-883cf6212a975ff0">
+<h3><a href="#d-883cf6212a975ff0">TopComb.WreathPower.CyclicComplex.Hom.app_mem_cob</a></h3>
+<pre class="source" tabindex="0"><code>theorem Hom.app_mem_cob {m : ℕ} {x : M.obj m} (h : x ∈ M.cob m) : φ.app m x ∈ N.cob m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L656">Source · L656 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecf3ebc1ff5bec5f">
+<h3><a href="#d-ecf3ebc1ff5bec5f">TopComb.WreathPower.CyclicComplex.Hom.IsQuasiIso</a></h3>
+<p>Maps that induce isomorphisms in cohomology.</p><pre class="source" tabindex="0"><code>structure Hom.IsQuasiIso {N : CyclicComplex F p} (φ : Hom M N) : Prop where
+  injective : ∀ {m : ℕ} (x : M.obj m), M.d m x = 0 → φ.app m x ∈ N.cob m → x ∈ M.cob m
+  surjective : ∀ {m : ℕ} (y : N.obj m), N.d m y = 0 →
+    ∃ x, M.d m x = 0 ∧ y - φ.app m x ∈ N.cob m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L668">Source · L668 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-349724c7f2ca2357">
+<h3><a href="#d-349724c7f2ca2357">TopComb.WreathPower.CyclicComplex.Previous</a></h3>
+<p>The module <code>Nᵐ⁻¹</code>, zero for <code>m = 0</code>.</p><pre class="source" tabindex="0"><code>def Previous (N : CyclicComplex F p) : ℕ → Type
+  | 0 =&gt; PUnit
+  | m + 1 =&gt; N.obj m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L678">Source · L678 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c410d251029fb1cd">
+<h3><a href="#d-c410d251029fb1cd">TopComb.WreathPower.CyclicComplex.previousD</a></h3>
+<p>The differential <code>Nᵐ⁻¹ → Nᵐ</code>.</p><pre class="source" tabindex="0"><code>def previousD (N : CyclicComplex F p) : ∀ m, Previous N m →ₗ[F] N.obj m
+  | 0 =&gt; 0
+  | m + 1 =&gt; N.d m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L691">Source · L691 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e2d85fb54c8584d">
+<h3><a href="#d-6e2d85fb54c8584d">TopComb.WreathPower.CyclicComplex.previousRot</a></h3>
+<p>The action on <code>Nᵐ⁻¹</code>.</p><pre class="source" tabindex="0"><code>def previousRot (N : CyclicComplex F p) : ∀ m, Module.End F (Previous N m)
+  | 0 =&gt; 1
+  | m + 1 =&gt; N.rot m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L696">Source · L696 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0352b3e81b2bed1">
+<h3><a href="#d-a0352b3e81b2bed1">TopComb.WreathPower.CyclicComplex.d_previousD</a></h3>
+<pre class="source" tabindex="0"><code>theorem d_previousD (N : CyclicComplex F p) :
+    ∀ m (x : Previous N m), N.d m (previousD N m x) = 0
+  | 0, _ =&gt; map_zero _
+  | _ + 1, x =&gt; N.d_d x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L700">Source · L700 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bcda57eb9d67d09">
+<h3><a href="#d-7bcda57eb9d67d09">TopComb.WreathPower.CyclicComplex.rot_previousD</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_previousD (N : CyclicComplex F p) :
+    ∀ m (x : Previous N m), N.rot m (previousD N m x) = previousD N m (previousRot N m x)
+  | 0, _ =&gt; map_zero _
+  | _ + 1, x =&gt; N.rot_d x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L705">Source · L705 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2722c393b4b9cbdb">
+<h3><a href="#d-2722c393b4b9cbdb">TopComb.WreathPower.CyclicComplex.previousRot_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem previousRot_pow (N : CyclicComplex F p) : ∀ m, previousRot N m ^ p = 1
+  | 0 =&gt; one_pow _
+  | m + 1 =&gt; N.rot_pow m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L710">Source · L710 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85a53d7dc1506e21">
+<h3><a href="#d-85a53d7dc1506e21">TopComb.WreathPower.CyclicComplex.range_previousD</a></h3>
+<pre class="source" tabindex="0"><code>theorem range_previousD (N : CyclicComplex F p) :
+    ∀ m (x : N.obj m), x ∈ N.cob m ↔ ∃ y, previousD N m y = x
+  | 0, _ =&gt; ⟨fun h =&gt; ⟨0, (mem_cob_zero.1 h).symm⟩, fun ⟨_, h⟩ =&gt; mem_cob_zero.2 h.symm⟩
+  | _ + 1, _ =&gt; mem_cob_succ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L714">Source · L714 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bcf038dc84ea201d">
+<h3><a href="#d-bcf038dc84ea201d">TopComb.WreathPower.CyclicComplex.cone</a></h3>
+<p>The mapping cone of an equivariant map.</p><pre class="source" tabindex="0"><code>def cone : CyclicComplex F p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L720">Source · L720 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-403d8bd7252e9030">
+<h3><a href="#d-403d8bd7252e9030">TopComb.WreathPower.CyclicComplex.exactAt_cone</a></h3>
+<pre class="source" tabindex="0"><code>theorem exactAt_cone (h : φ.IsQuasiIso) (m : ℕ) : (cone φ).ExactAt m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L744">Source · L744 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f15890530450f129">
+<h3><a href="#d-f15890530450f129">TopComb.WreathPower.CyclicComplex.cone_op</a></h3>
+<pre class="source" tabindex="0"><code>theorem cone_op (j : ℕ) {m : ℕ} (x : (cone φ).obj (m + 1)) :
+    (cone φ).op j (m + 1) x = ((N.op j m x.1, M.op j (m + 1) x.2) : N.obj m × M.obj (m + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L765">Source · L765 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90a147eb2057c5f4">
+<h3><a href="#d-90a147eb2057c5f4">TopComb.WreathPower.CyclicComplex.cone_op_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem cone_op_zero (j : ℕ) (x : (cone φ).obj 0) : ((cone φ).op j 0 x).2 = M.op j 0 x.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L773">Source · L773 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e39b093544682e1">
+<h3><a href="#d-0e39b093544682e1">TopComb.WreathPower.CyclicComplex.coneFamily</a></h3>
+<p>The family in the mapping cone with the components <code>B (m - 1)</code> and <code>A m</code>.</p><pre class="source" tabindex="0"><code>def coneFamily (B : ∀ m, N.obj m) (A : ∀ m, M.obj m) : ∀ m, (cone φ).obj m
+  | 0 =&gt; ((0 : Previous N 0), A 0)
+  | m + 1 =&gt; ((B m, A (m + 1)) : N.obj m × M.obj (m + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L778">Source · L778 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a164010ebc4d78c">
+<h3><a href="#d-7a164010ebc4d78c">TopComb.WreathPower.CyclicComplex.Hom.IsQuasiIso.isCob_of_family</a></h3>
+<p>Quasi-isomorphisms are injective in equivariant cohomology.</p><pre class="source" tabindex="0"><code>theorem Hom.IsQuasiIso.isCob_of_family (h : φ.IsQuasiIso) {n : ℕ} {A : ∀ m, M.obj m}
+    (hA : M.IsCocycle n A) (hφ : N.IsCob n (φ.family A)) : M.IsCob n A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L785">Source · L785 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2de79a53aa7522b4">
+<h3><a href="#d-2de79a53aa7522b4">TopComb.WreathPower.CyclicComplex.Hom.IsQuasiIso.exists_isCocycle</a></h3>
+<p>Quasi-isomorphisms are surjective in equivariant cohomology.</p><pre class="source" tabindex="0"><code>theorem Hom.IsQuasiIso.exists_isCocycle (h : φ.IsQuasiIso) {n : ℕ} {A : ∀ m, N.obj m}
+    (hA : N.IsCocycle n A) : ∃ A&#39;, M.IsCocycle n A&#39; ∧ N.IsCob n (A - φ.family A&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathPower/CyclicComplex.lean#L812">Source · L812 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.BigOperators.Intervals</span><span class="ref muted">Mathlib.Algebra.Ring.GeomSum</span><span class="ref muted">Mathlib.Algebra.Module.LinearMap.End</span><span class="ref muted">Mathlib.Algebra.Module.Submodule.Ker</span><span class="ref muted">Mathlib.Algebra.CharP.Lemmas</span><span class="ref muted">Mathlib.Tactic.Abel</span><span class="ref muted">Mathlib.Tactic.LinearCombination</span><span class="ref muted">Mathlib.Tactic.NoncommRing</span><span class="ref muted">Mathlib.LinearAlgebra.Prod</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.WreathPower.Periodicity/">TopComb.WreathPower.Periodicity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

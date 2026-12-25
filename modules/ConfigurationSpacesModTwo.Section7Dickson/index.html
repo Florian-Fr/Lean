@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfigurationSpacesModTwo.Section7Dickson · TopComb</title>
+<meta name="description" content="Lean module ConfigurationSpacesModTwo.Section7Dickson of the formalization of Cohomology of configuration spaces mod 2. The Dickson algebra (Section 7.2). The polynomial ring 𝔽₂[x_1, …, x_m] is MvPolynomial (Fin m) (ZMod 2); the variable x_{j+1} is X j.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/ConfigurationSpacesModTwo.Section7Dickson/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ConfigurationSpacesModTwo.Section7Dickson">
+<meta property="og:description" content="Lean module ConfigurationSpacesModTwo.Section7Dickson of the formalization of Cohomology of configuration spaces mod 2. The Dickson algebra (Section 7.2). The polynomial ring 𝔽₂[x_1, …, x_m] is MvPolynomial (Fin m) (ZMod 2); the variable x_{j+1} is X j.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/ConfigurationSpacesModTwo.Section7Dickson/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ConfigurationSpacesModTwo.Section7Dickson">
+<meta name="twitter:description" content="Lean module ConfigurationSpacesModTwo.Section7Dickson of the formalization of Cohomology of configuration spaces mod 2. The Dickson algebra (Section 7.2). The polynomial ring 𝔽₂[x_1, …, x_m] is MvPolynomial (Fin m) (ZMod 2); the variable x_{j+1} is X j.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/ConfigurationSpacesModTwo/">ConfigurationSpacesModTwo</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section7Dickson</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Cohomology of configuration spaces mod 2 &nbsp; / &nbsp; Module</span>
+<h1>The Dickson algebra (Section 7.2)</h1>
+
+<p>The polynomial ring <code>𝔽₂[x_1, …, x_m]</code> is <code>MvPolynomial (Fin m) (ZMod 2)</code>; the variable <code>x_{j+1}</code> is <code>X j</code>. A matrix <code>g</code> acts by the linear substitution <code>x_j ↦ ∑_i g_{ij} x_i</code>, and <code>invariants G</code> is the ring of invariants of a subgroup <code>G</code> of <code>GL_m(𝔽₂)</code>. The polynomial <code>h_{r+1}</code> is <code>flagProduct m r</code>, the Dickson invariant <code>d_{m,i}</code> is <code>dicksonInvariant (Fin m) (ZMod 2) i</code>, the change of variables <code>χ_m</code> is <code>reversal m</code>, and <code>k_{r+1} = χ_m(h_{r+1})</code> is <code>upperOrbit (ZMod 2) r</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import ConfigurationSpacesModTwo.Section7Dickson</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-162cdbc4a6a49399">
+<h3><a href="#d-162cdbc4a6a49399">ConfigurationSpacesModTwo.theorem_7_12</a></h3>
+<p>Theorem 7.12. The ring <code>H_m</code> of invariants of the group <code>L_m(𝔽₂)</code> of lower triangular matrices with ones on the diagonal is the polynomial ring on <code>h_1, …, h_m</code>, where <code>h_i = ∏_{v ∈ V_{i-1}} (x_{m-i+1} + v)</code> has degree <code>2^{i-1}</code> and <code>V_{i-1}</code> is the span of the last <code>i - 1</code> variables. Here <code>r = i - 1</code>, and the variable <code>x_{m-i+1}</code> is <code>X r.rev</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_7_12 (m : ℕ) :
+    (∀ r : Fin m, flagProduct m r =
+      ∏ c : {i // r.rev &lt; i} → ZMod 2,
+        (MvPolynomial.X r.rev + ∑ i, c i • MvPolynomial.X (i : Fin m))) ∧
+    (∀ r : Fin m, (flagProduct m r).IsHomogeneous (2 ^ (r : ℕ))) ∧
+    AlgebraicIndependent (ZMod 2) (flagProduct m) ∧
+    invariants (lowerUnitriangular (Fin m) (ZMod 2)) =
+      Algebra.adjoin (ZMod 2) (Set.range (flagProduct m))</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-162cdbc4a6a49399/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cde1375c5e9593b7">
+<h3><a href="#d-cde1375c5e9593b7">ConfigurationSpacesModTwo.theorem_7_13</a></h3>
+<p>Theorem 7.13. Let <code>d_{m,0}, …, d_{m,m}</code> be the coefficients in <code>∏_{v ∈ V} (T + v) = ∑_{i ≤ m} d_{m,i} T^{2^i}</code>. Then <code>deg d_{m,i} = 2^m - 2^i</code>, <code>d_{m,m} = 1</code>, and the ring <code>D_m</code> of invariants of <code>GL_m(𝔽₂)</code> is the polynomial ring on <code>d_{m,0}, …, d_{m,m-1}</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_7_13 (m : ℕ) :
+    (∏ c : Fin m → ZMod 2, (Polynomial.X + Polynomial.C (linForm c)) = ∑ i ∈ range (m + 1),
+      Polynomial.C (dicksonInvariant (Fin m) (ZMod 2) i) * Polynomial.X ^ 2 ^ i) ∧
+    (∀ i ≤ m, (dicksonInvariant (Fin m) (ZMod 2) i).totalDegree = 2 ^ m - 2 ^ i) ∧
+    dicksonInvariant (Fin m) (ZMod 2) m = 1 ∧
+    AlgebraicIndependent (ZMod 2) (fun i : Fin m ↦ dicksonInvariant (Fin m) (ZMod 2) i) ∧
+    invariants (⊤ : Subgroup (Matrix.GeneralLinearGroup (Fin m) (ZMod 2))) =
+      Algebra.adjoin (ZMod 2) (Set.range fun i : Fin m ↦ dicksonInvariant (Fin m) (ZMod 2) i)</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-cde1375c5e9593b7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L26">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eef1a1b242b091be">
+<h3><a href="#d-eef1a1b242b091be">ConfigurationSpacesModTwo.proposition_7_14</a></h3>
+<p>Proposition 7.14. <code>d_{m,i} = χ_m(d_{m-1,i}) h_m + χ_m(d_{m-1,i-1})²</code> for <code>0 ≤ i ≤ m - 1</code>, with <code>d_{m-1,-1} = 0</code>; the number <code>m</code> is written as <code>m + 1</code>, and the case <code>i = 0</code> is stated separately. The Dickson invariants in <code>m</code> variables are taken in the first <code>m</code> of the <code>m + 1</code> variables.</p><pre class="source" tabindex="0"><code>theorem proposition_7_14 (m : ℕ) :
+    dicksonInvariant (Fin (m + 1)) (ZMod 2) 0 =
+      reversal (m + 1) (rename Fin.castSucc (dicksonInvariant (Fin m) (ZMod 2) 0)) *
+        flagProduct (m + 1) (Fin.last m) ∧
+    ∀ i, dicksonInvariant (Fin (m + 1)) (ZMod 2) (i + 1) =
+      reversal (m + 1) (rename Fin.castSucc (dicksonInvariant (Fin m) (ZMod 2) (i + 1))) *
+          flagProduct (m + 1) (Fin.last m) +
+        reversal (m + 1) (rename Fin.castSucc (dicksonInvariant (Fin m) (ZMod 2) i)) ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-eef1a1b242b091be/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L34">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7941d603c53a2e19">
+<h3><a href="#d-7941d603c53a2e19">ConfigurationSpacesModTwo.equation_113</a></h3>
+<p>The relation (113): <code>d_{m,i} = d_{m-1,i} k_m + d_{m-1,i-1}²</code>, written as in <code>proposition_7_14</code>.</p><pre class="source" tabindex="0"><code>theorem equation_113 (m : ℕ) :
+    dicksonInvariant (Fin (m + 1)) (ZMod 2) 0 =
+      rename Fin.castSucc (dicksonInvariant (Fin m) (ZMod 2) 0) *
+        upperOrbit (ZMod 2) (Fin.last m) ∧
+    ∀ i, dicksonInvariant (Fin (m + 1)) (ZMod 2) (i + 1) =
+      rename Fin.castSucc (dicksonInvariant (Fin m) (ZMod 2) (i + 1)) *
+          upperOrbit (ZMod 2) (Fin.last m) +
+        rename Fin.castSucc (dicksonInvariant (Fin m) (ZMod 2) i) ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-7941d603c53a2e19/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L42">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c7c6e648234580dc">
+<h3><a href="#d-c7c6e648234580dc">ConfigurationSpacesModTwo.invariants_upper</a></h3>
+<p>The polynomials <code>k_j = χ_m(h_j)</code> are algebraically independent, and they generate the ring of invariants of the group <code>U_m(𝔽₂)</code> of upper triangular matrices with ones on the diagonal.</p><pre class="source" tabindex="0"><code>theorem invariants_upper (m : ℕ) :
+    (∀ r, reversal m (flagProduct m r) = upperOrbit (ZMod 2) r) ∧
+      AlgebraicIndependent (ZMod 2) (upperOrbit (ZMod 2) : Fin m → _) ∧
+      invariants (TauCeti.upperUnitriangularGroup (Fin m) (ZMod 2)) =
+        Algebra.adjoin (ZMod 2) (Set.range (upperOrbit (ZMod 2) : Fin m → _))</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-c7c6e648234580dc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L50">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0a2c4830ee718276">
+<h3><a href="#d-0a2c4830ee718276">ConfigurationSpacesModTwo.equation_114</a></h3>
+<p>The formula (114): <code>d_{m,r}</code> is the sum of the monomials <code>k[J] = (k_1 ⋯ k_{j_1-1})^{2^r} (k_{j_1+1} ⋯ k_{j_2-1})^{2^{r-1}} ⋯ (k_{j_r+1} ⋯ k_m)^{2^0}</code> over the subsets <code>J = {j_1 &lt; ⋯ &lt; j_r}</code> of <code>{1, …, m}</code>: the exponent of <code>k_j</code>, <code>j ∉ J</code>, is <code>2^n</code> for the number <code>n</code> of the elements of <code>J</code> greater than <code>j</code>.</p><pre class="source" tabindex="0"><code>theorem equation_114 (m r : ℕ) :
+    dicksonInvariant (Fin m) (ZMod 2) r =
+      ∑ J ∈ powersetCard r (univ : Finset (Fin m)), ∏ j ∈ Jᶜ,
+        upperOrbit (ZMod 2) j ^ 2 ^ #(J.filter (j &lt; ·))</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-0a2c4830ee718276/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L58">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c5e63ebbe0ea266f">
+<h3><a href="#d-c5e63ebbe0ea266f">ConfigurationSpacesModTwo.equation_115</a></h3>
+<p>The formulas (115): <code>d_{m,0} = k_1 ⋯ k_m</code> and <code>d_{m,m-1} = k_1^{2^{m-1}} + ⋯ + k_m^{2^0}</code>, the second one for <code>m + 1</code> variables.</p><pre class="source" tabindex="0"><code>theorem equation_115 (m : ℕ) :
+    dicksonInvariant (Fin m) (ZMod 2) 0 = ∏ j, upperOrbit (ZMod 2) j ∧
+    dicksonInvariant (Fin (m + 1)) (ZMod 2) m =
+      ∑ j : Fin (m + 1), upperOrbit (ZMod 2) j ^ 2 ^ (m - j : ℕ)</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-c5e63ebbe0ea266f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L66">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f1f04eb45911bdcd">
+<h3><a href="#d-f1f04eb45911bdcd">ConfigurationSpacesModTwo.regularBundle_7_15</a></h3>
+<p>The bundle of the regular representation. Let <code>L_1, …, L_m</code> be line bundles over <code>X</code>, and let <code>P → X</code> be the fibre product of their double covers, on which <code>E_m = (ℤ/2)^m</code> acts. The total space of <code>regularBundle L</code> is homeomorphic to <code>P ×_{E_m} ℝ[E_m]</code>, over <code>X</code> and linearly on the fibres. In the text <code>P → X</code> is the bundle <code>EE_m → BE_m</code>.</p><pre class="source" tabindex="0"><code>theorem regularBundle_7_15 : ∃ Φ : AssociatedSpace (ProductCover L) (regularRep (Fin m → ℤˣ)) ≃ₜ
+    (regularBundle L).E.TotalSpace, ∀ p (f : EuclideanSpace ℝ (Fin m → ℤˣ)),
+      (Φ (associatedMk _ (p, f))).1 = (ProductCover.base L p,
+        ∑ e, f e • regularVec L (ProductCover.coord L) (e⁻¹ • p))</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-f1f04eb45911bdcd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L74">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2fb6420ecaa8f1b">
+<h3><a href="#d-e2fb6420ecaa8f1b">ConfigurationSpacesModTwo.theorem_7_15</a></h3>
+<p>Theorem 7.15 over a space <code>X</code> with line bundles <code>L_1, …, L_m</code>: with <code>y_j = w₁(L_j)</code> the total Stiefel–Whitney class of the bundle of the regular representation of <code>E_m = (ℤ/2)^m</code> is <code>1 + d_{m,m-1} + ⋯ + d_{m,0}</code>; the class of degree <code>2^m - 2^j</code> is <code>d_{m,j}</code>, and the classes of the other degrees are zero.</p><pre class="source" tabindex="0"><code>theorem theorem_7_15 :
+    (regularBundle L).hasRank.totalSW = 1 + ∑ j ∈ range m,
+      aeval (fun i ↦ (L i).cl) (dicksonInvariant (Fin m) (ZMod 2) j) ∧
+    (∀ j ≤ m, cls (2 ^ m - 2 ^ j) ((regularBundle L).hasRank.sw (2 ^ m - 2 ^ j)) =
+      aeval (fun i ↦ (L i).cl) (dicksonInvariant (Fin m) (ZMod 2) j)) ∧
+    ∀ n, (∀ j ≤ m, n ≠ 2 ^ m - 2 ^ j) → (regularBundle L).hasRank.sw n = 0</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-e2fb6420ecaa8f1b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L134">Source · L134 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L82">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-31a04c2e39d48e8e">
+<h3><a href="#d-31a04c2e39d48e8e">ConfigurationSpacesModTwo.theorem_7_15_universal</a></h3>
+<p>Theorem 7.15 for <code>BE_m = (ℝP^∞)^m</code>: the class <code>1 + d_{m,m-1} + ⋯ + d_{m,0}</code> in the generators of <code>H*(BE_m; 𝔽₂) = 𝔽₂[y_1, …, y_m]</code> is the only class of <code>(ℝP^∞)^m</code> whose image under the classifying map of the canonical line bundles over <code>(ℝP^k)^m</code> is, for all <code>k</code>, the total Stiefel–Whitney class of the bundle of the regular representation.</p><pre class="source" tabindex="0"><code>theorem theorem_7_15_universal (m : ℕ) (w : HRing (Fin m → InfiniteProjective)) :
+    (∀ k, pullRing (classifyingMapPi (canonicalLineCovers m k)) w =
+      (regularBundle (canonicalLineCovers m k)).hasRank.totalSW) ↔
+    w = 1 + ∑ j ∈ range m, aeval infiniteProjectiveClass (dicksonInvariant (Fin m) (ZMod 2) j)</code></pre>
+<div class="actions">
+<a href="../../results/equivariant-cohomology-configuration-spaces/d-31a04c2e39d48e8e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/ConfigurationSpacesModTwo/Section7Dickson.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/equivariant-cohomology-configuration-spaces/AuditSection7Dickson.lean#L90">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.InvariantTheory.DicksonModTwo/">TopComb.InvariantTheory.DicksonModTwo</a><a class="ref" href="../../modules/TopComb.InvariantTheory.RegularBundleAssociated/">TopComb.InvariantTheory.RegularBundleAssociated</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

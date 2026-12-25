@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.OrbitDegree.TypeSum · TopComb</title>
+<meta name="description" content="Lean module TopComb.Index.OrbitDegree.TypeSum of TopComb. The difference of the degrees as a sum over orbit types. Let a finite group G act on a compact space M with linear tubes at all points, and let V be an orthogonal representation of G.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Index.OrbitDegree.TypeSum/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Index.OrbitDegree.TypeSum">
+<meta property="og:description" content="Lean module TopComb.Index.OrbitDegree.TypeSum of TopComb. The difference of the degrees as a sum over orbit types. Let a finite group G act on a compact space M with linear tubes at all points, and let V be an orthogonal representation of G.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Index.OrbitDegree.TypeSum/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Index.OrbitDegree.TypeSum">
+<meta name="twitter:description" content="Lean module TopComb.Index.OrbitDegree.TypeSum of TopComb. The difference of the degrees as a sum over orbit types. Let a finite group G act on a compact space M with linear tubes at all points, and let V be an orthogonal representation of G.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TypeSum</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The difference of the degrees as a sum over orbit types</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let a finite group <code>G</code> act on a compact space <code>M</code> with linear tubes at all points, and let <code>V</code> be an orthogonal representation of <code>G</code>. Let <code>φ</code> and <code>ψ</code> be equivariant maps from <code>M</code> to the unit sphere of <code>V</code> which are related by an equivariant homotopy on a closed invariant set <code>N</code>, and suppose that for the isotropy groups <code>K</code> of the points outside <code>N</code> the dimension of <code>M^K</code> is at most that of the unit sphere of <code>V^K</code>. For each orbit type <code>(K)</code> outside <code>N</code> for which the two dimensions are equal,…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.OrbitDegree.TypeSum</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1530640724895650">
+<h3><a href="#d-1530640724895650">TopComb.OrbitDegree.IsLocallyLinear</a></h3>
+<p>Locally linear actions (locally smooth actions in the sense of Bredon, *Introduction to Compact Transformation Groups*, IV.1): at each point there is a linear tube, given by an orthogonal representation of the isotropy group.</p><pre class="source" tabindex="0"><code>def IsLocallyLinear (G M : Type*) [Group G] [TopologicalSpace M] [MulAction G M] : Prop :=
+  ∀ a : M, ∃ (T : Type) (_ : NormedAddCommGroup T) (_ : InnerProductSpace ℝ T)
+    (_ : FiniteDimensional ℝ T) (τ : LinearTube M T (stabilizer G a) a), τ.IsTube</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c4ff438279f015b">
+<h3><a href="#d-0c4ff438279f015b">TopComb.OrbitDegree.LinearTube.restrict</a></h3>
+<p>The restriction of a linear chart to a smaller group.</p><pre class="source" tabindex="0"><code>def LinearTube.restrict {K L : Subgroup G} {a : M} (τ : LinearTube M T L a) (h : K ≤ L) :
+    LinearTube M T K a where
+  rep := τ.rep.comp (Subgroup.inclusion h)
+  e := τ.e
+  isOpenEmbedding := τ.isOpenEmbedding
+  apply_zero := τ.apply_zero
+  apply_smul k t := τ.apply_smul (Subgroup.inclusion h k) t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37f28ebdc79f059e">
+<h3><a href="#d-37f28ebdc79f059e">TopComb.OrbitDegree.finrank_eq_of_isOpenEmbedding_of_eq</a></h3>
+<p>Two normed spaces with open embeddings into one space with a common value have the same dimension.</p><pre class="source" tabindex="0"><code>theorem finrank_eq_of_isOpenEmbedding_of_eq {X A B : Type*} [TopologicalSpace X]
+    [NormedAddCommGroup A] [NormedSpace ℝ A] [FiniteDimensional ℝ A] [NormedAddCommGroup B]
+    [NormedSpace ℝ B] [FiniteDimensional ℝ B] {j : A → X} {k : B → X} (hj : IsOpenEmbedding j)
+    (hk : IsOpenEmbedding k) {u : A} {v : B} (h : j u = k v) : finrank ℝ A = finrank ℝ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b24be3151feb6f61">
+<h3><a href="#d-b24be3151feb6f61">TopComb.OrbitDegree.DimLE</a></h3>
+<p>The dimension of the fixed set of the isotropy group <code>K</code> of <code>a</code> near <code>a</code> is at most the dimension of the unit sphere of <code>V^K</code>.</p><pre class="source" tabindex="0"><code>def DimLE (a : M) : Prop :=
+  ∀ (T : Type) (_ : NormedAddCommGroup T) (_ : InnerProductSpace ℝ T) (_ : FiniteDimensional ℝ T)
+    (τ : LinearTube M T (stabilizer G a) a),
+    finrank ℝ τ.fix + 1 ≤ finrank ℝ (fixedVec ρ (stabilizer G a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88db5eb40a9faecc">
+<h3><a href="#d-88db5eb40a9faecc">TopComb.OrbitDegree.DimEq</a></h3>
+<p>The dimension of the fixed set of the isotropy group <code>K</code> of <code>a</code> near <code>a</code> is equal to the dimension of the unit sphere of <code>V^K</code>.</p><pre class="source" tabindex="0"><code>def DimEq (a : M) : Prop :=
+  ∃ (T : Type) (_ : NormedAddCommGroup T) (_ : InnerProductSpace ℝ T) (_ : FiniteDimensional ℝ T)
+    (τ : LinearTube M T (stabilizer G a) a),
+    finrank ℝ τ.fix + 1 = finrank ℝ (fixedVec ρ (stabilizer G a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1db776856bea30e">
+<h3><a href="#d-e1db776856bea30e">TopComb.OrbitDegree.exists_normalModel_of_dimLE</a></h3>
+<p>Normal models under the inequality of the dimensions. If the inequality holds outside a closed set <code>N</code>, there is a normal model at every point outside <code>N</code> for which the dimensions are equal.</p><pre class="source" tabindex="0"><code>theorem exists_normalModel_of_dimLE [Finite G] (hM : IsLocallyLinear G M) {N : Set M}
+    (hN : IsClosed N) (hd : ∀ x ∉ N, DimLE ρ x) {a : M} (ha : a ∉ N) {T : Type}
+    [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
+    (τ : LinearTube M T (stabilizer G a) a) (hτ : τ.IsTube)
+    (h : finrank ℝ τ.fix + 1 = finrank ℝ (fixedVec ρ (stabilizer G a))) :
+    Nonempty (NormalModel τ ρ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeFormula.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9045f2a4725221de">
+<h3><a href="#d-9045f2a4725221de">TopComb.OrbitDegree.NormalModel.hasOrbitCoeff</a></h3>
+<p>The coefficients of a point of the orbit type of a given normal model are those of the model, up to one sign.</p><pre class="source" tabindex="0"><code>theorem NormalModel.hasOrbitCoeff [Finite G] (hM : IsLocallyLinear G M) {K : Subgroup G} {a : M}
+    {T : Type} [NormedAddCommGroup T] [InnerProductSpace ℝ T] [FiniteDimensional ℝ T]
+    {τ : LinearTube M T K a} (D : NormalModel τ ρ)
+    (hK : IsPreconnected (fixedSubMulAction K M : Set M)) {y : M} (hy : stabilizer G y = K) :
+    ∃ ε : ℤ, (ε = 1 ∨ ε = -1) ∧ HasOrbitCoeff ρ y fun _ r =&gt; ε * r.orbitCoeff D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeFormula.lean#L86">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1da1bcfdbe20dfa6">
+<h3><a href="#d-1da1bcfdbe20dfa6">TopComb.OrbitDegree.exists_degree_sub_eq_sum_types</a></h3>
+<p>The degrees of equivariant maps on the fixed sets, Theorem 3.1 of Kushkuley and Balanov, *Geometric Methods in Degree Theory for Equivariant Maps* (p. 48), for finite groups. Let the action of <code>G</code> on <code>M</code> be locally linear, let <code>φ</code> and <code>ψ</code> be equivariant maps to the unit sphere of <code>V</code> which are related on the closed invariant set <code>N</code>, and let <code>dim M^K ≤ dim S(V^K)</code> hold for the isotropy groups of the points outside <code>N</code>. Let normal models <code>D i</code> be given for finitely many groups <code>K i</code> with connected fixed sets, among them groups of all orbit types outside <code>N</code> for which the two dimensions are equal. There are integers <code>b i</code> such that, for all subgroups <code>H</code> at once, the difference of the degrees of <code>ψ</code> and <code>φ</code> on the <code>H</code>-fixed points is the sum of the products of <code>b i</code> and of the coefficient of the <code>i</code>-th orbit type.</p><pre class="source" tabindex="0"><code>theorem exists_degree_sub_eq_sum_types [Finite G] (hM : IsLocallyLinear G M)
+    {φ ψ : C(M, sphere (0 : V) 1)} (hφ : IsEquiv ρ φ) (hψ : IsEquiv ρ ψ) {N : Set M}
+    (hN : IsClosed N) (hNi : ∀ g : G, ∀ x ∈ N, g • x ∈ N) (h : Related ρ N φ ψ)
+    (hd : ∀ x ∉ N, DimLE ρ x) {ι : Type*} [Fintype ι] {K : ι → Subgroup G} {a : ι → M}
+    {T : ι → Type} [∀ i, NormedAddCommGroup (T i)] [∀ i, InnerProductSpace ℝ (T i)]
+    [∀ i, FiniteDimensional ℝ (T i)] {τ : ∀ i, LinearTube M (T i) (K i) (a i)}
+    (D : ∀ i, NormalModel (τ i) ρ) (hK : ∀ i, IsPreconnected (fixedSubMulAction (K i) M : Set M))
+    (hcov : ∀ x ∉ N, DimEq ρ x → ∃ i, orbitTypeOf G x = OrbitType.mk (K i)) :
+    ∃ b : ι → ℤ, ∀ (H : Subgroup G) (r : FixedRow ρ M H),
+      r.deg ψ hψ - r.deg φ hφ = ∑ i, b i * r.orbitCoeff (D i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegree/TypeSum.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeFormula.lean#L94">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.OrbitInduction/">TopComb.Index.OrbitDegree.OrbitInduction</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.CoefficientTransport/">TopComb.Index.OrbitDegree.CoefficientTransport</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.NormalModelExists/">TopComb.Index.OrbitDegree.NormalModelExists</a></details>
+<details><summary>Directly imported by (10)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.ManifoldClassification.OtherTypes/">TopComb.EquivariantHopf.ManifoldClassification.OtherTypes</a><a class="ref" href="../../modules/TopComb.EquivariantZeros.TubeZeros/">TopComb.EquivariantZeros.TubeZeros</a><a class="ref" href="../../modules/TopComb.Index.FixedSetOrientation.RepresentationCharts/">TopComb.Index.FixedSetOrientation.RepresentationCharts</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.FixedDimension/">TopComb.Index.OrbitDegree.FixedDimension</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.LocallyLinear/">TopComb.Index.OrbitDegree.LocallyLinear</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.PGroup/">TopComb.Index.OrbitDegree.PGroup</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCompact.WeylCoefficient/">TopComb.Index.OrbitDegreeCompact.WeylCoefficient</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.Collapse/">TopComb.Index.OrbitDegreeCorollaries.Collapse</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.GenericVectors/">TopComb.Index.OrbitDegreeCorollaries.GenericVectors</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.ModelComparison/">TopComb.Index.OrbitDegreeCorollaries.ModelComparison</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

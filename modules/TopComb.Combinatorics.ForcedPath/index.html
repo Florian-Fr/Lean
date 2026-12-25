@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.ForcedPath · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.ForcedPath of TopComb. Forced paths in graphs of maximal degree two. In a graph in which every vertex has at most two neighbours, a path that starts in a vertex a₀ with exactly one neighbour is forced in every step, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.ForcedPath/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.ForcedPath">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.ForcedPath of TopComb. Forced paths in graphs of maximal degree two. In a graph in which every vertex has at most two neighbours, a path that starts in a vertex a₀ with exactly one neighbour is forced in every step, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.ForcedPath/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.ForcedPath">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.ForcedPath of TopComb. Forced paths in graphs of maximal degree two. In a graph in which every vertex has at most two neighbours, a path that starts in a vertex a₀ with exactly one neighbour is forced in every step, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ForcedPath</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Forced paths in graphs of maximal degree two</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>In a graph in which every vertex has at most two neighbours, a path that starts in a vertex <code>a₀</code> with exactly one neighbour is forced in every step, and it ends in another vertex with exactly one neighbour (<code>TopComb.exists_isForcedPath</code>). This is <code>TopComb.exists_isDoorPath</code> for graphs.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.ForcedPath</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Combinatorics/ForcedPath.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8a4f07106233ed94">
+<h3><a href="#d-8a4f07106233ed94">TopComb.IsForcedPath</a></h3>
+<p>The path <code>room 0, …, room M</code> in the graph <code>G</code> starts in <code>a₀</code> and repeats no vertex; the only neighbours of <code>room k</code> are <code>room (k + 1)</code>, for <code>k &lt; M</code>, and <code>room (k - 1)</code>, for <code>k &gt; 0</code>. So every step is forced, and the path cannot be continued.</p><pre class="source" tabindex="0"><code>structure IsForcedPath (G : SimpleGraph A) (a₀ : A) (M : ℕ) (room : ℕ → A) : Prop where
+  start : room 0 = a₀
+  injOn : ∀ j ≤ M, ∀ k ≤ M, room j = room k → j = k
+  adj_iff : ∀ k ≤ M, ∀ a, G.Adj (room k) a ↔
+    (k &lt; M ∧ a = room (k + 1)) ∨ (0 &lt; k ∧ a = room (k - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Combinatorics/ForcedPath.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e54ff8efd29c437">
+<h3><a href="#d-8e54ff8efd29c437">TopComb.exists_isForcedPath</a></h3>
+<p>Forced paths. If only finitely many vertices have neighbours, every vertex has at most two neighbours and <code>a₀</code> has exactly one, then there is a forced path of length <code>M &gt; 0</code> that starts in <code>a₀</code>. It ends in a vertex with exactly one neighbour.</p><pre class="source" tabindex="0"><code>theorem exists_isForcedPath {G : SimpleGraph A} {a₀ : A} (hfin : {a | ∃ b, G.Adj a b}.Finite)
+    (hdeg : ∀ a b, G.Adj a b → ∃ b&#39;, ∀ x, G.Adj a x ↔ x = b ∨ x = b&#39;)
+    (hstart : ∃ b, ∀ x, G.Adj a₀ x ↔ x = b) :
+    ∃ (M : ℕ) (room : ℕ → A), 0 &lt; M ∧ IsForcedPath G a₀ M room</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Combinatorics/ForcedPath.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SpernerTuckerPaths.lean#L23">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.DoorPath/">TopComb.Combinatorics.DoorPath</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Simplicial.TuckerPath/">TopComb.Simplicial.TuckerPath</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

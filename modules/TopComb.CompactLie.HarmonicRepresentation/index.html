@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CompactLie.HarmonicRepresentation · TopComb</title>
+<meta name="description" content="Lean module TopComb.CompactLie.HarmonicRepresentation of TopComb. The representation of the rotation group on spherical harmonics. The rotation group SO(ι) acts on the space H(ι, l) of the homogeneous harmonic polynomials of degree l with real …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CompactLie.HarmonicRepresentation/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CompactLie.HarmonicRepresentation">
+<meta property="og:description" content="Lean module TopComb.CompactLie.HarmonicRepresentation of TopComb. The representation of the rotation group on spherical harmonics. The rotation group SO(ι) acts on the space H(ι, l) of the homogeneous harmonic polynomials of degree l with real …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CompactLie.HarmonicRepresentation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CompactLie.HarmonicRepresentation">
+<meta name="twitter:description" content="Lean module TopComb.CompactLie.HarmonicRepresentation of TopComb. The representation of the rotation group on spherical harmonics. The rotation group SO(ι) acts on the space H(ι, l) of the homogeneous harmonic polynomials of degree l with real …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">HarmonicRepresentation</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The representation of the rotation group on spherical harmonics</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The rotation group <code>SO(ι)</code> acts on the space <code>H(ι, l)</code> of the homogeneous harmonic polynomials of degree <code>l</code> with real coefficients by <code>(g f)(u) = f(g⁻¹ u)</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CompactLie.HarmonicRepresentation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-06f964b310c41991">
+<h3><a href="#d-06f964b310c41991">TopComb.Harmonic.harmonicRep</a></h3>
+<p>The representation of <code>SO(ι)</code> on the harmonic polynomials of degree <code>l</code>, <code>(g f)(u) = f(g⁻¹ u)</code>.</p><pre class="source" tabindex="0"><code>def harmonicRep (l : ℕ) : Representation ℝ (specialOrthogonalGroup ι ℝ) (harmonics ι ℝ l) where
+  toFun g := (subst (g : Matrix ι ι ℝ)ᵀ).toLinearMap.restrict fun _ hp =&gt;
+    subst_mem_harmonics (by rw [transpose_transpose, BlockTorus.coe_transpose_mul]) hp
+  map_one&#39; := LinearMap.ext fun p =&gt; Subtype.ext (by
+    change subst ((1 : Matrix ι ι ℝ)ᵀ) p.1 = p.1
+    rw [transpose_one, subst_one])
+  map_mul&#39; g h := LinearMap.ext fun p =&gt; Subtype.ext (by
+    change subst (((g : Matrix ι ι ℝ) * (h : Matrix ι ι ℝ))ᵀ) p.1 =
+      subst ((g : Matrix ι ι ℝ)ᵀ) (subst ((h : Matrix ι ι ℝ)ᵀ) p.1)
+    rw [transpose_mul, subst_subst])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphericalHarmonics.lean#L100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b1d3c681d0b417f">
+<h3><a href="#d-3b1d3c681d0b417f">TopComb.Harmonic.coe_harmonicRep</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_harmonicRep {l : ℕ} (g : specialOrthogonalGroup ι ℝ) (p : harmonics ι ℝ l) :
+    (harmonicRep ι l g p : MvPolynomial ι ℝ) = subst (g : Matrix ι ι ℝ)ᵀ p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d92188dde2f3bfc">
+<h3><a href="#d-3d92188dde2f3bfc">TopComb.Harmonic.eval_harmonicRep</a></h3>
+<p>The action on the harmonic polynomials is <code>(g f)(u) = f(g⁻¹ u)</code>.</p><pre class="source" tabindex="0"><code>theorem eval_harmonicRep {l : ℕ} (g : specialOrthogonalGroup ι ℝ) (p : harmonics ι ℝ l)
+    (u : ι → ℝ) : eval u (harmonicRep ι l g p : MvPolynomial ι ℝ) =
+      eval (((g⁻¹ : specialOrthogonalGroup ι ℝ) : Matrix ι ι ℝ) *ᵥ u) (p : MvPolynomial ι ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphericalHarmonics.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d467ca7e40302b79">
+<h3><a href="#d-d467ca7e40302b79">TopComb.Harmonic.differentiable_coeff_subst</a></h3>
+<pre class="source" tabindex="0"><code>theorem differentiable_coeff_subst (p : MvPolynomial ι ℝ) (d : ι →₀ ℕ) :
+    Differentiable ℝ fun A : Matrix ι ι ℝ =&gt; (subst A p).coeff d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0f03be99f990836">
+<h3><a href="#d-f0f03be99f990836">TopComb.Harmonic.differentiable_linearMap_subst</a></h3>
+<pre class="source" tabindex="0"><code>theorem differentiable_linearMap_subst (T : MvPolynomial ι ℝ →ₗ[ℝ] V) {l : ℕ}
+    {p : MvPolynomial ι ℝ} (hp : p.IsHomogeneous l) :
+    Differentiable ℝ fun A : Matrix ι ι ℝ =&gt; T (subst A p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b97b011efc23810">
+<h3><a href="#d-1b97b011efc23810">TopComb.Harmonic.exists_differentiable_action</a></h3>
+<p>The action on a representation isomorphic to <code>H(ι, l)</code> is the restriction of a differentiable map <code>Φ</code>, defined for all matrices.</p><pre class="source" tabindex="0"><code>theorem exists_differentiable_action {l : ℕ} (e : V ≃ₗ[ℝ] harmonics ι ℝ l) :
+    ∃ Φ : Matrix ι ι ℝ × V → V, Differentiable ℝ Φ ∧
+      ∀ (g : specialOrthogonalGroup ι ℝ) (v : V),
+        Φ ((g : Matrix ι ι ℝ), v) = e.symm (harmonicRep ι l g (e v))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphericalHarmonics.lean#L110">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d3915d4b5e5eda8f">
+<h3><a href="#d-d3915d4b5e5eda8f">TopComb.Harmonic.exists_orthogonal_model</a></h3>
+<p>There is an orthogonal representation isomorphic to <code>H(ι, l)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_orthogonal_model (l : ℕ) :
+    ∃ (N : ℕ) (ρ : specialOrthogonalGroup ι ℝ →* (EuclideanSpace ℝ (Fin N) ≃ₗᵢ[ℝ]
+      EuclideanSpace ℝ (Fin N))) (e : EuclideanSpace ℝ (Fin N) ≃ₗ[ℝ] harmonics ι ℝ l),
+      ∀ g v, e (ρ g v) = harmonicRep ι l g (e v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/CompactLie/HarmonicRepresentation.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphericalHarmonics.lean#L115">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BurnsideRingLie.Characters.SphereUnits/">TopComb.BurnsideRingLie.Characters.SphereUnits</a><a class="ref" href="../../modules/TopComb.CompactLie.SpecialOrthogonalTorus/">TopComb.CompactLie.SpecialOrthogonalTorus</a><a class="ref" href="../../modules/TopComb.RealAlg.HarmonicPolynomials/">TopComb.RealAlg.HarmonicPolynomials</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CompactLie.HarmonicLowDegree/">TopComb.CompactLie.HarmonicLowDegree</a><a class="ref" href="../../modules/TopComb.CompactLie.HarmonicWeights/">TopComb.CompactLie.HarmonicWeights</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

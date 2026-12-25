@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip of TopComb. Product strips of a manifold with involution. * TopComb.SmoothInvolution.IsLevel: an object A is a level of a function f on a manifold with an involution, by …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip of TopComb. Product strips of a manifold with involution. * TopComb.SmoothInvolution.IsLevel: an object A is a level of a function f on a manifold with an involution, by …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip of TopComb. Product strips of a manifold with involution. * TopComb.SmoothInvolution.IsLevel: an object A is a level of a function f on a manifold with an involution, by …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProductStrip</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Product strips of a manifold with involution</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.SmoothInvolution.IsLevel</code>: an object <code>A</code> is a level of a function <code>f</code> on a manifold with an involution, by an equivariant immersion that is compatible with the orientations; * <code>TopComb.SmoothInvolution.lEquivalent_of_product</code>: if the strip <code>f⁻¹[a, b]</code> is invariant and a product <code>M × [a, b]</code>, then the objects at its two ends are <code>L</code>-equivalent.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.HomotopySphereInvolutions.ProductStrip</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/HomotopySphereInvolutions/ProductStrip.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8cb2a8d53c44566e">
+<h3><a href="#d-8cb2a8d53c44566e">TopComb.SmoothInvolution.IsLevel</a></h3>
+<p>Objects as levels. Let <code>J</code> be a map of the manifold <code>W</code> with orientations <code>o</code> of <code>W</code> and <code>o'</code> of the fixed set, and let <code>f</code> be a function on <code>W</code>. The object <code>A</code> is the level <code>f⁻¹(a)</code> by the equivariant injective immersion <code>i</code>: a positive frame of <code>A</code>, preceded by a vector along which <code>f</code> increases, is positive for <code>o</code>, and likewise for the fixed sets.</p><pre class="source" tabindex="0"><code>structure IsLevel (A : SmoothInvolution n k M) (o : FixedOrientation I (id : W → W) (n + 1))
+    (o&#39; : FixedOrientation I J (k + 1)) (f : W → ℝ) (a : ℝ) (i : M → W) : Prop where
+  contMDiff : ContMDiff (𝓡 n) I ∞ i
+  injective : Function.Injective i
+  injective_mfderiv : ∀ x, Function.Injective (mfderiv (𝓡 n) I i x)
+  range_eq : range i = f ⁻¹&#39; {a}
+  apply_eq : ∀ x, i (A x) = J (i x)
+  positive : ∀ x b, A.orientation.Positive x b → ∀ ν : TangentSpace I (i x),
+    0 &lt; mvfderiv I f (i x) ν →
+      o.Positive (i x) (Fin.cons ν fun j =&gt; mfderiv (𝓡 n) I i x (b j))
+  fixedPositive : ∀ x b, A.fixedOrientation.Positive x b → ∀ ν : TangentSpace I (i x),
+    0 &lt; mvfderiv I f (i x) ν → (mfderiv I I J (i x) ν : E) = ν →
+      o&#39;.Positive (i x) (Fin.cons ν fun j =&gt; mfderiv (𝓡 n) I i x (b j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/HomotopySphereInvolutions/ProductStrip.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b17684c019cd6629">
+<h3><a href="#d-b17684c019cd6629">TopComb.SmoothInvolution.IsLevel.apply_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLevel.apply_mem {A : SmoothInvolution n k M} {i : M → W} (h : A.IsLevel o o&#39; f a i)
+    (x : M) : f (i x) = a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/HomotopySphereInvolutions/ProductStrip.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HomotopySphereInvolutions.lean#L1119">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a4209a25f6c368b5">
+<h3><a href="#d-a4209a25f6c368b5">TopComb.FixedOrientation.restrictStrip</a></h3>
+<p>The restriction of an orientation to a product strip.</p><pre class="source" tabindex="0"><code>def _root_.TopComb.FixedOrientation.restrictStrip {T : W → W} {m : ℕ} (o : FixedOrientation I T m)
+    (hΨ : IsLocalDiffeomorph (modelQ n) I ∞ Ψ) (hc : 0 &lt; c) (hT : MDifferentiable I I T)
+    {J&#39; : M × Icc (0 : ℝ) 1 → M × Icc (0 : ℝ) 1} (hJ : MDifferentiable (modelC n) (modelC n) J&#39;)
+    (h : ∀ z, Ψ (cylSlab a c (J&#39; z)) = T (Ψ (cylSlab a c z))) :
+    FixedOrientation (modelC n) J&#39; m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/HomotopySphereInvolutions/ProductStrip.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HomotopySphereInvolutions.lean#L1124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d77100c369dd7d0c">
+<h3><a href="#d-d77100c369dd7d0c">TopComb.SmoothInvolution.isCylinderEnd_of_isLevel</a></h3>
+<p>A level of <code>f</code> is an end of the cylinder <code>M × [0, 1]</code> that is embedded as a product strip.</p><pre class="source" tabindex="0"><code>theorem isCylinderEnd_of_isLevel {A : SmoothInvolution n k N} {e : N → W} {i : Icc (0 : ℝ) 1}
+    {τ : ℝ} (hA : A.IsLevel o o&#39; f τ e) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hΨ : IsLocalDiffeomorph (modelQ n) I ∞ Ψ) (hc : 0 &lt; c) (hJ : MDifferentiable I I J)
+    {J&#39; : M × Icc (0 : ℝ) 1 → M × Icc (0 : ℝ) 1} (hJd : MDifferentiable (modelC n) (modelC n) J&#39;)
+    (hJ&#39; : ∀ z, Ψ (cylSlab a c (J&#39; z)) = J (Ψ (cylSlab a c z)))
+    (hinj : Function.Injective fun z =&gt; Ψ (cylSlab a c z))
+    (hfΨ : ∀ z : M × Icc (0 : ℝ) 1, f (Ψ (cylSlab a c z)) = a + c * z.2)
+    (h : N ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ M) (hh : ∀ x, Ψ (cylSlab a c (h x, i)) = e x) :
+    A.IsCylinderEnd (o.restrictStrip (a := a) hΨ hc mdifferentiable_id (J&#39; := id)
+      mdifferentiable_id fun _ =&gt; rfl) (o&#39;.restrictStrip (a := a) hΨ hc hJ hJd hJ&#39;) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/HomotopySphereInvolutions/ProductStrip.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HomotopySphereInvolutions.lean#L1129">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a329e50962e9949d">
+<h3><a href="#d-a329e50962e9949d">TopComb.SmoothInvolution.lEquivalent_of_product</a></h3>
+<p>The two ends of a product strip are <code>L</code>-equivalent. Let <code>J</code> be a smooth involution of the manifold <code>W</code> with orientations of <code>W</code> and of the fixed set, let <code>A</code> and <code>B</code> be the levels <code>f⁻¹(a)</code> and <code>f⁻¹(b)</code>, and let <code>Ψ : M × ℝ → W</code> be a local diffeomorphism that maps <code>M × [a, b]</code> bijectively onto the invariant strip <code>f⁻¹[a, b]</code>, with <code>f(Ψ(x, t)) = t</code> and with the embedding of <code>A</code> at <code>t = a</code>. Then <code>A</code> and <code>B</code> are <code>L</code>-equivalent.</p><pre class="source" tabindex="0"><code>theorem lEquivalent_of_product [T2Space W] [CompactSpace M] {A : SmoothInvolution n k M}
+    {B : SmoothInvolution n k N} {i₀ : M → W} {i₁ : N → W} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
+    (hJ : ContMDiff I I ∞ J) (hJi : Function.Involutive J) (hab : a &lt; b)
+    (hA : A.IsLevel o o&#39; f a i₀) (hB : B.IsLevel o o&#39; f b i₁)
+    (hΨ : IsLocalDiffeomorph (modelQ n) I ∞ Ψ) (hΨ₀ : ∀ x, Ψ (x, a) = i₀ x)
+    (hfΨ : ∀ x, ∀ t ∈ Icc a b, f (Ψ (x, t)) = t)
+    (hinj : ∀ x x&#39;, ∀ t ∈ Icc a b, Ψ (x, t) = Ψ (x&#39;, t) → x = x&#39;)
+    (himg : ∀ w, f w ∈ Icc a b → ∃ x t, t ∈ Icc a b ∧ Ψ (x, t) = w)
+    (hJf : ∀ w, f w ∈ Icc a b → f (J w) ∈ Icc a b) : A.LEquivalent B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/HomotopySphereInvolutions/ProductStrip.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HomotopySphereInvolutions.lean#L1134">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.HomotopySphereInvolutions.Slab/">TopComb.TransformationGroups.HomotopySphereInvolutions.Slab</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.HomotopySphereInvolutions.FlowProduct/">TopComb.TransformationGroups.HomotopySphereInvolutions.FlowProduct</a><a class="ref" href="../../modules/TopComb.TransformationGroups.HomotopySphereInvolutions.ProductEnd/">TopComb.TransformationGroups.HomotopySphereInvolutions.ProductEnd</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

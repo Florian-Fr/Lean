@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Rips.GeodesicSpaces · TopComb</title>
+<meta name="description" content="Lean module TopComb.Rips.GeodesicSpaces of TopComb. Hausmann&#39;s theorem for geodesic spaces. J.-C. Hausmann, *On the Vietoris–Rips complexes and a cohomology theory for metric spaces*, Ann. of Math.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Rips.GeodesicSpaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Rips.GeodesicSpaces">
+<meta property="og:description" content="Lean module TopComb.Rips.GeodesicSpaces of TopComb. Hausmann&#39;s theorem for geodesic spaces. J.-C. Hausmann, *On the Vietoris–Rips complexes and a cohomology theory for metric spaces*, Ann. of Math.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Rips.GeodesicSpaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Rips.GeodesicSpaces">
+<meta name="twitter:description" content="Lean module TopComb.Rips.GeodesicSpaces of TopComb. Hausmann&#39;s theorem for geodesic spaces. J.-C. Hausmann, *On the Vietoris–Rips complexes and a cohomology theory for metric spaces*, Ann. of Math.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GeodesicSpaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hausmann's theorem for geodesic spaces</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>J.-C. Hausmann, *On the Vietoris–Rips complexes and a cohomology theory for metric spaces*, Ann. of Math. Stud. 138 (1995), 175–188, defines a number <code>r(M)</code> for a metric space <code>M</code> by properties of the shortest geodesics of length less than <code>r(M)</code>, and shows in Theorem 3.5 that the Vietoris–Rips complex of <code>M</code> at a scale below <code>r(M)</code> is homotopy equivalent to <code>M</code>. This file states the properties as <code>TopComb.Rips.HasShortGeodesics</code> and proves the theorem,…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Rips.GeodesicSpaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b6d2e79e9ea8e30c">
+<h3><a href="#d-b6d2e79e9ea8e30c">TopComb.Rips.IsShortestGeodesic</a></h3>
+<p>The map <code>γ</code> is a shortest geodesic from <code>x</code> to <code>y</code>, parametrized by arc length on the interval from <code>0</code> to <code>dist x y</code>.</p><pre class="source" tabindex="0"><code>structure IsShortestGeodesic (x y : X) (γ : ℝ → X) : Prop where
+  apply_zero : γ 0 = x
+  apply_dist : γ (dist x y) = y
+  dist_eq : ∀ s ∈ Icc 0 (dist x y), ∀ t ∈ Icc 0 (dist x y), dist (γ s) (γ t) = |s - t|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0a72bd82865456b">
+<h3><a href="#d-c0a72bd82865456b">TopComb.Rips.HasShortGeodesics</a></h3>
+<p>The conditions of Hausmann on the geodesics of length less than <code>r</code>; his number <code>r(M)</code> is the supremum of the numbers <code>r</code> with these properties. Points at distance less than <code>r</code> are joined by a shortest geodesic; balls are convex with respect to geodesics of length less than <code>r</code>; and two geodesics from the same point approach each other when they are contracted to this point. Hausmann requires in addition that points at distance less than <code>2 * r</code> are joined by a unique shortest geodesic. This is not used here.</p><pre class="source" tabindex="0"><code>structure HasShortGeodesics (r : ℝ) : Prop where
+  exists_geodesic : ∀ x y : X, dist x y &lt; r → ∃ γ, IsShortestGeodesic x y γ
+  dist_le_max : ∀ u x y : X, dist x y &lt; r → dist u x &lt; r → dist u y &lt; r → ∀ γ,
+    IsShortestGeodesic x y γ → ∀ t ∈ Icc 0 (dist x y), dist u (γ t) ≤ max (dist u x) (dist u y)
+  dist_contract_le : ∀ o x y : X, dist o x &lt; r → dist o y &lt; r → ∀ γ γ&#39;, IsShortestGeodesic o x γ →
+    IsShortestGeodesic o y γ&#39; → ∀ t ∈ Icc (0 : ℝ) 1,
+      dist (γ (t * dist o x)) (γ&#39; (t * dist o y)) ≤ dist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f901932e62a39309">
+<h3><a href="#d-f901932e62a39309">TopComb.Rips.HasShortGeodesics.point</a></h3>
+<p>The point that divides a chosen shortest geodesic from <code>o</code> to <code>x</code> in the ratio <code>t</code>.</p><pre class="source" tabindex="0"><code>noncomputable def point (o x : X) (t : ℝ) : X :=
+  if hx : dist o x &lt; R then (h.exists_geodesic o x hx).choose (t * dist o x) else x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d755d3dd16c78326">
+<h3><a href="#d-d755d3dd16c78326">TopComb.Rips.HasShortGeodesics.point_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem point_eq (hx : dist o x &lt; R) :
+    ∃ γ, IsShortestGeodesic o x γ ∧ ∀ t, h.point o x t = γ (t * dist o x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a2a1b4ea7b04add">
+<h3><a href="#d-4a2a1b4ea7b04add">TopComb.Rips.HasShortGeodesics.mul_dist_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem mul_dist_mem {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (o x : X) :
+    t * dist o x ∈ Icc 0 (dist o x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc6dd5a2361ad08a">
+<h3><a href="#d-bc6dd5a2361ad08a">TopComb.Rips.HasShortGeodesics.point_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem point_zero (hx : dist o x &lt; R) : h.point o x 0 = o</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6565d2d85f8528d6">
+<h3><a href="#d-6565d2d85f8528d6">TopComb.Rips.HasShortGeodesics.point_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem point_one (hx : dist o x &lt; R) : h.point o x 1 = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6e883142e74681e">
+<h3><a href="#d-e6e883142e74681e">TopComb.Rips.HasShortGeodesics.dist_point_point</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_point_point (hx : dist o x &lt; R) {s t : ℝ} (hs : s ∈ Icc (0 : ℝ) 1)
+    (ht : t ∈ Icc (0 : ℝ) 1) : dist (h.point o x s) (h.point o x t) = |s - t| * dist o x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d59e45d7db80702">
+<h3><a href="#d-3d59e45d7db80702">TopComb.Rips.HasShortGeodesics.dist_left_point</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_left_point (hx : dist o x &lt; R) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    dist o (h.point o x t) = t * dist o x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6e5bcb1ef81aed8">
+<h3><a href="#d-a6e5bcb1ef81aed8">TopComb.Rips.IsShortestGeodesic.initial</a></h3>
+<p>An initial piece of a shortest geodesic is a shortest geodesic.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.Rips.IsShortestGeodesic.initial {γ : ℝ → X} (hγ : IsShortestGeodesic o x γ)
+    {s : ℝ} (hs : s ∈ Icc 0 (dist o x)) :
+    dist o (γ s) = s ∧ IsShortestGeodesic o (γ s) γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4864345cff5adad">
+<h3><a href="#d-d4864345cff5adad">TopComb.Rips.HasShortGeodesics.dist_point_le</a></h3>
+<p>The distance of the points on two geodesics from <code>o</code> does not decrease in the ratio.</p><pre class="source" tabindex="0"><code>theorem dist_point_le (hx : dist o x &lt; R) (hy : dist o y &lt; R) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
+    (ht : t ≤ 1) : dist (h.point o x s) (h.point o y s) ≤ dist (h.point o x t) (h.point o y t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ab8b2f5ea6d2a97">
+<h3><a href="#d-8ab8b2f5ea6d2a97">TopComb.Rips.HasShortGeodesics.dist_point_le_dist</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_point_le_dist (hx : dist o x &lt; R) (hy : dist o y &lt; R) {t : ℝ}
+    (ht : t ∈ Icc (0 : ℝ) 1) : dist (h.point o x t) (h.point o y t) ≤ dist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92bcb03c2a4c5c42">
+<h3><a href="#d-92bcb03c2a4c5c42">TopComb.Rips.HasShortGeodesics.dist_point_lt</a></h3>
+<p>Balls of radius at most <code>R</code> are convex.</p><pre class="source" tabindex="0"><code>theorem dist_point_lt {u : X} {ρ : ℝ} (hρ : ρ ≤ R) (hx : dist o x &lt; R) (ho : dist u o &lt; ρ)
+    (hux : dist u x &lt; ρ) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) : dist u (h.point o x t) &lt; ρ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06aa5bcabbaa73ab">
+<h3><a href="#d-06aa5bcabbaa73ab">TopComb.Rips.HasShortGeodesics.exists_isCrushing</a></h3>
+<p>A set in the ball of radius <code>R</code> around <code>o</code> that contains with a point the geodesic from <code>o</code> to this point has a crushing to <code>o</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isCrushing {S : Set X} (ho : o ∈ S) (hS : ∀ x ∈ S, dist o x &lt; R)
+    (hstar : ∀ x ∈ S, ∀ t ∈ Icc (0 : ℝ) 1, h.point o x t ∈ S) :
+    ∃ H : C(S × I, S), IsCrushing H ⟨o, ho⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RipsGeodesicSpaces.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a9a82974e392f3a7">
+<h3><a href="#d-a9a82974e392f3a7">TopComb.Rips.IsCrushing.contractibleSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCrushing.contractibleSpace {Y : Type*} [PseudoMetricSpace Y] {H : C(Y × I, Y)} {o : Y}
+    (hH : IsCrushing H o) : ContractibleSpace Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a7983a185c52dfa">
+<h3><a href="#d-1a7983a185c52dfa">TopComb.Rips.nonempty_homotopyEquiv_vietorisRipsComplex_of_hasShortGeodesics</a></h3>
+<p>Hausmann's theorem for geodesic spaces. Let the geodesics of length less than <code>R</code> in the metric space <code>X</code> have the properties <code>TopComb.Rips.HasShortGeodesics</code>. Then for <code>0 &lt; r &lt; R</code> the realization of the Vietoris–Rips complex of <code>X</code> at the scale <code>r</code>, whose simplices are the finite sets of diameter less than <code>r</code>, is homotopy equivalent to <code>X</code>. J.-C. Hausmann, Ann. of Math. Stud. 138 (1995), Theorem 3.5.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_vietorisRipsComplex_of_hasShortGeodesics {R r : ℝ}
+    (h : HasShortGeodesics X R) (hr : 0 &lt; r) (hrR : r &lt; R) :
+    Nonempty ((vietorisRipsComplex X r hr).Realization ≃ₕ X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Rips/GeodesicSpaces.lean#L238">Source · L238 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RipsGeodesicSpaces.lean#L26">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.RelationFibers/">TopComb.Nerve.RelationFibers</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve/">PaperLib.AlgebraicTopology.SimplicialComplex.HomotopyNerve</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

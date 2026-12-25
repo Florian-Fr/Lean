@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KushkuleyBalanov.Chapter3.ChainExample · TopComb</title>
+<meta name="description" content="Lean module KushkuleyBalanov.Chapter3.ChainExample of the formalization of Degree theory for equivariant maps. Chapter 3, an example for the coefficients of a chain of subgroups. A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.ChainExample/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KushkuleyBalanov.Chapter3.ChainExample">
+<meta property="og:description" content="Lean module KushkuleyBalanov.Chapter3.ChainExample of the formalization of Degree theory for equivariant maps. Chapter 3, an example for the coefficients of a chain of subgroups. A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/KushkuleyBalanov.Chapter3.ChainExample/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="KushkuleyBalanov.Chapter3.ChainExample">
+<meta name="twitter:description" content="Lean module KushkuleyBalanov.Chapter3.ChainExample of the formalization of Degree theory for equivariant maps. Chapter 3, an example for the coefficients of a chain of subgroups. A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/KushkuleyBalanov/">KushkuleyBalanov</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ChainExample</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Degree theory for equivariant maps &nbsp; / &nbsp; Module</span>
+<h1>Chapter 3, an example for the coefficients of a chain of subgroups</h1>
+
+<p>A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, p. 52. In Corollary 3.9 the coefficients of suitable normal maps satisfy <code>α(L, H) = α(L, K) α(K, H)</code>. The statement <code>corollary_3_9</code> assumes that the isotropy groups in <code>L</code> are comparable with <code>K</code>, see <code>ComparableIsotropy</code>. This example shows the role of this condition.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import KushkuleyBalanov.Chapter3.ChainExample</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c33a261de263ab41">
+<h3><a href="#d-c33a261de263ab41">KushkuleyBalanov.exists_degree_sub_modEq_mul_alpha</a></h3>
+<p>The coefficients <code>α(G, H)</code> modulo a common divisor <code>d</code> of the sizes of the orbits with more than one point, for a finite abelian group <code>G</code>. For two equivariant maps there is an integer <code>b</code> such that <code>deg(Φ | M^H) - deg(Ψ | M^H) ≡ b α(G, H)</code> modulo <code>d</code> for all subgroups <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem exists_degree_sub_modEq_mul_alpha
+    (hρ : ∀ (g : G) (x : sphere (0 : V) 1), ((g • x : sphere (0 : V) 1) : V) = ρ g x)
+    (hM : IsLocallyLinear G M)
+    (hd : ∀ x : M, coveringDim (fixedSubMulAction (stabilizer G x) M) ≤
+      coveringDim (fixedSubMulAction (stabilizer G x) (sphere (0 : V) 1)))
+    (hc : ∀ x : M, IsPreconnected (fixedSubMulAction (stabilizer G x) M : Set M)) {d : ℕ}
+    (hdvd : ∀ x : M, stabilizer G x ≠ ⊤ → d ∣ (stabilizer G x).index)
+    (X : NormalMap ρ M (⊤ : Subgroup G)) (Φ Ψ : C(M, sphere (0 : V) 1))
+    (hΦ : ∀ (g : G) x, Φ (g • x) = g • Φ x) (hΨ : ∀ (g : G) x, Ψ (g • x) = g • Ψ x) :
+    ∃ b : ℤ, ∀ (H : Subgroup G) (r : FixedRow ρ M H), r.NormalizerConcordant →
+      r.deg Φ (isEquiv_of_smul hρ hΦ) - r.deg Ψ (isEquiv_of_smul hρ hΨ) ≡
+        b * alpha X r [ZMOD d]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L11">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8a23a8dbc3aa381">
+<h3><a href="#d-c8a23a8dbc3aa381">KushkuleyBalanov.ChainExample.Space</a></h3>
+<p>The space <code>ℂ³</code>.</p><pre class="source" tabindex="0"><code>abbrev Space : Type := EuclideanSpace ℂ (Fin 3)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-25f7e64bb2727cb8">
+<h3><a href="#d-25f7e64bb2727cb8">KushkuleyBalanov.ChainExample.Grp</a></h3>
+<p>The group <code>ℤ/2 × ℤ/4</code>.</p><pre class="source" tabindex="0"><code>abbrev Grp : Type := Multiplicative (ZMod 2 × ZMod 4)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-182585fbd5a6cfe2">
+<h3><a href="#d-182585fbd5a6cfe2">KushkuleyBalanov.ChainExample.double</a></h3>
+<p>The homomorphism <code>ℤ/2 → ℤ/4</code>, <code>s ↦ 2s</code>.</p><pre class="source" tabindex="0"><code>def double : ZMod 2 →+ ZMod 4 where
+  toFun s := 2 * (s.val : ZMod 4)
+  map_zero&#39; := by decide
+  map_add&#39; := by decide</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8f36e6f835ec22c">
+<h3><a href="#d-e8f36e6f835ec22c">KushkuleyBalanov.ChainExample.weight₁</a></h3>
+<p>The weight <code>(s, t) ↦ t</code>.</p><pre class="source" tabindex="0"><code>def weight₁ : ZMod 2 × ZMod 4 →+ ZMod 4 := AddMonoidHom.snd _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45b97c99703c66ac">
+<h3><a href="#d-45b97c99703c66ac">KushkuleyBalanov.ChainExample.weight₂</a></h3>
+<p>The weight <code>(s, t) ↦ 2s + t</code>.</p><pre class="source" tabindex="0"><code>def weight₂ : ZMod 2 × ZMod 4 →+ ZMod 4 := double.comp (AddMonoidHom.fst _ _) + weight₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-504bc9220d88420c">
+<h3><a href="#d-504bc9220d88420c">KushkuleyBalanov.ChainExample.sourceCharacters</a></h3>
+<p>The characters <code>1, ζ₁, ζ₂</code>.</p><pre class="source" tabindex="0"><code>def sourceCharacters : Fin 3 → Grp →* Circle :=
+  ![1, weightCharacter weight₁, weightCharacter weight₂]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-327be1bf9149c189">
+<h3><a href="#d-327be1bf9149c189">KushkuleyBalanov.ChainExample.targetCharacters</a></h3>
+<p>The characters <code>1, ζ₁², ζ₁ ζ₂</code>.</p><pre class="source" tabindex="0"><code>def targetCharacters : Fin 3 → Grp →* Circle :=
+  ![1, weightCharacter (weight₁ + weight₁), weightCharacter (weight₁ + weight₂)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f279f53fe47b5035">
+<h3><a href="#d-f279f53fe47b5035">KushkuleyBalanov.ChainExample.source</a></h3>
+<p>The representation of <code>G</code> whose unit sphere is <code>M</code>.</p><pre class="source" tabindex="0"><code>def source : Grp →* (Space ≃ₗᵢ[ℝ] Space) := diagonalRep sourceCharacters</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84039c34999e9165">
+<h3><a href="#d-84039c34999e9165">KushkuleyBalanov.ChainExample.target</a></h3>
+<p>The representation <code>V</code> of <code>G</code>.</p><pre class="source" tabindex="0"><code>def target : Grp →* (Space ≃ₗᵢ[ℝ] Space) := diagonalRep targetCharacters</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3379fa7d73f4e0da">
+<h3><a href="#d-3379fa7d73f4e0da">KushkuleyBalanov.ChainExample.Source</a></h3>
+<p>The unit sphere <code>M</code>.</p><pre class="source" tabindex="0"><code>abbrev Source : Type := RepSphere source</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e7d004fee98a2c6">
+<h3><a href="#d-9e7d004fee98a2c6">KushkuleyBalanov.ChainExample.coe_smul_target</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_smul_target (g : Grp) (x : sphere (0 : Space) 1) :
+    ((g • x : sphere (0 : Space) 1) : Space) = target g x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-385d987906982bc0">
+<h3><a href="#d-385d987906982bc0">KushkuleyBalanov.ChainExample.K</a></h3>
+<p>The kernel <code>K</code> of <code>ζ₁</code>, the subgroup <code>ℤ/2 × 0</code>.</p><pre class="source" tabindex="0"><code>def K : Subgroup Grp := (AddMonoidHom.toMultiplicative weight₁).ker</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b760c929fa44f321">
+<h3><a href="#d-b760c929fa44f321">KushkuleyBalanov.ChainExample.J</a></h3>
+<p>The kernel <code>J</code> of <code>ζ₂</code>.</p><pre class="source" tabindex="0"><code>def J : Subgroup Grp := (AddMonoidHom.toMultiplicative weight₂).ker</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbf08b619678dbc9">
+<h3><a href="#d-dbf08b619678dbc9">KushkuleyBalanov.ChainExample.mem_K</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_K {g : Grp} : g ∈ K ↔ weight₁ g.toAdd = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5836483d14a5f760">
+<h3><a href="#d-5836483d14a5f760">KushkuleyBalanov.ChainExample.mem_J</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_J {g : Grp} : g ∈ J ↔ weight₂ g.toAdd = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8585dbff1fbcbff">
+<h3><a href="#d-d8585dbff1fbcbff">KushkuleyBalanov.ChainExample.index_K</a></h3>
+<pre class="source" tabindex="0"><code>theorem index_K : K.index = 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3e7e93e4ae8f3a3">
+<h3><a href="#d-f3e7e93e4ae8f3a3">KushkuleyBalanov.ChainExample.index_J</a></h3>
+<pre class="source" tabindex="0"><code>theorem index_J : J.index = 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb9c2a177583cbff">
+<h3><a href="#d-cb9c2a177583cbff">KushkuleyBalanov.ChainExample.card_K</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_K : Nat.card K = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6e9bc3037c0e1a7">
+<h3><a href="#d-a6e9bc3037c0e1a7">KushkuleyBalanov.ChainExample.eq_one_or_eq</a></h3>
+<p>The group <code>K</code> has only one element different from <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem eq_one_or_eq {g h : Grp} (hg : g ∈ K) (hh : h ∈ K) (h₁ : g ≠ 1) : h = 1 ∨ h = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c574b2c6e6a8f44">
+<h3><a href="#d-2c574b2c6e6a8f44">KushkuleyBalanov.ChainExample.stabilizer_cases</a></h3>
+<pre class="source" tabindex="0"><code>theorem stabilizer_cases (x : Source) : stabilizer Grp x = ⊤ ∨ stabilizer Grp x = K ∨
+    stabilizer Grp x = J ∨ stabilizer Grp x = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L19">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2b777b1b451803b1">
+<h3><a href="#d-2b777b1b451803b1">KushkuleyBalanov.ChainExample.four_dvd_index</a></h3>
+<pre class="source" tabindex="0"><code>theorem four_dvd_index (x : Source) (hx : stabilizer Grp x ≠ ⊤) :
+    4 ∣ (stabilizer Grp x).index</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-473c14a8a80f71b7">
+<h3><a href="#d-473c14a8a80f71b7">KushkuleyBalanov.ChainExample.fixed_top_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixed_top_iff (i : Fin 3) :
+    (i = 0 ↔ ∀ g ∈ (⊤ : Subgroup Grp), sourceCharacters i g = 1) ∧
+      (i = 0 ↔ ∀ g ∈ (⊤ : Subgroup Grp), targetCharacters i g = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee1ddeb859280d98">
+<h3><a href="#d-ee1ddeb859280d98">KushkuleyBalanov.ChainExample.weight_vanishes_iff</a></h3>
+<p>The weights which vanish on a subgroup given by a weight.</p><pre class="source" tabindex="0"><code>theorem weight_vanishes_iff {w w&#39; : ZMod 2 × ZMod 4 →+ ZMod 4} {H : Subgroup Grp}
+    (hH : ∀ g, g ∈ H ↔ w g.toAdd = 0) :
+    (∀ g ∈ H, weightCharacter w&#39; g = 1) ↔ ∀ a, w a = 0 → w&#39; a = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab90d4fff0fdc218">
+<h3><a href="#d-ab90d4fff0fdc218">KushkuleyBalanov.ChainExample.fixed_K_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixed_K_iff (i : Fin 3) : (i ≠ 2 ↔ ∀ g ∈ K, sourceCharacters i g = 1) ∧
+    (i ≠ 2 ↔ ∀ g ∈ K, targetCharacters i g = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5656152634a20b09">
+<h3><a href="#d-5656152634a20b09">KushkuleyBalanov.ChainExample.fixed_J_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixed_J_iff (i : Fin 3) : (i ≠ 1 ↔ ∀ g ∈ J, sourceCharacters i g = 1) ∧
+    (i ≠ 2 ↔ ∀ g ∈ J, targetCharacters i g = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12099d270c961d2d">
+<h3><a href="#d-12099d270c961d2d">KushkuleyBalanov.ChainExample.finrank_bot</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_bot (χ : Fin 3 → Grp →* Circle) :
+    finrank ℝ (fixedVec (diagonalRep χ) ⊥) = 4 + 1 + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab8cd2ddb8d682ba">
+<h3><a href="#d-ab8cd2ddb8d682ba">KushkuleyBalanov.ChainExample.exists_finrank</a></h3>
+<p>The dimensions of the fixed vectors of an isotropy group are equal and at least two.</p><pre class="source" tabindex="0"><code>theorem exists_finrank (x : Source) : ∃ m, finrank ℝ (fixedVec source (stabilizer Grp x)) =
+    m + 1 + 1 ∧ finrank ℝ (fixedVec target (stabilizer Grp x)) = m + 1 + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f9156133f17d656">
+<h3><a href="#d-1f9156133f17d656">KushkuleyBalanov.ChainExample.dim_eq</a></h3>
+<p><code>dim M^P = dim S^P</code> for the isotropy groups <code>P</code> of <code>M</code>.</p><pre class="source" tabindex="0"><code>theorem dim_eq (x : Source) : coveringDim (fixedSubMulAction (stabilizer Grp x) Source) =
+    coveringDim (fixedSubMulAction (stabilizer Grp x) (sphere (0 : Space) 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L282">Source · L282 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-64a1bd7102a27f07">
+<h3><a href="#d-64a1bd7102a27f07">KushkuleyBalanov.ChainExample.isPreconnected</a></h3>
+<p>The fixed sets of the isotropy groups are connected.</p><pre class="source" tabindex="0"><code>theorem isPreconnected (x : Source) :
+    IsPreconnected (fixedSubMulAction (stabilizer Grp x) Source : Set Source)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b409975e7ebe1413">
+<h3><a href="#d-b409975e7ebe1413">KushkuleyBalanov.ChainExample.c</a></h3>
+<p>The number <code>1/√2</code>.</p><pre class="source" tabindex="0"><code>def c : ℝ := (√2)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d04e1e1affcbc3ad">
+<h3><a href="#d-d04e1e1affcbc3ad">KushkuleyBalanov.ChainExample.two_mul_c_mul_c</a></h3>
+<pre class="source" tabindex="0"><code>theorem two_mul_c_mul_c : (c : ℂ) * c + c * c = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a8e488dba1be841">
+<h3><a href="#d-8a8e488dba1be841">KushkuleyBalanov.ChainExample.turn</a></h3>
+<p>The coordinates <code>x₀, (x₁ + x₂)/√2, (x₁ - x₂)/√2</code>.</p><pre class="source" tabindex="0"><code>def turn : Space ≃ₗᵢ[ℝ] Space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fadbfdda12a7231">
+<h3><a href="#d-3fadbfdda12a7231">KushkuleyBalanov.ChainExample.turn_apply_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem turn_apply_zero (x : Space) : turn x 0 = x 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L349">Source · L349 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-876d0329f51511aa">
+<h3><a href="#d-876d0329f51511aa">KushkuleyBalanov.ChainExample.turn_apply_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem turn_apply_one (x : Space) : turn x 1 = c * (x 1 + x 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L351">Source · L351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c15cfc8b5b2bb4e4">
+<h3><a href="#d-c15cfc8b5b2bb4e4">KushkuleyBalanov.ChainExample.turn_apply_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem turn_apply_two (x : Space) : turn x 2 = c * (x 1 - x 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c805b1b140b47a87">
+<h3><a href="#d-c805b1b140b47a87">KushkuleyBalanov.ChainExample.turn_turn</a></h3>
+<pre class="source" tabindex="0"><code>theorem turn_turn (x : Space) : turn (turn x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5934bda497cc5b77">
+<h3><a href="#d-5934bda497cc5b77">KushkuleyBalanov.ChainExample.powers</a></h3>
+<p>The powers <code>x₀, x₁², x₂²</code> of the coordinates, normalized such that the absolute values do not change.</p><pre class="source" tabindex="0"><code>def powers : RadialMap Space Space := RadialMap.pows ![1, 2, 2]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L359">Source · L359 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a67eaa0b46a7c90e">
+<h3><a href="#d-a67eaa0b46a7c90e">KushkuleyBalanov.ChainExample.map</a></h3>
+<p>The map <code>(x₀, x₁, x₂) ↦ (x₀, x₁² + x₂², 2 x₁ x₂)</code> in a normalized form.</p><pre class="source" tabindex="0"><code>def map : RadialMap Space Space :=
+  ((RadialMap.ofIsometry turn).comp powers).comp (RadialMap.ofIsometry turn)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2cead06ebc64e37">
+<h3><a href="#d-d2cead06ebc64e37">KushkuleyBalanov.ChainExample.map_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_apply (x : Space) : map x = turn (powers (turn x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L365">Source · L365 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e622051c926a3af">
+<h3><a href="#d-8e622051c926a3af">KushkuleyBalanov.ChainExample.toCircle_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem toCircle_two : (ZMod.toCircle (2 : ZMod 4) : ℂ) = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d7087f504dce141">
+<h3><a href="#d-8d7087f504dce141">KushkuleyBalanov.ChainExample.map_source</a></h3>
+<p>The map is equivariant.</p><pre class="source" tabindex="0"><code>theorem map_source (g : Grp) (x : Space) : map (source g x) = target g (map x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L377">Source · L377 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L35">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5011653c0b352b6f">
+<h3><a href="#d-5011653c0b352b6f">KushkuleyBalanov.ChainExample.Φ</a></h3>
+<p>The map of the unit spheres.</p><pre class="source" tabindex="0"><code>def Φ : C(Source, sphere (0 : Space) 1) := map.sphereMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-87855b55bf9e6199">
+<h3><a href="#d-87855b55bf9e6199">KushkuleyBalanov.ChainExample.Φ_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem Φ_smul (g : Grp) (x : Source) : Φ (g • x) = g • Φ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f38ede50b95ae103">
+<h3><a href="#d-f38ede50b95ae103">KushkuleyBalanov.ChainExample.allFixed</a></h3>
+<p>The coordinates of the space of the vectors fixed by the trivial group.</p><pre class="source" tabindex="0"><code>def allFixed (ρ : Grp →* (Space ≃ₗᵢ[ℝ] Space)) : Space ≃ₗᵢ[ℝ] fixedVec ρ ⊥ where
+  toFun x := ⟨x, fun g hg =&gt; by
+    rw [Subgroup.mem_bot.mp hg, map_one]
+    rfl⟩
+  invFun x := x
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl
+  norm_map&#39; _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L446">Source · L446 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81c1ea3bc02cff93">
+<h3><a href="#d-81c1ea3bc02cff93">KushkuleyBalanov.ChainExample.natAbs_deg_bot</a></h3>
+<pre class="source" tabindex="0"><code>theorem natAbs_deg_bot (r : FixedRow target Source ⊥) :
+    (r.deg Φ (isEquiv_of_smul coe_smul_target Φ_smul)).natAbs = 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L457">Source · L457 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L43">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd939637a477bb98">
+<h3><a href="#d-dd939637a477bb98">KushkuleyBalanov.ChainExample.natAbs_deg_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem natAbs_deg_top (r : FixedRow target Source ⊤) :
+    (r.deg Φ (isEquiv_of_smul coe_smul_target Φ_smul)).natAbs = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L466">Source · L466 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L59">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8c6a7d9488903df5">
+<h3><a href="#d-8c6a7d9488903df5">KushkuleyBalanov.ChainExample.natAbs_deg_K</a></h3>
+<pre class="source" tabindex="0"><code>theorem natAbs_deg_K (r : FixedRow target Source K) :
+    (r.deg Φ (isEquiv_of_smul coe_smul_target Φ_smul)).natAbs = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L490">Source · L490 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-276dacbdbcf4eed0">
+<h3><a href="#d-276dacbdbcf4eed0">KushkuleyBalanov.ChainExample.isLocallyLinear</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLocallyLinear : IsLocallyLinear Grp Source</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L519">Source · L519 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-176630789891cec1">
+<h3><a href="#d-176630789891cec1">KushkuleyBalanov.ChainExample.nonempty_row_bot</a></h3>
+<p>The data for the degree on <code>M</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_row_bot : Nonempty (FixedRow target Source ⊥)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L522">Source · L522 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39e92b3b15f4352a">
+<h3><a href="#d-39e92b3b15f4352a">KushkuleyBalanov.ChainExample.nonempty_row_K</a></h3>
+<p>The data for the degree on <code>M^K</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_row_K : Nonempty (FixedRow target Source K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L526">Source · L526 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b06bca371f184c77">
+<h3><a href="#d-b06bca371f184c77">KushkuleyBalanov.ChainExample.nonempty_row_top</a></h3>
+<p>The data for the degree on <code>M^G</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_row_top : Nonempty (FixedRow target Source ⊤)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L531">Source · L531 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40b0c7b6925968c2">
+<h3><a href="#d-40b0c7b6925968c2">KushkuleyBalanov.ChainExample.exists_deg_modEq</a></h3>
+<p>The coefficients <code>α(G, H)</code> modulo <code>4</code> are given by the degrees of the map <code>Φ</code>: there is an odd number <code>b</code> with <code>deg(Φ | M^H) ≡ b α(G, H)</code> for all subgroups <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem exists_deg_modEq (X : NormalMap target Source ⊤) : ∃ b : ℤ, (b % 4 = 1 ∨ b % 4 = 3) ∧
+    ∀ (H : Subgroup Grp) (r : FixedRow target Source H),
+      r.deg Φ (isEquiv_of_smul coe_smul_target Φ_smul) ≡ b * alpha X r [ZMOD 4]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L537">Source · L537 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80baf7da985bf675">
+<h3><a href="#d-80baf7da985bf675">KushkuleyBalanov.ChainExample.alpha_top_bot</a></h3>
+<p><code>α(G, e) ≡ 0 (mod 4)</code> for all normal maps and all orientations.</p><pre class="source" tabindex="0"><code>theorem alpha_top_bot (X : NormalMap target Source ⊤) (r : FixedRow target Source ⊥) :
+    alpha X r % 4 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L562">Source · L562 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L67">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0286712c6406df82">
+<h3><a href="#d-0286712c6406df82">KushkuleyBalanov.ChainExample.alpha_top_K</a></h3>
+<p><code>α(G, K) ≡ 2 (mod 4)</code> for all normal maps and all orientations.</p><pre class="source" tabindex="0"><code>theorem alpha_top_K (X : NormalMap target Source ⊤) (r : FixedRow target Source K) :
+    alpha X r % 4 = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L571">Source · L571 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L75">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c48a69e4a2b6ff2b">
+<h3><a href="#d-c48a69e4a2b6ff2b">KushkuleyBalanov.ChainExample.alpha_K_bot</a></h3>
+<p><code>α(K, e)</code> is odd for all normal maps and all orientations.</p><pre class="source" tabindex="0"><code>theorem alpha_K_bot (Y : NormalMap target Source K) (r : FixedRow target Source ⊥) :
+    alpha Y r % 2 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L580">Source · L580 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c50dcae02e97393">
+<h3><a href="#d-2c50dcae02e97393">KushkuleyBalanov.ChainExample.alpha_ne</a></h3>
+<p>The two sides of the formula <code>α(G, e) = α(G, K) α(K, e)</code> are not congruent modulo <code>4</code>, for all normal maps and all orientations. The factor <code>α(K, K) = ± 1</code> is that of <code>corollary_3_9</code>.</p><pre class="source" tabindex="0"><code>theorem alpha_ne (X : NormalMap target Source ⊤) (Y : NormalMap target Source K)
+    (r : FixedRow target Source ⊥) (r&#39; : FixedRow target Source K) :
+    ¬ alpha X r ≡ alpha Y r&#39; * (alpha X r&#39; * alpha Y r) [ZMOD 4]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L603">Source · L603 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L91">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f76a71ba609e66b">
+<h3><a href="#d-2f76a71ba609e66b">KushkuleyBalanov.ChainExample.mk_mem_equalDimensionTypes</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_mem_equalDimensionTypes (x : Source) : OrbitType.mk (stabilizer Grp x) ∈
+    equalDimensionTypes Source (sphere (0 : Space) 1) (⊥ : Subgroup Grp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L617">Source · L617 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b21903bc87e17cf0">
+<h3><a href="#d-b21903bc87e17cf0">KushkuleyBalanov.ChainExample.exists_stabilizer_top</a></h3>
+<p>A point with the isotropy group <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem exists_stabilizer_top : ∃ x : Source, stabilizer Grp x = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L623">Source · L623 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08805a443976feb8">
+<h3><a href="#d-08805a443976feb8">KushkuleyBalanov.ChainExample.exists_stabilizer_K</a></h3>
+<p>A point with the isotropy group <code>K</code>.</p><pre class="source" tabindex="0"><code>theorem exists_stabilizer_K : ∃ x : Source, stabilizer Grp x = K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L633">Source · L633 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06d18ca7f4c8e238">
+<h3><a href="#d-06d18ca7f4c8e238">KushkuleyBalanov.ChainExample.eq_of_mk_eq</a></h3>
+<p>The orbit types of an abelian group are given by the subgroups.</p><pre class="source" tabindex="0"><code>theorem eq_of_mk_eq {P Q : Subgroup Grp} (h : OrbitType.mk P = OrbitType.mk Q) : P = Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L644">Source · L644 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-302590409ad193f5">
+<h3><a href="#d-302590409ad193f5">KushkuleyBalanov.ChainExample.example_3_9</a></h3>
+<p>The example for Corollary 3.9 (p. 52). The abelian group <code>G = ℤ/2 × ℤ/4</code> acts orthogonally on <code>M = S⁵</code> and on <code>S = S⁵</code>. The orbit types of <code>G</code> and <code>K</code> belong to <code>O_*(M, S)</code>, the fixed sets <code>M^G</code> and <code>M^K</code> are connected, <code>dim M^P = dim S^P</code> for the isotropy groups <code>P</code>, and the degrees on <code>M</code> and <code>M^K</code> are defined for some orientations. There are normal maps for <code>G</code> and <code>K</code>, and for all normal maps and all orientations <code>α(G, e)</code> and <code>α(G, K) α(K, e)</code> are not congruent modulo <code>4</code>. So the condition <code>ComparableIsotropy</code> in <code>corollary_3_9</code> does not hold here, and it cannot be omitted.</p><pre class="source" tabindex="0"><code>theorem example_3_9 :
+    OrbitType.mk K ∈ equalDimensionTypes Source (sphere (0 : Space) 1) (⊥ : Subgroup Grp) ∧
+    OrbitType.mk ⊤ ∈ equalDimensionTypes Source (sphere (0 : Space) 1) (⊥ : Subgroup Grp) ∧
+    IsPreconnected (fixedSubMulAction K Source : Set Source) ∧
+    IsPreconnected (fixedSubMulAction (⊤ : Subgroup Grp) Source : Set Source) ∧
+    (∀ x : Source, coveringDim (fixedSubMulAction (stabilizer Grp x) Source) =
+      coveringDim (fixedSubMulAction (stabilizer Grp x) (sphere (0 : Space) 1))) ∧
+    Nonempty (FixedRow target Source ⊥) ∧ Nonempty (FixedRow target Source K) ∧
+    Nonempty (NormalMap target Source ⊤) ∧ Nonempty (NormalMap target Source K) ∧
+    (∀ (X : NormalMap target Source ⊤) (Y : NormalMap target Source K)
+      (r : FixedRow target Source ⊥) (r&#39; : FixedRow target Source K),
+        ¬ alpha X r ≡ alpha Y r&#39; * (alpha X r&#39; * alpha Y r) [ZMOD 4]) ∧
+    ¬ ComparableIsotropy Source (sphere (0 : Space) 1) K ⊤</code></pre>
+<div class="actions">
+<a href="../../results/degree-theory-equivariant-maps/d-302590409ad193f5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/KushkuleyBalanov/Chapter3/ChainExample.lean#L658">Source · L658 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/degree-theory-equivariant-maps/AuditChapter3KB25.lean#L99">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.DegreeCorollaries/">KushkuleyBalanov.Chapter3.DegreeCorollaries</a><a class="ref" href="../../modules/TopComb.Index.FixedSetOrientation.DiagonalSpheres/">TopComb.Index.FixedSetOrientation.DiagonalSpheres</a><a class="ref" href="../../modules/TopComb.Index.FixedSetOrientation.FreeCoefficient/">TopComb.Index.FixedSetOrientation.FreeCoefficient</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter3.IncomparableExample/">KushkuleyBalanov.Chapter3.IncomparableExample</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

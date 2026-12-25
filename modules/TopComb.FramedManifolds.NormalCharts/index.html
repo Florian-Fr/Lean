@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FramedManifolds.NormalCharts · TopComb</title>
+<meta name="description" content="Lean module TopComb.FramedManifolds.NormalCharts of TopComb. Charts and orientations of the bordism. Let g be a smooth map between spaces W and F of finite dimension with a surjective derivative at p.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FramedManifolds.NormalCharts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FramedManifolds.NormalCharts">
+<meta property="og:description" content="Lean module TopComb.FramedManifolds.NormalCharts of TopComb. Charts and orientations of the bordism. Let g be a smooth map between spaces W and F of finite dimension with a surjective derivative at p.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FramedManifolds.NormalCharts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FramedManifolds.NormalCharts">
+<meta name="twitter:description" content="Lean module TopComb.FramedManifolds.NormalCharts of TopComb. Charts and orientations of the bordism. Let g be a smooth map between spaces W and F of finite dimension with a surjective derivative at p.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NormalCharts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Charts and orientations of the bordism</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>g</code> be a smooth map between spaces <code>W</code> and <code>F</code> of finite dimension with a surjective derivative at <code>p</code>. By the implicit function theorem there is an open embedding <code>e : G × F → W</code>, <code>dim G = dim W - dim F</code>, with <code>e(0, 0) = p</code> and <code>g(e(v, z)) = g(p) + c(z) z</code> for a positive function <code>c</code> (<code>TopComb.FramedManifolds.exists_normalChart</code>). Hence the fibre of a regular value is a manifold, and it is orientable, as its normal bundle is trivial (<code>TopComb.FramedManifolds.exists_orientation_fibre</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FramedManifolds.NormalCharts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FramedManifolds/NormalCharts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-af32ebc6f29ecc5a">
+<h3><a href="#d-af32ebc6f29ecc5a">TopComb.FramedManifolds.chartedSpaceOfEmbeddings</a></h3>
+<p>Charts from open embeddings: a space that is covered by open embeddings of <code>E</code> is a charted space modelled on <code>E</code>.</p><pre class="source" tabindex="0"><code>def chartedSpaceOfEmbeddings {N E : Type*} [TopologicalSpace N] [TopologicalSpace E] [Nonempty E]
+    (h : ∀ a : N, ∃ e : E → N, IsOpenEmbedding e ∧ a ∈ range e) : ChartedSpace E N where
+  atlas := range fun a =&gt; ((h a).choose_spec.1.toOpenPartialHomeomorph _).symm
+  chartAt a := ((h a).choose_spec.1.toOpenPartialHomeomorph _).symm
+  mem_chart_source a := by
+    rw [symm_source, IsOpenEmbedding.toOpenPartialHomeomorph_target]
+    exact (h a).choose_spec.2
+  chart_mem_atlas a := mem_range_self a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FramedManifolds/NormalCharts.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78d724ffe41c0ae6">
+<h3><a href="#d-78d724ffe41c0ae6">TopComb.FramedManifolds.exists_normalChart</a></h3>
+<p>Normal charts of a submersion: if the derivative of <code>g : W → F</code> at <code>p</code> is onto, there is an open embedding <code>e : G × F → W</code> into a given neighbourhood of <code>p</code> with <code>e(0, 0) = p</code> and <code>g(e(v, z)) = g(p) + c(z) z</code>, <code>c(z) &gt; 0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_normalChart {g : W → F} {p : W} (hg : ContDiffAt ℝ ∞ g p)
+    (hs : Function.Surjective (fderiv ℝ g p)) (hd : finrank ℝ G + finrank ℝ F = finrank ℝ W)
+    {O : Set W} (hO : O ∈ 𝓝 p) :
+    ∃ e : C(G × F, W), IsOpenEmbedding e ∧ e (0, 0) = p ∧ (∀ z, e z ∈ O) ∧
+      ∃ c : F → ℝ, Continuous c ∧ (∀ z, 0 &lt; c z) ∧ ∀ z, g (e z) = g p + c z.2 • z.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FramedManifolds/NormalCharts.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/FramedManifolds.lean#L331">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c3c24eafffdf0943">
+<h3><a href="#d-c3c24eafffdf0943">TopComb.FramedManifolds.exists_orientation_fibre</a></h3>
+<p>Fibres of regular values are orientable manifolds: let <code>g</code> be smooth on an open set <code>O</code> of the space <code>W</code>, with a surjective derivative at the points of the fibre <code>A = O ∩ g⁻¹(y)</code>. Then <code>A</code> is a manifold of dimension <code>dim W - dim F</code> and has an orientation.</p><pre class="source" tabindex="0"><code>theorem exists_orientation_fibre {g : W → F} {O : Set W} (hO : IsOpen O) {y : F}
+    (hg : ∀ p ∈ O, ContDiffAt ℝ ∞ g p)
+    (hs : ∀ p ∈ O, g p = y → Function.Surjective (fderiv ℝ g p)) (hF : 0 &lt; finrank ℝ F)
+    (hd : finrank ℝ G + finrank ℝ F = finrank ℝ W) :
+    ∃ _ : ChartedSpace G {p | p ∈ O ∧ g p = y},
+      Nonempty (HomologicalOrientation {p | p ∈ O ∧ g p = y} G (finrank ℝ G))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FramedManifolds/NormalCharts.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/FramedManifolds.lean#L337">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FramedManifolds.PointSets/">TopComb.FramedManifolds.PointSets</a><a class="ref" href="../../modules/TopComb.TransformationGroups.KnotSpaceExamples.NormalOrientation/">TopComb.TransformationGroups.KnotSpaceExamples.NormalOrientation</a><span class="ref muted">Mathlib.Analysis.Calculus.Implicit</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Calculus</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FramedManifolds.EndIndex/">TopComb.FramedManifolds.EndIndex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

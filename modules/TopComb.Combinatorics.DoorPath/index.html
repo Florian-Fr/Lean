@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.DoorPath · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.DoorPath of TopComb. Following doors through rooms. Rooms and doors with an incidence relation R door room are given, such that every door that leads into a room leads to exactly one other room, and every room has at …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.DoorPath/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.DoorPath">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.DoorPath of TopComb. Following doors through rooms. Rooms and doors with an incidence relation R door room are given, such that every door that leads into a room leads to exactly one other room, and every room has at …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.DoorPath/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.DoorPath">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.DoorPath of TopComb. Following doors through rooms. Rooms and doors with an incidence relation R door room are given, such that every door that leads into a room leads to exactly one other room, and every room has at …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DoorPath</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Following doors through rooms</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Rooms and doors with an incidence relation <code>R door room</code> are given, such that every door that leads into a room leads to exactly one other room, and every room has at most two doors. A room with exactly one door is the entrance. Whoever starts there and always leaves a room through the door that was not used to enter it visits no room twice, and after finitely many steps reaches a room other than the entrance that has only one door (<code>TopComb.exists_isDoorPath</code>). The relation <code>TopComb.IsDoorPath</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.DoorPath</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Combinatorics/DoorPath.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-2bd457f0ca45bce1">
+<h3><a href="#d-2bd457f0ca45bce1">TopComb.IsDoorPath</a></h3>
+<p>A tour of <code>M</code> steps through the rooms <code>room 0, …, room M</code> that starts at the entrance <code>a₀</code>, leads from <code>room k</code> to <code>room (k + 1)</code> through <code>door k</code>, and is over in <code>room M</code>. * No room is visited twice. * Behind <code>door k</code> there are only the rooms <code>room k</code> and <code>room (k + 1)</code>. * For <code>k &lt; M</code> the room <code>room k</code> has no doors except <code>door k</code> and, for <code>k &gt; 0</code>, the door <code>door (k - 1)</code> used to enter it. * The last room has no door except the one used to enter it. So every step is forced.</p><pre class="source" tabindex="0"><code>structure IsDoorPath (R : B → A → Prop) (a₀ : A) (M : ℕ) (room : ℕ → A) (door : ℕ → B) : Prop where
+  start : room 0 = a₀
+  injOn : ∀ j ≤ M, ∀ k ≤ M, room j = room k → j = k
+  door_iff : ∀ k &lt; M, ∀ a, R (door k) a ↔ a = room k ∨ a = room (k + 1)
+  room_iff : ∀ k &lt; M, ∀ b, R b (room k) ↔ b = door k ∨ (0 &lt; k ∧ b = door (k - 1))
+  last_iff : ∀ b, R b (room M) ↔ 0 &lt; M ∧ b = door (M - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Combinatorics/DoorPath.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c09e9bc50a5e55a5">
+<h3><a href="#d-c09e9bc50a5e55a5">TopComb.exists_isDoorPath</a></h3>
+<p>Following doors. Suppose that only finitely many rooms have doors, that every door of a room leads to exactly one other room, that every room has at most two doors, and that the entrance <code>a₀</code> has exactly one. Then the tour that starts at <code>a₀</code> and leaves every room through the door not used to enter it ends after <code>M &gt; 0</code> steps in a room with exactly one door, and no room is visited twice.</p><pre class="source" tabindex="0"><code>theorem exists_isDoorPath {R : B → A → Prop} {a₀ : A} (hfin : {a | ∃ b, R b a}.Finite)
+    (hdoor : ∀ b a, R b a → ∃ a&#39;, a&#39; ≠ a ∧ ∀ x, R b x ↔ x = a ∨ x = a&#39;)
+    (hroom : ∀ b a, R b a → ∃ b&#39;, ∀ x, R x a ↔ x = b ∨ x = b&#39;)
+    (hstart : ∃ b, ∀ x, R x a₀ ↔ x = b) :
+    ∃ (M : ℕ) (room : ℕ → A) (door : ℕ → B), 0 &lt; M ∧ IsDoorPath R a₀ M room door</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Combinatorics/DoorPath.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L12">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Set.Card</span><span class="ref muted">Mathlib.Data.Set.Finite.Basic</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.ForcedPath/">TopComb.Combinatorics.ForcedPath</a><a class="ref" href="../../modules/TopComb.FairDivision.KuhnAlgorithm/">TopComb.FairDivision.KuhnAlgorithm</a><a class="ref" href="../../modules/TopComb.FairDivision.SpernerPath/">TopComb.FairDivision.SpernerPath</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

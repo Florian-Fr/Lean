@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.WreathSquare.TowerAssociatedBundles · TopComb</title>
+<meta name="description" content="Lean module TopComb.WreathSquare.TowerAssociatedBundles of TopComb. The bundles of the representations of the iterated wreath product. Let P = Pe(ℝ^d, 2^m) with the action of the iterated wreath product 𝒮_m, for 1 ≤ d ≤ ∞.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.WreathSquare.TowerAssociatedBundles/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.WreathSquare.TowerAssociatedBundles">
+<meta property="og:description" content="Lean module TopComb.WreathSquare.TowerAssociatedBundles of TopComb. The bundles of the representations of the iterated wreath product. Let P = Pe(ℝ^d, 2^m) with the action of the iterated wreath product 𝒮_m, for 1 ≤ d ≤ ∞.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.WreathSquare.TowerAssociatedBundles/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.WreathSquare.TowerAssociatedBundles">
+<meta name="twitter:description" content="Lean module TopComb.WreathSquare.TowerAssociatedBundles of TopComb. The bundles of the representations of the iterated wreath product. Let P = Pe(ℝ^d, 2^m) with the action of the iterated wreath product 𝒮_m, for 1 ≤ d ≤ ∞.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TowerAssociatedBundles</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The bundles of the representations of the iterated wreath product</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>P = Pe(ℝ^d, 2^m)</code> with the action of the iterated wreath product <code>𝒮_m</code>, for <code>1 ≤ d ≤ ∞</code>. The representations <code>L_m</code> and <code>M_m[j]</code> of <code>TopComb.WreathSquare.TowerRepresentations</code> give the bundles <code>λ_{d,m} = P ×_{𝒮_m} L_m</code> and <code>μ_{d,m}[j] = P ×_{𝒮_m} M_m[j]</code> over <code>P/𝒮_m</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.WreathSquare.TowerAssociatedBundles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4c2531822cc8b2a1">
+<h3><a href="#d-4c2531822cc8b2a1">TopComb.ProjectionBundle.associatedCongr</a></h3>
+<p>Isomorphic representations have isomorphic bundles: an equivariant linear isomorphism <code>e : U → U'</code> gives the homeomorphism <code>P ×_G U ≃ P ×_G U'</code>, <code>[p, u] ↦ [p, e u]</code>.</p><pre class="source" tabindex="0"><code>def associatedCongr (P : Type) [TopologicalSpace P] [MulAction G P] (e : U ≃L[ℝ] U&#39;)
+    (he : ∀ g u, e (ρ g u) = ρ&#39; g (e u)) : AssociatedSpace P ρ ≃ₜ AssociatedSpace P ρ&#39; where
+  toEquiv := Quotient.congr ((Equiv.refl P).prodCongr e.toEquiv) fun a b ↦
+    exists_congr fun g ↦ and_congr_right fun _ ↦ by
+      change _ ↔ ρ&#39; g (e a.2) = e b.2
+      rw [← he]
+      exact e.injective.eq_iff.symm
+  continuous_toFun := (continuous_quotient_mk&#39;.comp
+    (continuous_fst.prodMk (e.continuous.comp continuous_snd))).quotient_lift _
+  continuous_invFun := (continuous_quotient_mk&#39;.comp
+    (continuous_fst.prodMk (e.symm.continuous.comp continuous_snd))).quotient_lift _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f7017f0ad20a16b">
+<h3><a href="#d-9f7017f0ad20a16b">TopComb.ProjectionBundle.associatedCongr_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem associatedCongr_mk (e : U ≃L[ℝ] U&#39;) (he : ∀ g u, e (ρ g u) = ρ&#39; g (e u)) (p : P)
+    (u : U) : associatedCongr P e he (associatedMk ρ (p, u)) = associatedMk ρ&#39; (p, e u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-793c7c8a3bd5313b">
+<h3><a href="#d-793c7c8a3bd5313b">TopComb.WreathTower.sumZeroHomeomorph</a></h3>
+<p>The decomposition <code>λ_{d,m} ≅ μ_{d,m}[1] ⊕ ⋯ ⊕ μ_{d,m}[m]</code> for <code>d = k + 1</code>: Lemma 6.2 of arXiv:2004.12350. The homeomorphism of the total spaces is <code>[p, v] ↦ [p, sumZeroEquiv m v]</code>.</p><pre class="source" tabindex="0"><code>def sumZeroHomeomorph (k m : ℕ) : AssociatedSpace (SphereProduct k m) (sumZeroRep m) ≃ₜ
+    AssociatedSpace (SphereProduct k m) (pieceSumRep m) :=
+  associatedCongr _ (sumZeroEquiv m).toContinuousLinearEquiv sumZeroEquiv_smul</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L88">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8000f769f1859662">
+<h3><a href="#d-8000f769f1859662">TopComb.WreathTower.infiniteSumZeroHomeomorph</a></h3>
+<p>The decomposition <code>λ_{∞,m} ≅ μ_{∞,m}[1] ⊕ ⋯ ⊕ μ_{∞,m}[m]</code>: Lemma 6.2 of arXiv:2004.12350 for <code>d = ∞</code>.</p><pre class="source" tabindex="0"><code>def infiniteSumZeroHomeomorph (m : ℕ) : AssociatedSpace (InfiniteSphereProduct m) (sumZeroRep m) ≃ₜ
+    AssociatedSpace (InfiniteSphereProduct m) (pieceSumRep m) :=
+  associatedCongr _ (sumZeroEquiv m).toContinuousLinearEquiv sumZeroEquiv_smul</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-27e500ada6e7a7a9">
+<h3><a href="#d-27e500ada6e7a7a9">TopComb.WreathTower.sumZeroHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem sumZeroHomeomorph_mk (p : SphereProduct k m) (v : sumZeroSpace m) :
+    sumZeroHomeomorph k m (associatedMk _ (p, v)) = associatedMk _ (p, sumZeroEquiv m v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9dd811127544dc42">
+<h3><a href="#d-9dd811127544dc42">TopComb.WreathTower.infiniteSumZeroHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem infiniteSumZeroHomeomorph_mk (p : InfiniteSphereProduct m) (v : sumZeroSpace m) :
+    infiniteSumZeroHomeomorph m (associatedMk _ (p, v)) =
+      associatedMk _ (p, sumZeroEquiv m v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-687452c3c86511c5">
+<h3><a href="#d-687452c3c86511c5">TopComb.WreathTower.orbitProj_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem orbitProj_smul (g : IteratedWreath m) (y : SphereProduct k m) :
+    orbitProj k m (g • y) = orbitProj k m y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-868ccbc438e19d00">
+<h3><a href="#d-868ccbc438e19d00">TopComb.WreathTower.exists_equivariantFrame_lineBundle</a></h3>
+<p>The linear isomorphisms from the representation space of <code>M_m[m - j]</code> to the fibres of the bundle <code>lineBundle k m j</code>, for <code>j &lt; m</code>.</p><pre class="source" tabindex="0"><code>theorem exists_equivariantFrame_lineBundle (k : ℕ) (hj : j &lt; m) :
+    ∃ T : EquivariantFrame (SphereProduct k m) (LineAmbient k m j) (pieceRep m j),
+      ∀ y u, T.op y u ∈ (lineBundle k m j).fiber (orbitProj k m y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7bc746bb991c59e">
+<h3><a href="#d-f7bc746bb991c59e">TopComb.WreathTower.pieceFrame</a></h3>
+<p>The bundle <code>μ_{d,m}[m - j]</code> is an iterated wreath square of a line bundle. For <code>j &lt; m</code> there are linear isomorphisms <code>T_y</code> from the representation space of <code>M_m[m - j]</code> to the fibres of <code>lineBundle k m j</code>, with <code>T_{gy} g = T_y</code> for <code>g</code> in <code>𝒮_m</code>, continuous in the point <code>y</code> of <code>Pe(ℝ^{k+1}, 2^m)</code>. Compare formula (94) of arXiv:2004.12350.</p><pre class="source" tabindex="0"><code>def pieceFrame (k : ℕ) (hj : j &lt; m) :
+    FiberFrame (pieceRep m j) (orbitProj k m) (lineBundle k m j) :=
+  let T := (exists_equivariantFrame_lineBundle k hj).choose
+  { op := T.op
+    coeff := ⟨T.coeff, T.continuous_coeff⟩
+    coeff_op := T.coeff_op
+    mem_fiber_iff := fun y v ↦ by
+      have h1 : LinearMap.range (T.op y).toLinearMap ≤ (lineBundle k m j).fiber (orbitProj k m y) :=
+        fun _ ⟨u, hu⟩ ↦ hu ▸ (exists_equivariantFrame_lineBundle k hj).choose_spec y u
+      have h2 := Submodule.eq_of_le_of_finrank_eq h1 (by
+        rw [LinearMap.finrank_range_of_inj (T.injective y), finrank_euclideanSpace_fin]
+        exact (hasRank_lineBundle k hj (orbitProj k m y)).symm)
+      rw [← h2]
+      exact Iff.rfl
+    op_smul := T.op_smul }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L192">Source · L192 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L98">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-204abfb7cd435dd6">
+<h3><a href="#d-204abfb7cd435dd6">TopComb.WreathTower.pieceHomeomorph</a></h3>
+<p>The total space <code>Pe(ℝ^d, 2^m) ×_{𝒮_m} M_m[m - j]</code> of the bundle <code>μ_{d,m}[m - j]</code>, <code>d = k + 1</code>, is the total space of the bundle <code>lineBundle k m j</code>.</p><pre class="source" tabindex="0"><code>def pieceHomeomorph (k : ℕ) (hj : j &lt; m) :
+    AssociatedSpace (SphereProduct k m) (pieceRep m j) ≃ₜ (lineBundle k m j).TotalSpace :=
+  (pieceFrame k hj).homeomorph (isOpenQuotientMap_orbitProj k m) fun a b ↦ by
+    rw [orbitProj_eq_iff]
+    exact ⟨fun ⟨g, h⟩ ↦ ⟨g⁻¹, by rw [← h, inv_smul_smul]⟩,
+      fun ⟨g, h⟩ ↦ ⟨g⁻¹, by rw [← h, inv_smul_smul]⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L210">Source · L210 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6865199f6d8cc56d">
+<h3><a href="#d-6865199f6d8cc56d">TopComb.WreathTower.trivialSumRep</a></h3>
+<p>The sum of the trivial representation of dimension one and the representation <code>L_m</code>.</p><pre class="source" tabindex="0"><code>def trivialSumRep (m : ℕ) : Representation ℝ (IteratedWreath m) (ℝ × sumZeroSpace m) where
+  toFun g := LinearMap.id.prodMap (sumZeroRep m g)
+  map_one&#39; := by rw [map_one]; rfl
+  map_mul&#39; g g&#39; := by rw [map_mul]; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f7ef3a7c3253636">
+<h3><a href="#d-2f7ef3a7c3253636">TopComb.WreathTower.trivialSumRep_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem trivialSumRep_apply (g : IteratedWreath m) (z : ℝ × sumZeroSpace m) :
+    trivialSumRep m g z = (z.1, sumZeroRep m g z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-179746e8f0345557">
+<h3><a href="#d-179746e8f0345557">TopComb.WreathTower.onesVector</a></h3>
+<p>The vector with all coordinates one.</p><pre class="source" tabindex="0"><code>def onesVector (m : ℕ) : EuclideanSpace ℝ (Fin (2 ^ m)) := WithLp.toLp 2 fun _ ↦ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d77ff92d91424fd0">
+<h3><a href="#d-d77ff92d91424fd0">TopComb.WreathTower.towerPermRep_onesVector</a></h3>
+<pre class="source" tabindex="0"><code>theorem towerPermRep_onesVector (g : IteratedWreath m) :
+    towerPermRep m g (onesVector m) = onesVector m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4443062962bfef8">
+<h3><a href="#d-a4443062962bfef8">TopComb.WreathTower.sum_onesVector</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_onesVector (m : ℕ) : ∑ l, onesVector m l = 2 ^ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82a7570f164165d0">
+<h3><a href="#d-82a7570f164165d0">TopComb.WreathTower.trivialSumEquiv</a></h3>
+<p>The isomorphism <code>ℝ ⊕ L_m ≅ ℝ^{2^m}</code>, <code>(t, v) ↦ t (1, …, 1) + v</code>.</p><pre class="source" tabindex="0"><code>def trivialSumEquiv (m : ℕ) : (ℝ × sumZeroSpace m) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin (2 ^ m)) :=
+  LinearEquiv.ofInjectiveOfFinrankEq
+    ((LinearMap.toSpanSingleton ℝ _ (onesVector m)).coprod (sumZeroSpace m).subtype)
+    ((injective_iff_map_eq_zero _).2 fun ⟨t, v⟩ h ↦ by
+      replace h : t • onesVector m + (v : EuclideanSpace ℝ (Fin (2 ^ m))) = 0 := h
+      have h1 : t * 2 ^ m = 0 := by
+        have h2 := congrArg (coordinateSum m) h
+        rw [map_add, map_smul, map_zero, show coordinateSum m v = 0 from v.2, add_zero] at h2
+        exact (congrArg (t * ·) (sum_onesVector m)).symm.trans h2
+      obtain rfl : t = 0 := (mul_eq_zero.1 h1).resolve_right (by positivity)
+      rw [zero_smul, zero_add] at h
+      exact Prod.ext rfl (Subtype.ext h))
+    (by rw [Module.finrank_prod, finrank_self, add_comm, finrank_sumZeroSpace,
+      finrank_euclideanSpace_fin])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2bc7593e5d8cc90">
+<h3><a href="#d-c2bc7593e5d8cc90">TopComb.WreathTower.trivialSumEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem trivialSumEquiv_apply (z : ℝ × sumZeroSpace m) :
+    trivialSumEquiv m z = z.1 • onesVector m + (z.2 : EuclideanSpace ℝ (Fin (2 ^ m)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbd47c8f94634a4a">
+<h3><a href="#d-cbd47c8f94634a4a">TopComb.WreathTower.trivialSumEquiv_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem trivialSumEquiv_smul (g : IteratedWreath m) (z : ℝ × sumZeroSpace m) :
+    trivialSumEquiv m (trivialSumRep m g z) = towerPermRep m g (trivialSumEquiv m z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa27aa3b0c38f768">
+<h3><a href="#d-fa27aa3b0c38f768">TopComb.WreathTower.permRep_sylowHom</a></h3>
+<pre class="source" tabindex="0"><code>theorem permRep_sylowHom (g : IteratedWreath m) (v : EuclideanSpace ℝ (Fin (2 ^ m))) :
+    permRep _ (sylowHom m g) v = towerPermRep m g v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22250d70dbfd6066">
+<h3><a href="#d-22250d70dbfd6066">TopComb.WreathTower.permutationFrame</a></h3>
+<p>Linear isomorphisms <code>T_y</code> from <code>ℝ^{2^m}</code> to the fibres of <code>bundle k m</code>, continuous in the point <code>y</code> of <code>Pe(ℝ^{k+1}, 2^m)</code>, with <code>T_{gy} g = T_y</code> for the permutations <code>g</code> in <code>𝒮_m</code>.</p><pre class="source" tabindex="0"><code>def permutationFrame (k m : ℕ) : FiberFrame (towerPermRep m) (orbitProj k m) (bundle k m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0b454571344db14">
+<h3><a href="#d-f0b454571344db14">TopComb.WreathTower.bundleHomeomorph</a></h3>
+<p>The bundle <code>bundle k m</code> is the sum of a trivial line bundle and <code>λ_{d,m}</code>, <code>d = k + 1</code>: its total space is <code>Pe(ℝ^d, 2^m) ×_{𝒮_m} (ℝ ⊕ L_m)</code>.</p><pre class="source" tabindex="0"><code>def bundleHomeomorph (k m : ℕ) :
+    AssociatedSpace (SphereProduct k m) (trivialSumRep m) ≃ₜ (bundle k m).TotalSpace :=
+  (associatedCongr _ (trivialSumEquiv m).toContinuousLinearEquiv trivialSumEquiv_smul).trans
+    ((permutationFrame k m).homeomorph (isOpenQuotientMap_orbitProj k m) fun a b ↦ by
+      rw [orbitProj_eq_iff]
+      exact ⟨fun ⟨g, h⟩ ↦ ⟨g⁻¹, by rw [← h, inv_smul_smul]⟩,
+        fun ⟨g, h⟩ ↦ ⟨g⁻¹, by rw [← h, inv_smul_smul]⟩⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L286">Source · L286 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-32dbbbdc3f9bb450">
+<h3><a href="#d-32dbbbdc3f9bb450">TopComb.WreathTower.bundleHomeomorph_mk</a></h3>
+<p>The homeomorphism <code>bundleHomeomorph</code> preserves the projections to the base and is linear on the fibres.</p><pre class="source" tabindex="0"><code>theorem bundleHomeomorph_mk (p : SphereProduct k m) (z : ℝ × sumZeroSpace m) :
+    (bundleHomeomorph k m (associatedMk _ (p, z))).1 =
+      (orbitProj k m p, (permutationFrame k m).op p (trivialSumEquiv m z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L296">Source · L296 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2701b89893190cba">
+<h3><a href="#d-2701b89893190cba">TopComb.WreathTower.totalSW_wreath_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem totalSW_wreath_congr {X V W : Type} [TopologicalSpace X] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] [NormedAddCommGroup W] [InnerProductSpace ℝ W]
+    [FiniteDimensional ℝ W] {E : ProjectionBundle X V} {E&#39; : ProjectionBundle X W} {r : ℕ}
+    (hr : E.HasRank r) (hr&#39; : E&#39;.HasRank r) (h : hr.totalSW = hr&#39;.totalSW) :
+    (hr.wreath k).totalSW = (hr&#39;.wreath k).totalSW</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-300d5201411b2479">
+<h3><a href="#d-300d5201411b2479">TopComb.WreathTower.totalSW_bundle_eq_prod</a></h3>
+<p>The total class of the bundle <code>λ_{d,m}</code>, <code>d = k + 1</code>, that is, of the bundle <code>bundle k m = ℝ ⊕ λ_{d,m}</code>, is the product of the total classes of the bundles <code>μ_{d,m}[m - j] = lineBundle k m j</code>.</p><pre class="source" tabindex="0"><code>theorem totalSW_bundle_eq_prod (k m : ℕ) : (hasRank_bundle k m).totalSW =
+    ∏ j : Fin m, (hasRank_lineBundle k j.2).totalSW</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L314">Source · L314 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ce0ccb16b117fabc">
+<h3><a href="#d-ce0ccb16b117fabc">TopComb.WreathTower.cls_sw_lineBundle_top</a></h3>
+<p>The class of the highest degree of <code>μ_{d,m}[m - j]</code>, <code>d = k + 1</code>: the class <code>w_{2^j}(lineBundle k m j)</code> is the class <code>V_{m,j+1}</code> of degree <code>2^j</code>. This is the second equation in Lemma 6.3 of arXiv:2004.12350, for finite <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem cls_sw_lineBundle_top (k : ℕ) (j : Fin m) :
+    cls (2 ^ (j : ℕ)) ((hasRank_lineBundle k j.2).sw (2 ^ (j : ℕ))) = gen k m j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L338">Source · L338 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5190cc29020bf72e">
+<h3><a href="#d-5190cc29020bf72e">TopComb.WreathTower.cls_totalSW_bundle_top</a></h3>
+<p>The class of degree <code>2^m - 1</code> of the bundle <code>λ_{d,m}</code>, <code>d = k + 1</code>, is the product <code>V_{m,1} ⋯ V_{m,m}</code>. With <code>D_{m,0} = V_{m,1} ⋯ V_{m,m}</code> this is the first equation in Lemma 6.3 of arXiv:2004.12350, for finite <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem cls_totalSW_bundle_top (k m : ℕ) :
+    cls (2 ^ m - 1) ((hasRank_bundle k m).totalSW (2 ^ m - 1)) = ∏ r, gen k m r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L366">Source · L366 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-062cbccca6aa2576">
+<h3><a href="#d-062cbccca6aa2576">TopComb.WreathTower.eq_infiniteGen_iff</a></h3>
+<p>The second equation in Lemma 6.3 of arXiv:2004.12350 for <code>d = ∞</code>. The class <code>V_{m,j+1}</code> of degree <code>2^j</code> of <code>Pe(ℝ^∞, 2^m)/𝒮_m</code> is the only class with the restriction <code>w_{2^j}(μ_{d,m}[m - j])</code> to <code>Pe(ℝ^d, 2^m)/𝒮_m</code> for all finite <code>d = k + 1</code>: it is the class <code>w_{2^j}(μ_{∞,m}[m - j])</code>.</p><pre class="source" tabindex="0"><code>theorem eq_infiniteGen_iff (j : Fin m) {x : HRing (InfiniteWreathTower m)} :
+    x = infiniteGen m j ↔ ∀ k, pullRing (toInfinite k m) x =
+      cls (2 ^ (j : ℕ)) ((hasRank_lineBundle k j.2).sw (2 ^ (j : ℕ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L375">Source · L375 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50cf3a2b3e286b4a">
+<h3><a href="#d-50cf3a2b3e286b4a">TopComb.WreathTower.pieceIsometry</a></h3>
+<p>The action of an element of <code>𝒮_m</code> on <code>M_m[m - j]</code>, as a linear isometry.</p><pre class="source" tabindex="0"><code>def pieceIsometry (m j : ℕ) (g : IteratedWreath m) :
+    EuclideanSpace ℝ (Fin (2 ^ j)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (2 ^ j)) where
+  toLinearEquiv := .ofLinearMap (pieceRep m j g) (pieceRep m j g⁻¹)
+    (by rw [← Module.End.mul_eq_comp, ← map_mul, mul_inv_cancel, map_one]; rfl)
+    (by rw [← Module.End.mul_eq_comp, ← map_mul, inv_mul_cancel, map_one]; rfl)
+  norm_map&#39; := norm_pieceRep m j g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62482a3d6e16ac98">
+<h3><a href="#d-62482a3d6e16ac98">TopComb.WreathTower.pieceIsometry_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem pieceIsometry_apply (m j : ℕ) (g : IteratedWreath m) (v : EuclideanSpace ℝ (Fin (2 ^ j))) :
+    pieceIsometry m j g v = pieceRep m j g v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L389">Source · L389 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de7c0fdbe49c1047">
+<h3><a href="#d-de7c0fdbe49c1047">TopComb.WreathTower.pieceIsometries</a></h3>
+<p>The representation <code>M_m[m - j]</code> as an action by linear isometries.</p><pre class="source" tabindex="0"><code>def pieceIsometries (m j : ℕ) : IteratedWreath m →*
+    (EuclideanSpace ℝ (Fin (2 ^ j)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (2 ^ j))) where
+  toFun := pieceIsometry m j
+  map_one&#39; := LinearIsometryEquiv.ext fun v ↦ by
+    rw [pieceIsometry_apply, map_one]
+    rfl
+  map_mul&#39; g g&#39; := LinearIsometryEquiv.ext fun v ↦ by
+    rw [pieceIsometry_apply, map_mul]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35dc6053879e1ec9">
+<h3><a href="#d-35dc6053879e1ec9">TopComb.WreathTower.pieceIsometries_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem pieceIsometries_apply (m j : ℕ) (g : IteratedWreath m)
+    (v : EuclideanSpace ℝ (Fin (2 ^ j))) : pieceIsometries m j g v = pieceRep m j g v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L403">Source · L403 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c58ba6988bbfd600">
+<h3><a href="#d-c58ba6988bbfd600">TopComb.WreathTower.cls_sw_pieceIsometries</a></h3>
+<p>The second equation in Lemma 6.3 of arXiv:2004.12350 for <code>d = ∞</code>, for the bundle itself: the class of degree <code>2^j</code> of the bundle <code>μ_{∞,m}[m - j]</code> over <code>Pe(ℝ^∞, 2^m)/𝒮_m</code> is <code>V_{m,j+1}</code>.</p><pre class="source" tabindex="0"><code>theorem cls_sw_pieceIsometries (j : Fin m) :
+    cls (2 ^ (j : ℕ)) (RepresentationBundle.sw (pieceIsometries m j)
+      (isQuotientCoveringMap_infiniteOrbitProj m) (2 ^ (j : ℕ))) = infiniteGen m j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L408">Source · L408 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-93d7814ff5e01b93">
+<h3><a href="#d-93d7814ff5e01b93">TopComb.WreathTower.cls_sw_permRep_infinite</a></h3>
+<p>The first equation in Lemma 6.3 of arXiv:2004.12350 for <code>d = ∞</code>, for the bundle itself: the class of degree <code>2^m - 1</code> of the bundle of the permutation representation <code>ℝ^{2^m} = ℝ ⊕ L_m</code> over <code>Pe(ℝ^∞, 2^m)/𝒮_m</code> is <code>V_{m,1} ⋯ V_{m,m}</code>.</p><pre class="source" tabindex="0"><code>theorem cls_sw_permRep_infinite (m : ℕ) :
+    cls (2 ^ m - 1) (RepresentationBundle.sw ((permRep (Fin (2 ^ m))).comp (sylowHom m))
+      (isQuotientCoveringMap_infiniteOrbitProj m) (2 ^ m - 1)) = ∏ r, infiniteGen m r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L424">Source · L424 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L178">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6428d441c987a361">
+<h3><a href="#d-6428d441c987a361">TopComb.WreathTower.eq_prod_infiniteGen_iff</a></h3>
+<p>The first equation in Lemma 6.3 of arXiv:2004.12350 for <code>d = ∞</code>, by restriction. The product <code>D_{m,0} = V_{m,1} ⋯ V_{m,m}</code> is the only class of <code>Pe(ℝ^∞, 2^m)/𝒮_m</code> with the restriction <code>w_{2^m-1}(λ_{d,m})</code> to <code>Pe(ℝ^d, 2^m)/𝒮_m</code> for all finite <code>d = k + 1</code>: it is the class <code>w_{2^m-1}(λ_{∞,m})</code>.</p><pre class="source" tabindex="0"><code>theorem eq_prod_infiniteGen_iff {x : HRing (InfiniteWreathTower m)} :
+    x = ∏ r, infiniteGen m r ↔ ∀ k, pullRing (toInfinite k m) x =
+      cls (2 ^ m - 1) ((hasRank_bundle k m).totalSW (2 ^ m - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/WreathSquare/TowerAssociatedBundles.lean#L439">Source · L439 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationSpacesComplements.lean#L128">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StiefelWhitney.AssociatedTotalSpace/">TopComb.StiefelWhitney.AssociatedTotalSpace</a><a class="ref" href="../../modules/TopComb.WreathSquare.ElementaryAbelianImage/">TopComb.WreathSquare.ElementaryAbelianImage</a><a class="ref" href="../../modules/TopComb.WreathSquare.PermutationTowerClass/">TopComb.WreathSquare.PermutationTowerClass</a><a class="ref" href="../../modules/TopComb.WreathSquare.TowerRepresentations/">TopComb.WreathSquare.TowerRepresentations</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/ConfigurationSpacesModTwo.Complements/">ConfigurationSpacesModTwo.Complements</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

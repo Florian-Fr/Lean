@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.SphereInvolutions.Sum · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.SphereInvolutions.Sum of TopComb. Insertion of involutions and the sum of classes. * TopComb.LongInvolution n k: a smooth involution of ℝⁿ that is linear outside the unit ball, with an orientation of its …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SphereInvolutions.Sum/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.SphereInvolutions.Sum">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.SphereInvolutions.Sum of TopComb. Insertion of involutions and the sum of classes. * TopComb.LongInvolution n k: a smooth involution of ℝⁿ that is linear outside the unit ball, with an orientation of its …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.SphereInvolutions.Sum/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.SphereInvolutions.Sum">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.SphereInvolutions.Sum of TopComb. Insertion of involutions and the sum of classes. * TopComb.LongInvolution n k: a smooth involution of ℝⁿ that is linear outside the unit ball, with an orientation of its …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sum</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Insertion of involutions and the sum of classes</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.LongInvolution n k</code>: a smooth involution of <code>ℝⁿ</code> that is linear outside the unit ball, with an orientation of its fixed set; * <code>TopComb.SphereInvolution.ins</code>: the insertion of a long involution along an invariant chart; * <code>TopComb.SphereInvolution.cpt</code>: the insertion into the linear object; * <code>TopComb.SphereInvolution.ins_equivalent_chart</code>: the insertion does not depend on the chart.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.SphereInvolutions.Sum</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d9048673e832c53f">
+<h3><a href="#d-d9048673e832c53f">TopComb.LongInvolution</a></h3>
+<p>Long involutions: smooth involutions of <code>ℝⁿ</code> that agree with the linear involution outside the unit ball, with an orientation of the fixed set that is the standard one there.</p><pre class="source" tabindex="0"><code>structure LongInvolution (n k : ℕ) where
+   
+  toFun : Euc n → Euc n
+  contMDiff : ContMDiff (𝓡 n) (𝓡 n) ∞ toFun
+  involutive : Function.Involutive toFun
+  eq_lin : ∀ v, 1 ≤ ‖v‖ → toFun v = linInvolution n k v
+   
+  fixedOrientation : FixedOrientation (𝓡 n) toFun k
+  positive : ∀ v, 1 &lt; ‖v‖ → linInvolution n k v = v → fixedOrientation.Positive v (stdFrame n k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09353f1693413fe5">
+<h3><a href="#d-09353f1693413fe5">TopComb.LongInvolution.lin</a></h3>
+<p>The linear involution as a long involution.</p><pre class="source" tabindex="0"><code>def LongInvolution.lin (hk : k ≤ n) : LongInvolution n k where
+  toFun := linInvolution n k
+  contMDiff := (linInvolution n k).contDiff.contMDiff
+  involutive := linInvolution_linInvolution
+  eq_lin _ _ := rfl
+  fixedOrientation := linearFixedOrientation
+    (linInvolution n k).toContinuousLinearEquiv.toContinuousLinearMap (stdFrame n k)
+    (linearIndependent_stdFrame hk) (mem_span_stdFrame_iff hk)
+  positive _ _ hv := ⟨hv, .refl _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a09c3a1a8864a6b">
+<h3><a href="#d-3a09c3a1a8864a6b">TopComb.SphereInvolution.IsPositiveChart.isClosed_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsPositiveChart.isClosed_image (he : A.IsPositiveChart e) (R : ℝ) :
+    IsClosed (e &#39;&#39; closedBall 0 R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1722">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-73a10397ea00d51b">
+<h3><a href="#d-73a10397ea00d51b">TopComb.SphereInvolution.IsPositiveChart.notMem_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsPositiveChart.notMem_image (he : A.IsPositiveChart e) {R : ℝ} {x : USph n}
+    (hx : x ∉ e &#39;&#39; closedBall 0 R) : A x ∉ e &#39;&#39; closedBall 0 R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1727">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-20c98743ae35dfaf">
+<h3><a href="#d-20c98743ae35dfaf">TopComb.LongInvolution.eq_lin_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem _root_.TopComb.LongInvolution.eq_lin_of_notMem (t : LongInvolution n k) {v : Euc n}
+    (hv : v ∉ closedBall (0 : Euc n) 1) : t v = linInvolution n k v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1732">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7f2c1d8bbdebb458">
+<h3><a href="#d-7f2c1d8bbdebb458">TopComb.SphereInvolution.IsPositiveChart.comp_long</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsPositiveChart.comp_long (he : A.IsPositiveChart e) (t : LongInvolution n k) :
+    ∀ v ∉ closedBall (0 : Euc n) 1, (e ∘ t) v = A (e v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1737">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3df43c6e7c2a1fce">
+<h3><a href="#d-3df43c6e7c2a1fce">TopComb.SphereInvolution.IsPositiveChart.fixedPositive_iff</a></h3>
+<p>The positive frames of the fixed set in an invariant chart.</p><pre class="source" tabindex="0"><code>theorem IsPositiveChart.fixedPositive_iff (he : A.IsPositiveChart e) {v : Euc n}
+    (hv : linInvolution n k v = v) (b : Fin k → TangentSpace (𝓡 n) v) :
+    A.fixedOrientation.Positive (e v) (fun i =&gt; mfderiv (𝓡 n) (𝓡 n) e v (b i)) ↔
+      SameSide (E := Euc n) b (stdFrame n k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1742">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c4f1ce2c8e09820c">
+<h3><a href="#d-c4f1ce2c8e09820c">TopComb.SphereInvolution.ins</a></h3>
+<p>Insertion of a long involution <code>t</code> along an invariant chart <code>e</code> of <code>A</code>: the involution <code>e ∘ t ∘ e⁻¹</code> on the image of <code>e</code> and <code>A</code> elsewhere, with the same orientation of the sphere.</p><pre class="source" tabindex="0"><code>def ins (hk0 : k ≠ 0) (hk : k ≤ n) (A : SphereInvolution n k) (e : Euc n → USph n)
+    (he : A.IsPositiveChart e) (t : LongInvolution n k) : SphereInvolution n k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0478c2e19e503129">
+<h3><a href="#d-0478c2e19e503129">TopComb.SphereInvolution.ins_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem ins_apply (he : A.IsPositiveChart e) (v : Euc n) : ins hk0 hk A e he t (e v) = e (t v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1747">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c141c02301bc64b4">
+<h3><a href="#d-c141c02301bc64b4">TopComb.SphereInvolution.ins_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem ins_of_notMem (he : A.IsPositiveChart e) {x : USph n} (hx : x ∉ e &#39;&#39; closedBall 0 1) :
+    ins hk0 hk A e he t x = A x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1752">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ca84c72807aa4da">
+<h3><a href="#d-7ca84c72807aa4da">TopComb.SphereInvolution.ins_fixedPositive</a></h3>
+<pre class="source" tabindex="0"><code>theorem ins_fixedPositive (he : A.IsPositiveChart e) {x : USph n} (hx : x ∉ e &#39;&#39; closedBall 0 1)
+    {b : Fin k → TangentSpace (𝓡 n) x} (hb : A.fixedOrientation.Positive x b) :
+    (ins hk0 hk A e he t).fixedOrientation.Positive x b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1757">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-81b7fb734cc61052">
+<h3><a href="#d-81b7fb734cc61052">TopComb.SphereInvolution.ins_fixedPositive_chart</a></h3>
+<pre class="source" tabindex="0"><code>theorem ins_fixedPositive_chart (he : A.IsPositiveChart e) {v : Euc n}
+    {b : Fin k → TangentSpace (𝓡 n) v} (hb : t.fixedOrientation.Positive v b) :
+    (ins hk0 hk A e he t).fixedOrientation.Positive (e v)
+      fun i =&gt; mfderiv (𝓡 n) (𝓡 n) e v (b i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1762">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0167400b5c0133e6">
+<h3><a href="#d-0167400b5c0133e6">TopComb.SphereInvolution.isEquivalence_refl_of_eq</a></h3>
+<p>Equivalences of objects with the same involution.</p><pre class="source" tabindex="0"><code>theorem isEquivalence_refl_of_eq (hk0 : k ≠ 0) (hk : k &lt; n) (h : ∀ x, A x = B x)
+    (ho : A.orientation = B.orientation) {x : USph n} {b : Fin k → TangentSpace (𝓡 n) x}
+    (h₁ : A.fixedOrientation.Positive x b) (h₂ : B.fixedOrientation.Positive x b) :
+    A.IsEquivalence B (Diffeomorph.refl (𝓡 n) (USph n) ∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1767">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d51354ec687f0cc2">
+<h3><a href="#d-d51354ec687f0cc2">TopComb.SphereInvolution.ins_equivalent_of_eqOn</a></h3>
+<p>Insertion and equivalences that carry one chart to the other one on the unit ball.</p><pre class="source" tabindex="0"><code>theorem ins_equivalent_of_eqOn (hk&#39; : k &lt; n) {h : USph n ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ USph n}
+    (H : A.IsEquivalence B h) (he : A.IsPositiveChart e) (he&#39; : B.IsPositiveChart e&#39;)
+    (hh : ∀ v, ‖v‖ ≤ 1 → h (e v) = e&#39; v) :
+    (ins hk0 hk A e he t).Equivalent (ins hk0 hk B e&#39; he&#39; t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1772">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4791f84e6dc09707">
+<h3><a href="#d-4791f84e6dc09707">TopComb.SphereInvolution.ins_equivalent_chart</a></h3>
+<p>The insertion does not depend on the chart.</p><pre class="source" tabindex="0"><code>theorem ins_equivalent_chart (hk&#39; : k &lt; n) (H : A.Equivalent B) (he : A.IsPositiveChart e)
+    (he&#39; : B.IsPositiveChart e&#39;) : (ins hk0 hk A e he t).Equivalent (ins hk0 hk B e&#39; he&#39; t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1777">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c79fcef60d280d7e">
+<h3><a href="#d-c79fcef60d280d7e">TopComb.SphereInvolution.ins_equivalent_of_conj</a></h3>
+<p>Insertions of long involutions that are conjugate by a diffeomorphism of compact support.</p><pre class="source" tabindex="0"><code>theorem ins_equivalent_of_conj (hk&#39; : k &lt; n) (he : A.IsPositiveChart e)
+    (q : Euc n ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ Euc n) {R : ℝ} (hR : ∀ v, R ≤ ‖v‖ → q v = v)
+    (hq : ∀ v, q (t v) = t&#39; (q v)) :
+    (ins hk0 hk A e he t).Equivalent (ins hk0 hk A e he t&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L178">Source · L178 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1782">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c0e194bdb10c963">
+<h3><a href="#d-2c0e194bdb10c963">TopComb.SphereInvolution.IsPositiveChart.ins</a></h3>
+<p>A chart whose image avoids the inserted ball is a chart of the insertion.</p><pre class="source" tabindex="0"><code>theorem IsPositiveChart.ins (he : A.IsPositiveChart e) (he&#39; : A.IsPositiveChart e&#39;)
+    (hd : ∀ v, e&#39; v ∉ e &#39;&#39; closedBall 0 1) :
+    (SphereInvolution.ins hk0 hk A e he t).IsPositiveChart e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L200">Source · L200 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1787">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-21ff9dffff1c27a9">
+<h3><a href="#d-21ff9dffff1c27a9">TopComb.SphereInvolution.ins_ins_equivalent</a></h3>
+<p>Insertions along disjoint charts commute.</p><pre class="source" tabindex="0"><code>theorem ins_ins_equivalent (hk&#39; : k &lt; n) (he : A.IsPositiveChart e) (he&#39; : A.IsPositiveChart e&#39;)
+    (hd : ∀ v, e&#39; v ∉ e &#39;&#39; closedBall 0 1) (hd&#39; : ∀ v, e v ∉ e&#39; &#39;&#39; closedBall 0 1) :
+    (ins hk0 hk (ins hk0 hk A e he t) e&#39; (he.ins he&#39; hd) t&#39;).Equivalent
+      (ins hk0 hk (ins hk0 hk A e&#39; he&#39; t&#39;) e (he&#39;.ins he hd&#39;) t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L210">Source · L210 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1792">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8c2412e9ecad3b0">
+<h3><a href="#d-d8c2412e9ecad3b0">TopComb.SphereInvolution.ins_lin_equivalent</a></h3>
+<p>The insertion of the linear involution changes nothing.</p><pre class="source" tabindex="0"><code>theorem ins_lin_equivalent (hk&#39; : k &lt; n) (he : A.IsPositiveChart e) :
+    (ins hk0 hk A e he (.lin hk)).Equivalent A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1797">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-609a9464027cf4de">
+<h3><a href="#d-609a9464027cf4de">TopComb.SphereInvolution.conj</a></h3>
+<p>Transport of an object along a diffeomorphism.</p><pre class="source" tabindex="0"><code>def conj (A : SphereInvolution n k) (h : USph n ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ USph n) : SphereInvolution n k where
+  toFun x := h (A (h.symm x))
+  contMDiff := h.contMDiff.comp (A.contMDiff.comp h.symm.contMDiff)
+  involutive x := by simp [A.involutive _]
+  exists_apply_eq := let ⟨x, hx⟩ := A.exists_apply_eq; ⟨h x, by simp [hx]⟩
+  orientation := A.orientation.comap h.symm.isLocalDiffeomorph mdifferentiable_id
+    mdifferentiable_id fun _ =&gt; rfl
+  fixedOrientation := A.fixedOrientation.comap h.symm.isLocalDiffeomorph
+    ((h.contMDiff.comp (A.contMDiff.comp h.symm.contMDiff)).mdifferentiable (by simp))
+    A.mdifferentiable fun _ =&gt; h.symm_apply_apply _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7240b8175bf41e83">
+<h3><a href="#d-7240b8175bf41e83">TopComb.SphereInvolution.isEquivalence_conj</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEquivalence_conj (A : SphereInvolution n k) (h : USph n ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ USph n) :
+    A.IsEquivalence (A.conj h) h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L251">Source · L251 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1802">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a02797a7a4a50979">
+<h3><a href="#d-a02797a7a4a50979">TopComb.SphereInvolution.reflectionDiffeo</a></h3>
+<p>The reflection of the sphere that reverses the orientation.</p><pre class="source" tabindex="0"><code>def reflectionDiffeo (n : ℕ) : USph n ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ USph n where
+  toFun := linSph n (n - 1)
+  invFun := linSph n (n - 1)
+  left_inv _ := Subtype.ext (linInvolution_linInvolution _)
+  right_inv _ := Subtype.ext (linInvolution_linInvolution _)
+  contMDiff_toFun := contMDiff_isometrySph _
+  contMDiff_invFun := contMDiff_isometrySph _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6fbf62f8923409d5">
+<h3><a href="#d-6fbf62f8923409d5">TopComb.SphereInvolution.mfderiv_mfderiv_stereo</a></h3>
+<p>The differential of a diffeomorphism of <code>Sⁿ</code> that corresponds to a linear map of <code>ℝⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem mfderiv_mfderiv_stereo {r : Euc n →L[ℝ] Euc n} {U : USph n ≃ₘ^∞⟮𝓡 n, 𝓡 n⟯ USph n}
+    (hU : ∀ v, stereo n (r v) = U (stereo n v)) (v w : Euc n) :
+    (mfderiv (𝓡 n) (𝓡 n) U (stereo n v) (mfderiv (𝓡 n) (𝓡 n) (stereo n) v w) : Euc n) =
+      mfderiv (𝓡 n) (𝓡 n) (stereo n) (r v) (r w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L266">Source · L266 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1807">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9c700e1b4d8b820c">
+<h3><a href="#d-9c700e1b4d8b820c">TopComb.SphereInvolution.mfderiv_stereo_of_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem mfderiv_stereo_of_eq_zero {y : Euc n} (hy : y = 0) (w : Euc n) : @Eq (Euc n)
+    (mfderiv (𝓡 n) (𝓡 n) (stereo n) y w) (mfderiv (𝓡 n) (𝓡 n) (stereo n) 0 w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L280">Source · L280 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1812">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c7fbfc81e67eddba">
+<h3><a href="#d-c7fbfc81e67eddba">TopComb.SphereInvolution.exists_isEquivalence_orientation</a></h3>
+<p>Each object is equivalent to one with the standard orientation of the sphere.</p><pre class="source" tabindex="0"><code>theorem exists_isEquivalence_orientation (hk0 : k ≠ 0) (hk : k ≤ n) (B : SphereInvolution n k) :
+    ∃ B&#39; h, B.IsEquivalence B&#39; h ∧ B&#39;.orientation = (linear hk0 hk).orientation</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L286">Source · L286 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1817">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de940fd780b4c8d5">
+<h3><a href="#d-de940fd780b4c8d5">TopComb.SphereInvolution.exists_stereo_eq</a></h3>
+<p>A point that is not the centre of the second chart is in the image of the first one.</p><pre class="source" tabindex="0"><code>theorem exists_stereo_eq {x : USph n} (hx : x ≠ rot n (stereo n 0)) : ∃ v, stereo n v = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L317">Source · L317 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1822">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d59831cb99494f73">
+<h3><a href="#d-d59831cb99494f73">TopComb.SphereInvolution.stereoConj</a></h3>
+<p>A map of the sphere in the stereographic chart.</p><pre class="source" tabindex="0"><code>def stereoConj (f : USph n → USph n) : Euc n → Euc n := stereoInv n ∘ f ∘ stereo n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f595f80271199f2">
+<h3><a href="#d-2f595f80271199f2">TopComb.SphereInvolution.stereo_stereoConj</a></h3>
+<pre class="source" tabindex="0"><code>theorem stereo_stereoConj {f : USph n → USph n} (hi : Function.Injective f)
+    (hf : f (rot n (stereo n 0)) = rot n (stereo n 0)) (v : Euc n) :
+    stereo n (stereoConj f v) = f (stereo n v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L327">Source · L327 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1827">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ddf1967c7a3620f">
+<h3><a href="#d-7ddf1967c7a3620f">TopComb.SphereInvolution.contMDiff_stereoConj</a></h3>
+<pre class="source" tabindex="0"><code>theorem contMDiff_stereoConj {f : USph n → USph n} (hs : ContMDiff (𝓡 n) (𝓡 n) ∞ f)
+    (hi : Function.Injective f) (hf : f (rot n (stereo n 0)) = rot n (stereo n 0)) :
+    ContMDiff (𝓡 n) (𝓡 n) ∞ (stereoConj f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1832">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2711e56ee0b23ce6">
+<h3><a href="#d-2711e56ee0b23ce6">TopComb.SphereInvolution.cpt</a></h3>
+<p>The insertion of a long involution into the linear object.</p><pre class="source" tabindex="0"><code>def cpt (hk0 : k ≠ 0) (hk : k ≤ n) (t : LongInvolution n k) : SphereInvolution n k :=
+  ins hk0 hk (linear hk0 hk) (stereo n) (isPositiveChart_stereo hk0 hk) t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34ae8f659c231c05">
+<h3><a href="#d-34ae8f659c231c05">TopComb.SphereInvolution.idObject</a></h3>
+<p>The identity of <code>Sⁿ</code> as an involution, with a given orientation.</p><pre class="source" tabindex="0"><code>def idObject (o : FixedOrientation (𝓡 n) (id : USph n → USph n) n) :
+    SphereInvolution n n where
+  toFun := id
+  contMDiff := contMDiff_id
+  involutive _ := rfl
+  exists_apply_eq := ⟨stereo n 0, rfl⟩
+  orientation := o
+  fixedOrientation := o</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L352">Source · L352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a6c1b2938c51e7e">
+<h3><a href="#d-0a6c1b2938c51e7e">TopComb.SphereInvolution.IsPositiveChart.idObject</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsPositiveChart.idObject (he : A.IsPositiveChart e)
+    {o : FixedOrientation (𝓡 n) (id : USph n → USph n) n} (ho : A.orientation = o) :
+    (SphereInvolution.idObject o).IsPositiveChart e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L361">Source · L361 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1837">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8fd21bd2596509bf">
+<h3><a href="#d-8fd21bd2596509bf">TopComb.SphereInvolution.exists_isEquivalence_cpt</a></h3>
+<p>The normal form. Each object is equivalent to the insertion of a long involution into the linear object; the equivalence can be chosen so that it carries a given invariant chart to the chart at the centre of the complement.</p><pre class="source" tabindex="0"><code>theorem exists_isEquivalence_cpt (hk0 : k ≠ 0) (hk : k ≤ n) (hk&#39; : k &lt; n) (B : SphereInvolution n k)
+    {φ : Euc n → USph n} (hφ : B.IsPositiveChart φ) :
+    ∃ t h, B.IsEquivalence (cpt hk0 hk t) h ∧ ∀ v, ‖v‖ ≤ 1 → h (φ v) = rot n (stereo n v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/SphereInvolutions/Sum.lean#L373">Source · L373 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/SphereInvolutions.lean#L1842">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SphereInvolutions.Model/">TopComb.TransformationGroups.SphereInvolutions.Model</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.SphereInvolutions.LinearObject/">TopComb.TransformationGroups.SphereInvolutions.LinearObject</a><a class="ref" href="../../modules/TopComb.TransformationGroups.SphereInvolutions.SumClasses/">TopComb.TransformationGroups.SphereInvolutions.SumClasses</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

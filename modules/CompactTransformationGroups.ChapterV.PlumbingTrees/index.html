@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompactTransformationGroups.ChapterV.PlumbingTrees · TopComb</title>
+<meta name="description" content="Lean module CompactTransformationGroups.ChapterV.PlumbingTrees of the formalization of Compact transformation groups. Section V.8: equivariant plumbing according to a tree. Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.PlumbingTrees/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CompactTransformationGroups.ChapterV.PlumbingTrees">
+<meta property="og:description" content="Lean module CompactTransformationGroups.ChapterV.PlumbingTrees of the formalization of Compact transformation groups. Section V.8: equivariant plumbing according to a tree. Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/CompactTransformationGroups.ChapterV.PlumbingTrees/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CompactTransformationGroups.ChapterV.PlumbingTrees">
+<meta name="twitter:description" content="Lean module CompactTransformationGroups.ChapterV.PlumbingTrees of the formalization of Compact transformation groups. Section V.8: equivariant plumbing according to a tree. Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/CompactTransformationGroups/">CompactTransformationGroups</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PlumbingTrees</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Compact transformation groups &nbsp; / &nbsp; Module</span>
+<h1>Section V.8: equivariant plumbing according to a tree</h1>
+
+<p>Statements of G. E. Bredon, *Introduction to Compact Transformation Groups* (Academic Press, 1972), Section V.8 (pp. 266–272), on the plumbing <code>P^{2n}(T)</code> of copies of the tangent disk bundle of <code>Sⁿ</code> according to a tree <code>T</code>, and on its boundary.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import CompactTransformationGroups.ChapterV.PlumbingTrees</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d793a531934a151b">
+<h3><a href="#d-d793a531934a151b">CompactTransformationGroups.plumbing_tree</a></h3>
+<p>The plumbing according to a graph (Bredon, *Introduction to Compact Transformation Groups*, pp. 267–269). <code>P^{2n}(T)</code> is a compact Hausdorff <code>O(n - 1)</code>-space with the quotient topology of <code>k</code> disjoint copies of <code>E(τ_n)</code>; two points of the copies give the same point exactly when they are equal or are <code>φ_w(x, y)</code> in the copy <code>v</code> and <code>φ_v(y, x)</code> in the copy <code>w</code> for an edge <code>(v, w)</code>. Each copy of <code>E(τ_n)</code> is embedded. The trivializations <code>φ_j : ℝⁿ × Dⁿ → E(τ_n)</code> over the neighborhoods of the centres <code>(cos (πj/k), sin (πj/k), 0)</code> are equivariant open embeddings that carry <code>ℝⁿ × S^{n-1}</code> to the unit vectors, and the disks <code>|x| ≤ 2</code> about different centres are disjoint.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree (m : ℕ) (T : SimpleGraph (Fin k)) :
+    CompactSpace (GraphPlumbing m T) ∧ T2Space (GraphPlumbing m T) ∧
+    Topology.IsQuotientMap
+      (GraphPlumbing.mk : Fin k × TangentDisk (m + 1) → GraphPlumbing m T) ∧
+    (∀ p q : Fin k × TangentDisk (m + 1),
+      GraphPlumbing.mk (T := T) p = GraphPlumbing.mk q ↔ p = q ∨ T.Adj p.1 q.1 ∧
+        ∃ x y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1,
+          p.2 = TangentDisk.nodeChart k q.1 (x.1, y) ∧
+            q.2 = TangentDisk.nodeChart k p.1 (y.1, x)) ∧
+    (∀ v : Fin k, Topology.IsClosedEmbedding
+      fun p : TangentDisk (m + 1) =&gt; GraphPlumbing.mk (T := T) (v, p)) ∧
+    ContinuousSMul (orthogonalGroup (Fin m) ℝ) (GraphPlumbing m T) ∧
+    (∀ (B : orthogonalGroup (Fin m) ℝ) (p : Fin k × TangentDisk (m + 1)),
+      B • GraphPlumbing.mk (T := T) p = GraphPlumbing.mk (p.1, orthogonalSucc m B • p.2)) ∧
+    (∀ j : Fin k, Topology.IsOpenEmbedding (TangentDisk.nodeChart (m := m) k j)) ∧
+    (∀ (j : Fin k) (y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1),
+      (TangentDisk.nodeChart k j (0, y)).val.1 =
+        (Real.cos (Real.pi * j / k), Real.sin (Real.pi * j / k) • sphereBasePoint m)) ∧
+    (∀ (j : Fin k) (B : orthogonalGroup (Fin m) ℝ) (x : EuclideanSpace ℝ (Fin (m + 1)))
+      (y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1),
+        TangentDisk.nodeChart k j
+          (orthogonalSucc m B • x, TangentDisk.ballSmul (orthogonalSucc m B) y) =
+            orthogonalSucc m B • TangentDisk.nodeChart k j (x, y)) ∧
+    (∀ (j : Fin k) (x : EuclideanSpace ℝ (Fin (m + 1)))
+      (y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1),
+        (TangentDisk.nodeChart k j (x, y)).IsUnit ↔ ‖y.1‖ = 1) ∧
+    ∀ (i j : Fin k) (x x&#39; : EuclideanSpace ℝ (Fin (m + 1)))
+      (y y&#39; : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1), ‖x‖ ≤ 2 → ‖x&#39;‖ ≤ 2 →
+        TangentDisk.nodeChart k i (x, y) = TangentDisk.nodeChart k j (x&#39;, y&#39;) → i = j</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-d793a531934a151b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L12">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d293552940b7d67f">
+<h3><a href="#d-d293552940b7d67f">CompactTransformationGroups.plumbing_tree_manifold</a></h3>
+<p>The plumbing according to a graph is a manifold with boundary (Bredon, *Introduction to Compact Transformation Groups*, p. 267): <code>P^{2n}(T)</code> is a compact topological manifold with boundary of dimension <code>2n</code>, <code>n = m + 1</code>, and its boundary is the set <code>∂P^{2n}(T)</code> of the points all of whose representatives in the copies of <code>E(τ_n)</code> are unit tangent vectors. In the copy <code>v</code> these are the unit vectors that do not lie over the interior <code>|x| &lt; 1</code> of one of the disks used for the plumbing with the adjacent copies.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_manifold (m : ℕ) (T : SimpleGraph (Fin k)) :
+    IsManifoldWithBoundaryOfDim (GraphPlumbing m T) (m + (m + 1)) ∧
+    manifoldBoundary (GraphPlumbing m T) (m + (m + 1)) = graphPlumbingBoundary m T ∧
+    (∀ z : GraphPlumbing m T, z ∈ graphPlumbingBoundary m T ↔
+      ∀ (v : Fin k) (p : TangentDisk (m + 1)), GraphPlumbing.mk (v, p) = z → p.IsUnit) ∧
+    ∀ (v : Fin k) (p : TangentDisk (m + 1)),
+      GraphPlumbing.mk (v, p) ∈ graphPlumbingBoundary m T ↔ p.IsUnit ∧ ∀ w, T.Adj v w →
+        ∀ (x : EuclideanSpace ℝ (Fin (m + 1)))
+          (y : closedBall (0 : EuclideanSpace ℝ (Fin (m + 1))) 1),
+            ‖x‖ &lt; 1 → TangentDisk.nodeChart k w (x, y) ≠ p</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-d293552940b7d67f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-71c5a35e6db4435d">
+<h3><a href="#d-71c5a35e6db4435d">CompactTransformationGroups.plumbing_tree_boundary</a></h3>
+<p>The boundary of the plumbing according to a graph (Bredon, *Introduction to Compact Transformation Groups*, pp. 267–269): <code>∂P^{2n}(T)</code> is a closed manifold of dimension <code>2n - 1</code>, <code>n = m + 1</code>, that is, a compact Hausdorff space that is locally Euclidean of dimension <code>2n - 1</code>, and an invariant subspace of the <code>O(n - 1)</code>-space <code>P^{2n}(T)</code>.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_boundary (m : ℕ) (T : SimpleGraph (Fin k)) :
+    CompactSpace (GraphPlumbingBoundary m T) ∧ T2Space (GraphPlumbingBoundary m T) ∧
+    Cech.IsLocallyEuclidean (m + (m + 1)) (GraphPlumbingBoundary m T) ∧
+    Topology.IsEmbedding (GraphPlumbingBoundary.val : GraphPlumbingBoundary m T → _) ∧
+    Set.range (GraphPlumbingBoundary.val : GraphPlumbingBoundary m T → _) =
+      graphPlumbingBoundary m T ∧
+    ContinuousSMul (orthogonalGroup (Fin m) ℝ) (GraphPlumbingBoundary m T) ∧
+    ∀ (B : orthogonalGroup (Fin m) ℝ) (z : GraphPlumbingBoundary m T),
+      (B • z).val = B • z.val</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-71c5a35e6db4435d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0e4aab7982e5f942">
+<h3><a href="#d-0e4aab7982e5f942">CompactTransformationGroups.plumbing_tree_fixedPoints</a></h3>
+<p>The fixed point set of a reflection (Bredon, *Introduction to Compact Transformation Groups*, p. 272, for the tree <code>A_k</code>). For <code>n = m + 2</code>, the points of <code>P^{2n}(T)</code> fixed by the reflection of <code>O(n - 1)</code> in the last coordinate form the subspace <code>P^{2(n-1)}(T)</code>, and the points of <code>∂P^{2n}(T)</code> fixed by it form <code>∂P^{2(n-1)}(T)</code>.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_fixedPoints (m : ℕ) (T : SimpleGraph (Fin k)) :
+    ∃ i : GraphPlumbing m T → GraphPlumbing (m + 1) T, Topology.IsClosedEmbedding i ∧
+      Set.range i = {z | lastReflection m • z = z} ∧
+      ∀ z, i z ∈ graphPlumbingBoundary (m + 1) T ↔ z ∈ graphPlumbingBoundary m T</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-0e4aab7982e5f942/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L152">Source · L152 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-467aaa77242ea5fd">
+<h3><a href="#d-467aaa77242ea5fd">CompactTransformationGroups.plumbing_tree_simplyConnected</a></h3>
+<p>The boundary of the plumbing according to a tree is simply connected for <code>n ≥ 3</code>, <code>n = m + 1</code> (compare Bredon, *Introduction to Compact Transformation Groups*, p. 272, on the boundary of <code>P^{4m}(E₈)</code> for <code>m = 1</code> and <code>m ≥ 2</code>).</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_simplyConnected {m : ℕ} (hm : 2 ≤ m) {T : SimpleGraph (Fin k)}
+    (hT : T.IsTree) : SimplyConnectedSpace (GraphPlumbingBoundary m T)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-467aaa77242ea5fd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-529a0b47d7501d71">
+<h3><a href="#d-529a0b47d7501d71">CompactTransformationGroups.plumbing_tree_cohomology</a></h3>
+<p>The cohomology of the plumbing according to a tree (Bredon, *Introduction to Compact Transformation Groups*, p. 269), <code>n = m + 1 ≥ 1</code>: the restrictions to the copies of <code>E(τ_n)</code> give an isomorphism of <code>Hⁿ(P^{2n}(T); ℤ)</code> onto the product over the <code>k</code> vertices of the groups <code>Hⁿ(E(τ_n); ℤ) = ℤ</code>; <code>H⁰(P^{2n}(T); ℤ) = ℤ</code>, and the other groups vanish.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_cohomology (m : ℕ) {T : SimpleGraph (Fin k)} (hT : T.IsTree) :
+    Function.Bijective (GraphPlumbing.restrict m T) ∧
+    Nonempty (Coh (TangentDisk (m + 1)) ∅ (m + 1) ≃+ ℤ) ∧
+    Nonempty (Coh (GraphPlumbing m T) ∅ (m + 1) ≃+ (Fin k → ℤ)) ∧
+    Nonempty (Coh (GraphPlumbing m T) ∅ 0 ≃+ ℤ) ∧
+    ∀ i : ℕ, i ≠ 0 → i ≠ m + 1 → Subsingleton (Coh (GraphPlumbing m T) ∅ i)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-529a0b47d7501d71/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L171">Source · L171 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5890b5bacf2067fb">
+<h3><a href="#d-5890b5bacf2067fb">CompactTransformationGroups.plumbing_tree_simplyConnectedSpace</a></h3>
+<p>The plumbing according to a tree is simply connected for <code>n ≥ 2</code>, <code>n = m + 1</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 269).</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_simplyConnectedSpace {m : ℕ} (hm : 1 ≤ m) {T : SimpleGraph (Fin k)}
+    (hT : T.IsTree) : SimplyConnectedSpace (GraphPlumbing m T)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-5890b5bacf2067fb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L42">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5793c45103524a7a">
+<h3><a href="#d-5793c45103524a7a">CompactTransformationGroups.plumbing_tree_matrix</a></h3>
+<p>The matrix of the plumbing according to a tree (Bredon, *Introduction to Compact Transformation Groups*, p. 271), <code>n = m + 1 ≥ 2</code>. The matrix <code>N = plumbingMatrix m T</code> has on the diagonal the entries <code>2</code> for <code>n</code> even and <code>0</code> for <code>n</code> odd; for an edge <code>(v, w)</code> the entry is <code>1</code> for <code>n</code> even, and for <code>n</code> odd it is <code>1</code> if <code>v &lt; w</code> and <code>-1</code> if <code>w &lt; v</code>; the other entries are <code>0</code>. There are isomorphisms <code>Φ : ℤᵏ ≅ Hⁿ(P, ∂P; ℤ)</code> and <code>Ψ : ℤᵏ ≅ Hⁿ(P; ℤ)</code>, <code>P = P^{2n}(T)</code>, such that the map <code>Hⁿ(P, ∂P; ℤ) → Hⁿ(P; ℤ)</code> sends <code>Φ a</code> to <code>Ψ (a N)</code>. In terms of generators <code>U</code> of <code>Hⁿ(E, S; ℤ)</code> and <code>V</code> of <code>Hⁿ(E; ℤ)</code>, <code>E = E(τ_n)</code> with the unit sphere bundle <code>S</code>, and suitable signs, <code>Φ</code> sends the <code>v</code>-th basis vector to plus or minus the class of <code>U</code> in the copy <code>v</code>, extended by zero, and the restriction of <code>Ψ b</code> to the copy <code>w</code> is plus or minus <code>b_w V</code>.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_matrix {m : ℕ} (hm : 1 ≤ m) {T : SimpleGraph (Fin k)} [DecidableRel T.Adj]
+    (hT : T.IsTree) :
+    (∀ v, plumbingMatrix m T v v = if Even (m + 1) then 2 else 0) ∧
+    (∀ v w, T.Adj v w → plumbingMatrix m T v w = if Even (m + 1) ∨ v &lt; w then 1 else -1) ∧
+    (∀ v w, v ≠ w → ¬ T.Adj v w → plumbingMatrix m T v w = 0) ∧
+    ∃ (U : Coh (TangentDisk (m + 1)) {p | p.IsUnit} (m + 1))
+      (V : Coh (TangentDisk (m + 1)) ∅ (m + 1)) (α β : Fin k → ℤ)
+      (Φ : (Fin k → ℤ) ≃+ Coh (GraphPlumbing m T) (graphPlumbingBoundary m T) (m + 1))
+      (Ψ : (Fin k → ℤ) ≃+ Coh (GraphPlumbing m T) ∅ (m + 1)),
+      (Function.Bijective fun c : ℤ =&gt; c • U) ∧ (Function.Bijective fun c : ℤ =&gt; c • V) ∧
+      (∀ v, α v = 1 ∨ α v = -1) ∧ (∀ v, β v = 1 ∨ β v = -1) ∧
+      (∀ a, Φ a = ∑ v, (a v * α v) • GraphPlumbing.thomClass U v) ∧
+      (∀ b w, GraphPlumbing.restrict m T (Ψ b) w = (b w * β w) • V) ∧
+      ∀ a, GraphPlumbing.forget m T (Φ a) = Ψ (a ᵥ* plumbingMatrix m T)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-5793c45103524a7a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L47">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-489916905a0bd000">
+<h3><a href="#d-489916905a0bd000">CompactTransformationGroups.plumbing_tree_boundary_cohomology</a></h3>
+<p>The cohomology of the boundary of the plumbing according to a tree (Bredon, *Introduction to Compact Transformation Groups*, pp. 270–271, in homology), <code>n = m + 1 ≥ 2</code>: with the map <code>a ↦ a N</code> of <code>ℤᵏ</code> given by the matrix <code>N</code> of the plumbing, <code>H^{n-1}(∂P^{2n}(T); ℤ)</code> is its kernel and <code>Hⁿ(∂P^{2n}(T); ℤ)</code> is its cokernel; <code>H⁰</code> and <code>H^{2n-1}</code> are <code>ℤ</code>, and the other groups vanish.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_boundary_cohomology {m : ℕ} (hm : 1 ≤ m) {T : SimpleGraph (Fin k)}
+    [DecidableRel T.Adj] (hT : T.IsTree) :
+    (∀ a, rowMap (plumbingMatrix m T) a = a ᵥ* plumbingMatrix m T) ∧
+    Nonempty (Coh (GraphPlumbingBoundary m T) ∅ m ≃+ (rowMap (plumbingMatrix m T)).ker) ∧
+    Nonempty (Coh (GraphPlumbingBoundary m T) ∅ (m + 1) ≃+
+      (Fin k → ℤ) ⧸ (rowMap (plumbingMatrix m T)).range) ∧
+    Nonempty (Coh (GraphPlumbingBoundary m T) ∅ 0 ≃+ ℤ) ∧
+    Nonempty (Coh (GraphPlumbingBoundary m T) ∅ (m + (m + 1)) ≃+ ℤ) ∧
+    ∀ i, i ≠ 0 → i ≠ m → i ≠ m + 1 → i ≠ m + (m + 1) →
+      Subsingleton (Coh (GraphPlumbingBoundary m T) ∅ i)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-489916905a0bd000/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L220">Source · L220 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L52">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-83225db55b7be140">
+<h3><a href="#d-83225db55b7be140">CompactTransformationGroups.plumbing_tree_determinant</a></h3>
+<p>The boundary is a cohomology sphere exactly for determinant <code>±1</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 271): for a tree <code>T</code> and <code>n = m + 1 ≥ 2</code> the boundary <code>∂P^{2n}(T)</code> has the integral cohomology of <code>S^{2n-1}</code> if and only if the determinant of the matrix of the plumbing is <code>±1</code>.</p><pre class="source" tabindex="0"><code>theorem plumbing_tree_determinant {m : ℕ} (hm : 1 ≤ m) {T : SimpleGraph (Fin k)}
+    [DecidableRel T.Adj] (hT : T.IsTree) :
+    Cech.IsIntCohomologySphere (GraphPlumbingBoundary m T) (m + (m + 1)) ↔
+      (plumbingMatrix m T).det = 1 ∨ (plumbingMatrix m T).det = -1</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-83225db55b7be140/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L237">Source · L237 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f2b6b74fae41c74">
+<h3><a href="#d-2f2b6b74fae41c74">CompactTransformationGroups.plumbing_eEight</a></h3>
+<p>The plumbing according to the graph <code>E₈</code> (Bredon, *Introduction to Compact Transformation Groups*, pp. 271–272), <code>n = m + 1</code>: <code>E₈</code> is a tree, the matrix of the plumbing has determinant <code>1</code>, and for <code>n ≥ 2</code> the boundary <code>∂P^{2n}(E₈)</code> has the integral cohomology of <code>S^{2n-1}</code>. Bredon considers <code>n</code> even; the skew-symmetric matrix for <code>n</code> odd has determinant <code>1</code> as well.</p><pre class="source" tabindex="0"><code>theorem plumbing_eEight (m : ℕ) : eEight.IsTree ∧ (plumbingMatrix m eEight).det = 1 ∧
+    (1 ≤ m → Cech.IsIntCohomologySphere (GraphPlumbingBoundary m eEight) (m + (m + 1)))</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-2f2b6b74fae41c74/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7dae894b143068b8">
+<h3><a href="#d-7dae894b143068b8">CompactTransformationGroups.plumbing_eEight_sphere</a></h3>
+<p>The boundary of <code>P^{2n}(E₈)</code> is homeomorphic to <code>S^{2n-1}</code> for <code>n = m + 1 ≥ 3</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 272, for <code>n</code> even).</p><pre class="source" tabindex="0"><code>theorem plumbing_eEight_sphere {m : ℕ} (hm : 2 ≤ m) :
+    Nonempty (GraphPlumbingBoundary m eEight ≃ₜ
+      sphere (0 : EuclideanSpace ℝ (Fin (m + (m + 1) + 1))) 1)</code></pre>
+<div class="actions">
+<a href="../../results/compact-transformation-groups/d-7dae894b143068b8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/CompactTransformationGroups/ChapterV/PlumbingTrees.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/books/compact-transformation-groups/AuditChapterVPlumbingTrees.lean#L67">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.PlumbingTree.EEight/">TopComb.TransformationGroups.PlumbingTree.EEight</a><a class="ref" href="../../modules/TopComb.TransformationGroups.PlumbingTree.Fixed/">TopComb.TransformationGroups.PlumbingTree.Fixed</a><a class="ref" href="../../modules/TopComb.TransformationGroups.PlumbingTree.SimplyConnected/">TopComb.TransformationGroups.PlumbingTree.SimplyConnected</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

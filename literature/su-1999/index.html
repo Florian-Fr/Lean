@@ -43,9 +43,9 @@
 <p class="citation caption">The American Mathematical Monthly 106(10), 930–942 (1999). Formalized in this collection; the authors of the paper were not involved.</p>
 <p class="lead">Several people rent a house with as many bedrooms as people, for a fixed total rent. Can the rent be divided among the rooms so that each person prefers a different room? The paper shows that this is possible under mild conditions on the preferences.</p>
 <p class="lead">The proof uses Sperner's lemma, a combinatorial statement about labels on the vertices of a triangulated simplex. The same method divides a cake or a set of chores without envy, and it gives procedures for approximate solutions.</p>
-<div class="actions"><a class="btn" href="https://doi.org/10.1080/00029890.1999.12005142">Read paper ↗</a><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/literature/su-1999/README.md">Page in the repository ↗</a></div>
+<div class="actions"><a class="btn" href="https://doi.org/10.1080/00029890.1999.12005142">Read paper ↗</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/literature/su-1999/README.md">Page in the repository ↗</a></div>
 <div class="status-line" id="coverage"><b>✓ The main result is formalized</b>
-<a href="#differences">2 differences from the paper</a></div>
+<a href="#further">11 further statements</a><a href="#differences">3 differences from the paper</a></div>
 <h2 id="main-results">Main results</h2>
 <section class="thm formalized">
 <div class="thm-head"><h3>Rental Harmony Theorem (Section 6)</h3><span class="badge formalized">✓ Formalized</span></div>
@@ -53,12 +53,12 @@
 <p class="how">Prices are nonnegative, and the total rent is <span class="nb"><math alttext="1"><mn>1</mn></math>.</span> A person can prefer several rooms at the same prices. The proof of the formal statement goes through a stronger theorem, in which the preferences of one person are not known. The theorem on envy-free cake division in Section 3 is formalized in the package of arXiv:1702.07325.</p><details><summary>Lean statement</summary>
 <pre class="source" tabindex="0"><code>theorem rental_harmony {m : ℕ}
     (D : Fin (m + 1) → (Fin (m + 1) → ℝ) → Set (Fin (m + 1)))
-    (hne : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) → (D i p).Nonempty)
+    (hne : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) → (D i p).Nonempty)
     (hclosed : ∀ i j,
-      IsClosed {p | p ∈ stdSimplex ℝ (Fin (m + 1)) ∧ j ∈ D i p})
-    (hmiserly : ∀ i p, p ∈ stdSimplex ℝ (Fin (m + 1)) →
+      IsClosed {p | p ∈ TopComb.simplex (Fin (m + 1)) ∧ j ∈ D i p})
+    (hmiserly : ∀ i p, p ∈ TopComb.simplex (Fin (m + 1)) →
       ∀ j, p j = 0 → ∀ k ∈ D i p, p k = 0) :
-    ∃ p ∈ stdSimplex ℝ (Fin (m + 1)),
+    ∃ p ∈ TopComb.simplex (Fin (m + 1)),
       ∃ τ : Equiv.Perm (Fin (m + 1)), ∀ i, τ i ∈ D i p</code></pre>
 <p class="caption"><a href="../../results/1702.07325/d-1be1567bea3f5ebe/">SecretPreferences.rental_harmony →</a></p></details></section>
 <details class="fold" id="terms"><summary>Terms used above</summary>
@@ -66,34 +66,90 @@
 <h2 id="not-formalized">Not formalized</h2>
 <ul class="plain"><li>The approximation procedures, which follow a path through the triangulation.</li><li>The version of the theorem with the weaker condition (2′) and the division of chores (Section 8).</li></ul>
 <h2>More about the formalization</h2>
-<details class="fold differences" id="differences"><summary>Differences from the paper (2)</summary>
+<details class="fold differences" id="differences"><summary>Differences from the paper (3)</summary>
 <p class="caption unconfirmed">The differences listed here are the formalizers&#39; reading; they have not yet been confirmed by the maintainer.</p><ol class="difference-list">
-<li id="difference-1"><p>Price normalization and set-valued demands are explicit; conditions coincide with Good House, Miserly Tenants and Closed Preference Sets.</p></li>
-<li id="difference-2"><p>There are n = m + 1 tenants and rooms, total rent normalized to 1, and D i p is the set of rooms tenant i accepts at prices p; {p ∈ Δ : j ∈ D i p} is closed in ℝⁿ. Several free rooms at once are allowed; the tenants' indifference among free rooms, which arXiv:1702.07325 notes as a consequence of the second and third conditions, is derived (SecretPreferences.free_mem_demand). The theorem is proved there from the secretive-roommate theorem of that paper.</p></li>
-</ol></details><details class="fold" id="further"><summary>All formalized statements (1)</summary>
+<li id="difference-1"><p>Price normalization and set-valued demands are explicit: there are n = d + 1 tenants and rooms, the total rent is 1, and A i j is the set of the prices at which tenant i accepts room j. The hypotheses are Good House, Miserly Tenants and Closed Preference Sets.</p></li>
+<li id="difference-2"><p>In the theorem on cakes the hypothesis on hungry people is that everybody prefers some piece of positive length at every division; the paper assumes that people prefer any piece of positive length to an empty one.</p></li>
+<li id="difference-3"><p>The approximate statements are existence statements about facets of a finite triangulation with owners. The paper finds the facet by following a path through rooms and trap-doors; the path is not modeled as an algorithm.</p></li>
+</ol></details><details class="fold" id="further"><summary>All formalized statements (12)</summary>
 <div class="mapping" role="table" aria-label="Printed statements and their Lean declarations">
 <div role="row" class="sr-only"><span role="columnheader">Printed statement</span><span role="columnheader">Lean declaration</span></div>
 <div class="pair" role="row" id="row-1">
 <div role="rowheader"><strong>Rental Harmony Theorem (unnumbered, Section 6)</strong><small>proved</small></div>
 <div role="cell"><a class="ref" href="../../results/1702.07325/d-1be1567bea3f5ebe/">SecretPreferences.rental_harmony →</a><p class="doc">A normalized price vector lies in the nonnegative simplex. Each tenant has nonempty demand, every demand set for a specific room is closed in this simplex, and whenever a free room exists every demanded room is free. Lean yields a permutation assigning each tenant a demanded room.</p>
-<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/papers/1702.07325/SecretPreferences/Rental.lean#L80">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/papers/1702.07325/Audit.lean#L17">Axiom audit ↗</a></p></div>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1702.07325/SecretPreferences/Rental.lean#L77">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1702.07325/Audit.lean#L17">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-2">
+<div role="rowheader"><strong>Rental harmony with condition (2′), Section 8</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-155acd0b2c9b071e">TopComb.FairDivision.rental_harmony_of_not_most_expensive →</a><p class="doc">Every tenant accepts some room at all normalized nonnegative prices, nobody chooses a most expensive room if there is a free room, and the preference sets are closed; then the tenants accept different rooms at some prices.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L281">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L39">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-3">
+<div role="rowheader"><strong>Rental Harmony Theorem (library form)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-e31918ef8320461a">TopComb.FairDivision.rental_harmony_of_miserly →</a><p class="doc">The case in which a tenant accepts only free rooms if there is a free room.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L324">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L51">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-4">
+<div role="rowheader"><strong>Approximate rental harmony (Section 7)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-ff9b324a39471e41">TopComb.FairDivision.rental_harmony_approx →</a><p class="doc">For preferences that need not be closed and ε &gt; 0 there are price vectors, one for each tenant, at mutual distance less than ε, at which the tenants accept different rooms.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L299">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L45">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-5">
+<div role="rowheader"><strong>Theorem on envy-free cake division (unnumbered, Section 3, p. 6; n people in Section 4)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-a6d733b59ecc83de">TopComb.FairDivision.envy_free_cake →</a><p class="doc">Hungry people with closed preferences: [0, 1] has a division into d + 1 intervals such that the d + 1 people prefer different pieces.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L60">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L15">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-6">
+<div role="rowheader"><strong>Approximate envy-free cake division (Section 5)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-9db45b4f5991872c">TopComb.FairDivision.envy_free_cake_approx →</a><p class="doc">The form without closedness, for divisions at mutual distance less than ε.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L74">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L21">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-7">
+<div role="rowheader"><strong>Simmons’ procedure (Sections 3 and 4)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-7fb30e1546c88c48">TopComb.FairDivision.exists_facet_envyFree →</a><p class="doc">In a finite triangulation whose vertices have owners, different ones on each face, some facet has owners who prefer different pieces.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L90">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L27">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-8">
+<div role="rowheader"><strong>Triangulations with owners (Sections 3 and 4)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-05b29d557d6e5fda">TopComb.FairDivision.exists_owner_triangulation →</a><p class="doc">Such triangulations exist with arbitrarily small faces, by iterated barycentric subdivision.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L127">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L33">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-9">
+<div role="rowheader"><strong>Chore division (Section 8)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalHarmony/#d-54e1da2adbbe9f90">TopComb.FairDivision.envy_free_chores →</a><p class="doc">Closed preferences, and everybody prefers only empty pieces if there is one: some division has different preferred pieces for all people.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalHarmony.lean#L338">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalHarmony.lean#L57">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-10">
+<div role="rowheader"><strong>Rebates, Section 7 (remark after the proof)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalRebates/#d-a5f3816b5ac35254">TopComb.FairDivision.rental_harmony_with_rebates →</a><p class="doc">Every tenant contributes C and the prices p_j ≤ C with sum R &lt; (d + 1) C may be negative. If every tenant accepts some room at all such prices, nobody accepts a room without a rebate, and the preference sets are closed, then the tenants accept different rooms at some prices.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalRebates.lean#L42">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalRebates.lean#L15">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-11">
+<div role="rowheader"><strong>Section 8, tenants who prefer a free room to a room at 1/(n − 1) of the rent</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalRebates/#d-3f3d66520a1a77f0">TopComb.FairDivision.rental_harmony_of_prefers_free →</a><p class="doc">With n = d + 1 rooms and the rent 1: if a tenant accepts a room j while a free room is available only when d · p_j &lt; 1, there are prices at which the tenants accept different rooms.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalRebates.lean#L70">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalRebates.lean#L21">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-12">
+<div role="rowheader"><strong>Approximate chore division, Section 8</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.FairDivision.RentalRebates/#d-ed98ce240e0b3d8d">TopComb.FairDivision.envy_free_chores_approx →</a><p class="doc">For preferences that need not be closed and ε &gt; 0 there are divisions, one for each person, at mutual distance less than ε, at which the people prefer different pieces.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/RentalRebates.lean#L88">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RentalRebates.lean#L27">Axiom audit ↗</a></p></div>
 </div>
 </div>
-<h3 class="subhead">Not included</h3><ul><li>The weaker condition (2′) in Section 8, negative rents, approximation algorithm and other fair-division applications not mapped.</li></ul></details>
+<h3 class="subhead">Not included</h3><ul><li>The path-following search as a procedure.</li></ul></details>
 <details class="fold" id="checked"><summary>How this was checked</summary>
 <p>Every Lean statement above has a complete proof that Lean’s kernel has checked. The proofs use only Lean’s three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An audit file records this for each of them.</p>
 <p>Compared with the paper itself.</p>
 <h3 class="subhead" id="sources">Sources consulted</h3>
-<ul class="sources"><li><a href="https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Rental-harmony.pdf">https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Rental-harmony.pdf</a> (Rental Harmony Theorem and Section 8)</li><li><a href="https://scholarship.claremont.edu/hmc_fac_pub/663/">https://scholarship.claremont.edu/hmc_fac_pub/663/</a></li><li><a href="https://www.tandfonline.com/doi/abs/10.1080/00029890.1999.12005142">https://www.tandfonline.com/doi/abs/10.1080/00029890.1999.12005142</a></li><li><a href="https://arxiv.org/abs/1702.07325">https://arxiv.org/abs/1702.07325</a> (introduction, restatement of the theorem and its three conditions)</li></ul><p class="caption">Formalization: papers/1702.07325.</p>
-<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/literature/su-1999/formalization.yaml">Metadata ↗</a></div></details>
+<ul class="sources"><li><a href="https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Rental-harmony.pdf">https://math.hmc.edu/su/wp-content/uploads/sites/10/2019/06/Rental-harmony.pdf</a> (author version, Sections 1–8; page numbers in the labels refer to it)</li><li><a href="https://scholarship.claremont.edu/hmc_fac_pub/663/">https://scholarship.claremont.edu/hmc_fac_pub/663/</a></li></ul><p class="caption">Formalization: papers/1702.07325.</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/literature/su-1999/formalization.yaml">Metadata ↗</a></div></details>
 <div class="chips"><a href="../../topics/fair-division/" class="area">Mass partitions and fair division</a></div>
-<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+su-1999&amp;body=Revision+72f71ade0e4fbbeb7e426c1002bf19adf1af895f%0AReference%3A+su-1999%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../literature/">All results from the literature →</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+su-1999&amp;body=Revision+a9038c49b33d8e0b2fe3c45a7f0c33842470510d%0AReference%3A+su-1999%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../literature/">All results from the literature →</a></div>
 </article></div>
 </main>
 <footer><div class="wrap">
 <div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
-<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/72f71ade0e4fbbeb7e426c1002bf19adf1af895f">72f71ad</a></p>
-<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/72f71ade0e4fbbeb7e426c1002bf19adf1af895f/README.md#license">Apache License 2.0</a></p></div>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
 <nav aria-label="Footer">
 <a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
 <a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>

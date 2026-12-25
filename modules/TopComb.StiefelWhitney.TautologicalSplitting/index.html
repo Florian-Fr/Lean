@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StiefelWhitney.TautologicalSplitting · TopComb</title>
+<meta name="description" content="Lean module TopComb.StiefelWhitney.TautologicalSplitting of TopComb. The splitting of a bundle over its projective bundle. Let E be a vector bundle over X, given as a family of projections, with projective bundle π : P(E) → X.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.TautologicalSplitting/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StiefelWhitney.TautologicalSplitting">
+<meta property="og:description" content="Lean module TopComb.StiefelWhitney.TautologicalSplitting of TopComb. The splitting of a bundle over its projective bundle. Let E be a vector bundle over X, given as a family of projections, with projective bundle π : P(E) → X.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.TautologicalSplitting/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StiefelWhitney.TautologicalSplitting">
+<meta name="twitter:description" content="Lean module TopComb.StiefelWhitney.TautologicalSplitting of TopComb. The splitting of a bundle over its projective bundle. Let E be a vector bundle over X, given as a family of projections, with projective bundle π : P(E) → X.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TautologicalSplitting</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The splitting of a bundle over its projective bundle</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>E</code> be a vector bundle over <code>X</code>, given as a family of projections, with projective bundle <code>π : P(E) → X</code>. The tautological line bundle <code>L</code> is a subbundle of <code>π^*E</code>, so that <code>π^*E ≅ E' ⊕ L</code> for the orthogonal complement <code>E'</code> of <code>L</code> in <code>π^*E</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StiefelWhitney.TautologicalSplitting</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-23245d521012fcb7">
+<h3><a href="#d-23245d521012fcb7">TopComb.ProjectionBundle.diffSumMap</a></h3>
+<p>A bundle is the direct sum of a subbundle and its orthogonal complement, by <code>(v, w) ↦ v + w</code>.</p><pre class="source" tabindex="0"><code>def diffSumMap {E F : ProjectionBundle X V} (h : ∀ x, F.fiber x ≤ E.fiber x) :
+    FiberMap (.id X) ((E.diff F h).sum F) E where
+  op := .const X (WithLp.fstL 2 ℝ V V + WithLp.sndL 2 ℝ V V)
+  mem x v hv := by
+    obtain ⟨h1, h2⟩ := (mem_fiber_sum _).1 hv
+    exact (E.fiber x).add_mem (mem_fiber_diff.1 h1).1 (h x h2)
+  inj x v hv h0 := by
+    obtain ⟨h1, h2⟩ := (mem_fiber_sum _).1 hv
+    have h3 : v.fst + v.snd = 0 := h0
+    have h4 := congrArg (F.pr x) h3
+    rw [map_add, map_zero, (mem_fiber_diff.1 h1).2, F.mem_fiber.1 h2, zero_add] at h4
+    rw [h4, add_zero] at h3
+    exact WithLp.ofLp_injective 2 (Prod.ext h3 h4)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de3855677ad3c340">
+<h3><a href="#d-de3855677ad3c340">TopComb.ProjectionBundle.finrank_fiber_diff_add</a></h3>
+<p>The dimensions of the fibres of a subbundle and of its complement.</p><pre class="source" tabindex="0"><code>theorem finrank_fiber_diff_add [FiniteDimensional ℝ V] {E F : ProjectionBundle X V}
+    (h : ∀ x, F.fiber x ≤ E.fiber x) (x : X) :
+    finrank ℝ ((E.diff F h).fiber x) + finrank ℝ (F.fiber x) = finrank ℝ (E.fiber x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d49ce549ef4c673">
+<h3><a href="#d-4d49ce549ef4c673">TopComb.ProjectionBundle.HasRank.diff</a></h3>
+<p>The rank of the orthogonal complement of a subbundle.</p><pre class="source" tabindex="0"><code>theorem HasRank.diff [FiniteDimensional ℝ V] {E F : ProjectionBundle X V} {r s : ℕ}
+    (hE : E.HasRank (r + s)) (hF : F.HasRank s) (h : ∀ x, F.fiber x ≤ E.fiber x) :
+    (E.diff F h).HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b20ec364624ad69">
+<h3><a href="#d-6b20ec364624ad69">TopComb.ProjectionBundle.hasRank_tautLine</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasRank_tautLine : E.tautLine.HasRank 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e62b7739e5b6e3ce">
+<h3><a href="#d-e62b7739e5b6e3ce">TopComb.ProjectionBundle.fiber_tautLine_le</a></h3>
+<p>The tautological line bundle is a subbundle of the pullback of <code>E</code> to <code>P(E)</code>.</p><pre class="source" tabindex="0"><code>theorem fiber_tautLine_le (y : E.Projective) :
+    E.tautLine.fiber y ≤ (E.pullback E.toBase).fiber y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-243bd0e0f23737ff">
+<h3><a href="#d-243bd0e0f23737ff">TopComb.ProjectionBundle.tautCompl</a></h3>
+<p>The orthogonal complement of the tautological line bundle in the pullback of <code>E</code> to <code>P(E)</code>.</p><pre class="source" tabindex="0"><code>def tautCompl : ProjectionBundle E.Projective V :=
+  (E.pullback E.toBase).diff E.tautLine E.fiber_tautLine_le</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1f9ba5ebedd764f">
+<h3><a href="#d-b1f9ba5ebedd764f">TopComb.ProjectionBundle.tautSplitMap</a></h3>
+<p>The splitting of <code>E</code> over <code>P(E)</code>: a map <code>E' ⊕ L → E</code> over <code>π : P(E) → X</code>, bijective on the fibres, where <code>L</code> is the tautological line bundle and <code>E'</code> its complement in <code>π^*E</code>.</p><pre class="source" tabindex="0"><code>def tautSplitMap : FiberMap E.toBase (E.tautCompl.sum E.tautLine) E where
+  op := (diffSumMap E.fiber_tautLine_le).op
+  mem := (diffSumMap E.fiber_tautLine_le).mem
+  inj := (diffSumMap E.fiber_tautLine_le).inj</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareClasses.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-315e93f3d0501383">
+<h3><a href="#d-315e93f3d0501383">TopComb.ProjectionBundle.HasRank.tautCompl</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasRank.tautCompl {r : ℕ} (hr : E.HasRank (r + 1)) : E.tautCompl.HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareClasses.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-981e32ad9dee4ea2">
+<h3><a href="#d-981e32ad9dee4ea2">TopComb.ProjectionBundle.HasRank.finite_cohomology_projective</a></h3>
+<p>The cohomology groups of the projective bundle are finite dimensional if those of the base are.</p><pre class="source" tabindex="0"><code>theorem HasRank.finite_cohomology_projective {r : ℕ} (hr : E.HasRank r)
+    (hX : ∀ i, Module.Finite F (H X i)) (n : ℕ) : Module.Finite F (H E.Projective n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/TautologicalSplitting.lean#L107">Source · L107 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareClasses.lean#L23">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StiefelWhitney.SphereBundle/">TopComb.StiefelWhitney.SphereBundle</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.StiefelWhitney.UniversalBundle/">TopComb.StiefelWhitney.UniversalBundle</a><a class="ref" href="../../modules/TopComb.WreathSquare.TotalClassDiagonal/">TopComb.WreathSquare.TotalClassDiagonal</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

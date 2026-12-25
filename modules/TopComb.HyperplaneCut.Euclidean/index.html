@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.HyperplaneCut.Euclidean · TopComb</title>
+<meta name="description" content="Lean module TopComb.HyperplaneCut.Euclidean of TopComb. Unordered configurations in Euclidean space that are not contained in one hyperplane. Let O ⊆ F(ℝ^{d+1}, n)/𝔖_n be the open set notInHyperplane d n of the configurations whose first coordinates …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.HyperplaneCut.Euclidean/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.HyperplaneCut.Euclidean">
+<meta property="og:description" content="Lean module TopComb.HyperplaneCut.Euclidean of TopComb. Unordered configurations in Euclidean space that are not contained in one hyperplane. Let O ⊆ F(ℝ^{d+1}, n)/𝔖_n be the open set notInHyperplane d n of the configurations whose first coordinates …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.HyperplaneCut.Euclidean/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.HyperplaneCut.Euclidean">
+<meta name="twitter:description" content="Lean module TopComb.HyperplaneCut.Euclidean of TopComb. Unordered configurations in Euclidean space that are not contained in one hyperplane. Let O ⊆ F(ℝ^{d+1}, n)/𝔖_n be the open set notInHyperplane d n of the configurations whose first coordinates …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Euclidean</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Unordered configurations in Euclidean space that are not contained in one hyperplane</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>O ⊆ F(ℝ^{d+1}, n)/𝔖_n</code> be the open set <code>notInHyperplane d n</code> of the configurations whose first coordinates are not all equal, that is, that are not contained in a hyperplane <code>{x₀ = c}</code>, and let <code>n ≥ 2</code>. With coefficients in <code>𝔽₂</code>:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.HyperplaneCut.Euclidean</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c9290bd2c03ae1a4">
+<h3><a href="#d-c9290bd2c03ae1a4">TopComb.HyperplaneCut.orderedHomeomorph</a></h3>
+<p>Ordered configurations of <code>n</code> distinct points as families of the pattern <code>full (Fin n)</code>.</p><pre class="source" tabindex="0"><code>def orderedHomeomorph (n : ℕ) (φ : V ≃ₜ Vec q) :
+    (full (Fin n)).Conf (ContinuousMap.id V) ≃ₜ Geometry.Conf q n where
+  toFun x := ⟨fun i ↦ φ (x i), fun i j h ↦ by
+    by_contra hij
+    exact x.2 i j hij (φ.injective h)⟩
+  invFun x := ⟨fun i ↦ φ.symm (x.1 i), fun _ _ hij h ↦ hij (x.2 (φ.symm.injective h))⟩
+  left_inv x := Conf.ext fun i ↦ φ.symm_apply_apply _
+  right_inv x := Subtype.ext (funext fun i ↦ φ.apply_symm_apply _)
+  continuous_toFun := (continuous_pi fun i ↦
+    φ.continuous.comp (Conf.continuous_eval i)).subtype_mk _
+  continuous_invFun := Conf.continuous_mk fun i ↦
+    φ.symm.continuous.comp ((continuous_apply i).comp continuous_subtype_val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f66d0d4f25c25170">
+<h3><a href="#d-f66d0d4f25c25170">TopComb.HyperplaneCut.unorderedHomeomorph</a></h3>
+<p>The orbit space of the pattern <code>full (Fin n)</code> is the space of unordered configurations.</p><pre class="source" tabindex="0"><code>def unorderedHomeomorph (n : ℕ) (φ : V ≃ₜ Vec q) :
+    (full (Fin n)).Space (ContinuousMap.id V) ≃ₜ UnorderedEuclidean q n where
+  toFun := Quotient.map (orderedHomeomorph n φ) fun _ _ ⟨g, h⟩ ↦ ⟨g.1, by rw [← h]; rfl⟩
+  invFun := Quotient.map (orderedHomeomorph n φ).symm fun _ _ ⟨g, h⟩ ↦
+    ⟨⟨g, trivial⟩, by rw [← h]; rfl⟩
+  left_inv z := by
+    obtain ⟨x, rfl⟩ := proj_surjective _ z
+    exact congrArg ((full (Fin n)).proj _) ((orderedHomeomorph n φ).symm_apply_apply x)
+  right_inv z := by
+    obtain ⟨x, rfl⟩ := Quotient.exists_rep z
+    exact congrArg (Quotient.mk _) ((orderedHomeomorph n φ).apply_symm_apply x)
+  continuous_toFun :=
+    (continuous_quot_mk.comp (orderedHomeomorph n φ).continuous).quotient_lift _
+  continuous_invFun :=
+    (continuous_quot_mk.comp (orderedHomeomorph n φ).symm.continuous).quotient_lift _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86a1ea51a43f5f7a">
+<h3><a href="#d-86a1ea51a43f5f7a">TopComb.HyperplaneCut.splitFirst</a></h3>
+<p>Separation of the first coordinate.</p><pre class="source" tabindex="0"><code>def splitFirst (d : ℕ) : ℝ × Vec d ≃ₜ Vec (d + 1) where
+  toFun z := WithLp.toLp 2 (Fin.cons z.1 fun i ↦ z.2 i)
+  invFun x := (x 0, WithLp.toLp 2 fun i ↦ x i.succ)
+  left_inv z := Prod.ext rfl rfl
+  right_inv x := by
+    ext i
+    refine Fin.cases rfl (fun _ ↦ rfl) i
+  continuous_toFun := (PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ by
+    refine Fin.cases ?_ (fun j ↦ ?_) i
+    · exact continuous_fst
+    · exact (PiLp.continuous_apply 2 _ j).comp continuous_snd)
+  continuous_invFun := (PiLp.continuous_apply 2 _ 0).prodMk
+    ((PiLp.continuous_toLp 2 _).comp (continuous_pi fun i ↦ PiLp.continuous_apply 2 _ i.succ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1d39af0da9d5fde">
+<h3><a href="#d-a1d39af0da9d5fde">TopComb.HyperplaneCut.notInHyperplane</a></h3>
+<p>The unordered configurations of <code>n</code> points of <code>ℝ^{d+1}</code> that are not contained in a hyperplane on which the first coordinate is constant.</p><pre class="source" tabindex="0"><code>def notInHyperplane : Set (UnorderedEuclidean (d + 1) n) :=
+  Quotient.mk _ &#39;&#39; {x : Geometry.Conf (d + 1) n | ∃ i j, x.1 i 0 ≠ x.1 j 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f0e3a16949292ae">
+<h3><a href="#d-7f0e3a16949292ae">TopComb.HyperplaneCut.mk_mem_notInHyperplane_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_mem_notInHyperplane_iff (x : Geometry.Conf (d + 1) n) :
+    (Quotient.mk _ x : UnorderedEuclidean (d + 1) n) ∈ notInHyperplane d n ↔
+      ∃ i j, x.1 i 0 ≠ x.1 j 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ac3db7f08e39594">
+<h3><a href="#d-1ac3db7f08e39594">TopComb.HyperplaneCut.mem_notLevel_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_notLevel_iff (z : (full (Fin n)).Space (ContinuousMap.id (ℝ × Vec d))) :
+    z ∈ (full (Fin n)).notLevel (ContinuousMap.id (ℝ × Vec d)) ↔
+      unorderedHomeomorph n (splitFirst d) z ∈ notInHyperplane d n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06f7c953193c1ece">
+<h3><a href="#d-06f7c953193c1ece">TopComb.HyperplaneCut.cohEquiv</a></h3>
+<p>The isomorphism in cohomology induced by a homeomorphism.</p><pre class="source" tabindex="0"><code>def cohEquiv {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) (m : ℕ) :
+    H Y m ≃ₗ[F] H X m :=
+  LinearEquiv.ofBijective
+    (TopCat.singularCohomologyMap (TopCat.ofHom e.toHomotopyEquiv.toFun) m).hom
+    ((ConcreteCategory.isIso_iff_bijective _).1
+      (e.toHomotopyEquiv.isIso_singularCohomologyMap R F R m))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc2369a667967df8">
+<h3><a href="#d-dc2369a667967df8">TopComb.HyperplaneCut.cohEquiv_comm</a></h3>
+<p>Homeomorphisms that are compatible with two maps are compatible with their pullbacks.</p><pre class="source" tabindex="0"><code>theorem cohEquiv_comm {X Y X&#39; Y&#39; : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [TopologicalSpace X&#39;] [TopologicalSpace Y&#39;] (e : X ≃ₜ Y) (e&#39; : X&#39; ≃ₜ Y&#39;) (f : C(X&#39;, X))
+    (f&#39; : C(Y&#39;, Y)) (h : ∀ x, e (f x) = f&#39; (e&#39; x)) (m : ℕ) (z : H Y m) :
+    TopCat.singularCohomologyMap (R := R) (k := F) (M := R) (ofHom f) m (cohEquiv e m z) =
+      cohEquiv e&#39; m (TopCat.singularCohomologyMap (ofHom f&#39;) m z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73a78edac07c25ae">
+<h3><a href="#d-73a78edac07c25ae">TopComb.HyperplaneCut.notLevelHomeomorph</a></h3>
+<p>The homeomorphism of the set of the configurations that are not level with <code>notInHyperplane d n</code>.</p><pre class="source" tabindex="0"><code>def notLevelHomeomorph : (full (Fin n)).notLevel (ContinuousMap.id (ℝ × Vec d)) ≃ₜ
+    notInHyperplane d n :=
+  (unorderedHomeomorph n (splitFirst d)).subtype (mem_notLevel_iff d n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4822435057568671">
+<h3><a href="#d-4822435057568671">TopComb.HyperplaneCut.configurationPair</a></h3>
+<p>The pair of the space of unordered configurations and the set of those that are not contained in a hyperplane.</p><pre class="source" tabindex="0"><code>abbrev configurationPair : TopPair.{0} :=
+  TopPair.ofSubset (X := TopCat.of (UnorderedEuclidean (d + 1) n)) (notInHyperplane d n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab0ce5bc85c05386">
+<h3><a href="#d-ab0ce5bc85c05386">TopComb.HyperplaneCut.restrictConfigurations</a></h3>
+<p>The restriction of cohomology classes to <code>notInHyperplane d n</code>.</p><pre class="source" tabindex="0"><code>def restrictConfigurations (m : ℕ) :
+    H (UnorderedEuclidean (d + 1) n) m →ₗ[F] H (notInHyperplane d n) m :=
+  (TopCat.singularCohomologyMap (ofHom ⟨Subtype.val, continuous_subtype_val⟩) m).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47175aef5206a479">
+<h3><a href="#d-47175aef5206a479">TopComb.HyperplaneCut.restrict_cohEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrict_cohEquiv (m : ℕ) (z : H (UnorderedEuclidean (d + 1) n) m) :
+    (full (Fin n)).restrict (Vec d) m (cohEquiv (unorderedHomeomorph n (splitFirst d)) m z) =
+      cohEquiv (notLevelHomeomorph d n) m (restrictConfigurations d n m z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3eb8fa70e90625a6">
+<h3><a href="#d-3eb8fa70e90625a6">TopComb.HyperplaneCut.pairEquiv</a></h3>
+<p>The isomorphism <code>Hᵖ(F(ℝ^d, n)/𝔖_n) ≅ Hᵐ(F(ℝ^{d+1}, n)/𝔖_n, O)</code>, <code>m = p + n - 1</code>, where <code>O</code> is the set of the configurations that are not contained in a hyperplane <code>{x₀ = c}</code>.</p><pre class="source" tabindex="0"><code>def pairEquiv (h : p + codim (Fin n) = m) : H (UnorderedEuclidean d n) p ≃ₗ[F]
+    (configurationPair d n).singularCohomology R F R m :=
+  ((cohEquiv (unorderedHomeomorph n (.refl (Vec d))) p).trans
+    ((full (Fin n)).shift (Vec d) h)).trans
+    ((TopPair.singularCohomologyFunctor R F R m).mapIso
+      (TopPair.ofSubsetIso (X := TopCat.of ((full (Fin n)).Space (ContinuousMap.id (ℝ × Vec d))))
+        (Y := TopCat.of (UnorderedEuclidean (d + 1) n)) _
+        (mem_notLevel_iff d n)).op).toLinearEquiv.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6025f408ef0184e">
+<h3><a href="#d-a6025f408ef0184e">TopComb.HyperplaneCut.gysinMap</a></h3>
+<p>The Gysin map <code>Hᵖ(F(ℝ^d, n)/𝔖_n) → Hᵐ(F(ℝ^{d+1}, n)/𝔖_n)</code>, <code>m = p + n - 1</code>.</p><pre class="source" tabindex="0"><code>def gysinMap (h : p + codim (Fin n) = m) :
+    H (UnorderedEuclidean d n) p →ₗ[F] H (UnorderedEuclidean (d + 1) n) m :=
+  (cohEquiv (unorderedHomeomorph n (splitFirst d)) m).symm.toLinearMap ∘ₗ
+    (full (Fin n)).gysin (Vec d) h ∘ₗ
+      (cohEquiv (unorderedHomeomorph n (.refl (Vec d))) p).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f3b71e5694b40e8">
+<h3><a href="#d-4f3b71e5694b40e8">TopComb.HyperplaneCut.gysinMap_apply</a></h3>
+<p>The Gysin map is the composite of <code>pairEquiv</code> and the map from the relative to the absolute cohomology.</p><pre class="source" tabindex="0"><code>theorem gysinMap_apply (h : p + codim (Fin n) = m) (a : H (UnorderedEuclidean d n) p) :
+    gysinMap h a = (configurationPair d n).singularCohomologyπ R F R m (pairEquiv h a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L89">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc1d7bebeff02b56">
+<h3><a href="#d-bc1d7bebeff02b56">TopComb.HyperplaneCut.residueMap</a></h3>
+<p>The connecting map <code>Hᵏ(O) → Hᵖ(F(ℝ^d, n)/𝔖_n)</code>, <code>k = p + n - 2</code>.</p><pre class="source" tabindex="0"><code>def residueMap (h : p + codim (Fin n) = m) (hk : k + 1 = m) :
+    H (notInHyperplane d n) k →ₗ[F] H (UnorderedEuclidean d n) p :=
+  (cohEquiv (unorderedHomeomorph n (.refl (Vec d))) p).symm.toLinearMap ∘ₗ
+    (full (Fin n)).residue (Vec d) h hk ∘ₗ (cohEquiv (notLevelHomeomorph d n) k).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af19e821b8e04aee">
+<h3><a href="#d-af19e821b8e04aee">TopComb.HyperplaneCut.mem_ker_restrictConfigurations_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_ker_restrictConfigurations_iff (z : H (UnorderedEuclidean (d + 1) n) m) :
+    z ∈ LinearMap.ker (restrictConfigurations d n m) ↔
+      cohEquiv (unorderedHomeomorph n (splitFirst d)) m z ∈
+        LinearMap.ker ((full (Fin n)).restrict (Vec d) m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0100094e833bee89">
+<h3><a href="#d-0100094e833bee89">TopComb.HyperplaneCut.ker_restrictConfigurations</a></h3>
+<p>Exactness at the cohomology of the space of unordered configurations.</p><pre class="source" tabindex="0"><code>theorem ker_restrictConfigurations (h : p + codim (Fin n) = m) :
+    LinearMap.ker (restrictConfigurations d n m) = LinearMap.range (gysinMap (d := d) h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L215">Source · L215 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-961ab3850dcb48b4">
+<h3><a href="#d-961ab3850dcb48b4">TopComb.HyperplaneCut.ker_gysinMap</a></h3>
+<p>Exactness at the cohomology of the configurations in the hyperplane.</p><pre class="source" tabindex="0"><code>theorem ker_gysinMap (h : p + codim (Fin n) = m) (hk : k + 1 = m) :
+    LinearMap.ker (gysinMap (d := d) h) = LinearMap.range (residueMap h hk)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L97">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-03da4b2cfcb1f53b">
+<h3><a href="#d-03da4b2cfcb1f53b">TopComb.HyperplaneCut.ker_residueMap</a></h3>
+<p>Exactness at the cohomology of the set <code>notInHyperplane d n</code>.</p><pre class="source" tabindex="0"><code>theorem ker_residueMap (h : p + codim (Fin n) = m) (hk : k + 1 = m) :
+    LinearMap.ker (residueMap (d := d) h hk) = LinearMap.range (restrictConfigurations d n k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L243">Source · L243 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f0e06bfcc035f145">
+<h3><a href="#d-f0e06bfcc035f145">TopComb.HyperplaneCut.restrictConfigurations_injective</a></h3>
+<p>Below the degree <code>n - 1</code> the restriction to <code>notInHyperplane d n</code> is injective.</p><pre class="source" tabindex="0"><code>theorem restrictConfigurations_injective (hm : m &lt; codim (Fin n)) :
+    Function.Injective (restrictConfigurations d n m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-474d74c994d35016">
+<h3><a href="#d-474d74c994d35016">TopComb.HyperplaneCut.gysin_one_eq_zero</a></h3>
+<p>If <code>n</code> is not a power of <code>2</code>, then the Gysin map vanishes on the class <code>1</code> of the unordered configurations of <code>n</code> points in an arbitrary locally compact Hausdorff space.</p><pre class="source" tabindex="0"><code>theorem gysin_one_eq_zero {W : Type} [TopologicalSpace W] [T2Space W] [LocallyCompactSpace W]
+    (hn : ∀ i, n ≠ 2 ^ i) (h : 0 + codim (Fin n) = m)
+    (u : (full (Fin n)).Coh (ContinuousMap.id W) 0)
+    (hu : ∀ x, singularCohomologyZeroEval (k := F) x u = 1) :
+    (full (Fin n)).gysin W h u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L270">Source · L270 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3a887d3063bc525">
+<h3><a href="#d-a3a887d3063bc525">TopComb.HyperplaneCut.finrank_zero_le</a></h3>
+<p>The zeroth cohomology of the space of unordered configurations is at most one-dimensional.</p><pre class="source" tabindex="0"><code>theorem finrank_zero_le (d : ℕ) {n : ℕ} (hn : n ≠ 0) :
+    finrank F (H (UnorderedEuclidean d n) 0) ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-598157730ba98db7">
+<h3><a href="#d-598157730ba98db7">TopComb.HyperplaneCut.ne_zero_of_nontrivial</a></h3>
+<pre class="source" tabindex="0"><code>theorem ne_zero_of_nontrivial : n ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5710b04db7b1e9f9">
+<h3><a href="#d-5710b04db7b1e9f9">TopComb.HyperplaneCut.gysinMap_zero</a></h3>
+<p>If <code>n</code> is not a power of <code>2</code>, then the Gysin map vanishes in the degree <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem gysinMap_zero (hn : ∀ i, n ≠ 2 ^ i) (h : 0 + codim (Fin n) = m)
+    (a : H (UnorderedEuclidean d n) 0) : gysinMap (d := d) h a = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61e453a91aa0e14a">
+<h3><a href="#d-61e453a91aa0e14a">TopComb.HyperplaneCut.restrictConfigurations_injective_codim</a></h3>
+<p>If <code>n</code> is not a power of <code>2</code>, then the restriction to <code>notInHyperplane d n</code> is injective in the degree <code>n - 1</code>.</p><pre class="source" tabindex="0"><code>theorem restrictConfigurations_injective_codim (hn : ∀ i, n ≠ 2 ^ i) :
+    Function.Injective (restrictConfigurations d n (codim (Fin n)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L326">Source · L326 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-90044674faa00495">
+<h3><a href="#d-90044674faa00495">TopComb.HyperplaneCut.restrict_plane_injective_of_ne</a></h3>
+<p>For <code>n ≥ 2</code> points of the plane the restriction to the configurations that are not contained in a line <code>{x₀ = c}</code> is injective in all degrees except <code>n - 1</code>.</p><pre class="source" tabindex="0"><code>theorem restrict_plane_injective_of_ne (hm : m ≠ codim (Fin n)) :
+    Function.Injective (restrictConfigurations 1 n m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7c465aa7461146f0">
+<h3><a href="#d-7c465aa7461146f0">TopComb.HyperplaneCut.restrict_plane_injective</a></h3>
+<p>Injectivity for the plane. If <code>n ≥ 2</code> is not a power of <code>2</code>, then the restriction of the cohomology mod 2 of the space of unordered configurations of <code>n</code> points of the plane to the configurations that are not contained in a line <code>{x₀ = c}</code> is injective.</p><pre class="source" tabindex="0"><code>theorem restrict_plane_injective (hn : ∀ i, n ≠ 2 ^ i) (m : ℕ) :
+    Function.Injective (restrictConfigurations 1 n m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L350">Source · L350 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L113">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5f94dbd8b2887e61">
+<h3><a href="#d-5f94dbd8b2887e61">TopComb.HyperplaneCut.finrank_ker_restrictConfigurations_le</a></h3>
+<p>For every <code>n ≥ 2</code> the kernel of the restriction in the degree <code>n - 1</code> is at most one-dimensional.</p><pre class="source" tabindex="0"><code>theorem finrank_ker_restrictConfigurations_le :
+    finrank F (LinearMap.ker (restrictConfigurations d n (codim (Fin n)))) ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/HyperplaneCut/Euclidean.lean#L358">Source · L358 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/HyperplaneCut.lean#L117">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.HyperplaneCut.Sheets/">TopComb.HyperplaneCut.Sheets</a><a class="ref" href="../../modules/TopComb.ConfigurationCells.Bound/">TopComb.ConfigurationCells.Bound</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

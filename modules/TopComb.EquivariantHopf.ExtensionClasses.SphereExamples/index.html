@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantHopf.ExtensionClasses.SphereExamples · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantHopf.ExtensionClasses.SphereExamples of TopComb. Maps of spheres invariant under the antipodal map or under a reflection. Let τ be an involution of a sphere S, and let V be a space with trivial action.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.ExtensionClasses.SphereExamples/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantHopf.ExtensionClasses.SphereExamples">
+<meta property="og:description" content="Lean module TopComb.EquivariantHopf.ExtensionClasses.SphereExamples of TopComb. Maps of spheres invariant under the antipodal map or under a reflection. Let τ be an involution of a sphere S, and let V be a space with trivial action.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantHopf.ExtensionClasses.SphereExamples/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantHopf.ExtensionClasses.SphereExamples">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantHopf.ExtensionClasses.SphereExamples of TopComb. Maps of spheres invariant under the antipodal map or under a reflection. Let τ be an involution of a sphere S, and let V be a space with trivial action.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SphereExamples</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Maps of spheres invariant under the antipodal map or under a reflection</h1>
+<div class="chips"><a href="../../topics/equivariant-cells/" class="method">Equivariant cells and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>τ</code> be an involution of a sphere <code>S</code>, and let <code>V</code> be a space with trivial action. The equivariant maps <code>S → V</code> for the group of order two are the maps <code>f</code> with <code>f ∘ τ = f</code>, and the element <code>ω</code> acts on cohomology by <code>ω · u = u + τ^* u</code>. The following examples explain the form of Corollary 5.2 and of condition (5.25) in A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, Lecture Notes in Math. 1632, Springer, 1996, pp. 105–106.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantHopf.ExtensionClasses.SphereExamples</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8faba552c8fde0a6">
+<h3><a href="#d-8faba552c8fde0a6">TopComb.invariantMapSetoid</a></h3>
+<p>Homotopy through maps <code>f</code> with <code>f ∘ τ = f</code>, on the set of these maps.</p><pre class="source" tabindex="0"><code>def invariantMapSetoid : Setoid {f : C(U, V) // ∀ x, f (τ x) = f x} where
+  r f g := ∃ F : f.1.Homotopy g.1, ∀ t x, F (t, τ x) = F (t, x)
+  iseqv := by
+    refine ⟨fun f ↦ ⟨.refl f.1, fun _ x ↦ f.2 x⟩, fun ⟨F, hF⟩ ↦ ⟨F.symm, fun t x ↦ ?_⟩,
+      fun ⟨F, hF⟩ ⟨F&#39;, hF&#39;⟩ ↦ ⟨F.trans F&#39;, fun t x ↦ ?_⟩⟩
+    · rw [ContinuousMap.Homotopy.symm_apply, ContinuousMap.Homotopy.symm_apply, hF]
+    · rw [ContinuousMap.Homotopy.trans_apply, ContinuousMap.Homotopy.trans_apply]
+      split_ifs
+      · exact hF _ _
+      · exact hF&#39; _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fadac8a78f8467dd">
+<h3><a href="#d-fadac8a78f8467dd">TopComb.InvariantMapClasses</a></h3>
+<p>The homotopy classes of the maps <code>f : U → V</code> with <code>f ∘ τ = f</code>, through such maps.</p><pre class="source" tabindex="0"><code>abbrev InvariantMapClasses : Type := Quotient (invariantMapSetoid τ V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d4cfdcb1cdcfe7c">
+<h3><a href="#d-4d4cfdcb1cdcfe7c">TopComb.cyclicTarget_sphere</a></h3>
+<p>A sphere of dimension <code>n + 2</code> as a target of the obstruction theory.</p><pre class="source" tabindex="0"><code>theorem cyclicTarget_sphere {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    [FiniteDimensional ℝ E] {n : ℕ} (hE : finrank ℝ E = n + 3) :
+    CyclicTarget (sphere (0 : E) 1) (n + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81dfc26c2752cc1b">
+<h3><a href="#d-81dfc26c2752cc1b">TopComb.integralPullback_antipodal</a></h3>
+<pre class="source" tabindex="0"><code>theorem integralPullback_antipodal (hE : finrank ℝ E = k + 3) (hk : Even k)
+    (u : integralCohomology (sphere (0 : E) 1) (k + 2)) :
+    integralPullback (ContinuousMap.sphereAntipodal E) (k + 2) u = -u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb91815a8b4d408f">
+<h3><a href="#d-bb91815a8b4d408f">TopComb.add_integralPullback_antipodal</a></h3>
+<p>For the antipodal action on a sphere of even dimension <code>n ≥ 2</code> and an action on the target that preserves the orientation, <code>ω · u = u + (-1)^* u = 0</code> for all <code>u ∈ Hⁿ(Sⁿ; ℤ)</code>.</p><pre class="source" tabindex="0"><code>theorem add_integralPullback_antipodal (hE : finrank ℝ E = k + 3) (hk : Even k)
+    (u : integralCohomology (sphere (0 : E) 1) (k + 2)) :
+    u + integralPullback (ContinuousMap.sphereAntipodal E) (k + 2) u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesManifolds.lean#L135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1fafab42525340a6">
+<h3><a href="#d-1fafab42525340a6">TopComb.integralPullback_eq_zero_of_antipodal_invariant</a></h3>
+<p>An even map <code>f : Sⁿ → V</code>, <code>n ≥ 2</code> even, induces zero on <code>Hⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem integralPullback_eq_zero_of_antipodal_invariant (hE : finrank ℝ E = k + 3) (hk : Even k)
+    {f : C(sphere (0 : E) 1, V)} (hf : ∀ x, f (-x) = f x) (v : integralCohomology V (k + 2)) :
+    integralPullback f (k + 2) v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesManifolds.lean#L140">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c30855cd722b49b">
+<h3><a href="#d-4c30855cd722b49b">TopComb.signAction</a></h3>
+<p>The action of the group <code>{1, -1}</code> on the unit sphere.</p><pre class="source" tabindex="0"><code>@[reducible] def signAction : MulAction ℤˣ (sphere (0 : E) 1) where
+  smul e x := ⟨((e : ℤˣ) : ℤ) • (x : E), by
+    rcases Int.units_eq_one_or e with rfl | rfl &lt;;&gt; simp⟩
+  one_smul x := Subtype.ext (one_zsmul (x : E))
+  mul_smul e e&#39; x := Subtype.ext (by
+    change ((e * e&#39; : ℤˣ) : ℤ) • (x : E) = (e : ℤ) • (e&#39; : ℤ) • (x : E)
+    rw [Units.val_mul, mul_smul])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e07c962aef7a4de">
+<h3><a href="#d-4e07c962aef7a4de">TopComb.card_antipodal_invariantMapClasses</a></h3>
+<p>The antipodal example. Let <code>n = k + 2 ≥ 2</code> be even and let <code>V</code> be an <code>(n - 1)</code>-connected space with <code>πₙ V ≅ ℤ</code>, for example <code>V = Sⁿ</code>. There are exactly two homotopy classes of maps <code>f : Sⁿ → V</code> with <code>f(-x) = f(x)</code>, through such maps.</p><pre class="source" tabindex="0"><code>theorem card_antipodal_invariantMapClasses (hE : finrank ℝ E = k + 3) (hk : Even k)
+    [Nonempty V] (T : CyclicTarget V (k + 1)) (o : CohomologyOrientation V (k + 2)) :
+    Nat.card (InvariantMapClasses (fun x : sphere (0 : E) 1 ↦ -x) V) = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesManifolds.lean#L145">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e3dfe176606ec51c">
+<h3><a href="#d-e3dfe176606ec51c">TopComb.pairConnecting</a></h3>
+<p>The connecting homomorphism <code>δ : H^q(B; ℤ) → H^{q+1}(U, B; ℤ)</code>.</p><pre class="source" tabindex="0"><code>def pairConnecting (B : Set U) (q : ℕ) :
+    integralCohomology B q →ₗ[ℤ] integralPairCohomology B (q + 1) :=
+  ((TopPair.ofSubset (X := TopCat.of U) B).singularCohomologyδ Z ℤ Z q (q + 1)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5d194252c9872c3">
+<h3><a href="#d-e5d194252c9872c3">TopComb.pairToSpace_pairConnecting</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairToSpace_pairConnecting (v : integralCohomology B q) :
+    pairToSpace B (q + 1) (pairConnecting B q v) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6dc32509d5398310">
+<h3><a href="#d-6dc32509d5398310">TopComb.pairConnecting_injective</a></h3>
+<p>If <code>H^q(U; ℤ) = 0</code>, then <code>δ : H^q(B; ℤ) → H^{q+1}(U, B; ℤ)</code> is injective.</p><pre class="source" tabindex="0"><code>theorem pairConnecting_injective (hz : ∀ w : integralCohomology U q, w = 0) :
+    Function.Injective (pairConnecting B q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b39c1148775f6f7">
+<h3><a href="#d-6b39c1148775f6f7">TopComb.pairPullback_pairConnecting</a></h3>
+<p>A map of pairs <code>τ : (U, B) → (U, B)</code> which is the identity on <code>B</code> satisfies <code>τ^* δ = δ</code>.</p><pre class="source" tabindex="0"><code>theorem pairPullback_pairConnecting {τ : C(U, U)} (hτ : ∀ x ∈ B, τ x = x) (hr : MapsTo τ B B)
+    (v : integralCohomology B q) :
+    pairPullback τ hr (q + 1) (pairConnecting B q v) = pairConnecting B q v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6e8fe128de94a93">
+<h3><a href="#d-d6e8fe128de94a93">TopComb.exists_add_pairPullback_ne_zero</a></h3>
+<p>Let <code>τ : U → U</code> be the identity on <code>B</code>, let <code>H^q(U; ℤ) = 0</code> and let <code>v ∈ H^q(B; ℤ)</code> satisfy <code>2 v ≠ 0</code>. The image <code>u</code> of <code>v</code> in <code>H^{q+1}(U, B; ℤ)</code> satisfies <code>u + τ^* u ≠ 0</code> and <code>j^* (u + τ^* u) = 0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_add_pairPullback_ne_zero {τ : C(U, U)} (hτ : ∀ x ∈ B, τ x = x) (hr : MapsTo τ B B)
+    (hz : ∀ w : integralCohomology U q, w = 0) {v : integralCohomology B q} (hv : v + v ≠ 0) :
+    ∃ u : integralPairCohomology B (q + 1), u + pairPullback τ hr (q + 1) u ≠ 0 ∧
+      pairToSpace B (q + 1) (u + pairPullback τ hr (q + 1) u) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0866d54217349572">
+<h3><a href="#d-0866d54217349572">TopComb.sphereReflectionMap</a></h3>
+<p>The reflection of the unit sphere in the hyperplane orthogonal to <code>e</code>.</p><pre class="source" tabindex="0"><code>def sphereReflectionMap (e : E) : C(sphere (0 : E) 1, sphere (0 : E) 1) where
+  toFun x := ⟨(ℝ ∙ e)ᗮ.reflection x, by
+    rw [mem_sphere_zero_iff_norm, LinearIsometryEquiv.norm_map, mem_sphere_zero_iff_norm.1 x.2]⟩
+  continuous_toFun := by fun_prop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bdfd0d44c7a6481">
+<h3><a href="#d-6bdfd0d44c7a6481">TopComb.coe_sphereReflectionMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_sphereReflectionMap {e : E} (he : ‖e‖ = 1) (x : sphere (0 : E) 1) :
+    (sphereReflectionMap e x : E) = x - (2 * inner ℝ e (x : E)) • e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9f05b2c50963eb0">
+<h3><a href="#d-c9f05b2c50963eb0">TopComb.inner_sphereReflectionMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem inner_sphereReflectionMap {e : E} (he : ‖e‖ = 1) (x : sphere (0 : E) 1) :
+    inner ℝ e (sphereReflectionMap e x : E) = -inner ℝ e (x : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L300">Source · L300 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8582fce52e3aeafa">
+<h3><a href="#d-8582fce52e3aeafa">TopComb.sphereReflectionMap_eq_self_iff</a></h3>
+<p>The fixed points of the reflection are the points of the sphere orthogonal to <code>e</code>.</p><pre class="source" tabindex="0"><code>theorem sphereReflectionMap_eq_self_iff {e : E} (he : ‖e‖ = 1) (x : sphere (0 : E) 1) :
+    sphereReflectionMap e x = x ↔ inner ℝ e (x : E) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-acf6e1e1d6692c58">
+<h3><a href="#d-acf6e1e1d6692c58">TopComb.subsingleton_reflection_invariantMapClasses</a></h3>
+<p>The reflection example, homotopy classes. Any two maps <code>f : S → V</code> of the unit sphere to a path connected space with <code>f ∘ r = f</code>, for the reflection <code>r</code> in the hyperplane orthogonal to <code>e</code>, are homotopic through such maps. (The orbit space of the reflection is a disc.)</p><pre class="source" tabindex="0"><code>theorem subsingleton_reflection_invariantMapClasses {e : E} (he : ‖e‖ = 1) (V : Type)
+    [TopologicalSpace V] [PathConnectedSpace V] :
+    Subsingleton (InvariantMapClasses (sphereReflectionMap e) V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L320">Source · L320 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesManifolds.lean#L150">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec68db2014579a65">
+<h3><a href="#d-ec68db2014579a65">TopComb.exists_add_pairPullback_reflection_ne_zero</a></h3>
+<p>The reflection example, cohomology. Let <code>B</code> be the set of fixed points of the reflection <code>r</code> of <code>Sⁿ</code>, <code>n = k + 2 ≥ 2</code>. There is a class <code>u ∈ Hⁿ(Sⁿ, B; ℤ)</code> with <code>ω · u = u + r^* u ≠ 0</code> and <code>j^*(ω · u) = 0</code> in <code>Hⁿ(Sⁿ; ℤ)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_add_pairPullback_reflection_ne_zero (hE : finrank ℝ E = k + 3) {e : E}
+    (he : ‖e‖ = 1) {B : Set (sphere (0 : E) 1)} (hB : B = {x | sphereReflectionMap e x = x})
+    (hr : MapsTo (sphereReflectionMap e) B B) :
+    ∃ u : integralPairCohomology B (k + 2),
+      u + pairPullback (sphereReflectionMap e) hr (k + 2) u ≠ 0 ∧
+        pairToSpace B (k + 2) (u + pairPullback (sphereReflectionMap e) hr (k + 2) u) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/EquivariantHopf/ExtensionClasses/SphereExamples.lean#L392">Source · L392 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ExtensionClassesManifolds.lean#L155">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantHopf.ExtensionClasses.Classification/">TopComb.EquivariantHopf.ExtensionClasses.Classification</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.SphereDegreesLie.UnitSphereComplex/">TopComb.EquivariantHomotopy.SphereDegreesLie.UnitSphereComplex</a><a class="ref" href="../../modules/TopComb.LensSpace.MapDegree/">TopComb.LensSpace.MapDegree</a><a class="ref" href="../../modules/TopComb.EquivariantHomotopy.HomotopyRepDegree.CohomologyDegree/">TopComb.EquivariantHomotopy.HomotopyRepDegree.CohomologyDegree</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Projection.Reflection</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/KushkuleyBalanov.Chapter5.Examples/">KushkuleyBalanov.Chapter5.Examples</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

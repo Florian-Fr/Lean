@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FairDivision.KuhnAlgorithm · TopComb</title>
+<meta name="description" content="Lean module TopComb.FairDivision.KuhnAlgorithm of TopComb. The path-following algorithm for fixed points. H. W. Kuhn, *Simplicial approximation of fixed points*, Proc.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FairDivision.KuhnAlgorithm/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FairDivision.KuhnAlgorithm">
+<meta property="og:description" content="Lean module TopComb.FairDivision.KuhnAlgorithm of TopComb. The path-following algorithm for fixed points. H. W. Kuhn, *Simplicial approximation of fixed points*, Proc.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FairDivision.KuhnAlgorithm/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FairDivision.KuhnAlgorithm">
+<meta name="twitter:description" content="Lean module TopComb.FairDivision.KuhnAlgorithm of TopComb. The path-following algorithm for fixed points. H. W. Kuhn, *Simplicial approximation of fixed points*, Proc.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">KuhnAlgorithm</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The path-following algorithm for fixed points</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>H. W. Kuhn, *Simplicial approximation of fixed points*, Proc. Nat. Acad. Sci. U.S.A. 61 (1968), 1238–1242: a fully labelled cell of the standard subdivision of the simplex, and with it an approximate fixed point of a continuous map of the simplex to itself, is found by following a path of adjacent cells.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FairDivision.KuhnAlgorithm</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-29de9de770155f9d">
+<h3><a href="#d-29de9de770155f9d">TopComb.KuhnAlgorithm.toTop</a></h3>
+<p>The vertices of the subdivision of the <code>i</code>-dimensional face, as vertices of the subdivision of the <code>d</code>-simplex: the barycentric coordinates <code>i + 1, …, d</code> are zero. (The vertices are given by the partial sums of their barycentric coordinates, multiplied by <code>N</code>.)</p><pre class="source" tabindex="0"><code>def toTop (d : ℕ) {i N : ℕ} (z : CumulativeGridPoint i N) : CumulativeGridPoint d N :=
+  ⟨fun r =&gt; if h : (r : ℕ) &lt; i then z.1 ⟨r, h⟩ else N, by
+    refine ⟨fun a b hab =&gt; ?_, fun r =&gt; ?_⟩
+    · have hab&#39; : (a : ℕ) ≤ b := hab
+      dsimp only
+      split_ifs with h1 h2
+      · exact z.2.1 (Fin.mk_le_mk.2 hab&#39;)
+      · exact (z.2.2 _).2
+      · omega
+      · exact le_rfl
+    · dsimp only
+      split_ifs
+      · exact z.2.2 _
+      · exact ⟨Nat.cast_nonneg N, le_rfl⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a245215fd0ad2709">
+<h3><a href="#d-a245215fd0ad2709">TopComb.KuhnAlgorithm.faceLabel</a></h3>
+<p>The labels of the vertices of the <code>i</code>-dimensional face, as elements of <code>Fin (i + 1)</code>. For a proper labelling this is the restriction of the labelling (<code>coe_faceLabel</code>).</p><pre class="source" tabindex="0"><code>def faceLabel (c : CumulativeGridPoint d N → Fin (d + 1)) (i : ℕ) (z : CumulativeGridPoint i N) :
+    Fin (i + 1) :=
+  ⟨min (c (toTop d z)) i, by omega⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf95a698171a0ca2">
+<h3><a href="#d-bf95a698171a0ca2">TopComb.KuhnAlgorithm.Room</a></h3>
+<p>A room: a dimension <code>i</code> and a set of vertices of the <code>i</code>-dimensional face.</p><pre class="source" tabindex="0"><code>abbrev Room (N : ℕ) : Type := Σ i : ℕ, Finset (CumulativeGridPoint i N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b53a5af32ddeeb5">
+<h3><a href="#d-7b53a5af32ddeeb5">TopComb.KuhnAlgorithm.Door</a></h3>
+<p>A door: a dimension <code>i</code> and a set of vertices of the <code>(i + 1)</code>-dimensional face.</p><pre class="source" tabindex="0"><code>abbrev Door (N : ℕ) : Type := Σ i : ℕ, Finset (CumulativeGridPoint (i + 1) N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-661c48a499089811">
+<h3><a href="#d-661c48a499089811">TopComb.KuhnAlgorithm.IsDoor</a></h3>
+<p><code>ρ</code> is a door: <code>i &lt; d</code>, and <code>ρ</code> is an <code>i</code>-dimensional cell of the subdivided <code>(i + 1)</code>-dimensional face whose labels are <code>0, …, i</code>.</p><pre class="source" tabindex="0"><code>def IsDoor (c : CumulativeGridPoint d N → Fin (d + 1)) (ρ : Door N) : Prop :=
+  ρ.1 &lt; d ∧ ρ.2 ∈ kuhnComplex (ρ.1 + 1) N ∧ IsSpernerDoor (ρ.1 + 1) (faceLabel c (ρ.1 + 1)) ρ.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a007732791100be3">
+<h3><a href="#d-a007732791100be3">TopComb.KuhnAlgorithm.Incident</a></h3>
+<p>The incidence of an <code>i</code>-dimensional cell <code>ρ</code> of the <code>(i + 1)</code>-dimensional face with rooms: with the <code>(i + 1)</code>-dimensional cells that contain <code>ρ</code>, and with the <code>i</code>-dimensional cell of the <code>i</code>-dimensional face that <code>ρ</code> is itself, if <code>ρ</code> lies in this face.</p><pre class="source" tabindex="0"><code>inductive Incident : Door N → Room N → Prop
+  | facet {i : ℕ} {ρ σ : Finset (CumulativeGridPoint (i + 1) N)} (hσ : σ ∈ kuhnComplex (i + 1) N)
+      (hcard : σ.card = i + 2) (hsub : ρ ⊆ σ) : Incident ⟨i, ρ⟩ ⟨i + 1, σ⟩
+  | face {i : ℕ} {σ : Finset (CumulativeGridPoint i N)} :
+      Incident ⟨i, σ.image cumulativeGridPointSnoc⟩ ⟨i, σ⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc06fe06c113bed5">
+<h3><a href="#d-fc06fe06c113bed5">TopComb.KuhnAlgorithm.LeadsInto</a></h3>
+<p>The door <code>ρ</code> leads into the room <code>σ</code>.</p><pre class="source" tabindex="0"><code>def LeadsInto (c : CumulativeGridPoint d N → Fin (d + 1)) (ρ : Door N) (σ : Room N) : Prop :=
+  IsDoor c ρ ∧ Incident ρ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc4b3ebf6852dce5">
+<h3><a href="#d-bc4b3ebf6852dce5">TopComb.KuhnAlgorithm.entrance</a></h3>
+<p>The entrance: the vertex of the simplex that forms the face of dimension <code>0</code>.</p><pre class="source" tabindex="0"><code>def entrance (N : ℕ) : Room N := ⟨0, {default}⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b27a6a796a63a106">
+<h3><a href="#d-b27a6a796a63a106">TopComb.KuhnAlgorithm.toTop_snoc</a></h3>
+<pre class="source" tabindex="0"><code>theorem toTop_snoc {i : ℕ} (z : CumulativeGridPoint i N) :
+    toTop d (cumulativeGridPointSnoc z) = toTop d z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33f3e5f1dce09c50">
+<h3><a href="#d-33f3e5f1dce09c50">TopComb.KuhnAlgorithm.toTop_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem toTop_self (z : CumulativeGridPoint d N) : toTop d z = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d255243259a9d40">
+<h3><a href="#d-3d255243259a9d40">TopComb.KuhnAlgorithm.kuhnExtendedCoord_toTop</a></h3>
+<pre class="source" tabindex="0"><code>theorem kuhnExtendedCoord_toTop {i : ℕ} (hi : i ≤ d) (z : CumulativeGridPoint i N)
+    (p : Fin (d + 2)) : kuhnExtendedCoord d N (toTop d z).1 p =
+      if h : (p : ℕ) &lt; i + 2 then kuhnExtendedCoord i N z.1 ⟨p, h⟩ else N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1073d27c133875d">
+<h3><a href="#d-f1073d27c133875d">TopComb.KuhnAlgorithm.kuhnBarycentricWeight_toTop</a></h3>
+<p>The barycentric coordinates of the vertices of the <code>i</code>-dimensional face.</p><pre class="source" tabindex="0"><code>theorem kuhnBarycentricWeight_toTop {i : ℕ} (hi : i ≤ d) (z : CumulativeGridPoint i N)
+    (j : Fin (d + 1)) : kuhnBarycentricWeight d N (toTop d z).1 j =
+      if h : (j : ℕ) &lt; i + 1 then kuhnBarycentricWeight i N z.1 ⟨j, h⟩ else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-10d20c208a216f72">
+<h3><a href="#d-10d20c208a216f72">TopComb.KuhnAlgorithm.coe_faceLabel</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_faceLabel {c : CumulativeGridPoint d N → Fin (d + 1)} (hc : IsSpernerColoring d N c)
+    {i : ℕ} (hi : i ≤ d) (z : CumulativeGridPoint i N) :
+    (faceLabel c i z : ℕ) = c (toTop d z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23841f92758ea9e3">
+<h3><a href="#d-23841f92758ea9e3">TopComb.KuhnAlgorithm.isSpernerColoring_faceLabel</a></h3>
+<pre class="source" tabindex="0"><code>theorem isSpernerColoring_faceLabel {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) {i : ℕ} (hi : i ≤ d) :
+    IsSpernerColoring i N (faceLabel c i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ecb9efff056ee5f">
+<h3><a href="#d-3ecb9efff056ee5f">TopComb.KuhnAlgorithm.faceLabel_snoc</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceLabel_snoc {c : CumulativeGridPoint d N → Fin (d + 1)} (hc : IsSpernerColoring d N c)
+    {i : ℕ} (hi : i + 1 ≤ d) (z : CumulativeGridPoint i N) :
+    faceLabel c (i + 1) (cumulativeGridPointSnoc z) = (faceLabel c i z).castSucc</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93eeacaa9e9bbb4d">
+<h3><a href="#d-93eeacaa9e9bbb4d">TopComb.KuhnAlgorithm.faceLabel_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceLabel_self {c : CumulativeGridPoint d N → Fin (d + 1)} : faceLabel c d = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65acd5a0f5b97dbd">
+<h3><a href="#d-65acd5a0f5b97dbd">TopComb.KuhnAlgorithm.isSpernerDoor_image_snoc</a></h3>
+<p>A cell of the <code>i</code>-dimensional face is a door of the next face if and only if it has all the labels <code>0, …, i</code>.</p><pre class="source" tabindex="0"><code>theorem isSpernerDoor_image_snoc {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) {i : ℕ} (hi : i + 1 ≤ d) {σ : Finset (CumulativeGridPoint i N)} :
+    IsSpernerDoor (i + 1) (faceLabel c (i + 1)) (σ.image cumulativeGridPointSnoc) ↔
+      IsPanchromatic i (faceLabel c i) σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab81655a1072584c">
+<h3><a href="#d-ab81655a1072584c">TopComb.KuhnAlgorithm.not_isInteriorRidge_image_snoc</a></h3>
+<p>An <code>i</code>-dimensional cell of the subdivided <code>(i + 1)</code>-dimensional face that lies in the <code>i</code>-dimensional face is contained in only one <code>(i + 1)</code>-dimensional cell.</p><pre class="source" tabindex="0"><code>theorem not_isInteriorRidge_image_snoc {i : ℕ} {σ : Finset (CumulativeGridPoint i N)} :
+    ¬ (kuhnComplex (i + 1) N).IsInteriorRidge (i + 1) (σ.image cumulativeGridPointSnoc)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f77084652786270">
+<h3><a href="#d-0f77084652786270">TopComb.KuhnAlgorithm.exists_other_room</a></h3>
+<p>Every door leads into exactly two rooms.</p><pre class="source" tabindex="0"><code>theorem exists_other_room {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) {ρ : Door N} (hρ : IsDoor c ρ) :
+    ∃ σ₁ σ₂ : Room N, σ₁ ≠ σ₂ ∧ ∀ σ, Incident ρ σ ↔ σ = σ₁ ∨ σ = σ₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L255">Source · L255 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6274d94e087daac">
+<h3><a href="#d-d6274d94e087daac">TopComb.KuhnAlgorithm.LeadsInto.mem_kuhnComplex</a></h3>
+<p>The cell of a room into which a door leads is a cell of the subdivision.</p><pre class="source" tabindex="0"><code>theorem LeadsInto.mem_kuhnComplex (hN : 1 ≤ N) {c : CumulativeGridPoint d N → Fin (d + 1)}
+    {ρ : Door N} {i : ℕ} {σ : Finset (CumulativeGridPoint i N)} (h : LeadsInto c ρ ⟨i, σ⟩) :
+    σ ∈ kuhnComplex i N ∧ σ.card = i + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13ad97f91c4fcdc3">
+<h3><a href="#d-13ad97f91c4fcdc3">TopComb.KuhnAlgorithm.leadsInto_face_iff</a></h3>
+<p>The door that a room is itself: the room has all its labels and dimension less than <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem leadsInto_face_iff (hN : 1 ≤ N) {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) {i : ℕ} {σ : Finset (CumulativeGridPoint i N)}
+    (hσ : σ ∈ kuhnComplex i N) :
+    LeadsInto c ⟨i, σ.image cumulativeGridPointSnoc⟩ ⟨i, σ⟩ ↔
+      i &lt; d ∧ IsPanchromatic i (faceLabel c i) σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b508cce9c105d37">
+<h3><a href="#d-9b508cce9c105d37">TopComb.KuhnAlgorithm.leadsInto_succ_iff</a></h3>
+<p>The doors of a room of positive dimension: the doors among the facets, and the room itself.</p><pre class="source" tabindex="0"><code>theorem leadsInto_succ_iff (hN : 1 ≤ N) {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) {i : ℕ} {σ : Finset (CumulativeGridPoint (i + 1) N)}
+    (hσ : σ ∈ kuhnComplex (i + 1) N) (hcard : σ.card = i + 2) (x : Door N) :
+    LeadsInto c x ⟨i + 1, σ⟩ ↔
+      (i &lt; d ∧ ∃ ρ ∈ facetDoors (IsSpernerDoor (i + 1) (faceLabel c (i + 1))) (i + 1) σ,
+        x = ⟨i, ρ⟩) ∨
+      (x = ⟨i + 1, σ.image cumulativeGridPointSnoc⟩ ∧ i + 1 &lt; d ∧
+        IsPanchromatic (i + 1) (faceLabel c (i + 1)) σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L346">Source · L346 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b366a98cb00b6986">
+<h3><a href="#d-b366a98cb00b6986">TopComb.KuhnAlgorithm.eq_entrance</a></h3>
+<p>The only room of dimension <code>0</code> is the entrance.</p><pre class="source" tabindex="0"><code>theorem eq_entrance {σ : Finset (CumulativeGridPoint 0 N)} (hσ : σ ∈ kuhnComplex 0 N) :
+    (⟨0, σ⟩ : Room N) = entrance N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81f573180bf2dd76">
+<h3><a href="#d-81f573180bf2dd76">TopComb.KuhnAlgorithm.entrance_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem entrance_mem : ({default} : Finset (CumulativeGridPoint 0 N)) ∈ kuhnComplex 0 N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-415a29b8ea491452">
+<h3><a href="#d-415a29b8ea491452">TopComb.KuhnAlgorithm.isPanchromatic_entrance</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPanchromatic_entrance (c : CumulativeGridPoint 0 N → Fin (0 + 1)) :
+    IsPanchromatic 0 c {default}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L380">Source · L380 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44a8ecc014d4fdfa">
+<h3><a href="#d-44a8ecc014d4fdfa">TopComb.KuhnAlgorithm.leadsInto_entrance_iff</a></h3>
+<p>The entrance has exactly one door.</p><pre class="source" tabindex="0"><code>theorem leadsInto_entrance_iff (hN : 1 ≤ N) (hd : 0 &lt; d)
+    {c : CumulativeGridPoint d N → Fin (d + 1)} (hc : IsSpernerColoring d N c) (x : Door N) :
+    LeadsInto c x (entrance N) ↔
+      x = ⟨0, ({default} : Finset (CumulativeGridPoint 0 N)).image cumulativeGridPointSnoc⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L385">Source · L385 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4091ab4dbe05aad6">
+<h3><a href="#d-4091ab4dbe05aad6">TopComb.KuhnAlgorithm.doors_of_room</a></h3>
+<p>A room of positive dimension with a door has exactly one door if it has dimension <code>d</code> and all labels, and exactly two doors otherwise.</p><pre class="source" tabindex="0"><code>theorem doors_of_room (hN : 1 ≤ N) {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) {i : ℕ} {σ : Finset (CumulativeGridPoint (i + 1) N)} {b : Door N}
+    (hb : LeadsInto c b ⟨i + 1, σ⟩) :
+    (i + 1 = d ∧ IsPanchromatic (i + 1) (faceLabel c (i + 1)) σ ∧
+      ∀ x, LeadsInto c x ⟨i + 1, σ⟩ ↔ x = b) ∨
+    ∃ b&#39;, b&#39; ≠ b ∧ ∀ x, LeadsInto c x ⟨i + 1, σ⟩ ↔ x = b ∨ x = b&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L399">Source · L399 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a0d9bf231f45160">
+<h3><a href="#d-4a0d9bf231f45160">TopComb.KuhnAlgorithm.exists_isDoorPath</a></h3>
+<p>Kuhn's path-following algorithm. Let the vertices of the standard subdivision of the <code>d</code>-simplex with denominator <code>N ≥ 1</code> be labelled by <code>0, …, d</code>, such that the barycentric coordinate of every vertex belonging to its label is positive. The path that starts at the vertex forming the <code>0</code>-dimensional face, passes from cell to cell through common facets with the labels <code>0, …, i</code> (where <code>i</code> is their dimension), and enters the next larger or smaller face where such a facet is a cell of the smaller face, is determined in every step (<code>TopComb.IsDoorPath</code>), visits no cell twice, and ends in a <code>d</code>-dimensional cell with all labels <code>0, …, d</code>. H. W. Kuhn, *Simplicial approximation of fixed points*, Proc. Nat. Acad. Sci. U.S.A. 61 (1968), 1238–1242.</p><pre class="source" tabindex="0"><code>theorem exists_isDoorPath (hN : 1 ≤ N) {c : CumulativeGridPoint d N → Fin (d + 1)}
+    (hc : IsSpernerColoring d N c) :
+    ∃ (M : ℕ) (room : ℕ → Room N) (door : ℕ → Door N) (σ : Finset (CumulativeGridPoint d N)),
+      IsDoorPath (LeadsInto c) (entrance N) M room door ∧ room M = ⟨d, σ⟩ ∧
+      σ ∈ kuhnComplex d N ∧ IsPanchromatic d c σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L455">Source · L455 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-032d65e86eeffcb5">
+<h3><a href="#d-032d65e86eeffcb5">TopComb.KuhnAlgorithm.kuhnToSimplex_mem_simplex</a></h3>
+<p>The barycentric coordinates of the vertices of the subdivision lie in the simplex.</p><pre class="source" tabindex="0"><code>theorem kuhnToSimplex_mem_simplex (hN : 1 ≤ N) (z : CumulativeGridPoint d N) :
+    kuhnToSimplex z ∈ simplex (Fin (d + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L511">Source · L511 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca6defc2235fa1af">
+<h3><a href="#d-ca6defc2235fa1af">TopComb.KuhnAlgorithm.IsLabellingOf</a></h3>
+<p>The labels of a map <code>f</code> of the simplex to itself: the label <code>i</code> of the vertex <code>x</code> satisfies <code>x_i &gt; 0</code> and <code>f(x)_i ≤ x_i</code>.</p><pre class="source" tabindex="0"><code>def IsLabellingOf (f : (Fin (d + 1) → ℝ) → Fin (d + 1) → ℝ)
+    (c : CumulativeGridPoint d N → Fin (d + 1)) : Prop :=
+  ∀ z, 0 &lt; kuhnToSimplex z (c z) ∧ f (kuhnToSimplex z) (c z) ≤ kuhnToSimplex z (c z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L517">Source · L517 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d488def67dc03af7">
+<h3><a href="#d-d488def67dc03af7">TopComb.KuhnAlgorithm.IsLabellingOf.isSpernerColoring</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLabellingOf.isSpernerColoring (hN : 1 ≤ N) {f : (Fin (d + 1) → ℝ) → Fin (d + 1) → ℝ}
+    {c : CumulativeGridPoint d N → Fin (d + 1)} (hc : IsLabellingOf f c) :
+    IsSpernerColoring d N c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L521">Source · L521 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c6fb11c603ba513">
+<h3><a href="#d-5c6fb11c603ba513">TopComb.KuhnAlgorithm.exists_isLabellingOf</a></h3>
+<p>Every map of the simplex to itself has such a labelling.</p><pre class="source" tabindex="0"><code>theorem exists_isLabellingOf (hN : 1 ≤ N) {f : (Fin (d + 1) → ℝ) → Fin (d + 1) → ℝ}
+    (hf : Set.MapsTo f (simplex (Fin (d + 1))) (simplex (Fin (d + 1)))) :
+    ∃ c : CumulativeGridPoint d N → Fin (d + 1), IsLabellingOf f c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L529">Source · L529 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L32">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2be0d6003357c18d">
+<h3><a href="#d-2be0d6003357c18d">TopComb.KuhnAlgorithm.exists_forall_abs_sub_le</a></h3>
+<p>Fully labelled cells approximate fixed points. Let <code>f</code> be a continuous map of the simplex to itself and <code>ε &gt; 0</code>. If <code>N</code> is large, then every point <code>x</code> of a cell with all labels, for a labelling of <code>f</code>, satisfies <code>|f(x)_i − x_i| ≤ ε</code> for all <code>i</code>. H. W. Kuhn, *Simplicial approximation of fixed points*, Proc. Nat. Acad. Sci. U.S.A. 61 (1968).</p><pre class="source" tabindex="0"><code>theorem exists_forall_abs_sub_le {f : (Fin (d + 1) → ℝ) → Fin (d + 1) → ℝ}
+    (hcont : ContinuousOn f (simplex (Fin (d + 1))))
+    (hf : Set.MapsTo f (simplex (Fin (d + 1))) (simplex (Fin (d + 1))))
+    {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ N₀ : ℕ, ∀ N, 1 ≤ N → N₀ ≤ N → ∀ c : CumulativeGridPoint d N → Fin (d + 1),
+      IsLabellingOf f c → ∀ σ ∈ kuhnComplex d N, IsPanchromatic d c σ →
+        ∀ x ∈ convexHull ℝ (kuhnToSimplex &#39;&#39; (σ : Set (CumulativeGridPoint d N))),
+          ∀ i, |f x i - x i| ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L557">Source · L557 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8240144c8a89bf29">
+<h3><a href="#d-8240144c8a89bf29">TopComb.KuhnAlgorithm.exists_path_to_approximate_fixed_point</a></h3>
+<p>Approximation of fixed points by Kuhn's algorithm. Let <code>f</code> be a continuous map of the <code>d</code>-simplex to itself and <code>ε &gt; 0</code>. For all large <code>N</code>, the vertices of the standard subdivision with denominator <code>N</code> have a labelling with <code>f(x)_{c x} ≤ x_{c x}</code> and <code>x_{c x} &gt; 0</code>, and for every such labelling the path that starts at the vertex forming the <code>0</code>-dimensional face, with every step forced and without repetition, ends in a cell all of whose points <code>x</code> satisfy <code>|f(x)_i − x_i| ≤ ε</code> for all <code>i</code>. H. W. Kuhn, *Simplicial approximation of fixed points*, Proc. Nat. Acad. Sci. U.S.A. 61 (1968), 1238–1242.</p><pre class="source" tabindex="0"><code>theorem exists_path_to_approximate_fixed_point {f : (Fin (d + 1) → ℝ) → Fin (d + 1) → ℝ}
+    (hcont : ContinuousOn f (simplex (Fin (d + 1))))
+    (hf : Set.MapsTo f (simplex (Fin (d + 1))) (simplex (Fin (d + 1))))
+    {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ N₀ : ℕ, ∀ N, 1 ≤ N → N₀ ≤ N →
+      (∃ c : CumulativeGridPoint d N → Fin (d + 1), IsLabellingOf f c) ∧
+      ∀ c : CumulativeGridPoint d N → Fin (d + 1), IsLabellingOf f c →
+        ∃ (M : ℕ) (room : ℕ → Room N) (door : ℕ → Door N) (σ : Finset (CumulativeGridPoint d N)),
+          IsDoorPath (LeadsInto c) (entrance N) M room door ∧ room M = ⟨d, σ⟩ ∧
+          σ ∈ kuhnComplex d N ∧ IsPanchromatic d c σ ∧
+          ∀ x ∈ convexHull ℝ (kuhnToSimplex &#39;&#39; (σ : Set (CumulativeGridPoint d N))),
+            ∀ i, |f x i - x i| ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/FairDivision/KuhnAlgorithm.lean#L622">Source · L622 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/KuhnAlgorithm.lean#L42">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Boundary/">PaperLib.AlgebraicTopology.SimplicialComplex.KuhnTriangulation.Boundary</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Sperner/">PaperLib.AlgebraicTopology.SimplicialComplex.Sperner</a><a class="ref" href="../../modules/TopComb.Combinatorics.DoorPath/">TopComb.Combinatorics.DoorPath</a><a class="ref" href="../../modules/TopComb.FairDivision.Basic/">TopComb.FairDivision.Basic</a><span class="ref muted">Mathlib.Topology.UniformSpace.HeineCantor</span><span class="ref muted">Mathlib.Topology.MetricSpace.Pseudo.Pi</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Dimension.SpernerInvariance/">TopComb.Dimension.SpernerInvariance</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

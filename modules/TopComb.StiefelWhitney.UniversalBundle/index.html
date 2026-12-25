@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StiefelWhitney.UniversalBundle · TopComb</title>
+<meta name="description" content="Lean module TopComb.StiefelWhitney.UniversalBundle of TopComb. The Grassmannian of a Euclidean space and its universal bundle. Let V be a finite-dimensional real inner product space.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.UniversalBundle/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StiefelWhitney.UniversalBundle">
+<meta property="og:description" content="Lean module TopComb.StiefelWhitney.UniversalBundle of TopComb. The Grassmannian of a Euclidean space and its universal bundle. Let V be a finite-dimensional real inner product space.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.UniversalBundle/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StiefelWhitney.UniversalBundle">
+<meta name="twitter:description" content="Lean module TopComb.StiefelWhitney.UniversalBundle of TopComb. The Grassmannian of a Euclidean space and its universal bundle. Let V be a finite-dimensional real inner product space.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">UniversalBundle</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Grassmannian of a Euclidean space and its universal bundle</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>V</code> be a finite-dimensional real inner product space. The Grassmannian of the subspaces of <code>V</code> of dimension <code>r</code> is the space <code>ProjectionBundle.Grassmannian V r</code> of the orthogonal projections of <code>V</code> of rank <code>r</code>. A vector bundle of rank <code>r</code> over a space <code>X</code>, given as a family of projections of <code>V</code>, is the pullback of the universal bundle over the Grassmannian along a map (<code>ProjectionBundle.HasRank.classify</code>, <code>ProjectionBundle.HasRank.pullback_classify</code>). No hypothesis on <code>X</code> is needed.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StiefelWhitney.UniversalBundle</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b10640e5d9707af5">
+<h3><a href="#d-b10640e5d9707af5">TopComb.ProjectionBundle.join</a></h3>
+<p>The sum, inside the trivial bundle, of two orthogonal subbundles.</p><pre class="source" tabindex="0"><code>def join (E F : ProjectionBundle X V) (h : ∀ x v, F.pr x (E.pr x v) = 0) :
+    ProjectionBundle X V where
+  pr := E.pr + F.pr
+  idem x v := by
+    have h1 : E.pr x (F.pr x v) = 0 := ext_inner_right ℝ fun w =&gt; by
+      rw [E.symm, F.symm, h, inner_zero_right, inner_zero_left]
+    change E.pr x (E.pr x v + F.pr x v) + F.pr x (E.pr x v + F.pr x v) = E.pr x v + F.pr x v
+    rw [map_add, map_add, E.idem, F.idem, h, h1, add_zero, zero_add]
+  symm x v w := by
+    change ⟪E.pr x v + F.pr x v, w⟫ = ⟪v, E.pr x w + F.pr x w⟫
+    rw [inner_add_left, inner_add_right, E.symm, F.symm]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ed0413a2f64f492">
+<h3><a href="#d-6ed0413a2f64f492">TopComb.ProjectionBundle.join_pr</a></h3>
+<pre class="source" tabindex="0"><code>theorem join_pr (x : X) (v : V) : (E.join F h).pr x v = E.pr x v + F.pr x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ce3323d3f240e33">
+<h3><a href="#d-6ce3323d3f240e33">TopComb.ProjectionBundle.fiber_le_join</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiber_le_join (x : X) : F.fiber x ≤ (E.join F h).fiber x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9f1ab13a76bbf06">
+<h3><a href="#d-c9f1ab13a76bbf06">TopComb.ProjectionBundle.diff_join</a></h3>
+<pre class="source" tabindex="0"><code>theorem diff_join : (E.join F h).diff F (fiber_le_join h) = E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbc63379ae53b513">
+<h3><a href="#d-cbc63379ae53b513">TopComb.ProjectionBundle.HasRank.join</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasRank.join [FiniteDimensional ℝ V] {r s : ℕ} (hE : E.HasRank r) (hF : F.HasRank s) :
+    (E.join F h).HasRank (r + s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee2f04e98c61747e">
+<h3><a href="#d-ee2f04e98c61747e">TopComb.ProjectionBundle.Grassmannian</a></h3>
+<p>The Grassmannian of the <code>r</code>-dimensional subspaces of <code>V</code>, as the space of the orthogonal projections of <code>V</code> of rank <code>r</code>.</p><pre class="source" tabindex="0"><code>def Grassmannian : Type :=
+  {p : V →L[ℝ] V // (∀ v, p (p v) = p v) ∧ (∀ v w, ⟪p v, w⟫ = ⟪v, p w⟫) ∧
+    finrank ℝ p.range = r}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2597d573ab402be1">
+<h3><a href="#d-2597d573ab402be1">TopComb.ProjectionBundle.universal</a></h3>
+<p>The universal bundle over the Grassmannian. The fibre over a projection is its range.</p><pre class="source" tabindex="0"><code>def universal : ProjectionBundle (Grassmannian V r) V where
+  pr := ⟨Subtype.val, continuous_subtype_val⟩
+  idem p := p.2.1
+  symm p := p.2.2.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58a8ce30256406a3">
+<h3><a href="#d-58a8ce30256406a3">TopComb.ProjectionBundle.hasRank_universal</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasRank_universal : (universal V r).HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aac9e4ce3f10a721">
+<h3><a href="#d-aac9e4ce3f10a721">TopComb.ProjectionBundle.HasRank.classify</a></h3>
+<p>The classifying map of a bundle in the trivial bundle with fibre <code>V</code>.</p><pre class="source" tabindex="0"><code>def HasRank.classify (hr : E.HasRank r) : C(X, Grassmannian V r) :=
+  ⟨fun x =&gt; ⟨E.pr x, E.idem x, E.symm x, hr x⟩, E.pr.continuous.subtype_mk _⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c99c8c73ee115be">
+<h3><a href="#d-0c99c8c73ee115be">TopComb.ProjectionBundle.HasRank.pullback_classify</a></h3>
+<p>A bundle is the pullback of the universal bundle along its classifying map.</p><pre class="source" tabindex="0"><code>theorem HasRank.pullback_classify (hr : E.HasRank r) :
+    (universal V r).pullback hr.classify = E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareClasses.lean#L28">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65152fdb7fe1337c">
+<h3><a href="#d-65152fdb7fe1337c">TopComb.ProjectionBundle.HasRank.toUniversal</a></h3>
+<p>The map from a bundle to the universal bundle.</p><pre class="source" tabindex="0"><code>def HasRank.toUniversal (hr : E.HasRank r) : FiberMap hr.classify E (universal V r) :=
+  .ofPullback (universal V r) hr.classify</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0b2e13d5b9d78e6">
+<h3><a href="#d-a0b2e13d5b9d78e6">TopComb.ProjectionBundle.Grassmannian.ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem ext {p q : Grassmannian V r} (h : ∀ v, p.1 v = q.1 v) : p = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1f5235db7fd0e2f">
+<h3><a href="#d-c1f5235db7fd0e2f">TopComb.ProjectionBundle.Grassmannian.sphLine</a></h3>
+<p>The line bundle over the unit sphere bundle of <code>E</code> spanned by the vectors.</p><pre class="source" tabindex="0"><code>abbrev sphLine (E : ProjectionBundle X V) : ProjectionBundle E.Sph V :=
+  unitLine ⟨Sph.vec, Sph.continuous_vec⟩ Sph.norm_vec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cfed60859cb3324">
+<h3><a href="#d-6cfed60859cb3324">TopComb.ProjectionBundle.Grassmannian.sphLine_pr</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphLine_pr (E : ProjectionBundle X V) (z : E.Sph) (v : V) :
+    (sphLine E).pr z v = ⟪z.vec, v⟫ • z.vec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b004338f938f452d">
+<h3><a href="#d-b004338f938f452d">TopComb.ProjectionBundle.Grassmannian.sphLine_pr_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphLine_pr_neg (E : ProjectionBundle X V) (z : E.Sph) (v : V) :
+    (sphLine E).pr ((-1 : ℤˣ) • z) v = (sphLine E).pr z v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36afba9f4af84b3d">
+<h3><a href="#d-36afba9f4af84b3d">TopComb.ProjectionBundle.Grassmannian.sphLine_pr_vec</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphLine_pr_vec (E : ProjectionBundle X V) (z : E.Sph) :
+    (sphLine E).pr z z.vec = z.vec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a05175f59bbb7d7">
+<h3><a href="#d-9a05175f59bbb7d7">TopComb.ProjectionBundle.Grassmannian.sphLine_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphLine_le (E : ProjectionBundle X V) (z : E.Sph) :
+    (sphLine E).fiber z ≤ (E.pullback E.sphToBase).fiber z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeecfa8c84401e4e">
+<h3><a href="#d-aeecfa8c84401e4e">TopComb.ProjectionBundle.Grassmannian.sphLine_compl_pr</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphLine_compl_pr (E : ProjectionBundle X V) (z : E.compl.Sph) (v : V) :
+    (sphLine E.compl).pr z ((E.pullback E.compl.sphToBase).pr z v) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46c22244390eaabf">
+<h3><a href="#d-46c22244390eaabf">TopComb.ProjectionBundle.Grassmannian.addLine</a></h3>
+<p>The subspace <code>W ⊕ ℝ v</code> for a unit vector <code>v</code> in the orthogonal complement of <code>W</code>.</p><pre class="source" tabindex="0"><code>def addLine : C((universal V r).compl.Sph, Grassmannian V (r + 1)) :=
+  ((hasRank_universal.pullback _).join (sphLine_compl_pr (universal V r))
+    (hasRank_unitLine _ _)).classify</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8227f63e29973846">
+<h3><a href="#d-8227f63e29973846">TopComb.ProjectionBundle.Grassmannian.addLine_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem addLine_apply (z : (universal V r).compl.Sph) (v : V) :
+    (addLine z).1 v = z.pt.1 v + ⟪z.vec, v⟫ • z.vec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2206f41ce0f403d9">
+<h3><a href="#d-2206f41ce0f403d9">TopComb.ProjectionBundle.Grassmannian.subLine</a></h3>
+<p>The orthogonal complement in <code>W</code> of the line <code>ℝ v</code>, for a unit vector <code>v</code> of <code>W</code>.</p><pre class="source" tabindex="0"><code>def subLine : C((universal V (r + 1)).Sph, Grassmannian V r) :=
+  ((hasRank_universal.pullback _).diff (hasRank_unitLine _ _)
+    (sphLine_le (universal V (r + 1)))).classify</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-449306ac30c78bcd">
+<h3><a href="#d-449306ac30c78bcd">TopComb.ProjectionBundle.Grassmannian.subLine_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem subLine_apply (z : (universal V (r + 1)).Sph) (v : V) :
+    (subLine z).1 v = z.pt.1 v - ⟪z.vec, v⟫ • z.vec</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be37c8167aa9d440">
+<h3><a href="#d-be37c8167aa9d440">TopComb.ProjectionBundle.Grassmannian.addLineSph</a></h3>
+<p>The map <code>(W, v) ↦ (W ⊕ ℝ v, v)</code> for unit vectors <code>v</code> orthogonal to <code>W</code>.</p><pre class="source" tabindex="0"><code>def addLineSph : C((universal V r).compl.Sph, (universal V (r + 1)).Sph) where
+  toFun z := .of (addLine z) z.vec (by
+    have h : z.pt.1 z.vec = 0 := (universal V r).mem_fiber_compl.1 z.vec_mem
+    refine (mem_fiber _).2 ((addLine_apply z _).trans ?_)
+    rw [h, zero_add, real_inner_self_eq_norm_sq, z.norm_vec, one_pow, one_smul]) z.norm_vec
+  continuous_toFun := Sph.continuous_iff.2 ⟨addLine.continuous, Sph.continuous_vec⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31a60d61afb3732e">
+<h3><a href="#d-31a60d61afb3732e">TopComb.ProjectionBundle.Grassmannian.subLineSph</a></h3>
+<p>The map <code>(W, v) ↦ (W ⊖ ℝ v, v)</code> for unit vectors <code>v</code> in <code>W</code>.</p><pre class="source" tabindex="0"><code>def subLineSph : C((universal V (r + 1)).Sph, (universal V r).compl.Sph) where
+  toFun z := .of (subLine z) z.vec (by
+    have h : z.pt.1 z.vec = z.vec := (mem_fiber _).1 z.vec_mem
+    refine (mem_fiber_compl _).2 ((subLine_apply z _).trans ?_)
+    rw [h, real_inner_self_eq_norm_sq, z.norm_vec, one_pow, one_smul, sub_self]) z.norm_vec
+  continuous_toFun := Sph.continuous_iff.2 ⟨subLine.continuous, Sph.continuous_vec⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f97ba748d1a4231">
+<h3><a href="#d-5f97ba748d1a4231">TopComb.ProjectionBundle.Grassmannian.addLineSph_subLineSph</a></h3>
+<pre class="source" tabindex="0"><code>theorem addLineSph_subLineSph (z : (universal V (r + 1)).Sph) : addLineSph (subLineSph z) = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdee29a5691c2364">
+<h3><a href="#d-fdee29a5691c2364">TopComb.ProjectionBundle.Grassmannian.addLineSph_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem addLineSph_neg (z : (universal V r).compl.Sph) :
+    addLineSph ((-1 : ℤˣ) • z) = (-1 : ℤˣ) • addLineSph z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17fac4c4e09f2d78">
+<h3><a href="#d-17fac4c4e09f2d78">TopComb.ProjectionBundle.Grassmannian.subLineSph_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem subLineSph_neg (z : (universal V (r + 1)).Sph) :
+    subLineSph ((-1 : ℤˣ) • z) = (-1 : ℤˣ) • subLineSph z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a778d32097ebbef3">
+<h3><a href="#d-a778d32097ebbef3">TopComb.ProjectionBundle.Grassmannian.addLineProj</a></h3>
+<p>The map <code>(W, ℓ) ↦ (W ⊕ ℓ, ℓ)</code> for lines <code>ℓ</code> orthogonal to <code>W</code>.</p><pre class="source" tabindex="0"><code>def addLineProj : C((universal V r).compl.Projective, (universal V (r + 1)).Projective) :=
+  coverMap (isCover _) (isCover _) addLineSph addLineSph_neg</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d02576b6c3b194a">
+<h3><a href="#d-2d02576b6c3b194a">TopComb.ProjectionBundle.Grassmannian.subLineProj</a></h3>
+<p>The map <code>(W, ℓ) ↦ (W ⊖ ℓ, ℓ)</code> for lines <code>ℓ</code> in <code>W</code>.</p><pre class="source" tabindex="0"><code>def subLineProj : C((universal V (r + 1)).Projective, (universal V r).compl.Projective) :=
+  coverMap (isCover _) (isCover _) subLineSph subLineSph_neg</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78e44c254549d100">
+<h3><a href="#d-78e44c254549d100">TopComb.ProjectionBundle.Grassmannian.addLineProj_comp_subLineProj</a></h3>
+<pre class="source" tabindex="0"><code>theorem addLineProj_comp_subLineProj :
+    (addLineProj (V := V) (r := r)).comp subLineProj = .id _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f6fc8896e1248b2">
+<h3><a href="#d-1f6fc8896e1248b2">TopComb.ProjectionBundle.Grassmannian.finite_cohomology</a></h3>
+<p>The groups <code>Hⁱ(Gr_r(V); 𝔽₂)</code> are finite dimensional.</p><pre class="source" tabindex="0"><code>theorem finite_cohomology (r i : ℕ) : Module.Finite F (H (Grassmannian V r) i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/UniversalBundle.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/WreathSquareClasses.lean#L33">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StiefelWhitney.TautologicalSplitting/">TopComb.StiefelWhitney.TautologicalSplitting</a><a class="ref" href="../../modules/TopComb.StiefelWhitney.Dual/">TopComb.StiefelWhitney.Dual</a><a class="ref" href="../../modules/TopComb.Cohomology.ModTwo.ProductDegrees/">TopComb.Cohomology.ModTwo.ProductDegrees</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.WreathSquare.TotalClass/">TopComb.WreathSquare.TotalClass</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

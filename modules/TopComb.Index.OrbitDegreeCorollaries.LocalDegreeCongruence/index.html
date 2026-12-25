@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence · TopComb</title>
+<meta name="description" content="Lean module TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence of TopComb. Local degrees of equivariant maps between representations. Let F : E → V be a map between Euclidean spaces of the same dimension which vanishes only at the origin.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence">
+<meta property="og:description" content="Lean module TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence of TopComb. Local degrees of equivariant maps between representations. Let F : E → V be a map between Euclidean spaces of the same dimension which vanishes only at the origin.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence">
+<meta name="twitter:description" content="Lean module TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence of TopComb. Local degrees of equivariant maps between representations. Let F : E → V be a map between Euclidean spaces of the same dimension which vanishes only at the origin.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalDegreeCongruence</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Local degrees of equivariant maps between representations</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>F : E → V</code> be a map between Euclidean spaces of the same dimension which vanishes only at the origin. Its local degree at the origin is the degree of the map <code>x ↦ F x / |F x|</code> of the unit spheres. If a finite group <code>Q</code> acts orthogonally on both spaces, the congruences for equivariant maps between spheres of representations give congruences for these local degrees, the numbers <code>α(K, H)</code> of Kushkuley and Balanov, *Geometric Methods in Degree Theory for Equivariant Maps* (p. 46).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.OrbitDegreeCorollaries.LocalDegreeCongruence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-f94178452f045f9e">
+<h3><a href="#d-f94178452f045f9e">TopComb.OrbitDegree.unitMap</a></h3>
+<p>The map <code>x ↦ F x / |F x|</code> between the unit spheres, for a map <code>F</code> which vanishes only at the origin.</p><pre class="source" tabindex="0"><code>def unitMap (F : C(E, V)) (h : ∀ x, F x = 0 → x = 0) : C(sphere (0 : E) 1, sphere (0 : V) 1) where
+  toFun x := ⟨NormedSpace.normalize (F x), mem_sphere_zero_iff_norm.mpr
+    (NormedSpace.norm_normalize fun hx =&gt; ne_zero_of_mem_unit_sphere x (h x hx))⟩
+  continuous_toFun := by
+    refine Continuous.subtype_mk ?_ _
+    exact ((F.continuous.comp continuous_subtype_val).norm.inv₀ fun x hx =&gt;
+      ne_zero_of_mem_unit_sphere x (h x (norm_eq_zero.mp hx))).smul
+        (F.continuous.comp continuous_subtype_val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd2e48c56a83a3aa">
+<h3><a href="#d-dd2e48c56a83a3aa">TopComb.OrbitDegree.coe_unitMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_unitMap (F : C(E, V)) (h : ∀ x, F x = 0 → x = 0) (x : sphere (0 : E) 1) :
+    (unitMap F h x : V) = ‖F x‖⁻¹ • F x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-535799b8672cb4b2">
+<h3><a href="#d-535799b8672cb4b2">TopComb.OrbitDegree.continuous_radialHomotopy</a></h3>
+<p>The maps <code>(t, x) ↦ |x| F ((1 - t) x + t x / |x|)</code> form a homotopy.</p><pre class="source" tabindex="0"><code>theorem continuous_radialHomotopy (F : C(E, V)) :
+    Continuous fun p : I × E =&gt; ‖p.2‖ • F ((1 - (p.1 : ℝ) + (p.1 : ℝ) * ‖p.2‖⁻¹) • p.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-990e6af4f961bf3b">
+<h3><a href="#d-990e6af4f961bf3b">TopComb.OrbitDegree.exists_localDegree_eq_degree_unitMap</a></h3>
+<p>Local degrees and degrees of maps of spheres. For given orientations of <code>E</code> and <code>V</code> there are orientations of the unit spheres for which the local degree at the origin of each map which vanishes only at the origin is the degree of the map of the unit spheres. The model space of the orientation of <code>E</code> is arbitrary.</p><pre class="source" tabindex="0"><code>theorem exists_localDegree_eq_degree_unitMap {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [FiniteDimensional ℝ X] [ChartedSpace X E] (o : HomologicalOrientation E X (m + 1 + 1))
+    (hX : finrank ℝ X = m + 1 + 1) (oV : HomologicalOrientation V V (m + 1 + 1)) :
+    ∃ (oS : HomologicalOrientation (sphere (0 : E) 1) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1))
+      (oT : HomologicalOrientation (sphere (0 : V) 1) (EuclideanSpace ℝ (Fin (m + 1))) (m + 1)),
+      ∀ (F : C(E, V)) (_ : F 0 = 0) (h : ∀ x, F x = 0 → x = 0), o.localDegree oV hX F 0 =
+        oS.degree oT finrank_euclideanSpace_fin (unitMap F h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeCorollaries.lean#L192">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4bd2e35ec7b4b48e">
+<h3><a href="#d-4bd2e35ec7b4b48e">TopComb.OrbitDegree.unitMap_equivariant</a></h3>
+<p>The map of the unit spheres given by an equivariant map is equivariant.</p><pre class="source" tabindex="0"><code>theorem unitMap_equivariant (θ : Q →* (E ≃ₗᵢ[ℝ] E)) (η : Q →* (V ≃ₗᵢ[ℝ] V)) {F : C(E, V)}
+    (hF : ∀ g x, F (θ g x) = η g (F x)) (h : ∀ x, F x = 0 → x = 0) (g : Q)
+    (x y : sphere (0 : E) 1) (hy : (y : E) = θ g x) :
+    (unitMap F h y : V) = η g (unitMap F h x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L185">Source · L185 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08111dc0b56b7c30">
+<h3><a href="#d-08111dc0b56b7c30">TopComb.OrbitDegree.localDegree_modEq_index_of_eqOn</a></h3>
+<p>Congruence of the local degrees modulo <code>|Q / P|</code>. Let a finite group <code>Q</code> act orthogonally on <code>E</code> and <code>V</code>, two spaces of the same dimension at least two, and let the subgroup <code>P</code> act trivially on both. Let <code>F</code> and <code>F'</code> be equivariant maps from <code>E</code> to <code>V</code> which vanish only at the origin and agree on a closed invariant set <code>A</code>. If each nonzero point outside <code>A</code> has the isotropy group <code>P</code> or an isotropy group <code>L</code> with <code>dim E^L &lt; dim V^L</code>, the local degrees of <code>F</code> and <code>F'</code> at the origin are congruent modulo the index of <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem localDegree_modEq_index_of_eqOn (θ : Q →* (E ≃ₗᵢ[ℝ] E)) (η : Q →* (V ≃ₗᵢ[ℝ] V))
+    {P : Subgroup Q} (hP : ∀ g ∈ P, (∀ e, θ g e = e) ∧ ∀ v, η g v = v) {A : Set E}
+    (hA : IsClosed A) (hAi : ∀ g, ∀ x ∈ A, θ g x ∈ A)
+    (hd : ∀ x : E, x ≠ 0 → x ∉ A → ∀ L : Subgroup Q, (∀ g, g ∈ L ↔ θ g x = x) →
+      L = P ∨ finrank ℝ (fixedVec θ L) &lt; finrank ℝ (fixedVec η L)) {F F&#39; : C(E, V)}
+    (hF : ∀ g x, F (θ g x) = η g (F x)) (hF&#39; : ∀ g x, F&#39; (θ g x) = η g (F&#39; x))
+    (h₀ : F 0 = 0) (h₀&#39; : F&#39; 0 = 0) (h : ∀ x, F x = 0 → x = 0) (h&#39; : ∀ x, F&#39; x = 0 → x = 0)
+    (he : ∀ x ∈ A, F x = F&#39; x) :
+    o.localDegree oV hX F 0 ≡ o.localDegree oV hX F&#39; 0 [ZMOD (P.index : ℤ)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeCorollaries.lean#L200">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c2e74285f6e32d6e">
+<h3><a href="#d-c2e74285f6e32d6e">TopComb.OrbitDegree.isCoprime_localDegree_of_semifree</a></h3>
+<p>Local degrees for actions which are free outside the fixed vectors. Let a finite group <code>Q</code> act orthogonally on <code>E</code> and <code>V</code>, two spaces of the same dimension at least two, freely outside the fixed vectors. Let <code>F</code> be an equivariant map from <code>E</code> to <code>V</code> which vanishes only at the origin, and which is a linear isomorphism from the fixed vectors of <code>E</code> to those of <code>V</code>. The local degree of <code>F</code> at the origin is prime to the order of <code>Q</code>.</p><pre class="source" tabindex="0"><code>theorem isCoprime_localDegree_of_semifree (θ : Q →* (E ≃ₗᵢ[ℝ] E)) (η : Q →* (V ≃ₗᵢ[ℝ] V))
+    (hθ : ∀ x ∉ fixedVec θ ⊤, ∀ g, θ g x = x → g = 1)
+    (hη : ∀ x ∉ fixedVec η ⊤, ∀ g, η g x = x → g = 1) {F : C(E, V)}
+    (hF : ∀ g x, F (θ g x) = η g (F x)) (h : ∀ x, F x = 0 → x = 0)
+    (A : fixedVec θ ⊤ ≃L[ℝ] fixedVec η ⊤) (hA : ∀ u : fixedVec θ ⊤, F u = A u) :
+    IsCoprime (o.localDegree oV hX F 0) (Nat.card Q : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Index/OrbitDegreeCorollaries/LocalDegreeCongruence.lean#L217">Source · L217 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/OrbitDegreeCorollaries.lean#L208">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/degree-theory-equivariant-maps/">Geometric Methods in Degree Theory for Equivariant Maps</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.EquivHopf.ConeIndex/">TopComb.Index.EquivHopf.ConeIndex</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.Coefficient/">TopComb.Index.OrbitDegree.Coefficient</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegree.Transport/">TopComb.Index.OrbitDegree.Transport</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.InvariantSubspaces/">TopComb.Index.OrbitDegreeCorollaries.InvariantSubspaces</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.SphereCongruence/">TopComb.Index.OrbitDegreeCorollaries.SphereCongruence</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeCorollaries.ModelComparison/">TopComb.Index.OrbitDegreeCorollaries.ModelComparison</a><a class="ref" href="../../modules/TopComb.Index.OrbitDegreeRelative.WeylCongruence/">TopComb.Index.OrbitDegreeRelative.WeylCongruence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TransformationGroups.BrieskornQuotients.InvariantTube · TopComb</title>
+<meta name="description" content="Lean module TopComb.TransformationGroups.BrieskornQuotients.InvariantTube of TopComb. An invariant tube of the fixed circle of W_{p,q}^{4n+1}. Let p, q be relatively prime.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BrieskornQuotients.InvariantTube/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TransformationGroups.BrieskornQuotients.InvariantTube">
+<meta property="og:description" content="Lean module TopComb.TransformationGroups.BrieskornQuotients.InvariantTube of TopComb. An invariant tube of the fixed circle of W_{p,q}^{4n+1}. Let p, q be relatively prime.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TransformationGroups.BrieskornQuotients.InvariantTube/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TransformationGroups.BrieskornQuotients.InvariantTube">
+<meta name="twitter:description" content="Lean module TopComb.TransformationGroups.BrieskornQuotients.InvariantTube of TopComb. An invariant tube of the fixed circle of W_{p,q}^{4n+1}. Let p, q be relatively prime.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">InvariantTube</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>An invariant tube of the fixed circle of <code>W_{p,q}^{4n+1}</code></h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>p</code>, <code>q</code> be relatively prime. In <code>W_{p,q}^{4n+1} = {u^p + v^q + z₁² + ⋯ + z_{2n}² = 0} ∩ S^{4n+3}</code> the set <code>U = {|z|² &lt; |v|^q}</code> is an open neighbourhood of the fixed set <code>z = 0</code> of the circle, invariant under the rotations of <code>z</code> and the roots of unity on <code>u</code>, disjoint from <code>{u = 0}</code>, and homeomorphic to <code>S¹ × ℝ⁴ⁿ</code>; this is an invariant tube as in Bredon, *Introduction to Compact Transformation Groups*, p. 392. With <code>α = e^{iπ/p}</code>, <code>(c, z) ∈ S¹ × {|z| &lt; 1}</code> corresponds to the point of the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TransformationGroups.BrieskornQuotients.InvariantTube</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-058402b3004bfb3c">
+<h3><a href="#d-058402b3004bfb3c">TopComb.Brieskorn.ofCone</a></h3>
+<p>The point of norm <code>1</code> in the orbit of a zero <code>z ≠ 0</code> of <code>∑ zᵢ^{aᵢ}</code> under weighted scaling.</p><pre class="source" tabindex="0"><code>def ofCone (ha : ∀ i, 0 &lt; a i) (z : EuclideanSpace ℂ ι) (hz : z ≠ 0) (h : ∑ i, z i ^ a i = 0) :
+    Brieskorn a :=
+  ⟨wscale (weight a) (normTime (weight a) z) z, (normTime_spec (weight_ne_zero a ha) hz).2, by
+    have h&#39; : ∀ i, wscale (weight a) (normTime (weight a) z) z i ^ a i =
+        (normTime (weight a) z : ℂ) ^ (∏ j, a j) * z i ^ a i := fun i =&gt; by
+      rw [wscale_apply, mul_pow, ← pow_mul, mul_comm (weight a i), mul_weight]
+    simp_rw [h&#39;, ← Finset.mul_sum, h, mul_zero]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65f64a13cc6c0060">
+<h3><a href="#d-65f64a13cc6c0060">TopComb.Brieskorn.ofCone_wscale</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofCone_wscale (ha : ∀ i, 0 &lt; a i) {z : EuclideanSpace ℂ ι} (hz : z ≠ 0)
+    (h : ∑ i, z i ^ a i = 0) (w : Brieskorn a) {s : ℝ} (hs : 0 &lt; s)
+    (hw : wscale (weight a) s w = z) : ofCone ha z hz h = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc185f557375d379">
+<h3><a href="#d-bc185f557375d379">TopComb.Brieskorn.continuous_ofCone</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_ofCone (ha : ∀ i, 0 &lt; a i) {T : Type*} [TopologicalSpace T]
+    {z : T → EuclideanSpace ℂ ι} (hc : Continuous z) (hz : ∀ t, z t ≠ 0)
+    (h : ∀ t, ∑ i, z t i ^ a i = 0) : Continuous fun t =&gt; ofCone ha (z t) (hz t) (h t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8cb17fc9701012cf">
+<h3><a href="#d-8cb17fc9701012cf">TopComb.circlePhase</a></h3>
+<p>The direction <code>z/|z|</code> of a complex number <code>z ≠ 0</code>.</p><pre class="source" tabindex="0"><code>def circlePhase (z : ℂ) (hz : z ≠ 0) : Circle :=
+  ⟨z / ‖z‖, mem_sphere_zero_iff_norm.2 (by
+    rw [norm_div, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.2 hz)])⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4ff24202726f5fc">
+<h3><a href="#d-c4ff24202726f5fc">TopComb.circlePhase_mul_norm</a></h3>
+<pre class="source" tabindex="0"><code>theorem circlePhase_mul_norm (z : ℂ) (hz : z ≠ 0) : (circlePhase z hz : ℂ) * ‖z‖ = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2716739415514704">
+<h3><a href="#d-2716739415514704">TopComb.circlePhase_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem circlePhase_eq {z : ℂ} (hz : z ≠ 0) {c : Circle} {t : ℝ} (ht : 0 &lt; t) (h : z = t * c) :
+    circlePhase z hz = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dad667922b187bab">
+<h3><a href="#d-dad667922b187bab">TopComb.continuous_circlePhase</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_circlePhase {T : Type*} [TopologicalSpace T] {f : T → ℂ} (hf : Continuous f)
+    (h : ∀ t, f t ≠ 0) : Continuous fun t =&gt; circlePhase (f t) (h t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52d55ed1fd3a5777">
+<h3><a href="#d-52d55ed1fd3a5777">TopComb.zpow_mul_zpow_pow</a></h3>
+<p>If <code>Aᵖ = B^q</code> and <code>q x + p y = 1</code>, then <code>c = Aˣ Bʸ</code> satisfies <code>c^q = A</code> and <code>cᵖ = B</code>.</p><pre class="source" tabindex="0"><code>theorem zpow_mul_zpow_pow {G : Type*} [CommGroup G] {A B : G} {p q : ℕ} (h : A ^ p = B ^ q)
+    {x y : ℤ} (hxy : q * x + p * y = 1) :
+    (A ^ x * B ^ y) ^ q = A ∧ (A ^ x * B ^ y) ^ p = B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50d3f3fdb98a4ac9">
+<h3><a href="#d-50d3f3fdb98a4ac9">TopComb.RotVariety.tube</a></h3>
+<p>The invariant tube <code>U = {|z|² &lt; |v|^q}</code> of the fixed circle of <code>W_{p,q}^{4n+1}</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 392).</p><pre class="source" tabindex="0"><code>def tube (p q n : ℕ) : Set (RotVariety ![p, q] n) :=
+  {w | ∑ k, ‖w.fib k‖ ^ 2 &lt; ‖w.base 1‖ ^ q}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-583da9a5f5ea61bd">
+<h3><a href="#d-583da9a5f5ea61bd">TopComb.RotVariety.isOpen_tube</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_tube : IsOpen (tube p q n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-91af68eff315610d">
+<h3><a href="#d-91af68eff315610d">TopComb.RotVariety.sum_add_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_add_two (w : RotVariety ![p, q] n) :
+    w.base 0 ^ p + w.base 1 ^ q + ∑ k, w.fib k ^ 2 = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aab1fde233b723fc">
+<h3><a href="#d-aab1fde233b723fc">TopComb.RotVariety.ratio</a></h3>
+<p>The quotient <code>∑ zₖ² / v^q</code>.</p><pre class="source" tabindex="0"><code>def ratio (q : ℕ) (v : ℂ) (z : Fin n × Fin 2 → ℂ) : ℂ := (∑ k, z k ^ 2) / v ^ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8070455ee987ca2e">
+<h3><a href="#d-8070455ee987ca2e">TopComb.RotVariety.root</a></h3>
+<p>The root <code>(1 + ∑ zₖ² / v^q)^{1/p}</code>.</p><pre class="source" tabindex="0"><code>def root (p q : ℕ) (v : ℂ) (z : Fin n × Fin 2 → ℂ) : ℂ := (1 + ratio q v z) ^ ((p : ℂ)⁻¹)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5f75044ce5ac95c">
+<h3><a href="#d-d5f75044ce5ac95c">TopComb.RotVariety.root_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem root_pow (hp : p ≠ 0) (v : ℂ) (z : Fin n × Fin 2 → ℂ) :
+    root p q v z ^ p = 1 + ratio q v z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4811d4d689e68ea6">
+<h3><a href="#d-4811d4d689e68ea6">TopComb.RotVariety.norm_ratio_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_ratio_lt {v : ℂ} {z : Fin n × Fin 2 → ℂ} (h : ∑ k, ‖z k‖ ^ 2 &lt; ‖v‖ ^ q) :
+    ‖ratio q v z‖ &lt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20e37d601a60feef">
+<h3><a href="#d-20e37d601a60feef">TopComb.RotVariety.root_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem root_ne_zero {v : ℂ} {z : Fin n × Fin 2 → ℂ} (h : ∑ k, ‖z k‖ ^ 2 &lt; ‖v‖ ^ q) :
+    root p q v z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db08c56be49323ce">
+<h3><a href="#d-db08c56be49323ce">TopComb.RotVariety.continuous_root</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_root {T : Type*} [TopologicalSpace T] {v : T → ℂ} {z : T → Fin n × Fin 2 → ℂ}
+    (hv : Continuous v) (hz : ∀ k, Continuous fun t =&gt; z t k)
+    (h : ∀ t, ∑ k, ‖z t k‖ ^ 2 &lt; ‖v t‖ ^ q) (h0 : ∀ t, v t ≠ 0) :
+    Continuous fun t =&gt; root p q (v t) (z t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc88bba77170dbfd">
+<h3><a href="#d-fc88bba77170dbfd">TopComb.RotVariety.base_one_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem base_one_ne_zero (hq : q ≠ 0) {w : RotVariety ![p, q] n} (hw : w ∈ tube p q n) :
+    w.base 1 ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94297341cefe5409">
+<h3><a href="#d-94297341cefe5409">TopComb.RotVariety.base_zero_pow</a></h3>
+<p><code>u^p = -v^q (1 + ∑ zₖ² / v^q)</code>.</p><pre class="source" tabindex="0"><code>theorem base_zero_pow {w : RotVariety ![p, q] n} (h : w.base 1 ≠ 0) :
+    w.base 0 ^ p = -(w.base 1 ^ q * (1 + ratio q (w.base 1) w.fib))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-442fe294cafa5bbf">
+<h3><a href="#d-442fe294cafa5bbf">TopComb.RotVariety.base_zero_ne_zero</a></h3>
+<p>The tube is disjoint from <code>u = 0</code>.</p><pre class="source" tabindex="0"><code>theorem base_zero_ne_zero (hp : p ≠ 0) (hq : q ≠ 0) {w : RotVariety ![p, q] n}
+    (hw : w ∈ tube p q n) : w.base 0 ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc5c5972394e2a65">
+<h3><a href="#d-dc5c5972394e2a65">TopComb.RotVariety.mem_tube_of_fib_eq_zero</a></h3>
+<p>The fixed set <code>z = 0</code> lies in the tube.</p><pre class="source" tabindex="0"><code>theorem mem_tube_of_fib_eq_zero (hp : p ≠ 0) (hq : q ≠ 0) {w : RotVariety ![p, q] n}
+    (hw : ∀ k, w.fib k = 0) : w ∈ tube p q n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-379a249157ecc6a4">
+<h3><a href="#d-379a249157ecc6a4">TopComb.RotVariety.smul_mem_tube</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul_mem_tube (c : Circle) {w : RotVariety ![p, q] n} (hw : w ∈ tube p q n) :
+    c • w ∈ tube p q n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2c65759daf88880">
+<h3><a href="#d-e2c65759daf88880">TopComb.RotVariety.roots_smul_mem_tube</a></h3>
+<pre class="source" tabindex="0"><code>theorem roots_smul_mem_tube [NeZero (![p, q] 0)] (ζ : Roots ![p, q] n 0) {w : RotVariety ![p, q] n}
+    (hw : w ∈ tube p q n) : ζ • w ∈ tube p q n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0600880d72031efc">
+<h3><a href="#d-0600880d72031efc">TopComb.RotVariety.halfRoot</a></h3>
+<p>The angle <code>α = e^{iπ/p}</code>, with <code>αᵖ = -1</code>.</p><pre class="source" tabindex="0"><code>def halfRoot (p : ℕ) : Circle := Circle.exp (Real.pi / p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5f3538d5a8221ab">
+<h3><a href="#d-a5f3538d5a8221ab">TopComb.RotVariety.halfRoot_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem halfRoot_pow (hp : p ≠ 0) : ((halfRoot p : ℂ)) ^ p = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d8c774ad0b3f806">
+<h3><a href="#d-7d8c774ad0b3f806">TopComb.RotVariety.rawPoint</a></h3>
+<p>The point <code>(α c^q (1 + ∑ zₖ² / c^{pq})^{1/p}, c^p, z)</code>.</p><pre class="source" tabindex="0"><code>def rawPoint (p q : ℕ) (c : Circle) (z : EuclideanSpace ℂ (Fin n × Fin 2)) :
+    EuclideanSpace ℂ (Fin 2 ⊕ Fin n × Fin 2) :=
+  WithLp.toLp 2 (Sum.elim ![(halfRoot p * c ^ q : Circle) * root p q ((c ^ p : Circle) : ℂ) z,
+    ((c ^ p : Circle) : ℂ)] z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b89ce4539213518">
+<h3><a href="#d-5b89ce4539213518">TopComb.RotVariety.rawPoint_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem rawPoint_ne_zero (c : Circle) (z : EuclideanSpace ℂ (Fin n × Fin 2)) :
+    rawPoint p q c z ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c48b6c08ea30a40">
+<h3><a href="#d-3c48b6c08ea30a40">TopComb.RotVariety.sum_rawPoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_rawPoint (hp : p ≠ 0) (c : Circle) (z : EuclideanSpace ℂ (Fin n × Fin 2)) :
+    ∑ i, rawPoint p q c z i ^ (Sum.elim ![p, q] fun _ : Fin n × Fin 2 =&gt; 2) i = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-91d75db919203b98">
+<h3><a href="#d-91d75db919203b98">TopComb.RotVariety.sum_norm_sq_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_norm_sq_lt {z : EuclideanSpace ℂ (Fin n × Fin 2)} (hz : z ∈ ball 0 1) :
+    ∑ k, ‖z k‖ ^ 2 &lt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2556acfa3b035a47">
+<h3><a href="#d-2556acfa3b035a47">TopComb.RotVariety.sum_elim_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_elim_pos (hp : p ≠ 0) (hq : q ≠ 0) (i : Fin 2 ⊕ Fin n × Fin 2) :
+    0 &lt; (Sum.elim ![p, q] fun _ : Fin n × Fin 2 =&gt; 2) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1dd08df0f01a8673">
+<h3><a href="#d-1dd08df0f01a8673">TopComb.RotVariety.wt</a></h3>
+<p>The weights of <code>u</code>, <code>v</code>, <code>zₖ</code>: with <code>N = 2p q 2²ⁿ⁻¹</code> they are <code>N/p</code>, <code>N/q</code>, <code>N/2</code>.</p><pre class="source" tabindex="0"><code>abbrev wt (p q n : ℕ) : Fin 2 ⊕ Fin n × Fin 2 → ℕ :=
+  Brieskorn.weight (Sum.elim ![p, q] fun _ : Fin n × Fin 2 =&gt; 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-156a5ba7e853cab0">
+<h3><a href="#d-156a5ba7e853cab0">TopComb.RotVariety.mul_wt_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem mul_wt_zero : p * wt p q n (Sum.inl 0) = q * wt p q n (Sum.inl 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc376a7c89a46ccc">
+<h3><a href="#d-bc376a7c89a46ccc">TopComb.RotVariety.mul_wt_two</a></h3>
+<pre class="source" tabindex="0"><code>theorem mul_wt_two (k : Fin n × Fin 2) : 2 * wt p q n (Sum.inr k) = q * wt p q n (Sum.inl 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0549db6ffff07dd0">
+<h3><a href="#d-0549db6ffff07dd0">TopComb.RotVariety.ratio_scale</a></h3>
+<p>The quotient <code>∑ zₖ² / v^q</code> is invariant under weighted scaling.</p><pre class="source" tabindex="0"><code>theorem ratio_scale {s : ℝ} (hs : s ≠ 0) (v : ℂ) (z : Fin n × Fin 2 → ℂ) :
+    ratio q ((s : ℂ) ^ wt p q n (Sum.inl 1) * v) (fun k =&gt; (s : ℂ) ^ wt p q n (Sum.inr k) * z k) =
+      ratio q v z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-399d6bb014906801">
+<h3><a href="#d-399d6bb014906801">TopComb.RotVariety.root_scale</a></h3>
+<pre class="source" tabindex="0"><code>theorem root_scale {s : ℝ} (hs : s ≠ 0) (v : ℂ) (z : Fin n × Fin 2 → ℂ) :
+    root p q ((s : ℂ) ^ wt p q n (Sum.inl 1) * v) (fun k =&gt; (s : ℂ) ^ wt p q n (Sum.inr k) * z k) =
+      root p q v z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd5f90b372381779">
+<h3><a href="#d-bd5f90b372381779">TopComb.RotVariety.sqrt_scale</a></h3>
+<p><code>√((s^{N/q} r)^q) = s^{N/2} √(r^q)</code>.</p><pre class="source" tabindex="0"><code>theorem sqrt_scale {s r : ℝ} (hs : 0 ≤ s) (k : Fin n × Fin 2) :
+    √((s ^ wt p q n (Sum.inl 1) * r) ^ q) = s ^ wt p q n (Sum.inr k) * √(r ^ q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e081c87b9b83f1e0">
+<h3><a href="#d-e081c87b9b83f1e0">TopComb.RotVariety.quot_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem quot_ne_zero (w : tube p q n) : w.1.base 0 / root p q (w.1.base 1) w.1.fib ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e80787393600f66">
+<h3><a href="#d-2e80787393600f66">TopComb.RotVariety.dirU</a></h3>
+<p>The direction of <code>u (1 + ∑ zₖ² / v^q)^{-1/p}</code>.</p><pre class="source" tabindex="0"><code>def dirU (w : tube p q n) : Circle :=
+  circlePhase (w.1.base 0 / root p q (w.1.base 1) w.1.fib) (quot_ne_zero hp hq w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e401ad768e699b1">
+<h3><a href="#d-8e401ad768e699b1">TopComb.RotVariety.dirV</a></h3>
+<p>The direction of <code>v</code>.</p><pre class="source" tabindex="0"><code>def dirV (w : tube p q n) : Circle := circlePhase (w.1.base 1) (base_one_ne_zero hq w.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30f29617091ee806">
+<h3><a href="#d-30f29617091ee806">TopComb.RotVariety.quot_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem quot_pow (w : tube p q n) :
+    (w.1.base 0 / root p q (w.1.base 1) w.1.fib) ^ p = -(w.1.base 1 ^ q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4db35c004033d140">
+<h3><a href="#d-4db35c004033d140">TopComb.RotVariety.norm_quot_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_quot_pow (w : tube p q n) :
+    ‖w.1.base 0 / root p q (w.1.base 1) w.1.fib‖ ^ p = ‖w.1.base 1‖ ^ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6b48116841ae9d7">
+<h3><a href="#d-f6b48116841ae9d7">TopComb.RotVariety.dirU_pow</a></h3>
+<pre class="source" tabindex="0"><code>theorem dirU_pow (w : tube p q n) : (dirU hp hq w * (halfRoot p)⁻¹) ^ p = dirV hq w ^ q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1afa1afdacb44a2f">
+<h3><a href="#d-1afa1afdacb44a2f">TopComb.RotVariety.toCoord</a></h3>
+<p>The coordinates <code>(c, z) ∈ S¹ × {|z| &lt; 1}</code> of a point of the tube.</p><pre class="source" tabindex="0"><code>def toCoord (x y : ℤ) (w : tube p q n) : Circle × ball (0 : EuclideanSpace ℂ (Fin n × Fin 2)) 1 :=
+  ((dirU hp hq w * (halfRoot p)⁻¹) ^ x * dirV hq w ^ y,
+    ⟨WithLp.toLp 2 fun k =&gt; ((√(‖w.1.base 1‖ ^ q) : ℝ) : ℂ)⁻¹ * w.1.fib k, by
+      have h : 0 &lt; ‖w.1.base 1‖ ^ q := pow_pos (norm_pos_iff.2 (base_one_ne_zero hq w.2)) _
+      rw [mem_ball_zero_iff, ← sq_lt_one_iff₀ (norm_nonneg _), EuclideanSpace.norm_sq_eq]
+      have h&#39; : ∀ k, ‖((√(‖w.1.base 1‖ ^ q) : ℝ) : ℂ)⁻¹ * w.1.fib k‖ ^ 2 =
+          (‖w.1.base 1‖ ^ q)⁻¹ * ‖w.1.fib k‖ ^ 2 := fun k =&gt; by
+        rw [norm_mul, norm_inv, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _),
+          mul_pow, inv_pow, Real.sq_sqrt h.le]
+      simp only [h&#39;]
+      rw [← Finset.mul_sum, inv_mul_lt_one₀ h]
+      exact w.2⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L309">Source · L309 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63d7968e031c42c4">
+<h3><a href="#d-63d7968e031c42c4">TopComb.RotVariety.continuous_toCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_toCoord : Continuous (toCoord (n := n) hp hq x y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89da9df7ce032331">
+<h3><a href="#d-89da9df7ce032331">TopComb.RotVariety.ofCoord</a></h3>
+<p>The point of the tube with the coordinates <code>(c, z)</code>.</p><pre class="source" tabindex="0"><code>def ofCoord (t : Circle × ball (0 : EuclideanSpace ℂ (Fin n × Fin 2)) 1) : tube p q n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c60a635b5bf4c54">
+<h3><a href="#d-8c60a635b5bf4c54">TopComb.RotVariety.continuous_ofCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_ofCoord : Continuous (ofCoord (n := n) hp hq)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L356">Source · L356 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4a065e3be6504bb">
+<h3><a href="#d-d4a065e3be6504bb">TopComb.RotVariety.ofCoord_toCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofCoord_toCoord (w : tube p q n) : ofCoord hp hq (toCoord hp hq x y w) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a994ae1ff5b1b65f">
+<h3><a href="#d-a994ae1ff5b1b65f">TopComb.RotVariety.toCoord_ofCoord</a></h3>
+<pre class="source" tabindex="0"><code>theorem toCoord_ofCoord (t : Circle × ball (0 : EuclideanSpace ℂ (Fin n × Fin 2)) 1) :
+    toCoord hp hq x y (ofCoord hp hq t) = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L418">Source · L418 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44d2d26655bb17ac">
+<h3><a href="#d-44d2d26655bb17ac">TopComb.RotVariety.exists_tubeHomeomorph</a></h3>
+<p>The tube is <code>S¹ × ℝ⁴ⁿ</code> (Bredon, *Introduction to Compact Transformation Groups*, p. 392), for relatively prime <code>p</code>, <code>q</code>. The set <code>z = 0</code> corresponds to <code>S¹ × 0</code>.</p><pre class="source" tabindex="0"><code>theorem exists_tubeHomeomorph (hp : p ≠ 0) (hq : q ≠ 0) (hpq : p.Coprime q) :
+    ∃ e : tube p q n ≃ₜ Circle × EuclideanSpace ℝ (Fin (4 * n)),
+      ∀ w, (e w).2 = 0 ↔ ∀ k, w.1.fib k = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L450">Source · L450 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/BrieskornQuotients.lean#L90">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a9e83bb6ad84cae4">
+<h3><a href="#d-a9e83bb6ad84cae4">TopComb.RotVariety.nonempty_fixedCircle_homeomorph</a></h3>
+<p>The fixed set <code>z = 0</code> is a circle (Bredon, *Introduction to Compact Transformation Groups*, p. 391).</p><pre class="source" tabindex="0"><code>theorem nonempty_fixedCircle_homeomorph (hp : p ≠ 0) (hq : q ≠ 0) (hpq : p.Coprime q) :
+    Nonempty ({w : RotVariety ![p, q] n | ∀ k, w.fib k = 0} ≃ₜ Circle)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/TransformationGroups/BrieskornQuotients/InvariantTube.lean#L480">Source · L480 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/BrieskornQuotients.lean#L95">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Normed.Module.Ball.Homeomorph</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Pow.Continuity</span><a class="ref" href="../../modules/TopComb.TransformationGroups.BrieskornQuotients.RotationAction/">TopComb.TransformationGroups.BrieskornQuotients.RotationAction</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TransformationGroups.BrieskornQuotients.OrbitSpace/">TopComb.TransformationGroups.BrieskornQuotients.OrbitSpace</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

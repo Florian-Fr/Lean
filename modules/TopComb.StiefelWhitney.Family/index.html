@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StiefelWhitney.Family · TopComb</title>
+<meta name="description" content="Lean module TopComb.StiefelWhitney.Family of TopComb. Vector bundles as families of projections. A real vector bundle over X inside the trivial bundle with fibre V, for an inner product space V, is given by the continuous family of the orthogonal projections …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.Family/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StiefelWhitney.Family">
+<meta property="og:description" content="Lean module TopComb.StiefelWhitney.Family of TopComb. Vector bundles as families of projections. A real vector bundle over X inside the trivial bundle with fibre V, for an inner product space V, is given by the continuous family of the orthogonal projections …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.StiefelWhitney.Family/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StiefelWhitney.Family">
+<meta name="twitter:description" content="Lean module TopComb.StiefelWhitney.Family of TopComb. Vector bundles as families of projections. A real vector bundle over X inside the trivial bundle with fibre V, for an inner product space V, is given by the continuous family of the orthogonal projections …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Family</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Vector bundles as families of projections</h1>
+<div class="chips"><a href="../../topics/equivariant-cohomology/" class="method">Equivariant cohomology and K-theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 1 paper · 2 books ↓</a></p><p>A real vector bundle over <code>X</code> inside the trivial bundle with fibre <code>V</code>, for an inner product space <code>V</code>, is given by the continuous family of the orthogonal projections onto its fibres.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StiefelWhitney.Family</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-256848426e678269">
+<h3><a href="#d-256848426e678269">TopComb.ProjectionBundle</a></h3>
+<p>A vector bundle over <code>X</code>, given as a continuous family of orthogonal projections of the inner product space <code>V</code>. The fibre over <code>x</code> is the range of <code>pr x</code>.</p><pre class="source" tabindex="0"><code>structure ProjectionBundle (X V : Type*) [TopologicalSpace X] [NormedAddCommGroup V]
+    [InnerProductSpace ℝ V] where
+   
+  pr : C(X, V →L[ℝ] V)
+   
+  idem : ∀ x v, pr x (pr x v) = pr x v
+   
+  symm : ∀ x v w, ⟪pr x v, w⟫ = ⟪v, pr x w⟫</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e90873824af7ec52">
+<h3><a href="#d-e90873824af7ec52">TopComb.ProjectionBundle.fiber</a></h3>
+<p>The fibre over a point, a subspace of <code>V</code>.</p><pre class="source" tabindex="0"><code>def fiber (x : X) : Submodule ℝ V := (E.pr x).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8429cdb3b597af6f">
+<h3><a href="#d-8429cdb3b597af6f">TopComb.ProjectionBundle.mem_fiber</a></h3>
+<p>A vector lies in the fibre if and only if the projection fixes it.</p><pre class="source" tabindex="0"><code>theorem mem_fiber {x : X} {v : V} : v ∈ E.fiber x ↔ E.pr x v = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6be418fd1271be9b">
+<h3><a href="#d-6be418fd1271be9b">TopComb.ProjectionBundle.pr_mem</a></h3>
+<p>The projection maps into the fibre.</p><pre class="source" tabindex="0"><code>theorem pr_mem (x : X) (v : V) : E.pr x v ∈ E.fiber x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e8addd940fcba60">
+<h3><a href="#d-0e8addd940fcba60">TopComb.ProjectionBundle.isIdempotentElem</a></h3>
+<p>The operators of the family are idempotent elements.</p><pre class="source" tabindex="0"><code>theorem isIdempotentElem (x : X) : IsIdempotentElem (E.pr x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0844236db51212ff">
+<h3><a href="#d-0844236db51212ff">TopComb.ProjectionBundle.norm_pr_le</a></h3>
+<p>A projection does not increase the norm.</p><pre class="source" tabindex="0"><code>theorem norm_pr_le (x : X) (v : V) : ‖E.pr x v‖ ≤ ‖v‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a406e4653331f84c">
+<h3><a href="#d-a406e4653331f84c">TopComb.ProjectionBundle.ext_fiber</a></h3>
+<p>Two bundles in the same space <code>V</code> with the same fibres are equal.</p><pre class="source" tabindex="0"><code>theorem ext_fiber {E E&#39; : ProjectionBundle X V} (h : ∀ x, E.fiber x = E&#39;.fiber x) : E = E&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0810e23762d700c6">
+<h3><a href="#d-0810e23762d700c6">TopComb.ProjectionBundle.HasRank</a></h3>
+<p>All fibres have dimension <code>r</code>.</p><pre class="source" tabindex="0"><code>def HasRank (r : ℕ) : Prop := ∀ x, finrank ℝ (E.fiber x) = r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13d5326883d0445b">
+<h3><a href="#d-13d5326883d0445b">TopComb.ProjectionBundle.isLocallyConstant_rank</a></h3>
+<p>The rank of a bundle is locally constant.</p><pre class="source" tabindex="0"><code>theorem isLocallyConstant_rank [CompleteSpace V] :
+    IsLocallyConstant fun x =&gt; finrank ℝ (E.fiber x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/StiefelWhitneyFamily.lean#L8">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1619843213e14b3d">
+<h3><a href="#d-1619843213e14b3d">TopComb.ProjectionBundle.exists_hasRank</a></h3>
+<p>Over a connected space every bundle has a rank.</p><pre class="source" tabindex="0"><code>theorem exists_hasRank [CompleteSpace V] [PreconnectedSpace X] : ∃ r, E.HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b7a4b0cdf64ae57">
+<h3><a href="#d-7b7a4b0cdf64ae57">TopComb.ProjectionBundle.HasRank.le_finrank</a></h3>
+<p>The rank is at most the dimension of the surrounding space.</p><pre class="source" tabindex="0"><code>theorem HasRank.le_finrank [FiniteDimensional ℝ V] [Nonempty X] {E : ProjectionBundle X V}
+    {r : ℕ} (h : E.HasRank r) : r ≤ finrank ℝ V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74b28ff6d8176e90">
+<h3><a href="#d-74b28ff6d8176e90">TopComb.ProjectionBundle.trivial</a></h3>
+<p>The trivial bundle with fibre <code>V</code>.</p><pre class="source" tabindex="0"><code>def trivial : ProjectionBundle X V where
+  pr := .const X (.id ℝ V)
+  idem _ _ := rfl
+  symm _ _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e091d07798d5091e">
+<h3><a href="#d-e091d07798d5091e">TopComb.ProjectionBundle.trivial_pr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem trivial_pr (x : X) (v : V) : (trivial X V).pr x v = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38b6bd85fc2a2e48">
+<h3><a href="#d-38b6bd85fc2a2e48">TopComb.ProjectionBundle.fiber_trivial</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem fiber_trivial (x : X) : (trivial X V).fiber x = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9094f03bd602e293">
+<h3><a href="#d-9094f03bd602e293">TopComb.ProjectionBundle.hasRank_trivial</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasRank_trivial : (trivial X V).HasRank (finrank ℝ V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5dc95a954eed280b">
+<h3><a href="#d-5dc95a954eed280b">TopComb.ProjectionBundle.zero</a></h3>
+<p>The bundle with zero fibres.</p><pre class="source" tabindex="0"><code>def zero : ProjectionBundle X V where
+  pr := .const X 0
+  idem _ _ := rfl
+  symm _ _ _ := (inner_zero_left _).trans (inner_zero_right _).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-526986aa084cbd13">
+<h3><a href="#d-526986aa084cbd13">TopComb.ProjectionBundle.hasRank_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasRank_zero : (zero X V).HasRank 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8be407c500544f51">
+<h3><a href="#d-8be407c500544f51">TopComb.ProjectionBundle.pullback</a></h3>
+<p>The pullback of a bundle.</p><pre class="source" tabindex="0"><code>def pullback (g : C(Y, X)) : ProjectionBundle Y V where
+  pr := E.pr.comp g
+  idem y := E.idem (g y)
+  symm y := E.symm (g y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49b648596d55e45f">
+<h3><a href="#d-49b648596d55e45f">TopComb.ProjectionBundle.pullback_pr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem pullback_pr (g : C(Y, X)) (y : Y) : (E.pullback g).pr y = E.pr (g y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88fdbf69deb5172c">
+<h3><a href="#d-88fdbf69deb5172c">TopComb.ProjectionBundle.fiber_pullback</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem fiber_pullback (g : C(Y, X)) (y : Y) :
+    (E.pullback g).fiber y = E.fiber (g y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89ffc1d6a38aecfc">
+<h3><a href="#d-89ffc1d6a38aecfc">TopComb.ProjectionBundle.HasRank.pullback</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasRank.pullback {r : ℕ} (h : E.HasRank r) (g : C(Y, X)) : (E.pullback g).HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-592fcda79126f59d">
+<h3><a href="#d-592fcda79126f59d">TopComb.ProjectionBundle.pullback_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem pullback_id : E.pullback (.id X) = E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a790f8780d1493b2">
+<h3><a href="#d-a790f8780d1493b2">TopComb.ProjectionBundle.pullback_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem pullback_comp {Z : Type*} [TopologicalSpace Z] (g : C(Y, X)) (h : C(Z, Y)) :
+    E.pullback (g.comp h) = (E.pullback g).pullback h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-079dfab68dae0602">
+<h3><a href="#d-079dfab68dae0602">TopComb.ProjectionBundle.compl</a></h3>
+<p>The orthogonal complement of a bundle in the trivial bundle with fibre <code>V</code>.</p><pre class="source" tabindex="0"><code>def compl : ProjectionBundle X V where
+  pr := ⟨fun x =&gt; .id ℝ V - E.pr x, continuous_const.sub E.pr.continuous⟩
+  idem x v := by
+    change (v - E.pr x v) - E.pr x (v - E.pr x v) = v - E.pr x v
+    rw [map_sub, E.idem, sub_self, sub_zero]
+  symm x v w := by
+    change ⟪v - E.pr x v, w⟫ = ⟪v, w - E.pr x w⟫
+    rw [inner_sub_left, inner_sub_right, E.symm]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14e4907630b2d252">
+<h3><a href="#d-14e4907630b2d252">TopComb.ProjectionBundle.compl_pr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem compl_pr (x : X) (v : V) : E.compl.pr x v = v - E.pr x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-095f0b382b46246a">
+<h3><a href="#d-095f0b382b46246a">TopComb.ProjectionBundle.mem_fiber_compl</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_fiber_compl {x : X} {v : V} : v ∈ E.compl.fiber x ↔ E.pr x v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-953de8d0caa01cd0">
+<h3><a href="#d-953de8d0caa01cd0">TopComb.ProjectionBundle.prodOp</a></h3>
+<p>The product of two operators, between the Euclidean products of the spaces.</p><pre class="source" tabindex="0"><code>def prodOp {V&#39; W&#39; : Type*} [NormedAddCommGroup V&#39;] [InnerProductSpace ℝ V&#39;]
+    [NormedAddCommGroup W&#39;] [InnerProductSpace ℝ W&#39;] :
+    (V →L[ℝ] V&#39;) × (W →L[ℝ] W&#39;) →L[ℝ] (WithLp 2 (V × W) →L[ℝ] WithLp 2 (V&#39; × W&#39;)) :=
+  (ContinuousLinearMap.compL ℝ (WithLp 2 (V × W)) (V&#39; × W&#39;) (WithLp 2 (V&#39; × W&#39;))
+      (WithLp.prodContinuousLinearEquiv 2 ℝ V&#39; W&#39;).symm.toContinuousLinearMap).comp
+    (((ContinuousLinearMap.compL ℝ (WithLp 2 (V × W)) (V × W) (V&#39; × W&#39;)).flip
+      (WithLp.prodContinuousLinearEquiv 2 ℝ V W).toContinuousLinearMap).comp
+        (ContinuousLinearMap.prodMapL ℝ V V&#39; W W&#39;))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-079405ba83aebb04">
+<h3><a href="#d-079405ba83aebb04">TopComb.ProjectionBundle.prodOp_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem prodOp_apply {V&#39; W&#39; : Type*} [NormedAddCommGroup V&#39;] [InnerProductSpace ℝ V&#39;]
+    [NormedAddCommGroup W&#39;] [InnerProductSpace ℝ W&#39;] (a : (V →L[ℝ] V&#39;) × (W →L[ℝ] W&#39;))
+    (v : WithLp 2 (V × W)) : prodOp a v = WithLp.toLp 2 (a.1 v.fst, a.2 v.snd)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3668813341a1a1d8">
+<h3><a href="#d-3668813341a1a1d8">TopComb.ProjectionBundle.sum</a></h3>
+<p>The direct sum of two bundles, in the Euclidean product of the surrounding spaces.</p><pre class="source" tabindex="0"><code>def sum (E&#39; : ProjectionBundle X W) : ProjectionBundle X (WithLp 2 (V × W)) where
+  pr := ⟨fun x =&gt; prodOp (E.pr x, E&#39;.pr x),
+    prodOp.continuous.comp (E.pr.continuous.prodMk E&#39;.pr.continuous)⟩
+  idem x v := by
+    change prodOp (E.pr x, E&#39;.pr x) (prodOp (E.pr x, E&#39;.pr x) v) = prodOp (E.pr x, E&#39;.pr x) v
+    rw [prodOp_apply, prodOp_apply]
+    exact congrArg (WithLp.toLp 2) (Prod.ext (E.idem x _) (E&#39;.idem x _))
+  symm x v w := by
+    change ⟪prodOp (E.pr x, E&#39;.pr x) v, w⟫ = ⟪v, prodOp (E.pr x, E&#39;.pr x) w⟫
+    simp only [prodOp_apply, WithLp.prod_inner_apply, E.symm, E&#39;.symm]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f9daf54f16c7b59">
+<h3><a href="#d-4f9daf54f16c7b59">TopComb.ProjectionBundle.sum_pr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem sum_pr (E&#39; : ProjectionBundle X W) (x : X) (v : WithLp 2 (V × W)) :
+    (E.sum E&#39;).pr x v = WithLp.toLp 2 (E.pr x v.fst, E&#39;.pr x v.snd)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a703f16c346ab3e0">
+<h3><a href="#d-a703f16c346ab3e0">TopComb.ProjectionBundle.mem_fiber_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_fiber_sum {E&#39; : ProjectionBundle X W} {x : X} {v : WithLp 2 (V × W)} :
+    v ∈ (E.sum E&#39;).fiber x ↔ v.fst ∈ E.fiber x ∧ v.snd ∈ E&#39;.fiber x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-381d1f988671c26a">
+<h3><a href="#d-381d1f988671c26a">TopComb.ProjectionBundle.fiberSumEquiv</a></h3>
+<p>The fibre of a direct sum is the product of the fibres.</p><pre class="source" tabindex="0"><code>def fiberSumEquiv (E&#39; : ProjectionBundle X W) (x : X) :
+    (E.sum E&#39;).fiber x ≃ₗ[ℝ] E.fiber x × E&#39;.fiber x where
+  toFun v := (⟨v.1.fst, (E.mem_fiber_sum.1 v.2).1⟩, ⟨v.1.snd, (E.mem_fiber_sum.1 v.2).2⟩)
+  invFun v := ⟨WithLp.toLp 2 (v.1.1, v.2.1), E.mem_fiber_sum.2 ⟨v.1.2, v.2.2⟩⟩
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  left_inv _ := rfl
+  right_inv _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7a092b17b9028c5">
+<h3><a href="#d-f7a092b17b9028c5">TopComb.ProjectionBundle.HasRank.sum</a></h3>
+<p>The rank of a direct sum.</p><pre class="source" tabindex="0"><code>theorem HasRank.sum [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] {E&#39; : ProjectionBundle X W}
+    {r s : ℕ} (h : E.HasRank r) (h&#39; : E&#39;.HasRank s) : (E.sum E&#39;).HasRank (r + s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L230">Source · L230 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/StiefelWhitneyFamily.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0c6aa0fa8dd5c2cc">
+<h3><a href="#d-0c6aa0fa8dd5c2cc">TopComb.ProjectionBundle.isomImage</a></h3>
+<p>The image of a bundle under a continuous family of linear maps <code>T x : V → W</code> that are isometric on the fibres.</p><pre class="source" tabindex="0"><code>def isomImage (T : C(X, V →L[ℝ] W)) (hT : ∀ x, ∀ v ∈ E.fiber x, ‖T x v‖ = ‖v‖) :
+    ProjectionBundle X W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a1279b62050a551">
+<h3><a href="#d-9a1279b62050a551">TopComb.ProjectionBundle.isomImage_pr</a></h3>
+<pre class="source" tabindex="0"><code>theorem isomImage_pr (x : X) (w : W) : (E.isomImage T hT).pr x w =
+    T x (E.pr x (ContinuousLinearMap.adjoint ((T x).comp (E.pr x)) w))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fda45692ec70279b">
+<h3><a href="#d-fda45692ec70279b">TopComb.ProjectionBundle.isomImage_pr_apply</a></h3>
+<p>On the image of the fibre the projection of <code>isomImage</code> is the identity.</p><pre class="source" tabindex="0"><code>theorem isomImage_pr_apply (x : X) {v : V} (hv : v ∈ E.fiber x) :
+    (E.isomImage T hT).pr x (T x v) = T x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30f072030c9f103b">
+<h3><a href="#d-30f072030c9f103b">TopComb.ProjectionBundle.fiber_isomImage</a></h3>
+<p>The fibre of the image is the image of the fibre.</p><pre class="source" tabindex="0"><code>theorem fiber_isomImage (x : X) :
+    (E.isomImage T hT).fiber x = (E.fiber x).map (T x : V →ₗ[ℝ] W)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L292">Source · L292 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/StiefelWhitneyFamily.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-23aaf0af31ed1ca5">
+<h3><a href="#d-23aaf0af31ed1ca5">TopComb.ProjectionBundle.HasRank.isomImage</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasRank.isomImage {r : ℕ} (h : E.HasRank r) : (E.isomImage T hT).HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcedb99c7d5ae7f5">
+<h3><a href="#d-fcedb99c7d5ae7f5">TopComb.ProjectionBundle.factorsThrough_pr</a></h3>
+<p>The projections of a bundle are constant where the fibres are.</p><pre class="source" tabindex="0"><code>theorem factorsThrough_pr {q : X → Y} (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) :
+    Function.FactorsThrough E.pr q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-067a800b32d13c1b">
+<h3><a href="#d-067a800b32d13c1b">TopComb.ProjectionBundle.lift_pr</a></h3>
+<p>The projections of the descended bundle, on representatives.</p><pre class="source" tabindex="0"><code>theorem lift_pr {q : C(X, Y)} (hq : IsQuotientMap q)
+    (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) (x : X) :
+    hq.lift E.pr (E.factorsThrough_pr h) (q x) = E.pr x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb9fcddbf020a9af">
+<h3><a href="#d-fb9fcddbf020a9af">TopComb.ProjectionBundle.descend</a></h3>
+<p>Descent along a quotient map: a bundle whose fibres are constant on the fibres of <code>q</code> comes from the quotient.</p><pre class="source" tabindex="0"><code>def descend {q : C(X, Y)} (hq : IsQuotientMap q)
+    (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) : ProjectionBundle Y V where
+  pr := hq.lift E.pr (E.factorsThrough_pr h)
+  idem := hq.surjective.forall.2 fun x =&gt; by rw [E.lift_pr hq h]; exact E.idem x
+  symm := hq.surjective.forall.2 fun x =&gt; by rw [E.lift_pr hq h]; exact E.symm x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c38170386d4ee45a">
+<h3><a href="#d-c38170386d4ee45a">TopComb.ProjectionBundle.descend_pr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem descend_pr {q : C(X, Y)} (hq : IsQuotientMap q)
+    (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) (x : X) :
+    (E.descend hq h).pr (q x) = E.pr x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L335">Source · L335 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-12d7b6b06a07a635">
+<h3><a href="#d-12d7b6b06a07a635">TopComb.ProjectionBundle.pullback_descend</a></h3>
+<p>The pullback of the descended bundle is the given bundle.</p><pre class="source" tabindex="0"><code>theorem pullback_descend {q : C(X, Y)} (hq : IsQuotientMap q)
+    (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) : (E.descend hq h).pullback q = E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L341">Source · L341 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/StiefelWhitneyFamily.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c1bfa51e1a13c0f7">
+<h3><a href="#d-c1bfa51e1a13c0f7">TopComb.ProjectionBundle.fiber_descend</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiber_descend {q : C(X, Y)} (hq : IsQuotientMap q)
+    (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) (x : X) :
+    (E.descend hq h).fiber (q x) = E.fiber x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L347">Source · L347 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f4bb57b4fec998d">
+<h3><a href="#d-8f4bb57b4fec998d">TopComb.ProjectionBundle.HasRank.descend</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasRank.descend {q : C(X, Y)} (hq : IsQuotientMap q)
+    (h : ∀ x x&#39;, q x = q x&#39; → E.fiber x = E.fiber x&#39;) {r : ℕ} (hr : E.HasRank r) :
+    (E.descend hq h).HasRank r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/StiefelWhitney/Family.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Papers (1)</h3>
+<a href="../../papers/2109.05985/">On inscribed trapezoids and affinely 3-regular maps</a><h3>Books (2)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Adjoint</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.ProdL2</span><span class="ref muted">Mathlib.Analysis.Normed.Operator.Prod</span><span class="ref muted">Mathlib.Topology.ContinuousMap.Basic</span><span class="ref muted">TauCeti.Analysis.Normed.Operator.IdempotentRange</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.StiefelWhitney.FamilyProjective/">TopComb.StiefelWhitney.FamilyProjective</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

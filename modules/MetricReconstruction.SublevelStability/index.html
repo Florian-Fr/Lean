@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricReconstruction.SublevelStability · TopComb</title>
+<meta name="description" content="Lean module MetricReconstruction.SublevelStability of the formalization of Metric reconstruction (arXiv:1706.04876). Stability of the persistence diagrams of functions. A function f : X → ℝ on a topological space gives the filtration of X by the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricReconstruction.SublevelStability/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricReconstruction.SublevelStability">
+<meta property="og:description" content="Lean module MetricReconstruction.SublevelStability of the formalization of Metric reconstruction (arXiv:1706.04876). Stability of the persistence diagrams of functions. A function f : X → ℝ on a topological space gives the filtration of X by the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricReconstruction.SublevelStability/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricReconstruction.SublevelStability">
+<meta name="twitter:description" content="Lean module MetricReconstruction.SublevelStability of the formalization of Metric reconstruction (arXiv:1706.04876). Stability of the persistence diagrams of functions. A function f : X → ℝ on a topological space gives the filtration of X by the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricReconstruction/">MetricReconstruction</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SublevelStability</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Paper · 1706.04876 &nbsp; / &nbsp; Module</span>
+<h1>Stability of the persistence diagrams of functions</h1>
+
+<p>A function <code>f : X → ℝ</code> on a topological space gives the filtration of <code>X</code> by the sublevel sets <code>{x | f x ≤ a}</code>, <code>a ∈ ℝ</code>, and the persistence modules <code>sublevelPersistence f</code> of their homology groups.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricReconstruction.SublevelStability</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-42496df26c3583fb">
+<h3><a href="#d-42496df26c3583fb">MetricReconstruction.sublevelFunctor</a></h3>
+<p>The filtration of <code>X</code> by the sublevel sets of <code>f</code>.</p><pre class="source" tabindex="0"><code>def sublevelFunctor (f : X → ℝ) : ℝ ⥤ TopCat.{u} where
+  obj a := TopCat.of {x // f x ≤ a}
+  map h := TopCat.ofHom ⟨fun x ↦ ⟨x.1, x.2.trans (leOfHom h)⟩, by fun_prop⟩
+  map_id _ := rfl
+  map_comp _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e36627a182ba8c46">
+<h3><a href="#d-e36627a182ba8c46">MetricReconstruction.isEmpty_sublevel</a></h3>
+<p>Below a lower bound of <code>f</code>, the sublevel sets are empty.</p><pre class="source" tabindex="0"><code>theorem isEmpty_sublevel {f : X → ℝ} {c a : ℝ} (hc : ∀ x, c ≤ f x) (ha : a &lt; c) :
+    IsEmpty ((sublevelFunctor f).obj a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aea5d0d1306c0533">
+<h3><a href="#d-aea5d0d1306c0533">MetricReconstruction.sublevelShift</a></h3>
+<p>The inclusion of the sublevel sets of <code>f</code> in those of <code>g</code>, for <code>g ≤ f + ε</code>.</p><pre class="source" tabindex="0"><code>def sublevelShift {f g : X → ℝ} {ε : ℝ} (h : ∀ x, g x ≤ f x + ε) :
+    sublevelFunctor f ⟶ PaperLib.CategoryTheory.Preorder.shiftFunctor ε ⋙ sublevelFunctor g where
+  app a := TopCat.ofHom ⟨fun x : {x // f x ≤ a} ↦
+    (⟨x.1, (h x.1).trans (add_le_add_left x.2 ε)⟩ : {x // g x ≤ a + ε}), by fun_prop⟩
+  naturality _ _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4957719f65a9ca01">
+<h3><a href="#d-4957719f65a9ca01">MetricReconstruction.sublevelPersistence</a></h3>
+<p>The persistent homology of the sublevel sets of a function.</p><pre class="source" tabindex="0"><code>abbrev sublevelPersistence (f : X → ℝ) : ℝ ⥤ C :=
+  sublevelFunctor f ⋙ (singularHomologyFunctor C i).obj R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96a8af69cd85cafe">
+<h3><a href="#d-96a8af69cd85cafe">MetricReconstruction.sublevelInterleaving</a></h3>
+<p>If <code>|f - g| ≤ ε</code>, then the persistent homology modules of the sublevel sets of <code>f</code> and <code>g</code> are <code>ε</code>-interleaved. The functions need not be continuous.</p><pre class="source" tabindex="0"><code>def sublevelInterleaving {f g : X → ℝ} {ε : ℝ} (hε : 0 ≤ ε) (h : ∀ x, |f x - g x| ≤ ε) :
+    Interleaving (sublevelPersistence C R i f) (sublevelPersistence C R i g) hε :=
+  Interleaving.ofNatTransPair hε
+    (Functor.whiskerRight (sublevelShift fun x ↦ by linarith [(abs_le.1 (h x)).1]) _)
+    (Functor.whiskerRight (sublevelShift fun x ↦ by linarith [(abs_le.1 (h x)).2]) _)
+    (fun _ ↦ (((singularHomologyFunctor C i).obj R).map_comp _ _).symm)
+    (fun _ ↦ (((singularHomologyFunctor C i).obj R).map_comp _ _).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/Audit.lean#L8604">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-92894ecc75778fb5">
+<h3><a href="#d-92894ecc75778fb5">MetricReconstruction.fieldSublevelPersistence</a></h3>
+<p>Persistent homology of the sublevel sets of a function with coefficients in a field.</p><pre class="source" tabindex="0"><code>abbrev fieldSublevelPersistence (f : X → ℝ) : ℝ ⥤ ModuleCat.{u} k :=
+  sublevelPersistence (ModuleCat.{u} k) (ModuleCat.of k k) i f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff3877084ad3e7eb">
+<h3><a href="#d-ff3877084ad3e7eb">MetricReconstruction.sublevel_bottleneckDistance_le</a></h3>
+<p>Stability of persistence diagrams: if <code>|f - g| ≤ ε</code> and the sublevel set persistence modules of <code>f</code> and <code>g</code> are q-tame, then their diagrams above any scale <code>c</code> have bottleneck distance at most <code>ε</code>.</p><pre class="source" tabindex="0"><code>theorem sublevel_bottleneckDistance_le {f g : X → ℝ}
+    (hf : IsQTameReal (fieldSublevelPersistence k i f))
+    (hg : IsQTameReal (fieldSublevelPersistence k i g)) {ε : ℝ} (hε : 0 ≤ ε)
+    (h : ∀ x, |f x - g x| ≤ ε) (c : ℝ) :
+    persistenceBottleneckDistance
+      (persistenceDiagramBar (restrictScale (fieldSublevelPersistence k i f) c))
+      (persistenceDiagramBar (restrictScale (fieldSublevelPersistence k i g) c)) ≤
+      ENNReal.ofReal ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L96">Source · L96 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/Audit.lean#L8609">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3c9b28cd84466921">
+<h3><a href="#d-3c9b28cd84466921">MetricReconstruction.sublevel_bottleneckDistance_le_norm</a></h3>
+<p>Bottleneck stability (Cohen-Steiner, Edelsbrunner, Harer, Main Theorem): for continuous functions <code>f</code>, <code>g</code> on a compact space whose sublevel sets have q-tame persistent homology, the bottleneck distance of the persistence diagrams is at most the supremum norm of <code>f - g</code>. For a common lower bound <code>c</code> of <code>f</code> and <code>g</code> the diagrams contain the full information of the filtrations.</p><pre class="source" tabindex="0"><code>theorem sublevel_bottleneckDistance_le_norm [CompactSpace X] {f g : C(X, ℝ)}
+    (hf : IsQTameReal (fieldSublevelPersistence k i f))
+    (hg : IsQTameReal (fieldSublevelPersistence k i g)) (c : ℝ) :
+    persistenceBottleneckDistance
+      (persistenceDiagramBar (restrictScale (fieldSublevelPersistence k i f) c))
+      (persistenceDiagramBar (restrictScale (fieldSublevelPersistence k i g) c)) ≤
+      ENNReal.ofReal ‖f - g‖</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-3c9b28cd84466921/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/Audit.lean#L8614">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cac12fd1bc51fc62">
+<h3><a href="#d-cac12fd1bc51fc62">MetricReconstruction.abs_infDist_sub_le_hausdorffDist</a></h3>
+<pre class="source" tabindex="0"><code>theorem abs_infDist_sub_le_hausdorffDist {E : Type*} [PseudoMetricSpace E] {X Y : Set E}
+    (h : hausdorffEDist X Y ≠ ⊤) (x : E) : |infDist x X - infDist x Y| ≤ hausdorffDist X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f6c7feb595169bb">
+<h3><a href="#d-8f6c7feb595169bb">MetricReconstruction.infDist_bottleneckDistance_le</a></h3>
+<p>The case of distance functions: the bottleneck distance of the persistence diagrams of the filtrations by the closed thickenings of two sets is at most the Hausdorff distance of the sets.</p><pre class="source" tabindex="0"><code>theorem infDist_bottleneckDistance_le {E : Type u} [PseudoMetricSpace E] {X Y : Set E}
+    (h : hausdorffEDist X Y ≠ ⊤) (hX : IsQTameReal (fieldSublevelPersistence k i (infDist · X)))
+    (hY : IsQTameReal (fieldSublevelPersistence k i (infDist · Y))) (c : ℝ) :
+    persistenceBottleneckDistance
+      (persistenceDiagramBar (restrictScale (fieldSublevelPersistence k i (infDist · X)) c))
+      (persistenceDiagramBar (restrictScale (fieldSublevelPersistence k i (infDist · Y)) c)) ≤
+      ENNReal.ofReal (hausdorffDist X Y)</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-8f6c7feb595169bb/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/Audit.lean#L8619">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d6296225bf88bec">
+<h3><a href="#d-7d6296225bf88bec">MetricReconstruction.rank_eq_of_interleaving</a></h3>
+<p>Let <code>V</code> and <code>W</code> be <code>η</code>-interleaved with <code>η &lt; ε</code>, and let the structure maps of <code>V</code> between the scales in <code>(0, R)</code> be isomorphisms, where <code>4ε ≤ R</code>. Then the dimension of <code>V δ</code>, <code>0 &lt; δ &lt; R</code>, is the rank of the structure map <code>W ε → W (3ε)</code>.</p><pre class="source" tabindex="0"><code>theorem rank_eq_of_interleaving {V W : ℝ ⥤ ModuleCat.{u} k} {η ε R : ℝ} (hη : 0 ≤ η) (hηε : η &lt; ε)
+    (hR : 4 * ε ≤ R) (I : Interleaving V W hη)
+    (hV : ∀ a b : ℝ, ∀ h : a ≤ b, 0 &lt; a → b &lt; R → IsIso (V.map (homOfLE h))) {δ : ℝ} (hδ : 0 &lt; δ)
+    (hδR : δ &lt; R) :
+    Module.rank k (V.obj δ) =
+      LinearMap.rank (W.map (homOfLE (by linarith : ε ≤ 3 * ε))).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/Audit.lean#L8624">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ad69cf398ee1fa6">
+<h3><a href="#d-4ad69cf398ee1fa6">MetricReconstruction.homology_inference</a></h3>
+<p>Homology inference (Cohen-Steiner, Edelsbrunner, Harer): let <code>X</code> and <code>Y</code> be subsets of a metric space of Hausdorff distance less than <code>ε</code>, and let the inclusions of the closed <code>a</code>-thickenings of <code>X</code> in the closed <code>b</code>-thickenings, <code>0 &lt; a ≤ b &lt; R</code>, induce isomorphisms in homology, where <code>4ε ≤ R</code>. Then the dimension of the homology group of the closed <code>δ</code>-thickening of <code>X</code>, <code>0 &lt; δ &lt; R</code>, is the rank of the map from the homology group of the closed <code>ε</code>-thickening of <code>Y</code> to that of the <code>3ε</code>-thickening. In the paper <code>R</code> is the homological feature size of <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem homology_inference {E : Type u} [PseudoMetricSpace E] {X Y : Set E} (i : ℕ) {ε R : ℝ}
+    (hXY : hausdorffEDist X Y &lt; ENNReal.ofReal ε)
+    (hR : 4 * ε ≤ R)
+    (hiso : ∀ a b : ℝ, ∀ h : a ≤ b, 0 &lt; a → b &lt; R →
+      IsIso ((fieldSublevelPersistence k i (infDist · X)).map (homOfLE h)))
+    {δ : ℝ} (hδ : 0 &lt; δ) (hδR : δ &lt; R) :
+    Module.rank k ((fieldSublevelPersistence k i (infDist · X)).obj δ) =
+      LinearMap.rank ((fieldSublevelPersistence k i (infDist · Y)).map
+        (homOfLE (by linarith [ENNReal.ofReal_pos.1 (zero_le.trans_lt hXY)] : ε ≤ 3 * ε))).hom</code></pre>
+<div class="actions">
+<a href="../../results/1706.04876/d-4ad69cf398ee1fa6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/MetricReconstruction/SublevelStability.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/papers/1706.04876/Audit.lean#L8629">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../papers/1706.04876/">Metric reconstruction via optimal transport</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricReconstruction.RealPersistence/">MetricReconstruction.RealPersistence</a><span class="ref muted">Mathlib.AlgebraicTopology.SingularHomology.Basic</span><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Abelian</span><span class="ref muted">Mathlib.Algebra.Category.ModuleCat.Colimits</span><span class="ref muted">Mathlib.Topology.ContinuousMap.Compact</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.LinearMap</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

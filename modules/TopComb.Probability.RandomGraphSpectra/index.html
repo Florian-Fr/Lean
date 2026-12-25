@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraphSpectra · TopComb</title>
+<meta name="description" content="Lean module TopComb.Probability.RandomGraphSpectra of TopComb. The spectra of random graphs with independent edges. Let A be the adjacency matrix of a random graph on n vertices whose edges are independent, with edge probabilities p i j that may …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraphSpectra/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Probability.RandomGraphSpectra">
+<meta property="og:description" content="Lean module TopComb.Probability.RandomGraphSpectra of TopComb. The spectra of random graphs with independent edges. Let A be the adjacency matrix of a random graph on n vertices whose edges are independent, with edge probabilities p i j that may …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraphSpectra/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Probability.RandomGraphSpectra">
+<meta name="twitter:description" content="Lean module TopComb.Probability.RandomGraphSpectra of TopComb. The spectra of random graphs with independent edges. Let A be the adjacency matrix of a random graph on n vertices whose edges are independent, with edge probabilities p i j that may …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RandomGraphSpectra</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The spectra of random graphs with independent edges</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>A</code> be the adjacency matrix of a random graph on <code>n</code> vertices whose edges are independent, with edge probabilities <code>p i j</code> that may differ, or more generally the matrix of independent random edge weights in <code>[0, 1]</code>, and let <code>Ā</code> be its mean.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraphSpectra</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-280bf866d9536b42">
+<h3><a href="#d-280bf866d9536b42">TopComb.RandomGraphSpectra.edgeMatrix</a></h3>
+<p>The symmetric matrix with entries <code>w {i, j}</code>.</p><pre class="source" tabindex="0"><code>def edgeMatrix (w : Sym2 n → ℝ) : Matrix n n ℝ := Matrix.of fun i j =&gt; w s(i, j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-123c1d91c5b98cf6">
+<h3><a href="#d-123c1d91c5b98cf6">TopComb.RandomGraphSpectra.bernstein_weighted</a></h3>
+<p>Bernstein's inequality for <code>∑ e, (ξ e - E ξ e) • B e</code> with independent random variables <code>ξ e</code> in <code>[0, 1]</code> and symmetric matrices <code>B e</code>.</p><pre class="source" tabindex="0"><code>theorem bernstein_weighted {ι : Type*} [Fintype ι] {ξ : ι → Ω → ℝ} (hξ : ∀ e, Measurable (ξ e))
+    (h01 : ∀ e ω, ξ e ω ∈ Set.Icc (0 : ℝ) 1) (hind : iIndepFun ξ μ) {B : ι → Matrix n n ℝ}
+    (hBt : ∀ e, (B e)ᵀ = B e) {M : ℝ} (hM0 : 0 ≤ M) (hM : ∀ e, ‖B e‖ ≤ M) {v : ℝ} (hv0 : 0 &lt; v)
+    (hv : ∀ c : ι → ℝ, (∀ e, 0 ≤ c e) → (∀ e, c e ≤ ∫ ω, ξ e ω ∂μ) →
+      ‖∑ e, c e • (B e * B e)‖ ≤ v) {a : ℝ} (ha : 0 &lt; a) :
+    μ.real {ω | a ≤ ‖∑ e, (ξ e ω - ∫ ω, ξ e ω ∂μ) • B e‖} ≤
+      2 * Fintype.card n * Real.exp (-(a ^ 2 / (2 * v + 2 * M * a / 3)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L59">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-41bcff161c868c7d">
+<h3><a href="#d-41bcff161c868c7d">TopComb.RandomGraphSpectra.adjacency_norm</a></h3>
+<p>Concentration of the adjacency matrix. If all expected degrees are at most <code>Δ</code> and <code>4 / 9 * log (2 n / ε) ≤ Δ</code>, then <code>P (√(4 Δ log (2 n / ε)) ≤ ‖A - Ā‖) ≤ ε</code>.</p><pre class="source" tabindex="0"><code>theorem adjacency_norm [Nonempty n] (hξ : ∀ e, Measurable (ξ e))
+    (h01 : ∀ e ω, ξ e ω ∈ Set.Icc (0 : ℝ) 1) (hind : iIndepFun ξ μ)
+    (hA : ∀ ω i j, A ω i j = ξ s(i, j) ω) (hAbar : ∀ i j, Abar i j = ∫ ω, A ω i j ∂μ) {Δ ε : ℝ}
+    (hΔ : ∀ i, ∑ j, Abar i j ≤ Δ) (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1)
+    (hΔε : 4 / 9 * Real.log (2 * Fintype.card n / ε) ≤ Δ) :
+    μ.real {ω | √(4 * Δ * Real.log (2 * Fintype.card n / ε)) ≤ ‖A ω - Abar‖} ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L305">Source · L305 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L66">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7eaaf68edf66519a">
+<h3><a href="#d-7eaaf68edf66519a">TopComb.RandomGraphSpectra.adjacency_eigenvalues</a></h3>
+<p>The spectrum of the adjacency matrix. If all expected degrees are at most <code>Δ</code> and <code>4 / 9 * log (2 n / ε) ≤ Δ</code>, then with probability at least <code>1 - ε</code> the eigenvalues of <code>A</code> and of its mean <code>Ā</code>, in decreasing order, differ by less than <code>√(4 Δ log (2 n / ε))</code>.</p><pre class="source" tabindex="0"><code>theorem adjacency_eigenvalues [Nonempty n] (hξ : ∀ e, Measurable (ξ e))
+    (h01 : ∀ e ω, ξ e ω ∈ Set.Icc (0 : ℝ) 1) (hind : iIndepFun ξ μ)
+    (hA : ∀ ω i j, A ω i j = ξ s(i, j) ω) (hAbar : ∀ i j, Abar i j = ∫ ω, A ω i j ∂μ) {Δ ε : ℝ}
+    (hΔ : ∀ i, ∑ j, Abar i j ≤ Δ) (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1)
+    (hΔε : 4 / 9 * Real.log (2 * Fintype.card n / ε) ≤ Δ) (hAh : ∀ ω, (A ω).IsHermitian)
+    (hAbarh : Abar.IsHermitian) :
+    1 - ε ≤ μ.real {ω | ∀ k, |(hAh ω).eigenvalues₀ k - hAbarh.eigenvalues₀ k| &lt;
+      √(4 * Δ * Real.log (2 * Fintype.card n / ε))}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L348">Source · L348 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9db93aa9d1751790">
+<h3><a href="#d-9db93aa9d1751790">TopComb.RandomGraphSpectra.normalizedLaplacian</a></h3>
+<p>The normalized Laplacian <code>1 - D^(-1/2) A D^(-1/2)</code> of a symmetric matrix <code>A</code> of edge weights, <code>D</code> the diagonal matrix of the row sums of <code>A</code>; the inverse of zero is zero.</p><pre class="source" tabindex="0"><code>noncomputable def normalizedLaplacian (A : Matrix n n ℝ) : Matrix n n ℝ :=
+  1 - diagonal (fun i =&gt; (√(∑ j, A i j))⁻¹) * A * diagonal (fun i =&gt; (√(∑ j, A i j))⁻¹)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9169d9b1eac86442">
+<h3><a href="#d-9169d9b1eac86442">TopComb.RandomGraphSpectra.isHermitian_normalizedLaplacian</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHermitian_normalizedLaplacian {A : Matrix n n ℝ} (hA : Aᵀ = A) :
+    (normalizedLaplacian A).IsHermitian</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L376">Source · L376 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-396129d8f50f2731">
+<h3><a href="#d-396129d8f50f2731">TopComb.RandomGraphSpectra.norm_normalizedLaplacian_sub_le_two</a></h3>
+<p>The normalized Laplacians of two matrices of nonnegative edge weights differ by at most two.</p><pre class="source" tabindex="0"><code>theorem norm_normalizedLaplacian_sub_le_two {A B : Matrix n n ℝ} (hA : Aᵀ = A)
+    (hA0 : ∀ i j, 0 ≤ A i j) (hB : Bᵀ = B) (hB0 : ∀ i j, 0 ≤ B i j) :
+    ‖normalizedLaplacian A - normalizedLaplacian B‖ ≤ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L439">Source · L439 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b08c183971b57f2e">
+<h3><a href="#d-b08c183971b57f2e">TopComb.RandomGraphSpectra.norm_normalizedLaplacian_sub_le</a></h3>
+<p>The comparison of two normalized Laplacians: if <code>a &lt; 2 / 3</code>, the row sums <code>t i</code> of <code>B</code> are positive, the row sums of <code>A</code> differ from <code>t i</code> by less than <code>a * t i</code>, and <code>‖T^(-1/2) (A - B) T^(-1/2)‖ ≤ a</code>, then the normalized Laplacians differ by at most <code>3 a</code>.</p><pre class="source" tabindex="0"><code>theorem norm_normalizedLaplacian_sub_le {A B : Matrix n n ℝ} (hA : Aᵀ = A)
+    (hA0 : ∀ i j, 0 ≤ A i j) (hB0 : ∀ i, 0 &lt; ∑ j, B i j) {a : ℝ} (ha : a &lt; 2 / 3)
+    (h1 : ‖diagonal (fun i =&gt; (√(∑ j, B i j))⁻¹) * (A - B) *
+      diagonal (fun i =&gt; (√(∑ j, B i j))⁻¹)‖ ≤ a)
+    (h2 : ∀ i, |(√(∑ j, B i j))⁻¹ ^ 2 * ∑ j, (A i j - B i j)| ≤ a) :
+    ‖normalizedLaplacian A - normalizedLaplacian B‖ ≤ 3 * a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L449">Source · L449 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d530d48902158e1">
+<h3><a href="#d-4d530d48902158e1">TopComb.RandomGraphSpectra.laplacian_norm</a></h3>
+<p>Concentration of the normalized Laplacian. If all expected degrees are at least <code>δ &gt; 0</code>, then <code>P (3 √(3 log (4 n / ε) / δ) &lt; ‖L - L̄‖) ≤ ε</code>, <code>L</code> and <code>L̄</code> the normalized Laplacians of <code>A</code> and <code>Ā</code>.</p><pre class="source" tabindex="0"><code>theorem laplacian_norm [Nonempty n] (hξ : ∀ e, Measurable (ξ e))
+    (h01 : ∀ e ω, ξ e ω ∈ Set.Icc (0 : ℝ) 1) (hind : iIndepFun ξ μ)
+    (hA : ∀ ω i j, A ω i j = ξ s(i, j) ω) (hAbar : ∀ i j, Abar i j = ∫ ω, A ω i j ∂μ) {δ ε : ℝ}
+    (hδ0 : 0 &lt; δ) (hδ : ∀ i, δ ≤ ∑ j, Abar i j) (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1) :
+    μ.real {ω | 3 * √(3 * Real.log (4 * Fintype.card n / ε) / δ) &lt;
+      ‖normalizedLaplacian (A ω) - normalizedLaplacian Abar‖} ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L535">Source · L535 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L80">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e31be8211cda3e81">
+<h3><a href="#d-e31be8211cda3e81">TopComb.RandomGraphSpectra.laplacian_eigenvalues</a></h3>
+<p>The spectrum of the normalized Laplacian. If all expected degrees are at least <code>δ &gt; 0</code>, then with probability at least <code>1 - ε</code> the eigenvalues of the normalized Laplacians of <code>A</code> and of its mean <code>Ā</code>, in decreasing order, differ by at most <code>3 √(3 log (4 n / ε) / δ)</code>.</p><pre class="source" tabindex="0"><code>theorem laplacian_eigenvalues [Nonempty n] (hξ : ∀ e, Measurable (ξ e))
+    (h01 : ∀ e ω, ξ e ω ∈ Set.Icc (0 : ℝ) 1) (hind : iIndepFun ξ μ)
+    (hA : ∀ ω i j, A ω i j = ξ s(i, j) ω) (hAbar : ∀ i j, Abar i j = ∫ ω, A ω i j ∂μ) {δ ε : ℝ}
+    (hδ0 : 0 &lt; δ) (hδ : ∀ i, δ ≤ ∑ j, Abar i j) (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1)
+    (hAh : ∀ ω, (normalizedLaplacian (A ω)).IsHermitian)
+    (hAbarh : (normalizedLaplacian Abar).IsHermitian) :
+    1 - ε ≤ μ.real {ω | ∀ k, |(hAh ω).eigenvalues₀ k - hAbarh.eigenvalues₀ k| ≤
+      3 * √(3 * Real.log (4 * Fintype.card n / ε) / δ)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L613">Source · L613 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f24ebe4bc7e5b771">
+<h3><a href="#d-f24ebe4bc7e5b771">TopComb.RandomGraphSpectra.simpleGraph_adjacency_eigenvalues</a></h3>
+<p>The spectrum of the adjacency matrix of a random graph with independent edges. If all expected degrees are at most <code>Δ</code> and <code>4 / 9 * log (2 n / ε) ≤ Δ</code>, then with probability at least <code>1 - ε</code> the eigenvalues of the adjacency matrix and of its mean, in decreasing order, differ by less than <code>√(4 Δ log (2 n / ε))</code>.</p><pre class="source" tabindex="0"><code>theorem simpleGraph_adjacency_eigenvalues [Nonempty n]
+    (hG : ∀ e : Sym2 n, MeasurableSet {ω | e ∈ (G ω).edgeSet})
+    (hind : iIndepSet (fun e : Sym2 n =&gt; {ω | e ∈ (G ω).edgeSet}) μ)
+    (hAbar : ∀ i j, Abar i j = μ.real {ω | (G ω).Adj i j}) {Δ ε : ℝ} (hΔ : ∀ i, ∑ j, Abar i j ≤ Δ)
+    (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1) (hΔε : 4 / 9 * Real.log (2 * Fintype.card n / ε) ≤ Δ)
+    (hAh : ∀ ω, ((G ω).adjMatrix ℝ).IsHermitian) (hAbarh : Abar.IsHermitian) :
+    1 - ε ≤ μ.real {ω | ∀ k, |(hAh ω).eigenvalues₀ k - hAbarh.eigenvalues₀ k| &lt;
+      √(4 * Δ * Real.log (2 * Fintype.card n / ε))}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L661">Source · L661 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L94">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-afbb7cc7854e58d5">
+<h3><a href="#d-afbb7cc7854e58d5">TopComb.RandomGraphSpectra.simpleGraph_laplacian_eigenvalues</a></h3>
+<p>The spectrum of the normalized Laplacian of a random graph with independent edges. If all expected degrees are at least <code>δ &gt; 0</code>, then with probability at least <code>1 - ε</code> the eigenvalues of the normalized Laplacians of the random graph and of the matrix of edge probabilities, in decreasing order, differ by at most <code>3 √(3 log (4 n / ε) / δ)</code>.</p><pre class="source" tabindex="0"><code>theorem simpleGraph_laplacian_eigenvalues [Nonempty n]
+    (hG : ∀ e : Sym2 n, MeasurableSet {ω | e ∈ (G ω).edgeSet})
+    (hind : iIndepSet (fun e : Sym2 n =&gt; {ω | e ∈ (G ω).edgeSet}) μ)
+    (hAbar : ∀ i j, Abar i j = μ.real {ω | (G ω).Adj i j}) {δ ε : ℝ} (hδ0 : 0 &lt; δ)
+    (hδ : ∀ i, δ ≤ ∑ j, Abar i j) (hε0 : 0 &lt; ε) (hε1 : ε &lt; 1)
+    (hAh : ∀ ω, (normalizedLaplacian ((G ω).adjMatrix ℝ)).IsHermitian)
+    (hAbarh : (normalizedLaplacian Abar).IsHermitian) :
+    1 - ε ≤ μ.real {ω | ∀ k, |(hAh ω).eigenvalues₀ k - hAbarh.eigenvalues₀ k| ≤
+      3 * √(3 * Real.log (4 * Fintype.card n / ε) / δ)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/Probability/RandomGraphSpectra.lean#L677">Source · L677 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/RandomGraphSpectra.lean#L101">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Matrix.Spectrum</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.AdjMatrix</span><a class="ref" href="../../modules/TopComb.Probability.MatrixBernstein/">TopComb.Probability.MatrixBernstein</a><span class="ref muted">Mathlib.Algebra.Order.Star.Real</span><span class="ref muted">Mathlib.MeasureTheory.Constructions.BorelSpace.Metric</span><span class="ref muted">Mathlib.MeasureTheory.Integral.IntegrableOn</span><span class="ref muted">Mathlib.MeasureTheory.Integral.Bochner.Set</span><span class="ref muted">TauCeti.Analysis.InnerProductSpace.CourantFischer</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

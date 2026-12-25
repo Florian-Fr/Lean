@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ConfigurationBundle.PairMap · TopComb</title>
+<meta name="description" content="Lean module TopComb.ConfigurationBundle.PairMap of TopComb. The bundle over the unions of two configurations. Let A_s, B_s : ℝ^d → ℝ^d be continuous families of injective maps with disjoint images.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ConfigurationBundle.PairMap/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ConfigurationBundle.PairMap">
+<meta property="og:description" content="Lean module TopComb.ConfigurationBundle.PairMap of TopComb. The bundle over the unions of two configurations. Let A_s, B_s : ℝ^d → ℝ^d be continuous families of injective maps with disjoint images.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ConfigurationBundle.PairMap/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ConfigurationBundle.PairMap">
+<meta name="twitter:description" content="Lean module TopComb.ConfigurationBundle.PairMap of TopComb. The bundle over the unions of two configurations. Let A_s, B_s : ℝ^d → ℝ^d be continuous families of injective maps with disjoint images.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PairMap</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The bundle over the unions of two configurations</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>A_s, B_s : ℝ^d → ℝ^d</code> be continuous families of injective maps with disjoint images. They give the map <code>S × F(ℝ^d, n)/𝔖_n × F(ℝ^d, n')/𝔖_{n'} → F(ℝ^d, n + n')/𝔖_{n+n'}</code>, <code>(s, {pᵢ}, {qⱼ}) ↦ {A_s pᵢ} ∪ {B_s qⱼ}</code> (<code>Configuration.pairMap</code>). The pullback of <code>ξ_{ℝ^d,n+n'}</code> is the external sum of <code>ξ_{ℝ^d,n}</code> and <code>ξ_{ℝ^d,n'}</code> (<code>Configuration.pairFiberMap</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ConfigurationBundle.PairMap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-5fb815fba81f12f3">
+<h3><a href="#d-5fb815fba81f12f3">TopComb.Configuration.appendConf</a></h3>
+<p>The configuration <code>(A_s p₁, …, A_s p_n, B_s q₁, …, B_s q_{n'})</code>.</p><pre class="source" tabindex="0"><code>def appendConf : C(S × (Conf d n × Conf d n&#39;), Conf d (n + n&#39;)) where
+  toFun z := ⟨Fin.append (fun i ↦ A (z.1, z.2.1.1 i)) (fun j ↦ B (z.1, z.2.2.1 j)),
+    Fin.append_injective_iff.2 ⟨(hA z.1).comp z.2.1.2, (hB z.1).comp z.2.2.2, fun _ _ ↦ hAB _ _ _⟩⟩
+  continuous_toFun := by
+    refine (continuous_pi fun i ↦ ?_).subtype_mk _
+    induction i using Fin.addCases with
+    | left i =&gt;
+      simp only [Fin.append_left]
+      exact A.continuous.comp (continuous_fst.prodMk ((continuous_apply i).comp
+        (continuous_subtype_val.comp (continuous_fst.comp continuous_snd))))
+    | right j =&gt;
+      simp only [Fin.append_right]
+      exact B.continuous.comp (continuous_fst.prodMk ((continuous_apply j).comp
+        (continuous_subtype_val.comp (continuous_snd.comp continuous_snd))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ffbaab10bebe61b">
+<h3><a href="#d-9ffbaab10bebe61b">TopComb.Configuration.appendConf_castAdd</a></h3>
+<pre class="source" tabindex="0"><code>theorem appendConf_castAdd (s : S) (p : Conf d n) (q : Conf d n&#39;) (i : Fin n) :
+    (appendConf A B hA hB hAB (s, p, q)).1 (Fin.castAdd n&#39; i) = A (s, p.1 i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14d5ec07c90bd9b1">
+<h3><a href="#d-14d5ec07c90bd9b1">TopComb.Configuration.appendConf_natAdd</a></h3>
+<pre class="source" tabindex="0"><code>theorem appendConf_natAdd (s : S) (p : Conf d n) (q : Conf d n&#39;) (j : Fin n&#39;) :
+    (appendConf A B hA hB hAB (s, p, q)).1 (Fin.natAdd n j) = B (s, q.1 j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-638f0214b3babaec">
+<h3><a href="#d-638f0214b3babaec">TopComb.Configuration.pairProj</a></h3>
+<p>The projection <code>S × (F(ℝ^d, n) × F(ℝ^d, n')) → S × (F(ℝ^d, n)/𝔖_n × F(ℝ^d, n')/𝔖_{n'})</code>.</p><pre class="source" tabindex="0"><code>def pairProj :
+    C(S × (Conf d n × Conf d n&#39;), S × (UnorderedEuclidean d n × UnorderedEuclidean d n&#39;)) :=
+  (ContinuousMap.id S).prodMap ((proj d n).prodMap (proj d n&#39;))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0186191f0822cb94">
+<h3><a href="#d-0186191f0822cb94">TopComb.Configuration.isOpenQuotientMap_pairProj</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpenQuotientMap_pairProj : IsOpenQuotientMap (pairProj d n n&#39; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1bd294b0452c2dc">
+<h3><a href="#d-e1bd294b0452c2dc">TopComb.Configuration.factorsThrough_appendConf</a></h3>
+<pre class="source" tabindex="0"><code>theorem factorsThrough_appendConf : Function.FactorsThrough
+    ((proj d (n + n&#39;)).comp (appendConf A B hA hB hAB)) (pairProj d n n&#39; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07542a395425ad0c">
+<h3><a href="#d-07542a395425ad0c">TopComb.Configuration.pairMap</a></h3>
+<p>The map <code>(s, {pᵢ}, {qⱼ}) ↦ {A_s pᵢ} ∪ {B_s qⱼ}</code>.</p><pre class="source" tabindex="0"><code>def pairMap : C(S × (UnorderedEuclidean d n × UnorderedEuclidean d n&#39;),
+    UnorderedEuclidean d (n + n&#39;)) :=
+  isOpenQuotientMap_pairProj.isQuotientMap.lift _ (factorsThrough_appendConf A B hA hB hAB)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationBundle.lean#L120">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b2178d0af2f778b2">
+<h3><a href="#d-b2178d0af2f778b2">TopComb.Configuration.pairMap_proj</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairMap_proj (s : S) (p : Conf d n) (q : Conf d n&#39;) :
+    pairMap A B hA hB hAB (s, proj d n p, proj d n&#39; q) =
+      proj d (n + n&#39;) (appendConf A B hA hB hAB (s, p, q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L97">Source · L97 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationBundle.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffa455332699a9f8">
+<h3><a href="#d-ffa455332699a9f8">TopComb.Configuration.compFamily</a></h3>
+<p>The family of maps <code>x ↦ g''(A_s x)</code>.</p><pre class="source" tabindex="0"><code>def compFamily : C(S × Vec d, W&#39;&#39;) := (⟨g&#39;&#39;, hg&#39;&#39;.1⟩ : C(Vec d, W&#39;&#39;)).comp A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48044ab98db9694b">
+<h3><a href="#d-48044ab98db9694b">TopComb.Configuration.pairOperator</a></h3>
+<p>The linear maps <code>(∑ vᵢ g(pᵢ), ∑ wⱼ g'(qⱼ)) ↦ ∑ vᵢ g''(A_s pᵢ) + ∑ wⱼ g''(B_s qⱼ)</code>.</p><pre class="source" tabindex="0"><code>def pairOperator : C(S × (UnorderedEuclidean d n × UnorderedEuclidean d n&#39;),
+    WithLp 2 (W × W&#39;) →L[ℝ] W&#39;&#39;) where
+  toFun z := (evalMap hg (compFamily A hg&#39;&#39;) (z.1, z.2.1)).comp (WithLp.fstL 2 ℝ W W&#39;) +
+    (evalMap hg&#39; (compFamily B hg&#39;&#39;) (z.1, z.2.2)).comp (WithLp.sndL 2 ℝ W W&#39;)
+  continuous_toFun := by
+    refine .add (.clm_comp ((evalMap hg _).continuous.comp ?_) continuous_const)
+      (.clm_comp ((evalMap hg&#39; _).continuous.comp ?_) continuous_const) &lt;;&gt; fun_prop</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e612bcb89e2c8b94">
+<h3><a href="#d-e612bcb89e2c8b94">TopComb.Configuration.pairOperator_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairOperator_apply (s : S) (x : UnorderedEuclidean d n) (y : UnorderedEuclidean d n&#39;)
+    (w : WithLp 2 (W × W&#39;)) : pairOperator A B hg hg&#39; hg&#39;&#39; (s, x, y) w =
+      evalMap hg (compFamily A hg&#39;&#39;) (s, x) w.fst + evalMap hg&#39; (compFamily B hg&#39;&#39;) (s, y) w.snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e8ca0c6b2c8176a">
+<h3><a href="#d-1e8ca0c6b2c8176a">TopComb.Configuration.pairOperator_regularOp</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairOperator_regularOp (s : S) (p : Conf d n) (q : Conf d n&#39;)
+    (v : EuclideanSpace ℝ (Fin n)) (w : EuclideanSpace ℝ (Fin n&#39;)) :
+    pairOperator A B hg hg&#39; hg&#39;&#39; (s, proj d n p, proj d n&#39; q)
+        (WithLp.toLp 2 (regularOp hg p v, regularOp hg&#39; q w)) =
+      regularOp hg&#39;&#39; (appendConf A B hA hB hAB (s, p, q)) (WithLp.toLp 2 (Fin.append v w))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2471392b5010dc6c">
+<h3><a href="#d-2471392b5010dc6c">TopComb.Configuration.exists_of_mem_fiber_prodSum</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_of_mem_fiber_prodSum {p : Conf d n} {q : Conf d n&#39;} {w : WithLp 2 (W × W&#39;)}
+    (hw : w ∈ ((regularBundle hg).prodSum (regularBundle hg&#39;)).fiber (proj d n p, proj d n&#39; q)) :
+    ∃ v v&#39;, w = WithLp.toLp 2 (regularOp hg p v, regularOp hg&#39; q v&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c80d3d042dd720f">
+<h3><a href="#d-6c80d3d042dd720f">TopComb.Configuration.pairOperator_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairOperator_mem (s : S) (p : Conf d n) (q : Conf d n&#39;) {w : WithLp 2 (W × W&#39;)}
+    (hw : w ∈ ((regularBundle hg).prodSum (regularBundle hg&#39;)).fiber (proj d n p, proj d n&#39; q)) :
+    pairOperator A B hg hg&#39; hg&#39;&#39; (s, proj d n p, proj d n&#39; q) w ∈
+      (regularBundle hg&#39;&#39;).fiber (pairMap A B hA hB hAB (s, proj d n p, proj d n&#39; q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d69ceb725c08bf0">
+<h3><a href="#d-1d69ceb725c08bf0">TopComb.Configuration.pairOperator_injOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairOperator_injOn (s : S) (p : Conf d n) (q : Conf d n&#39;) {w : WithLp 2 (W × W&#39;)}
+    (hw : w ∈ ((regularBundle hg).prodSum (regularBundle hg&#39;)).fiber (proj d n p, proj d n&#39; q))
+    (h0 : pairOperator A B hg hg&#39; hg&#39;&#39; (s, proj d n p, proj d n&#39; q) w = 0) : w = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a8daf5e1a28ce7b">
+<h3><a href="#d-3a8daf5e1a28ce7b">TopComb.Configuration.pairFiberMap</a></h3>
+<p>The bundle over the unions of two configurations. The map of the external sum of the bundles over <code>F(ℝ^d, n)/𝔖_n</code> and <code>F(ℝ^d, n')/𝔖_{n'}</code> to the bundle over <code>F(ℝ^d, n + n')/𝔖_{n+n'}</code>, over the map <code>(s, {pᵢ}, {qⱼ}) ↦ {A_s pᵢ} ∪ {B_s qⱼ}</code>.</p><pre class="source" tabindex="0"><code>def pairFiberMap : FiberMap (pairMap (n := n) (n&#39; := n&#39;) A B hA hB hAB)
+    (((regularBundle hg).prodSum (regularBundle hg&#39;)).pullback .snd) (regularBundle hg&#39;&#39;) where
+  op := pairOperator A B hg hg&#39; hg&#39;&#39;
+  mem z w hw := by
+    obtain ⟨⟨s, p, q⟩, rfl⟩ := isOpenQuotientMap_pairProj.surjective z
+    rw [fiber_pullback] at hw
+    exact pairOperator_mem A B hA hB hAB hg hg&#39; hg&#39;&#39; s p q hw
+  inj z w hw h0 := by
+    obtain ⟨⟨s, p, q⟩, rfl⟩ := isOpenQuotientMap_pairProj.surjective z
+    rw [fiber_pullback] at hw
+    exact pairOperator_injOn A B hA hB hAB hg hg&#39; hg&#39;&#39; s p q hw h0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L178">Source · L178 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationBundle.lean#L130">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6e1d9542aeeb86d8">
+<h3><a href="#d-6e1d9542aeeb86d8">TopComb.Configuration.ballMap</a></h3>
+<p>The homeomorphism <code>σ</code> of <code>ℝ^d</code> with the open unit ball, as a map <code>ℝ^d → ℝ^d</code>.</p><pre class="source" tabindex="0"><code>def ballMap : C(Vec d, Vec d) :=
+  ⟨fun x ↦ (Homeomorph.unitBall x : Metric.ball (0 : Vec d) 1),
+    continuous_subtype_val.comp Homeomorph.unitBall.continuous⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4fd861faeb4a7253">
+<h3><a href="#d-4fd861faeb4a7253">TopComb.Configuration.ballMap_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem ballMap_injective : Function.Injective (ballMap d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a1581ff90abd447">
+<h3><a href="#d-3a1581ff90abd447">TopComb.Configuration.norm_ballMap_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_ballMap_lt (x : Vec d) : ‖ballMap d x‖ &lt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95f1c0a31876e55d">
+<h3><a href="#d-95f1c0a31876e55d">TopComb.Configuration.nearMap</a></h3>
+<p>The map <code>(s, x) ↦ s + σ(x)/2</code>, where <code>σ</code> is the homeomorphism of <code>ℝ^d</code> with the open unit ball.</p><pre class="source" tabindex="0"><code>def nearMap : C(Vec d × Vec d, Vec d) :=
+  ⟨fun z ↦ z.1 + (2 : ℝ)⁻¹ • ballMap d z.2, by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2193422f2dcfddfe">
+<h3><a href="#d-2193422f2dcfddfe">TopComb.Configuration.nearMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem nearMap_apply (s x : Vec d) : nearMap d (s, x) = s + (2 : ℝ)⁻¹ • ballMap d x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fa01b35e251dce7">
+<h3><a href="#d-3fa01b35e251dce7">TopComb.Configuration.nearMap_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem nearMap_injective (s : Vec d) : Function.Injective fun x ↦ nearMap d (s, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c5cfad912576fd9">
+<h3><a href="#d-7c5cfad912576fd9">TopComb.Configuration.nearMap_ne</a></h3>
+<p>The images of the embeddings for <code>s</code> and <code>-s</code> are disjoint, if <code>s</code> is a unit vector.</p><pre class="source" tabindex="0"><code>theorem nearMap_ne {s : Vec d} (hs : ‖s‖ = 1) (x y : Vec d) :
+    nearMap d (s, x) ≠ nearMap d (-s, y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/TopComb/ConfigurationBundle/PairMap.lean#L225">Source · L225 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/lib/Audit/ConfigurationBundle.lean#L135">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/equivariant-cohomology-configuration-spaces/">Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Normed.Module.Ball.Homeomorph</span><a class="ref" href="../../modules/TopComb.ConfigurationBundle.Basic/">TopComb.ConfigurationBundle.Basic</a><a class="ref" href="../../modules/TopComb.WreathSquare.Bundle/">TopComb.WreathSquare.Bundle</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConfigurationBundle.TowerMap/">TopComb.ConfigurationBundle.TowerMap</a><a class="ref" href="../../modules/TopComb.ConfigurationRestriction.LineHomotopy/">TopComb.ConfigurationRestriction.LineHomotopy</a><a class="ref" href="../../modules/TopComb.WreathSquare.ConfigurationSquare/">TopComb.WreathSquare.ConfigurationSquare</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/a9038c49b33d8e0b2fe3c45a7f0c33842470510d">a9038c4</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/a9038c49b33d8e0b2fe3c45a7f0c33842470510d/README.md#license">Apache License 2.0</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
