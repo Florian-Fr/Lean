@@ -60,7 +60,10 @@ window.addEventListener("hashchange", showTarget);
 const filter = document.querySelector("[data-filter]");
 if (filter) {
   const items = Array.from(document.querySelectorAll("[data-item]"));
-  const text = items.map(item => normalize(item.textContent + " " + (item.dataset.terms || "")));
+  // Without the lists of papers that use a declaration: their titles do not describe it.
+  const words = item => Array.from(item.childNodes).filter(n => !(n.classList?.contains("users")))
+    .map(n => n.textContent).join(" ");
+  const text = items.map(item => normalize(words(item) + " " + (item.dataset.terms || "")));
   const update = () => {
     const terms = normalize(filter.value).split(" ");
     let count = 0;

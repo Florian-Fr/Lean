@@ -6,6 +6,7 @@
   const status = document.querySelector("#status");
   const more = document.querySelector("#more");
   const empty = document.querySelector("#empty");
+  const partial = document.querySelector("#partial");
   const params = new URLSearchParams(location.search);
   const base = document.body.dataset.base;
   const pageSize = 25;
@@ -22,7 +23,9 @@
 
   function add(rows) {
     for (const [type, title, detail, path, terms, keys = [], cites = [], papers = [], authors = "", lead = ""] of rows) {
-      index.push({type, title, detail, path, papers, lead, keys: keys.map(normalize), cites, authors: normalize(authors),
+      // The id of an entry on changes, "1803.11516-3.13", differs from the citation "1803.11516 3.13" by its hyphen.
+      const id = type === "Change" ? keys[0].toLowerCase() : "";
+      index.push({type, title, detail, path, papers, lead, id, keys: id ? [] : keys.map(normalize), cites, authors: normalize(authors),
         name: normalize(title), identifier: normalize(detail.split("  ·  ")[0]),
         match: normalize(title + " " + detail + " " + terms + " " + lead)});
     }
@@ -55,14 +58,20 @@
       .trim();
   }
 
-  function rank(item, q, words, citation) {
+  // Words of a query at the beginning of words: "index" is in "Fadell–Husseini index" and not in "coindex".
+  const startsWords = (text, words) => words.every(w => (" " + text).includes(" " + w));
+
+  function rank(item, q, words, citation, raw) {
     if (kind && item.type !== kind) return 0;
     if (!q) return item.type === "Topic" ? 8 : item.type === "Paper" ? 6 : item.type === "Literature" ? 4 : 2;
     if (item.keys.includes(q)) return 120;
-    if (citation) return item.cites.includes(q) ? 108 : 0;
+    if (item.id && item.id === raw.toLowerCase()) return 121;
+    // The result page of a printed statement comes before an entry on its changes.
+    const later = item.type === "Change" ? 1 : 0;
+    if (citation) return item.cites.includes(q) ? 108 - later : 0;
     if (item.identifier === q) return 115;
     if (/^\d+\.\d+$/.test(q) && !/^\d{4}\.\d{4,5}$/.test(q)) {
-      return item.cites.some(ref => ref.endsWith(" " + q)) ? 100 : 0;
+      return item.cites.some(ref => ref.endsWith(" " + q)) ? 100 - later : 0;
     }
     if (item.name === q) return 106;
     if (!words.every(w => hasTerm(item.match, w))) return 0;
@@ -71,20 +80,50 @@
     if (item.type === "Paper" && words.every(w => item.name.includes(w))) return 96;
     if (item.type === "Literature" && words.every(w => item.name.includes(w))) return 95;
     if (item.authors && words.every(w => item.authors.includes(w))) return 94;
+    // An entry of the catalogue whose title has all words of a query of several words, before the
+    // declarations whose names or descriptions have them.
+    if (item.type === "Catalogue" && words.length > 1 && startsWords(item.name, words)) return 93;
     if (item.name.startsWith(q)) return 92;
     if (item.name.includes(q)) return 87;
     if (words.every(w => item.name.includes(w))) return 82;
     if (item.identifier.includes(q)) return 76;
     if (item.type === "Topic") return 71;
+    if (item.type === "Catalogue") return startsWords(item.match, words) ? 70 : 50;
     if (item.keys.length && item.type === "Theorem") return 67;
     return item.match.includes(q) ? 56 : 43;
+  }
+
+  // Words that say nothing about the subject of a query.
+  const FUNCTION_WORDS = new Set(("a an and are as at be between by do does each every for from has have how if in into is it "
+    + "its of on or some such than that the their there these this to what when where which whose with").split(" "));
+  // A word counts if a word of the entry begins with it: "sphere" is in "spheres", "ball" is not in "football".
+  const hasWord = (text, word) => hasTerm(text, word) && (" " + text).includes(" " + word);
+
+  // When no entry has all words of a query of several words: the entries with the most of them, if these
+  // are at least half. Among equals those with more of the words in the title come first, then the
+  // topics, papers and results before the modules and declarations.
+  function mostWords(words) {
+    words = [...new Set(words)].filter(w => !FUNCTION_WORDS.has(w));
+    if (words.length < 2) return [];
+    let most = Math.ceil(words.length / 2), found = [];
+    for (const item of index) {
+      if (kind && item.type !== kind) continue;
+      const missing = words.filter(w => !hasWord(item.match, w));
+      const count = words.length - missing.length;
+      if (count < most) continue;
+      if (count > most) { most = count; found = []; }
+      const titled = words.filter(w => hasWord(item.name, w)).length;
+      const listed = !["Theorem", "Definition", "Alias", "Module"].includes(item.type) || item.keys.length && item.type !== "Module";
+      found.push({item, missing, words: words.length, score: titled + (listed ? 0.5 : 0)});
+    }
+    return found;
   }
 
   function append(count) {
     const end = Math.min(shown + count, results.length);
     const fragment = document.createDocumentFragment();
     for (; shown < end; ++shown) {
-      const item = results[shown].item;
+      const {item, missing} = results[shown];
       const link = document.createElement("a");
       link.className = "row match";
       const url = new URL(base + item.path, location.href);
@@ -102,6 +141,12 @@
         gist.className = "gist";
         gist.textContent = item.lead;
         link.append(gist);
+      }
+      if (missing?.length) {
+        const without = document.createElement("p");
+        without.className = "without";
+        without.textContent = "Not found here: " + missing.join(", ");
+        link.append(without);
       }
       if (/^(?:(?:theorem|lemma|corollary|proposition|definition|remark)\s+)?\d/i.test(normalizeQuery(input.value))) {
         for (const [pid, name] of new Map(item.papers)) {
@@ -129,12 +174,14 @@
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
     // Citation mappings all live in the small index. Leave their links in place
     // while the user tabs through them, even on a slow connection.
-    if (!citation && !["Paper", "Topic", "Literature", "Family"].includes(kind) && (q || kind)) loadMoreIndexes();
+    if (!citation && !["Paper", "Topic", "Literature", "Catalogue", "Family"].includes(kind) && (q || kind)) loadMoreIndexes();
     results = [];
     for (const item of index) {
-      const score = rank(item, q, words, citation);
+      const score = rank(item, q, words, citation, raw);
       if (score) results.push({item,score});
     }
+    const some = !results.length && !loading && !citation && words.length > 1;
+    if (some) results = mostWords(words);
     results.sort((a,b) => b.score - a.score);
     if (citation && results[0]?.score === 120) results = results.filter(r => r.score === 120);
     const focus = matches.contains(document.activeElement) ? document.activeElement.href : null;
@@ -149,6 +196,12 @@
       loading ? "Loading modules and declarations…" :
       (!q && !kind) ? "Browse topics and selected results, or enter a search." :
       results.length.toLocaleString() + (results.length === 1 ? " result" : " results");
+    partial.hidden = !some || !results.length;
+    if (!partial.hidden) {
+      const {missing, words: all} = results[0];
+      const count = `${results.length.toLocaleString()} result${results.length === 1 ? "" : "s"} with ${all - missing.length} of ${all} words.`;
+      status.textContent = `No result has all words. ${count}${failed ? " " + status.textContent : ""}`;
+    }
     empty.hidden = loading || results.length > 0;
     if (!reset && !loading && history.state?.y) window.scrollTo(0, history.state.y);
   }
