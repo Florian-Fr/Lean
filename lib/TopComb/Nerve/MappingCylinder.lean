@@ -41,7 +41,7 @@ section FullSub
 variable {ι : Type*}
 
 /-- The full subcomplex of a precomplex `P` on a set `s` of vertices: the faces of `P` contained
-in `s`. The vertex type is unchanged. -/
+in `s`. The vertex type is unchanged. For order complexes see `TopComb.chainComplex`. -/
 def fullSub (P : PreAbstractSimplicialComplex ι) (s : Set ι) : PreAbstractSimplicialComplex ι where
   faces := {σ | σ ∈ P ∧ (σ : Set ι) ⊆ s}
   isRelLowerSet_faces := by

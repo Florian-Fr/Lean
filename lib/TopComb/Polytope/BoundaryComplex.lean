@@ -167,7 +167,8 @@ theorem finrank_vectorSpan_convexHull {τ : Finset E}
 
 /-! ### Simplicial polytopes and their boundary complexes -/
 
-/-- A polytope is simplicial if the vertices of each proper face are affinely independent. -/
+/-- A polytope is simplicial if the vertices of each proper face are affinely independent. For
+simplicial arrangements of hyperplanes see `TopComb.AffineArrangement.IsSimplicial`. -/
 def IsSimplicial (P : Set E) : Prop :=
   ∀ G, Convex.IsFace P G → G ≠ P → AffineIndependent ℝ ((↑) : ↥(P.extremePoints ℝ ∩ G) → E)
 

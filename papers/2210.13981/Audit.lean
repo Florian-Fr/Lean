@@ -187,3 +187,21 @@ info: 'UnitSphereFib.eq_zero_or_one_or_three_or_seven_of_isSkewFibration' depend
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms UnitSphereFib.eq_zero_or_one_or_three_or_seven_of_isSkewFibration
+
+#check UnitSphereFib.UnitSphere.reflection_mem_carrier
+
+/--
+info: 'UnitSphereFib.UnitSphere.reflection_mem_carrier' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UnitSphereFib.UnitSphere.reflection_mem_carrier
+
+#check UnitSphereFib.not_isFibration_univ
+
+/--
+info: 'UnitSphereFib.not_isFibration_univ' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms UnitSphereFib.not_isFibration_univ

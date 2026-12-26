@@ -33,7 +33,8 @@ namespace Stage
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- `K` is **pure** with top simplices of `c` vertices. -/
+/-- `K` is **pure** with top simplices of `c` vertices. For `c = d + 1` this is
+`PreAbstractSimplicialComplex.IsPure` for the dimension `d`. -/
 def IsPure (K : SimplicialComplex ℝ E) (c : ℕ) : Prop :=
   ∀ s ∈ K.faces, ∃ d ∈ K.faces, d.card = c ∧ s ⊆ d
 

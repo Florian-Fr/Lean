@@ -3,6 +3,7 @@ module
 public import TopComb.Homotopy.MooreSpaces.ExcisionLift
 public import TopComb.Homotopy.MooreSpaces.ConeHomology
 import TopComb.Homotopy.FiniteGeneration.Serre
+import TopComb.Homotopy.HomotopyGroupVanishing
 import TauCeti.AlgebraicTopology.Sphere.CubeQuotient
 import TauCeti.AlgebraicTopology.Sphere.HomotopyGroup
 import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
@@ -96,12 +97,6 @@ theorem isNConnected_of_subsingleton (f : C(X, Y)) (n : ℕ) [Nonempty X]
   injective k hk x := have := hX k hk x; Function.injective_of_subsingleton _
   surjective k hk x := have := hY k hk (f x); fun b ↦ ⟨⟦GenLoop.const⟧, Subsingleton.elim _ _⟩
 
-theorem subsingleton_homotopyGroup_of_homotopyEquiv [Finite N]
-    (e : ContinuousMap.HomotopyEquiv X Y) (x : X)
-    (h : ∀ y, Subsingleton (HomotopyGroup N Y y)) : Subsingleton (HomotopyGroup N X x) :=
-  have := h (e.toFun x)
-  (HomotopyGroup.map_bijective_of_homotopyEquiv e x).1.subsingleton
-
 /-- The intersection of two subsets, as a subset of one of them. -/
 def interHomeomorph {X : Type} [TopologicalSpace X] (A B : Set X) :
     ((↑) ⁻¹' B : Set A) ≃ₜ (A ∩ B : Set X) where
@@ -120,7 +115,7 @@ theorem isNConnected_inter (A B : Set X) {P : Type} [TopologicalSpace P]
   have e' := (interHomeomorph A B).toHomotopyEquiv.trans e
   have : Nonempty ((↑) ⁻¹' B : Set A) := ‹Nonempty P›.map e'.invFun
   exact isNConnected_of_subsingleton _ _
-    (fun k hk x ↦ subsingleton_homotopyGroup_of_homotopyEquiv e' x (hP k hk)) hA
+    (fun k hk x ↦ subsingleton_homotopyGroup_of_homotopyEquiv e' (hP k hk) x) hA
 
 /-- Every map of a sphere into a path connected space is homotopic to one that is given by a
 generalized loop at a prescribed point. -/
@@ -183,8 +178,8 @@ theorem isNConnected_outer : (ContinuousMap.subtypeVal
   have := nonempty_sphere (k + 2)
   isNConnected_inter _ _ (overlapEquiv f) _
     (fun _ hj ↦ subsingleton_homotopyGroup_sphere (by omega))
-    fun _ hj x ↦ subsingleton_homotopyGroup_of_homotopyEquiv (outerEquiv f) x
-      (subsingleton_homotopyGroup_sphere (by omega))
+    fun _ hj x ↦ subsingleton_homotopyGroup_of_homotopyEquiv (outerEquiv f)
+      (subsingleton_homotopyGroup_sphere (by omega)) x
 
 theorem isNConnected_inner : (ContinuousMap.subtypeVal
     ((↑) ⁻¹' outer f : Set (inner f))).IsNConnected (k + 2) :=

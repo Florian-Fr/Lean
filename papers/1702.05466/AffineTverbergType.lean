@@ -7,4 +7,6 @@ public import AffineTverbergType.Chessboard
 public import AffineTverbergType.SymmetricChessboard
 public import AffineTverbergType.Section3
 public import AffineTverbergType.Section4
+public import AffineTverbergType.LowDimensions
+public import AffineTverbergType.LowDimensionsSharp
 public import AffineTverbergType.Remarks

@@ -8,6 +8,12 @@ Every result is proved without `sorry` and depends only on the axioms `propext`,
 `Classical.choice` and `Quot.sound`: each package has an audit that prints its main statements
 and checks their axioms, and its `scripts/verify.sh` replays every module through Lean's kernel.
 
+**Website: [florian-fr.github.io/Lean](https://florian-fr.github.io/Lean/)**, with a search by
+subject and by name, the statement of each result next to its Lean form, and the differences from
+the printed statements. [Get started](https://florian-fr.github.io/Lean/get-started/) explains how to
+use the library in a project of your own. How to cite a result:
+[website](https://florian-fr.github.io/Lean/about/#cite), [`CITATION.cff`](CITATION.cff).
+
 ## Papers
 
 Each paper is a Lake package in `papers/<arXiv id>/`; its `README.md` maps the paper's results to
@@ -85,6 +91,8 @@ explains where the formal statements differ from the printed ones.
 | [`books/degree-theory-equivariant-maps`](books/degree-theory-equivariant-maps/) | A. Kushkuley and Z. Balanov, *Geometric Methods in Degree Theory for Equivariant Maps*, Lecture Notes in Mathematics 1632, Springer, Berlin and Heidelberg, 1996. ISBN 3-540-61529-6 | `degreeTheoryKushkuleyBalanov` | `lib/` |
 | [`books/combinatorial-algebraic-topology`](books/combinatorial-algebraic-topology/) | D. Kozlov, *Combinatorial Algebraic Topology*, Algorithms and Computation in Mathematics 21, Springer, 2008, ISBN 978-3-540-71961-8 | `combinatorialAlgebraicTopology` | `lib/` |
 | [`books/equivariant-cohomology-configuration-spaces`](books/equivariant-cohomology-configuration-spaces/) | P. V. M. Blagojević, F. R. Cohen, M. C. Crabb, W. Lück and G. M. Ziegler, *Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art*, Lecture Notes in Mathematics 2282, Springer, 2021, ISBN 978-3-030-84137-9, [doi:10.1007/978-3-030-84138-6](https://doi.org/10.1007/978-3-030-84138-6); [arXiv:2004.12350](https://arxiv.org/abs/2004.12350) | `configurationSpacesModTwo` | `lib/` |
+| [`books/metric-geometry`](books/metric-geometry/) | D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Graduate Studies in Mathematics 33, American Mathematical Society, 2001, ISBN 978-0-8218-2129-9 | `metricGeometry` | `lib/` |
+| [`books/topological-methods`](books/topological-methods/) | A. Björner, *Topological methods*, Chapter 34 of the *Handbook of Combinatorics* (R. L. Graham, M. Grötschel, L. Lovász, eds.), Volume 2, Elsevier, 1995, pp. 1819–1872, ISBN 978-0-444-82351-9 | `topologicalMethods` | `lib/` |
 
 ## The library
 
@@ -93,7 +101,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and further modules: 7,788 modules, about 2,105,000 lines, plus 199 modules vendored
+catalogue use, and further modules: 9,877 modules, about 2,695,000 lines, plus 199 modules vendored
 from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
@@ -117,7 +125,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (168 papers); the authors of these papers were not involved. Each
+formalized in this collection (214 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the
@@ -127,7 +135,7 @@ contain no Lean code.
 ## Layout
 
 ```
-README.md, LICENSE
+README.md, LICENSE, CITATION.cff
 scripts/         fetch-cache.sh: prebuilt Mathlib and TauCeti oleans; lake-cache.toml: the
                  TauCeti cache service; verify-all.sh: verifies every package
 lib/             the library TopComb (Lake package `topcomb`); lib/scripts/verify.sh
@@ -135,6 +143,7 @@ papers/<id>/     one Lake package per paper; papers/<id>/scripts/verify.sh
 books/<name>/    one Lake package per book; books/<name>/scripts/verify.sh
 catalogue/       the Catalogue of Topological Bounds (Lake package `topBounds`)
 literature/<key>/  results from papers by other authors: README.md, formalization.yaml
+examples/        using-topcomb/: a small project that uses the library, with worked examples
 .github/         the continuous-integration workflow (build, audits)
 ```
 

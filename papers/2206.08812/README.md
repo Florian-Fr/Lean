@@ -129,6 +129,9 @@ local contractibility: Hatcher's homotopy colimit, cut down to at most `n` sets 
 separability hypothesis. The formal proof uses a different argument, which needs neither Lemma 5.1
 nor Lemma 5.2: it shows that the barycentric map `|𝒱(𝒰)| → 𝒱^m(𝒰)` is a weak homotopy
 equivalence (`isWeakHomotopyEquivalence_toThickening`). This version is confirmed by the author.
+For Vietoris–Rips complexes of arbitrary metric spaces, the weak homotopy equivalence is a theorem of
+P. Gillespie, *Vietoris thickenings and complexes are weakly homotopy equivalent*,
+[arXiv:2303.01019](https://arxiv.org/abs/2303.01019).
 
 ## Beyond the paper
 

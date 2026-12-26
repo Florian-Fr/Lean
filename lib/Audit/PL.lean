@@ -55,6 +55,7 @@ import TopComb.PLTop.Whitney.InjStatement
 import TopComb.PLTop.Whitney.Proof
 import TopComb.PLTop.Whitney.SheetApprox
 import TopComb.PLTop.Whitney.GlobalMove
+import TopComb.PLTop.Whitney.ImmersionMove
 import TopComb.PLTop.Whitney.Sweep
 import TopComb.PLTop.Whitney.ThinTube
 import TopComb.PLTop.Whitney.LocalMove
@@ -1029,6 +1030,17 @@ info: 'TopComb.exists_pl_sublevel_nbhd' depends on axioms: [propext, Classical.c
 /-- info: 'TopComb.exists_injective_of_whitneyChartPairs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TopComb.exists_injective_of_whitneyChartPairs
+
+-- The Whitney moves of a smooth immersion with a Whitney pairing, from the interfaces
+-- `WhitneyMoveCellsIn` and `WhitneyInterface.WhitneyChartFormStmt` (hypotheses).
+#check TopComb.WhitneyInterface.exists_continuous_injective_of_isWhitneyPaired
+
+/--
+info: 'TopComb.WhitneyInterface.exists_continuous_injective_of_isWhitneyPaired' depends on axioms: [propext,
+Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.WhitneyInterface.exists_continuous_injective_of_isWhitneyPaired
 
 -- The PL move for cells inside a neighbourhood of the cone, proved.
 #check TopComb.whitneyMoveCellsIn

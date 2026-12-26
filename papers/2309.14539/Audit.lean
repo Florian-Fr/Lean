@@ -375,3 +375,21 @@ info: 'ColorfulBU.remark_6_7_complex' depends on axioms:
 -/
 #guard_msgs in
 #print axioms ColorfulBU.remark_6_7_complex
+
+#check ColorfulBU.exists_halfDiff_of_abs_lt
+
+/--
+info: 'ColorfulBU.exists_halfDiff_of_abs_lt' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulBU.exists_halfDiff_of_abs_lt
+
+#check ColorfulBU.corollary_5_4_mixed
+
+/--
+info: 'ColorfulBU.corollary_5_4_mixed' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms ColorfulBU.corollary_5_4_mixed

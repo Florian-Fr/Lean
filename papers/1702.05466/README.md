@@ -7,8 +7,9 @@ The package formalizes the results of Sections 2–4 listed below, including the
 multiple chessboard complexes and their balanced symmetric versions in Theorems 3.1 and 3.2.
 Conjectures 2.1, 2.2 and 2.3 are definitions;
 Conjecture 2.2 is proved, Conjecture 2.3 follows from Pór's theorem, and Conjecture 2.1 is refuted;
-Problem 2.6 is a definition with its answered cases. Theorem 4.5 has the corrected range `d ≥ 3`
-(see "Differences from the paper"). The rest is listed under "Not formalized".
+Problem 2.6 is a definition with its answered cases. Theorem 4.5 is proved for `d ≥ 3`, and
+for all `d ≥ 1` with the three exceptions `(r, d) = (4, 1), (4, 2), (9, 1)` (see "Differences from the
+paper"). The rest is listed under "Not formalized".
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -51,6 +52,7 @@ machine-readable form.
 | Theorem 4.4 | `theorem_4_4` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
 | Remark after Theorem 4.4, `C_{2r}^{*k}` | `theorem_4_4_cycleJoin`, `TopComb.isConnBelow_poly_cycPre`, `TopComb.exists_mem_J_not_mem_CycleJoin` | [`Remarks.lean`](AffineTverbergType/Remarks.lean), [`Spaces/CycleJoin.lean`](../../lib/TopComb/Spaces/CycleJoin.lean) |
 | Theorem 4.5, composite `r` | `theorem_4_5`, `theorem_4_5_le` | [`Section4.lean`](AffineTverbergType/Section4.lean) |
+| Theorem 4.5 for all `d ≥ 1`, with the exceptional pairs | `theorem_4_5_all_dims`, `theorem_4_5_all_dims_le`, `theorem_4_5_iff` | [`LowDimensions.lean`](AffineTverbergType/LowDimensions.lean), [`LowDimensionsSharp.lean`](AffineTverbergType/LowDimensionsSharp.lean) |
 | Remark after Theorem 4.5, Basu–Ghosh (cited), `d ≥ 3` | `theorem_4_5_basuGhosh` | [`Remarks.lean`](AffineTverbergType/Remarks.lean) |
 
 **Not formalized:** Problem 2.6 in general (an open problem; it is a definition, see "Definitions");
@@ -234,10 +236,14 @@ a free `ℤ/r`-action. So a continuous map that collapses no orbit is the same a
 vanishes in `Hⁿ(Bℤ/r)`. This class is `a·u` for `(4, 1)`, `2u³` for `(4, 2)` and `24u⁴ = 6u⁴ ≠ 0`
 (in `ℤ/9`) for `(9, 1)`; here `u` generates `H²(Bℤ/r; ℤ)` and `a` generates `H¹` with twisted
 coefficients. None vanishes, so in these cases every continuous map collapses an orbit. Özaydin's
-construction, which the proof quotes, gives the map for `d ≥ 3`. This analysis is an inference and
-is not checked in Lean. The cases `d ∈ {1, 2}` with other composite `r` are not covered.
-`theorem_4_5_le` gives the statement for every `n ≤ (r−1)d`. This correction is confirmed by the
-author.
+construction, which the proof quotes, gives the map for `d ≥ 3`. `theorem_4_5_le` gives the statement
+for every `n ≤ (r−1)d`. This correction is confirmed by the author.
+
+`theorem_4_5_iff` treats all dimensions: for composite `r ≥ 4`, `d ≥ 1` and `n = (r−1)d` the map
+exists if and only if `(r, d)` is none of `(4, 1)`, `(4, 2)`, `(9, 1)`. For these three pairs every
+continuous map collapses an orbit, for all `n ≥ (r−1)d` (`exists_collapsesOrbit_four_one`,
+`exists_collapsesOrbit_four_two`, `exists_collapsesOrbit_nine_one`); the proof uses degrees of
+`ℤ/r`-maps between spheres in place of the Euler class.
 
 **Remarks after Theorem 4.5.** The paper states that for `r` with two distinct prime divisors the
 map of Theorem 4.5 exists for every `n` (Basu–Ghosh). `theorem_4_5_basuGhosh` proves this, and the
@@ -312,6 +318,10 @@ AffineTverbergType/SymmetricChessboard.lean
 AffineTverbergType/Volovikov.lean  Lemma 3.3 for cohomology spheres
 AffineTverbergType/Section3.lean   Theorem 3.4
 AffineTverbergType/Section4.lean   Theorems 4.1, 4.2, 4.4, 4.5
+AffineTverbergType/LowDimensions.lean
+                                   Theorem 4.5 for all d ≥ 1 except three pairs (r, d)
+AffineTverbergType/LowDimensionsSharp.lean
+                                   the three exceptional pairs
 AffineTverbergType/Remarks.lean    Conjecture 2.3, Theorem 2.4, Problem 2.6, Lemmas 3.3, 4.3 and
                                    the remarks of Sections 2 and 4
 Audit.lean                         statements and axiom checks

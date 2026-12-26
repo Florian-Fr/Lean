@@ -1,6 +1,7 @@
 module
 
 import TopComb.Polytope.BoundaryComplex
+import TopComb.Polytope.BoundaryBridge
 
 /-! # Axiom audit of the library: triangulations and boundary complexes of polytopes
 
@@ -52,3 +53,19 @@ modules of the results it checks, not the root `TopComb`. -/
 /-- info: 'TopComb.Polytope.numFacets_boundaryComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Polytope.numFacets_boundaryComplex
+
+-- The two boundary complexes (Polytope/BoundaryBridge.lean).
+#check TopComb.Polytope.image_mem_boundaryComplex_iff
+/-- info: 'TopComb.Polytope.image_mem_boundaryComplex_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.image_mem_boundaryComplex_iff
+
+#check TopComb.Polytope.exists_image_eq_of_mem_boundaryComplex
+/-- info: 'TopComb.Polytope.exists_image_eq_of_mem_boundaryComplex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.exists_image_eq_of_mem_boundaryComplex
+
+#check TopComb.Polytope.bijOn_image_boundaryCx
+/-- info: 'TopComb.Polytope.bijOn_image_boundaryCx' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Polytope.bijOn_image_boundaryCx

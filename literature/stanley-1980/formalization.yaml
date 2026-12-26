@@ -1,0 +1,116 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: The number of faces of a simplicial convex polytope in Lean
+  description: 'The h-numbers of every simplicial polytope satisfy McMullen’s conditions. The main theorem:
+    the necessity of McMullen’s conditions.'
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: The number of faces of a simplicial convex polytope
+  authors:
+  - Richard P. Stanley
+  id: https://math.mit.edu/~rstan/pubs/pubfiles/46.pdf
+  type: article
+  year: 1980
+  venue: Adv. Math. 35 (1980), 236–238
+  url: https://math.mit.edu/~rstan/pubs/pubfiles/46.pdf
+  location: 'The main theorem: the necessity of McMullen’s conditions.'
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: 'The main theorem: the necessity of McMullen’s conditions.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.SimplicialPolytopes.mcMullenConditions_boundaryComplex
+    file: ../../lib/TopComb/SimplicialPolytopes/PolytopeGTheorem.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.GTheorem.exists_isMSequence_boundaryComplex
+    file: ../../lib/TopComb/GTheorem/Necessity.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.SimplicialPolytopes.gTheorem_polytope
+    file: ../../lib/TopComb/SimplicialPolytopes/PolytopeGTheorem.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.GTheorem.isMSequence_finrank
+    file: ../../lib/TopComb/GTheorem/MSequence.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.GTheorem.exists_isMSequence_of_homeomorph_sphere
+    file: ../../lib/TopComb/GTheorem/Necessity.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: The proof is different. The paper applies the hard Lefschetz theorem to the toric variety
+    of a rational polytope. Lean uses the strong Lefschetz property of the generic reduction of the face
+    ring in characteristic two, after S. A. Papadakis and V. Petrotou, arXiv:2012.09815. The paper defines
+    an M-vector by inequalities, and Lean defines an M-sequence by monomials. Macaulay’s theorem, proved
+    in Lean, shows that both definitions agree.
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Main theorem, p. 237
+    lean: TopComb.SimplicialPolytopes.mcMullenConditions_boundaryComplex
+    module: ../../lib/TopComb/SimplicialPolytopes/PolytopeGTheorem.lean
+    status: proved
+    note: The h-numbers of a simplicial polytope of dimension d ≥ 1 satisfy h_{d−i} = h_i, h_0 = 1, h_i
+      ≤ h_{i+1} and g_{i+1} ≤ g_i^{<i>} up to the middle, where g_i = h_i − h_{i−1}.
+  - source: Main theorem, for M-vectors defined by monomials
+    lean: TopComb.GTheorem.exists_isMSequence_boundaryComplex
+    module: ../../lib/TopComb/GTheorem/Necessity.lean
+    status: proved
+    note: The numbers g_i, i ≤ d/2, of a simplicial polytope of dimension d count the monomials of each
+      degree in an order ideal of monomials.
+  - source: McMullen’s conjecture, p. 236
+    lean: TopComb.SimplicialPolytopes.gTheorem_polytope
+    module: ../../lib/TopComb/SimplicialPolytopes/PolytopeGTheorem.lean
+    status: proved
+    note: Both directions. The paper cites L. J. Billera and C. W. Lee for the sufficiency.
+  - source: Macaulay’s theorem, p. 237 (cited)
+    lean: TopComb.GTheorem.isMSequence_finrank
+    module: ../../lib/TopComb/GTheorem/MSequence.lean
+    status: proved
+    note: The dimensions of the homogeneous pieces of a quotient of a polynomial ring are an M-sequence.
+      The paper uses this direction.
+  - source: Question on simplicial spheres, p. 238
+    lean: TopComb.GTheorem.exists_isMSequence_of_homeomorph_sphere
+    module: ../../lib/TopComb/GTheorem/Necessity.lean
+    status: proved
+    note: The paper leaves open whether the numbers g_i of a triangulated sphere are an M-vector. This
+      is a theorem of K. Adiprasito, arXiv:1812.10454. The formal proof follows the second proof, by S.
+      A. Papadakis and V. Petrotou, arXiv:2012.09815.
+literature:
+  survey_row: 247
+  coverage: full
+  review_base: 96dd6d910eff4da73114ad163ba499efe8b66044
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - polytopes
+  - combinatorics
+  source_evidence:
+  - https://math.mit.edu/~rstan/pubs/pubfiles/46.pdf (full text; the paper has no numbered statements)
+  formalization_credit: TopComb library
+  audit_files:
+  - lib/Audit/GTheorem.lean
+  - lib/Audit/SimplicialPolytopes.lean

@@ -262,3 +262,93 @@ info: 'AffineTverbergType.lemma_3_3_cohomologySphere' depends on axioms:
 /-- info: 'AffineTverbergType.theorem_4_5_basuGhosh' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms AffineTverbergType.theorem_4_5_basuGhosh
+
+#check AffineTverbergType.not_collapsesOrbit_of_equivariant
+
+/--
+info: 'AffineTverbergType.not_collapsesOrbit_of_equivariant' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.not_collapsesOrbit_of_equivariant
+
+#check AffineTverbergType.theorem_4_5_all_dims_le
+
+/--
+info: 'AffineTverbergType.theorem_4_5_all_dims_le' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_4_5_all_dims_le
+
+#check AffineTverbergType.theorem_4_5_all_dims
+
+/--
+info: 'AffineTverbergType.theorem_4_5_all_dims' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_4_5_all_dims
+
+#check AffineTverbergType.theorem_4_5_dim_one
+
+/--
+info: 'AffineTverbergType.theorem_4_5_dim_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_4_5_dim_one
+
+#check AffineTverbergType.collapsesOrbit_of_orbitCoeff
+
+/--
+info: 'AffineTverbergType.collapsesOrbit_of_orbitCoeff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.collapsesOrbit_of_orbitCoeff
+
+#check AffineTverbergType.exists_not_collapsesOrbit_join
+
+/--
+info: 'AffineTverbergType.exists_not_collapsesOrbit_join' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.exists_not_collapsesOrbit_join
+
+#check AffineTverbergType.exists_collapsesOrbit_nine_one
+
+/--
+info: 'AffineTverbergType.exists_collapsesOrbit_nine_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.exists_collapsesOrbit_nine_one
+
+#check AffineTverbergType.exists_collapsesOrbit_four_two
+
+/--
+info: 'AffineTverbergType.exists_collapsesOrbit_four_two' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.exists_collapsesOrbit_four_two
+
+#check AffineTverbergType.exists_collapsesOrbit_four_one
+
+/--
+info: 'AffineTverbergType.exists_collapsesOrbit_four_one' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.exists_collapsesOrbit_four_one
+
+#check AffineTverbergType.theorem_4_5_iff
+
+/--
+info: 'AffineTverbergType.theorem_4_5_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms AffineTverbergType.theorem_4_5_iff

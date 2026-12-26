@@ -65,10 +65,10 @@ the fixed sets on cohomology projective spaces, on Poincaré duality spaces and 
 spheres, with the Steenrod squares and the reduced powers, the theorem on involutions of Section
 VII.7 and the equivariant maps of spheres of Section VII.11 (Chapter VII). All 165 numbered results
 of Chapters 0–III are formalized, all 56 of Chapter IV (Theorem IV.2.1 for solvable groups), 40 of
-the 41 of Chapter V, with one more in part, 44 of the 49 of Chapter VI, with two more in part, and
-all 41 of Chapter VII; the rest is listed under "Not formalized". Some statements are formalized in
-a precise reading or a more general form, as explained under "Differences from the book". Page
-numbers are those of the 1972 edition.
+the 41 of Chapter V, with one more in part, all 49 of Chapter VI, and all 41 of Chapter VII; the
+rest is listed under "Not formalized". Some statements are formalized in a precise reading or a more
+general form, as explained under "Differences from the book". Page numbers are those of the 1972
+edition.
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
 axioms `propext`, `Classical.choice` and `Quot.sound`. Names without a namespace are in
@@ -645,11 +645,10 @@ from the book").
 
 ### Chapter VI
 
-Chapter VI: 44 of 49 numbered results: Sections VI.1–VI.7, Lemma VI.8.1, Theorems VI.8.2 and VI.8.4,
-Theorem VI.9.1, Corollaries VI.9.2 and VI.9.3, Theorem VI.9.4, Section VI.10, and Section VI.11,
-with the kernels of p. 357 for the skeletons `E^{2n−1}`. Of Theorem VI.8.3 the case `n = k` is
-formalized with infinite order, as on p. 341, and of Theorem VI.8.6 the cases `k < n` and
-`k = 2n − 1`; these two results are not counted.
+Chapter VI: all 49 numbered results: Sections VI.1–VI.7, Lemma VI.8.1, Theorems VI.8.2, VI.8.3 and
+VI.8.4, Lemma VI.8.5, Theorem VI.8.6, Theorem VI.9.1, Corollaries VI.9.2 and VI.9.3, Theorem VI.9.4,
+Corollaries VI.9.5 and VI.9.6, Section VI.10, and Section VI.11, with the kernels of p. 357 for the
+skeletons `E^{2n−1}`. For `n = k` the order in Theorem VI.8.3 is infinite, as on p. 341.
 
 | Book | Lean | File |
 | --- | --- | --- |
@@ -696,8 +695,14 @@ formalized with infinite order, as on p. 341, and of Theorem VI.8.6 the cases `k
 | Section VI.8 (p. 338), the fixed point set of a connected sum is the connected sum of the fixed point sets, topologically | `remark_VI_8_fixed_sets` | [`HomotopySphereInvolutions.lean`](CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean) |
 | Section VI.8 (p. 340), the `L`-equivalence classes of smooth involutions of homotopy `n`-spheres with oriented fixed set of dimension `k` form an abelian group `Θₖⁿ` under connected sum, `n ≥ 5`, `0 < k < n` | `remark_VI_8_homotopy_spheres` | [`HomotopySphereInvolutions.lean`](CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean) |
 | Section VI.8 (p. 340), the homomorphism `Φₖⁿ → Θₖⁿ` is one-to-one, and its image consists of the classes of involutions of manifolds diffeomorphic to `Sⁿ` | `remark_VI_8_homotopy_spheres_hom` | [`HomotopySphereInvolutions.lean`](CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean) |
+| Theorem VI.8.3, for `1 ≤ k ≤ n` the involution of `W₃^{4n+1}` that changes the signs of `z_{2k+1}, …, z_{2n+1}` represents an element of `Θ_{4k−1}^{4n+1}` whose order is infinite or divisible by `2^{2k}(2^{2k−1} − 1)a_k`, `a_k = 1` for even `k`, `a_k = 2` for odd `k` | `theorem_VI_8_3` | [`InvolutionsDivisibility.lean`](CompactTransformationGroups/ChapterVI/InvolutionsDivisibility.lean) |
 | Theorem VI.8.3 for `n = k`, with infinite order (p. 341): the involution of `W₃^{4n+1}` that changes the sign of `z_{2n+1}` represents an element of infinite order in `Θ_{4n−1}^{4n+1}`, `n ≥ 1` | `theorem_VI_8_3_infinite` | [`InvolutionsInfiniteOrder.lean`](CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean) |
 | Theorem VI.8.4, the involution of `W_{3,5}^{2k+1}` that changes the sign of `z_k` represents an element of infinite order in `Θ_{2k−1}^{2k+1}`, `k ≥ 2` | `theorem_VI_8_4` | [`InvolutionsInfiniteOrder.lean`](CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean) |
+| p. 344, transverse extensions of `ξ`, the closed manifolds `W^T · W^T`, their induced orientation | `remark_VI_8_exists_extension`, `remark_VI_8_self_intersection`, `remark_VI_8_induced_orientation` | [`SelfIntersections.lean`](CompactTransformationGroups/ChapterVI/SelfIntersections.lean) |
+| p. 344, `I(M, T, ξ) = Index(W^T · W^T, ξ) − Sgn(T, W)` does not depend on `W` | `remark_VI_8_independence`, `remark_VI_8_invariant_eq` | [`SelfIntersections.lean`](CompactTransformationGroups/ChapterVI/SelfIntersections.lean) |
+| Lemma VI.8.5 (1), `Index(W^T · W^T, ξ) = 0` and `I(M, T, ξ) = −Sgn(T, W)` if `H_{4k−4n}(W^T; ℚ) = 0` | `lemma_VI_8_5_one` | [`SelfIntersections.lean`](CompactTransformationGroups/ChapterVI/SelfIntersections.lean) |
+| Lemma VI.8.5 (2), `I(M, T, ξ)` does not depend on `ξ` | `lemma_VI_8_5_two` | [`SelfIntersections.lean`](CompactTransformationGroups/ChapterVI/SelfIntersections.lean) |
+| Theorem VI.8.6, for `k ≠ n` the involution of `W_{3,5}^{4n−1}` that changes the signs of `z_k, …, z_{2n−1}` has infinite order in `Θ_{2k−1}^{4n−1}` | `theorem_VI_8_6` | [`InvolutionsAllCodimensions.lean`](CompactTransformationGroups/ChapterVI/InvolutionsAllCodimensions.lean) |
 | Theorem VI.8.6 for `k = 2n − 1`, `n ≥ 2` | `theorem_VI_8_6_codimension_two` | [`InvolutionsInfiniteOrder.lean`](CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean) |
 | Theorem VI.8.6 for `1 ≤ k < n` | `theorem_VI_8_6_high_codimension` | [`InvolutionsHighCodimension.lean`](CompactTransformationGroups/ChapterVI/InvolutionsHighCodimension.lean) |
 | Theorem VI.9.1, a smooth semifree action of `S¹` on `Dⁿ`, `n ≥ 7`, fixing a `k`-disk is smoothly equivalent to an orthogonal action, `k ≥ 1` | `theorem_VI_9_1` | [`SemifreeDisks.lean`](CompactTransformationGroups/ChapterVI/SemifreeDisks.lean) |
@@ -709,6 +714,8 @@ formalized with infinite order, as on p. 341, and of Theorem VI.8.6 the cases `k
 | Corollary VI.9.3 for `k = 0`, two fixed points | `corollary_VI_9_3_twoFixedPoints` | [`SemifreeSpheres.lean`](CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean) |
 | Theorem VI.9.4, the index `τ(W)` of a parallelizable `W` with a circle action that extends a nontrivial smooth action on the homotopy sphere `∂W = Σ^{4n−1}` is an invariant of the action on `Σ` (p. 350) | `theorem_VI_9_4` | [`IndexOfFillings.lean`](CompactTransformationGroups/ChapterVI/IndexOfFillings.lean) |
 | Theorem VI.9.4 for two such manifolds with the same boundary | `theorem_VI_9_4_of_eq` | [`IndexOfFillings.lean`](CompactTransformationGroups/ChapterVI/IndexOfFillings.lean) |
+| Corollary VI.9.5, for `1 < k < n` there are infinitely many distinct semifree circle actions on `S^{4n−1}` with fixed set diffeomorphic to `S^{4k−1}` (p. 351) | `corollary_VI_9_5` | [`SemifreeCorollaries.lean`](CompactTransformationGroups/ChapterVI/SemifreeCorollaries.lean) |
+| Corollary VI.9.6, a smoothable closed manifold `M¹²` with an effective, locally smooth, semifree circle action that has no nontrivial smooth circle action in any differentiable structure (p. 352) | `corollary_VI_9_6` | [`SemifreeCorollaries.lean`](CompactTransformationGroups/ChapterVI/SemifreeCorollaries.lean) |
 | Proposition VI.10.1, `K_G(SX) → R(G) → K_G(X)` is exact, for real and complex bundles | `proposition_VI_10_1` | [`KTheory.lean`](CompactTransformationGroups/ChapterVI/KTheory.lean) |
 | Section VI.10 (p. 354), the composition `R(G) → K_G(SX) → R(G)` is zero | `remark_VI_10_comp` | [`KTheory.lean`](CompactTransformationGroups/ChapterVI/KTheory.lean) |
 | Section VI.10 (p. 357), the kernels of `R(S¹) → K(E^{2n−1}/S¹)` and `R(ℤ_p) → K(E^{2n−1}/ℤ_p)` | `remark_VI_10_kernel_circle`, `remark_VI_10_kernel_cyclic` | [`KTheory.lean`](CompactTransformationGroups/ChapterVI/KTheory.lean) |
@@ -740,12 +747,13 @@ formalized with infinite order, as on p. 341, and of Theorem VI.8.6 the cases `k
   structure of the `O(n)`-manifolds with boundary over `D₊^{k+4}` (p. 336).
 * In Section VI.8 the diffeomorphism of the fixed point set of a connected sum with `Σ₁ # Σ₂` on p.
   338 (the topological form is `remark_VI_8_fixed_sets`), the group `Θⁿ` of homotopy spheres with
-  its finiteness and the exactness of the sequence of p. 340 in terms of this group, Theorem VI.8.3
-  for `k < n` and its last sentence on the subgroup `Φ_{4k−1}^{4n+1}`, Theorem VI.8.5, and Theorem
-  VI.8.6 for `n < k < 2n − 1`. The proofs of the book use the Eells–Kuiper invariant and the
-  signature theorem.
-* In Section VI.9 the remark on p. 351 on the rational Eells–Kuiper invariant, Corollaries VI.9.5
-  and VI.9.6, and the remark on the groups of semifree circle actions (p. 352).
+  its finiteness and the exactness of the sequence of p. 340 in terms of this group, the last
+  sentence of Theorem VI.8.3 on the subgroup `Φ_{4k−1}^{4n+1}`, the equation
+  `Sgn(T, X) = Index(X^T · X^T)` for closed manifolds `X` (p. 345), the additivity of `I(M, T)` (p.
+  344 and p. 346), and the homomorphism that it defines on a subgroup of `Θ_{2k−1}^{4n−1}`, `k ≠ n`
+  (p. 346).
+* In Section VI.9 the remark on p. 351 on the rational Eells–Kuiper invariant and the remark on the
+  groups of semifree circle actions (p. 352).
 * The exercises of Chapter VI other than Exercises VI.1, VI.2 and VI.8–VI.15.
 
 ### Chapter VII
@@ -2649,13 +2657,51 @@ object is zero if and only if the object is equivalent to an involution of `Sⁿ
 smooth involution of `Dⁿ⁺¹`. In place of the exact sequence of the page, the homomorphism
 `Φₖⁿ → Θₖⁿ` is shown to be one-to-one, with the classes of manifolds diffeomorphic to `Sⁿ` as image.
 
+**Lemma VI.8.5.** The manifold `M` is closed, not empty and of dimension `4n − 1`, and it need not
+be connected. A normal field of the fixed point set `M^T` is a smooth vector field `ξ` on `M` with
+`dT(ξ) = −ξ` on `M^T`; only its values on `M^T` are used. In condition (c) the involution of the
+compact manifold `W` preserves the class of the orientation of `W`; the page says this for `M`, and
+it makes the form `(a, b) ↦ a · Tb` symmetric also on the closed components of `W`. The groups
+`H_{4k−4n}` of (a) and of part (1) are those of the union of the components of one dimension; there
+is no condition for `k < n`. The number `Sgn(T, W)` is the index of the form
+`(a, b) ↦ ⟨a ∪ T^* b, [W]⟩` on `H²ⁿ(W, ∂W; ℝ)`.
+
+The intersection of `W^T` with its shifted copy `W^T(ξ₁)` is the set of the zeros of an extension
+`ξ₁` of `ξ` that is transverse to zero on `W^T`. Its part of dimension `4p`, `p = k − n`, is a
+closed manifold with an integral orientation class, for which `T_yW` is oriented as the sum of the
+tangent space of this part and of two copies of the normal space of `W^T` with the same orientation.
+The index is the sum of the indices of these parts.
+
+The proof of the page uses the `G`-signature theorem and Hirzebruch's index theorem. Here the
+difference `Index(W^T · W^T, ξ) − Sgn(T, W)` is computed from `M` alone: a function `f` on `W` with
+`f ∘ T = −f` whose critical zeros on `W^T` are the zeros of `ξ₁` cuts the form of `W` into the form
+of these zeros and a form at the boundary. In part (1) the zeros represent an element of finite
+order in a bordism group over `W^T`, so that their index is zero. In part (2) the field is changed
+in a collar of `∂W`, in place of the manifold `M × I` of the page.
+
 **Theorems VI.8.3, VI.8.4 and VI.8.6.** The statements hold for each group structure on the set
 `Θₖⁿ` in which the class of a connected sum is the sum of the classes;
 `remark_VI_8_homotopy_spheres` gives such a structure, and the condition determines it. The page
 does not name the orientations of the Brieskorn manifold and of the fixed point set: the statements
-say that orientations exist and that the order is infinite for all of them. That the Brieskorn
-manifolds are homeomorphic to spheres is part of the statements. In Theorem VI.8.6 the cases
-`k = 2n − 1`, which is Theorem VI.8.4 with `2n − 1` in place of `k`, and `1 ≤ k < n` are formalized.
+say that orientations exist, and the statements on the order hold for all of them. That the
+Brieskorn manifolds are homeomorphic to spheres is part of the statements. In Theorem VI.8.6 the
+range `1 ≤ k ≤ 2n − 1`, in which the formula of the page changes the sign of at least one of the
+coordinates `z₁, …, z_{2n−1}`, is a hypothesis. The cases `k = 2n − 1`, which is Theorem VI.8.4 with
+`2n − 1` in place of `k`, and `k < n` are also separate statements.
+
+The proof of Theorem VI.8.3 differs from the one on the page, which uses the invariant of Eells and
+Kuiper and its formula for manifolds with boundary. Here the same numbers are computed on a closed
+manifold. Suppose that the `m`-fold connected sum of the involution represents zero, so that it is
+the end of a smooth involution of `ℝ^{4n+2}`. The fixed point set `F` of this involution, which has
+the mod 2 cohomology of a point, and the boundary connected sum `P` of `m` fibres of
+`z₀³ + z₁² + ⋯ + z²_{2k}` have the same end, and they form a closed manifold `C` of dimension `4k`
+with the index `±2m`. All rational characteristic classes of `C` in the degrees between 0 and `4k`
+are zero, since `P` is parallelizable and the relative cohomology of `(C, P)` vanishes below the
+degree `4k`. The normal bundle of `C` in a euclidean space has a real spinor bundle, because the
+cohomology of `(C, P)` mod 2 vanishes in the degrees 1 and 2. The class of this bundle in the
+K-theory of a sphere shows that the index of `C` is `2^{2k+1}(2^{2k−1} − 1) a` with an integer `a`,
+and `a` is even for odd `k`, because the complexification of a real vector bundle over `S^{8j+4}`
+is, up to a trivial bundle, twice an element. This gives `m = 2^{2k}(2^{2k−1} − 1)|a|`.
 
 The proof of Theorem VI.8.4 differs from the one on the page, which uses the classification of
 `O(n)`-knot manifolds and the Eells–Kuiper invariant. Suppose that an iterated connected sum of the
@@ -2678,6 +2724,18 @@ cohomology classes of degree `2n − 1` of the half `Re z_{2n−1} ≥ 0` of the
 corresponding half of `ℝ⁴ⁿ` are isotropic for the form `(x, y) ↦ δ(x ∪ T^* y)`, and by duality they
 are zero only if this half has no cohomology in this degree. For the Brieskorn sphere the form is
 definite, and definite forms add under connected sums.
+
+For `n < k ≤ 2n − 1` the proof of Theorem VI.8.6 compares, as in Lemma VI.8.5, the index of a
+self-intersection manifold with an index at the boundary, but it does so on a euclidean space in
+place of the plumbed manifold `P⁴ⁿ(E₈)`, and it does not use the signature theorem for involutions.
+Suppose again that an iterated connected sum is the end of a smooth involution `J` of `ℝ⁴ⁿ`. The
+function `Re z_{2n−1}` extends to a function `f` with `f ∘ J = −f` for which the derivative of `f`
+in the directions normal to the fixed point set `F` of `J` is transverse to zero on `F`; its zero
+set `Y` is the self-intersection of `F`. The form `(x, y) ↦ ⟨x ∪ J^* y, [ℝ⁴ⁿ]⟩` on the classes
+relative to the end is zero. Cutting along `f = 0` gives its index as the sum of the index of `Y`
+and of the index of the definite form at the end. The set `Y` represents an element of finite order
+of a bordism group over `F`, since `F` has the rational homology of a point, so that its index is
+zero. The index at the end is not zero.
 
 **Theorem VI.9.1.** The disk `Dⁿ` is the closed unit ball of `ℝⁿ` as a smooth manifold with
 boundary, and the fixed point set is the image of a smooth embedding of the closed unit ball of
@@ -2712,6 +2770,27 @@ library proves its case for almost parallelizable manifolds by localization at t
 the cohomology of finite stages of the Borel construction. In place of Hirzebruch's formula for the
 index, it uses that a closed manifold with a stably trivial tangent bundle has index 0, for the
 connected sum of two copies of `Y = W ∪ −W'`.
+
+**Corollaries VI.9.5 and VI.9.6.** The infinite family of actions is a sequence of smooth actions on
+the unit sphere of `ℝ⁴ⁿ` with its standard smooth structure, and the fixed point set of each of them
+is the image of a smooth embedding of the unit sphere of `ℝ⁴ᵏ`. Distinct means that there is no
+equivariant diffeomorphism between two of the actions, also none that reverses the orientation, and
+also none up to the automorphism `c ↦ c⁻¹` of the circle. In place of the equivariant connected sums
+of the manifold `P⁴ⁿ(E₈)` with boundary the library uses, for `j ≥ 1`, the compact fibre of the
+polynomial `x³ + y^{6j−1} + z₁² + ⋯ + z²_{2n−1}`, which has the index `8j`. That a multiple gives
+the standard sphere is proved in this form: there is `s ≥ 1` such that a homotopy sphere of
+dimension `4n − 1`, `n ≥ 2`, that bounds a compact connected parallelizable manifold with an index
+divisible by `s` is diffeomorphic to the sphere. The number `s` is not computed, so the numbers 992
+and 6944 of the page do not appear.
+
+In Corollary VI.9.6 a differentiable structure is a smooth atlas on the topological manifold `M`,
+and `M` is connected. The manifold is the union of a fibre of dimension 12, whose fixed point set
+has dimension 8, and the cone over its boundary; the circle action near the vertex is the cone of
+the action on the boundary, and Corollary VI.9.3 shows that it is locally smooth. The proof is the
+alternative one of the page: the complement of the vertex is homotopy equivalent to a wedge of
+spheres of dimension six, and `π₅(SO) = 0`, so its tangent bundle is stably trivial for every
+differentiable structure, and the index of `M` is zero if there is a nontrivial smooth circle
+action.
 
 **Section VI.10.** `K_G(X)` is the Grothendieck group of the `G`-vector bundles over `X`, real or
 complex, and `R(G)` is `K_G` of a point. The kernels of p. 357 are stated for `K_G(E^{2n−1})`, which
@@ -3705,11 +3784,15 @@ CompactTransformationGroups/ChapterVI/Involutions.lean       VI.8.1
 CompactTransformationGroups/ChapterVI/InvolutionGroups.lean   VI.8.2
 CompactTransformationGroups/ChapterVI/HalfDisk.lean         p. 336: manifolds over the half disk
 CompactTransformationGroups/ChapterVI/HomotopySphereInvolutions.lean the groups of p. 340
+CompactTransformationGroups/ChapterVI/SelfIntersections.lean VI.8.5
+CompactTransformationGroups/ChapterVI/InvolutionsAllCodimensions.lean VI.8.6
 CompactTransformationGroups/ChapterVI/InvolutionsHighCodimension.lean VI.8.6 for k < n
 CompactTransformationGroups/ChapterVI/InvolutionsInfiniteOrder.lean VI.8.4, VI.8.3 and VI.8.6 in part
+CompactTransformationGroups/ChapterVI/InvolutionsDivisibility.lean VI.8.3
 CompactTransformationGroups/ChapterVI/SemifreeDisks.lean      VI.9.1
 CompactTransformationGroups/ChapterVI/SemifreeSpheres.lean    VI.9.2, VI.9.3
 CompactTransformationGroups/ChapterVI/IndexOfFillings.lean    VI.9.4
+CompactTransformationGroups/ChapterVI/SemifreeCorollaries.lean VI.9.5, VI.9.6
 CompactTransformationGroups/ChapterVII/BorelConstruction.lean Section VII.1: the definition of Ȟ(X_G)
 CompactTransformationGroups/ChapterVII/BrieskornExample.lean Section VII.4: the example of p. 392
 CompactTransformationGroups/ChapterVII/CechBorel.lean        Section VII.1 for groups of prime order

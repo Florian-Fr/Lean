@@ -8,7 +8,8 @@ unit `n`-spheres has `d ≥ 2n + 1`, and `d = 2n + 1` forces `n ∈ {0, 1, 3, 7}
 linking criterion), Lemma 2.2 (the bound and, for `d = 2n + 1`, pairwise linked fibers), Lemma 2.3
 (`n ∈ {1, 3, 7}` for linked fibers, and the reduction to skew planes its proof gives), the example
 of Section 3 with Lemma 3.2 for every Hurwitz–Radon family (in particular for `n = 1, 3, 7`), the
-stacking claim of Section 1, and Remark 1.4 (skew fibrations of `ℝ^{2n+1}` by `n`-planes exist iff
+stacking claim of Section 1, the statement there that `ℝ^d` has no global fibration by unit spheres,
+and Remark 1.4 (skew fibrations of `ℝ^{2n+1}` by `n`-planes exist iff
 `n + 1 = ρ(n + 1)`, iff `n ∈ {0, 1, 3, 7}`).
 
 Every result is proved without `sorry` and without literature hypotheses, and depends only on the
@@ -23,6 +24,7 @@ machine-readable form.
 | Theorem 1.2, the bound `d ≥ 2n + 1` | `theorem_1_2` | [`Lemma22.lean`](UnitSphereFib/Lemma22.lean) |
 | Theorem 1.2, the case `d = 2n + 1` | `theorem_1_2_eq` | [`Theorem12.lean`](UnitSphereFib/Theorem12.lean) |
 | Section 1, stacking | `fibration_prod` | [`Stacking.lean`](UnitSphereFib/Stacking.lean) |
+| Section 1, no global fibration of `ℝ^d` by unit spheres | `not_isFibration_univ` | [`NoGlobalFibration.lean`](UnitSphereFib/NoGlobalFibration.lean) |
 | Remark 1.4, arithmetic part | `remark_1_4` | [`Instances.lean`](UnitSphereFib/Instances.lean) |
 | Remark 1.4, skew fibrations | `remark_1_4_skew`, `remark_1_4_skew_iff` | [`SkewFibration.lean`](UnitSphereFib/SkewFibration.lean) |
 | Remark 1.4, existence: the planes are the fibers of a trivial bundle | `SkewEx.exists_trivialization` | [`SkewFibration.lean`](UnitSphereFib/SkewFibration.lean) |
@@ -35,10 +37,8 @@ machine-readable form.
 | Example 3.1 for `n = 1, 3, 7` | `example_3_1_n137` | [`Instances.lean`](UnitSphereFib/Instances.lean) |
 | Lemma 3.2 | `lemma_3_2_a`, `lemma_3_2_b`, `lemma_3_2_c` | [`Lemma32.lean`](UnitSphereFib/Lemma32.lean) |
 
-**Not formalized:** Remarks 1.1 and 2.4 (descriptive), Question 1.3 (open), the claim of
-Section 1 that `ℝ^d` has no global fibration by unit spheres (its argument uses the long exact
-sequence of homotopy groups of a fibration, which is not formalized), the description of Figure 1
-by Villarceau circles, and the theorem of Ovsienko and Tabachnikov on skew fibrations of `ℝ^d` for
+**Not formalized:** Remarks 1.1 and 2.4 (descriptive), Question 1.3 (open), the description of
+Figure 1 by Villarceau circles, and the theorem of Ovsienko and Tabachnikov on skew fibrations of `ℝ^d` for
 general `d`, quoted in Section 1 (its necessity for general `d` is Adams' theorem on vector fields
 on spheres, and its existence part needs Hurwitz–Radon families of every size; neither is
 formalized).
@@ -99,6 +99,11 @@ by the author.
 fibration of `E × ℝ` whose fiber through `(x, t)` is the fiber of `E` through `x`, at height `t`.
 
 ## Differences from the paper
+
+**Section 1, global fibrations.** `not_isFibration_univ` is stated for all `d` and `n`. In place of
+the long exact sequence of homotopy groups of a fibration, the proof uses the reflection
+`x ↦ 2c(x) − x` of each fiber in its center. This is a continuous involution of `ℝ^d` without fixed
+points, and by the Borsuk–Ulam theorem every continuous involution of `ℝ^d` has a fixed point.
 
 **Theorem 1.2 and Lemma 2.2.** `theorem_1_2`, `theorem_1_2_eq` and `lemma_2_2` assume that `E` is
 nonempty, as the paper implicitly does. This convention is confirmed by the author. For the bound
@@ -222,6 +227,7 @@ UnitSphereFib/Example31.lean        Example 3.1
 UnitSphereFib/ExampleLinked.lean    the spheres of Example 3.1 are linked
 UnitSphereFib/Instances.lean        Example 3.1 for n = 1, 3, 7; Remark 1.4
 UnitSphereFib/Stacking.lean         stacking a fibration of E to one of E × ℝ
+UnitSphereFib/NoGlobalFibration.lean ℝ^d has no fibration by unit spheres
 Audit.lean                          statements and axiom checks
 scripts/verify.sh                   verification of this package
 ```

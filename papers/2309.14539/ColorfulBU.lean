@@ -16,6 +16,7 @@ public import ColorfulBU.Envy
 public import ColorfulBU.Masses
 public import ColorfulBU.ColorfulMasses
 public import ColorfulBU.SeparatedMasses
+public import ColorfulBU.MixedFractions
 
 /-!
 # Colorful Borsuk–Ulam theorems and applications

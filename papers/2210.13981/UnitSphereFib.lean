@@ -23,5 +23,6 @@ public import UnitSphereFib.Chord
 public import UnitSphereFib.Lemma32
 public import UnitSphereFib.Example31
 public import UnitSphereFib.Stacking
+public import UnitSphereFib.NoGlobalFibration
 public import UnitSphereFib.Instances
 public import UnitSphereFib.ExampleLinked

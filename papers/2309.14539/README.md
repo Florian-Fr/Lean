@@ -35,6 +35,7 @@ machine-readable form.
 | Theorem 5.2 | `theorem_5_2`, `theorem_5_2_of_bounded` | [`ColorfulMasses.lean`](ColorfulBU/ColorfulMasses.lean) |
 | Theorem 5.3 | `theorem_5_3`, `theorem_5_3_of_bounded`, `theorem_5_3_of_unequal_totals` | [`Masses.lean`](ColorfulBU/Masses.lean) |
 | Corollary 5.4 | `corollary_5_4`, `corollary_5_4_above` | [`SeparatedMasses.lean`](ColorfulBU/SeparatedMasses.lean) |
+| Corollary 5.4, all fractions in `(0, 1)` | `corollary_5_4_mixed` | [`MixedFractions.lean`](ColorfulBU/MixedFractions.lean) |
 | Theorem 6.1 | `theorem_6_1` | [`CyclicLabels.lean`](ColorfulBU/CyclicLabels.lean) |
 | Theorem 6.2 | `theorem_6_2` | [`CyclicCovers.lean`](ColorfulBU/CyclicCovers.lean) |
 | Remark 6.3, labels | `remark_6_3_labels` | [`CyclicLabels.lean`](ColorfulBU/CyclicLabels.lean) |
@@ -48,9 +49,7 @@ machine-readable form.
 proofs do not use; in place of Lemma 2.3, Section 6 uses that an equivariant map to
 the join sphere meets every open facet (`TopComb.JoinSphere.exists_support_eq_facet`, from Dold's
 theorem). Remark 4.6 is an informal observation about a proof. The illustrative examples and
-Figure 1 are not formalized, and the question at the end of Section 5 is open. Corollary 5.4 with
-fractions on different sides of `1/2`, or with only some fractions equal to `1/2`, needs a
-different argument and is not included.
+Figure 1 are not formalized, and the question at the end of Section 5 is open.
 
 ## Definitions
 
@@ -139,6 +138,11 @@ implicitly does: for `μ₁ = 0` and `μ₂ = μ₃` in `ℝ³` with `α₂ ≠ 
 holds, but no hyperplane gives the prescribed fractions. This convention is confirmed by the
 author.
 
+`corollary_5_4_mixed` treats all fractions `αᵢ ∈ (0, 1)`, also on different sides of `1/2`, under the
+same hypotheses on the measures and on the point. The proof replaces the common normalization by the
+map with the coordinates `Dᵢ − (2αᵢ − 1) μᵢ(ℝᵈ) h`, where `Dᵢ` is the difference of the measures of the
+two half-spaces and `h` is the truncated signed distance from the point.
+
 **Theorems 5.1, 5.2, 5.3 and Corollary 5.4.** The affine-hyperplane statements assume `d > 0`,
 as the paper implicitly does. This convention is confirmed by the author.
 
@@ -224,6 +228,7 @@ ColorfulBU/Envy.lean              stochastic-matrix comparison theorem
 ColorfulBU/Masses.lean            bisection and equal half-space differences
 ColorfulBU/ColorfulMasses.lean    colorful half-space masses
 ColorfulBU/SeparatedMasses.lean   prescribed fractions under convex-support separation
+ColorfulBU/MixedFractions.lean    prescribed fractions on different sides of 1/2
 ColorfulBU/CyclicLabels.lean      ℤ/p-equivariant labellings of triangulated spheres
 ColorfulBU/CyclicCovers.lean      ℤ/p-translates of closed covers
 ColorfulBU/CyclicOrbits.lean      orbit values of continuous maps

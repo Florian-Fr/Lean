@@ -3,6 +3,8 @@ import TopComb.EquivariantComparison.GMap
 import TopComb.EquivariantComparison.GSpaceCat
 import TopComb.Index.GIndexIntUnits
 import TopComb.Spaces.LinearJoin
+import TopComb.LensSpace.SphereIndex
+import TopComb.HW.OddSphereMap
 
 /-! # Axiom audit of the library: comparisons between forms of the basic notions
 
@@ -307,6 +309,66 @@ file imports only the modules of the results it checks, not the root `TopComb`. 
 
 /-! ### `TopComb.LensSpace.SphereIndex` -/
 
+#check TopComb.CyclicSphere.chi_ofAdd
+
+/-- info: 'TopComb.CyclicSphere.chi_ofAdd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.CyclicSphere.chi_ofAdd
+
+#check TopComb.LensSphere.diagSphereHomeomorph
+
+/-- info: 'TopComb.LensSphere.diagSphereHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.LensSphere.diagSphereHomeomorph
+
+#check TopComb.LensSphere.val_diagSphereHomeomorph
+
+/-- info: 'TopComb.LensSphere.val_diagSphereHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.LensSphere.val_diagSphereHomeomorph
+
+#check TopComb.LensSphere.coord_diagSphereHomeomorph_symm
+
+/-- info: 'TopComb.LensSphere.coord_diagSphereHomeomorph_symm' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.LensSphere.coord_diagSphereHomeomorph_symm
+
+#check TopComb.LensSphere.gIndex_eq
+
+/-- info: 'TopComb.LensSphere.gIndex_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.LensSphere.gIndex_eq
+
+#check TopComb.LensSphere.le_of_equivariantMap
+
+/-- info: 'TopComb.LensSphere.le_of_equivariantMap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.LensSphere.le_of_equivariantMap
+
 /-! ### `TopComb.PLMfd.ConeOver` -/
 
 /-! ### `TopComb.HW.OddSphereMap` -/
+
+#check TopComb.HW.oddSphereMap_iff
+
+/-- info: 'TopComb.HW.oddSphereMap_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HW.oddSphereMap_iff
+
+#check TopComb.HW.oddSphereMap_succ_iff_indexLE
+
+/-- info: 'TopComb.HW.oddSphereMap_succ_iff_indexLE' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HW.oddSphereMap_succ_iff_indexLE
+
+#check TopComb.HW.oddSphereMap_succ_iff_ind_le
+
+/-- info: 'TopComb.HW.oddSphereMap_succ_iff_ind_le' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HW.oddSphereMap_succ_iff_ind_le
+
+#check TopComb.HW.oddSphereMap_zero_iff
+
+/-- info: 'TopComb.HW.oddSphereMap_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.HW.oddSphereMap_zero_iff

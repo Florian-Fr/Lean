@@ -454,7 +454,8 @@ def IsReducedAcyclic : Prop :=
       ∃ y, RelChain.boundary R 0 y = x) ∧
     Function.Surjective (relAugmentation K L R)
 
-/-- `K` is **acyclic over `R`**: `H̃_i(K; R) = 0` for all `i`. -/
+/-- `K` is **acyclic over `R`**: `H̃_i(K; R) = 0` for all `i`. In terms of the chains
+`TopComb.SetChain` this is the condition `SetChain.Acyc` for all numbers of vertices. -/
 abbrev IsAcyclic : Prop :=
   IsReducedAcyclic K ⊥ R
 

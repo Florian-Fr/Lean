@@ -1,0 +1,196 @@
+module
+
+public import TopComb.LowestHandles.Levels
+public import TopComb.CircleBoundaryIndex.PairEvaluation
+
+/-!
+# One handle that kills a primitive homology class
+
+The result of `TopComb.LowestHandles.exists_handle_level` for a tame strip on a manifold with an
+arbitrary finite-dimensional model space, with the integral singular homology groups
+`AbsHomology X j = H_j(X; ℤ)` and `PairHomology X A j = H_j(X, A; ℤ)`.
+
+* `TopComb.LowestHandles.tameStrip_of_id`: a tame strip for one of two models of the same smooth
+  structure is a tame strip for the other;
+* `TopComb.LowestHandles.IsHandleLevel`: the level `d` of `g` lies above a single critical point,
+  whose handle kills the class `x` of the lower end;
+* `TopComb.LowestHandles.exists_isHandleLevel`: the existence of such a level.
+-/
+
+@[expose] public section
+
+noncomputable section
+
+open Set Filter CategoryTheory Limits Module DifferentialGeometry.Topology
+  DifferentialGeometry.Topology.Homology DifferentialGeometry.Topology.Morse
+  DifferentialGeometry.Topology.Morse.Handle.Middle.Homology TopComb.FramedManifolds
+
+open scoped Manifold ContDiff
+
+namespace TopComb.LowestHandles
+
+section Models
+
+variable {E E' : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup E']
+  [NormedSpace ℝ E'] {H H' : Type*} [TopologicalSpace H] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E H} {I' : ModelWithCorners ℝ E' H'} {M : Type*} [TopologicalSpace M]
+  [ChartedSpace H M] [ChartedSpace H' M] {f : M → ℝ} {a b : ℝ}
+
+/-- The differentials of a function for two models correspond under the differential of the
+identity. -/
+theorem mfderiv_apply_id (h : ContMDiff I I' ∞ (id : M → M)) (hf : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f)
+    (x : M) (v : TangentSpace I x) :
+    mfderiv I' 𝓘(ℝ, ℝ) f x (mfderiv I I' (id : M → M) x v) = mfderiv I 𝓘(ℝ, ℝ) f x v := by
+  have h1 : mfderiv I 𝓘(ℝ, ℝ) (f ∘ (id : M → M)) x =
+      (mfderiv I' 𝓘(ℝ, ℝ) f (id x)).comp (mfderiv I I' (id : M → M) x) :=
+    mfderiv_comp x (hf.mdifferentiable (by simp) _) (h.mdifferentiable (by simp) x)
+  exact (congrArg (fun T => T v) h1).symm
+
+/-- The critical points of a function do not depend on the model of the smooth structure. -/
+theorem isCriticalPointAt_of_id (h : ContMDiff I I' ∞ (id : M → M))
+    (hf : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f) {x : M} (hx : IsCriticalPointAt I' f x) :
+    IsCriticalPointAt I f x := by
+  refine ContinuousLinearMap.ext fun v => ?_
+  rw [← mfderiv_apply_id h hf x v, show mfderiv I' 𝓘(ℝ, ℝ) f x = 0 from hx]
+  rfl
+
+/-- **Change of the model.** If the identity is smooth from the model `I` to the model `I'`, then a
+tame strip for `I` is a tame strip for `I'`. -/
+theorem tameStrip_of_id [IsManifold I ∞ M] [IsManifold I' ∞ M]
+    (h : ContMDiff I I' ∞ (id : M → M)) (hf : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f)
+    (h' : ContMDiff I' I ∞ (id : M → M)) (ht : TameStrip I f a b) : TameStrip I' f a b := by
+  obtain ⟨V, K, hV, hcV, hK, hK', hr⟩ := ht
+  refine ⟨fun x => mfderiv I I' (id : M → M) x (V x), K, ?_, fun x => ?_, hK, hK', fun x hx => ?_⟩
+  · have h1 : ContMDiff (I.prod 𝓘(ℝ, E)) (I'.prod 𝓘(ℝ, E')) ∞ (tangentMap I I' (id : M → M)) :=
+      h.contMDiff_tangentMap (by simp)
+    exact (h1.comp hV).comp h'
+  · obtain ⟨γ, h0, hγ⟩ := hcV x
+    refine ⟨γ, h0, fun t => ?_⟩
+    have h1 := (h.mdifferentiable (by simp) (γ t)).hasMFDerivAt.comp t (hγ t)
+    refine h1.congr_mfderiv ?_
+    ext
+    exact (congrArg _ (one_smul ℝ _)).trans (one_smul ℝ _).symm
+  · have := hr x hx
+    rw [← mfderiv_apply_id h hf x (V x)] at this
+    exact this
+
+end Models
+
+/-- The map `H_j(A; ℤ) → H_j(W; ℤ)` of an inclusion. -/
+abbrev inclusionMap {M : Type} [TopologicalSpace M] {A W : Set M} (h : A ⊆ W) (j : ℕ) :
+    AbsHomology A j ⟶ AbsHomology W j :=
+  SSet.homologyMap (TopCat.toSSet.map
+    (TopCat.ofHom ⟨Set.inclusion h, continuous_inclusion h⟩)) intObj j
+
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type*} [TopologicalSpace H]
+  {M : Type} [TopologicalSpace M] [ChartedSpace H M]
+
+/-- **A level above a single handle.** The class `x ∈ H_ℓ(A; ℤ)` of the level `A = g⁻¹(a)` is killed
+by the only handle of `g` between `a` and the regular level `d`. The handle has index `ℓ + 1`, and
+`r` is the index of the dual handle: this is expressed by the homology of `g⁻¹[a, d]` relative to
+both ends. -/
+structure IsHandleLevel (I : ModelWithCorners ℝ E H) (g : M → ℝ) (a d : ℝ) (A : Set M) (ℓ r : ℕ)
+    (x : AbsHomology A ℓ) : Prop where
+  /-- The level `d` is above the level `a`. -/
+  lt : a < d
+  /-- The lower end is `A`. -/
+  preimage_eq : g ⁻¹' {a} = A
+  /-- The level `d` is regular. -/
+  regular : ∀ y, g y = d → ¬ IsCriticalPointAt I g y
+  /-- There is exactly one critical point between the levels. -/
+  existsUnique : ∃! q, g q ∈ Ioo a d ∧ IsCriticalPointAt I g q
+  /-- The level `d` is simply connected. -/
+  simplyConnected : SimplyConnectedSpace (g ⁻¹' {d})
+  /-- The kernel of `H_ℓ(A) → H_ℓ(g⁻¹[a, d])` is generated by `x`. -/
+  kernel : ∀ (h : A ⊆ g ⁻¹' Icc a d) (y : AbsHomology A ℓ),
+    inclusionMap h ℓ y = 0 ↔ ∃ m : ℤ, y = m • x
+  /-- `H_j(g⁻¹[a, d], A) = 0` for `j ≠ ℓ + 1`. -/
+  isZero_bottom : ∀ j, j ≠ ℓ + 1 →
+    IsZero (PairHomology (g ⁻¹' Icc a d) (Subtype.val ⁻¹' A) j)
+  /-- `H_{ℓ+1}(g⁻¹[a, d], A) ≅ ℤ`. -/
+  bottom : Nonempty (PairHomology (g ⁻¹' Icc a d) (Subtype.val ⁻¹' A) (ℓ + 1) ≃ₗ[ℤ] ℤ)
+  /-- `H_j(g⁻¹[a, d], g⁻¹(d)) = 0` for `j ≠ r`. -/
+  isZero_top : ∀ j, j ≠ r →
+    IsZero (PairHomology (g ⁻¹' Icc a d) (Subtype.val ⁻¹' (g ⁻¹' {d})) j)
+  /-- `H_r(g⁻¹[a, d], g⁻¹(d)) ≅ ℤ`. -/
+  top : Nonempty (PairHomology (g ⁻¹' Icc a d) (Subtype.val ⁻¹' (g ⁻¹' {d})) r ≃ₗ[ℤ] ℤ)
+
+/-- **One handle for a primitive class.** Let `f` be a smooth function on a manifold of dimension
+`N ≥ 6` without boundary, regular on the levels `a < b`, and let the strip `W = f⁻¹[a, b]` be tame:
+outside a compact part `f` decreases at unit rate along a complete vector field. Let `W` and both
+its ends be simply connected and let `H_j(W, f⁻¹(a); ℤ) = 0` for `j < ℓ`, where `ℓ ≥ 2`, `r ≥ 3` and
+`ℓ + 1 + r = N`. Let `x ∈ H_ℓ(f⁻¹(a); ℤ)` be a primitive class that vanishes in `H_ℓ(W; ℤ)`.
+
+Then `f` can be changed in a compact part of the open strip to a smooth function `g` with a regular
+level `d ∈ (a, b)` such that `g` has exactly one critical point between `a` and `d`, whose handle
+has index `ℓ + 1` and kills exactly the multiples of `x`, and the level `g⁻¹(d)` is simply
+connected. -/
+theorem exists_isHandleLevel [FiniteDimensional ℝ E] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
+    [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {f : M → ℝ} {a b : ℝ} {ℓ r : ℕ}
+    (h6 : 6 ≤ finrank ℝ E) (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f) (hab : a < b) (htame : TameStrip I f a b)
+    (hreg : ∀ y, f y = a ∨ f y = b → ¬ IsCriticalPointAt I f y)
+    (hW : SimplyConnectedSpace (f ⁻¹' Icc a b)) (hV₀ : SimplyConnectedSpace (f ⁻¹' {a}))
+    (hV₁ : SimplyConnectedSpace (f ⁻¹' {b})) (hℓ : 2 ≤ ℓ) (hr : 3 ≤ r)
+    (hN : ℓ + 1 + r = finrank ℝ E)
+    (hH : ∀ j < ℓ, IsZero (PairHomology (f ⁻¹' Icc a b) (Subtype.val ⁻¹' (f ⁻¹' {a})) j))
+    (hAW : f ⁻¹' {a} ⊆ f ⁻¹' Icc a b) (x : AbsHomology (f ⁻¹' {a}) ℓ)
+    (hx : ∀ (m : ℤ) (y : AbsHomology (f ⁻¹' {a}) ℓ), x = m • y → IsUnit m)
+    (hxW : inclusionMap hAW ℓ x = 0) :
+    ∃ (g : M → ℝ) (d : ℝ), ContMDiff I 𝓘(ℝ, ℝ) ∞ g ∧ ModifiedWithin f a b g ∧ TameStrip I g a b ∧
+      d < b ∧ IsHandleLevel I g a d (f ⁻¹' {a}) ℓ r x := by
+  let L : E ≃L[ℝ] (Fin (finrank ℝ E) → ℝ) := (finBasis ℝ E).equivFunL
+  let I' := I.transContinuousLinearEquiv L
+  have : I'.Boundaryless := ModelWithCorners.boundaryless_transContinuousLinearEquiv I L
+  have : IsManifold I' ∞ M := inferInstance
+  let D : M ≃ₘ^∞⟮I, I'⟯ M := ContinuousLinearEquiv.toTransContinuousLinearEquiv I M L
+  have hD : ContMDiff I I' ∞ (id : M → M) := D.contMDiff
+  have hD' : ContMDiff I' I ∞ (id : M → M) := D.symm.contMDiff
+  have hf' : ContMDiff I' 𝓘(ℝ, ℝ) ∞ f := hf.comp hD'
+  obtain ⟨f₁, hmod₁, hf₁⟩ := exists_morseStrip_of_tame I' f hf' hab
+    (tameStrip_of_id hD hf' hD' htame) fun y hy h => hreg y hy (isCriticalPointAt_of_id hD hf' h)
+  have hA₁ : f₁ ⁻¹' {a} = f ⁻¹' {a} := hmod₁.preimage_singleton_left
+  let x' : relativeHomologyPair (f ⁻¹' {a}) ∅ ℓ := relπ integerCoefficients (TopCat.of _) ∅ ℓ x
+  have hbij := fun Z : Set M => relπ_empty_bijective (TopCat.of ↥Z) ℓ
+  obtain ⟨g, d, q, hmod₂, hg, hd, hregd, hq, hidx, hlevel, hAd, hker⟩ : ∃ g : M → ℝ, ∃ d, ∃ q,
+      ModifiedWithin f₁ a b g ∧ MorseStrip I' g a b ∧ d ∈ Ioo a b ∧
+      (∀ y, g y = d → ¬ IsCriticalPointAt I' g y) ∧
+      (∀ y, g y ∈ Ioo a d ∧ IsCriticalPointAt I' g y ↔ y = q) ∧ morseIndex I' g q = ℓ + 1 ∧
+      SimplyConnectedSpace (g ⁻¹' {d}) ∧
+      ∃ h : f ⁻¹' {a} ⊆ g ⁻¹' Icc a d, ∀ y : relativeHomologyPair (f ⁻¹' {a}) ∅ ℓ,
+        inclPair h (subset_refl ∅) ℓ y = 0 ↔ ∃ m : ℤ, y = m • x' := by
+    refine exists_handle_level (I := I') h6 hf₁ hℓ (by omega) hmod₁.preimage_Icc hA₁ hW hV₀
+      (by rw [hmod₁.preimage_singleton_right]; exact hV₁) hH hAW x' (fun m y hy => ?_) ?_
+    · obtain ⟨y', rfl⟩ := (hbij _).2 y
+      exact hx m y' ((hbij _).1 (hy.trans (map_zsmul _ m y').symm))
+    · refine (inclPair_relπ_empty hAW ℓ x).trans ?_
+      exact (congrArg _ hxW).trans (map_zero _)
+  have hmod := hmod₁.trans hmod₂
+  have hgs : ContMDiff I 𝓘(ℝ, ℝ) ∞ g := hg.smooth.comp hD
+  have hcrit : ∀ y, IsCriticalPointAt I' g y ↔ IsCriticalPointAt I g y := fun y =>
+    ⟨isCriticalPointAt_of_id hD hg.smooth, isCriticalPointAt_of_id hD' hgs⟩
+  have hA : g ⁻¹' {a} = f ⁻¹' {a} := hmod.preimage_singleton_left
+  have hgd : MorseStrip I' g a d := hg.substrip le_rfl hd.1 hd.2.le fun y hy => by
+    rcases hy with h | h
+    · exact hg.regular y (Or.inl h)
+    · exact hregd y h
+  have hbot := homology_single hgd hq hidx (by omega)
+  have htop := homology_single_top hgd hq hidx (by omega)
+  rw [hA] at hbot
+  rw [show finrank ℝ E - (ℓ + 1) = r by omega] at htop
+  refine ⟨g, d, hgs, hmod, tameStrip_of_id hD' hgs hD hg.tame, hd.2, hd.1, hA,
+    fun y hy h => hregd y hy ((hcrit y).2 h), ⟨q, ?_, fun y hy => ?_⟩, hlevel, fun h y => ?_,
+    hbot.1, hbot.2, htop.1, htop.2⟩
+  · exact ⟨((hq q).2 rfl).1, (hcrit q).1 ((hq q).2 rfl).2⟩
+  · exact (hq y).1 ⟨hy.1, (hcrit y).2 hy.2⟩
+  · have h1 := hker (relπ integerCoefficients (TopCat.of _) ∅ ℓ y)
+    constructor
+    · intro hy
+      obtain ⟨m, hm⟩ := h1.1 ((inclPair_relπ_empty h ℓ y).trans
+        ((congrArg _ hy).trans (map_zero _)))
+      exact ⟨m, (hbij _).1 (hm.trans (map_zsmul _ m x).symm)⟩
+    · rintro ⟨m, rfl⟩
+      refine (hbij _).1 (((inclPair_relπ_empty h ℓ (m • x)).symm.trans (h1.2 ⟨m, ?_⟩)).trans
+        (map_zero _).symm)
+      exact map_zsmul _ _ _
+
+end TopComb.LowestHandles

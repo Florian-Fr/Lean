@@ -1,5 +1,6 @@
 module
 
+import TopComb.Homotopy.HomotopyGroupVanishing
 import TopComb.Homotopy.MooreSpaces.FiniteModel
 
 /-! # Axiom audit of the library: mapping cones of self-maps of spheres
@@ -290,10 +291,10 @@ Run with `lake env lean -DwarningAsError=true Audit/MooreSpaces.lean`. -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.MooreSpace.isNConnected_of_subsingleton
 
-#check TopComb.MooreSpace.subsingleton_homotopyGroup_of_homotopyEquiv
-/-- info: 'TopComb.MooreSpace.subsingleton_homotopyGroup_of_homotopyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#check TopComb.subsingleton_homotopyGroup_of_homotopyEquiv
+/-- info: 'TopComb.subsingleton_homotopyGroup_of_homotopyEquiv' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms TopComb.MooreSpace.subsingleton_homotopyGroup_of_homotopyEquiv
+#print axioms TopComb.subsingleton_homotopyGroup_of_homotopyEquiv
 
 #check TopComb.MooreSpace.isNConnected_inter
 /-- info: 'TopComb.MooreSpace.isNConnected_inter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
