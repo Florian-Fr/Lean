@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PolyhedralProducts.CardCohomology · TopComb</title>
+<meta name="description" content="Lean module TopComb.PolyhedralProducts.CardCohomology of TopComb. Reduced simplicial cohomology by the number of vertices. Let S be a family of finite sets that contains with a set all its subsets, and let R be a commutative ring.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PolyhedralProducts.CardCohomology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PolyhedralProducts.CardCohomology">
+<meta property="og:description" content="Lean module TopComb.PolyhedralProducts.CardCohomology of TopComb. Reduced simplicial cohomology by the number of vertices. Let S be a family of finite sets that contains with a set all its subsets, and let R be a commutative ring.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PolyhedralProducts.CardCohomology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PolyhedralProducts.CardCohomology">
+<meta name="twitter:description" content="Lean module TopComb.PolyhedralProducts.CardCohomology of TopComb. Reduced simplicial cohomology by the number of vertices. Let S be a family of finite sets that contains with a set all its subsets, and let R be a commutative ring.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CardCohomology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reduced simplicial cohomology by the number of vertices</h1>
+<div class="chips"><a href="../../topics/face-rings/" class="method">Face rings and toric topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>S</code> be a family of finite sets that contains with a set all its subsets, and let <code>R</code> be a commutative ring. This file defines the reduced simplicial cohomology of <code>S</code> at the functions on the faces with <code>j</code> vertices, for all <code>j ≥ 0</code>. This is the degree <code>j - 1</code>, and the degree <code>-1</code> is included: the cohomology of the family <code>{∅}</code> is <code>R</code> for <code>j = 0</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PolyhedralProducts.CardCohomology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6fac490fef14a1c7">
+<h3><a href="#d-6fac490fef14a1c7">TopComb.PolyhedralProducts.cocyclesOfCard</a></h3>
+<p>The cocycles on the faces with <code>j</code> vertices: the functions whose sum with signs over the boundary of each face with <code>j + 1</code> vertices is zero.</p><pre class="source" tabindex="0"><code>def cocyclesOfCard (j : ℕ) : Submodule R (Finset α → R) :=
+  ⨅ t ∈ faces S (j + 1), LinearMap.ker
+    (∑ v ∈ t, sgn R t v • (LinearMap.proj (t.erase v) : (Finset α → R) →ₗ[R] R))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0a3c298adbdaa2d">
+<h3><a href="#d-f0a3c298adbdaa2d">TopComb.PolyhedralProducts.coboundariesOfCard</a></h3>
+<p>The coboundaries on the faces with <code>j</code> vertices. Only the values on the faces are relevant.</p><pre class="source" tabindex="0"><code>def coboundariesOfCard (j : ℕ) : Submodule R (Finset α → R) where
+  carrier := {φ | ∃ ψ : Finset α → R, ∀ t ∈ faces S j, φ t = pair R ψ (bdFace R t)}
+  add_mem&#39; := by
+    rintro φ φ&#39; ⟨ψ, hψ⟩ ⟨ψ&#39;, hψ&#39;⟩
+    refine ⟨ψ + ψ&#39;, fun t ht =&gt; ?_⟩
+    rw [Pi.add_apply, hψ t ht, hψ&#39; t ht]
+    simp only [pair_bdFace, Pi.add_apply, mul_add, sum_add_distrib]
+  zero_mem&#39; := ⟨0, fun t _ =&gt; by simp [pair_bdFace]⟩
+  smul_mem&#39; := by
+    rintro r φ ⟨ψ, hψ⟩
+    refine ⟨r • ψ, fun t ht =&gt; ?_⟩
+    rw [Pi.smul_apply, hψ t ht]
+    simp only [pair_bdFace, Pi.smul_apply, smul_eq_mul, mul_left_comm _ r, ← Finset.mul_sum]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9a95e54b415faa2">
+<h3><a href="#d-e9a95e54b415faa2">TopComb.PolyhedralProducts.CohomologyOfCard</a></h3>
+<p>The reduced simplicial cohomology of <code>S</code> on the faces with <code>j</code> vertices, that is, in degree <code>j - 1</code>.</p><pre class="source" tabindex="0"><code>abbrev CohomologyOfCard (j : ℕ) : Type _ :=
+  cocyclesOfCard R S j ⧸ (coboundariesOfCard R S j).submoduleOf (cocyclesOfCard R S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a4b14787301456b">
+<h3><a href="#d-3a4b14787301456b">TopComb.PolyhedralProducts.mem_cocyclesOfCard</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cocyclesOfCard {j : ℕ} {φ : Finset α → R} :
+    φ ∈ cocyclesOfCard R S j ↔ ∀ t ∈ faces S (j + 1), pair R φ (bdFace R t) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-763df8434432e9f3">
+<h3><a href="#d-763df8434432e9f3">TopComb.PolyhedralProducts.cohomologyOfCardSuccEquiv</a></h3>
+<p>In nonnegative degrees the cohomology is the reduced cohomology <code>RedCohom</code>.</p><pre class="source" tabindex="0"><code>def cohomologyOfCardSuccEquiv (d : ℕ) : CohomologyOfCard R S (d + 1) ≃ₗ[R] RedCohom R S d :=
+  have h : cocyclesOfCard R S (d + 1) = cocycles R S d :=
+    Submodule.ext fun _ =&gt; mem_cocyclesOfCard
+  Submodule.Quotient.equiv _ _ (LinearEquiv.ofEq _ _ h) (by
+    ext φ
+    simp only [Submodule.mem_map, Submodule.submoduleOf, Submodule.mem_comap]
+    constructor
+    · rintro ⟨ψ, hψ, rfl⟩
+      exact hψ
+    · exact fun hφ =&gt; ⟨⟨φ.1, h.ge φ.2⟩, hφ, rfl⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a29fabfa492217eb">
+<h3><a href="#d-a29fabfa492217eb">TopComb.PolyhedralProducts.subsingleton_cohomologyOfCard</a></h3>
+<p>The cohomology vanishes if every cocycle is a coboundary.</p><pre class="source" tabindex="0"><code>theorem subsingleton_cohomologyOfCard {j : ℕ}
+    (h : ∀ φ ∈ cocyclesOfCard R S j, φ ∈ coboundariesOfCard R S j) :
+    Subsingleton (CohomologyOfCard R S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4cbc7a07f739399">
+<h3><a href="#d-d4cbc7a07f739399">TopComb.PolyhedralProducts.subsingleton_cohomologyOfCard_of_faces_eq_empty</a></h3>
+<p>The cohomology vanishes in the degrees without faces.</p><pre class="source" tabindex="0"><code>theorem subsingleton_cohomologyOfCard_of_faces_eq_empty {j : ℕ} (h : faces S j = ∅) :
+    Subsingleton (CohomologyOfCard R S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-373b0d5544026fe9">
+<h3><a href="#d-373b0d5544026fe9">TopComb.PolyhedralProducts.exists_eq_pair_bdFace</a></h3>
+<p>The cone formula for cochains. For every function <code>φ</code> and every vertex <code>v</code> there is a function whose coboundary agrees with <code>φ</code> on the sets <code>t</code> that contain <code>v</code> and on the sets <code>t</code> for which the coboundary of <code>φ</code> vanishes on <code>t ∪ {v}</code>.</p><pre class="source" tabindex="0"><code>theorem exists_eq_pair_bdFace (φ : Finset α → R) (v : α) :
+    ∃ ψ : Finset α → R, ∀ t, (v ∉ t → pair R φ (bdFace R (insert v t)) = 0) →
+      φ t = pair R ψ (bdFace R t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de0f1420130f3b96">
+<h3><a href="#d-de0f1420130f3b96">TopComb.PolyhedralProducts.pair_pair_bdFace</a></h3>
+<p>The value of a coboundary on the boundary of a set vanishes.</p><pre class="source" tabindex="0"><code>theorem pair_pair_bdFace (ψ : Finset α → R) (s : Finset α) :
+    pair R (fun t =&gt; pair R ψ (bdFace R t)) (bdFace R s) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53f5a940638166dc">
+<h3><a href="#d-53f5a940638166dc">TopComb.PolyhedralProducts.subsingleton_cohomologyOfCard_of_univ_mem</a></h3>
+<p>The cohomology of a simplex vanishes.</p><pre class="source" tabindex="0"><code>theorem subsingleton_cohomologyOfCard_of_univ_mem [Fintype α] [Nonempty α]
+    (hS : ∀ s ∈ S, ∀ t ⊆ s, t ∈ S) (h : univ ∈ S) (j : ℕ) :
+    Subsingleton (CohomologyOfCard R S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6ea9cb29c956dcc">
+<h3><a href="#d-f6ea9cb29c956dcc">TopComb.PolyhedralProducts.nonempty_cohomologyOfCard_zero_equiv</a></h3>
+<p>The cohomology of the family <code>{∅}</code> in degree <code>-1</code> is the ring of coefficients.</p><pre class="source" tabindex="0"><code>theorem nonempty_cohomologyOfCard_zero_equiv (h₀ : ∅ ∈ S) (h : ∀ v, {v} ∉ S) :
+    Nonempty (CohomologyOfCard R S 0 ≃ₗ[R] R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-291806d9c89bd728">
+<h3><a href="#d-291806d9c89bd728">TopComb.PolyhedralProducts.nonempty_cohomologyOfCard_top_equiv</a></h3>
+<p>Alexander duality in the top degree of the cohomology, if the family of the dual faces has no vertex: then <code>S</code> contains all sets with <code>n - 1</code> elements, and the cohomology of <code>S</code> on these sets is the ring of coefficients.</p><pre class="source" tabindex="0"><code>theorem nonempty_cohomologyOfCard_top_equiv {j : ℕ} (hj : j + 1 = Fintype.card α) (hu : univ ∉ S)
+    (h : ∀ v, univ.erase v ∈ S) : Nonempty (CohomologyOfCard R S j ≃ₗ[R] R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolyhedralProducts.lean#L202">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e93c4c64e65b21e5">
+<h3><a href="#d-e93c4c64e65b21e5">TopComb.PolyhedralProducts.subsingleton_cohomologyOfCard_top</a></h3>
+<p>Alexander duality in the top degree of the cohomology, if the family of the dual faces has a vertex: the cohomology of <code>S</code> on the sets with <code>n - 1</code> elements vanishes.</p><pre class="source" tabindex="0"><code>theorem subsingleton_cohomologyOfCard_top {j : ℕ} (hj : j + 1 = Fintype.card α) {v : α}
+    (h : univ.erase v ∉ S) : Subsingleton (CohomologyOfCard R S j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b546b18938158dfe">
+<h3><a href="#d-b546b18938158dfe">TopComb.PolyhedralProducts.cohomologyOfCardZeroEquiv</a></h3>
+<p>Alexander duality in degree <code>-1</code> of the cohomology: the cohomology of the family of the dual faces of <code>S</code> in degree <code>-1</code> is the homology of <code>S</code> in the degree <code>n - 2</code>.</p><pre class="source" tabindex="0"><code>def cohomologyOfCardZeroEquiv {i : ℕ} (hi : i + 2 = Fintype.card α) (h₀ : univ ∉ S) :
+    CohomologyOfCard R (dualFaces S) 0 ≃ₗ[R] RedHom R S i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/CardCohomology.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolyhedralProducts.lean#L195">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GraphComplexes.AlexanderDuality/">TopComb.GraphComplexes.AlexanderDuality</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MomentAngleTor.StrandProduct/">TopComb.MomentAngleTor.StrandProduct</a><a class="ref" href="../../modules/TopComb.PolyhedralProducts.DualPosetHomology/">TopComb.PolyhedralProducts.DualPosetHomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

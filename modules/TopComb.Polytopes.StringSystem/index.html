@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.StringSystem · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.StringSystem of TopComb. Strings of cells. This file has the combinatorial part of the theorem of Billera, Kapranov and Sturmfels on cellular strings.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.StringSystem/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.StringSystem">
+<meta property="og:description" content="Lean module TopComb.Polytopes.StringSystem of TopComb. Strings of cells. This file has the combinatorial part of the theorem of Billera, Kapranov and Sturmfels on cellular strings.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.StringSystem/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.StringSystem">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.StringSystem of TopComb. Strings of cells. This file has the combinatorial part of the theorem of Billera, Kapranov and Sturmfels on cellular strings.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StringSystem</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Strings of cells</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>This file has the combinatorial part of the theorem of Billera, Kapranov and Sturmfels on cellular strings. A <code>StringSystem</code> consists of a poset of cells <code>F</code>, each with a bottom <code>bot F</code> and a top <code>top F</code> in a partial order, <code>bot F &lt; top F</code>; a smaller cell has a larger bottom and a smaller top. A string from <code>w</code> to <code>m</code> is a list of cells <code>F₁, …, F_k</code> with <code>bot F₁ = w</code>, <code>top F_i = bot F_{i+1}</code> and <code>top F_k = m</code>. Strings are ordered by refinement: <code>σ ≤ τ</code> if every cell of <code>σ</code> is below a cell of <code>τ</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.StringSystem</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4edfa0f033cb11f3">
+<h3><a href="#d-4edfa0f033cb11f3">TopComb.Polytopes.StringSystem</a></h3>
+<p>A poset of cells with a bottom and a top in a partial order.</p><pre class="source" tabindex="0"><code>structure StringSystem (𝓕 V : Type*) [PartialOrder 𝓕] [PartialOrder V] where
+   
+  bot : 𝓕 → V
+   
+  top : 𝓕 → V
+  bot_lt_top : ∀ F, bot F &lt; top F
+  bot_le_bot : ∀ {F G}, F ≤ G → bot G ≤ bot F
+  top_le_top : ∀ {F G}, F ≤ G → top F ≤ top G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63367a040bae2bee">
+<h3><a href="#d-63367a040bae2bee">TopComb.Polytopes.StringSystem.IsString</a></h3>
+<p>The list <code>F₁, …, F_k</code> is a string from <code>w</code> to <code>m</code>: <code>bot F₁ = w</code>, <code>top F_i = bot F_{i+1}</code>, <code>top F_k = m</code>.</p><pre class="source" tabindex="0"><code>def IsString : V → V → List 𝓕 → Prop
+  | w, m, [] =&gt; w = m
+  | w, m, F :: l =&gt; S.bot F = w ∧ IsString (S.top F) m l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b401c6acfd6892c">
+<h3><a href="#d-5b401c6acfd6892c">TopComb.Polytopes.StringSystem.isString_nil</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem isString_nil : S.IsString w m [] ↔ w = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea274d0aab320f81">
+<h3><a href="#d-ea274d0aab320f81">TopComb.Polytopes.StringSystem.isString_cons</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem isString_cons : S.IsString w m (F :: l) ↔ S.bot F = w ∧ S.IsString (S.top F) m l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba24a845e9b52f29">
+<h3><a href="#d-ba24a845e9b52f29">TopComb.Polytopes.StringSystem.IsString.le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsString.le (h : S.IsString w m l) : w ≤ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51d9c5d706cd59c8">
+<h3><a href="#d-51d9c5d706cd59c8">TopComb.Polytopes.StringSystem.IsString.le_bot</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsString.le_bot (h : S.IsString w m l) (hF : F ∈ l) : w ≤ S.bot F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6737373959c99c3">
+<h3><a href="#d-c6737373959c99c3">TopComb.Polytopes.StringSystem.IsString.eq_nil</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsString.eq_nil (h : S.IsString m m l) : l = []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c086b7e8c3d475e">
+<h3><a href="#d-1c086b7e8c3d475e">TopComb.Polytopes.StringSystem.IsString.eq_nil_of_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsString.eq_nil_of_eq (h : S.IsString w m l) (hw : w = m) : l = []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b684f8d72d59407c">
+<h3><a href="#d-b684f8d72d59407c">TopComb.Polytopes.StringSystem.IsString.append</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsString.append (h : S.IsString w u l) (h&#39; : S.IsString u m l&#39;) :
+    S.IsString w m (l ++ l&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d6b4fbffbd3c89c">
+<h3><a href="#d-8d6b4fbffbd3c89c">TopComb.Polytopes.StringSystem.IsString.nodup</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsString.nodup (h : S.IsString w m l) : l.Nodup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0a7332b46e7bbd7">
+<h3><a href="#d-e0a7332b46e7bbd7">TopComb.Polytopes.StringSystem.Refines</a></h3>
+<p>Refinement of lists: every cell of <code>l</code> is below a cell of <code>l'</code>.</p><pre class="source" tabindex="0"><code>def Refines (l l&#39; : List 𝓕) : Prop := ∀ F ∈ l, ∃ G ∈ l&#39;, F ≤ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da7f92f5fa289eaf">
+<h3><a href="#d-da7f92f5fa289eaf">TopComb.Polytopes.StringSystem.Refines.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem Refines.refl (l : List 𝓕) : Refines l l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cbbfbc5abc5f717">
+<h3><a href="#d-4cbbfbc5abc5f717">TopComb.Polytopes.StringSystem.Refines.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem Refines.trans {l&#39;&#39; : List 𝓕} (h : Refines l l&#39;) (h&#39; : Refines l&#39; l&#39;&#39;) : Refines l l&#39;&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2a791fa3bf6d9c4">
+<h3><a href="#d-e2a791fa3bf6d9c4">TopComb.Polytopes.StringSystem.Refines.head_le</a></h3>
+<p>The first cells of comparable strings with the same start are comparable.</p><pre class="source" tabindex="0"><code>theorem Refines.head_le (h : S.IsString w m (F :: l)) (h&#39; : S.IsString w u (G :: l&#39;))
+    (hr : Refines (F :: l) (G :: l&#39;)) : F ≤ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-751863f4838f88e3">
+<h3><a href="#d-751863f4838f88e3">TopComb.Polytopes.StringSystem.Refines.tail</a></h3>
+<pre class="source" tabindex="0"><code>theorem Refines.tail (h : S.IsString (S.top F) m l) (hr : Refines (F :: l) (F :: l&#39;)) :
+    Refines l l&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e097b207566feed4">
+<h3><a href="#d-e097b207566feed4">TopComb.Polytopes.StringSystem.Refines.antisymm</a></h3>
+<pre class="source" tabindex="0"><code>theorem Refines.antisymm (h : S.IsString w m l) (h&#39; : S.IsString w m l&#39;) (hr : Refines l l&#39;)
+    (hr&#39; : Refines l&#39; l) : l = l&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42a1531a32f9a4c1">
+<h3><a href="#d-42a1531a32f9a4c1">TopComb.Polytopes.StringSystem.CellString</a></h3>
+<p>The poset of the strings of cells below <code>G</code> from <code>w</code> to <code>top G</code>, ordered by refinement.</p><pre class="source" tabindex="0"><code>def CellString (G : 𝓕) (w : V) : Type _ :=
+  {l : List 𝓕 // S.IsString w (S.top G) l ∧ ∀ F ∈ l, F ≤ G}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2e722c942ba05940">
+<h3><a href="#d-2e722c942ba05940">TopComb.Polytopes.StringSystem.CellString.le_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellString.le_def {σ τ : S.CellString G w} : σ ≤ τ ↔ Refines σ.1 τ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0946f6041f633433">
+<h3><a href="#d-0946f6041f633433">TopComb.Polytopes.StringSystem.CellString.ne_nil</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellString.ne_nil (hw : w ≠ S.top G) (σ : S.CellString G w) : σ.1 ≠ []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-955b87c4b863a060">
+<h3><a href="#d-955b87c4b863a060">TopComb.Polytopes.StringSystem.CellString.first</a></h3>
+<p>The first cell of a string.</p><pre class="source" tabindex="0"><code>def CellString.first (hw : w ≠ S.top G) (σ : S.CellString G w) : 𝓕 := σ.1.head (σ.ne_nil hw)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c61d5f83570df44f">
+<h3><a href="#d-c61d5f83570df44f">TopComb.Polytopes.StringSystem.CellString.eq_cons</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellString.eq_cons (hw : w ≠ S.top G) (σ : S.CellString G w) :
+    σ.1 = σ.first hw :: σ.1.tail</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65a4c52c0180cf3f">
+<h3><a href="#d-65a4c52c0180cf3f">TopComb.Polytopes.StringSystem.CellString.isString_cons_first</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellString.isString_cons_first (hw : w ≠ S.top G) (σ : S.CellString G w) :
+    S.IsString w (S.top G) (σ.first hw :: σ.1.tail)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf39faac8315aff6">
+<h3><a href="#d-cf39faac8315aff6">TopComb.Polytopes.StringSystem.CellString.first_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellString.first_le (hw : w ≠ S.top G) (σ : S.CellString G w) : σ.first hw ≤ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1e0958c216fffa6">
+<h3><a href="#d-f1e0958c216fffa6">TopComb.Polytopes.StringSystem.CellString.first_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellString.first_mono (hw : w ≠ S.top G) {σ τ : S.CellString G w} (h : σ ≤ τ) :
+    σ.first hw ≤ τ.first hw</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8490ea2948a25aca">
+<h3><a href="#d-8490ea2948a25aca">TopComb.Polytopes.StringSystem.IsString.filter</a></h3>
+<p>Cutting a string at the top of <code>H</code>.</p><pre class="source" tabindex="0"><code>theorem IsString.filter [DecidablePred (· ≤ G)] (h : S.IsString w m l) (hw : w ≤ S.top G)
+    (hm : S.top G ≤ m) (hl : ∀ K ∈ l, K ≤ G ∨ S.top G ≤ S.bot K) :
+    S.IsString w (S.top G) (l.filter (· ≤ G))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-951d9da0bd72aa34">
+<h3><a href="#d-951d9da0bd72aa34">TopComb.Polytopes.StringSystem.FirstCell</a></h3>
+<p>The cells below <code>G</code> with the bottom <code>w</code> that satisfy <code>p</code>.</p><pre class="source" tabindex="0"><code>abbrev FirstCell (S : StringSystem 𝓕 V) (G : 𝓕) (w : V) (p : 𝓕 → Prop) : Type _ :=
+  {F : 𝓕 // F ≤ G ∧ S.bot F = w ∧ p F}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a6d3be8e6b1ffe7">
+<h3><a href="#d-1a6d3be8e6b1ffe7">TopComb.Polytopes.StringSystem.nonempty_homotopyEquiv_first</a></h3>
+<p>The first cell: if the posets of the strings that continue a cell <code>y</code> with the bottom <code>w</code> inside a cell <code>z ≥ y</code> are contractible, then the map to the first cell is a homotopy equivalence. The condition <code>p</code> restricts the first cells.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_first (hw : w ≠ S.top G) (p : 𝓕 → Prop)
+    (ih : ∀ y z, y ≤ z → z ≤ G → S.bot y = w →
+      ContractibleSpace (orderComplex (S.CellString z (S.top y))).Realization) :
+    Nonempty ((orderComplex {σ : S.CellString G w // p (σ.first hw)}).Realization ≃ₕ
+      (orderComplex (FirstCell S G w p)).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b85e381fec544e8a">
+<h3><a href="#d-b85e381fec544e8a">TopComb.Polytopes.StringSystem.contractibleSpace_cellString</a></h3>
+<p>Strings from the top of a cell are contractible, if the posets of the cells below <code>G</code> with the bottom <code>top y</code>, for <code>y ≤ G</code> with <code>top y ≠ top G</code>, are contractible.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_cellString
+    (hS : ∀ y G, y ≤ G → S.top y ≠ S.top G →
+      ContractibleSpace (orderComplex (FirstCell S G (S.top y) fun _ =&gt; True)).Realization)
+    (y G : 𝓕) (hy : y ≤ G) :
+    ContractibleSpace (orderComplex (S.CellString G (S.top y))).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea5615233f31eefa">
+<h3><a href="#d-ea5615233f31eefa">TopComb.Polytopes.StringSystem.nonempty_homotopyEquiv_firstCell</a></h3>
+<p>The proper strings of <code>G</code>: under the condition of <code>contractibleSpace_cellString</code>, the poset of the strings from <code>bot G</code> to <code>top G</code> other than <code>[G]</code> is homotopy equivalent to the poset of the cells below <code>G</code>, other than <code>G</code>, with the bottom <code>bot G</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_firstCell
+    (hS : ∀ y G, y ≤ G → S.top y ≠ S.top G →
+      ContractibleSpace (orderComplex (FirstCell S G (S.top y) fun _ =&gt; True)).Realization)
+    (G : 𝓕) :
+    Nonempty ((orderComplex {σ : S.CellString G (S.bot G) // σ.1 ≠ [G]}).Realization ≃ₕ
+      (orderComplex (FirstCell S G (S.bot G) (· ≠ G))).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/StringSystem.lean#L334">Source · L334 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellularStrings.lean#L38">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.AvoidingFaces/">TopComb.Polytopes.AvoidingFaces</a><a class="ref" href="../../modules/TopComb.Nerve.RelationFibers/">TopComb.Nerve.RelationFibers</a><span class="ref muted">Mathlib.Data.Set.Finite.List</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.CellularStrings/">TopComb.Polytopes.CellularStrings</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

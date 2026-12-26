@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.HeisenbergGroup.Cones · TopComb</title>
+<meta name="description" content="Lean module TopComb.HeisenbergGroup.Cones of TopComb. The tangent cone and the asymptotic cone of the Heisenberg group. The dilations are homotheties of the Carnot–Carathéodory distance of the Heisenberg group, so the group with this distance is a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.HeisenbergGroup.Cones/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.HeisenbergGroup.Cones">
+<meta property="og:description" content="Lean module TopComb.HeisenbergGroup.Cones of TopComb. The tangent cone and the asymptotic cone of the Heisenberg group. The dilations are homotheties of the Carnot–Carathéodory distance of the Heisenberg group, so the group with this distance is a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.HeisenbergGroup.Cones/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.HeisenbergGroup.Cones">
+<meta name="twitter:description" content="Lean module TopComb.HeisenbergGroup.Cones of TopComb. The tangent cone and the asymptotic cone of the Heisenberg group. The dilations are homotheties of the Carnot–Carathéodory distance of the Heisenberg group, so the group with this distance is a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Cones</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The tangent cone and the asymptotic cone of the Heisenberg group</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The dilations are homotheties of the Carnot–Carathéodory distance of the Heisenberg group, so the group with this distance is a cone: it is isometric to all its rescalings. It is its own tangent cone and its own asymptotic cone (<code>isTangentCone_heis</code>, <code>isAsymptoticCone_heis</code>). Since the left invariant Riemannian distance differs from the Carnot–Carathéodory distance at most by a constant, the asymptotic cone of the Heisenberg group with the Riemannian distance is the group with the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.HeisenbergGroup.Cones</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 5 of the 5 measured in this module are used.</p><section class="declaration" data-item id="d-5ab525293ff099b2">
+<h3><a href="#d-5ab525293ff099b2">TopComb.HeisenbergGroup.Heis.scaledIsometryEquiv</a></h3>
+<p>The dilation by <code>c</code> as an isometry of the space with the distance multiplied by <code>c</code>.</p><pre class="source" tabindex="0"><code>noncomputable def scaledIsometryEquiv {c : ℝ} (hc : 0 &lt; c) : ScaledSpace c Heis ≃ᵢ Heis where
+  toFun x := dilation c ((toScaled c).symm x)
+  invFun p := toScaled c (dilation c⁻¹ p)
+  left_inv x := by
+    change toScaled c (dilation c⁻¹ (dilation c ((toScaled c).symm x))) = x
+    rw [dilation_dilation, inv_mul_cancel₀ hc.ne&#39;, dilation_one, Equiv.apply_symm_apply]
+  right_inv p := by
+    change dilation c ((toScaled c).symm (toScaled c (dilation c⁻¹ p))) = p
+    rw [Equiv.symm_apply_apply, dilation_dilation, mul_inv_cancel₀ hc.ne&#39;, dilation_one]
+  isometry_toFun := Isometry.of_dist_eq fun x y =&gt; by
+    obtain ⟨p, rfl⟩ := (toScaled c).surjective x
+    obtain ⟨q, rfl⟩ := (toScaled c).surjective y
+    rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply, dist_dilation, dist_toScaled]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1a9e7c55f967be9c">
+<h3><a href="#d-1a9e7c55f967be9c">TopComb.HeisenbergGroup.Heis.isScaleInvariant_heis</a></h3>
+<p>The group with the Carnot–Carathéodory distance is a cone: it is isometric to all its rescalings, by the dilations.</p><pre class="source" tabindex="0"><code>theorem isScaleInvariant_heis : IsScaleInvariant (1 : Heis)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean#L47">Source · L47 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-007ec9f76eda1620">
+<h3><a href="#d-007ec9f76eda1620">TopComb.HeisenbergGroup.Heis.pointedIsometric</a></h3>
+<p>The left translations move every point to every other one.</p><pre class="source" tabindex="0"><code>theorem pointedIsometric (p q : Heis) : PointedIsometric p q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean#L53">Source · L53 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-fc88cba97e4dba08">
+<h3><a href="#d-fc88cba97e4dba08">TopComb.HeisenbergGroup.Heis.isTangentCone_heis</a></h3>
+<p>The tangent cone of the Heisenberg group with the Carnot–Carathéodory distance at any point is the group itself.</p><pre class="source" tabindex="0"><code>theorem isTangentCone_heis (p : Heis) : IsTangentCone p (1 : Heis)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HeisenbergGroup.lean#L251">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1982128499b80c26">
+<h3><a href="#d-1982128499b80c26">TopComb.HeisenbergGroup.Heis.isAsymptoticCone_heis</a></h3>
+<p>The asymptotic cone of the Heisenberg group with the Carnot–Carathéodory distance is the group itself.</p><pre class="source" tabindex="0"><code>theorem isAsymptoticCone_heis (p : Heis) : IsAsymptoticCone p (1 : Heis)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HeisenbergGroup.lean#L259">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e76c3c6bd0d2c0d5">
+<h3><a href="#d-e76c3c6bd0d2c0d5">TopComb.HeisenbergGroup.Heis.isAsymptoticCone_nil</a></h3>
+<p>The asymptotic cone of the Heisenberg group with the left invariant Riemannian metric <code>dx² + dy² + (dz - x dy)²</code> is the group with the Carnot–Carathéodory distance (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Section 5.4.3).</p><pre class="source" tabindex="0"><code>theorem isAsymptoticCone_nil (p : Nil) :
+    letI : MetricSpace Nil</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HeisenbergGroup/Cones.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HeisenbergGroup.lean#L267">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.HeisenbergGroup.RiemannianComparison/">TopComb.HeisenbergGroup.RiemannianComparison</a><a class="ref" href="../../modules/TopComb.PointedConvergence.Cones/">TopComb.PointedConvergence.Cones</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.HeisenbergGroup.Overview/">TopComb.HeisenbergGroup.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

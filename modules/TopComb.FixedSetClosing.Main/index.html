@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FixedSetClosing.Main · TopComb</title>
+<meta name="description" content="Lean module TopComb.FixedSetClosing.Main of TopComb. The closed manifold of an involution of finite order on a Brieskorn sphere. Bredon, *Introduction to Compact Transformation Groups*, Theorem VI.8.3 (p. 340).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FixedSetClosing.Main/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FixedSetClosing.Main">
+<meta property="og:description" content="Lean module TopComb.FixedSetClosing.Main of TopComb. The closed manifold of an involution of finite order on a Brieskorn sphere. Bredon, *Introduction to Compact Transformation Groups*, Theorem VI.8.3 (p. 340).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FixedSetClosing.Main/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FixedSetClosing.Main">
+<meta name="twitter:description" content="Lean module TopComb.FixedSetClosing.Main of TopComb. The closed manifold of an involution of finite order on a Brieskorn sphere. Bredon, *Introduction to Compact Transformation Groups*, Theorem VI.8.3 (p. 340).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Main</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The closed manifold of an involution of finite order on a Brieskorn sphere</h1>
+<div class="chips"><a href="../../topics/compact-actions/" class="method">Compact groups, orbits and slices</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Bredon, *Introduction to Compact Transformation Groups*, Theorem VI.8.3 (p. 340). Let <code>T</code> be the change of the signs of the last <code>2(n - k) + 1</code> coordinates of the Brieskorn sphere <code>W_3^{4n+1}</code>, with a fixed set of dimension <code>4k - 1</code>. If <code>m</code> times the class of <code>T</code> is zero, <code>m ≥ 1</code>, then there are a closed manifold <code>C</code> of dimension <code>4k</code> with the index <code>2m</code> or <code>-2m</code>, and a framed open subset <code>P</code> of <code>C</code> with <code>Hⁱ(C, P) = 0</code> for <code>i &lt; 4k</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FixedSetClosing.Main</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FixedSetClosing/Main.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 2 of the 3 measured in this module are used.</p><section class="declaration" data-item id="d-268b4b2540242cee">
+<h3><a href="#d-268b4b2540242cee">TopComb.FixedSetClosing.IsClosing</a></h3>
+<p>Closed manifolds with a framed open subset: the manifold <code>C</code> of dimension <code>4k</code> is connected and has the index <code>2m</code> or <code>-2m</code>, the open subset <code>P</code> has a stable framing, and <code>Hⁱ(C, P) = 0</code> for <code>i &lt; 4k</code>, for the coefficients <code>ℤ/2</code>, <code>ℚ</code> and <code>ℝ</code>.</p><pre class="source" tabindex="0"><code>structure IsClosing (k m : ℕ) (C : Type) [TopologicalSpace C] [ChartedSpace (Euc (4 * k)) C]
+    [IsManifold (𝓡 (4 * k)) ∞ C] [T2Space C] [CompactSpace C] (P : Opens C)
+    (o : HomologicalOrientation C (Euc (4 * k)) (4 * k)) : Prop where
+  connected : ConnectedSpace C
+  index : cupIndex (show 2 * k + 2 * k = 4 * k by omega) (topEval (k := ℝ) o (by simp)) = 2 * m ∨
+    cupIndex (show 2 * k + 2 * k = 4 * k by omega) (topEval (k := ℝ) o (by simp)) = -(2 * m)
+  framing : haveI : IsManifold (𝓡 (4 * k)) 1 P := .of_le (n := ∞) (by simp)
+    HasFraming (𝓡 (4 * k)) P ℝ (Euc (4 * k) × ℝ)
+  subsingleton_mod : ∀ i &lt; 4 * k, Subsingleton (PairH (ZMod 2) C P i)
+  subsingleton_rat : ∀ i &lt; 4 * k, Subsingleton (PairH ℚ C P i)
+  subsingleton_real : ∀ i &lt; 4 * k, Subsingleton (PairH ℝ C P i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FixedSetClosing/Main.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae43d646533a3b58">
+<h3><a href="#d-ae43d646533a3b58">TopComb.FixedSetClosing.IsClosing.injective_mod</a></h3>
+<p>The restriction <code>Hⁱ(C; ℤ/2) → Hⁱ(P; ℤ/2)</code> is injective for <code>i &lt; 4k</code>.</p><pre class="source" tabindex="0"><code>theorem injective_mod {i : ℕ} (hi : i &lt; 4 * k) :
+    Injective (absPull (k := ZMod 2) (⟨Subtype.val, continuous_subtype_val⟩ : C(P, C)) i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FixedSetClosing/Main.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FixedSetClosing.lean#L1059">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a30f127c35c5212b">
+<h3><a href="#d-a30f127c35c5212b">TopComb.FixedSetClosing.IsClosing.injective_real</a></h3>
+<p>The restriction <code>Hⁱ(C; ℝ) → Hⁱ(P; ℝ)</code> is injective for <code>i &lt; 4k</code>.</p><pre class="source" tabindex="0"><code>theorem injective_real {i : ℕ} (hi : i &lt; 4 * k) :
+    Injective (absPull (k := ℝ) (⟨Subtype.val, continuous_subtype_val⟩ : C(P, C)) i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FixedSetClosing/Main.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FixedSetClosing.lean#L1064">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-0aeff1bbf1e5928e">
+<h3><a href="#d-0aeff1bbf1e5928e">TopComb.FixedSetClosing.exists_closing</a></h3>
+<p>The closed manifold of an involution of finite order (Bredon, *Introduction to Compact Transformation Groups*, Theorem VI.8.3 (p. 340)). Let <code>T</code> change the signs of <code>2(n - k) + 1</code> coordinates with the exponent <code>2</code> of the Brieskorn sphere of dimension <code>4n + 1</code> with the exponents <code>3, 2, …, 2</code>, <code>1 ≤ k ≤ n</code>. If <code>m</code> times the class of <code>T</code> in <code>Θ_{4k-1}^{4n+1}</code> is zero, <code>m ≥ 1</code>, for a group structure in which the class of a connected sum is the sum of the classes, then there are a closed connected oriented smooth manifold <code>C</code> of dimension <code>4k</code> with the index <code>2m</code> or <code>-2m</code> and a stably framed open subset <code>P</code> of <code>C</code> with <code>Hⁱ(C, P) = 0</code> for <code>i &lt; 4k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_closing {n k m : ℕ} [hn : Fact (2 * Fintype.card ι = 4 * n + 1 + 3)] (hk : 1 ≤ k)
+    (hkn : k ≤ n) (hm : 1 ≤ m) {u : ι} (hu : a u = 3) (h₂ : ∀ j, j ≠ u → a j = 2) {s : Finset ι}
+    (hs : ∀ i ∈ s, a i = 2) (hcard : s.card = 2 * (n - k) + 1)
+    (hS : Nonempty (Brieskorn a ≃ₜ USph (4 * n + 1))) (hF : ∃ z : Brieskorn a, signsChange hs z = z)
+    (o : FixedOrientation (𝓡 (4 * n + 1)) (id : Brieskorn a → Brieskorn a) (4 * n + 1))
+    (oF : FixedOrientation (𝓡 (4 * n + 1)) (signsChange hs) (4 * k - 1))
+    [AddCommGroup (Theta (4 * n + 1) (4 * k - 1))]
+    (hadd : ∀ A B C : HomotopySphereInvolution (4 * n + 1) (4 * k - 1), A.IsConnectedSum B C →
+      Theta.mk C = Theta.mk A + Theta.mk B)
+    (h : m • Theta.mk (signsInvolution hs hS hF o oF) = 0) :
+    ∃ (C : Type) (_ : TopologicalSpace C) (_ : ChartedSpace (Euc (4 * k)) C)
+      (_ : IsManifold (𝓡 (4 * k)) ∞ C) (_ : T2Space C) (_ : CompactSpace C) (P : Opens C)
+      (o : HomologicalOrientation C (Euc (4 * k)) (4 * k)), IsClosing k m C P o</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FixedSetClosing/Main.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FixedSetClosing.lean#L1069">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FixedSetClosing.BrieskornPiece/">TopComb.FixedSetClosing.BrieskornPiece</a><a class="ref" href="../../modules/TopComb.FixedSetClosing.ClosedSum/">TopComb.FixedSetClosing.ClosedSum</a><a class="ref" href="../../modules/TopComb.FixedSetClosing.FixedBrieskorn/">TopComb.FixedSetClosing.FixedBrieskorn</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GenusIntegrality.InvolutionOrder/">TopComb.GenusIntegrality.InvolutionOrder</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

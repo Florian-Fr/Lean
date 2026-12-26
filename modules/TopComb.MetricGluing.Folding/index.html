@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricGluing.Folding · TopComb</title>
+<meta name="description" content="Lean module TopComb.MetricGluing.Folding of TopComb. Quotients with a section. Let a group G act by isometries on X.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MetricGluing.Folding/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MetricGluing.Folding">
+<meta property="og:description" content="Lean module TopComb.MetricGluing.Folding of TopComb. Quotients with a section. Let a group G act by isometries on X.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MetricGluing.Folding/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MetricGluing.Folding">
+<meta name="twitter:description" content="Lean module TopComb.MetricGluing.Folding of TopComb. Quotients with a section. Let a group G act by isometries on X.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Folding</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Quotients with a section</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let a group <code>G</code> act by isometries on <code>X</code>. If a map <code>f : X → Y</code> that does not increase distances is constant on the orbits and has a section <code>s : Y → X</code> that does not increase distances and meets each orbit, then <code>Y</code> is the metric quotient of <code>X</code> by <code>G</code> (<code>smulIsometryEquivOfSection</code>). Examples:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricGluing.Folding</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 2 of the 6 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3ccc2ed5566b0fed">
+<h3><a href="#d-3ccc2ed5566b0fed">TopComb.MetricGluing.smulIsometryEquivOfSection</a></h3>
+<p>Quotients with a section. Let <code>f : X → Y</code> be a map that does not increase distances and is constant on the orbits of <code>G</code>, and let <code>s : Y → X</code> be a map that does not increase distances, with <code>f (s y) = y</code>, and such that <code>s (f x)</code> lies in the orbit of <code>x</code>. Then <code>f</code> defines an isometry from the metric quotient of <code>X</code> by <code>G</code> to <code>Y</code>.</p><pre class="source" tabindex="0"><code>def smulIsometryEquivOfSection {G X Y : Type*} [Group G] [PseudoEMetricSpace X] [MulAction G X]
+    [EMetricSpace Y] (f : X → Y) (s : Y → X) (hf : LipschitzWith 1 f)
+    (hfG : ∀ (g : G) (x : X), f (g • x) = f x) (hs : LipschitzWith 1 s) (hfs : ∀ y, f (s y) = y)
+    (hsf : ∀ x, s (f x) ∈ MulAction.orbit G x) : MetricQuotient (smulRel G (X := X)) ≃ᵢ Y :=
+  MetricQuotient.isometryEquivOfInverse f hf (by rintro _ y ⟨g, rfl⟩; exact hfG g y)
+    (fun y =&gt; ⟨s y, hfs y⟩) (fun y =&gt; .mk _ (s y))
+    (fun y y&#39; =&gt; by
+      simpa using (gluingEDist_le_edist (smulRel G) (s y) (s y&#39;)).trans (by simpa using hs y y&#39;))
+    fun x =&gt; MetricQuotient.mk_eq_of_rel (hsf x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-452c3bb712cdb02d">
+<h3><a href="#d-452c3bb712cdb02d">TopComb.MetricGluing.rotationIsometryEquiv</a></h3>
+<p>The quotient of the plane by the rotations about the origin is the ray <code>[0, ∞)</code>; the isometry maps the orbit of <code>z</code> to <code>|z|</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, after Exercise 3.1.22).</p><pre class="source" tabindex="0"><code>def rotationIsometryEquiv : MetricQuotient (smulRel Circle (X := ℂ)) ≃ᵢ ℝ≥0 :=
+  smulIsometryEquivOfSection (fun z =&gt; ‖z‖₊) (fun r =&gt; ((r : ℝ) : ℂ)) lipschitzWith_one_nnNorm
+    (fun g z =&gt; by rw [Circle.smul_def, smul_eq_mul, nnNorm_mul, Circle.nnNorm_coe, one_mul])
+    (LipschitzWith.of_dist_le_mul fun r s =&gt; by
+      rw [Complex.dist_eq, ← Complex.ofReal_sub, Complex.norm_real, NNReal.dist_eq,
+        NNReal.coe_one, one_mul, Real.norm_eq_abs])
+    (fun r =&gt; by simp)
+    fun z =&gt; by
+      refine ⟨Circle.exp (-z.arg), ?_⟩
+      change (Circle.exp (-z.arg) : ℂ) * z = ‖z‖
+      nth_rw 2 [← Complex.norm_mul_exp_arg_mul_I z]
+      rw [Circle.coe_exp, mul_left_comm, ← Complex.exp_add, Complex.ofReal_neg, neg_mul,
+        neg_add_cancel, Complex.exp_zero, mul_one]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L555">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b856d26a484a127">
+<h3><a href="#d-8b856d26a484a127">TopComb.MetricGluing.generatedGroup</a></h3>
+<p>The group of isometries that is generated by the isometry <code>σ</code>. For <code>σ ∘ σ = id</code> it is <code>{id, σ}</code>.</p><pre class="source" tabindex="0"><code>abbrev generatedGroup (σ : X ≃ᵢ X) : Subgroup (X ≃ᵢ X) := Subgroup.zpowers σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6dd627a61260966">
+<h3><a href="#d-c6dd627a61260966">TopComb.MetricGluing.subgroup_smul_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem subgroup_smul_def {G : Subgroup (X ≃ᵢ X)} (g : G) (x : X) : g • x = g.1 x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2cead73ef18f1f1">
+<h3><a href="#d-c2cead73ef18f1f1">TopComb.MetricGluing.smulRel_generatedGroup_iff</a></h3>
+<p>The orbits of the group <code>{id, σ}</code>.</p><pre class="source" tabindex="0"><code>theorem smulRel_generatedGroup_iff (hσ : ∀ x, σ (σ x) = x) {x y : X} :
+    smulRel (generatedGroup σ) x y ↔ x = y ∨ x = σ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L99">Source · L99 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f86acca2c177bbd8">
+<h3><a href="#d-f86acca2c177bbd8">TopComb.MetricGluing.gluingEDist_involution</a></h3>
+<p>The quotient distance for a group of two elements: for an isometry <code>σ</code> with <code>σ ∘ σ = id</code> the distance of the orbits of <code>x</code> and <code>y</code> is the minimum of <code>edist x y</code> and <code>edist x (σ y)</code>.</p><pre class="source" tabindex="0"><code>theorem gluingEDist_involution (hσ : ∀ x, σ (σ x) = x) (x y : X) :
+    gluingEDist (smulRel (generatedGroup σ)) x y = min (edist x y) (edist x (σ y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L563">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2e4a6dc2b0fa51dc">
+<h3><a href="#d-2e4a6dc2b0fa51dc">TopComb.MetricGluing.reflectSecond</a></h3>
+<p>The reflection <code>(x, y) ↦ (x, -y)</code> of the Euclidean plane.</p><pre class="source" tabindex="0"><code>def reflectSecond : EuclideanSpace ℝ (Fin 2) ≃ᵢ EuclideanSpace ℝ (Fin 2) :=
+  .mk&#39; (fun p =&gt; !₂[p 0, -p 1]) (fun p =&gt; !₂[p 0, -p 1]) (fun p =&gt; by ext i; fin_cases i &lt;;&gt; simp)
+    (Isometry.of_dist_eq fun p q =&gt; by
+      rw [dist_plane, dist_plane]
+      change √((p 0 - q 0) ^ 2 + (-p 1 - -q 1) ^ 2) = _
+      congr 2
+      ring)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42170e2fd28fb5de">
+<h3><a href="#d-42170e2fd28fb5de">TopComb.MetricGluing.reflectSecond_apply_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem reflectSecond_apply_zero (p : EuclideanSpace ℝ (Fin 2)) : reflectSecond p 0 = p 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7591fec44c496558">
+<h3><a href="#d-7591fec44c496558">TopComb.MetricGluing.reflectSecond_apply_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem reflectSecond_apply_one (p : EuclideanSpace ℝ (Fin 2)) : reflectSecond p 1 = -p 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0702c8b1567a63e7">
+<h3><a href="#d-0702c8b1567a63e7">TopComb.MetricGluing.reflectSecond_reflectSecond</a></h3>
+<pre class="source" tabindex="0"><code>theorem reflectSecond_reflectSecond (p : EuclideanSpace ℝ (Fin 2)) :
+    reflectSecond (reflectSecond p) = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L154">Source · L154 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-aeab07c9384488c7">
+<h3><a href="#d-aeab07c9384488c7">TopComb.MetricGluing.halfPlane</a></h3>
+<p>The half-plane of the points with nonnegative second coordinate.</p><pre class="source" tabindex="0"><code>def halfPlane : Set (EuclideanSpace ℝ (Fin 2)) := {p | 0 ≤ p 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8d594b10be2ed7c">
+<h3><a href="#d-f8d594b10be2ed7c">TopComb.MetricGluing.halfPlaneIsometryEquiv</a></h3>
+<p>The quotient of the plane by a reflection is a half-plane (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Example 3.3.10). The isometry maps the orbit of <code>(x, y)</code> to <code>(x, |y|)</code>.</p><pre class="source" tabindex="0"><code>def halfPlaneIsometryEquiv :
+    MetricQuotient (smulRel (generatedGroup reflectSecond)
+      (X := EuclideanSpace ℝ (Fin 2))) ≃ᵢ halfPlane</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Folding.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L571">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricGluing.Orbits/">TopComb.MetricGluing.Orbits</a><span class="ref muted">Mathlib.Analysis.Complex.Circle</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MetricGluing.ConeAndCylinder/">TopComb.MetricGluing.ConeAndCylinder</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.HomologyInference.HomologyMaps · TopComb</title>
+<meta name="description" content="Lean module TopComb.HomologyInference.HomologyMaps of TopComb. Homotopy equivalences and singular homology. A continuous map that is a homotopy equivalence induces isomorphisms in singular homology, with coefficients in an object of a preadditive …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.HomologyInference.HomologyMaps/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.HomologyInference.HomologyMaps">
+<meta property="og:description" content="Lean module TopComb.HomologyInference.HomologyMaps of TopComb. Homotopy equivalences and singular homology. A continuous map that is a homotopy equivalence induces isomorphisms in singular homology, with coefficients in an object of a preadditive …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.HomologyInference.HomologyMaps/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.HomologyInference.HomologyMaps">
+<meta name="twitter:description" content="Lean module TopComb.HomologyInference.HomologyMaps of TopComb. Homotopy equivalences and singular homology. A continuous map that is a homotopy equivalence induces isomorphisms in singular homology, with coefficients in an object of a preadditive …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">HomologyMaps</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homotopy equivalences and singular homology</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A continuous map that is a homotopy equivalence induces isomorphisms in singular homology, with coefficients in an object of a preadditive category with coproducts and homology.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.HomologyInference.HomologyMaps</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HomologyInference/HomologyMaps.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-98085ebdc02a87b7">
+<h3><a href="#d-98085ebdc02a87b7">TopComb.HomologyInference.singularHomologyMap_eq_of_homotopic</a></h3>
+<p>Homotopic maps induce the same map in singular homology.</p><pre class="source" tabindex="0"><code>theorem singularHomologyMap_eq_of_homotopic {f g : C(X, Y)} (h : f.Homotopic g) :
+    ((singularHomologyFunctor C i).obj R).map (TopCat.ofHom f) =
+      ((singularHomologyFunctor C i).obj R).map (TopCat.ofHom g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HomologyInference/HomologyMaps.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HomologyInference.lean#L202">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-44f8319c49fc04b7">
+<h3><a href="#d-44f8319c49fc04b7">TopComb.HomologyInference.singularHomologyIso</a></h3>
+<p>The isomorphism in singular homology induced by a homotopy equivalence.</p><pre class="source" tabindex="0"><code>def singularHomologyIso (e : X ≃ₕ Y) :
+    ((singularHomologyFunctor C i).obj R).obj (TopCat.of X) ≅
+      ((singularHomologyFunctor C i).obj R).obj (TopCat.of Y) where
+  hom := ((singularHomologyFunctor C i).obj R).map (TopCat.ofHom e.toFun)
+  inv := ((singularHomologyFunctor C i).obj R).map (TopCat.ofHom e.invFun)
+  hom_inv_id := by
+    rw [← Functor.map_comp, ← TopCat.ofHom_comp,
+      singularHomologyMap_eq_of_homotopic C R i e.left_inv, TopCat.ofHom_id,
+      CategoryTheory.Functor.map_id]
+  inv_hom_id := by
+    rw [← Functor.map_comp, ← TopCat.ofHom_comp,
+      singularHomologyMap_eq_of_homotopic C R i e.right_inv, TopCat.ofHom_id,
+      CategoryTheory.Functor.map_id]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HomologyInference/HomologyMaps.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HomologyInference.lean#L207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0fbe802f6ca7fe0b">
+<h3><a href="#d-0fbe802f6ca7fe0b">TopComb.HomologyInference.isIso_singularHomologyMap</a></h3>
+<p>A continuous map that is a homotopy equivalence induces an isomorphism in singular homology.</p><pre class="source" tabindex="0"><code>theorem isIso_singularHomologyMap {f : C(X, Y)} (h : ∃ e : X ≃ₕ Y, e.toFun = f) :
+    IsIso (((singularHomologyFunctor C i).obj R).map (TopCat.ofHom f))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/HomologyInference/HomologyMaps.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HomologyInference.lean#L212">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance</span><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.HomologyInference.CechComplex/">TopComb.HomologyInference.CechComplex</a><a class="ref" href="../../modules/TopComb.HomologyInference.PersistentNerve/">TopComb.HomologyInference.PersistentNerve</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

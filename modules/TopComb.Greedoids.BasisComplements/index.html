@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Greedoids.BasisComplements · TopComb</title>
+<meta name="description" content="Lean module TopComb.Greedoids.BasisComplements of TopComb. The complex of the basis complements of a greedoid. The complements of the bases of a greedoid on a finite set generate a simplicial complex: its faces are the sets that are disjoint from some base.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Greedoids.BasisComplements/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Greedoids.BasisComplements">
+<meta property="og:description" content="Lean module TopComb.Greedoids.BasisComplements of TopComb. The complex of the basis complements of a greedoid. The complements of the bases of a greedoid on a finite set generate a simplicial complex: its faces are the sets that are disjoint from some base.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Greedoids.BasisComplements/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Greedoids.BasisComplements">
+<meta name="twitter:description" content="Lean module TopComb.Greedoids.BasisComplements of TopComb. The complex of the basis complements of a greedoid. The complements of the bases of a greedoid on a finite set generate a simplicial complex: its faces are the sets that are disjoint from some base.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BasisComplements</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The complex of the basis complements of a greedoid</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The complements of the bases of a greedoid on a finite set generate a simplicial complex: its faces are the sets that are disjoint from some base.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Greedoids.BasisComplements</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 10 of the 10 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b430dd5c54311aeb">
+<h3><a href="#d-b430dd5c54311aeb">TopComb.Greedoids.Greedoid.delete</a></h3>
+<p>The deletion of an element: the feasible sets that do not contain it.</p><pre class="source" tabindex="0"><code>def delete (F : Greedoid E) (x : E) : Greedoid E where
+  Feasible A := F.Feasible A ∧ x ∉ A
+  feasible_empty := ⟨F.feasible_empty, notMem_empty x⟩
+  exists_erase A hA hne := by
+    obtain ⟨y, hy, h⟩ := F.exists_erase hA.1 hne
+    exact ⟨y, hy, h, fun hx =&gt; hA.2 (mem_of_mem_erase hx)⟩
+  exists_insert A B hA hB h := by
+    obtain ⟨y, hy, hyB, h&#39;⟩ := F.exists_insert hA.1 hB.1 h
+    exact ⟨y, hy, hyB, h&#39;, fun hx =&gt; (mem_insert.1 hx).elim (fun h =&gt; hA.2 (h ▸ hy)) hB.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-572a67cd2b27f9cf">
+<h3><a href="#d-572a67cd2b27f9cf">TopComb.Greedoids.Greedoid.delete_feasible_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem delete_feasible_iff {F : Greedoid E} {x : E} {A : Finset E} :
+    (F.delete x).Feasible A ↔ F.Feasible A ∧ x ∉ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L243">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6af66aad1e5b9b33">
+<h3><a href="#d-6af66aad1e5b9b33">TopComb.Greedoids.Greedoid.delete_isBase_iff</a></h3>
+<p>If some base does not contain <code>x</code>, the bases of the deletion are the bases without <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem delete_isBase_iff [Finite E] {F : Greedoid E} {x : E} {B₀ : Finset E} (hB₀ : F.IsBase B₀)
+    (hx : x ∉ B₀) {B : Finset E} : (F.delete x).IsBase B ↔ F.IsBase B ∧ x ∉ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L251">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-421b2fb9b9a0276b">
+<h3><a href="#d-421b2fb9b9a0276b">TopComb.Greedoids.basisComplementComplexOn</a></h3>
+<p>The complex generated by the complements of the bases in a set <code>S</code>.</p><pre class="source" tabindex="0"><code>def basisComplementComplexOn (F : Greedoid E) (S : Finset E) : PreAbstractSimplicialComplex E where
+  faces := {σ | σ.Nonempty ∧ σ ⊆ S ∧ ∃ B, F.IsBase B ∧ Disjoint σ B}
+  isRelLowerSet_faces := fun _ ⟨hne, hS, B, hB, h⟩ =&gt; ⟨hne, fun _ hτ hτne =&gt;
+    ⟨hτne, Subset.trans hτ hS, B, hB, disjoint_of_subset_left hτ h⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df0af03ac520a125">
+<h3><a href="#d-df0af03ac520a125">TopComb.Greedoids.basisComplementComplex</a></h3>
+<p>The complex generated by the basis complements of a greedoid: the faces are the nonempty finite sets that are disjoint from some base.</p><pre class="source" tabindex="0"><code>def basisComplementComplex (F : Greedoid E) : PreAbstractSimplicialComplex E where
+  faces := {σ | σ.Nonempty ∧ ∃ B, F.IsBase B ∧ Disjoint σ B}
+  isRelLowerSet_faces := fun _ ⟨hne, B, hB, h⟩ =&gt; ⟨hne, fun _ hτ hτne =&gt;
+    ⟨hτne, B, hB, disjoint_of_subset_left hτ h⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-314b05c0c52c409d">
+<h3><a href="#d-314b05c0c52c409d">TopComb.Greedoids.mem_basisComplementComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_basisComplementComplex {F : Greedoid E} {σ : Finset E} :
+    σ ∈ basisComplementComplex F ↔ σ.Nonempty ∧ ∃ B, F.IsBase B ∧ Disjoint σ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L259">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f2cabec1bda2b894">
+<h3><a href="#d-f2cabec1bda2b894">TopComb.Greedoids.mem_basisComplementComplexOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_basisComplementComplexOn {F : Greedoid E} {S σ : Finset E} :
+    σ ∈ basisComplementComplexOn F S ↔ σ.Nonempty ∧ σ ⊆ S ∧ ∃ B, F.IsBase B ∧ Disjoint σ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L267">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1a2c9eaf1d3cca17">
+<h3><a href="#d-1a2c9eaf1d3cca17">TopComb.Greedoids.exists_isPure_basisComplementComplexOn</a></h3>
+<p>The complex is pure: every face is contained in the complement of a base.</p><pre class="source" tabindex="0"><code>theorem exists_isPure_basisComplementComplexOn {F : Greedoid E} {S : Finset E}
+    (hS : ∀ A, F.Feasible A → A ⊆ S) : ∃ d, (basisComplementComplexOn F S).IsPure d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L275">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-099aa64f960ca824">
+<h3><a href="#d-099aa64f960ca824">TopComb.Greedoids.deletion_basisComplementComplexOn</a></h3>
+<p>The deletion of an element <code>x</code> with <code>{x}</code> feasible is the complex of a contraction.</p><pre class="source" tabindex="0"><code>theorem deletion_basisComplementComplexOn {F : Greedoid E} {S : Finset E} {x : E}
+    (hx : F.Feasible {x}) : deletion (basisComplementComplexOn F S) {x} =
+      basisComplementComplexOn (F.contract {x} hx) (S.erase x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L283">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-79ace9c397d248d8">
+<h3><a href="#d-79ace9c397d248d8">TopComb.Greedoids.link_basisComplementComplexOn</a></h3>
+<p>The link of an element that is not in all bases is the complex of a deletion.</p><pre class="source" tabindex="0"><code>theorem link_basisComplementComplexOn {F : Greedoid E} {S : Finset E} {x : E} (hxS : x ∈ S)
+    {B₀ : Finset E} (hB₀ : F.IsBase B₀) (hx : x ∉ B₀) :
+    link (basisComplementComplexOn F S) {x} =
+      basisComplementComplexOn (F.delete x) (S.erase x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L291">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6f739d37f1658b77">
+<h3><a href="#d-6f739d37f1658b77">TopComb.Greedoids.isVertexDecomposable_basisComplementComplexOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem isVertexDecomposable_basisComplementComplexOn {F : Greedoid E} {S : Finset E}
+    (hS : ∀ A, F.Feasible A → A ⊆ S) : IsVertexDecomposable (basisComplementComplexOn F S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L299">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f6c123e5fec20805">
+<h3><a href="#d-f6c123e5fec20805">TopComb.Greedoids.isVertexDecomposable_basisComplementComplex</a></h3>
+<p>The complex generated by the basis complements of a greedoid is vertex-decomposable (A. Björner, B. Korte and L. Lovász, *Homotopy properties of greedoids*, 1985; A. Björner, *Topological methods*, 1995, 11.10 (iii)).</p><pre class="source" tabindex="0"><code>theorem isVertexDecomposable_basisComplementComplex (F : Greedoid E) :
+    IsVertexDecomposable (basisComplementComplex F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L307">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-0aa279186d8d3171">
+<h3><a href="#d-0aa279186d8d3171">TopComb.Greedoids.basisComplementComplex_ofMatroid</a></h3>
+<p>For a matroid without elements outside of its ground set, the complex generated by the complements of the bases is the complex of the independent sets of the dual matroid.</p><pre class="source" tabindex="0"><code>theorem basisComplementComplex_ofMatroid (M : Matroid E) (hM : M.E = Set.univ) :
+    basisComplementComplex (ofMatroid M) = matroidComplex M✶</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Greedoids/BasisComplements.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Greedoids.lean#L315">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Examples.MatroidComplex/">TopComb.Examples.MatroidComplex</a><a class="ref" href="../../modules/TopComb.Greedoids.Basic/">TopComb.Greedoids.Basic</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Greedoids.Overview/">TopComb.Greedoids.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

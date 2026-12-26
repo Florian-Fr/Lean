@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PolyhedralSpaces.SimplicialMetrics · TopComb</title>
+<meta name="description" content="Lean module TopComb.PolyhedralSpaces.SimplicialMetrics of TopComb. Simplicial complexes with given lengths of the edges. Let K be an abstract simplicial complex with the vertices V, and let ℓ v w be the length of the edge between v and w.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PolyhedralSpaces.SimplicialMetrics/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PolyhedralSpaces.SimplicialMetrics">
+<meta property="og:description" content="Lean module TopComb.PolyhedralSpaces.SimplicialMetrics of TopComb. Simplicial complexes with given lengths of the edges. Let K be an abstract simplicial complex with the vertices V, and let ℓ v w be the length of the edge between v and w.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PolyhedralSpaces.SimplicialMetrics/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PolyhedralSpaces.SimplicialMetrics">
+<meta name="twitter:description" content="Lean module TopComb.PolyhedralSpaces.SimplicialMetrics of TopComb. Simplicial complexes with given lengths of the edges. Let K be an abstract simplicial complex with the vertices V, and let ℓ v w be the length of the edge between v and w.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SimplicialMetrics</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Simplicial complexes with given lengths of the edges</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>K</code> be an abstract simplicial complex with the vertices <code>V</code>, and let <code>ℓ v w</code> be the length of the edge between <code>v</code> and <code>w</code>. If each face of <code>K</code> has the edge lengths of a Euclidean simplex, then the combinatorial scheme and the lengths of the edges determine a polyhedral metric on the realization of <code>K</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PolyhedralSpaces.SimplicialMetrics</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 7 of the 7 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-366e5471251099e0">
+<h3><a href="#d-366e5471251099e0">TopComb.PolyhedralSpaces.EdgeCell</a></h3>
+<p>A cell of the type <code>t</code>: a face of <code>K</code> with a numbering of its vertices by the vertices of the Euclidean simplex <code>b t</code> that has the prescribed lengths of the edges.</p><pre class="source" tabindex="0"><code>structure EdgeCell (t : T) where
+   
+  toFun : ι t → V
+  injective : Function.Injective toFun
+  image_mem : Finset.univ.image toFun ∈ K
+  dist_eq : ∀ i j, dist (b t i) (b t j) = ℓ (toFun i) (toFun j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36b894bfbfefbca7">
+<h3><a href="#d-36b894bfbfefbca7">TopComb.PolyhedralSpaces.EdgeCell.coords</a></h3>
+<p>The point of the realization with given barycentric coordinates in a cell.</p><pre class="source" tabindex="0"><code>noncomputable def coords (a : EdgeCell K ℓ b t) (p : X t) : V →₀ ℝ :=
+  Finsupp.mapDomain a.toFun (Finsupp.equivFunOnFinite.symm fun i =&gt; (b t).coord i p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9687b298a0447f25">
+<h3><a href="#d-9687b298a0447f25">TopComb.PolyhedralSpaces.EdgeCell.coords_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coords_apply (a : EdgeCell K ℓ b t) (p : X t) (i : ι t) :
+    a.coords p (a.toFun i) = (b t).coord i p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L58">Source · L58 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4c09918a07cde756">
+<h3><a href="#d-4c09918a07cde756">TopComb.PolyhedralSpaces.EdgeCell.coords_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem coords_of_notMem (a : EdgeCell K ℓ b t) (p : X t) {v : V} (hv : v ∉ range a.toFun) :
+    a.coords p v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L63">Source · L63 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-789a666ae3bf0c6d">
+<h3><a href="#d-789a666ae3bf0c6d">TopComb.PolyhedralSpaces.EdgeCell.support_coords_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem support_coords_subset (a : EdgeCell K ℓ b t) (p : X t) :
+    ((a.coords p).support : Set V) ⊆ range a.toFun</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L66">Source · L66 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-fd0aaa174c76246b">
+<h3><a href="#d-fd0aaa174c76246b">TopComb.PolyhedralSpaces.EdgeCell.coords_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem coords_mem (a : EdgeCell K ℓ b t) {p : X t} (hp : p ∈ convexHull ℝ (range (b t))) :
+    a.coords p ∈ (standardGeometricComplex K).space</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L71">Source · L71 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6f2646eaa0fee288">
+<h3><a href="#d-6f2646eaa0fee288">TopComb.PolyhedralSpaces.EdgeCell.dist_sq</a></h3>
+<p>The square of the distance of two points of a cell by their coordinates and the lengths of the edges.</p><pre class="source" tabindex="0"><code>theorem dist_sq (a : EdgeCell K ℓ b t) (p q : X t) {S : Finset V} (hS : range a.toFun ⊆ S) :
+    dist p q ^ 2 = -(∑ v ∈ S, ∑ w ∈ S, (a.coords p v - a.coords q v) *
+      (a.coords p w - a.coords q w) * ℓ v w ^ 2) / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L94">Source · L94 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c05b2e655d19bedb">
+<h3><a href="#d-c05b2e655d19bedb">TopComb.PolyhedralSpaces.EdgeCell.exists_coords_eq</a></h3>
+<p>A point of the realization belongs to a cell if its support does.</p><pre class="source" tabindex="0"><code>theorem exists_coords_eq (a : EdgeCell K ℓ b t) {x : V →₀ ℝ}
+    (hx : x ∈ (standardGeometricComplex K).space) (h : (x.support : Set V) ⊆ range a.toFun) :
+    ∃ p ∈ convexHull ℝ (range (b t)), a.coords p = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L119">Source · L119 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-da5235192b0c508e">
+<h3><a href="#d-da5235192b0c508e">TopComb.PolyhedralSpaces.edgeAtlas</a></h3>
+<p>The polyhedral atlas of a simplicial complex with given lengths of the edges: every face of <code>K</code> has a numbering that identifies it with one of the Euclidean simplices <code>b t</code>.</p><pre class="source" tabindex="0"><code>noncomputable def edgeAtlas
+    (h : ∀ σ ∈ K, ∃ (t : T) (a : EdgeCell K ℓ b t), (σ : Set V) = range a.toFun) :
+    CellAtlas (Realization K) (fun t =&gt; convexHull ℝ (range (b t))) (EdgeCell K ℓ b) where
+  chart a p := ⟨a.coords p, a.coords_mem p.2⟩
+  exists_chart_eq x := by
+    obtain ⟨t, a, ha⟩ := h _ (support_mem K x)
+    obtain ⟨p, hp, hpx⟩ := a.exists_coords_eq x.2 ha.subset
+    exact ⟨t, a, ⟨p, hp⟩, Subtype.ext hpx⟩
+  dist_eq {s t a c p p&#39; q q&#39;} h1 h2 := by
+    have h1 : a.coords p = c.coords q := congrArg Subtype.val h1
+    have h2 : a.coords p&#39; = c.coords q&#39; := congrArg Subtype.val h2
+    let S := Finset.univ.image a.toFun ∪ Finset.univ.image c.toFun
+    have hd : dist (p : X s) p&#39; ^ 2 = dist (q : X t) q&#39; ^ 2 := by
+      rw [a.dist_sq p p&#39; (S := S) (by simp [S]), c.dist_sq q q&#39; (S := S) (by simp [S]), h1, h2]
+    exact (sq_eq_sq₀ dist_nonneg dist_nonneg).1 hd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1852cf351a8c8807">
+<h3><a href="#d-1852cf351a8c8807">TopComb.PolyhedralSpaces.isSimplicial_edgeAtlas</a></h3>
+<p>The realization of a simplicial complex with given lengths of the edges is a polyhedral space.</p><pre class="source" tabindex="0"><code>theorem isSimplicial_edgeAtlas
+    (h : ∀ σ ∈ K, ∃ (t : T) (a : EdgeCell K ℓ b t), (σ : Set V) = range a.toFun) :
+    (edgeAtlas K ℓ b h).IsSimplicial</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralSpaces/SimplicialMetrics.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolyhedralSpaces.lean#L227">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates</span><a class="ref" href="../../modules/TopComb.PolyhedralSpaces.Simplices/">TopComb.PolyhedralSpaces.Simplices</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PolyhedralSpaces.Overview/">TopComb.PolyhedralSpaces.Overview</a><a class="ref" href="../../modules/MetricGeometry.Chapter3.Section2InfiniteSimplex/">MetricGeometry.Chapter3.Section2InfiniteSimplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

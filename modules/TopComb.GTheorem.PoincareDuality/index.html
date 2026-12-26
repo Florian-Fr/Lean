@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GTheorem.PoincareDuality · TopComb</title>
+<meta name="description" content="Lean module TopComb.GTheorem.PoincareDuality of TopComb. Poincaré duality for the Artinian reductions of face rings. Let L be a pure complex whose facets have n vertices, over a field K of characteristic two, such that every face with n - 1 vertices …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GTheorem.PoincareDuality/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GTheorem.PoincareDuality">
+<meta property="og:description" content="Lean module TopComb.GTheorem.PoincareDuality of TopComb. Poincaré duality for the Artinian reductions of face rings. Let L be a pure complex whose facets have n vertices, over a field K of characteristic two, such that every face with n - 1 vertices …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GTheorem.PoincareDuality/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GTheorem.PoincareDuality">
+<meta name="twitter:description" content="Lean module TopComb.GTheorem.PoincareDuality of TopComb. Poincaré duality for the Artinian reductions of face rings. Let L be a pure complex whose facets have n vertices, over a field K of characteristic two, such that every face with n - 1 vertices …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PoincareDuality</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Poincaré duality for the Artinian reductions of face rings</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>L</code> be a pure complex whose facets have <code>n</code> vertices, over a field <code>K</code> of characteristic two, such that every face with <code>n - 1</code> vertices lies in two facets. Let <code>Θ</code> be a matrix of <code>n</code> linear forms and <code>t</code> a vector such that the points <code>x^f</code> of the facets with <code>Θ x^f = t</code> exist and have nonzero coordinates on their facets, and let <code>deg</code> be the degree map. Let <code>H = K[L] / (Θ)</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GTheorem.PoincareDuality</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 18 of the 18 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9c6bd06876986e6a">
+<h3><a href="#d-9c6bd06876986e6a">TopComb.GTheorem.IsFacetSystem</a></h3>
+<p>The facets of the complex <code>L</code> are listed by the injective maps <code>g f : Fin n → ι</code>, each face with <code>n - 1</code> vertices is in two facets, and for every facet the minor of <code>Θ</code> and the coordinates of the solution of <code>Θ x = t</code> on the facet are not zero.</p><pre class="source" tabindex="0"><code>structure IsFacetSystem (L : PreAbstractSimplicialComplex ι) (Θ : Matrix (Fin n) ι K)
+    (t : Fin n → K) (g : φ → Fin n → ι) : Prop where
+  injective : ∀ f, Function.Injective (g f)
+  image_injective : Function.Injective fun f =&gt; Finset.univ.image (g f)
+  mem_augFaces_iff : ∀ σ : Finset ι, σ ∈ augFaces L ↔ ∃ f, σ ⊆ Finset.univ.image (g f)
+  card_filter : ∀ σ ∈ augFaces L, σ.card + 1 = n →
+    (Finset.univ.filter fun f =&gt; σ ⊆ Finset.univ.image (g f)).card = 2
+  det_ne_zero : ∀ f, (facetMatrix Θ (g f)).det ≠ 0
+  facetPoint_ne_zero : ∀ f a, facetPoint Θ t (g f) (g f a) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4eddc9881d4a865">
+<h3><a href="#d-e4eddc9881d4a865">TopComb.GTheorem.reduction</a></h3>
+<p>The projection of the polynomial ring to the face ring modulo the linear forms.</p><pre class="source" tabindex="0"><code>noncomputable def reduction (L : PreAbstractSimplicialComplex ι) (Θ : Matrix (Fin n) ι K) :
+    MvPolynomial ι K →ₐ[K] ParamQuotient L Θ :=
+  (paramQuotientMk L Θ).comp (stanleyReisnerMk K L.faceIdeal)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-914e22c2e70e2293">
+<h3><a href="#d-914e22c2e70e2293">TopComb.GTheorem.gradedPiece_eq_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem gradedPiece_eq_map (L : PreAbstractSimplicialComplex ι) (Θ : Matrix (Fin n) ι K) (i : ℕ) :
+    gradedPiece L Θ i = (homogeneousSubmodule ι K i).map (reduction L Θ).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L61">Source · L61 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-52f67b96220eea93">
+<h3><a href="#d-52f67b96220eea93">TopComb.GTheorem.reduction_eq_zero_iff</a></h3>
+<p>The kernel of the reduction is generated by the monomials of the nonfaces and the linear forms.</p><pre class="source" tabindex="0"><code>theorem reduction_eq_zero_iff {L : PreAbstractSimplicialComplex ι} {Θ : Matrix (Fin n) ι K}
+    {p : MvPolynomial ι K} : reduction L Θ p = 0 ↔ ∃ (r : MvPolynomial ι K)
+      (q : Fin n → MvPolynomial ι K), (∀ m ∈ r.support, m.support ∉ augFaces L) ∧
+        p = r + ∑ j, q j * Θ.toMvPolynomial j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GTheorem.lean#L62">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-8709cd89ce73eb11">
+<h3><a href="#d-8709cd89ce73eb11">TopComb.GTheorem.values</a></h3>
+<p>The values of a polynomial at the points of the facets.</p><pre class="source" tabindex="0"><code>noncomputable def values (Θ : Matrix (Fin n) ι K) (t : Fin n → K) (g : φ → Fin n → ι) :
+    MvPolynomial ι K →ₗ[K] φ → K :=
+  LinearMap.pi fun f =&gt; (aeval (R := K) (facetPoint Θ t (g f))).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f2f1af3889ef82d">
+<h3><a href="#d-7f2f1af3889ef82d">TopComb.GTheorem.values_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem values_apply (Θ : Matrix (Fin n) ι K) (t : Fin n → K) (g : φ → Fin n → ι)
+    (p : MvPolynomial ι K) (f : φ) : values Θ t g p f = eval (facetPoint Θ t (g f)) p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L98">Source · L98 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c1496b9fd3c1e146">
+<h3><a href="#d-c1496b9fd3c1e146">TopComb.GTheorem.lowValues</a></h3>
+<p>The values of the polynomials of degree less than <code>i</code>.</p><pre class="source" tabindex="0"><code>noncomputable def lowValues (Θ : Matrix (Fin n) ι K) (t : Fin n → K) (g : φ → Fin n → ι) (i : ℕ) :
+    Submodule K (φ → K) :=
+  (Finset.range i).sup fun j =&gt; (homogeneousSubmodule ι K j).map (values Θ t g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b219a23ec438f8e">
+<h3><a href="#d-6b219a23ec438f8e">TopComb.GTheorem.lowValues_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowValues_succ (i : ℕ) : lowValues Θ t g (i + 1) =
+    (homogeneousSubmodule ι K i).map (values Θ t g) ⊔ lowValues Θ t g i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L112">Source · L112 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-598da18ef6e963f1">
+<h3><a href="#d-598da18ef6e963f1">TopComb.GTheorem.values_mem_lowValues</a></h3>
+<pre class="source" tabindex="0"><code>theorem values_mem_lowValues {p : MvPolynomial ι K} {i j : ℕ} (hp : p.IsHomogeneous j)
+    (hj : j &lt; i) : values Θ t g p ∈ lowValues Θ t g i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L118">Source · L118 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-8aad3de7ff48bf94">
+<h3><a href="#d-8aad3de7ff48bf94">TopComb.GTheorem.lowValues_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowValues_le {i : ℕ} {S : Submodule K (φ → K)}
+    (h : ∀ j &lt; i, ∀ m : ι →₀ ℕ, m.degree = j → values Θ t g (monomial m 1) ∈ S) :
+    lowValues Θ t g i ≤ S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L124">Source · L124 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-4705cb1dd76f325f">
+<h3><a href="#d-4705cb1dd76f325f">TopComb.GTheorem.IsFacetSystem.values_monomial_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem values_monomial_of_notMem {m : ι →₀ ℕ} (hm : m.support ∉ augFaces L) (c : K) :
+    values Θ t g (monomial m c) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L144">Source · L144 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7b85b98b828e81ff">
+<h3><a href="#d-7b85b98b828e81ff">TopComb.GTheorem.IsFacetSystem.values_mul_toMvPolynomial</a></h3>
+<pre class="source" tabindex="0"><code>theorem values_mul_toMvPolynomial (q : MvPolynomial ι K) (j : Fin n) :
+    values Θ t g (q * Θ.toMvPolynomial j) = t j • values Θ t g q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L154">Source · L154 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b3c519820a099c5f">
+<h3><a href="#d-b3c519820a099c5f">TopComb.GTheorem.IsFacetSystem.values_mem_of_reduction_eq_zero</a></h3>
+<p>Reduction of the degree. A homogeneous polynomial of degree <code>i</code> whose class in the reduction is zero has the same values at the points as a polynomial of degree less than <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem values_mem_of_reduction_eq_zero {p : MvPolynomial ι K} {i : ℕ} (hp : p.IsHomogeneous i)
+    (h : reduction L Θ p = 0) : values Θ t g p ∈ lowValues Θ t g i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L167">Source · L167 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-24de21f0448ec380">
+<h3><a href="#d-24de21f0448ec380">TopComb.GTheorem.IsFacetSystem.lowValues_eq_top</a></h3>
+<p>All functions on the set of facets are values of polynomials of degree at most <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem lowValues_eq_top : lowValues Θ t g (n + 1) = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L197">Source · L197 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-e9781065efb671ae">
+<h3><a href="#d-e9781065efb671ae">TopComb.GTheorem.finrank_range_le_of_ker_le</a></h3>
+<p>Two linear maps with nested kernels.</p><pre class="source" tabindex="0"><code>theorem finrank_range_le_of_ker_le {V W W&#39; : Type*} [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] [AddCommGroup W] [Module K W] [AddCommGroup W&#39;] [Module K W&#39;]
+    (a : V →ₗ[K] W) (b : V →ₗ[K] W&#39;) (h : LinearMap.ker a ≤ LinearMap.ker b) :
+    finrank K (LinearMap.range b) ≤ finrank K (LinearMap.range a) ∧
+      (finrank K (LinearMap.range b) = finrank K (LinearMap.range a) →
+        LinearMap.ker b ≤ LinearMap.ker a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L241">Source · L241 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3424e36bc284a96e">
+<h3><a href="#d-3424e36bc284a96e">TopComb.GTheorem.IsFacetSystem.finrank_lowValues_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFacetSystem.finrank_lowValues_succ (i : ℕ) :
+    finrank K (lowValues Θ t g (i + 1)) ≤
+      finrank K (lowValues Θ t g i) + finrank K (gradedPiece L Θ i) ∧
+    (finrank K (lowValues Θ t g (i + 1)) =
+      finrank K (lowValues Θ t g i) + finrank K (gradedPiece L Θ i) →
+      ∀ p : MvPolynomial ι K, p.IsHomogeneous i → values Θ t g p ∈ lowValues Θ t g i →
+        reduction L Θ p = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L255">Source · L255 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-9a7524b9b7c20832">
+<h3><a href="#d-9a7524b9b7c20832">TopComb.GTheorem.IsFacetSystem.finrank_lowValues</a></h3>
+<p>If the dimensions of the graded pieces add up to the number of facets, the dimension of the space of values of the polynomials of degree less than <code>i</code> is <code>∑_{j &lt; i} h_j</code>, and a homogeneous polynomial of degree <code>i</code> with values in this space has the class zero in the reduction.</p><pre class="source" tabindex="0"><code>theorem IsFacetSystem.finrank_lowValues
+    (hsum : ∑ i ∈ Finset.range (n + 1), finrank K (gradedPiece L Θ i) = Fintype.card φ) :
+    (∀ i ≤ n + 1, finrank K (lowValues Θ t g i) =
+      ∑ j ∈ Finset.range i, finrank K (gradedPiece L Θ j)) ∧
+    ∀ i ≤ n, ∀ p : MvPolynomial ι K, p.IsHomogeneous i → values Θ t g p ∈ lowValues Θ t g i →
+      reduction L Θ p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L295">Source · L295 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7de20f2adaa4b64f">
+<h3><a href="#d-7de20f2adaa4b64f">TopComb.GTheorem.IsFacetSystem.degreeMap_monomial</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFacetSystem.degreeMap_monomial (m : ι →₀ ℕ) (hm : m.degree &lt; n) (c : K) :
+    degreeMap Θ t g (monomial m c) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L348">Source · L348 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-de5257034ff43931">
+<h3><a href="#d-de5257034ff43931">TopComb.GTheorem.degreeMap_eq_sum_values</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeMap_eq_sum_values (p : MvPolynomial ι K) :
+    degreeMap Θ t g p = ∑ f, facetWeight Θ t (g f) * values Θ t g p f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L354">Source · L354 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-74869c4141ce7784">
+<h3><a href="#d-74869c4141ce7784">TopComb.GTheorem.IsFacetSystem.degreeMap_eq_zero_of_isHomogeneous</a></h3>
+<p>The degree map is defined on the part of degree <code>n</code> of the reduction.</p><pre class="source" tabindex="0"><code>theorem IsFacetSystem.degreeMap_eq_zero_of_isHomogeneous {p : MvPolynomial ι K}
+    (hp : p.IsHomogeneous n) (h : reduction L Θ p = 0) : degreeMap Θ t g p = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L360">Source · L360 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-d07b3da3f42f7495">
+<h3><a href="#d-d07b3da3f42f7495">TopComb.GTheorem.IsFacetSystem.facetWeight_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFacetSystem.facetWeight_ne_zero (f : φ) : facetWeight Θ t (g f) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L373">Source · L373 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6e06e973d61e98f3">
+<h3><a href="#d-6e06e973d61e98f3">TopComb.GTheorem.IsFacetSystem.exists_degreeMap_ne_zero</a></h3>
+<p>Poincaré duality. Let the dimensions <code>h_i</code> of the graded pieces of <code>K[L] / (Θ)</code> satisfy <code>h_{n - i} = h_i</code>, and let their sum be the number of facets. For every homogeneous polynomial <code>p</code> of degree <code>i ≤ n</code> whose class is not zero there is a monomial of degree <code>n - i</code> such that the degree of the product is not zero.</p><pre class="source" tabindex="0"><code>theorem IsFacetSystem.exists_degreeMap_ne_zero
+    (hsum : ∑ i ∈ Finset.range (n + 1), finrank K (gradedPiece L Θ i) = Fintype.card φ)
+    (hsymm : ∀ i ≤ n, finrank K (gradedPiece L Θ (n - i)) = finrank K (gradedPiece L Θ i))
+    {i : ℕ} (hi : i ≤ n) {p : MvPolynomial ι K} (hp : p.IsHomogeneous i)
+    (h : reduction L Θ p ≠ 0) :
+    ∃ m : ι →₀ ℕ, m.degree = n - i ∧ degreeMap Θ t g (p * monomial m 1) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GTheorem/PoincareDuality.lean#L381">Source · L381 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GTheorem.lean#L70">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.LinearAlgebra.BilinearForm.Orthogonal</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.BilinearForm</span><a class="ref" href="../../modules/TopComb.CohenMacaulay.Homology/">TopComb.CohenMacaulay.Homology</a><a class="ref" href="../../modules/TopComb.FaceRing.ParameterSystem/">TopComb.FaceRing.ParameterSystem</a><a class="ref" href="../../modules/TopComb.GTheorem.DegreeMap/">TopComb.GTheorem.DegreeMap</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GTheorem.Anisotropy/">TopComb.GTheorem.Anisotropy</a><a class="ref" href="../../modules/TopComb.GenericLefschetz.Reduction/">TopComb.GenericLefschetz.Reduction</a><a class="ref" href="../../modules/TopComb.ManifoldFaceNumbers.Socle/">TopComb.ManifoldFaceNumbers.Socle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

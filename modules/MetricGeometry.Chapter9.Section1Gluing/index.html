@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricGeometry.Chapter9.Section1Gluing · TopComb</title>
+<meta name="description" content="Lean module MetricGeometry.Chapter9.Section1Gluing of the formalization of A course in metric geometry. Chapter 9, Section 1: Reshetnyak&#39;s gluing theorem. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.1.5, p. 316.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter9.Section1Gluing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricGeometry.Chapter9.Section1Gluing">
+<meta property="og:description" content="Lean module MetricGeometry.Chapter9.Section1Gluing of the formalization of A course in metric geometry. Chapter 9, Section 1: Reshetnyak&#39;s gluing theorem. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.1.5, p. 316.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter9.Section1Gluing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricGeometry.Chapter9.Section1Gluing">
+<meta name="twitter:description" content="Lean module MetricGeometry.Chapter9.Section1Gluing of the formalization of A course in metric geometry. Chapter 9, Section 1: Reshetnyak&#39;s gluing theorem. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.1.5, p. 316.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricGeometry/">MetricGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section1Gluing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · A course in metric geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 9, Section 1: Reshetnyak's gluing theorem</h1>
+
+<p>D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.1.5, p. 316: Theorem 9.1.21 and Remark 9.1.22.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter9.Section1Gluing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-833cbf4a931e4ed0">
+<h3><a href="#d-833cbf4a931e4ed0">MetricGeometry.Attached</a></h3>
+<p>The space obtained from <code>X₁</code> and <code>X₂</code> by attaching them along the isometry <code>f : C₁ ≃ᵢ C₂</code> of subsets.</p><pre class="source" tabindex="0"><code>abbrev Attached (f : C₁ ≃ᵢ C₂) : Type _ :=
+  GlueSpace (Φ := ((↑) : C₁ → X₁)) (Ψ := fun c =&gt; (f c : X₂)) isometry_subtype_coe
+    (isometry_subtype_coe.comp f.isometry)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d411ecba31f2839">
+<h3><a href="#d-3d411ecba31f2839">MetricGeometry.theorem_9_1_21_metric</a></h3>
+<p>Theorem 9.1.21 (p. 316), the space: the spaces <code>X₁</code> and <code>X₂</code> are embedded isometrically in the glued space <code>X</code>, they cover <code>X</code>, the point <code>c</code> of <code>C₁</code> is identified with <code>f c</code>, and the distance of <code>x ∈ X₁</code> and <code>y ∈ X₂</code> is the infimum of <code>d(x, c) + d(f c, y)</code> for <code>c ∈ C₁</code>. The space <code>X</code> is isometric to the metric quotient of the disjoint union by the relation <code>c ∼ f c</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_9_1_21_metric (f : C₁ ≃ᵢ C₂) :
+    ∃ (i₁ : X₁ → Attached f) (i₂ : X₂ → Attached f), Isometry i₁ ∧ Isometry i₂ ∧
+      range i₁ ∪ range i₂ = univ ∧ (∀ c : C₁, i₁ c = i₂ (f c)) ∧
+      (∀ x y, dist (i₁ x) (i₂ y) = ⨅ c : C₁, dist x (c : X₁) + dist y (f c : X₂)) ∧
+      Nonempty (Attached f ≃ᵢ Amalgam ((↑) : C₁ → X₁) fun c =&gt; (f c : X₂))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-3d411ecba31f2839/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Gluing.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7ac93ba0eca6e7c2">
+<h3><a href="#d-7ac93ba0eca6e7c2">MetricGeometry.theorem_9_1_21</a></h3>
+<p>Theorem 9.1.21 (p. 316), Reshetnyak's gluing theorem: let <code>X₁</code> and <code>X₂</code> be complete length spaces of curvature at most <code>k</code>, and let <code>f : C₁ → C₂</code> be an isometry of nonempty convex subsets. The space obtained by attaching <code>X₁</code> and <code>X₂</code> along <code>f</code> is a length space of curvature at most <code>k</code>. Local compactness is not needed, and the sets <code>C₁</code> and <code>C₂</code> need not be closed.</p><pre class="source" tabindex="0"><code>theorem theorem_9_1_21 {k : ℝ} [CompleteSpace X₁] [CompleteSpace X₂] [IsLengthSpace X₁]
+    [IsLengthSpace X₂] [CurvatureLE k X₁] [CurvatureLE k X₂] (h₁ : IsMetricallyConvex C₁)
+    (h₂ : IsMetricallyConvex C₂) (f : C₁ ≃ᵢ C₂) :
+    IsLengthSpace (Attached f) ∧ CurvatureLE k (Attached f)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-7ac93ba0eca6e7c2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Gluing.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4052e873e7684075">
+<h3><a href="#d-4052e873e7684075">MetricGeometry.theorem_9_1_21_locallyConvex</a></h3>
+<p>Theorem 9.1.21 (p. 316) without completeness of the spaces: it suffices that <code>C₁</code> (and hence <code>C₂</code>) is complete, and that the two sets are locally convex (Definition 3.6.6).</p><pre class="source" tabindex="0"><code>theorem theorem_9_1_21_locallyConvex {k : ℝ} [CompleteSpace C₁] [IsLengthSpace X₁]
+    [IsLengthSpace X₂] [CurvatureLE k X₁] [CurvatureLE k X₂] (h₁ : IsLocallyMetricallyConvex C₁)
+    (h₂ : IsLocallyMetricallyConvex C₂) (f : C₁ ≃ᵢ C₂) :
+    IsLengthSpace (Attached f) ∧ CurvatureLE k (Attached f)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-4052e873e7684075/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Gluing.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4cc1672edde7b567">
+<h3><a href="#d-4cc1672edde7b567">MetricGeometry.remark_9_1_22</a></h3>
+<p>Remark 9.1.22 (p. 316), iteration: the space of Theorem 9.1.21 is complete, and it is locally compact if <code>X₁</code> and <code>X₂</code> are locally compact. So it satisfies again the assumptions of the theorem, and further spaces can be attached to it. This covers any finite number of components, glued along different convex sets.</p><pre class="source" tabindex="0"><code>theorem remark_9_1_22 {k : ℝ} [CompleteSpace X₁] [CompleteSpace X₂] [IsLengthSpace X₁]
+    [IsLengthSpace X₂] [CurvatureLE k X₁] [CurvatureLE k X₂] (h₁ : IsMetricallyConvex C₁)
+    (h₂ : IsMetricallyConvex C₂) (f : C₁ ≃ᵢ C₂) :
+    CompleteSpace (Attached f) ∧ IsLengthSpace (Attached f) ∧ CurvatureLE k (Attached f) ∧
+      (LocallyCompactSpace X₁ → LocallyCompactSpace X₂ → LocallyCompactSpace (Attached f))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-4cc1672edde7b567/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Gluing.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2451b9bd107245a8">
+<h3><a href="#d-2451b9bd107245a8">MetricGeometry.remark_9_1_22_finite</a></h3>
+<p>Remark 9.1.22 (p. 316), finitely many components with one common convex set: let the length spaces <code>X i</code> of curvature at most <code>k</code> contain isometric copies of the complete space <code>Z</code>, which are locally convex. The space obtained by gluing all <code>X i</code> along <code>Z</code> is a length space of curvature at most <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem remark_9_1_22_finite [Finite ι] [∀ i, CurvatureLE k (X i)] (hΦ : ∀ i, Isometry (Φ i))
+    (h : ∀ i, IsLocallyMetricallyConvex (range (Φ i))) :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-2451b9bd107245a8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Gluing.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d3fe166080e97d6a">
+<h3><a href="#d-d3fe166080e97d6a">MetricGeometry.remark_9_1_22_family</a></h3>
+<p>Remark 9.1.22 (p. 316), countably many components: any number of spaces of curvature at most <code>k</code> can be glued along one common complete set <code>Z</code> if every point of <code>Z</code> has a radius <code>r &gt; 0</code> such that in all components the comparison of triangles holds in the ball of radius <code>r</code> around this point, and the copy of <code>Z</code> contains the points between two of its points in the ball. By <code>proposition_4_2_9_counterexample</code> a common radius is necessary already for one point <code>Z</code>.</p><pre class="source" tabindex="0"><code>theorem remark_9_1_22_family [∀ i, CurvatureLE k (X i)] (hΦ : ∀ i, Isometry (Φ i))
+    (h : ∀ z, ∃ r &gt; 0, ∀ i, IsCATOn k (ball (Φ i z) r) ∧
+      ∀ a ∈ range (Φ i) ∩ ball (Φ i z) r, ∀ b ∈ range (Φ i) ∩ ball (Φ i z) r,
+        ∀ m, dist a m + dist m b = dist a b → m ∈ range (Φ i)) :
+    letI</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-d3fe166080e97d6a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section1Gluing.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Gluing.lean#L54">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CurvatureOfGluings.LocalGluing/">TopComb.CurvatureOfGluings.LocalGluing</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

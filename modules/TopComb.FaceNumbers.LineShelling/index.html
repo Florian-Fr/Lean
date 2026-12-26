@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FaceNumbers.LineShelling · TopComb</title>
+<meta name="description" content="Lean module TopComb.FaceNumbers.LineShelling of TopComb. Line shellings. The combinatorial core of the shellings of H. Bruggesser and P. Mani, *Shellable decompositions of cells and spheres*, Math.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FaceNumbers.LineShelling/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FaceNumbers.LineShelling">
+<meta property="og:description" content="Lean module TopComb.FaceNumbers.LineShelling of TopComb. Line shellings. The combinatorial core of the shellings of H. Bruggesser and P. Mani, *Shellable decompositions of cells and spheres*, Math.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FaceNumbers.LineShelling/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FaceNumbers.LineShelling">
+<meta name="twitter:description" content="Lean module TopComb.FaceNumbers.LineShelling of TopComb. Line shellings. The combinatorial core of the shellings of H. Bruggesser and P. Mani, *Shellable decompositions of cells and spheres*, Math.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LineShelling</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Line shellings</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The combinatorial core of the shellings of H. Bruggesser and P. Mani, *Shellable decompositions of cells and spheres*, Math. Scand. 29 (1971), 197–205, for simplicial complexes with a convexity structure: points <code>p v</code> of a real vector space and, for each facet <code>F j</code>, a linear functional <code>a j</code> with <code>a j ≤ 1</code> on all points and equality exactly on the vertices of <code>F j</code>. If each ridge lies in a second facet, then for a generic vector <code>c</code> the facets ordered by decreasing values <code>a j c</code> are a…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FaceNumbers.LineShelling</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 10 of the 10 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cabc93c70e7587b1">
+<h3><a href="#d-cabc93c70e7587b1">TopComb.FaceNumbers.FacetFunctionals</a></h3>
+<p>A family of <code>(d + 1)</code>-element sets <code>F j</code> with points <code>p v</code> and linear functionals <code>a j</code> such that <code>a j ≤ 1</code> on the points of all sets with equality exactly on <code>F j</code>, every ridge <code>F j \ {v}</code> lies in another set, and <code>c</code> is a vector in the span of the points of each <code>F j</code> on which the functionals <code>a j</code> take distinct values.</p><pre class="source" tabindex="0"><code>structure FacetFunctionals (d : ℕ) (F : J → Finset ι) (p : ι → W) (a : J → W →ₗ[ℝ] ℝ)
+    (c : W) : Prop where
+  card_eq : ∀ j, (F j).card = d + 1
+  le_one : ∀ i j, ∀ v ∈ F i, a j (p v) ≤ 1
+  eq_one_iff : ∀ i j, ∀ v ∈ F i, (a j (p v) = 1 ↔ v ∈ F j)
+  exists_ridge : ∀ j, ∀ v ∈ F j, ∃ k, k ≠ j ∧ ∀ w ∈ F j, w ≠ v → w ∈ F k
+  mem_span : ∀ j, c ∈ Submodule.span ℝ (p &#39;&#39; F j)
+  injective : Function.Injective fun j =&gt; a j c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-79205a854ce14a71">
+<h3><a href="#d-79205a854ce14a71">TopComb.FaceNumbers.FacetFunctionals.neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem neg (h : FacetFunctionals d F p a c) : FacetFunctionals d F p a (-c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L52">Source · L52 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f2495bfe1e57a19e">
+<h3><a href="#d-f2495bfe1e57a19e">TopComb.FaceNumbers.FacetFunctionals.exists_coord</a></h3>
+<p>Coordinates of <code>c</code> with respect to the points of <code>F j</code>: the differences <code>a k c - a j c</code>.</p><pre class="source" tabindex="0"><code>theorem exists_coord (h : FacetFunctionals d F p a c) (j : J) :
+    ∃ x : ι → ℝ, ∀ k, a k c - a j c = ∑ v ∈ F j, x v * (a k (p v) - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L61">Source · L61 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-d3f8ea0df459e737">
+<h3><a href="#d-d3f8ea0df459e737">TopComb.FaceNumbers.FacetFunctionals.sub_eq_of_ridge</a></h3>
+<p>Across the ridge <code>F j \ {v}</code> the value of the functionals at <code>c</code> changes with the sign of the coordinate of <code>c</code> at <code>v</code>.</p><pre class="source" tabindex="0"><code>theorem sub_eq_of_ridge (h : FacetFunctionals d F p a c) {j k : J} {v : ι} (hv : v ∈ F j)
+    (hk : k ≠ j) (hr : ∀ w ∈ F j, w ≠ v → w ∈ F k) {x : ι → ℝ}
+    (hx : ∀ k, a k c - a j c = ∑ v ∈ F j, x v * (a k (p v) - 1)) :
+    a k c - a j c = x v * (a k (p v) - 1) ∧ a k (p v) &lt; 1 ∧ v ∉ F k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L77">Source · L77 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2c851a24c72c42ca">
+<h3><a href="#d-2c851a24c72c42ca">TopComb.FaceNumbers.FacetFunctionals.exists_ridge_of_lt</a></h3>
+<p>If <code>a j c &lt; a i c</code>, there are a vertex <code>v</code> of <code>F j</code> outside <code>F i</code> and a set <code>F k</code> that contains the ridge <code>F j \ {v}</code> and has <code>a j c &lt; a k c</code>.</p><pre class="source" tabindex="0"><code>theorem exists_ridge_of_lt (h : FacetFunctionals d F p a c) {i j : J} (hij : a j c &lt; a i c) :
+    ∃ v ∈ F j, v ∉ F i ∧ ∃ k, a j c &lt; a k c ∧ v ∉ F k ∧ ∀ w ∈ F j, w ≠ v → w ∈ F k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L91">Source · L91 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b01630c55499a540">
+<h3><a href="#d-b01630c55499a540">TopComb.FaceNumbers.FacetFunctionals.isShellingOrder</a></h3>
+<p>Line shellings. The facets in the order of decreasing values of the functionals at a generic vector are a shelling.</p><pre class="source" tabindex="0"><code>theorem isShellingOrder (h : FacetFunctionals d F p a c) (he : StrictAnti fun i =&gt; a (e i) c) :
+    IsShellingOrder d (F ∘ e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L112">Source · L112 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-90f800f69e8529bd">
+<h3><a href="#d-90f800f69e8529bd">TopComb.FaceNumbers.FacetFunctionals.mem_restrictionSet_iff</a></h3>
+<p>The restriction sets of the line shelling.</p><pre class="source" tabindex="0"><code>theorem mem_restrictionSet_iff (he : StrictAnti fun i =&gt; a (e i) c) {j : Fin m} {v : ι} :
+    v ∈ restrictionSet (F ∘ e) j ↔
+      v ∈ F (e j) ∧ ∃ k, a (e j) c &lt; a k c ∧ ∀ w ∈ F (e j), w ≠ v → w ∈ F k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L129">Source · L129 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a80b884fd1fc8aec">
+<h3><a href="#d-a80b884fd1fc8aec">TopComb.FaceNumbers.FacetFunctionals.restrictionSet_neg</a></h3>
+<p>The line shelling in the opposite direction: the restriction sets are the complements in the facets.</p><pre class="source" tabindex="0"><code>theorem restrictionSet_neg [DecidableEq ι] (h : FacetFunctionals d F p a c)
+    (he : StrictAnti fun i =&gt; a (e i) c) {e&#39; : Fin m ≃ J} (he&#39; : StrictAnti fun i =&gt; a (e&#39; i) (-c))
+    {i j : Fin m} (hij : e i = e&#39; j) :
+    restrictionSet (F ∘ e&#39;) j = F (e i) \ restrictionSet (F ∘ e) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L143">Source · L143 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-dd8e5018b3cc9c65">
+<h3><a href="#d-dd8e5018b3cc9c65">TopComb.FaceNumbers.FacetFunctionals.exists_strictAnti</a></h3>
+<p>Orders of a finite index set by decreasing values.</p><pre class="source" tabindex="0"><code>theorem exists_strictAnti [Fintype J] {f : J → ℝ} (hf : Function.Injective f) :
+    ∃ e : Fin (Fintype.card J) ≃ J, StrictAnti (f ∘ e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L169">Source · L169 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-891af07f15c7ab31">
+<h3><a href="#d-891af07f15c7ab31">TopComb.FaceNumbers.FacetFunctionals.isShellable</a></h3>
+<p>A complex generated by facets with functionals and a generic vector is shellable.</p><pre class="source" tabindex="0"><code>theorem isShellable (h : FacetFunctionals d F p a c) {K : PreAbstractSimplicialComplex ι}
+    (hK : ∀ σ, σ ∈ K ↔ σ.Nonempty ∧ ∃ j, σ ⊆ F j) : K.IsShellable d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L179">Source · L179 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b286e5cd2d1de81f">
+<h3><a href="#d-b286e5cd2d1de81f">TopComb.FaceNumbers.FacetFunctionals.hNumber_sub_eq</a></h3>
+<p>The Dehn–Sommerville equations for a complex with functionals and a generic vector, from its two line shellings in opposite directions.</p><pre class="source" tabindex="0"><code>theorem hNumber_sub_eq (h : FacetFunctionals d F p a c) [Nonempty J]
+    {K : PreAbstractSimplicialComplex ι} (hK : ∀ σ, σ ∈ K ↔ σ.Nonempty ∧ ∃ j, σ ⊆ F j)
+    {i : ℕ} (hi : i ≤ d + 1) : K.hNumber (d + 1) (d + 1 - i) = K.hNumber (d + 1) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FaceNumbers/LineShelling.lean#L189">Source · L189 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.Shellability/">PaperLib.AlgebraicTopology.SimplicialComplex.Shellability</a><span class="ref muted">Mathlib.Algebra.Module.Submodule.Union</span><span class="ref muted">Mathlib.Basic.Real.Basic</span><span class="ref muted">Mathlib.Order.Fin.Finset</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FaceNumbers.PolytopeShelling/">TopComb.FaceNumbers.PolytopeShelling</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

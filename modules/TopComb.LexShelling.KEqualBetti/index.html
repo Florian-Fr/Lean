@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LexShelling.KEqualBetti · TopComb</title>
+<meta name="description" content="Lean module TopComb.LexShelling.KEqualBetti of TopComb. The homotopy type of the k-equal partition lattice. Let 3 ≤ k &lt; n.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.LexShelling.KEqualBetti/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LexShelling.KEqualBetti">
+<meta property="og:description" content="Lean module TopComb.LexShelling.KEqualBetti of TopComb. The homotopy type of the k-equal partition lattice. Let 3 ≤ k &lt; n.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.LexShelling.KEqualBetti/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LexShelling.KEqualBetti">
+<meta name="twitter:description" content="Lean module TopComb.LexShelling.KEqualBetti of TopComb. The homotopy type of the k-equal partition lattice. Let 3 ≤ k &lt; n.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">KEqualBetti</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The homotopy type of the k-equal partition lattice</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>3 ≤ k &lt; n</code>. The poset of the partitions of a set with <code>n</code> elements that are different from <code>⊥</code> and <code>⊤</code> and in which every block has one element or at least <code>k</code> elements is homotopy equivalent to a wedge of spheres of the dimensions <code>n - 3 - t (k - 2)</code>, for the numbers <code>t ≥ 1</code> with <code>t k ≤ n</code>. This is obtained from the EL-labeling <code>KEqualPartition.stepLabel</code> by counting the falling chains: the number <code>t</code> is the number of the blocks that are formed from <code>k</code> singletons.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LexShelling.KEqualBetti</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1e7bfbffa30ba141">
+<h3><a href="#d-1e7bfbffa30ba141">TopComb.LexShelling.fallingCount</a></h3>
+<p>The number of the falling chains of length <code>l</code> above a partition with <code>m</code> singletons and <code>j</code> other blocks. A falling chain first moves the largest singleton, in each step, to one of the other blocks or to a new block; then the block with the largest minimum is merged with one of the others.</p><pre class="source" tabindex="0"><code>def fallingCount : ℕ → ℕ → ℕ → ℕ
+  | 0, m, j =&gt; if m = 0 ∧ j = 1 then 1 else 0
+  | l + 1, 0, j =&gt; (j - 1) * fallingCount l 0 (j - 1)
+  | l + 1, m + 1, j =&gt;
+    m.choose (k - 1) * fallingCount l (m + 1 - k) (j + 1) + j * fallingCount l m j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7147c0476ad17818">
+<h3><a href="#d-7147c0476ad17818">TopComb.LexShelling.kEqualNumber</a></h3>
+<p>The number of the falling chains above a partition with <code>m</code> singletons and <code>j</code> other blocks for which <code>t</code> new blocks are formed. The number <code>e</code> is the number of the singletons that are moved to the <code>j</code> blocks before the first new block is formed.</p><pre class="source" tabindex="0"><code>def kEqualNumber : ℕ → ℕ → ℕ → ℕ
+  | 0, m, j =&gt; j ^ m * (j - 1).factorial
+  | t + 1, m, j =&gt; ∑ e ∈ range (m + 1),
+      j ^ e * (m - e - 1).choose (k - 1) * kEqualNumber t (m - e - k) (j + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f62890044b340190">
+<h3><a href="#d-f62890044b340190">TopComb.LexShelling.kEqualBetti</a></h3>
+<p>The Betti numbers of the k-equal partition lattice of a set with <code>n</code> elements: the number of the falling chains for which <code>t</code> blocks are formed.</p><pre class="source" tabindex="0"><code>def kEqualBetti (t n : ℕ) : ℕ := kEqualNumber k t n 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-246ecaa99ce697fd">
+<h3><a href="#d-246ecaa99ce697fd">TopComb.LexShelling.kEqualNumber_succ_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem kEqualNumber_succ_zero (hk : 2 ≤ k) (t j : ℕ) : kEqualNumber k (t + 1) 0 j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d31d8853e65eec7b">
+<h3><a href="#d-d31d8853e65eec7b">TopComb.LexShelling.kEqualNumber_succ_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem kEqualNumber_succ_succ (t m j : ℕ) : kEqualNumber k (t + 1) (m + 1) j =
+    m.choose (k - 1) * kEqualNumber k t (m + 1 - k) (j + 1) + j * kEqualNumber k (t + 1) m j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-baa750bf661fbf15">
+<h3><a href="#d-baa750bf661fbf15">TopComb.LexShelling.kEqualNumber_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem kEqualNumber_eq_zero (hk : 2 ≤ k) {t m : ℕ} (h : m &lt; t * k) (j : ℕ) :
+    kEqualNumber k t m j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9be7dbe16bbc4cc5">
+<h3><a href="#d-9be7dbe16bbc4cc5">TopComb.LexShelling.kEqualBetti_one</a></h3>
+<p>The Betti number for one block: the number for <code>t = 1</code> is <code>(n - 1).choose (k - 1)</code>.</p><pre class="source" tabindex="0"><code>theorem kEqualBetti_one {n : ℕ} : kEqualBetti k 1 n = (n - 1).choose (k - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L429">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c9c0610bdb39f341">
+<h3><a href="#d-c9c0610bdb39f341">TopComb.LexShelling.fallingCount_eq</a></h3>
+<p>For <code>k ≥ 3</code> the length of a falling chain determines the number of the blocks that are formed.</p><pre class="source" tabindex="0"><code>theorem fallingCount_eq (hk : 3 ≤ k) (l : ℕ) : ∀ m j, 0 &lt; m + j →
+    (∀ t, l + t * k + 1 = m + j + 2 * t → fallingCount k l m j = kEqualNumber k t m j) ∧
+      ((∀ t, l + t * k + 1 ≠ m + j + 2 * t) → fallingCount k l m j = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L540">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8bcc61137fa0983b">
+<h3><a href="#d-8bcc61137fa0983b">TopComb.LexShelling.KEqualPartition.top_rel</a></h3>
+<pre class="source" tabindex="0"><code>theorem top_rel [Fact (k ≤ Fintype.card α)] (a b : α) : (⊤ : KEqualPartition α k).1 a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1c1700d01854755">
+<h3><a href="#d-a1c1700d01854755">TopComb.LexShelling.KEqualPartition.singletonPoints_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem singletonPoints_top [h : Fact (k ≤ Fintype.card α)] :
+    singletonPoints (⊤ : KEqualPartition α k).1 = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb725eea8af64ee3">
+<h3><a href="#d-cb725eea8af64ee3">TopComb.LexShelling.KEqualPartition.card_blockMinima_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_blockMinima_top [Fact (k ≤ Fintype.card α)] :
+    (blockMinima (⊤ : KEqualPartition α k).1).card ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-353366891749b52a">
+<h3><a href="#d-353366891749b52a">TopComb.LexShelling.KEqualPartition.eq_top_iff_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_top_iff_card [h : Fact (k ≤ Fintype.card α)] :
+    x = ⊤ ↔ (singletonPoints x.1).card = 0 ∧ (blockMinima x.1).card = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16f76451d37a8468">
+<h3><a href="#d-16f76451d37a8468">TopComb.LexShelling.KEqualPartition.glue_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem glue_congr {T&#39; : Finset α} (h : T = T&#39;) (hT : IsStep x T) (hT&#39; : IsStep x T&#39;) :
+    x.glue T hT = x.glue T&#39; hT&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d404dd8b8834ff2">
+<h3><a href="#d-3d404dd8b8834ff2">TopComb.LexShelling.KEqualPartition.disjoint_blockMinima</a></h3>
+<pre class="source" tabindex="0"><code>theorem disjoint_blockMinima (hT : T ⊆ singletonPoints x.1) : Disjoint (blockMinima x.1) T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9be71cc0247447f2">
+<h3><a href="#d-9be71cc0247447f2">TopComb.LexShelling.KEqualPartition.card_blockMinima_glue</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_blockMinima_glue (h : IsStep x T) :
+    (blockMinima (x.glue T h).1).card = (blockMinima x.1 \ T).card + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bec661e8b71f0f85">
+<h3><a href="#d-bec661e8b71f0f85">TopComb.LexShelling.KEqualPartition.card_blockMinima_create</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_blockMinima_create (hT : T ⊆ singletonPoints x.1) (hk&#39; : T.card = k) :
+    (blockMinima (x.glue T (.create hT hk&#39;)).1).card = (blockMinima x.1).card + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18834c9f20c9c600">
+<h3><a href="#d-18834c9f20c9c600">TopComb.LexShelling.KEqualPartition.card_blockMinima_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_blockMinima_add (ha : a ∈ singletonPoints x.1) (hb : b ∈ blockMinima x.1) :
+    (blockMinima (x.glue _ (.add ha hb)).1).card = (blockMinima x.1).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bb130a084a47b1e">
+<h3><a href="#d-4bb130a084a47b1e">TopComb.LexShelling.KEqualPartition.IsGreedy</a></h3>
+<p>The covering relations in which the largest singleton is moved, or, if there are no singletons, the block with the largest minimum is merged with another one.</p><pre class="source" tabindex="0"><code>def IsGreedy (x y : KEqualPartition α k) : Prop :=
+  (ofLex (stepLabel x y)).1 = (singletonPoints x.1).max ∧
+    (singletonPoints x.1 = ∅ → (ofLex (stepLabel x y)).2 = (blockMinima x.1).max)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7823e8c065093bb9">
+<h3><a href="#d-7823e8c065093bb9">TopComb.LexShelling.KEqualPartition.stepLabel_fst_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem stepLabel_fst_le (x y : KEqualPartition α k) :
+    (ofLex (stepLabel x y)).1 ≤ (singletonPoints x.1).max</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3030f77b735570e8">
+<h3><a href="#d-3030f77b735570e8">TopComb.LexShelling.KEqualPartition.stepLabel_snd_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem stepLabel_snd_le (x y : KEqualPartition α k) :
+    (ofLex (stepLabel x y)).2 ≤ (blockMinima x.1).max</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5406c210476d8905">
+<h3><a href="#d-5406c210476d8905">TopComb.LexShelling.KEqualPartition.exists_merge_of_covBy</a></h3>
+<p>If there are no singletons, a covering relation merges two blocks.</p><pre class="source" tabindex="0"><code>theorem exists_merge_of_covBy (h : x ⋖ y) (hS : singletonPoints x.1 = ∅) :
+    ∃ b c, ∃ (hb : b ∈ blockMinima x.1) (hc : c ∈ blockMinima x.1) (h : b &lt; c),
+      y = x.glue _ (.merge hb hc h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0121c3dc8b2553f">
+<h3><a href="#d-a0121c3dc8b2553f">TopComb.LexShelling.KEqualPartition.IsGreedy.not_lt</a></h3>
+<p>After a greedy step the labels do not increase.</p><pre class="source" tabindex="0"><code>theorem IsGreedy.not_lt (h : IsGreedy x y) (hxy : x ⋖ y) : ¬ stepLabel x y &lt; stepLabel y w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L328">Source · L328 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68dc42017f1e83d1">
+<h3><a href="#d-68dc42017f1e83d1">TopComb.LexShelling.KEqualPartition.isGreedy_of_covBy</a></h3>
+<p>If a covering relation <code>x ⋖ y</code> is followed by a greedy one with a label that is not larger, or if <code>y</code> is the greatest element, it is greedy.</p><pre class="source" tabindex="0"><code>theorem isGreedy_of_covBy (hxy : x ⋖ y) (h : y = ⊤ ∨ ∃ w, IsGreedy y w ∧
+    ¬ stepLabel x y &lt; stepLabel y w) : IsGreedy x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L366">Source · L366 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bdbafbe78c1bc26">
+<h3><a href="#d-6bdbafbe78c1bc26">TopComb.LexShelling.KEqualPartition.IsFallingChain</a></h3>
+<p>A saturated chain to the greatest element with labels that do not increase.</p><pre class="source" tabindex="0"><code>def IsFallingChain (c : ArrowChain x ⊤) : Prop :=
+  c.IsSaturated ∧ (c.labels (edgeLabeling stepLabel)).IsChain fun p q =&gt; ¬ p &lt; q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L407">Source · L407 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de9c7d8b52289033">
+<h3><a href="#d-de9c7d8b52289033">TopComb.LexShelling.KEqualPartition.isGreedy_of_isFalling</a></h3>
+<pre class="source" tabindex="0"><code>theorem isGreedy_of_isFalling {z : KEqualPartition α k} (hz : z = ⊤) {d : ArrowChain y z}
+    (hd : d.IsSaturated) (hxy : x ⋖ y) (h : ((covCons hxy d).labels
+      (edgeLabeling stepLabel)).IsChain fun p q =&gt; ¬ p &lt; q) : IsGreedy x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L410">Source · L410 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e65ecf4c126a3381">
+<h3><a href="#d-e65ecf4c126a3381">TopComb.LexShelling.KEqualPartition.isFallingChain_covCons_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFallingChain_covCons_iff (hxy : x ⋖ y) (d : ArrowChain y ⊤) :
+    IsFallingChain (covCons hxy d) ↔ IsGreedy x y ∧ IsFallingChain d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L420">Source · L420 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2584d98cf64020c0">
+<h3><a href="#d-2584d98cf64020c0">TopComb.LexShelling.KEqualPartition.natCard_isFallingChain_succ</a></h3>
+<p>The number of the falling chains if the greedy first steps are given by a family.</p><pre class="source" tabindex="0"><code>theorem natCard_isFallingChain_succ {ι : Type*} [Fintype ι] (f : ι → KEqualPartition α k)
+    (hinj : Function.Injective f) (hf : ∀ i, x ⋖ f i ∧ IsGreedy x (f i))
+    (hsurj : ∀ y, x ⋖ y → IsGreedy x y → ∃ i, f i = y) (l : ℕ) :
+    Nat.card {c : ArrowChain x (⊤ : KEqualPartition α k) // IsFallingChain c ∧ c.length = l + 1} =
+      ∑ i, Nat.card {c : ArrowChain (f i) ⊤ // IsFallingChain c ∧ c.length = l}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-904f5eae3ebf8b56">
+<h3><a href="#d-904f5eae3ebf8b56">TopComb.LexShelling.KEqualPartition.natCard_isFallingChain</a></h3>
+<p>The number of the falling chains. It only depends on the length, on the number <code>m</code> of the singletons of <code>x</code> and on the number <code>j</code> of the other blocks.</p><pre class="source" tabindex="0"><code>theorem natCard_isFallingChain (l : ℕ) : ∀ x : KEqualPartition α k,
+    Nat.card {c : ArrowChain x ⊤ // IsFallingChain c ∧ c.length = l} =
+      fallingCount k l (singletonPoints x.1).card (blockMinima x.1).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L463">Source · L463 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L437">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-51290a0e4096b712">
+<h3><a href="#d-51290a0e4096b712">TopComb.LexShelling.KEqualPartition.isFalling_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFalling_iff {c : SaturatedChain x (⊤ : KEqualPartition α k)} {r : ArrowChain ⊥ x} :
+    IsFalling (ofArrowLabeling ⊥ (edgeLabeling stepLabel)) r c.1 ↔ IsFallingChain c.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L601">Source · L601 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73b12fda56c31a78">
+<h3><a href="#d-73b12fda56c31a78">TopComb.LexShelling.KEqualPartition.natCard_falling</a></h3>
+<p>The number of the falling chains of the k-equal partition lattice with a given length.</p><pre class="source" tabindex="0"><code>theorem natCard_falling (l : ℕ) : Nat.card {c : SaturatedChain (⊥ : KEqualPartition α k) ⊤ //
+    IsFalling (ofArrowLabeling ⊥ (edgeLabeling stepLabel)) (.nil ⊥) c.1 ∧ c.1.length = l} =
+      fallingCount k l (Fintype.card α) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L607">Source · L607 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L445">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-917fc0327dc3b4c4">
+<h3><a href="#d-917fc0327dc3b4c4">TopComb.LexShelling.KEqualPartition.nonempty_Ioo</a></h3>
+<p>If the set has more than <code>k</code> elements, the k-equal partition lattice has elements different from the least and the greatest one.</p><pre class="source" tabindex="0"><code>theorem nonempty_Ioo [Fact (k ≤ Fintype.card α)] (h : k &lt; Fintype.card α) :
+    Nonempty (Set.Ioo (⊥ : KEqualPartition α k) ⊤)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L626">Source · L626 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L556">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fc6792a220a5af78">
+<h3><a href="#d-fc6792a220a5af78">TopComb.LexShelling.KEqualPartition.isCLLabeling_stepLabel</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCLLabeling_stepLabel : IsCLLabeling (ofArrowLabeling (⊥ : KEqualPartition α k)
+    (edgeLabeling stepLabel))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L640">Source · L640 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-191e25941eeb6086">
+<h3><a href="#d-191e25941eeb6086">TopComb.LexShelling.KEqualPartition.isNonpureShellable_orderComplex</a></h3>
+<p>The k-equal partition lattice is shellable (Björner and Wachs): the order complex of the partitions different from <code>⊥</code> and <code>⊤</code> is shellable. For <code>k ≥ 3</code> it is usually not pure.</p><pre class="source" tabindex="0"><code>theorem isNonpureShellable_orderComplex [Nonempty (Set.Ioo (⊥ : KEqualPartition α k) ⊤)] :
+    IsNonpureShellable
+      (orderComplex (Set.Ioo (⊥ : KEqualPartition α k) ⊤)).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L645">Source · L645 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L453">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4996b51117ffbb6e">
+<h3><a href="#d-4996b51117ffbb6e">TopComb.LexShelling.KEqualPartition.finrank_reducedCellCohomology</a></h3>
+<p>The Betti numbers of the k-equal partition lattice (Björner and Welker, Björner and Wachs). Let <code>3 ≤ k &lt; n</code>. The rank of the reduced cohomology in degree <code>d</code> of the poset of the partitions different from <code>⊥</code> and <code>⊤</code> is <code>kEqualBetti k t n</code> if <code>d = n - 3 - t (k - 2)</code>.</p><pre class="source" tabindex="0"><code>theorem finrank_reducedCellCohomology (hk : 3 ≤ k)
+    [Nonempty (Set.Ioo (⊥ : KEqualPartition α k) ⊤)] (R : Type w) [Ring R]
+    [StrongRankCondition R] {d t : ℕ} (h : d + t * (k - 2) + 3 = Fintype.card α) :
+    Module.finrank R (reducedCellCohomology R R (nerve (Set.Ioo (⊥ : KEqualPartition α k) ⊤)) d) =
+      kEqualBetti k t (Fintype.card α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L655">Source · L655 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L461">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1d8feae5e8461387">
+<h3><a href="#d-1d8feae5e8461387">TopComb.LexShelling.KEqualPartition.finrank_reducedCellCohomology_eq_zero</a></h3>
+<p>In all other degrees the reduced cohomology of the k-equal partition lattice has rank zero.</p><pre class="source" tabindex="0"><code>theorem finrank_reducedCellCohomology_eq_zero (hk : 3 ≤ k)
+    [Nonempty (Set.Ioo (⊥ : KEqualPartition α k) ⊤)] (R : Type w) [Ring R]
+    [StrongRankCondition R] {d : ℕ} (h : ∀ t, d + t * (k - 2) + 3 ≠ Fintype.card α) :
+    Module.finrank R (reducedCellCohomology R R (nerve (Set.Ioo (⊥ : KEqualPartition α k) ⊤)) d) =
+      0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L671">Source · L671 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L548">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a9b14f6c10d8e77">
+<h3><a href="#d-4a9b14f6c10d8e77">TopComb.LexShelling.KEqualPartition.exists_equiv_falling</a></h3>
+<p>The falling chains with the numbers of the blocks that are formed.</p><pre class="source" tabindex="0"><code>theorem exists_equiv_falling (hk : 3 ≤ k) :
+    ∃ e : {c : SaturatedChain (⊥ : KEqualPartition α k) ⊤ //
+        IsFalling (ofArrowLabeling ⊥ (edgeLabeling stepLabel)) (.nil ⊥) c.1} ≃
+      Σ t : ℕ, Fin (kEqualBetti k t (Fintype.card α)),
+      ∀ c, c.1.1.length + (e c).1 * k + 1 = Fintype.card α + 2 * (e c).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L688">Source · L688 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecc907503edbb18e">
+<h3><a href="#d-ecc907503edbb18e">TopComb.LexShelling.KEqualPartition.nonempty_homotopyEquiv_sphereWedge</a></h3>
+<p>The homotopy type of the k-equal partition lattice (Björner and Welker). Let <code>3 ≤ k &lt; n</code>. The order complex of the partitions different from <code>⊥</code> and <code>⊤</code> is homotopy equivalent to a wedge of spheres, with <code>kEqualBetti k t n</code> spheres of dimension <code>n - 3 - t (k - 2)</code> for each <code>t</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereWedge {α : Type} [Fintype α] [LinearOrder α] {k : ℕ}
+    [Fact (k ≤ Fintype.card α)] (hk : 3 ≤ k) [Nonempty (Set.Ioo (⊥ : KEqualPartition α k) ⊤)] :
+    Nonempty (Nerve.Poly
+      (orderComplex (Set.Ioo (⊥ : KEqualPartition α k) ⊤)).toPreAbstractSimplicialComplex ≃ₕ
+      TopCat.sphereWedge.{0} fun p : Σ t : ℕ, Fin (kEqualBetti k t (Fintype.card α)) =&gt;
+        Fintype.card α - 3 - p.1 * (k - 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L742">Source · L742 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L469">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9830051c7ab71a85">
+<h3><a href="#d-9830051c7ab71a85">TopComb.LexShelling.KEqualPartition.mu_bot_top</a></h3>
+<p>The Möbius function of the k-equal partition lattice for <code>k ≥ 3</code>.</p><pre class="source" tabindex="0"><code>theorem mu_bot_top [LocallyFiniteOrder (KEqualPartition α k)] [DecidableEq (KEqualPartition α k)]
+    (hk : 3 ≤ k) : IncidenceAlgebra.mu ℤ (⊥ : KEqualPartition α k) ⊤ =
+      ∑ t ∈ range (Fintype.card α + 1),
+        (-1) ^ (Fintype.card α + t * k + 1) * (kEqualBetti k t (Fintype.card α) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LexShelling/KEqualBetti.lean#L766">Source · L766 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/RootedLexShelling.lean#L477">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.LexShelling.KEqualPartitions/">TopComb.LexShelling.KEqualPartitions</a><a class="ref" href="../../modules/TopComb.LexShelling.Intervals/">TopComb.LexShelling.Intervals</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LexShelling.Overview/">TopComb.LexShelling.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

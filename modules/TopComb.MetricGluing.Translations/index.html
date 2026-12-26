@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricGluing.Translations · TopComb</title>
+<meta name="description" content="Lean module TopComb.MetricGluing.Translations of TopComb. Quotients by translations: circles, strips and tori. A subgroup S of a normed group E acts on E by translations.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MetricGluing.Translations/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MetricGluing.Translations">
+<meta property="og:description" content="Lean module TopComb.MetricGluing.Translations of TopComb. Quotients by translations: circles, strips and tori. A subgroup S of a normed group E acts on E by translations.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MetricGluing.Translations/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MetricGluing.Translations">
+<meta name="twitter:description" content="Lean module TopComb.MetricGluing.Translations of TopComb. Quotients by translations: circles, strips and tori. A subgroup S of a normed group E acts on E by translations.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Translations</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Quotients by translations: circles, strips and tori</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A subgroup <code>S</code> of a normed group <code>E</code> acts on <code>E</code> by translations. If <code>S</code> is closed, then the metric quotient is the quotient group <code>E ⧸ S</code> with its norm (<code>quotientIsometryEquiv</code>). Together with the theorem on gluing a domain this gives the following spaces.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricGluing.Translations</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 13 of the 16 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-80978efb4f1e9bc9">
+<h3><a href="#d-80978efb4f1e9bc9">TopComb.MetricGluing.edist_quotientAddGroup_mk</a></h3>
+<p>The distance in the quotient <code>E ⧸ S</code> is the distance of the orbits for the action of <code>S</code> by translations.</p><pre class="source" tabindex="0"><code>theorem edist_quotientAddGroup_mk (x y : E) :
+    edist (x : E ⧸ S) (y : E ⧸ S) = gluingEDist (vaddRel S) x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L51">Source · L51 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c02e81e9378a3d07">
+<h3><a href="#d-c02e81e9378a3d07">TopComb.MetricGluing.quotientIsometryEquiv</a></h3>
+<p>The metric quotient by a closed subgroup is the quotient group with the quotient norm.</p><pre class="source" tabindex="0"><code>def quotientIsometryEquiv {E : Type*} [NormedAddCommGroup E] (S : AddSubgroup E)
+    [IsClosed (S : Set E)] : MetricQuotient (vaddRel S (X := E)) ≃ᵢ E ⧸ S :=
+  MetricQuotient.isometryEquivOfMap (fun x =&gt; (x : E ⧸ S))
+    (fun x y =&gt; by
+      rw [ENNReal.coe_one, one_mul, edist_quotientAddGroup_mk]
+      exact gluingEDist_le_edist _ x y)
+    (fun x y h =&gt; edist_eq_zero.1 &lt;|
+      (edist_quotientAddGroup_mk S x y).trans (gluingEDist_eq_zero_of_rel h))
+    QuotientAddGroup.mk_surjective fun x y =&gt; (edist_quotientAddGroup_mk S x y).ge</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L467">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-61985f8295daea07">
+<h3><a href="#d-61985f8295daea07">TopComb.MetricGluing.quotientIsometryEquiv_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem quotientIsometryEquiv_mk {E : Type*} [NormedAddCommGroup E] (S : AddSubgroup E)
+    [IsClosed (S : Set E)] (x : E) : quotientIsometryEquiv S (.mk _ x) = (x : E ⧸ S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5ac385691c2d05b">
+<h3><a href="#d-e5ac385691c2d05b">TopComb.MetricGluing.eventually_exists_int_add_mem_Icc</a></h3>
+<p>Two nearby real numbers can be moved into <code>[0, 1]</code> by the same integer.</p><pre class="source" tabindex="0"><code>theorem eventually_exists_int_add_mem_Icc (x : ℝ) :
+    ∀ᶠ y in 𝓝 x, ∃ n : ℤ, (n + x : ℝ) ∈ Icc (0 : ℝ) 1 ∧ (n + y : ℝ) ∈ Icc (0 : ℝ) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L103">Source · L103 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-60d4bc4dd9c64dbb">
+<h3><a href="#d-60d4bc4dd9c64dbb">TopComb.MetricGluing.eq_or_eq_of_mem_Icc</a></h3>
+<p>Two numbers in <code>[0, 1]</code> that differ by an integer are equal or the two end points.</p><pre class="source" tabindex="0"><code>theorem eq_or_eq_of_mem_Icc {s t : ℝ} {n : ℤ} (hs : s ∈ Icc (0 : ℝ) 1) (ht : t ∈ Icc (0 : ℝ) 1)
+    (h : s = n + t) : (n = 0 ∧ s = t) ∨ (n = 1 ∧ s = 1 ∧ t = 0) ∨ (n = -1 ∧ s = 0 ∧ t = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L116">Source · L116 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0ae173a6f68a395e">
+<h3><a href="#d-0ae173a6f68a395e">TopComb.MetricGluing.gluingEDist_interval</a></h3>
+<p>The interval with glued ends. The gluing distance on <code>[0, 1]</code> for <code>0 ∼ 1</code> is the distance in the circle <code>ℝ / ℤ</code>.</p><pre class="source" tabindex="0"><code>theorem gluingEDist_interval (s t : Icc (0 : ℝ) 1) :
+    gluingEDist (fun p q : Icc (0 : ℝ) 1 =&gt; p = 0 ∧ q = 1) s t =
+      edist ((s : ℝ) : AddCircle (1 : ℝ)) ((t : ℝ) : AddCircle (1 : ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L132">Source · L132 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8502e51e79e72da0">
+<h3><a href="#d-8502e51e79e72da0">TopComb.MetricGluing.intervalIsometryEquiv</a></h3>
+<p>The interval <code>[0, 1]</code> with <code>0</code> and <code>1</code> glued is the circle of length <code>1</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Example 3.1.16).</p><pre class="source" tabindex="0"><code>def intervalIsometryEquiv :
+    MetricQuotient (fun p q : Icc (0 : ℝ) 1 =&gt; p = 0 ∧ q = 1) ≃ᵢ AddCircle (1 : ℝ) :=
+  MetricQuotient.isometryEquivOfMap (fun s =&gt; ((s : ℝ) : AddCircle (1 : ℝ)))
+    (fun s t =&gt; by
+      rw [ENNReal.coe_one, one_mul, ← gluingEDist_interval]
+      exact gluingEDist_le_edist _ s t)
+    (fun s t h =&gt; edist_eq_zero.1 &lt;|
+      (gluingEDist_interval s t).symm.trans (gluingEDist_eq_zero_of_rel h))
+    (fun p =&gt; by
+      obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective p
+      obtain ⟨n, hn, -⟩ := (eventually_exists_int_add_mem_Icc x).self_of_nhds
+      refine ⟨⟨n + x, hn⟩, (QuotientAddGroup.eq).2 ⟨-n, ?_⟩⟩
+      simp)
+    fun s t =&gt; (gluingEDist_interval s t).le</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L153">Source · L153 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L483">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2b7fb7a5b02f49e8">
+<h3><a href="#d-2b7fb7a5b02f49e8">TopComb.MetricGluing.strip</a></h3>
+<p>The strip <code>ℝ × [0, 1]</code> in the Euclidean plane.</p><pre class="source" tabindex="0"><code>def strip : Set (EuclideanSpace ℝ (Fin 2)) := {p | p 1 ∈ Icc (0 : ℝ) 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8f0e8e82ec5752f">
+<h3><a href="#d-d8f0e8e82ec5752f">TopComb.MetricGluing.stripRel</a></h3>
+<p>The point <code>(x, 1)</code> of the strip is glued to <code>(x + c, 0)</code>.</p><pre class="source" tabindex="0"><code>def stripRel (c : ℝ) (p q : strip) : Prop := p.1 1 = 1 ∧ q.1 1 = 0 ∧ q.1 0 = p.1 0 + c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecd648a5e5d90a7b">
+<h3><a href="#d-ecd648a5e5d90a7b">TopComb.MetricGluing.stripVector</a></h3>
+<p>The vector <code>(c, -1)</code>.</p><pre class="source" tabindex="0"><code>def stripVector (c : ℝ) : EuclideanSpace ℝ (Fin 2) := !₂[c, -1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-304062df61e9466a">
+<h3><a href="#d-304062df61e9466a">TopComb.MetricGluing.eventually_exists_vadd_mem_strip</a></h3>
+<p>Two nearby points of the plane can be moved into the strip by the same multiple of <code>(c, -1)</code>.</p><pre class="source" tabindex="0"><code>theorem eventually_exists_vadd_mem_strip (c : ℝ) (x : EuclideanSpace ℝ (Fin 2)) : ∀ᶠ y in 𝓝 x,
+    ∃ g : AddSubgroup.zmultiples (stripVector c), g +ᵥ x ∈ strip ∧ g +ᵥ y ∈ strip</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L180">Source · L180 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2a1fe878f881cfa3">
+<h3><a href="#d-2a1fe878f881cfa3">TopComb.MetricGluing.mem_orbit_of_stripRel</a></h3>
+<p>Glued points of the strip differ by <code>(c, -1)</code>.</p><pre class="source" tabindex="0"><code>theorem mem_orbit_of_stripRel (c : ℝ) (p q : strip) (h : stripRel c p q) :
+    p.1 ∈ AddAction.orbit (AddSubgroup.zmultiples (stripVector c)) q.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L193">Source · L193 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3d65ed266e5d8847">
+<h3><a href="#d-3d65ed266e5d8847">TopComb.MetricGluing.gluingEDist_stripRel_eq_zero</a></h3>
+<p>Points of the strip that differ by a multiple of <code>(c, -1)</code> are glued.</p><pre class="source" tabindex="0"><code>theorem gluingEDist_stripRel_eq_zero (c : ℝ) (p q : strip)
+    (h : p.1 ∈ AddAction.orbit (AddSubgroup.zmultiples (stripVector c)) q.1) :
+    gluingEDist (stripRel c) p q = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L204">Source · L204 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-48908d8b9cc049a0">
+<h3><a href="#d-48908d8b9cc049a0">TopComb.MetricGluing.stripIsometryEquiv</a></h3>
+<p>The strip with shifted edges glued is a quotient of the plane by the group of translations that is generated by <code>(c, -1)</code>.</p><pre class="source" tabindex="0"><code>def stripIsometryEquiv (c : ℝ) : MetricQuotient (stripRel c) ≃ᵢ
+    MetricQuotient (vaddRel (AddSubgroup.zmultiples (stripVector c))
+      (X := EuclideanSpace ℝ (Fin 2))) :=
+  vaddIsometryEquivOfDomain (eventually_exists_vadd_mem_strip c) (mem_orbit_of_stripRel c)
+    (gluingEDist_stripRel_eq_zero c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L491">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b451813bc43d9049">
+<h3><a href="#d-b451813bc43d9049">TopComb.MetricGluing.stripIsometryEquiv_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem stripIsometryEquiv_mk (c : ℝ) (p : strip) :
+    stripIsometryEquiv c (.mk _ p) = .mk _ p.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L240">Source · L240 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e0f5d155d70af6a4">
+<h3><a href="#d-e0f5d155d70af6a4">TopComb.MetricGluing.gluingEDist_strip</a></h3>
+<p>The strip with shifted edges glued (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Example 3.1.6): if <code>(x, 1)</code> is glued to <code>(x + c, 0)</code> for all <code>x</code>, then the distance of two points <code>p</code>, <code>q</code> of the strip is the smallest distance of <code>p</code> from the points <code>q + n • (c, -1)</code> for integers <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem gluingEDist_strip (c : ℝ) (p q : strip) : gluingEDist (stripRel c) p q =
+    ⨅ n : ℤ, ENNReal.ofReal √((p.1 0 - q.1 0 - n * c) ^ 2 + (p.1 1 - q.1 1 + n) ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L499">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a5d0f7376de99dcc">
+<h3><a href="#d-a5d0f7376de99dcc">TopComb.MetricGluing.integerVectors</a></h3>
+<p>The subgroup <code>ℤⁿ</code> of the vectors with integer coordinates in the Euclidean space <code>ℝⁿ</code>.</p><pre class="source" tabindex="0"><code>def integerVectors : AddSubgroup (EuclideanSpace ℝ κ) where
+  carrier := {x | ∀ i, ∃ n : ℤ, (n : ℝ) = x i}
+  zero_mem&#39; _ := ⟨0, by simp⟩
+  add_mem&#39; {x y} hx hy i := by
+    obtain ⟨m, hm⟩ := hx i
+    obtain ⟨n, hn⟩ := hy i
+    exact ⟨m + n, by simp [hm, hn]⟩
+  neg_mem&#39; {x} hx i := by
+    obtain ⟨m, hm⟩ := hx i
+    exact ⟨-m, by simp [hm]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L275">Source · L275 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d702cba82e1a158">
+<h3><a href="#d-8d702cba82e1a158">TopComb.MetricGluing.mem_integerVectors</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_integerVectors {x : EuclideanSpace ℝ κ} :
+    x ∈ integerVectors κ ↔ ∀ i, ∃ n : ℤ, (n : ℝ) = x i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L289">Source · L289 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6f1c67445b1d42dc">
+<h3><a href="#d-6f1c67445b1d42dc">TopComb.MetricGluing.one_le_norm_of_mem_integerVectors</a></h3>
+<p>The nonzero vectors with integer coordinates have length at least <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem one_le_norm_of_mem_integerVectors {x : EuclideanSpace ℝ κ} (hx : x ∈ integerVectors κ)
+    (h0 : x ≠ 0) : 1 ≤ ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L293">Source · L293 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-dcf81909a91d7caa">
+<h3><a href="#d-dcf81909a91d7caa">TopComb.MetricGluing.FlatTorus</a></h3>
+<p>The flat torus <code>ℝⁿ / ℤⁿ</code>, with the quotient of the Euclidean metric.</p><pre class="source" tabindex="0"><code>abbrev FlatTorus : Type _ := EuclideanSpace ℝ κ ⧸ integerVectors κ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0643d19d69f42822">
+<h3><a href="#d-0643d19d69f42822">TopComb.MetricGluing.unitCube</a></h3>
+<p>The unit cube <code>[0, 1]ⁿ</code> in Euclidean space.</p><pre class="source" tabindex="0"><code>def unitCube : Set (EuclideanSpace ℝ κ) := {x | ∀ i, x i ∈ Icc (0 : ℝ) 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33b9ea098318e58b">
+<h3><a href="#d-33b9ea098318e58b">TopComb.MetricGluing.oppositeFaces</a></h3>
+<p>Two points of the unit cube on opposite faces are related if they differ only in the coordinate that is <code>0</code> for the first and <code>1</code> for the second point.</p><pre class="source" tabindex="0"><code>def oppositeFaces (p q : unitCube κ) : Prop :=
+  ∃ i, p.1 i = 0 ∧ q.1 i = 1 ∧ ∀ j, j ≠ i → p.1 j = q.1 j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-587dd8add3c443ac">
+<h3><a href="#d-587dd8add3c443ac">TopComb.MetricGluing.eqvGen_oppositeFaces</a></h3>
+<p>Two points of the unit cube that differ by an integer vector are connected by a chain of identifications of opposite faces.</p><pre class="source" tabindex="0"><code>theorem eqvGen_oppositeFaces {p q : unitCube κ} (h : p.1 - q.1 ∈ integerVectors κ) :
+    Relation.EqvGen oppositeFaces p q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L328">Source · L328 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7490449241f45d6b">
+<h3><a href="#d-7490449241f45d6b">TopComb.MetricGluing.gluingEDist_oppositeFaces</a></h3>
+<p>The cube with opposite faces glued. The gluing distance on the unit cube is the distance in the flat torus <code>ℝⁿ / ℤⁿ</code>.</p><pre class="source" tabindex="0"><code>theorem gluingEDist_oppositeFaces (p q : unitCube κ) :
+    gluingEDist oppositeFaces p q = edist (p.1 : FlatTorus κ) (q.1 : FlatTorus κ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L379">Source · L379 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L507">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2262aec3eb3a7b9a">
+<h3><a href="#d-2262aec3eb3a7b9a">TopComb.MetricGluing.cubeIsometryEquiv</a></h3>
+<p>The unit cube with opposite faces glued is the flat torus (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Examples 3.1.19 and 3.3.8, for the square).</p><pre class="source" tabindex="0"><code>def cubeIsometryEquiv : MetricQuotient (oppositeFaces (κ := κ)) ≃ᵢ FlatTorus κ :=
+  MetricQuotient.isometryEquivOfMap (fun p =&gt; (p.1 : FlatTorus κ))
+    (fun p q =&gt; by
+      rw [ENNReal.coe_one, one_mul, ← gluingEDist_oppositeFaces]
+      exact gluingEDist_le_edist _ p q)
+    (fun p q h =&gt; edist_eq_zero.1 &lt;|
+      (gluingEDist_oppositeFaces p q).symm.trans (gluingEDist_eq_zero_of_rel h))
+    (fun p =&gt; by
+      obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective p
+      choose n hn using fun i =&gt; (eventually_exists_int_add_mem_Icc (x i)).self_of_nhds
+      let g : EuclideanSpace ℝ κ := WithLp.toLp 2 fun i =&gt; (n i : ℝ)
+      refine ⟨⟨g + x, fun i =&gt; (hn i).1⟩, QuotientAddGroup.eq.2 ?_⟩
+      rw [neg_add, neg_add_cancel_right]
+      exact (integerVectors κ).neg_mem fun i =&gt; ⟨n i, rfl⟩)
+    fun p q =&gt; (gluingEDist_oppositeFaces p q).le</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L405">Source · L405 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L515">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-833371d0fa9461e7">
+<h3><a href="#d-833371d0fa9461e7">TopComb.MetricGluing.cubeIsometryEquiv_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem cubeIsometryEquiv_mk (p : unitCube κ) :
+    cubeIsometryEquiv (.mk _ p) = (p.1 : FlatTorus κ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L422">Source · L422 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6693bfdf5f31a34b">
+<h3><a href="#d-6693bfdf5f31a34b">TopComb.MetricGluing.edist_flatTorus_mk</a></h3>
+<p>The torus is flat: the projection <code>ℝⁿ → ℝⁿ / ℤⁿ</code> preserves the distances of the points in a ball of radius <code>1 / 4</code>.</p><pre class="source" tabindex="0"><code>theorem edist_flatTorus_mk {x y z : EuclideanSpace ℝ κ} (hy : edist x y &lt; 1 / 4)
+    (hz : edist x z &lt; 1 / 4) : edist (y : FlatTorus κ) (z : FlatTorus κ) = edist y z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/Translations.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L523">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricGluing.FundamentalDomain/">TopComb.MetricGluing.FundamentalDomain</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Analysis.Normed.Group.AddCircle</span><span class="ref muted">Mathlib.Analysis.Normed.Module.Convex</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MetricGluing.Homogeneous/">TopComb.MetricGluing.Homogeneous</a><a class="ref" href="../../modules/TopComb.PolyhedralSpaces.FlatTori/">TopComb.PolyhedralSpaces.FlatTori</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

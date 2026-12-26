@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricGraphs.SimpleGraphs · TopComb</title>
+<meta name="description" content="Lean module TopComb.MetricGraphs.SimpleGraphs of TopComb. Simple graphs and graphs with loops and multiple edges. * toSimpleGraph Γ: the simple graph on the vertices of Γ; two different vertices are adjacent if they are joined by an edge of Γ.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MetricGraphs.SimpleGraphs/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MetricGraphs.SimpleGraphs">
+<meta property="og:description" content="Lean module TopComb.MetricGraphs.SimpleGraphs of TopComb. Simple graphs and graphs with loops and multiple edges. * toSimpleGraph Γ: the simple graph on the vertices of Γ; two different vertices are adjacent if they are joined by an edge of Γ.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MetricGraphs.SimpleGraphs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MetricGraphs.SimpleGraphs">
+<meta name="twitter:description" content="Lean module TopComb.MetricGraphs.SimpleGraphs of TopComb. Simple graphs and graphs with loops and multiple edges. * toSimpleGraph Γ: the simple graph on the vertices of Γ; two different vertices are adjacent if they are joined by an edge of Γ.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SimpleGraphs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Simple graphs and graphs with loops and multiple edges</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>toSimpleGraph Γ</code>: the simple graph on the vertices of <code>Γ</code>; two different vertices are adjacent if they are joined by an edge of <code>Γ</code>. If all edges have length <code>1</code>, then the distance of vertices is the distance <code>SimpleGraph.edist</code> of this graph (<code>vertexEDist_one</code>). * <code>ofSimpleGraph G</code>: a simple graph as a graph in the sense of <code>TopComb.Multigraph</code>. <code>vertexEDist_ofSimpleGraph</code>: the distance of vertices for any lengths is the infimum of the lengths of the walks. * <code>isTree_iff_of_isSimple</code>,…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricGraphs.SimpleGraphs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 7 of the 17 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ba9087a8a67d19ac">
+<h3><a href="#d-ba9087a8a67d19ac">TopComb.MetricGraphs.toSimpleGraph</a></h3>
+<p>The simple graph of a graph: different vertices are adjacent if they are the ends of an edge.</p><pre class="source" tabindex="0"><code>def toSimpleGraph : SimpleGraph V where
+  Adj u v := u ≠ v ∧ ∃ e b, Γ.ends e b = u ∧ Γ.ends e (!b) = v
+  symm := ⟨fun _ _ ⟨h, e, b, hu, hv⟩ =&gt; ⟨h.symm, e, !b, hv, by simpa using hu⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c956ccdaba281bfc">
+<h3><a href="#d-c956ccdaba281bfc">TopComb.MetricGraphs.toSimpleGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem toSimpleGraph_adj :
+    (toSimpleGraph Γ).Adj u v ↔ u ≠ v ∧ ∃ e b, Γ.ends e b = u ∧ Γ.ends e (!b) = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L38">Source · L38 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6c2d1ceb97a3bbcf">
+<h3><a href="#d-6c2d1ceb97a3bbcf">TopComb.MetricGraphs.exists_isWalk_of_walk</a></h3>
+<p>A walk in the simple graph gives a walk with the same number of edges, whose edges have the same ends as the edges of the given walk.</p><pre class="source" tabindex="0"><code>theorem exists_isWalk_of_walk (p : (toSimpleGraph Γ).Walk u v) :
+    ∃ L, IsWalk Γ u L v ∧ L.length = p.length ∧
+      ∀ e b, (e, b) ∈ L → s(Γ.ends e false, Γ.ends e true) ∈ p.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L43">Source · L43 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-eba67c08c6d1a660">
+<h3><a href="#d-eba67c08c6d1a660">TopComb.MetricGraphs.exists_walk_of_isWalk</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_walk_of_isWalk {L : List (E × Bool)} (h : IsWalk Γ u L v) :
+    ∃ p : (toSimpleGraph Γ).Walk u v, p.length ≤ L.length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L60">Source · L60 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c5456912202ec9a9">
+<h3><a href="#d-c5456912202ec9a9">TopComb.MetricGraphs.vertexEDist_one</a></h3>
+<p>If all edges have length <code>1</code>, then the distance of vertices is the distance in graph theory, the smallest number of edges of a walk.</p><pre class="source" tabindex="0"><code>theorem vertexEDist_one (u v : V) :
+    vertexEDist Γ (fun _ =&gt; 1) u v = ((toSimpleGraph Γ).edist u v : ℝ≥0∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGraphs.lean#L227">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2d7be0a52aae47dd">
+<h3><a href="#d-2d7be0a52aae47dd">TopComb.MetricGraphs.isConnected_iff_toSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem isConnected_iff_toSimpleGraph : IsConnected Γ ↔ (toSimpleGraph Γ).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L89">Source · L89 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-ab06233a2b33e1b5">
+<h3><a href="#d-ab06233a2b33e1b5">TopComb.MetricGraphs.ofSimpleGraph</a></h3>
+<p>A simple graph as a graph with the set of its edges. The direction of the edges is chosen.</p><pre class="source" tabindex="0"><code>def ofSimpleGraph (G : SimpleGraph V) : Multigraph V G.edgeSet where
+  ends e b := if b then (Quot.out e.1).2 else (Quot.out e.1).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e860538610927ffc">
+<h3><a href="#d-e860538610927ffc">TopComb.MetricGraphs.mk_ends_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_ends_ofSimpleGraph (e : G.edgeSet) (b : Bool) :
+    s((ofSimpleGraph G).ends e b, (ofSimpleGraph G).ends e !b) = e.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce420ced5ca997c6">
+<h3><a href="#d-ce420ced5ca997c6">TopComb.MetricGraphs.exists_ends_ofSimpleGraph</a></h3>
+<p>Each edge has a direction in which it goes from <code>u</code> to <code>v</code>.</p><pre class="source" tabindex="0"><code>theorem exists_ends_ofSimpleGraph (h : G.Adj u v) : ∃ b,
+    (ofSimpleGraph G).ends ⟨s(u, v), h⟩ b = u ∧ (ofSimpleGraph G).ends ⟨s(u, v), h⟩ (!b) = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e421ca2f8aafca29">
+<h3><a href="#d-e421ca2f8aafca29">TopComb.MetricGraphs.adj_ends_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem adj_ends_ofSimpleGraph (e : G.edgeSet) (b : Bool) :
+    G.Adj ((ofSimpleGraph G).ends e b) ((ofSimpleGraph G).ends e !b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a7f0ad34ea4af0a">
+<h3><a href="#d-9a7f0ad34ea4af0a">TopComb.MetricGraphs.toSimpleGraph_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem toSimpleGraph_ofSimpleGraph : toSimpleGraph (ofSimpleGraph G) = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dff1887850093f6a">
+<h3><a href="#d-dff1887850093f6a">TopComb.MetricGraphs.vertexEDist_ofSimpleGraph</a></h3>
+<p>The distance of vertices of a simple graph with edge lengths is the infimum of the lengths of the walks. The lengths are given by a function on the unordered pairs of vertices, whose values outside the edges do not matter.</p><pre class="source" tabindex="0"><code>theorem vertexEDist_ofSimpleGraph (w : Sym2 V → ℝ≥0) (u v : V) :
+    vertexEDist (ofSimpleGraph G) (fun e =&gt; w e) u v =
+      ⨅ p : G.Walk u v, ((p.edges.map w).sum : ℝ≥0∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGraphs.lean#L235">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-51fcf3a4636655d9">
+<h3><a href="#d-51fcf3a4636655d9">TopComb.MetricGraphs.vertexEDist_ofSimpleGraph_one</a></h3>
+<p>For edges of length <code>1</code> the distance of vertices is <code>SimpleGraph.edist</code>.</p><pre class="source" tabindex="0"><code>theorem vertexEDist_ofSimpleGraph_one (u v : V) :
+    vertexEDist (ofSimpleGraph G) (fun _ =&gt; 1) u v = (G.edist u v : ℝ≥0∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e2fe04de09194aa">
+<h3><a href="#d-0e2fe04de09194aa">TopComb.MetricGraphs.IsSimple</a></h3>
+<p>A graph is simple if it has no loops and no two edges have the same ends.</p><pre class="source" tabindex="0"><code>structure IsSimple : Prop where
+   
+  ends_ne : ∀ e, Γ.ends e false ≠ Γ.ends e true
+   
+  eq_of_ends : ∀ e e&#39; b, Γ.ends e false = Γ.ends e&#39; b → Γ.ends e true = Γ.ends e&#39; (!b) → e = e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66d7c78023b8e28e">
+<h3><a href="#d-66d7c78023b8e28e">TopComb.MetricGraphs.isSimple_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem isSimple_ofSimpleGraph (G : SimpleGraph V) : IsSimple (ofSimpleGraph G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-77544ba969927713">
+<h3><a href="#d-77544ba969927713">TopComb.MetricGraphs.IsTree.isSimple</a></h3>
+<p>A tree has no loops and no multiple edges.</p><pre class="source" tabindex="0"><code>theorem IsTree.isSimple (h : IsTree Γ) : IsSimple Γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L194">Source · L194 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c90b9452094f13ec">
+<h3><a href="#d-c90b9452094f13ec">TopComb.MetricGraphs.isTree_iff_of_isSimple</a></h3>
+<p>For a graph without loops and multiple edges the two notions of a tree agree: it is a tree if and only if its simple graph is a tree in the sense of Mathlib.</p><pre class="source" tabindex="0"><code>theorem isTree_iff_of_isSimple (hΓ : IsSimple Γ) : IsTree Γ ↔ (toSimpleGraph Γ).IsTree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGraphs.lean#L243">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8452082271c116e3">
+<h3><a href="#d-8452082271c116e3">TopComb.MetricGraphs.isTree_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem isTree_ofSimpleGraph : IsTree (ofSimpleGraph G) ↔ G.IsTree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6498f7d98dce883">
+<h3><a href="#d-d6498f7d98dce883">TopComb.MetricGraphs.isConnected_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem isConnected_ofSimpleGraph : IsConnected (ofSimpleGraph G) ↔ G.Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L258">Source · L258 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b0de86adfb14f6a">
+<h3><a href="#d-6b0de86adfb14f6a">TopComb.MetricGraphs.isLocallyFinite_ofSimpleGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLocallyFinite_ofSimpleGraph [G.LocallyFinite] : IsLocallyFinite (ofSimpleGraph G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/SimpleGraphs.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Acyclic</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Metric</span><a class="ref" href="../../modules/TopComb.MetricGraphs.Walks/">TopComb.MetricGraphs.Walks</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LengthSpaceLimits.GraphLimits/">TopComb.LengthSpaceLimits.GraphLimits</a><a class="ref" href="../../modules/TopComb.MetricGraphs.Cayley/">TopComb.MetricGraphs.Cayley</a><a class="ref" href="../../modules/TopComb.MetricGraphs.Trees/">TopComb.MetricGraphs.Trees</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

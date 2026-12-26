@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopologicalMethods.Section9.Homology · TopComb</title>
+<meta name="description" content="Lean module TopologicalMethods.Section9.Homology of the formalization of Topological methods in combinatorics. Section 9: homology and the Euler characteristic. A. Björner, *Topological methods*, items 9.11–9.15, pp. 1846–1847.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopologicalMethods.Section9.Homology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopologicalMethods.Section9.Homology">
+<meta property="og:description" content="Lean module TopologicalMethods.Section9.Homology of the formalization of Topological methods in combinatorics. Section 9: homology and the Euler characteristic. A. Björner, *Topological methods*, items 9.11–9.15, pp. 1846–1847.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopologicalMethods.Section9.Homology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopologicalMethods.Section9.Homology">
+<meta name="twitter:description" content="Lean module TopologicalMethods.Section9.Homology of the formalization of Topological methods in combinatorics. Section 9: homology and the Euler characteristic. A. Björner, *Topological methods*, items 9.11–9.15, pp. 1846–1847.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopologicalMethods/">TopologicalMethods</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Homology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Topological methods in combinatorics &nbsp; / &nbsp; Module</span>
+<h1>Section 9: homology and the Euler characteristic</h1>
+
+<p>A. Björner, *Topological methods*, items 9.11–9.15, pp. 1846–1847.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopologicalMethods.Section9.Homology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b7066e266c54e403">
+<h3><a href="#d-b7066e266c54e403">TopologicalMethods.item_9_11_chains</a></h3>
+<p>9.11 (p. 1846), the homology <code>H_i(Δ; R)</code> is the homology of the complex whose <code>i</code>-chains are the linear combinations of the <code>i</code>-dimensional faces, with the alternating sum of the faces opposite to the vertices as boundary.</p><pre class="source" tabindex="0"><code>theorem item_9_11_chains (K : AbstractSimplicialComplex V) (R : Type) [CommRing R] (i : ℕ) :
+    (orderedSimplicialChainComplex K R).X i = ModuleCat.of R (RealizationCell K i →₀ R) ∧
+      (orderedSimplicialChainComplex K R).d (i + 1) i =
+        eqToHom (orderedSimplicialChainComplex_X R (i + 1)) ≫
+          ModuleCat.ofHom (OrderedSimplicialChain.boundary (K := K) R i) ≫
+            eqToHom (orderedSimplicialChainComplex_X R i).symm ∧
+      ∀ (c : RealizationCell K (i + 1)) (a : R), OrderedSimplicialChain.boundary R i (.single c a) =
+        ∑ j : Fin (i + 2), (-1 : R) ^ (j : ℕ) • Finsupp.single (c.face j) a</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-b7066e266c54e403/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-30f3e2e79ae53646">
+<h3><a href="#d-30f3e2e79ae53646">TopologicalMethods.item_9_11_reduced_chains</a></h3>
+<p>9.11 (p. 1846), the reduced homology <code>H̃_{j-1}(Δ; R)</code> is the homology in degree <code>j</code> of the complex whose chains in degree <code>j</code> are the linear combinations of the faces with <code>j</code> vertices, the empty face included, with the alternating sum of the faces opposite to the vertices as boundary.</p><pre class="source" tabindex="0"><code>theorem item_9_11_reduced_chains (K : PreAbstractSimplicialComplex V) (R : Type) [CommRing R]
+    (j : ℕ) :
+    ReducedHomology R K j = (faceComplex R (S := {s | s = ∅ ∨ s ∈ K}) augFaces_down).homology j ∧
+      (faceComplex R (S := {s | s = ∅ ∨ s ∈ K}) augFaces_down).X j =
+        ModuleCat.of R (Finsupp.supported R R {s | (s = ∅ ∨ s ∈ K) ∧ s.card = j}) ∧
+      ((faceComplex R (S := {s | s = ∅ ∨ s ∈ K}) augFaces_down).d (j + 1) j =
+        ModuleCat.ofHom (faceBoundary R augFaces_down j)) ∧
+      ∀ s : faces {s | s = ∅ ∨ s ∈ K} (j + 1),
+        (faceBoundary R augFaces_down j (faceChain R s)).1 =
+          ∑ v ∈ s.1, (-1 : R) ^ (s.1.filter (· &lt; v)).card • Finsupp.single (s.1.erase v) 1</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-30f3e2e79ae53646/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-19c43ce897a02fbd">
+<h3><a href="#d-19c43ce897a02fbd">TopologicalMethods.item_9_11_empty</a></h3>
+<p>9.11 (p. 1846), the degenerate case: <code>H̃_{-1}(∅) = ℤ</code> and <code>H̃_i(∅) = 0</code> for <code>i ≠ -1</code>.</p><pre class="source" tabindex="0"><code>theorem item_9_11_empty :
+    Nonempty (ReducedHomology ℤ (⊥ : PreAbstractSimplicialComplex V) 0 ≃ₗ[ℤ] ℤ) ∧
+      ∀ j ≠ 0, Subsingleton (ReducedHomology ℤ (⊥ : PreAbstractSimplicialComplex V) j)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-19c43ce897a02fbd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7dc3251b10c8bdac">
+<h3><a href="#d-7dc3251b10c8bdac">TopologicalMethods.item_9_11_degrees</a></h3>
+<p>9.11 (p. 1846): for <code>Δ ≠ ∅</code> the group <code>H̃_i(Δ)</code> is zero for all <code>i &lt; 0</code> and all <code>i &gt; dim Δ</code>, with coefficients in any commutative ring.</p><pre class="source" tabindex="0"><code>theorem item_9_11_degrees (R : Type) [CommRing R] {K : PreAbstractSimplicialComplex V} (hK : K ≠ ⊥)
+    {d : ℕ} (hd : ∀ s ∈ K, s.card ≤ d + 1) :
+    Subsingleton (ReducedHomology R K 0) ∧ ∀ i &gt; d, Subsingleton (ReducedHomology R K (i + 1))</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-7dc3251b10c8bdac/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-75fb3b705b7c15d2">
+<h3><a href="#d-75fb3b705b7c15d2">TopologicalMethods.item_9_11_zero</a></h3>
+<p>9.11 (p. 1846): <code>H̃₀(Δ) ≅ ℤ^{c-1}</code>, where <code>c</code> is the number of connected components of the nonempty complex <code>Δ</code>.</p><pre class="source" tabindex="0"><code>theorem item_9_11_zero [Nonempty V] (K : AbstractSimplicialComplex V)
+    [Finite (ConnectedComponents K.Realization)] :
+    Nonempty (ReducedHomology ℤ K.toPreAbstractSimplicialComplex 1 ≃ₗ[ℤ]
+      (Fin (Nat.card (ConnectedComponents K.Realization) - 1) → ℤ))</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-75fb3b705b7c15d2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1bdc3d5b18af4acf">
+<h3><a href="#d-1bdc3d5b18af4acf">TopologicalMethods.item_9_11_unreduced</a></h3>
+<p>9.11 (p. 1846): <code>H_i(Δ) ≅ H̃_i(Δ)</code> for all <code>i ≠ -1, 0</code>. In the printed convention both groups are zero for <code>i &lt; -1</code>.</p><pre class="source" tabindex="0"><code>theorem item_9_11_unreduced (R : Type) [CommRing R] (K : AbstractSimplicialComplex V) {i : ℕ}
+    (hi : i ≠ 0) : Nonempty ((orderedSimplicialChainComplex K R).homology i ≃ₗ[R]
+      ReducedHomology R K.toPreAbstractSimplicialComplex (i + 1))</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-1bdc3d5b18af4acf/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-15b251294a82de26">
+<h3><a href="#d-15b251294a82de26">TopologicalMethods.item_9_11_unreduced_zero</a></h3>
+<p>9.11 (p. 1846): <code>H₀(Δ) ≅ H̃₀(Δ) ⊕ ℤ</code> for <code>Δ ≠ ∅</code>, with coefficients in any commutative ring.</p><pre class="source" tabindex="0"><code>theorem item_9_11_unreduced_zero [Nonempty V] (R : Type) [CommRing R]
+    (K : AbstractSimplicialComplex V) :
+    Nonempty ((orderedSimplicialChainComplex K R).homology 0 ≃ₗ[R]
+      ReducedHomology R K.toPreAbstractSimplicialComplex 1 × R)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-15b251294a82de26/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-067a60504025654a">
+<h3><a href="#d-067a60504025654a">TopologicalMethods.formula_9_12</a></h3>
+<p>(9.12) (p. 1847). If at least one of <code>H̃_p(Δ₁)</code> and <code>H̃_q(Δ₂)</code> is torsion-free whenever <code>p + q = i - 1</code>, then <code>H̃_{i+1}(Δ₁ * Δ₂) ≅ ⨁_{p+q=i} H̃_p(Δ₁) ⊗ H̃_q(Δ₂)</code>. With <code>p' = p + 1</code> and <code>q' = q + 1</code> the condition is <code>p' + q' = i + 1</code>, and the sum is over <code>p' + q' = i + 2</code>. The complexes may be empty or infinite, and <code>n</code> is <code>i + 2</code>, so that the case <code>i + 1 = -1</code> is included.</p><pre class="source" tabindex="0"><code>theorem formula_9_12 (n : ℕ) (h : ∀ p q, p + q + 1 = n →
+      Module.IsTorsionFree ℤ (ReducedHomology ℤ K p) ∨
+        Module.IsTorsionFree ℤ (ReducedHomology ℤ L q)) :
+    Nonempty (ReducedHomology ℤ (K.join L) n ≃+ ⨁ x : Finset.antidiagonal n,
+      ReducedHomology ℤ K x.1.1 ⊗[ℤ] ReducedHomology ℤ L x.1.2)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-067a60504025654a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66905e8399d66b2f">
+<h3><a href="#d-66905e8399d66b2f">TopologicalMethods.formula_9_12_field</a></h3>
+<p>(9.12) (p. 1847) for coefficients in a field: the decomposition holds without any restriction.</p><pre class="source" tabindex="0"><code>theorem formula_9_12_field (k : Type) [Field k] (n : ℕ) :
+    Nonempty (ReducedHomology k (K.join L) n ≃ₗ[k] ⨁ x : Finset.antidiagonal n,
+      ReducedHomology k K x.1.1 ⊗[k] ReducedHomology k L x.1.2)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-66905e8399d66b2f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0c07dae5473e7309">
+<h3><a href="#d-0c07dae5473e7309">TopologicalMethods.item_9_13_betti</a></h3>
+<p>9.13 (p. 1847), the Betti numbers: <code>rank H_i(Δ) = dim H_i(Δ; ℚ)</code> for a finite complex.</p><pre class="source" tabindex="0"><code>theorem item_9_13_betti (i : ℕ) :
+    finrank ℤ ((orderedSimplicialChainComplex K ℤ).homology i) =
+      finrank ℚ ((orderedSimplicialChainComplex K ℚ).homology i)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-0c07dae5473e7309/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1fd6d425ef2efbf9">
+<h3><a href="#d-1fd6d425ef2efbf9">TopologicalMethods.formula_9_13_field</a></h3>
+<p>9.13 (p. 1847): the formula (9.13) is valid with <code>β_i = dim H_i(Δ; k)</code> for an arbitrary field <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem formula_9_13_field (k : Type) [Field k] (d : ℕ) (hd : ∀ s ∈ K, s.card ≤ d + 1) :
+    ∑ i ∈ Finset.range (d + 1), (-1 : ℤ) ^ i * ({s | s ∈ K ∧ s.card = i + 1}.ncard : ℤ) =
+      ∑ i ∈ Finset.range (d + 1), (-1 : ℤ) ^ i *
+        finrank k ((orderedSimplicialChainComplex K k).homology i)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-1fd6d425ef2efbf9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7d4262f4032382dd">
+<h3><a href="#d-7d4262f4032382dd">TopologicalMethods.formula_9_13</a></h3>
+<p>(9.13) (p. 1847), the Euler–Poincaré formula for a finite complex of dimension at most <code>d</code>: <code>∑ (-1)^i card Δ^i = ∑ (-1)^i β_i</code>, where <code>card Δ^i</code> is the number of <code>i</code>-dimensional faces and <code>β_i = rank H_i(Δ)</code>. The terms with <code>i &gt; d</code> are zero.</p><pre class="source" tabindex="0"><code>theorem formula_9_13 (d : ℕ) (hd : ∀ s ∈ K, s.card ≤ d + 1) :
+    ∑ i ∈ Finset.range (d + 1), (-1 : ℤ) ^ i * ({s | s ∈ K ∧ s.card = i + 1}.ncard : ℤ) =
+      ∑ i ∈ Finset.range (d + 1), (-1 : ℤ) ^ i *
+        finrank ℤ ((orderedSimplicialChainComplex K ℤ).homology i)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-7d4262f4032382dd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L177">Source · L177 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bf0f0f04dc9da07b">
+<h3><a href="#d-bf0f0f04dc9da07b">TopologicalMethods.item_9_13_euler_characteristic</a></h3>
+<p>9.13 (p. 1847), the Euler characteristic <code>χ(Δ)</code> is the common value of the two sides of (9.13), and the reduced Euler characteristic is <code>χ̃(Δ) = χ(Δ) - 1</code>.</p><pre class="source" tabindex="0"><code>theorem item_9_13_euler_characteristic (d : ℕ) (hd : ∀ s ∈ K, s.card ≤ d + 1) :
+    K.eulerChar =
+        ∑ i ∈ Finset.range (d + 1), (-1 : ℤ) ^ i * ({s | s ∈ K ∧ s.card = i + 1}.ncard : ℤ) ∧
+      K.reducedEulerChar = K.eulerChar - 1</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-bf0f0f04dc9da07b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-367bcdbd8c1d60a7">
+<h3><a href="#d-367bcdbd8c1d60a7">TopologicalMethods.item_9_13_dependence</a></h3>
+<p>9.13 (p. 1847): the individual Betti numbers may depend on the field. For the triangulation of the projective plane with six vertices the first Betti number over <code>ℚ</code> is <code>0</code>, and the first Betti number over the field with two elements is not <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem item_9_13_dependence : ∃ K : AbstractSimplicialComplex (Fin 6),
+    finrank ℚ ((orderedSimplicialChainComplex K ℚ).homology 1) = 0 ∧
+      finrank (ZMod 2) ((orderedSimplicialChainComplex K (ZMod 2)).homology 1) ≠ 0</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-367bcdbd8c1d60a7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7003d579114ec1d3">
+<h3><a href="#d-7003d579114ec1d3">TopologicalMethods.item_9_13_bjorner_kalai</a></h3>
+<p>9.13 (p. 1847), the additional relations between the face numbers <code>f_i</code> and the Betti numbers <code>β_i</code> (Björner and Kalai 1988). Let <code>f</code> and <code>β</code> be sequences of nonnegative integers that vanish from the index <code>N</code> on, and put <code>χ_d = ∑_{j ≥ 0} (-1)^j (f_{d+j} - β_{d+j})</code>. There is a nonempty finite complex with <code>f_d</code> faces of dimension <code>d</code> and <code>dim H̃_d(Δ; k) = β_d</code> for all <code>d ≥ 0</code> if and only if <code>χ₀ = 1</code> and <code>∂_{d+1}(χ_{d+1} + β_d) ≤ χ_d</code> for all <code>d ≥ 0</code>, where <code>∂</code> is the function of the theorem of Kruskal and Katona.</p><pre class="source" tabindex="0"><code>theorem item_9_13_bjorner_kalai (k : Type) [Field k] {f β : ℕ → ℕ} {N : ℕ}
+    (hf : ∀ d, N ≤ d → f d = 0) (hβ : ∀ d, N ≤ d → β d = 0) :
+    (∃ (n : ℕ) (K : PreAbstractSimplicialComplex (Fin n)), K ≠ ⊥ ∧
+        (∀ d, {s | s ∈ K ∧ s.card = d + 1}.ncard = f d) ∧
+          ∀ d, finrank k (ReducedHomology k K (d + 1)) = β d) ↔
+      AlgebraicShifting.alternatingTail f β N 0 = 1 ∧ ∀ d,
+        (AlgebraicShifting.lowerShadowBound (d + 1)
+          ((AlgebraicShifting.alternatingTail f β N (d + 1)).toNat + β d) : ℤ) ≤
+            AlgebraicShifting.alternatingTail f β N d</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-7003d579114ec1d3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L225">Source · L225 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L125">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d241c630524b84c">
+<h3><a href="#d-0d241c630524b84c">TopologicalMethods.formula_9_14</a></h3>
+<p>(9.14) (p. 1847), the theorem of P. Hall: <code>μ(x, y) = χ̃(Δ((x, y)))</code> for <code>x &lt; y</code> in a locally finite poset, the reduced Euler characteristic of the order complex of the open interval.</p><pre class="source" tabindex="0"><code>theorem formula_9_14 {P : Type*} [PartialOrder P] [LocallyFiniteOrder P] [DecidableEq P] {x y : P}
+    (h : x &lt; y) :
+    IncidenceAlgebra.mu ℤ x y = (orderComplex (Set.Ioo x y)).reducedEulerChar</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-0d241c630524b84c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L243">Source · L243 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f7075a918e821ac0">
+<h3><a href="#d-f7075a918e821ac0">TopologicalMethods.item_9_15_invariance</a></h3>
+<p>9.15 (p. 1847): complexes of the same homotopy type have isomorphic homology groups in all dimensions, reduced or not, with coefficients in any commutative ring.</p><pre class="source" tabindex="0"><code>theorem item_9_15_invariance (R : Type) [CommRing R] {K : AbstractSimplicialComplex V}
+    {L : AbstractSimplicialComplex W} (e : K.Realization ≃ₕ L.Realization) (i : ℕ) :
+    Nonempty ((orderedSimplicialChainComplex K R).homology i ≃ₗ[R]
+        (orderedSimplicialChainComplex L R).homology i) ∧
+      Nonempty (ReducedHomology R K.toPreAbstractSimplicialComplex i ≃ₗ[R]
+        ReducedHomology R L.toPreAbstractSimplicialComplex i)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-f7075a918e821ac0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L256">Source · L256 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b3b0a1975f60de99">
+<h3><a href="#d-b3b0a1975f60de99">TopologicalMethods.IsKAcyclic</a></h3>
+<p>9.15 (p. 1847): the complex <code>Δ</code> is <code>k</code>-acyclic over <code>R</code> if <code>H̃_i(Δ; R) = 0</code> for all <code>i ≤ k</code>.</p><pre class="source" tabindex="0"><code>def IsKAcyclic (R : Type) [CommRing R] (K : PreAbstractSimplicialComplex V) (k : ℤ) : Prop :=
+  ∀ j : ℕ, (j : ℤ) - 1 ≤ k → Subsingleton (ReducedHomology R K j)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-b3b0a1975f60de99/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L149">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c22b06ad2b9ce6bd">
+<h3><a href="#d-c22b06ad2b9ce6bd">TopologicalMethods.IsAcyclic</a></h3>
+<p>9.15 (p. 1847): the complex <code>Δ</code> is acyclic over <code>R</code> if <code>H̃_i(Δ; R) = 0</code> for all <code>i</code>.</p><pre class="source" tabindex="0"><code>def IsAcyclic (R : Type) [CommRing R] (K : PreAbstractSimplicialComplex V) : Prop :=
+  ∀ j : ℕ, Subsingleton (ReducedHomology R K j)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-c22b06ad2b9ce6bd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L271">Source · L271 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L157">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-93263ec0b6a6b9e4">
+<h3><a href="#d-93263ec0b6a6b9e4">TopologicalMethods.item_9_15_isAcyclicBelow</a></h3>
+<p>9.15 (p. 1847), the <code>k</code>-acyclic complexes for <code>k ≥ -2</code> are the complexes which are acyclic below <code>k + 2</code> vertices in the sense of the library.</p><pre class="source" tabindex="0"><code>theorem item_9_15_isAcyclicBelow (R : Type) [CommRing R] [Nontrivial R]
+    (K : PreAbstractSimplicialComplex V) (m : ℕ) :
+    IsKAcyclic R K ((m : ℤ) - 2) ↔ IsAcyclicBelow R K m</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-93263ec0b6a6b9e4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L276">Source · L276 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d21cb8de05a2579f">
+<h3><a href="#d-d21cb8de05a2579f">TopologicalMethods.item_9_15_neg_one</a></h3>
+<p>9.15 (p. 1847): <code>(-1)</code>-acyclic means nonempty.</p><pre class="source" tabindex="0"><code>theorem item_9_15_neg_one (R : Type) [CommRing R] [Nontrivial R]
+    (K : PreAbstractSimplicialComplex V) : IsKAcyclic R K (-1) ↔ K ≠ ⊥</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-d21cb8de05a2579f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L283">Source · L283 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L173">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bc7173a349a24627">
+<h3><a href="#d-bc7173a349a24627">TopologicalMethods.item_9_15_zero</a></h3>
+<p>9.15 (p. 1847): <code>0</code>-acyclic means nonempty and connected.</p><pre class="source" tabindex="0"><code>theorem item_9_15_zero (R : Type) [CommRing R] [Nontrivial R] (K : AbstractSimplicialComplex V) :
+    IsKAcyclic R K.toPreAbstractSimplicialComplex 0 ↔
+      Nonempty K.Realization ∧ ConnectedSpace K.Realization</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-bc7173a349a24627/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L292">Source · L292 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d5f3e1a3c6128561">
+<h3><a href="#d-d5f3e1a3c6128561">TopologicalMethods.item_9_15_acyclic</a></h3>
+<p>9.15 (p. 1847), a complex is acyclic if and only if it is <code>k</code>-acyclic for all <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem item_9_15_acyclic (R : Type) [CommRing R] (K : PreAbstractSimplicialComplex V) :
+    IsAcyclic R K ↔ ∀ k, IsKAcyclic R K k</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-d5f3e1a3c6128561/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section9/Homology.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection9Homology.lean#L189">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/topological-methods/">Topological methods</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AcyclicCat.HallTheorem/">TopComb.AcyclicCat.HallTheorem</a><a class="ref" href="../../modules/TopComb.AlgebraicShifting.BjornerKalai/">TopComb.AlgebraicShifting.BjornerKalai</a><a class="ref" href="../../modules/TopComb.MonomialIdeals.ProjectivePlaneSix/">TopComb.MonomialIdeals.ProjectivePlaneSix</a><a class="ref" href="../../modules/TopComb.SimplicialTopology.BettiNumbers/">TopComb.SimplicialTopology.BettiNumbers</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopologicalMethods.Section9.HomotopyAndHomology/">TopologicalMethods.Section9.HomotopyAndHomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

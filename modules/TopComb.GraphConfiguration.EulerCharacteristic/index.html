@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphConfiguration.EulerCharacteristic · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphConfiguration.EulerCharacteristic of TopComb. Euler characteristics of configuration spaces of graphs. For a finite graph Γ, the generating function of the Euler characteristics of the spaces of n unordered points on Γ is a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphConfiguration.EulerCharacteristic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphConfiguration.EulerCharacteristic">
+<meta property="og:description" content="Lean module TopComb.GraphConfiguration.EulerCharacteristic of TopComb. Euler characteristics of configuration spaces of graphs. For a finite graph Γ, the generating function of the Euler characteristics of the spaces of n unordered points on Γ is a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphConfiguration.EulerCharacteristic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphConfiguration.EulerCharacteristic">
+<meta name="twitter:description" content="Lean module TopComb.GraphConfiguration.EulerCharacteristic of TopComb. Euler characteristics of configuration spaces of graphs. For a finite graph Γ, the generating function of the Euler characteristics of the spaces of n unordered points on Γ is a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EulerCharacteristic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Euler characteristics of configuration spaces of graphs</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For a finite graph <code>Γ</code>, the generating function of the Euler characteristics of the spaces of <code>n</code> unordered points on <code>Γ</code> is a rational function that depends only on the degrees of the vertices and the number of edges. The Euler characteristic for ordered points is <code>n!</code> times the one for unordered points.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphConfiguration.EulerCharacteristic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1a44a2f24eec1906">
+<h3><a href="#d-1a44a2f24eec1906">TopComb.Multigraph.occEquiv</a></h3>
+<p>The places that occupy a vertex are the vertex and the ends of edges at the vertex.</p><pre class="source" tabindex="0"><code>def occEquiv (Γ : Multigraph V E) (v : V) :
+    {a : Place V E // a.occ Γ = some v} ≃ Option {h : E × Bool // Γ.ends h.1 h.2 = v} where
+  toFun a := match a with
+    | ⟨.rest _, _⟩ =&gt; none
+    | ⟨.move e b, h⟩ =&gt; some ⟨(e, b), Option.some_injective _ h⟩
+  invFun o := match o with
+    | none =&gt; ⟨.rest v, rfl⟩
+    | some h =&gt; ⟨.move h.1.1 h.1.2, congrArg some h.2⟩
+  left_inv a := by
+    rcases a with ⟨_ | _ | _, h⟩
+    · exact Subtype.ext (congrArg Place.rest (Option.some_injective _ h).symm)
+    · rfl
+    · cases h
+  right_inv o := by cases o &lt;;&gt; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d815e9696fb20de">
+<h3><a href="#d-2d815e9696fb20de">TopComb.Multigraph.sum_sign_occ</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_sign_occ [Finite E] (v : V) [Fintype {a : Place V E // a.occ Γ = some v}] :
+    ∑ a : {a : Place V E // a.occ Γ = some v}, a.1.sign = 1 - Γ.degree v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e0fc24eb9aa4bbe">
+<h3><a href="#d-4e0fc24eb9aa4bbe">TopComb.Multigraph.coeff_X_pow_mul_geometric</a></h3>
+<p>The number of the functions <code>k : E → ℕ</code> with given sum.</p><pre class="source" tabindex="0"><code>theorem coeff_X_pow_mul_geometric [Fintype E] (m n : ℕ) :
+    PowerSeries.coeff n ((PowerSeries.X : ℤ⟦X⟧) ^ m *
+        (PowerSeries.mk 1 : ℤ⟦X⟧) ^ Fintype.card E) =
+      Nat.card {k : E → ℕ // m + ∑ e, k e = n}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f4164d3de29ce67">
+<h3><a href="#d-3f4164d3de29ce67">TopComb.Multigraph.coeff_prod_degree</a></h3>
+<p>The generating function of the signed numbers of occupation numbers.</p><pre class="source" tabindex="0"><code>theorem coeff_prod_degree [Fintype V] [Fintype E] (n : ℕ) :
+    PowerSeries.coeff n ((∏ v, (1 + PowerSeries.C (1 - Γ.degree v : ℤ) * PowerSeries.X)) *
+        PowerSeries.mk 1 ^ Fintype.card E) =
+      ∑ᶠ x : {x : Γ.Occupation // x.size = n}, ∏ v, (x.1.1 v).elim 1 fun a =&gt; a.1.sign</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b66062d849a56dd3">
+<h3><a href="#d-b66062d849a56dd3">TopComb.Multigraph.isQuotientCoveringMap_configuration</a></h3>
+<p>The covering of the unordered configurations.</p><pre class="source" tabindex="0"><code>theorem isQuotientCoveringMap_configuration :
+    IsQuotientCoveringMap (Quotient.mk (orbitRel (Equiv.Perm (Fin n))
+      (OrderedConfiguration Γ.Realization n))) (Equiv.Perm (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GraphConfiguration.lean#L102">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-097704d34ca04a52">
+<h3><a href="#d-097704d34ca04a52">TopComb.Multigraph.eulerChar_configuration_eq_factorial_mul</a></h3>
+<p>The Euler characteristic for ordered points is <code>n!</code> times the one for unordered points.</p><pre class="source" tabindex="0"><code>theorem eulerChar_configuration_eq_factorial_mul :
+    eulerChar (OrderedConfiguration Γ.Realization n) = n.factorial * eulerChar
+      (orbitRel.Quotient (Equiv.Perm (Fin n)) (OrderedConfiguration Γ.Realization n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GraphConfiguration.lean#L107">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c034d0c27ba4d0e7">
+<h3><a href="#d-c034d0c27ba4d0e7">TopComb.Multigraph.eulerChar_configuration_eq_finsum_sign</a></h3>
+<p>The Euler characteristic of the configuration space is the sum of the signs of the patterns.</p><pre class="source" tabindex="0"><code>theorem eulerChar_configuration_eq_finsum_sign :
+    eulerChar (OrderedConfiguration Γ.Realization n) = ∑ᶠ p : Γ.Pattern n, p.sign</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81b82844d15b742e">
+<h3><a href="#d-81b82844d15b742e">TopComb.Multigraph.eulerChar_unordered_eq_finsum</a></h3>
+<p>The Euler characteristic of the space of unordered points, by occupation numbers.</p><pre class="source" tabindex="0"><code>theorem eulerChar_unordered_eq_finsum [Fintype V] [Fintype E] :
+    eulerChar (orbitRel.Quotient (Equiv.Perm (Fin n)) (OrderedConfiguration Γ.Realization n)) =
+      ∑ᶠ x : {x : Γ.Occupation // x.size = n}, ∏ v, (x.1.1 v).elim 1 fun a =&gt; a.1.sign</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0783eadf2093064d">
+<h3><a href="#d-0783eadf2093064d">TopComb.Multigraph.mk_eulerChar_mul_one_sub_pow</a></h3>
+<p>Gal's formula (Ś. R. Gal, *Euler characteristic of the configuration space of a complex*, arXiv:math/0202143) for graphs. The generating function of the Euler characteristics of the spaces <code>B(Γ, n)</code> of <code>n</code> unordered points on a finite graph <code>Γ</code> satisfies <code>(∑ n, χ(B(Γ, n)) tⁿ) (1 - t) ^ |E| = ∏ v, (1 + (1 - d(v)) t)</code>, where <code>d(v)</code> is the degree of <code>v</code>. Loops, multiple edges and vertices of every degree are allowed.</p><pre class="source" tabindex="0"><code>theorem mk_eulerChar_mul_one_sub_pow [Fintype V] :
+    PowerSeries.mk (fun n =&gt; eulerChar (orbitRel.Quotient (Equiv.Perm (Fin n))
+        (OrderedConfiguration Γ.Realization n))) * (1 - PowerSeries.X) ^ Nat.card E =
+      ∏ v, (1 + PowerSeries.C (1 - Γ.degree v : ℤ) * PowerSeries.X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/EulerCharacteristic.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GraphBraid.lean#L238">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/star-braids/">How many generators does the braid group of a star need?</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.RingTheory.PowerSeries.WellKnown</span><span class="ref muted">TauCeti.AlgebraicTopology.Cellular.EulerCharacteristic.Covering</span><span class="ref muted">TauCeti.Topology.Constructions.Pi</span><a class="ref" href="../../modules/TopComb.GraphConfiguration.CoWeight/">TopComb.GraphConfiguration.CoWeight</a><a class="ref" href="../../modules/TopComb.GraphConfiguration.PatternCount/">TopComb.GraphConfiguration.PatternCount</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GraphBraid.ConfigurationAspherical/">TopComb.GraphBraid.ConfigurationAspherical</a><a class="ref" href="../../modules/TopComb.GraphConfiguration.Star/">TopComb.GraphConfiguration.Star</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

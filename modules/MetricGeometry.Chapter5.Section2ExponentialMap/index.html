@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricGeometry.Chapter5.Section2ExponentialMap · TopComb</title>
+<meta name="description" content="Lean module MetricGeometry.Chapter5.Section2ExponentialMap of the formalization of A course in metric geometry. Chapter 5, Section 2: geodesics and the exponential map. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.2.1, pp. 150–152.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter5.Section2ExponentialMap/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricGeometry.Chapter5.Section2ExponentialMap">
+<meta property="og:description" content="Lean module MetricGeometry.Chapter5.Section2ExponentialMap of the formalization of A course in metric geometry. Chapter 5, Section 2: geodesics and the exponential map. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.2.1, pp. 150–152.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter5.Section2ExponentialMap/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricGeometry.Chapter5.Section2ExponentialMap">
+<meta name="twitter:description" content="Lean module MetricGeometry.Chapter5.Section2ExponentialMap of the formalization of A course in metric geometry. Chapter 5, Section 2: geodesics and the exponential map. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.2.1, pp. 150–152.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricGeometry/">MetricGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section2ExponentialMap</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · A course in metric geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 5, Section 2: geodesics and the exponential map</h1>
+
+<p>D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.2.1, pp. 150–152.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter5.Section2ExponentialMap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1f492b94ecba4435">
+<h3><a href="#d-1f492b94ecba4435">MetricGeometry.definition_5_2_1</a></h3>
+<p>Definition 5.2.1 (p. 150): in coordinates the geodesics of a surface are the curves <code>(x(t), y(t))</code> that satisfy * <code>E x'' + F y'' = -(½ x'² ∂E/∂x + x' y' ∂E/∂y + y'² (∂F/∂y - ½ ∂G/∂x))</code>, * <code>F x'' + G y'' = -(x'² (∂F/∂x - ½ ∂E/∂y) + x' y' ∂G/∂x + ½ y'² ∂G/∂y)</code>.</p><pre class="source" tabindex="0"><code>theorem definition_5_2_1 (hdim : Module.finrank ℝ E = 2) (hJ : IsOpen J)
+    (hφ : ∀ t ∈ J, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 φ (x t, y t))
+    (hinj : ∀ t ∈ J, Function.Injective (coordVector I φ (x t, y t)))
+    (hx : ContDiffOn ℝ 2 x J) (hy : ContDiffOn ℝ 2 y J) :
+    IsGeodesicCurveOn I (fun t ↦ φ (x t, y t)) J ↔ ∀ t ∈ J,
+      coeffE I φ (x t, y t) * deriv (deriv x) t + coeffF I φ (x t, y t) * deriv (deriv y) t =
+        -(1 / 2 * deriv x t ^ 2 * fderiv ℝ (coeffE I φ) (x t, y t) (1, 0) +
+          deriv x t * deriv y t * fderiv ℝ (coeffE I φ) (x t, y t) (0, 1) +
+          deriv y t ^ 2 * (fderiv ℝ (coeffF I φ) (x t, y t) (0, 1) -
+            1 / 2 * fderiv ℝ (coeffG I φ) (x t, y t) (1, 0))) ∧
+      coeffF I φ (x t, y t) * deriv (deriv x) t + coeffG I φ (x t, y t) * deriv (deriv y) t =
+        -(deriv x t ^ 2 * (fderiv ℝ (coeffF I φ) (x t, y t) (1, 0) -
+            1 / 2 * fderiv ℝ (coeffE I φ) (x t, y t) (0, 1)) +
+          deriv x t * deriv y t * fderiv ℝ (coeffG I φ) (x t, y t) (1, 0) +
+          1 / 2 * deriv y t ^ 2 * fderiv ℝ (coeffG I φ) (x t, y t) (0, 1))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-1f492b94ecba4435/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9cee71fbc9747cf6">
+<h3><a href="#d-9cee71fbc9747cf6">MetricGeometry.exercise_5_2_3</a></h3>
+<p>Exercise 5.2.3 (p. 151): if <code>ψ</code> is a change of coordinates, then a curve satisfies the equations of geodesics in the coordinate system <code>φ ∘ ψ</code> if and only if its image under <code>ψ</code> satisfies them in the coordinate system <code>φ</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_2_3 (hdim : Module.finrank ℝ E = 2) {ψ : ℝ × ℝ → ℝ × ℝ} {t : ℝ}
+    (hφ : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) I 2 φ (ψ (x t, y t)))
+    (hinj : Function.Injective (coordVector I φ (ψ (x t, y t)))) (hψ : ContDiffAt ℝ 2 ψ (x t, y t))
+    (hψ&#39; : Function.Injective (fderiv ℝ ψ (x t, y t))) (hx : ContDiffAt ℝ 2 x t)
+    (hy : ContDiffAt ℝ 2 y t) :
+    GeodesicEquations I (φ ∘ ψ) x y t ↔
+      GeodesicEquations I φ (fun r ↦ (ψ (x r, y r)).1) (fun r ↦ (ψ (x r, y r)).2) t</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-9cee71fbc9747cf6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c36fa24ca7dbe67d">
+<h3><a href="#d-c36fa24ca7dbe67d">MetricGeometry.exercise_5_2_2</a></h3>
+<p>Exercise 5.2.2 (p. 150): a geodesic is parametrized proportionally to arc length, unless it is constant. The constant <code>c</code> is the speed.</p><pre class="source" tabindex="0"><code>theorem exercise_5_2_2 {γ : ℝ → Ω} {a b : ℝ} (hγ : IsGeodesicCurveOn I γ (Ioo a b)) :
+    (∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, γ s = γ t) ∨ ∃ c &gt; 0, ∀ s ∈ Ioo a b, ∀ t ∈ Ioo a b, s ≤ t →
+      eVariationOn γ (Icc s t) = ENNReal.ofReal (c * (t - s))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-c36fa24ca7dbe67d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-095eed45d4078d34">
+<h3><a href="#d-095eed45d4078d34">MetricGeometry.definition_5_2_4</a></h3>
+<p>Definition 5.2.4 (p. 151): if <code>W ≠ 0</code> and <code>γ</code> is a geodesic with <code>γ(0) = p</code> and <code>γ'(0) = W / |W|</code> that is defined at the time <code>|W|</code>, then <code>exp_p W = γ |W|</code>. The exponential map is defined at <code>W</code> if and only if there is such a geodesic.</p><pre class="source" tabindex="0"><code>theorem definition_5_2_4 {W : TangentSpace I p} (hW : W ≠ 0) :
+    (∀ (γ : ℝ → Ω) (a b : ℝ), IsGeodesicCurveOnFrom I γ (Ioo a b) p (‖W‖⁻¹ • W) → ‖W‖ ∈ Ioo a b →
+      riemannianExp I Ω p W = γ ‖W‖) ∧
+    (W ∈ expDomain I Ω p ↔ ∃ (γ : ℝ → Ω) (a b : ℝ),
+      IsGeodesicCurveOnFrom I γ (Ioo a b) p (‖W‖⁻¹ • W) ∧ ‖W‖ ∈ Ioo a b)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-095eed45d4078d34/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bab6986206725119">
+<h3><a href="#d-bab6986206725119">MetricGeometry.definition_5_2_4_smooth</a></h3>
+<p>Section 5.2.1 (p. 151): the set of all vectors at which the exponential map is defined is open in the tangent bundle and contains the zero vectors, and the exponential map is smooth on it. The derivative of <code>exp_p</code> at <code>0</code> is the identity, and <code>exp_p</code> is a diffeomorphism from a neighbourhood of <code>0</code> to its image.</p><pre class="source" tabindex="0"><code>theorem definition_5_2_4_smooth (p : Ω) :
+    IsOpen {z : TangentBundle I Ω | z.2 ∈ expDomain I Ω z.proj} ∧
+    ContMDiffOn I.tangent I ∞ (fun z : TangentBundle I Ω ↦ riemannianExp I Ω z.proj z.2)
+      {z | z.2 ∈ expDomain I Ω z.proj} ∧
+    0 ∈ expDomain I Ω p ∧
+    (∀ V : TangentSpace I p,
+      HasMFDerivAt 𝓘(ℝ, ℝ) I (fun t : ℝ ↦ riemannianExp I Ω p (t • V)) 0
+        ((1 : ℝ →L[ℝ] ℝ).smulRight (V : E))) ∧
+    IsLocalDiffeomorphAt 𝓘(ℝ, TangentSpace I p) I ∞ (riemannianExp I Ω p) 0</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-bab6986206725119/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-18c50c7eef9da891">
+<h3><a href="#d-18c50c7eef9da891">MetricGeometry.definition_5_2_5</a></h3>
+<p>Definition 5.2.5 (p. 152): the injectivity radius <code>r_p</code> is the maximal <code>r ∈ (0, ∞]</code> such that <code>exp_p</code> is defined on the ball <code>B(r)</code> about <code>0</code> and is a diffeomorphism from this ball to its image: a finite radius <code>r &gt; 0</code> has this property if and only if <code>r ≤ r_p</code>. An injective local diffeomorphism is a diffeomorphism to its image.</p><pre class="source" tabindex="0"><code>theorem definition_5_2_5 {r : ℝ} (hr : 0 &lt; r) :
+    0 &lt; injectivityRadius I Ω p ∧ (ENNReal.ofReal r ≤ injectivityRadius I Ω p ↔
+      ball (0 : TangentSpace I p) r ⊆ expDomain I Ω p ∧ InjOn (riemannianExp I Ω p) (ball 0 r) ∧
+        IsLocalDiffeomorphOn 𝓘(ℝ, TangentSpace I p) I ∞ (riemannianExp I Ω p) (ball 0 r))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-18c50c7eef9da891/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0f040a8c3ab38269">
+<h3><a href="#d-0f040a8c3ab38269">MetricGeometry.exercise_5_2_6</a></h3>
+<p>Exercise 5.2.6 (p. 152): the injectivity radius is bounded below by a positive number on every compact set.</p><pre class="source" tabindex="0"><code>theorem exercise_5_2_6 {K : Set Ω} (hK : IsCompact K) :
+    0 &lt; ⨅ p ∈ K, injectivityRadius I Ω p</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-0f040a8c3ab38269/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section2ExponentialMap.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5ExponentialMap.lean#L62">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Topology.EMetricSpace.BoundedVariation</span><a class="ref" href="../../modules/TopComb.RiemannianMetrics.Coordinates/">TopComb.RiemannianMetrics.Coordinates</a><a class="ref" href="../../modules/TopComb.RiemannianMetrics.InjectivityRadius/">TopComb.RiemannianMetrics.InjectivityRadius</a><span class="ref muted">TauCeti.Geometry.Manifold.Riemannian.Basic</span><span class="ref muted">TauCeti.Geometry.Manifold.Riemannian.EVariationComparison</span><span class="ref muted">TauCeti.Geometry.Manifold.Riemannian.Geodesic.Length</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

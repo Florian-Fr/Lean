@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FinslerVolume.FinslerStructure · TopComb</title>
+<meta name="description" content="Lean module TopComb.FinslerVolume.FinslerStructure of TopComb. Finsler structures on manifolds. A Finsler structure on a manifold M without boundary is a norm on every tangent space that depends continuously on the tangent vector (FinslerStructure).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FinslerVolume.FinslerStructure/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FinslerVolume.FinslerStructure">
+<meta property="og:description" content="Lean module TopComb.FinslerVolume.FinslerStructure of TopComb. Finsler structures on manifolds. A Finsler structure on a manifold M without boundary is a norm on every tangent space that depends continuously on the tangent vector (FinslerStructure).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FinslerVolume.FinslerStructure/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FinslerVolume.FinslerStructure">
+<meta name="twitter:description" content="Lean module TopComb.FinslerVolume.FinslerStructure of TopComb. Finsler structures on manifolds. A Finsler structure on a manifold M without boundary is a norm on every tangent space that depends continuously on the tangent vector (FinslerStructure).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FinslerStructure</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Finsler structures on manifolds</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A Finsler structure on a manifold <code>M</code> without boundary is a norm on every tangent space that depends continuously on the tangent vector (<code>FinslerStructure</code>). The length of a continuously differentiable path is the integral of the norms of its velocity vectors (<code>FinslerStructure.length</code>), and the distance is the infimum of the lengths of paths (<code>FinslerStructure.edist</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FinslerVolume.FinslerStructure</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 17 of the 21 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-72b690a15fefbef0">
+<h3><a href="#d-72b690a15fefbef0">TopComb.FinslerVolume.FinslerStructure</a></h3>
+<p>A Finsler structure on a manifold <code>M</code> modelled on the normed space <code>E</code>: a norm on every tangent space, which is a continuous function on the tangent bundle.</p><pre class="source" tabindex="0"><code>structure FinslerStructure [IsManifold 𝓘(ℝ, E) 1 M] where
+   
+  norm (x : M) : Seminorm ℝ (TangentSpace 𝓘(ℝ, E) x)
+  definite (x : M) : IsDefinite (norm x)
+  continuous : Continuous fun v : TangentBundle 𝓘(ℝ, E) M ↦ norm v.proj v.snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-85dc759f4ed7501d">
+<h3><a href="#d-85dc759f4ed7501d">TopComb.FinslerVolume.FinslerStructure.length</a></h3>
+<p>The length of the path <code>γ</code> on <code>[a, b]</code>.</p><pre class="source" tabindex="0"><code>noncomputable def length (Φ : FinslerStructure E M) (γ : ℝ → M) (a b : ℝ) : ℝ≥0∞ :=
+  letI : ∀ x : M, ENorm (TangentSpace 𝓘(ℝ, E) x) := fun x ↦ ⟨fun v ↦ ENNReal.ofReal (Φ.norm x v)⟩
+  pathELength 𝓘(ℝ, E) γ a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-793f9f0fd2911d5d">
+<h3><a href="#d-793f9f0fd2911d5d">TopComb.FinslerVolume.FinslerStructure.edist</a></h3>
+<p>The distance of a Finsler structure: the infimum of the lengths of the continuously differentiable paths that join two points.</p><pre class="source" tabindex="0"><code>noncomputable def edist (Φ : FinslerStructure E M) (x y : M) : ℝ≥0∞ :=
+  letI : ∀ x : M, ENorm (TangentSpace 𝓘(ℝ, E) x) := fun x ↦ ⟨fun v ↦ ENNReal.ofReal (Φ.norm x v)⟩
+  riemannianEDist 𝓘(ℝ, E) x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a718ebb8c6017a73">
+<h3><a href="#d-a718ebb8c6017a73">TopComb.FinslerVolume.FinslerStructure.ofReal_norm_smul</a></h3>
+<p>The norms of a Finsler structure, as extended norms of the tangent spaces, are homogeneous.</p><pre class="source" tabindex="0"><code>theorem ofReal_norm_smul (Φ : FinslerStructure E M) (x : M) (c : ℝ) (v : TangentSpace 𝓘(ℝ, E) x) :
+    ENNReal.ofReal (Φ.norm x (c • v)) = ‖c‖ₑ * ENNReal.ofReal (Φ.norm x v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L75">Source · L75 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a34e44f3b6d598c4">
+<h3><a href="#d-a34e44f3b6d598c4">TopComb.FinslerVolume.FinslerStructure.length_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_eq (Φ : FinslerStructure E M) (γ : ℝ → M) (a b : ℝ) :
+    Φ.length γ a b =
+      ∫⁻ t in Ioo a b, ENNReal.ofReal (Φ.norm (γ t) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ t (1 : ℝ)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3deaa6ead7936975">
+<h3><a href="#d-3deaa6ead7936975">TopComb.FinslerVolume.FinslerStructure.length_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem length_mono (Φ : FinslerStructure E M) (γ : ℝ → M) {a b a&#39; b&#39; : ℝ} (h : a&#39; ≤ a)
+    (h&#39; : b ≤ b&#39;) : Φ.length γ a b ≤ Φ.length γ a&#39; b&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L85">Source · L85 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2e041a11e87f5413">
+<h3><a href="#d-2e041a11e87f5413">TopComb.FinslerVolume.FinslerStructure.edist_le_length</a></h3>
+<pre class="source" tabindex="0"><code>theorem edist_le_length (Φ : FinslerStructure E M) {γ : ℝ → M} {a b : ℝ}
+    (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc a b)) (hab : a ≤ b) :
+    Φ.edist (γ a) (γ b) ≤ Φ.length γ a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L90">Source · L90 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f37728b47b0a7211">
+<h3><a href="#d-f37728b47b0a7211">TopComb.FinslerVolume.FinslerStructure.exists_length_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_length_lt (Φ : FinslerStructure E M) {x y : M} {r : ℝ≥0∞} (hr : Φ.edist x y &lt; r) :
+    ∃ γ : ℝ → M, γ 0 = x ∧ γ 1 = y ∧ ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc 0 1) ∧
+      Φ.length γ 0 1 &lt; r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L97">Source · L97 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e8db6e98f1b092cd">
+<h3><a href="#d-e8db6e98f1b092cd">TopComb.FinslerVolume.FinslerStructure.edist_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem edist_self (Φ : FinslerStructure E M) (x : M) : Φ.edist x x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9f5cb958390ad77">
+<h3><a href="#d-d9f5cb958390ad77">TopComb.FinslerVolume.FinslerStructure.edist_comm</a></h3>
+<pre class="source" tabindex="0"><code>theorem edist_comm (Φ : FinslerStructure E M) (x y : M) : Φ.edist x y = Φ.edist y x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec297d4047ac1de1">
+<h3><a href="#d-ec297d4047ac1de1">TopComb.FinslerVolume.FinslerStructure.edist_triangle</a></h3>
+<pre class="source" tabindex="0"><code>theorem edist_triangle (Φ : FinslerStructure E M) (x y z : M) :
+    Φ.edist x z ≤ Φ.edist x y + Φ.edist y z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1326d49eca89ac29">
+<h3><a href="#d-1326d49eca89ac29">TopComb.FinslerVolume.FinslerStructure.edist_le_of_norm_mfderiv_le</a></h3>
+<p>A continuously differentiable map does not increase distances if its differentials do not increase norms.</p><pre class="source" tabindex="0"><code>theorem edist_le_of_norm_mfderiv_le (Φ : FinslerStructure E M) (Ψ : FinslerStructure E N)
+    {θ : M → N} (hθ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 θ)
+    (h : ∀ x v, Ψ.norm (θ x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) θ x v) ≤ Φ.norm x v) (x y : M) :
+    Ψ.edist (θ x) (θ y) ≤ Φ.edist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FinslerVolume.lean#L170">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3629cebe0290f95c">
+<h3><a href="#d-3629cebe0290f95c">TopComb.FinslerVolume.FinslerStructure.comap</a></h3>
+<p>The Finsler structure induced by a continuously differentiable map with injective differentials.</p><pre class="source" tabindex="0"><code>noncomputable def comap (Φ : FinslerStructure E N) (θ : M → N) (hθ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 θ)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) θ x)) : FinslerStructure E M where
+  norm x := (Φ.norm (θ x)).comp (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) θ x).toLinearMap
+  definite x := (Φ.definite (θ x)).comp (hinj x)
+  continuous := Φ.continuous.comp (hθ.continuous_tangentMap le_rfl)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c87ca603cb5788d7">
+<h3><a href="#d-c87ca603cb5788d7">TopComb.FinslerVolume.FinslerStructure.comap_norm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem comap_norm_apply (Φ : FinslerStructure E N) (θ : M → N)
+    (hθ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, E) 1 θ)
+    (hinj : ∀ x, Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) θ x)) (x : M)
+    (v : TangentSpace 𝓘(ℝ, E) x) :
+    (Φ.comap θ hθ hinj).norm x v = Φ.norm (θ x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) θ x v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b41863a9a6cc3ad">
+<h3><a href="#d-9b41863a9a6cc3ad">TopComb.FinslerVolume.FinslerStructure.read</a></h3>
+<p>A Finsler structure read in a parametrization <code>φ : E → M</code>: the seminorm <code>v ↦ Φ(dφ_x v)</code> on <code>E</code>.</p><pre class="source" tabindex="0"><code>noncomputable def read (Φ : FinslerStructure E M) (φ : E → M) (x : E) : Seminorm ℝ E :=
+  Seminorm.comp (E := E) (Φ.norm (φ x)) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ x).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2781d3dd2d200cd1">
+<h3><a href="#d-2781d3dd2d200cd1">TopComb.FinslerVolume.FinslerStructure.read_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem read_apply (Φ : FinslerStructure E M) (φ : E → M) (x v : E) :
+    Φ.read φ x v = Φ.norm (φ x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ x v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L158">Source · L158 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-862962807e306e5c">
+<h3><a href="#d-862962807e306e5c">TopComb.FinslerVolume.FinslerStructure.isDefinite_read</a></h3>
+<pre class="source" tabindex="0"><code>theorem isDefinite_read (Φ : FinslerStructure E M) {φ : E → M} {x : E}
+    (h : Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ x)) : IsDefinite (Φ.read φ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L161">Source · L161 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4548c3012249659b">
+<h3><a href="#d-4548c3012249659b">TopComb.FinslerVolume.FinslerStructure.isFinsler_read</a></h3>
+<p>In a local parametrization a Finsler structure is a continuous function that is a norm in the second variable.</p><pre class="source" tabindex="0"><code>theorem isFinsler_read (Φ : FinslerStructure E M) {φ : E → M} {Ω : Set E} (hΩ : IsOpen Ω)
+    (hφ : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ, E) 1 φ Ω)
+    (hinj : ∀ x ∈ Ω, Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) φ x)) :
+    MetricCurves.IsFinsler (fun x v ↦ Φ.read φ x v) Ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L167">Source · L167 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3a6cb13ddeff729f">
+<h3><a href="#d-3a6cb13ddeff729f">TopComb.FinslerVolume.FinslerStructure.injective_mfderiv_chartAt_symm</a></h3>
+<p>The chart at a point <code>q</code> and its inverse: the inverse is a local parametrization with injective differentials.</p><pre class="source" tabindex="0"><code>theorem injective_mfderiv_chartAt_symm (q : M) {x : E} (hx : x ∈ (chartAt E q).target) :
+    Function.Injective (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E q).symm x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L184">Source · L184 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-791363a6851762c1">
+<h3><a href="#d-791363a6851762c1">TopComb.FinslerVolume.FinslerStructure.isFinsler_read_chartAt_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFinsler_read_chartAt_symm (Φ : FinslerStructure E M) (q : M) :
+    MetricCurves.IsFinsler (fun x v ↦ Φ.read (chartAt E q).symm x v) (chartAt E q).target</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L188">Source · L188 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-125b4fae32f09c31">
+<h3><a href="#d-125b4fae32f09c31">TopComb.FinslerVolume.FinslerStructure.norm_mfderiv_curve</a></h3>
+<p>The norm of the velocity vector of a curve, read in a parametrization.</p><pre class="source" tabindex="0"><code>theorem norm_mfderiv_curve (Φ : FinslerStructure E M) {φ : E → M} {γ : ℝ → M} {η : ℝ → E} {s : ℝ}
+    (h : γ =ᶠ[𝓝 s] φ ∘ η) (hη : DifferentiableAt ℝ η s)
+    (hφ : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) φ (η s)) :
+    Φ.norm (γ s) (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) γ s (1 : ℝ)) = Φ.read φ (η s) (deriv η s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L196">Source · L196 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-85d4ea8a7944cba5">
+<h3><a href="#d-85d4ea8a7944cba5">TopComb.FinslerVolume.FinslerStructure.ofReal_sub_le_mul_length</a></h3>
+<p>The length of a path that stays in the domain of a chart, in which the norms are at least <code>C⁻¹</code> times the norm <code>p</code>.</p><pre class="source" tabindex="0"><code>theorem ofReal_sub_le_mul_length [FiniteDimensional ℝ E] (Φ : FinslerStructure E M) (q : M)
+    {p : Seminorm ℝ E} (hp : IsDefinite p) {C : ℝ} (hC : 0 ≤ C) {W : Set M}
+    (hWs : W ⊆ (chartAt E q).source)
+    (hW : ∀ y ∈ W, ∀ v, p v ≤ C * Φ.read (chartAt E q).symm (chartAt E q y) v) {γ : ℝ → M} {t : ℝ}
+    (ht : 0 ≤ t) (hγ : ContMDiffOn 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 1 γ (Icc 0 t)) (hγW : MapsTo γ (Icc 0 t) W) :
+    ENNReal.ofReal (p (chartAt E q (γ t) - chartAt E q (γ 0))) ≤
+      ENNReal.ofReal C * Φ.length γ 0 t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L212">Source · L212 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-531504374d2c4fdf">
+<h3><a href="#d-531504374d2c4fdf">TopComb.FinslerVolume.FinslerStructure.eventually_norm_le_edist</a></h3>
+<p>Lower bound of the distance. Near a point <code>q</code> the distance from <code>q</code> is at least the distance <code>Φ_q(y - q)</code>, measured in a chart, up to a factor close to one.</p><pre class="source" tabindex="0"><code>theorem eventually_norm_le_edist [FiniteDimensional ℝ E] [T2Space M] (Φ : FinslerStructure E M)
+    (q : M) {C : ℝ} (hC : 1 &lt; C) :
+    ∀ᶠ y in 𝓝 q, ENNReal.ofReal
+      (Φ.read (chartAt E q).symm (chartAt E q q) (chartAt E q y - chartAt E q q)) ≤
+        ENNReal.ofReal C * Φ.edist q y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L250">Source · L250 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b4901b330b3aab4f">
+<h3><a href="#d-b4901b330b3aab4f">TopComb.FinslerVolume.FinslerStructure.eventually_edist_le</a></h3>
+<p>Upper bound of the distance. The distance from <code>x</code> to the point <code>x + t w</code>, taken in a chart, is at most <code>t Φ_x(w)</code> for small <code>t &gt; 0</code>, up to a factor close to one.</p><pre class="source" tabindex="0"><code>theorem eventually_edist_le [FiniteDimensional ℝ E] (Φ : FinslerStructure E M) (x : M) (w : E)
+    {C : ℝ} (hC : 1 &lt; C) :
+    ∀ᶠ t in 𝓝[&gt;] (0 : ℝ), Φ.edist x ((chartAt E x).symm (chartAt E x x + t • w)) ≤
+      ENNReal.ofReal (t * (C * Φ.read (chartAt E x).symm (chartAt E x x) w))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L353">Source · L353 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8d6151105997987c">
+<h3><a href="#d-8d6151105997987c">TopComb.FinslerVolume.FinslerStructure.read_chartAt_symm_mfderiv</a></h3>
+<p>The norm of a tangent vector, read in a chart.</p><pre class="source" tabindex="0"><code>theorem read_chartAt_symm_mfderiv (Φ : FinslerStructure E M) {q y : M}
+    (hy : y ∈ (chartAt E q).source) (v : TangentSpace 𝓘(ℝ, E) y) :
+    Φ.read (chartAt E q).symm (chartAt E q y) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (chartAt E q) y v) =
+      Φ.norm y v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L395">Source · L395 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-459867c1994c96cb">
+<h3><a href="#d-459867c1994c96cb">TopComb.FinslerVolume.FinslerStructure.norm_mfderiv_le</a></h3>
+<p>If a map <code>f</code> is differentiable at <code>x</code> and does not increase the distances from <code>x</code>, then its differential at <code>x</code> does not increase norms.</p><pre class="source" tabindex="0"><code>theorem norm_mfderiv_le [FiniteDimensional ℝ E] [T2Space N] (Φ : FinslerStructure E M)
+    (Ψ : FinslerStructure E N) {f : M → N} {x : M}
+    (hf : MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) f x)
+    (h : ∀ y, Ψ.edist (f x) (f y) ≤ Φ.edist x y) (v : TangentSpace 𝓘(ℝ, E) x) :
+    Ψ.norm (f x) (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) f x v) ≤ Φ.norm x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/FinslerStructure.lean#L404">Source · L404 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FinslerVolume.lean#L178">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FinslerVolume.NormVolume/">TopComb.FinslerVolume.NormVolume</a><a class="ref" href="../../modules/TopComb.MetricCurves.FinslerLength/">TopComb.MetricCurves.FinslerLength</a><span class="ref muted">Mathlib.Geometry.Manifold.ContMDiffMFDeriv</span><span class="ref muted">Mathlib.Geometry.Manifold.Riemannian.PathELength</span><span class="ref muted">Mathlib.Geometry.Manifold.MFDeriv.Atlas</span><span class="ref muted">Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions</span><span class="ref muted">Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff</span><span class="ref muted">Mathlib.Tactic.Linarith</span><span class="ref muted">Mathlib.Tactic.Positivity</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FinslerVolume.FinslerMeasure/">TopComb.FinslerVolume.FinslerMeasure</a><a class="ref" href="../../modules/TopComb.FinslerVolume.Overview/">TopComb.FinslerVolume.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

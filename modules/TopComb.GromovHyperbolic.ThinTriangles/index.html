@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GromovHyperbolic.ThinTriangles · TopComb</title>
+<meta name="description" content="Lean module TopComb.GromovHyperbolic.ThinTriangles of TopComb. Thin triangles in geodesic spaces. A geodesic space X has δ-thin triangles if each side of a triangle with geodesic sides lies in the closed δ-neighbourhood of the union of the two other sides ( …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GromovHyperbolic.ThinTriangles/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GromovHyperbolic.ThinTriangles">
+<meta property="og:description" content="Lean module TopComb.GromovHyperbolic.ThinTriangles of TopComb. Thin triangles in geodesic spaces. A geodesic space X has δ-thin triangles if each side of a triangle with geodesic sides lies in the closed δ-neighbourhood of the union of the two other sides ( …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GromovHyperbolic.ThinTriangles/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GromovHyperbolic.ThinTriangles">
+<meta name="twitter:description" content="Lean module TopComb.GromovHyperbolic.ThinTriangles of TopComb. Thin triangles in geodesic spaces. A geodesic space X has δ-thin triangles if each side of a triangle with geodesic sides lies in the closed δ-neighbourhood of the union of the two other sides ( …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ThinTriangles</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Thin triangles in geodesic spaces</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A geodesic space <code>X</code> has <code>δ</code>-thin triangles if each side of a triangle with geodesic sides lies in the closed <code>δ</code>-neighbourhood of the union of the two other sides (<code>HasThinTriangles δ X</code>). This is the first definition of a <code>δ</code>-hyperbolic space in D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry* (2001), Section 8.4. The second one is the condition on four points <code>Metric.IsGromovHyperbolicWith δ X</code>, <code>min (a | b)_p (b | c)_p - δ ≤ (a | c)_p</code> for the Gromov product…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GromovHyperbolic.ThinTriangles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 17 of the 19 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-91ae3341c78d723e">
+<h3><a href="#d-91ae3341c78d723e">TopComb.GromovHyperbolic.HasThinTriangles</a></h3>
+<p>The space <code>X</code> has <code>δ</code>-thin triangles, <code>δ ≥ 0</code>: for any three points <code>a</code>, <code>b</code>, <code>c</code> and any segments <code>A</code> from <code>b</code> to <code>c</code>, <code>B</code> from <code>a</code> to <code>c</code> and <code>C</code> from <code>a</code> to <code>b</code>, every point of <code>A</code> is at distance at most <code>δ</code> from a point of <code>B ∪ C</code>. The condition is of interest for geodesic spaces.</p><pre class="source" tabindex="0"><code>def HasThinTriangles (δ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop :=
+  0 ≤ δ ∧ ∀ ⦃a b c : X⦄ ⦃A B C : Set X⦄, IsSegment A b c → IsSegment B a c → IsSegment C a b →
+    ∀ p ∈ A, ∃ q ∈ B ∪ C, dist p q ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59c2eb695bbab326">
+<h3><a href="#d-59c2eb695bbab326">TopComb.GromovHyperbolic.HasThinTriangles.nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonneg (h : HasThinTriangles δ X) : 0 ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L54">Source · L54 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c071f65a342cff71">
+<h3><a href="#d-c071f65a342cff71">TopComb.GromovHyperbolic.HasThinTriangles.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem mono (h : HasThinTriangles δ X) (hδ : δ ≤ δ&#39;) : HasThinTriangles δ&#39; X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L56">Source · L56 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f902ae3378f3cbfc">
+<h3><a href="#d-f902ae3378f3cbfc">TopComb.GromovHyperbolic.HasThinTriangles.exists_dist_le</a></h3>
+<p>Every side of a triangle lies in the closed <code>δ</code>-neighbourhood of the union of the two others.</p><pre class="source" tabindex="0"><code>theorem exists_dist_le (h : HasThinTriangles δ X) (hA : IsSegment A b c) (hB : IsSegment B a c)
+    (hC : IsSegment C a b) :
+    (∀ p ∈ A, ∃ q ∈ B ∪ C, dist p q ≤ δ) ∧ (∀ p ∈ B, ∃ q ∈ A ∪ C, dist p q ≤ δ) ∧
+      ∀ p ∈ C, ∃ q ∈ A ∪ B, dist p q ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L62">Source · L62 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8f6f233b34abc24c">
+<h3><a href="#d-8f6f233b34abc24c">TopComb.GromovHyperbolic.HasThinTriangles.of_isometry</a></h3>
+<p>Thin triangles pass to spaces that are isometrically embedded.</p><pre class="source" tabindex="0"><code>theorem of_isometry {Y : Type*} [PseudoMetricSpace Y] (h : HasThinTriangles δ X)
+    {f : Y → X} (hf : Isometry f) : HasThinTriangles δ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef51edbe80e9d19c">
+<h3><a href="#d-ef51edbe80e9d19c">TopComb.GromovHyperbolic.HasThinTriangles.exists_dist_le_of_same_endpoints</a></h3>
+<p>Two segments with the same endpoints are at distance at most <code>δ</code> from each other: a pair of segments is a degenerate triangle.</p><pre class="source" tabindex="0"><code>theorem exists_dist_le_of_same_endpoints (h : HasThinTriangles δ X) (hA : IsSegment A a b)
+    (hB : IsSegment B a b) (hp : p ∈ A) : ∃ q ∈ B, dist p q ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-40592dca08243f33">
+<h3><a href="#d-40592dca08243f33">TopComb.GromovHyperbolic.HasThinTriangles.exists_dist_le_add_dist</a></h3>
+<p>A segment from <code>a</code> to <code>b</code> lies in the <code>(δ + dist b c)</code>-neighbourhood of a segment from <code>a</code> to <code>c</code>. This is Lemma 8.4.2 of *A Course in Metric Geometry*.</p><pre class="source" tabindex="0"><code>theorem exists_dist_le_add_dist [IsGeodesicSpace X] (h : HasThinTriangles δ X)
+    (hC : IsSegment C a b) (hB : IsSegment B a c) (hp : p ∈ C) :
+    ∃ q ∈ B, dist p q ≤ δ + dist b c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L29">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-aa6ff95bd8f223ac">
+<h3><a href="#d-aa6ff95bd8f223ac">TopComb.GromovHyperbolic.HasThinTriangles.min_gromovProduct_le</a></h3>
+<p>One of the two triangles is almost degenerate: if <code>p</code> lies on a segment from <code>b</code> to <code>c</code>, then <code>(a | b)_p ≤ δ</code> or <code>(a | c)_p ≤ δ</code>. This is inequality (8.3) of *A Course in Metric Geometry*.</p><pre class="source" tabindex="0"><code>theorem min_gromovProduct_le [IsGeodesicSpace X] (h : HasThinTriangles δ X) (a : X)
+    (hA : IsSegment A b c) (hp : p ∈ A) :
+    min (gromovProduct p a b) (gromovProduct p a c) ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L37">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3f5da808db55212f">
+<h3><a href="#d-3f5da808db55212f">TopComb.GromovHyperbolic.IsSegment.exists_le_and_le</a></h3>
+<p>If a segment from <code>a</code> to <code>b</code> is covered by the closed sets <code>{f ≤ δ}</code> and <code>{g ≤ δ}</code>, the first of which contains <code>a</code> and the second <code>b</code>, then these sets have a common point on the segment.</p><pre class="source" tabindex="0"><code>theorem IsSegment.exists_le_and_le {S : Set X} (hS : IsSegment S a b) {f g : X → ℝ}
+    (hf : Continuous f) (hg : Continuous g) (hfg : ∀ p ∈ S, f p ≤ δ ∨ g p ≤ δ) (ha : f a ≤ δ)
+    (hb : g b ≤ δ) : ∃ p ∈ S, f p ≤ δ ∧ g p ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L115">Source · L115 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-27eb72a60155377c">
+<h3><a href="#d-27eb72a60155377c">TopComb.GromovHyperbolic.continuous_gromovProduct_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_gromovProduct_left (a b : X) : Continuous fun p ↦ gromovProduct p a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L124">Source · L124 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9704a04225754de3">
+<h3><a href="#d-9704a04225754de3">TopComb.GromovHyperbolic.continuous_gromovProduct_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_gromovProduct_right (p a : X) : Continuous fun b ↦ gromovProduct p a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L128">Source · L128 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a27640cf830e43d2">
+<h3><a href="#d-a27640cf830e43d2">TopComb.GromovHyperbolic.exists_dist_le_gromovProduct_add</a></h3>
+<p>Suppose that for every segment <code>A</code> from <code>b</code> to <code>c</code> and every <code>p ∈ A</code> one of <code>(a | b)_p</code> and <code>(a | c)_p</code> is at most <code>δ</code>. Then the distance from <code>a</code> to a segment from <code>b</code> to <code>c</code> is at most <code>(b | c)_a + 2 δ</code>. This is inequality (8.4) of *A Course in Metric Geometry*.</p><pre class="source" tabindex="0"><code>theorem exists_dist_le_gromovProduct_add
+    (h : ∀ ⦃a b c : X⦄ ⦃A : Set X⦄, IsSegment A b c → ∀ p ∈ A,
+      min (gromovProduct p a b) (gromovProduct p a c) ≤ δ)
+    (a : X) (hA : IsSegment A b c) : ∃ p ∈ A, dist a p ≤ gromovProduct a b c + 2 * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L135">Source · L135 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c9125972d1cb6b0d">
+<h3><a href="#d-c9125972d1cb6b0d">TopComb.GromovHyperbolic.hasThinTriangles_of_min_gromovProduct_le</a></h3>
+<p>The condition on almost degenerate triangles implies thin triangles, with <code>3 δ</code>. This is Exercise 8.4.5 of *A Course in Metric Geometry*.</p><pre class="source" tabindex="0"><code>theorem hasThinTriangles_of_min_gromovProduct_le (h0 : 0 ≤ δ)
+    (h : ∀ ⦃a b c : X⦄ ⦃A : Set X⦄, IsSegment A b c → ∀ p ∈ A,
+      min (gromovProduct p a b) (gromovProduct p a c) ≤ δ) : HasThinTriangles (3 * δ) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L151">Source · L151 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L77">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-ec746e277b0aefe3">
+<h3><a href="#d-ec746e277b0aefe3">TopComb.GromovHyperbolic.HasThinTriangles.infDist_le</a></h3>
+<p>The Gromov product <code>(b | c)_a</code> is the distance from <code>a</code> to a segment from <code>b</code> to <code>c</code>, up to <code>2 δ</code>. The lower bound holds in every space (<code>IsSegment.gromovProduct_le_infDist</code>). These are the inequalities (8.4) of *A Course in Metric Geometry*.</p><pre class="source" tabindex="0"><code>theorem infDist_le (h : HasThinTriangles δ X) (a : X) (hA : IsSegment A b c) :
+    infDist a A ≤ gromovProduct a b c + 2 * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L45">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d23077a321dbee9b">
+<h3><a href="#d-d23077a321dbee9b">TopComb.GromovHyperbolic.HasThinTriangles.isGromovHyperbolicWith</a></h3>
+<p>Thin triangles imply the condition on four points, with <code>3 δ</code>. This is inequality (8.5) of *A Course in Metric Geometry*.</p><pre class="source" tabindex="0"><code>theorem isGromovHyperbolicWith (h : HasThinTriangles δ X) : IsGromovHyperbolicWith (3 * δ) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L176">Source · L176 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L53">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d73bb7e4914aebf8">
+<h3><a href="#d-d73bb7e4914aebf8">Metric.IsGromovHyperbolicWith.hasThinTriangles</a></h3>
+<p>The condition on four points implies thin triangles, with <code>3 δ</code>.</p><pre class="source" tabindex="0"><code>theorem _root_.Metric.IsGromovHyperbolicWith.hasThinTriangles (h : IsGromovHyperbolicWith δ X) :
+    HasThinTriangles (3 * δ) X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L477">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-078c95c3df761a59">
+<h3><a href="#d-078c95c3df761a59">TopComb.GromovHyperbolic.isGromovHyperbolic_iff_exists_hasThinTriangles</a></h3>
+<p>A geodesic space is Gromov hyperbolic if and only if its triangles are thin.</p><pre class="source" tabindex="0"><code>theorem isGromovHyperbolic_iff_exists_hasThinTriangles [IsGeodesicSpace X] :
+    IsGromovHyperbolic X ↔ ∃ δ, HasThinTriangles δ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L85">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3cfb4b3aaccc19be">
+<h3><a href="#d-3cfb4b3aaccc19be">TopComb.GromovHyperbolic.HasThinTriangles.dist_le_of_dist_eq</a></h3>
+<p>Two sides of a triangle stay close to each other near the common vertex. Let <code>x</code> and <code>y</code> be points of segments from <code>a</code> to <code>b</code> and from <code>a</code> to <code>c</code> with <code>dist a x = dist a y ≤ (b | c)_a</code>. Then <code>dist x y ≤ 6 δ</code>. This is the first part of Lemma 8.4.3 of *A Course in Metric Geometry*, with another constant.</p><pre class="source" tabindex="0"><code>theorem dist_le_of_dist_eq [IsGeodesicSpace X] (h : HasThinTriangles δ X) (hC : IsSegment C a b)
+    (hB : IsSegment B a c) {x y : X} (hx : x ∈ C) (hy : y ∈ B) (hxy : dist a x = dist a y)
+    (hle : dist a x ≤ gromovProduct a b c) : dist x y ≤ 6 * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L214">Source · L214 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L61">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c83a287baa7205d1">
+<h3><a href="#d-c83a287baa7205d1">TopComb.GromovHyperbolic.HasThinTriangles.exists_mem_forall_dist_le</a></h3>
+<p>A point divides the side <code>[bc]</code> into a part close to <code>[ba]</code> and a part close to <code>[ca]</code>, both with the constant <code>2 δ</code>. This is the second part of Lemma 8.4.3 of *A Course in Metric Geometry*, with another constant.</p><pre class="source" tabindex="0"><code>theorem exists_mem_forall_dist_le [IsGeodesicSpace X] (h : HasThinTriangles δ X)
+    (hA : IsSegment A b c) (hB : IsSegment B a c) (hC : IsSegment C a b) :
+    ∃ p ∈ A, ∃ A₁ A₂ : Set X, IsSegment A₁ b p ∧ IsSegment A₂ p c ∧ A₁ ∪ A₂ = A ∧
+      (∀ x ∈ A₁, ∃ y ∈ C, dist x y ≤ 2 * δ) ∧ ∀ x ∈ A₂, ∃ y ∈ B, dist x y ≤ 2 * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L252">Source · L252 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GromovHyperbolic.lean#L69">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-fca0ccd52a1b6526">
+<h3><a href="#d-fca0ccd52a1b6526">TopComb.GromovHyperbolic.HasThinTriangles.scaledSpace</a></h3>
+<p>If the triangles of <code>X</code> are <code>δ</code>-thin, those of the scaled space <code>c X</code> are <code>|c| δ</code>-thin.</p><pre class="source" tabindex="0"><code>theorem HasThinTriangles.scaledSpace (h : HasThinTriangles δ X) {c : ℝ} (hc : c ≠ 0) :
+    HasThinTriangles (|c| * δ) (ScaledSpace c X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GromovHyperbolic/ThinTriangles.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GromovHyperbolic.Segments/">TopComb.GromovHyperbolic.Segments</a><a class="ref" href="../../modules/PaperLib.Topology.MetricSpace.GromovHyperbolic/">PaperLib.Topology.MetricSpace.GromovHyperbolic</a><a class="ref" href="../../modules/TopComb.MetricConvergence.ScaledGeometry/">TopComb.MetricConvergence.ScaledGeometry</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GromovHyperbolic.PathsOutsideBalls/">TopComb.GromovHyperbolic.PathsOutsideBalls</a><a class="ref" href="../../modules/TopComb.GromovHyperbolic.Projections/">TopComb.GromovHyperbolic.Projections</a><a class="ref" href="../../modules/TopComb.GromovHyperbolic.RealTrees/">TopComb.GromovHyperbolic.RealTrees</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

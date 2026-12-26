@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SimplicialTopology.JoinRealization · TopComb</title>
+<meta name="description" content="Lean module TopComb.SimplicialTopology.JoinRealization of TopComb. The realization of the join of two simplicial complexes. The point (x, y, t) of |K| × |L| × [0, 1] determines the point of |K * L| with the barycentric coordinates t x on the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SimplicialTopology.JoinRealization/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SimplicialTopology.JoinRealization">
+<meta property="og:description" content="Lean module TopComb.SimplicialTopology.JoinRealization of TopComb. The realization of the join of two simplicial complexes. The point (x, y, t) of |K| × |L| × [0, 1] determines the point of |K * L| with the barycentric coordinates t x on the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SimplicialTopology.JoinRealization/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SimplicialTopology.JoinRealization">
+<meta name="twitter:description" content="Lean module TopComb.SimplicialTopology.JoinRealization of TopComb. The realization of the join of two simplicial complexes. The point (x, y, t) of |K| × |L| × [0, 1] determines the point of |K * L| with the barycentric coordinates t x on the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">JoinRealization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The realization of the join of two simplicial complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The point <code>(x, y, t)</code> of <code>|K| × |L| × [0, 1]</code> determines the point of <code>|K * L|</code> with the barycentric coordinates <code>t x</code> on the vertices of <code>K</code> and <code>(1 - t) y</code> on the vertices of <code>L</code>. This defines a bijection from the topological join <code>|K| * |L|</code>, a quotient of <code>|K| × |L| × [0, 1]</code>, to the realization of the simplicial join if <code>K</code> and <code>L</code> have at least one vertex. It is a homeomorphism if the realization of one of the two complexes is locally compact, for example if every vertex of this complex…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SimplicialTopology.JoinRealization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 14 of the 16 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-67485df563f0245e">
+<h3><a href="#d-67485df563f0245e">TopComb.SimplicialTopology.realizationHomeomorphOfEquiv</a></h3>
+<p>A bijection of the vertices that identifies the faces induces a homeomorphism of the realizations.</p><pre class="source" tabindex="0"><code>def realizationHomeomorphOfEquiv (e : V ≃ V&#39;) (h : ∀ σ : Finset V, σ.map e ∈ K&#39; ↔ σ ∈ K) :
+    K.Realization ≃ₜ K&#39;.Realization := by
+  classical
+  exact PreAbstractSimplicialComplex.SimplicialMap.realizationHomeomorph
+    { toFun := e
+      map_face&#39; := fun {σ} hσ =&gt; by
+        have := (h σ).2 hσ
+        rwa [Finset.map_eq_image] at this }
+    { toFun := e.symm
+      map_face&#39; := fun {σ} hσ =&gt; by
+        refine (h _).1 ?_
+        have he : (σ.image e.symm).map e.toEmbedding = σ := by ext; simp
+        exact he.symm ▸ hσ }
+    (DFunLike.ext _ _ fun _ =&gt; by simp) (DFunLike.ext _ _ fun _ =&gt; by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L91">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3878b7a08f8e3ead">
+<h3><a href="#d-3878b7a08f8e3ead">TopComb.SimplicialTopology.realizationHomeomorphOfEquiv_apply</a></h3>
+<p>The homeomorphism preserves the barycentric coordinates.</p><pre class="source" tabindex="0"><code>theorem realizationHomeomorphOfEquiv_apply (e : V ≃ V&#39;)
+    (h : ∀ σ : Finset V, σ.map e ∈ K&#39; ↔ σ ∈ K) (x : K.Realization) (v : V) :
+    (realizationHomeomorphOfEquiv e h x).1 (e v) = x.1 v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L99">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-01f7cec6f46ae0b0">
+<h3><a href="#d-01f7cec6f46ae0b0">TopComb.SimplicialTopology.mem_join_relabel</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_join_relabel (e : V ≃ V&#39;) (e&#39; : W ≃ W&#39;) (h : ∀ σ : Finset V, σ.map e ∈ K&#39; ↔ σ ∈ K)
+    (h&#39; : ∀ σ : Finset W, σ.map e&#39; ∈ L&#39; ↔ σ ∈ L) (σ : Finset (V ⊕ W)) :
+    σ.map (Equiv.sumCongr e e&#39;) ∈ K&#39;.join L&#39; ↔ σ ∈ K.join L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L107">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1607229a3dd7f4ad">
+<h3><a href="#d-1607229a3dd7f4ad">TopComb.SimplicialTopology.joinRelabelHomeomorph</a></h3>
+<p>Bijections of the vertices of two complexes induce a homeomorphism of the realizations of the joins.</p><pre class="source" tabindex="0"><code>def joinRelabelHomeomorph (e : V ≃ V&#39;) (e&#39; : W ≃ W&#39;) (h : ∀ σ : Finset V, σ.map e ∈ K&#39; ↔ σ ∈ K)
+    (h&#39; : ∀ σ : Finset W, σ.map e&#39; ∈ L&#39; ↔ σ ∈ L) :
+    (K.join L).Realization ≃ₜ (K&#39;.join L&#39;).Realization :=
+  realizationHomeomorphOfEquiv (Equiv.sumCongr e e&#39;) (mem_join_relabel e e&#39; h h&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L115">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-73d0576fb2cf9696">
+<h3><a href="#d-73d0576fb2cf9696">TopComb.SimplicialTopology.joinCoordinates</a></h3>
+<p>The barycentric coordinates <code>t x</code> on <code>V</code> and <code>(1 - t) y</code> on <code>W</code>.</p><pre class="source" tabindex="0"><code>def joinCoordinates (x : V →₀ ℝ) (y : W →₀ ℝ) (t : ℝ) : V ⊕ W →₀ ℝ :=
+  Finsupp.sumFinsuppEquivProdFinsupp.symm (t • x, (1 - t) • y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L123">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c8c04c9c7a1b9f87">
+<h3><a href="#d-c8c04c9c7a1b9f87">TopComb.SimplicialTopology.joinCoordinates_inl</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem joinCoordinates_inl (x : V →₀ ℝ) (y : W →₀ ℝ) (t : ℝ) (v : V) :
+    joinCoordinates x y t (Sum.inl v) = t * x v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L131">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-774eda400b3c0de3">
+<h3><a href="#d-774eda400b3c0de3">TopComb.SimplicialTopology.joinCoordinates_inr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem joinCoordinates_inr (x : V →₀ ℝ) (y : W →₀ ℝ) (t : ℝ) (w : W) :
+    joinCoordinates x y t (Sum.inr w) = (1 - t) * y w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L139">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c5ce941c1a3ca077">
+<h3><a href="#d-c5ce941c1a3ca077">TopComb.SimplicialTopology.joinPoint</a></h3>
+<p>The point of the realization of the join with the coordinates <code>t x</code> and <code>(1 - t) y</code>.</p><pre class="source" tabindex="0"><code>def joinPoint (p : K.Realization × L.Realization × unitInterval) : (K.join L).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L147">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b41eaca95bce5a86">
+<h3><a href="#d-b41eaca95bce5a86">TopComb.SimplicialTopology.joinPoint_inl</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem joinPoint_inl (x : K.Realization) (y : L.Realization) (t : unitInterval) (v : V) :
+    (joinPoint (x, y, t)).1 (Sum.inl v) = t * x.1 v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L155">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-187a55165f709afe">
+<h3><a href="#d-187a55165f709afe">TopComb.SimplicialTopology.joinPoint_inr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem joinPoint_inr (x : K.Realization) (y : L.Realization) (t : unitInterval) (w : W) :
+    (joinPoint (x, y, t)).1 (Sum.inr w) = (1 - t) * y.1 w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L163">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-dc3c02e737fdf4b7">
+<h3><a href="#d-dc3c02e737fdf4b7">TopComb.SimplicialTopology.joinPoint_eq_iff</a></h3>
+<p>Two triples determine the same point of the realization if and only if they determine the same point of the topological join.</p><pre class="source" tabindex="0"><code>theorem joinPoint_eq_iff {p q : K.Realization × L.Realization × unitInterval} :
+    joinPoint p = joinPoint q ↔ QuotientJoin.mk p = QuotientJoin.mk q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L171">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3b29c1ed68cea735">
+<h3><a href="#d-3b29c1ed68cea735">TopComb.SimplicialTopology.continuous_joinPoint</a></h3>
+<p>The point of the realization of the join depends continuously on the triple if the realization of <code>K</code> is locally compact.</p><pre class="source" tabindex="0"><code>theorem continuous_joinPoint [LocallyCompactSpace K.Realization] :
+    Continuous
+      (joinPoint : K.Realization × L.Realization × unitInterval → (K.join L).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L179">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2e1eda1077f63e10">
+<h3><a href="#d-2e1eda1077f63e10">TopComb.SimplicialTopology.mem_join_sumComm</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_join_sumComm (σ : Finset (V ⊕ W)) :
+    σ.map (Equiv.sumComm V W) ∈ L.join K ↔ σ ∈ K.join L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L250">Source · L250 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L187">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-147fff56ef2eba39">
+<h3><a href="#d-147fff56ef2eba39">TopComb.SimplicialTopology.joinSwapHomeomorph</a></h3>
+<p>The realizations of <code>K * L</code> and of <code>L * K</code> are homeomorphic.</p><pre class="source" tabindex="0"><code>def joinSwapHomeomorph (K : AbstractSimplicialComplex V) (L : AbstractSimplicialComplex W) :
+    (K.join L).Realization ≃ₜ (L.join K).Realization :=
+  realizationHomeomorphOfEquiv (Equiv.sumComm V W) mem_join_sumComm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L258">Source · L258 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L195">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-77d5b213d0ff1e0d">
+<h3><a href="#d-77d5b213d0ff1e0d">TopComb.SimplicialTopology.continuous_joinPoint_right</a></h3>
+<p>The point of the realization of the join depends continuously on the triple if the realization of <code>L</code> is locally compact.</p><pre class="source" tabindex="0"><code>theorem continuous_joinPoint_right [LocallyCompactSpace L.Realization] : Continuous
+    (joinPoint : K.Realization × L.Realization × unitInterval → (K.join L).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L264">Source · L264 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L203">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6fdd1f1bba4475c6">
+<h3><a href="#d-6fdd1f1bba4475c6">TopComb.SimplicialTopology.joinPoint_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinPoint_surjective [Nonempty V] [Nonempty W] :
+    Function.Surjective (joinPoint : K.Realization × L.Realization × unitInterval → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L357">Source · L357 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L211">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-66927f012306df61">
+<h3><a href="#d-66927f012306df61">TopComb.SimplicialTopology.isQuotientMap_joinPoint</a></h3>
+<p>If the point of the realization of the join depends continuously on the triple, then this map is a quotient map.</p><pre class="source" tabindex="0"><code>theorem isQuotientMap_joinPoint [Nonempty V] [Nonempty W] (hF : Continuous
+      (joinPoint : K.Realization × L.Realization × unitInterval → (K.join L).Realization)) :
+    IsQuotientMap
+      (joinPoint : K.Realization × L.Realization × unitInterval → (K.join L).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L366">Source · L366 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L219">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f56c0c54704a84e9">
+<h3><a href="#d-f56c0c54704a84e9">TopComb.SimplicialTopology.joinMap</a></h3>
+<p>The map from the topological join to the realization of the join that is induced by <code>joinPoint</code>.</p><pre class="source" tabindex="0"><code>def joinMap (K : AbstractSimplicialComplex V) (L : AbstractSimplicialComplex W) :
+    QuotientJoin K.Realization L.Realization → (K.join L).Realization :=
+  Quotient.lift (s := joinSetoid K.Realization L.Realization) joinPoint
+    fun _ _ h =&gt; joinPoint_eq_iff.2 (Quotient.sound h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L403">Source · L403 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L227">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0438d0555ba595df">
+<h3><a href="#d-0438d0555ba595df">TopComb.SimplicialTopology.isHomeomorph_joinMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHomeomorph_joinMap [Nonempty V] [Nonempty W] (hF : Continuous
+      (joinPoint : K.Realization × L.Realization × unitInterval → (K.join L).Realization)) :
+    IsHomeomorph (joinMap K L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L408">Source · L408 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L235">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-5be601ff228725a3">
+<h3><a href="#d-5be601ff228725a3">TopComb.SimplicialTopology.joinRealizationHomeomorph</a></h3>
+<p>The realization of a join. If the realization of <code>K</code> is locally compact and both complexes have a vertex, then the topological join of the realizations of <code>K</code> and <code>L</code> is homeomorphic to the realization of the simplicial join.</p><pre class="source" tabindex="0"><code>def joinRealizationHomeomorph (K : AbstractSimplicialComplex V) (L : AbstractSimplicialComplex W)
+    [LocallyCompactSpace K.Realization] [Nonempty V] [Nonempty W] :
+    QuotientJoin K.Realization L.Realization ≃ₜ (K.join L).Realization :=
+  (isHomeomorph_joinMap continuous_joinPoint).homeomorph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L422">Source · L422 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L243">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f6f2606051582ba4">
+<h3><a href="#d-f6f2606051582ba4">TopComb.SimplicialTopology.joinRealizationHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinRealizationHomeomorph_mk [LocallyCompactSpace K.Realization] [Nonempty V] [Nonempty W]
+    (p : K.Realization × L.Realization × unitInterval) :
+    joinRealizationHomeomorph K L (QuotientJoin.mk p) = joinPoint p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L251">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aeacbd44d0810ea0">
+<h3><a href="#d-aeacbd44d0810ea0">TopComb.SimplicialTopology.joinRealizationHomeomorphRight</a></h3>
+<p>The version of <code>joinRealizationHomeomorph</code> in which the realization of the second complex is locally compact.</p><pre class="source" tabindex="0"><code>def joinRealizationHomeomorphRight (K : AbstractSimplicialComplex V)
+    (L : AbstractSimplicialComplex W) [LocallyCompactSpace L.Realization] [Nonempty V]
+    [Nonempty W] : QuotientJoin K.Realization L.Realization ≃ₜ (K.join L).Realization :=
+  (isHomeomorph_joinMap continuous_joinPoint_right).homeomorph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L433">Source · L433 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L259">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b64fdf866facca2c">
+<h3><a href="#d-b64fdf866facca2c">TopComb.SimplicialTopology.joinRealizationHomeomorphRight_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem joinRealizationHomeomorphRight_mk [LocallyCompactSpace L.Realization] [Nonempty V]
+    [Nonempty W] (p : K.Realization × L.Realization × unitInterval) :
+    joinRealizationHomeomorphRight K L (QuotientJoin.mk p) = joinPoint p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L438">Source · L438 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L267">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-921e18295c9a00b9">
+<h3><a href="#d-921e18295c9a00b9">TopComb.SimplicialTopology.locallyCompactSpace_realization_of_finite_faces</a></h3>
+<p>A complex in which every vertex lies in finitely many faces has a locally compact realization.</p><pre class="source" tabindex="0"><code>theorem locallyCompactSpace_realization_of_finite_faces (K : AbstractSimplicialComplex V)
+    (h : ∀ v, {σ ∈ K.faces | v ∈ σ}.Finite) : LocallyCompactSpace K.Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SimplicialTopology/JoinRealization.lean#L444">Source · L444 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SimplicialTopology.lean#L275">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Join.Basic</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.LocallyFinite</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Map</span><a class="ref" href="../../modules/TopComb.Nerve.PosetProduct/">TopComb.Nerve.PosetProduct</a><a class="ref" href="../../modules/TopComb.Spaces.QuotientJoinTopology/">TopComb.Spaces.QuotientJoinTopology</a><a class="ref" href="../../modules/TopComb.Spaces.LinearJoin/">TopComb.Spaces.LinearJoin</a><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Homotopy</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.Realization.Coordinates</span></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SimplicialTopology.ConesAndSuspensions/">TopComb.SimplicialTopology.ConesAndSuspensions</a><a class="ref" href="../../modules/TopComb.SimplicialTopology.HomologyAndConnectivity/">TopComb.SimplicialTopology.HomologyAndConnectivity</a><a class="ref" href="../../modules/TopComb.SimplicialTopology.OrderComplexProducts/">TopComb.SimplicialTopology.OrderComplexProducts</a><a class="ref" href="../../modules/TopComb.SimplicialTopology.Overview/">TopComb.SimplicialTopology.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

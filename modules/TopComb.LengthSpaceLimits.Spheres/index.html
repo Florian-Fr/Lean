@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LengthSpaceLimits.Spheres · TopComb</title>
+<meta name="description" content="Lean module TopComb.LengthSpaceLimits.Spheres of TopComb. Spheres with a small ball removed. The unit sphere of a Euclidean space E, with the angular metric, minus an open ball of radius r, with its inner metric.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.LengthSpaceLimits.Spheres/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LengthSpaceLimits.Spheres">
+<meta property="og:description" content="Lean module TopComb.LengthSpaceLimits.Spheres of TopComb. Spheres with a small ball removed. The unit sphere of a Euclidean space E, with the angular metric, minus an open ball of radius r, with its inner metric.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.LengthSpaceLimits.Spheres/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LengthSpaceLimits.Spheres">
+<meta name="twitter:description" content="Lean module TopComb.LengthSpaceLimits.Spheres of TopComb. Spheres with a small ball removed. The unit sphere of a Euclidean space E, with the angular metric, minus an open ball of radius r, with its inner metric.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Spheres</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Spheres with a small ball removed</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The unit sphere of a Euclidean space <code>E</code>, with the angular metric, minus an open ball of radius <code>r</code>, with its inner metric. If the sphere has dimension at least <code>2</code>, then these spaces converge to the sphere for <code>r → 0</code>: two points of the boundary of the ball are joined by a curve of length at most <code>5 r</code> in the boundary. For the circle they do not converge to the circle: they are segments of length <code>2π - 2r</code>, and the diameter of the circle is <code>π</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LengthSpaceLimits.Spheres</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 12 of the 12 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6cf318122ce7a744">
+<h3><a href="#d-6cf318122ce7a744">TopComb.LengthSpaceLimits.parallel</a></h3>
+<p>The points at distance <code>r</code> from <code>p</code>, parametrized by the directions at <code>p</code>.</p><pre class="source" tabindex="0"><code>noncomputable def parallel (u : AngSphere (ℝ ∙ (p : E))ᗮ) : AngSphere E :=
+  ⟨Real.cos r • (p : E) + Real.sin r • ((u : (ℝ ∙ (p : E))ᗮ) : E), by
+    have h1 : ⟪Real.cos r • (p : E), Real.sin r • ((u : (ℝ ∙ (p : E))ᗮ) : E)⟫ = 0 := by
+      rw [inner_smul_left, inner_smul_right,
+        Submodule.mem_orthogonal_singleton_iff_inner_right.1 (u : (ℝ ∙ (p : E))ᗮ).2]
+      simp
+    have h2 : ‖((u : (ℝ ∙ (p : E))ᗮ) : E)‖ = 1 := AngSphere.coe_norm u
+    have h3 := norm_add_sq_real (Real.cos r • (p : E)) (Real.sin r • ((u : (ℝ ∙ (p : E))ᗮ) : E))
+    rw [h1, norm_smul, norm_smul, h2, AngSphere.coe_norm, mul_one, mul_one, Real.norm_eq_abs,
+      Real.norm_eq_abs, sq_abs, sq_abs, mul_zero, add_zero, Real.cos_sq_add_sin_sq] at h3
+    rw [mem_sphere_zero_iff_norm]
+    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h3⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-11e035ecfa97e4e0">
+<h3><a href="#d-11e035ecfa97e4e0">TopComb.LengthSpaceLimits.coe_parallel</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_parallel (u : AngSphere (ℝ ∙ (p : E))ᗮ) :
+    (parallel p r u : E) = Real.cos r • (p : E) + Real.sin r • ((u : (ℝ ∙ (p : E))ᗮ) : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L62">Source · L62 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-604863c36bf4f614">
+<h3><a href="#d-604863c36bf4f614">TopComb.LengthSpaceLimits.dist_parallel</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_parallel (h0 : 0 ≤ r) (hπ : r ≤ π) (u : AngSphere (ℝ ∙ (p : E))ᗮ) :
+    dist (parallel p r u) p = r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L65">Source · L65 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f7e8fccc2332d276">
+<h3><a href="#d-f7e8fccc2332d276">TopComb.LengthSpaceLimits.dist_parallel_parallel_le</a></h3>
+<p>The parametrization of the points at distance <code>r</code> is Lipschitz with a constant that is proportional to <code>r</code>.</p><pre class="source" tabindex="0"><code>theorem dist_parallel_parallel_le (h0 : 0 ≤ r) (hπ : r ≤ π) (u v : AngSphere (ℝ ∙ (p : E))ᗮ) :
+    dist (parallel p r u) (parallel p r v) ≤ π / 2 * r * dist u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L74">Source · L74 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0097a1627acdfbff">
+<h3><a href="#d-0097a1627acdfbff">TopComb.LengthSpaceLimits.exists_parallel_eq</a></h3>
+<p>Every point at distance <code>r ∈ (0, π)</code> from <code>p</code> is in the image of the parametrization.</p><pre class="source" tabindex="0"><code>theorem exists_parallel_eq (h0 : 0 &lt; r) (hπ : r &lt; π) {x : AngSphere E} (hx : dist x p = r) :
+    ∃ u, parallel p r u = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L93">Source · L93 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b926ea079309c3b8">
+<h3><a href="#d-b926ea079309c3b8">TopComb.LengthSpaceLimits.finrank_orthogonal_angSphere</a></h3>
+<p>The dimension of the space of directions at a point of the sphere.</p><pre class="source" tabindex="0"><code>theorem finrank_orthogonal_angSphere (p : AngSphere E) :
+    finrank ℝ (ℝ ∙ (p : E))ᗮ + 1 = finrank ℝ E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L125">Source · L125 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a5b69282d5e00840">
+<h3><a href="#d-a5b69282d5e00840">TopComb.LengthSpaceLimits.intrinsicEDist_sphere_ballComplement_le</a></h3>
+<p>Two points of the boundary of a ball of radius <code>r</code> in a sphere of dimension at least <code>2</code> have inner distance at most <code>5 r</code> in the complement of the ball.</p><pre class="source" tabindex="0"><code>theorem intrinsicEDist_sphere_ballComplement_le (hE : 3 ≤ finrank ℝ E) (p : AngSphere E) {r : ℝ}
+    (h0 : 0 &lt; r) (hπ : r &lt; π) (x y : ((ball p r)ᶜ : Set (AngSphere E)))
+    (hx : (x : AngSphere E) ∈ closure (ball p r)) (hy : (y : AngSphere E) ∈ closure (ball p r)) :
+    intrinsicEDist x y ≤ ENNReal.ofReal (5 * r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L133">Source · L133 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4a2c426ee5edb9d1">
+<h3><a href="#d-4a2c426ee5edb9d1">TopComb.LengthSpaceLimits.exists_mem_sphere_ballComplement</a></h3>
+<p>Every point of a sphere of positive dimension has distance at most <code>2 r</code> from the complement of a given ball of radius <code>r</code>.</p><pre class="source" tabindex="0"><code>theorem exists_mem_sphere_ballComplement (hE : 2 ≤ finrank ℝ E) (p : AngSphere E) {r : ℝ}
+    (h0 : 0 &lt; r) (hπ : r &lt; π) (x : AngSphere E) : ∃ y ∈ (ball p r)ᶜ, dist y x ≤ 2 * r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L169">Source · L169 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-5c5d55b7bca2df14">
+<h3><a href="#d-5c5d55b7bca2df14">TopComb.LengthSpaceLimits.tendsto_sphere_ballComplement</a></h3>
+<p>Spheres with a small ball removed (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Exercise 7.5.2 (1)). Let <code>Y i</code> be the unit sphere of a Euclidean space of dimension at least three, minus the open ball of radius <code>r i &gt; 0</code> about <code>p i</code>, with the inner metric. If <code>r i → 0</code>, then the spaces <code>Y i</code> converge to the sphere.</p><pre class="source" tabindex="0"><code>theorem tendsto_sphere_ballComplement (hE : 3 ≤ finrank ℝ E) {ι : Type*} {l : Filter ι}
+    (p : ι → AngSphere E) {r : ι → ℝ} (h0 : ∀ i, 0 &lt; r i) (hr : Tendsto r l (𝓝 0))
+    {Y : ι → Type*} [∀ i, MetricSpace (Y i)]
+    (e : ∀ i, Y i ≃ ((ball (p i) (r i))ᶜ : Set (AngSphere E)))
+    (he : ∀ i y y&#39;, edist y y&#39; = intrinsicEDist (e i y) (e i y&#39;)) :
+    Tendsto (fun i ↦ correspondenceEGHDist (Y i) (AngSphere E)) l (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaceLimits.lean#L51">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2c4e3ef51f5a3ae2">
+<h3><a href="#d-2c4e3ef51f5a3ae2">TopComb.LengthSpaceLimits.intrinsicEDist_sphere_ballComplement_neg_ne_top</a></h3>
+<p>Every point of the sphere minus an open ball about <code>p</code> is joined to <code>-p</code> by a curve in this set.</p><pre class="source" tabindex="0"><code>theorem intrinsicEDist_sphere_ballComplement_neg_ne_top (hE : 2 ≤ finrank ℝ E) (p : AngSphere E)
+    {r : ℝ} (x y : ((ball p r)ᶜ : Set (AngSphere E))) (hy : (y : AngSphere E) = -p) :
+    intrinsicEDist x y ≠ ∞</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L205">Source · L205 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d59534d33d6fd9c9">
+<h3><a href="#d-d59534d33d6fd9c9">TopComb.LengthSpaceLimits.exists_metricSpace_sphere_ballComplement</a></h3>
+<p>The inner distance of the sphere of dimension at least <code>1</code> minus an open ball is a metric.</p><pre class="source" tabindex="0"><code>theorem exists_metricSpace_sphere_ballComplement (hE : 2 ≤ finrank ℝ E) (p : AngSphere E) {r : ℝ}
+    (hπ : r ≤ π) :
+    ∃ m : MetricSpace ((ball p r)ᶜ : Set (AngSphere E)), ∀ x y, m.edist x y = intrinsicEDist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L220">Source · L220 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaceLimits.lean#L59">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e4f3d12e631a152d">
+<h3><a href="#d-e4f3d12e631a152d">TopComb.LengthSpaceLimits.exists_le_intrinsicEDist_circle</a></h3>
+<p>In the circle minus the open ball of radius <code>r</code> about <code>p</code> there are two points whose inner distance is at least <code>2 (π - r)</code>: every curve between the two ends passes through <code>-p</code>.</p><pre class="source" tabindex="0"><code>theorem exists_le_intrinsicEDist_circle (hE : finrank ℝ E = 2) (p : AngSphere E) {r : ℝ}
+    (h0 : 0 &lt; r) (hπ : r &lt; π) : ∃ x y : ((ball p r)ᶜ : Set (AngSphere E)),
+      ENNReal.ofReal (2 * (π - r)) ≤ intrinsicEDist x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L244">Source · L244 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3ac7a67a9edee2cf">
+<h3><a href="#d-3ac7a67a9edee2cf">TopComb.LengthSpaceLimits.not_tendsto_circle_ballComplement</a></h3>
+<p>The circle with a small arc removed (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Exercise 7.5.2 (2)). Let <code>Y i</code> be the unit circle minus the open ball of radius <code>r i</code> about <code>p i</code>, with the inner metric. If <code>r i → 0</code>, then the spaces <code>Y i</code> do not converge to the circle. It is enough that <code>0 &lt; r i ≤ 1</code> for all <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem not_tendsto_circle_ballComplement (hE : finrank ℝ E = 2) {ι : Type*} {l : Filter ι}
+    [l.NeBot] (p : ι → AngSphere E) {r : ι → ℝ} (h0 : ∀ i, 0 &lt; r i) (hr : ∀ i, r i ≤ 1)
+    {Y : ι → Type*} [∀ i, MetricSpace (Y i)]
+    (e : ∀ i, Y i ≃ ((ball (p i) (r i))ᶜ : Set (AngSphere E)))
+    (he : ∀ i y y&#39;, edist y y&#39; = intrinsicEDist (e i y) (e i y&#39;)) :
+    ¬Tendsto (fun i ↦ correspondenceEGHDist (Y i) (AngSphere E)) l (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaceLimits/Spheres.lean#L319">Source · L319 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaceLimits.lean#L67">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Discontinuity.AngularSphere/">TopComb.Discontinuity.AngularSphere</a><a class="ref" href="../../modules/TopComb.LengthSpaceLimits.RemovedSets/">TopComb.LengthSpaceLimits.RemovedSets</a><span class="ref muted">Mathlib.Analysis.Real.Pi.Bounds</span><a class="ref" href="../../modules/TopComb.AlexandrovSpaces.Spheres/">TopComb.AlexandrovSpaces.Spheres</a><a class="ref" href="../../modules/TopComb.MetricConvergence.GromovHausdorffDistance/">TopComb.MetricConvergence.GromovHausdorffDistance</a><a class="ref" href="../../modules/TopComb.MetricGluing.IntrinsicSpace/">TopComb.MetricGluing.IntrinsicSpace</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LengthSpaceLimits.Overview/">TopComb.LengthSpaceLimits.Overview</a><a class="ref" href="../../modules/MetricGeometry.Chapter7.Section5LengthSpaces/">MetricGeometry.Chapter7.Section5LengthSpaces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

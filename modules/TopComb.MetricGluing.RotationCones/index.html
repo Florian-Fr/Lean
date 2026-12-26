@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricGluing.RotationCones · TopComb</title>
+<meta name="description" content="Lean module TopComb.MetricGluing.RotationCones of TopComb. Quotients of the plane by finite groups of rotations. For k ≥ 2 the quotient of the plane by the group of the k rotations about the origin by the multiples of the angle 2 π / k is isometric …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MetricGluing.RotationCones/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MetricGluing.RotationCones">
+<meta property="og:description" content="Lean module TopComb.MetricGluing.RotationCones of TopComb. Quotients of the plane by finite groups of rotations. For k ≥ 2 the quotient of the plane by the group of the k rotations about the origin by the multiples of the angle 2 π / k is isometric …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MetricGluing.RotationCones/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MetricGluing.RotationCones">
+<meta name="twitter:description" content="Lean module TopComb.MetricGluing.RotationCones of TopComb. Quotients of the plane by finite groups of rotations. For k ≥ 2 the quotient of the plane by the group of the k rotations about the origin by the multiples of the angle 2 π / k is isometric …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RotationCones</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Quotients of the plane by finite groups of rotations</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For <code>k ≥ 2</code> the quotient of the plane by the group of the <code>k</code> rotations about the origin by the multiples of the angle <code>2 π / k</code> is isometric to the cone <code>x² + y² = z² / (k² - 1)</code>, <code>z ≥ 0</code>, with the intrinsic metric (<code>rotationConeIsometryEquiv</code>). The plane is <code>ℂ</code>, and the rotations are the multiplications by the <code>k</code>-th roots of unity.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricGluing.RotationCones</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 4 of the 4 measured in this module are used.</p><section class="declaration" data-item id="d-dfd78f76efa9e1c8">
+<h3><a href="#d-dfd78f76efa9e1c8">TopComb.MetricGluing.rotationConeMap</a></h3>
+<p>The point of the cone with the coordinates of <code>z</code> in the plane: its distance from the apex is <code>‖z‖</code>, and its angle is <code>k</code> times the angle of <code>z</code>.</p><pre class="source" tabindex="0"><code>def rotationConeMap (hk : 2 ≤ k) (z : ℂ) : cone (1 / ((k : ℝ) ^ 2 - 1)) :=
+  ⟨point3 ((‖z‖ / k : ℝ) * (z / ‖z‖) ^ k) (√(1 - 1 / (k : ℝ) ^ 2) * ‖z‖), by
+    have h1 := one_lt_sq hk
+    have h0 : (k : ℝ) ≠ 0 := by positivity
+    refine ⟨?_, mul_nonneg (Real.sqrt_nonneg _) (norm_nonneg z)⟩
+    rw [point3_fst, point3_snd, mul_pow _ ‖z‖, ← slope, slope_sq hk]
+    rcases eq_or_ne z 0 with rfl | hz
+    · simp
+    · rw [norm_mul, norm_pow, ← unitOf, norm_unitOf hz, one_pow, mul_one, Complex.norm_real,
+        Real.norm_of_nonneg (by positivity)]
+      have h2 : (k : ℝ) ^ 2 - 1 ≠ 0 := (sub_pos.2 h1).ne&#39;
+      field_simp⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a52908095face28">
+<h3><a href="#d-8a52908095face28">TopComb.MetricGluing.lipschitzWith_rotationConeMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem lipschitzWith_rotationConeMap (hk : 2 ≤ k) : LipschitzWith 1 (rotationConeMap hk)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean#L133">Source · L133 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-ea8d71eaa2c35758">
+<h3><a href="#d-ea8d71eaa2c35758">TopComb.MetricGluing.surjective_rotationConeMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem surjective_rotationConeMap (hk : 2 ≤ k) : Function.Surjective (rotationConeMap hk)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean#L149">Source · L149 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7d38f372b8bf8b6e">
+<h3><a href="#d-7d38f372b8bf8b6e">TopComb.MetricGluing.rotationConeMap_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem rotationConeMap_eq_iff (hk : 2 ≤ k) {z w : ℂ} :
+    rotationConeMap hk z = rotationConeMap hk w ↔ ∃ ζ : ℂ, ζ ^ k = 1 ∧ z = ζ * w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean#L179">Source · L179 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-894116cf94043c1f">
+<h3><a href="#d-894116cf94043c1f">TopComb.MetricGluing.eventually_exists_rotationConeMap_eq</a></h3>
+<p>Near each of its values the map to the cone is almost isometric.</p><pre class="source" tabindex="0"><code>theorem eventually_exists_rotationConeMap_eq (hk : 2 ≤ k) (z : ℂ) (C : ℝ≥0) (hC : 1 &lt; C) :
+    ∀ᶠ q in 𝓝 (rotationConeMap hk z), ∃ w, rotationConeMap hk w = q ∧
+      edist z w ≤ C * edist (rotationConeMap hk z) q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean#L210">Source · L210 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f1f02b0a98b04d0e">
+<h3><a href="#d-f1f02b0a98b04d0e">TopComb.MetricGluing.rotationConeIsometryEquiv</a></h3>
+<p>The quotient of the plane by a finite group of rotations is a cone (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Example 3.3.9). For <code>k ≥ 2</code> glue each point <code>w</code> of <code>ℂ</code> with the points <code>ζ w</code> for the <code>k</code>-th roots of unity <code>ζ</code>. The result is isometric to the cone <code>x² + y² = z² / (k² - 1)</code>, <code>z ≥ 0</code>, with the intrinsic metric.</p><pre class="source" tabindex="0"><code>def rotationConeIsometryEquiv (hk : 2 ≤ k) :
+    MetricQuotient (fun z w : ℂ =&gt; ∃ ζ : ℂ, ζ ^ k = 1 ∧ z = ζ * w) ≃ᵢ
+      IntrinsicSpace (cone (1 / ((k : ℝ) ^ 2 - 1))) :=
+  quotientIsometryEquivIntrinsicSpace (lipschitzWith_rotationConeMap hk)
+    (surjective_rotationConeMap hk) (eventually_exists_rotationConeMap_eq hk)
+    (fun _ _ =&gt; (rotationConeMap_eq_iff hk).2)
+    fun _ _ h =&gt; gluingEDist_eq_zero_of_rel ((rotationConeMap_eq_iff hk).1 h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGluing/RotationCones.lean#L328">Source · L328 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGluing.lean#L603">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricGluing.ConeAndCylinder/">TopComb.MetricGluing.ConeAndCylinder</a><span class="ref muted">Mathlib.Analysis.Complex.Polynomial.Basic</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MetricGluing.Overview/">TopComb.MetricGluing.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

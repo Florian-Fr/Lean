@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LengthSpaces.CurvatureBounds · TopComb</title>
+<meta name="description" content="Lean module TopComb.LengthSpaces.CurvatureBounds of TopComb. Curvature bounds for metric spaces. Let κ be a real number.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.LengthSpaces.CurvatureBounds/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LengthSpaces.CurvatureBounds">
+<meta property="og:description" content="Lean module TopComb.LengthSpaces.CurvatureBounds of TopComb. Curvature bounds for metric spaces. Let κ be a real number.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.LengthSpaces.CurvatureBounds/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LengthSpaces.CurvatureBounds">
+<meta name="twitter:description" content="Lean module TopComb.LengthSpaces.CurvatureBounds of TopComb. Curvature bounds for metric spaces. Let κ be a real number.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CurvatureBounds</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Curvature bounds for metric spaces</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>κ</code> be a real number. A metric space has curvature at most <code>κ</code> in the large, or is a CAT(κ) space, if the distance from a vertex of a geodesic triangle to a point of the opposite side is at most the corresponding distance in a triangle with the same side lengths in the plane of constant curvature <code>κ</code>. It has curvature at least <code>κ</code> in the large, or is a CBB(κ) space, if this distance is at least the distance in the plane. This file contains the definitions, in the large and locally, and…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LengthSpaces.CurvatureBounds</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 44 of the 45 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c57c5938d1fb3fad">
+<h3><a href="#d-c57c5938d1fb3fad">TopComb.LengthSpaces.IsCATOn</a></h3>
+<p>Curvature at most <code>κ</code> on a set <code>U</code> in the sense of comparison triangles: two points of <code>U</code> at distance less than <code>π / √κ</code> are joined by a geodesic segment of <code>X</code>, and for <code>x</code>, <code>y</code>, <code>z</code> in <code>U</code> such that the triangle has perimeter less than <code>2π / √κ</code>, a point <code>m</code> between <code>x</code> and <code>y</code> is at most as far from <code>z</code> as the corresponding point in the triangle with the same sides in the plane of curvature <code>κ</code>. For <code>κ ≤ 0</code> there is no condition on the distances and perimeters.</p><pre class="source" tabindex="0"><code>structure IsCATOn (κ : ℝ) (U : Set X) : Prop where
+  exists_isGeodesicSegment {x y : X} (hx : x ∈ U) (hy : y ∈ U) (h : √κ * dist x y &lt; π) :
+    ∃ γ : ℝ → X, IsGeodesicSegment γ x y
+  dist_le {x y z m : X} (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U) (hm : dist x m + dist m y = dist x y)
+    (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    dist z m ≤ cevianDist κ (dist z x) (dist z y) (dist x m) (dist m y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fed2a175ea0fc86">
+<h3><a href="#d-8fed2a175ea0fc86">TopComb.LengthSpaces.IsCBBOn</a></h3>
+<p>Curvature at least <code>κ</code> on a set <code>U</code> in the sense of comparison triangles: two points of <code>U</code> at distance less than <code>π / √κ</code> are joined by a geodesic segment of <code>X</code>, and for <code>x</code>, <code>y</code>, <code>z</code> in <code>U</code> such that the triangle has perimeter less than <code>2π / √κ</code>, a point <code>m</code> between <code>x</code> and <code>y</code> is at least as far from <code>z</code> as the corresponding point in the triangle with the same sides in the plane of curvature <code>κ</code>. For <code>κ ≤ 0</code> there is no condition on the distances and perimeters.</p><pre class="source" tabindex="0"><code>structure IsCBBOn (κ : ℝ) (U : Set X) : Prop where
+  exists_isGeodesicSegment {x y : X} (hx : x ∈ U) (hy : y ∈ U) (h : √κ * dist x y &lt; π) :
+    ∃ γ : ℝ → X, IsGeodesicSegment γ x y
+  le_dist {x y z m : X} (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U) (hm : dist x m + dist m y = dist x y)
+    (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    cevianDist κ (dist z x) (dist z y) (dist x m) (dist m y) ≤ dist z m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8a879ca38c62f85">
+<h3><a href="#d-e8a879ca38c62f85">TopComb.LengthSpaces.IsCATSpace</a></h3>
+<p>CAT(κ) spaces, or spaces of curvature at most <code>κ</code> in the large (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 4.6.6): the triangle comparison holds for all triangles of perimeter less than <code>2π / √κ</code>. For <code>κ = 0</code> this is TauCeti's <code>IsCATZeroSpace</code> (<code>isCATSpace_zero_iff</code>).</p><pre class="source" tabindex="0"><code>class IsCATSpace (κ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop where
+  isCATOn_univ : IsCATOn κ (univ : Set X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8568ed65ac7db382">
+<h3><a href="#d-8568ed65ac7db382">TopComb.LengthSpaces.IsCBBSpace</a></h3>
+<p>CBB(κ) spaces, or spaces of curvature at least <code>κ</code> in the large (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 4.6.6): the triangle comparison holds for all triangles of perimeter less than <code>2π / √κ</code>. For <code>κ = 0</code> this is TauCeti's <code>IsCBBZeroSpace</code> (<code>isCBBSpace_zero_iff</code>). For <code>κ &gt; 0</code> the definition contains no bound for the diameter. Lines, rays, segments longer than <code>π / √κ</code> and circles longer than <code>2π / √κ</code> satisfy it, because their triangles of perimeter less than <code>2π / √κ</code> are degenerate; some authors exclude these spaces. A statement that needs <code>dist x y ≤ π / √κ</code> has this inequality as a hypothesis.</p><pre class="source" tabindex="0"><code>class IsCBBSpace (κ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop where
+  isCBBOn_univ : IsCBBOn κ (univ : Set X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63cbd12be662ff0a">
+<h3><a href="#d-63cbd12be662ff0a">TopComb.LengthSpaces.CurvatureLE</a></h3>
+<p>Spaces of curvature at most <code>κ</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definitions 4.6.2 and 9.1.1): every point has a neighbourhood in which the triangle comparison with the plane of curvature <code>κ</code> holds.</p><pre class="source" tabindex="0"><code>class CurvatureLE (κ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop where
+  exists_isCATOn (p : X) : ∃ U ∈ nhds p, IsCATOn κ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-761127fd15e618db">
+<h3><a href="#d-761127fd15e618db">TopComb.LengthSpaces.CurvatureGE</a></h3>
+<p>Spaces of curvature at least <code>κ</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 4.6.2): every point has a neighbourhood in which the triangle comparison with the plane of curvature <code>κ</code> holds.</p><pre class="source" tabindex="0"><code>class CurvatureGE (κ : ℝ) (X : Type*) [PseudoMetricSpace X] : Prop where
+  exists_isCBBOn (p : X) : ∃ U ∈ nhds p, IsCBBOn κ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92f6c2483560086d">
+<h3><a href="#d-92f6c2483560086d">TopComb.LengthSpaces.IsCATOn.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCATOn.mono (h : IsCATOn κ V) (hUV : U ⊆ V) : IsCATOn κ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L115">Source · L115 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-63c48f798f605df0">
+<h3><a href="#d-63c48f798f605df0">TopComb.LengthSpaces.IsCBBOn.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCBBOn.mono (h : IsCBBOn κ V) (hUV : U ⊆ V) : IsCBBOn κ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L119">Source · L119 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4006b0a6cd52ac8f">
+<h3><a href="#d-4006b0a6cd52ac8f">TopComb.LengthSpaces.IsCATSpace.isCATOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCATSpace.isCATOn [h : IsCATSpace κ X] (U : Set X) : IsCATOn κ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L123">Source · L123 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7f78d009db2632cf">
+<h3><a href="#d-7f78d009db2632cf">TopComb.LengthSpaces.IsCBBSpace.isCBBOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCBBSpace.isCBBOn [h : IsCBBSpace κ X] (U : Set X) : IsCBBOn κ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L126">Source · L126 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-98ed12b81fe85cc4">
+<h3><a href="#d-98ed12b81fe85cc4">TopComb.LengthSpaces.CurvatureLE.exists_ball</a></h3>
+<pre class="source" tabindex="0"><code>theorem CurvatureLE.exists_ball [CurvatureLE κ X] (p : X) :
+    ∃ r &gt; 0, IsCATOn κ (Metric.ball p r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L135">Source · L135 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-dd62d89766a31259">
+<h3><a href="#d-dd62d89766a31259">TopComb.LengthSpaces.CurvatureGE.exists_ball</a></h3>
+<pre class="source" tabindex="0"><code>theorem CurvatureGE.exists_ball [CurvatureGE κ X] (p : X) :
+    ∃ r &gt; 0, IsCBBOn κ (Metric.ball p r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L141">Source · L141 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8485ac4738d71f33">
+<h3><a href="#d-8485ac4738d71f33">TopComb.LengthSpaces.IsCATSpace.isGeodesicSpace</a></h3>
+<p>For <code>κ ≤ 0</code> a CAT(κ) space is a geodesic space.</p><pre class="source" tabindex="0"><code>theorem IsCATSpace.isGeodesicSpace [IsCATSpace κ X] (hκ : κ ≤ 0) : IsGeodesicSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L148">Source · L148 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a1716655c41925e8">
+<h3><a href="#d-a1716655c41925e8">TopComb.LengthSpaces.IsCBBSpace.isGeodesicSpace</a></h3>
+<p>For <code>κ ≤ 0</code> a CBB(κ) space is a geodesic space.</p><pre class="source" tabindex="0"><code>theorem IsCBBSpace.isGeodesicSpace [IsCBBSpace κ X] (hκ : κ ≤ 0) : IsGeodesicSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L153">Source · L153 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f9a7094e4ee2f760">
+<h3><a href="#d-f9a7094e4ee2f760">TopComb.LengthSpaces.isModelTriangle_dist</a></h3>
+<p>The sides <code>[z, x]</code>, <code>[x, y]</code>, <code>[z, y]</code> of a triangle of small perimeter are the sides of a triangle in the model plane.</p><pre class="source" tabindex="0"><code>theorem isModelTriangle_dist {x y z : X} (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    IsModelTriangle κ (dist z x) (dist x y) (dist z y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L161">Source · L161 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9c76818a84fb71ba">
+<h3><a href="#d-9c76818a84fb71ba">TopComb.LengthSpaces.isModelTriangle_dist_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem isModelTriangle_dist_add {x y z m : X} (hm : dist x m + dist m y = dist x y)
+    (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    IsModelTriangle κ (dist z x) (dist x m + dist m y) (dist z y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L171">Source · L171 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0a30163933df42df">
+<h3><a href="#d-0a30163933df42df">TopComb.LengthSpaces.perimeter_left_lt</a></h3>
+<p>A point <code>m</code> between <code>x</code> and <code>y</code> cuts off a triangle of at most the same perimeter.</p><pre class="source" tabindex="0"><code>theorem perimeter_left_lt {x y z m : X} (hm : dist x m + dist m y = dist x y)
+    (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    √κ * (dist x m + dist m z + dist z x) &lt; 2 * π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L177">Source · L177 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a4dbf799c1345f84">
+<h3><a href="#d-a4dbf799c1345f84">TopComb.LengthSpaces.perimeter_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem perimeter_swap {x y z : X} (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    √κ * (dist y x + dist x z + dist z y) &lt; 2 * π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L183">Source · L183 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d2136a19d59c96cd">
+<h3><a href="#d-d2136a19d59c96cd">TopComb.LengthSpaces.perimeter_rotate</a></h3>
+<pre class="source" tabindex="0"><code>theorem perimeter_rotate {x y z : X} (h : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    √κ * (dist y z + dist z x + dist x y) &lt; 2 * π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L189">Source · L189 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f02e47b45377b258">
+<h3><a href="#d-f02e47b45377b258">TopComb.LengthSpaces.between_swap</a></h3>
+<pre class="source" tabindex="0"><code>theorem between_swap {x y m : X} (hm : dist x m + dist m y = dist x y) :
+    dist y m + dist m x = dist y x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L194">Source · L194 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-cdf02cdd571839cf">
+<h3><a href="#d-cdf02cdd571839cf">TopComb.LengthSpaces.IsCATOn.dist_apply_le</a></h3>
+<p>The comparison in a CAT(κ) space for a point of a geodesic segment.</p><pre class="source" tabindex="0"><code>theorem IsCATOn.dist_apply_le (h : IsCATOn κ U) {x y z : X} (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U)
+    (hp : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) {γ : ℝ → X} (hγ : IsGeodesicSegment γ x y)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    dist z (γ t) ≤ cevianDist κ (dist z x) (dist z y) (t * dist x y) ((1 - t) * dist x y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L199">Source · L199 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-cbe7f7c6a36ead17">
+<h3><a href="#d-cbe7f7c6a36ead17">TopComb.LengthSpaces.IsCBBOn.le_dist_apply</a></h3>
+<p>The comparison in a CBB(κ) space for a point of a geodesic segment.</p><pre class="source" tabindex="0"><code>theorem IsCBBOn.le_dist_apply (h : IsCBBOn κ U) {x y z : X} (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U)
+    (hp : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) {γ : ℝ → X} (hγ : IsGeodesicSegment γ x y)
+    {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+    cevianDist κ (dist z x) (dist z y) (t * dist x y) ((1 - t) * dist x y) ≤ dist z (γ t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L207">Source · L207 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3df7f39538f40647">
+<h3><a href="#d-3df7f39538f40647">TopComb.LengthSpaces.isCATSpace_zero_iff</a></h3>
+<p>CAT(0) spaces are TauCeti's CAT(0) spaces, which are defined by the inequality of Bruhat and Tits for midpoints.</p><pre class="source" tabindex="0"><code>theorem isCATSpace_zero_iff {X : Type*} [MetricSpace X] : IsCATSpace 0 X ↔ IsCATZeroSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L231">Source · L231 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L110">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-81895d13d638d5d7">
+<h3><a href="#d-81895d13d638d5d7">TopComb.LengthSpaces.isCBBSpace_zero_iff</a></h3>
+<p>CBB(0) spaces are TauCeti's CBB(0) spaces, which are defined by the reverse of the inequality of Bruhat and Tits for midpoints.</p><pre class="source" tabindex="0"><code>theorem isCBBSpace_zero_iff {X : Type*} [MetricSpace X] : IsCBBSpace 0 X ↔ IsCBBZeroSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L264">Source · L264 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L114">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-58c6f999119da620">
+<h3><a href="#d-58c6f999119da620">TopComb.LengthSpaces.IsCATOn.pi_le_add</a></h3>
+<p>Adjacent comparison angles for curvature at most <code>κ</code>: at a point <code>m ≠ z</code> strictly between <code>x</code> and <code>y</code> the comparison angles towards <code>z</code> add up to at least <code>π</code>.</p><pre class="source" tabindex="0"><code>theorem IsCATOn.pi_le_add (h : IsCATOn κ U) (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U)
+    (hm : dist x m + dist m y = dist x y) (hp : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π)
+    (hxm : 0 &lt; dist x m) (hym : 0 &lt; dist m y) (hzm : 0 &lt; dist z m) :
+    π ≤ compAngle κ (dist z m) (dist x m) (dist z x) +
+    compAngle κ (dist z m) (dist m y) (dist z y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L320">Source · L320 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-972817870da23392">
+<h3><a href="#d-972817870da23392">TopComb.LengthSpaces.IsCBBOn.add_le_pi</a></h3>
+<p>Adjacent comparison angles for curvature at least <code>κ</code>: at a point <code>m ≠ z</code> strictly between <code>x</code> and <code>y</code> the comparison angles towards <code>z</code> add up to at most <code>π</code>.</p><pre class="source" tabindex="0"><code>theorem IsCBBOn.add_le_pi (h : IsCBBOn κ U) (hx : x ∈ U) (hy : y ∈ U) (hz : z ∈ U)
+    (hm : dist x m + dist m y = dist x y) (hp : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π)
+    (hxm : 0 &lt; dist x m) (hym : 0 &lt; dist m y) (hzm : 0 &lt; dist z m) :
+    compAngle κ (dist z m) (dist x m) (dist z x) + compAngle κ (dist z m) (dist m y) (dist z y)
+      ≤ π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L331">Source · L331 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-474678c1ae215fd5">
+<h3><a href="#d-474678c1ae215fd5">TopComb.LengthSpaces.IsCATOn.compAngle_le</a></h3>
+<p>Monotonicity of comparison angles for curvature at most <code>κ</code>. If <code>a'</code> lies between <code>p</code> and <code>a</code>, the comparison angle at <code>p</code> of the triangle with the vertices <code>p</code>, <code>a'</code>, <code>b</code> is at most that of the triangle with the vertices <code>p</code>, <code>a</code>, <code>b</code>.</p><pre class="source" tabindex="0"><code>theorem IsCATOn.compAngle_le (h : IsCATOn κ U) (hpU : p ∈ U) (haU : a ∈ U) (hbU : b ∈ U)
+    (ha : dist p a&#39; + dist a&#39; a = dist p a) (hp : √κ * (dist p a + dist a b + dist b p) &lt; 2 * π)
+    (hb : 0 &lt; dist p b) (ha&#39; : 0 &lt; dist p a&#39;) :
+    compAngle κ (dist p a&#39;) (dist p b) (dist a&#39; b) ≤
+    compAngle κ (dist p a) (dist p b) (dist a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L350">Source · L350 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3b99076ea8264fd6">
+<h3><a href="#d-3b99076ea8264fd6">TopComb.LengthSpaces.IsCBBOn.le_compAngle</a></h3>
+<p>Monotonicity of comparison angles for curvature at least <code>κ</code>. If <code>a'</code> lies between <code>p</code> and <code>a</code>, the comparison angle at <code>p</code> of the triangle with the vertices <code>p</code>, <code>a'</code>, <code>b</code> is at least that of the triangle with the vertices <code>p</code>, <code>a</code>, <code>b</code>.</p><pre class="source" tabindex="0"><code>theorem IsCBBOn.le_compAngle (h : IsCBBOn κ U) (hpU : p ∈ U) (haU : a ∈ U) (hbU : b ∈ U)
+    (ha : dist p a&#39; + dist a&#39; a = dist p a) (hp : √κ * (dist p a + dist a b + dist b p) &lt; 2 * π)
+    (hb : 0 &lt; dist p b) (ha&#39; : 0 &lt; dist p a&#39;) :
+    compAngle κ (dist p a) (dist p b) (dist a b) ≤
+    compAngle κ (dist p a&#39;) (dist p b) (dist a&#39; b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L366">Source · L366 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-92e86ed3f84a01d5">
+<h3><a href="#d-92e86ed3f84a01d5">TopComb.LengthSpaces.IsCATOn.compAngle_le_compAngle</a></h3>
+<p>Comparison for two points on two sides, for curvature at most <code>κ</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 4.3.1 and Exercise 4.3.8). If <code>a'</code> lies between <code>p</code> and <code>a</code>, and <code>b'</code> between <code>p</code> and <code>b</code>, the comparison angle at <code>p</code> for <code>a'</code>, <code>b'</code> is at most that for <code>a</code>, <code>b</code>. The point <code>a'</code> has to belong to the set <code>U</code>.</p><pre class="source" tabindex="0"><code>theorem IsCATOn.compAngle_le_compAngle (h : IsCATOn κ U) (hpU : p ∈ U) (haU : a ∈ U) (hbU : b ∈ U)
+    (haU&#39; : a&#39; ∈ U) (ha : dist p a&#39; + dist a&#39; a = dist p a) (hb : dist p b&#39; + dist b&#39; b = dist p b)
+    (hp : √κ * (dist p a + dist a b + dist b p) &lt; 2 * π) (ha&#39; : 0 &lt; dist p a&#39;)
+    (hb&#39; : 0 &lt; dist p b&#39;) :
+    compAngle κ (dist p a&#39;) (dist p b&#39;) (dist a&#39; b&#39;) ≤
+    compAngle κ (dist p a) (dist p b) (dist a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L383">Source · L383 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6f9aa6b66f799d4e">
+<h3><a href="#d-6f9aa6b66f799d4e">TopComb.LengthSpaces.IsCBBOn.compAngle_le_compAngle</a></h3>
+<p>Comparison for two points on two sides, for curvature at least <code>κ</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 4.3.1 and Exercise 4.3.8). If <code>a'</code> lies between <code>p</code> and <code>a</code>, and <code>b'</code> between <code>p</code> and <code>b</code>, the comparison angle at <code>p</code> for <code>a'</code>, <code>b'</code> is at least that for <code>a</code>, <code>b</code>. The point <code>a'</code> has to belong to the set <code>U</code>.</p><pre class="source" tabindex="0"><code>theorem IsCBBOn.compAngle_le_compAngle (h : IsCBBOn κ U) (hpU : p ∈ U) (haU : a ∈ U) (hbU : b ∈ U)
+    (haU&#39; : a&#39; ∈ U) (ha : dist p a&#39; + dist a&#39; a = dist p a) (hb : dist p b&#39; + dist b&#39; b = dist p b)
+    (hp : √κ * (dist p a + dist a b + dist b p) &lt; 2 * π) (ha&#39; : 0 &lt; dist p a&#39;)
+    (hb&#39; : 0 &lt; dist p b&#39;) :
+    compAngle κ (dist p a) (dist p b) (dist a b) ≤
+    compAngle κ (dist p a&#39;) (dist p b&#39;) (dist a&#39; b&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L402">Source · L402 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f3c9232c9796267d">
+<h3><a href="#d-f3c9232c9796267d">TopComb.LengthSpaces.dist_eq_cevianDist_of_left</a></h3>
+<p>The comparison holds with equality if <code>m</code> has distance zero from the vertex <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem dist_eq_cevianDist_of_left {x y z m : X} (hm : dist x m + dist m y = dist x y)
+    (hp : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) (h0 : dist x m = 0) :
+    dist z m = cevianDist κ (dist z x) (dist z y) (dist x m) (dist m y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L424">Source · L424 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-157f439df7cc42cb">
+<h3><a href="#d-157f439df7cc42cb">TopComb.LengthSpaces.dist_eq_cevianDist_of_right</a></h3>
+<p>The comparison holds with equality if <code>m</code> has distance zero from the vertex <code>y</code>.</p><pre class="source" tabindex="0"><code>theorem dist_eq_cevianDist_of_right {x y z m : X} (hm : dist x m + dist m y = dist x y)
+    (hp : √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) (h0 : dist m y = 0) :
+    dist z m = cevianDist κ (dist z x) (dist z y) (dist x m) (dist m y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L442">Source · L442 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-362a860df1fa51a4">
+<h3><a href="#d-362a860df1fa51a4">TopComb.LengthSpaces.isCATOn_iff_pi_le</a></h3>
+<p>The angle form of the bound <code>≤ κ</code>. Curvature at most <code>κ</code> on <code>U</code> means: short segments exist, and at every point <code>m ≠ z</code> strictly between <code>x</code> and <code>y</code> the comparison angles towards <code>z</code> add up to at least <code>π</code>.</p><pre class="source" tabindex="0"><code>theorem isCATOn_iff_pi_le : IsCATOn κ U ↔
+    (∀ x ∈ U, ∀ y ∈ U, √κ * dist x y &lt; π → ∃ γ : ℝ → X, IsGeodesicSegment γ x y) ∧
+    ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, ∀ m, dist x m + dist m y = dist x y →
+      √κ * (dist x y + dist y z + dist z x) &lt; 2 * π → 0 &lt; dist x m → 0 &lt; dist m y → 0 &lt; dist z m →
+      π ≤ compAngle κ (dist z m) (dist x m) (dist z x) +
+        compAngle κ (dist z m) (dist m y) (dist z y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L451">Source · L451 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L122">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6cd91785ece2f39a">
+<h3><a href="#d-6cd91785ece2f39a">TopComb.LengthSpaces.isCBBOn_iff_le_pi</a></h3>
+<p>The angle form of the bound <code>≥ κ</code>. Curvature at least <code>κ</code> on <code>U</code> means: short segments exist, and at every point <code>m ≠ z</code> strictly between <code>x</code> and <code>y</code> the comparison angles towards <code>z</code> add up to at most <code>π</code>.</p><pre class="source" tabindex="0"><code>theorem isCBBOn_iff_le_pi : IsCBBOn κ U ↔
+    (∀ x ∈ U, ∀ y ∈ U, √κ * dist x y &lt; π → ∃ γ : ℝ → X, IsGeodesicSegment γ x y) ∧
+    ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, ∀ m, dist x m + dist m y = dist x y →
+      √κ * (dist x y + dist y z + dist z x) &lt; 2 * π → 0 &lt; dist x m → 0 &lt; dist m y → 0 &lt; dist z m →
+      compAngle κ (dist z m) (dist x m) (dist z x) +
+        compAngle κ (dist z m) (dist m y) (dist z y) ≤ π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L473">Source · L473 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L130">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-10efb42a2a0116ad">
+<h3><a href="#d-10efb42a2a0116ad">TopComb.LengthSpaces.isCATOn_iff_compAngle_le</a></h3>
+<p>The monotonicity form of the bound <code>≤ κ</code>. Curvature at most <code>κ</code> on <code>U</code> means: short segments exist, and the comparison angle at <code>p</code> of a triangle with vertices <code>p</code>, <code>a</code>, <code>b</code> does not increase if <code>a</code> moves towards <code>p</code> on a shortest path.</p><pre class="source" tabindex="0"><code>theorem isCATOn_iff_compAngle_le : IsCATOn κ U ↔
+    (∀ x ∈ U, ∀ y ∈ U, √κ * dist x y &lt; π → ∃ γ : ℝ → X, IsGeodesicSegment γ x y) ∧
+    ∀ p ∈ U, ∀ a ∈ U, ∀ b ∈ U, ∀ a&#39;, dist p a&#39; + dist a&#39; a = dist p a →
+      √κ * (dist p a + dist a b + dist b p) &lt; 2 * π → 0 &lt; dist p b → 0 &lt; dist p a&#39; →
+      compAngle κ (dist p a&#39;) (dist p b) (dist a&#39; b) ≤
+      compAngle κ (dist p a) (dist p b) (dist a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L507">Source · L507 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L118">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-802aa6fb4485abb2">
+<h3><a href="#d-802aa6fb4485abb2">TopComb.LengthSpaces.isCBBOn_iff_le_compAngle</a></h3>
+<p>The monotonicity form of the bound <code>≥ κ</code>. Curvature at least <code>κ</code> on <code>U</code> means: short segments exist, and the comparison angle at <code>p</code> of a triangle with vertices <code>p</code>, <code>a</code>, <code>b</code> does not decrease if <code>a</code> moves towards <code>p</code> on a shortest path.</p><pre class="source" tabindex="0"><code>theorem isCBBOn_iff_le_compAngle : IsCBBOn κ U ↔
+    (∀ x ∈ U, ∀ y ∈ U, √κ * dist x y &lt; π → ∃ γ : ℝ → X, IsGeodesicSegment γ x y) ∧
+    ∀ p ∈ U, ∀ a ∈ U, ∀ b ∈ U, ∀ a&#39;, dist p a&#39; + dist a&#39; a = dist p a →
+      √κ * (dist p a + dist a b + dist b p) &lt; 2 * π → 0 &lt; dist p b → 0 &lt; dist p a&#39; →
+      compAngle κ (dist p a) (dist p b) (dist a b) ≤
+      compAngle κ (dist p a&#39;) (dist p b) (dist a&#39; b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L534">Source · L534 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L126">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1ab906e010f55d93">
+<h3><a href="#d-1ab906e010f55d93">TopComb.LengthSpaces.IsCATOn.mono_curvature</a></h3>
+<p>An upper curvature bound implies the larger ones (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Exercises 4.6.4 and 4.6.9).</p><pre class="source" tabindex="0"><code>theorem IsCATOn.mono_curvature (h : IsCATOn κ U) (hκ : κ ≤ κ&#39;) : IsCATOn κ&#39; U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L564">Source · L564 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-43770e3fa3a44370">
+<h3><a href="#d-43770e3fa3a44370">TopComb.LengthSpaces.IsCATSpace.mono_curvature</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCATSpace.mono_curvature [IsCATSpace κ X] (hκ : κ ≤ κ&#39;) : IsCATSpace κ&#39; X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L572">Source · L572 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L142">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-ecc34ae0f3ca9217">
+<h3><a href="#d-ecc34ae0f3ca9217">TopComb.LengthSpaces.CurvatureLE.mono_curvature</a></h3>
+<pre class="source" tabindex="0"><code>theorem CurvatureLE.mono_curvature [CurvatureLE κ X] (hκ : κ ≤ κ&#39;) : CurvatureLE κ&#39; X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L575">Source · L575 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L146">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1cb8061d2c7dbd6c">
+<h3><a href="#d-1cb8061d2c7dbd6c">TopComb.LengthSpaces.IsCBBOn.anti_curvature</a></h3>
+<p>A lower curvature bound implies the smaller ones on a set whose triangles have perimeter less than <code>2π / √κ</code>. For <code>κ ≤ 0</code> the condition on the perimeters is empty.</p><pre class="source" tabindex="0"><code>theorem IsCBBOn.anti_curvature (h : IsCBBOn κ U) (hκ : κ&#39; ≤ κ)
+    (hU : ∀ x ∈ U, ∀ y ∈ U, ∀ z ∈ U, √κ * (dist x y + dist y z + dist z x) &lt; 2 * π) :
+    IsCBBOn κ&#39; U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L580">Source · L580 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2f823f5da65401ff">
+<h3><a href="#d-2f823f5da65401ff">TopComb.LengthSpaces.IsCBBSpace.anti_curvature</a></h3>
+<p>For <code>κ ≤ 0</code> a CBB(κ) space is a CBB(κ') space for all <code>κ' ≤ κ</code>.</p><pre class="source" tabindex="0"><code>theorem IsCBBSpace.anti_curvature [IsCBBSpace κ X] (h0 : κ ≤ 0) (hκ : κ&#39; ≤ κ) : IsCBBSpace κ&#39; X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L594">Source · L594 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7c8aad2780d6f1d">
+<h3><a href="#d-b7c8aad2780d6f1d">TopComb.LengthSpaces.exists_ball_perimeter_lt</a></h3>
+<p>Every point has a neighbourhood in which all triangles have perimeter less than <code>2π / √κ</code>.</p><pre class="source" tabindex="0"><code>theorem exists_ball_perimeter_lt (κ : ℝ) (p : X) :
+    ∃ r &gt; 0, ∀ x ∈ Metric.ball p r, ∀ y ∈ Metric.ball p r,
+    ∀ z ∈ Metric.ball p r, √κ * (dist x y + dist y z + dist z x) &lt; 2 * π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L599">Source · L599 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-dd2fb3ed4891acb3">
+<h3><a href="#d-dd2fb3ed4891acb3">TopComb.LengthSpaces.CurvatureGE.anti_curvature</a></h3>
+<pre class="source" tabindex="0"><code>theorem CurvatureGE.anti_curvature [CurvatureGE κ X] (hκ : κ&#39; ≤ κ) : CurvatureGE κ&#39; X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L611">Source · L611 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L150">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6bbaf5c60430c4cc">
+<h3><a href="#d-6bbaf5c60430c4cc">TopComb.LengthSpaces.IsCATOn.image</a></h3>
+<p>Dilations and upper curvature bounds. A surjective map that multiplies all distances by <code>l &gt; 0</code> changes the bound <code>κ</code> to <code>κ / l ^ 2</code>.</p><pre class="source" tabindex="0"><code>theorem IsCATOn.image (h : IsCATOn κ U) (hl : 0 &lt; l) (hf : ∀ x y, dist (f x) (f y) = l * dist x y)
+    (hsurj : Function.Surjective f) : IsCATOn (κ / l ^ 2) (f &#39;&#39; U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L646">Source · L646 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-09baa28597991d79">
+<h3><a href="#d-09baa28597991d79">TopComb.LengthSpaces.IsCBBOn.image</a></h3>
+<p>Dilations and lower curvature bounds. A surjective map that multiplies all distances by <code>l &gt; 0</code> changes the bound <code>κ</code> to <code>κ / l ^ 2</code>.</p><pre class="source" tabindex="0"><code>theorem IsCBBOn.image (h : IsCBBOn κ U) (hl : 0 &lt; l) (hf : ∀ x y, dist (f x) (f y) = l * dist x y)
+    (hsurj : Function.Surjective f) : IsCBBOn (κ / l ^ 2) (f &#39;&#39; U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L664">Source · L664 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e78caa79986032e0">
+<h3><a href="#d-e78caa79986032e0">TopComb.LengthSpaces.IsCATSpace.of_dilation</a></h3>
+<p>A surjective map that multiplies all distances by <code>l &gt; 0</code> maps a CAT(κ) space to a CAT(κ / l²) space.</p><pre class="source" tabindex="0"><code>theorem IsCATSpace.of_dilation [IsCATSpace κ X] (hl : 0 &lt; l)
+    (hf : ∀ x y, dist (f x) (f y) = l * dist x y)
+    (hsurj : Function.Surjective f) : IsCATSpace (κ / l ^ 2) Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L682">Source · L682 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L154">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9c78d4be80758c32">
+<h3><a href="#d-9c78d4be80758c32">TopComb.LengthSpaces.IsCBBSpace.of_dilation</a></h3>
+<p>A surjective map that multiplies all distances by <code>l &gt; 0</code> maps a CBB(κ) space to a CBB(κ / l²) space.</p><pre class="source" tabindex="0"><code>theorem IsCBBSpace.of_dilation [IsCBBSpace κ X] (hl : 0 &lt; l)
+    (hf : ∀ x y, dist (f x) (f y) = l * dist x y)
+    (hsurj : Function.Surjective f) : IsCBBSpace (κ / l ^ 2) Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L691">Source · L691 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LengthSpaces.lean#L158">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-def765b1d261b4ff">
+<h3><a href="#d-def765b1d261b4ff">TopComb.LengthSpaces.IsCATSpace.of_isometryEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCATSpace.of_isometryEquiv [IsCATSpace κ X] (e : X ≃ᵢ Y) : IsCATSpace κ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L698">Source · L698 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b2e4a143f294f9ac">
+<h3><a href="#d-b2e4a143f294f9ac">TopComb.LengthSpaces.IsCBBSpace.of_isometryEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCBBSpace.of_isometryEquiv [IsCBBSpace κ X] (e : X ≃ᵢ Y) : IsCBBSpace κ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L701">Source · L701 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2276341f1c428d47">
+<h3><a href="#d-2276341f1c428d47">TopComb.LengthSpaces.IsCATSpace.of_isometry</a></h3>
+<p>A subset of a CAT(κ) space in which points at distance less than <code>π / √κ</code> are joined by geodesic segments is a CAT(κ) space. More generally this holds for a space that embeds isometrically.</p><pre class="source" tabindex="0"><code>theorem IsCATSpace.of_isometry [IsCATSpace κ Y] (hf : Isometry f)
+    (hX : ∀ x y : X, √κ * dist x y &lt; π → ∃ γ : ℝ → X, IsGeodesicSegment γ x y) : IsCATSpace κ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L706">Source · L706 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c95f9eaab34fb224">
+<h3><a href="#d-c95f9eaab34fb224">TopComb.LengthSpaces.IsCBBSpace.of_isometry</a></h3>
+<p>A subset of a CBB(κ) space in which points at distance less than <code>π / √κ</code> are joined by geodesic segments is a CBB(κ) space. More generally this holds for a space that embeds isometrically.</p><pre class="source" tabindex="0"><code>theorem IsCBBSpace.of_isometry [IsCBBSpace κ Y] (hf : Isometry f)
+    (hX : ∀ x y : X, √κ * dist x y &lt; π → ∃ γ : ℝ → X, IsGeodesicSegment γ x y) : IsCBBSpace κ X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LengthSpaces/CurvatureBounds.lean#L714">Source · L714 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.LengthSpaces.ComparisonAngle/">TopComb.LengthSpaces.ComparisonAngle</a><a class="ref" href="../../modules/TopComb.LengthSpaces.Geodesics/">TopComb.LengthSpaces.Geodesics</a><span class="ref muted">TauCeti.Topology.MetricSpace.CATZero</span><span class="ref muted">TauCeti.Topology.MetricSpace.CBBZero</span></details>
+<details><summary>Directly imported by (14)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AlexandrovSpaces.Basic/">TopComb.AlexandrovSpaces.Basic</a><a class="ref" href="../../modules/TopComb.ConeCurvature.AngleSpace/">TopComb.ConeCurvature.AngleSpace</a><a class="ref" href="../../modules/TopComb.CurvatureComparison.TriangleInequality/">TopComb.CurvatureComparison.TriangleInequality</a><a class="ref" href="../../modules/TopComb.HyperbolicPlane.ModelBridge/">TopComb.HyperbolicPlane.ModelBridge</a><a class="ref" href="../../modules/TopComb.LengthSpaces.Angles/">TopComb.LengthSpaces.Angles</a><a class="ref" href="../../modules/TopComb.LengthSpaces.ModelSpaces/">TopComb.LengthSpaces.ModelSpaces</a><a class="ref" href="../../modules/TopComb.LengthSpaces.Products/">TopComb.LengthSpaces.Products</a><a class="ref" href="../../modules/TopComb.LengthSpaces.UpperBounds/">TopComb.LengthSpaces.UpperBounds</a><a class="ref" href="../../modules/TopComb.MetricConvergence.ScaledGeometry/">TopComb.MetricConvergence.ScaledGeometry</a><a class="ref" href="../../modules/TopComb.MetricCoverings.LocalProperties/">TopComb.MetricCoverings.LocalProperties</a><a class="ref" href="../../modules/TopComb.ModelSpaces.FullPerimeter/">TopComb.ModelSpaces.FullPerimeter</a><a class="ref" href="../../modules/TopComb.RiemannianCurvature.CurvatureBounds/">TopComb.RiemannianCurvature.CurvatureBounds</a><a class="ref" href="../../modules/TopComb.RiemannianCurvature.SmallTriangles/">TopComb.RiemannianCurvature.SmallTriangles</a><a class="ref" href="../../modules/TopComb.TangentCones.DenseCriterion/">TopComb.TangentCones.DenseCriterion</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

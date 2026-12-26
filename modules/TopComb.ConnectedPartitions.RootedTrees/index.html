@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ConnectedPartitions.RootedTrees · TopComb</title>
+<meta name="description" content="Lean module TopComb.ConnectedPartitions.RootedTrees of TopComb. Trees with branches at given vertices. Let G be a graph on V with vertices v i, i ∈ ι.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ConnectedPartitions.RootedTrees/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ConnectedPartitions.RootedTrees">
+<meta property="og:description" content="Lean module TopComb.ConnectedPartitions.RootedTrees of TopComb. Trees with branches at given vertices. Let G be a graph on V with vertices v i, i ∈ ι.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ConnectedPartitions.RootedTrees/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ConnectedPartitions.RootedTrees">
+<meta name="twitter:description" content="Lean module TopComb.ConnectedPartitions.RootedTrees of TopComb. Trees with branches at given vertices. Let G be a graph on V with vertices v i, i ∈ ι.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RootedTrees</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Trees with branches at given vertices</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>G</code> be a graph on <code>V</code> with vertices <code>v i</code>, <code>i ∈ ι</code>. For a set <code>I</code> of indices let <code>apexGraph G v I</code> be the graph on <code>Option V</code> that arises from <code>G</code> by adding the new vertex <code>none</code> and joining it to the vertices <code>v i</code> with <code>i ∈ I</code>. A tree in this graph that contains the new vertex splits into branches, and the branch of a vertex is the index <code>i</code> of the edge through which it is reached.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ConnectedPartitions.RootedTrees</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 8 of the 10 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fdcc635888f5dd54">
+<h3><a href="#d-fdcc635888f5dd54">TopComb.ConnectedPartitions.apexGraph</a></h3>
+<p>The graph with a new vertex <code>none</code> that is joined to the vertices <code>v i</code>, <code>i ∈ I</code>.</p><pre class="source" tabindex="0"><code>def apexGraph (G : SimpleGraph V) (v : ι → V) (I : Finset ι) : SimpleGraph (Option V) where
+  Adj
+    | some x, some y =&gt; G.Adj x y
+    | none, some y =&gt; ∃ i ∈ I, v i = y
+    | some x, none =&gt; ∃ i ∈ I, v i = x
+    | none, none =&gt; False
+  symm := ⟨by
+    rintro (_ | x) (_ | y) h
+    exacts [h, h, h, G.adj_symm h]⟩
+  loopless := ⟨by
+    rintro (_ | x) h
+    exacts [h, SimpleGraph.irrefl G h]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cbb3faca1194069">
+<h3><a href="#d-2cbb3faca1194069">TopComb.ConnectedPartitions.apexGraph_adj_some</a></h3>
+<pre class="source" tabindex="0"><code>theorem apexGraph_adj_some {x y : V} : (apexGraph G v I).Adj (some x) (some y) ↔ G.Adj x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L27">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5a2454e231a780ae">
+<h3><a href="#d-5a2454e231a780ae">TopComb.ConnectedPartitions.apexGraph_adj_none</a></h3>
+<pre class="source" tabindex="0"><code>theorem apexGraph_adj_none {y : V} : (apexGraph G v I).Adj none (some y) ↔ ∃ i ∈ I, v i = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L35">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-63313dfcd904bfcd">
+<h3><a href="#d-63313dfcd904bfcd">TopComb.ConnectedPartitions.apexGraph_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem apexGraph_mono (h : I ⊆ J) : apexGraph G v I ≤ apexGraph G v J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L43">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3f11ecceb5ce8cb2">
+<h3><a href="#d-3f11ecceb5ce8cb2">TopComb.ConnectedPartitions.isVertexReachable_apexGraph</a></h3>
+<p>The new vertex cannot be separated from another vertex by fewer than <code>|I|</code> vertices.</p><pre class="source" tabindex="0"><code>theorem isVertexReachable_apexGraph (hG : ∀ x y, G.IsVertexReachable k x y)
+    (hv : Function.Injective v) (hI : I.card ≤ k) (w : Option V) :
+    (apexGraph G v I).IsVertexReachable I.card none w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L51">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-427ad80313f0e262">
+<h3><a href="#d-427ad80313f0e262">TopComb.ConnectedPartitions.IsBranchMap</a></h3>
+<p>Branch maps: <code>χ</code> is constant along the edges of <code>T</code> in <code>V</code>, and <code>χ (v i) = i</code> if the edge from the new vertex to <code>v i</code> belongs to <code>T</code>.</p><pre class="source" tabindex="0"><code>structure IsBranchMap (v : ι → V) (T : Finset (Sym2 (Option V))) (χ : V → ι) : Prop where
+   
+  apply_root : ∀ i, s(none, some (v i)) ∈ T → χ (v i) = i
+   
+  eq_of_mem_edge : ∀ x y, s(some x, some y) ∈ T → χ x = χ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0dab484ac1df41b">
+<h3><a href="#d-b0dab484ac1df41b">TopComb.ConnectedPartitions.IsBranchMap.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsBranchMap.mono (h : IsBranchMap v T χ) (hA : A ⊆ T) : IsBranchMap v A χ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L59">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b5b01f33631e8aa9">
+<h3><a href="#d-b5b01f33631e8aa9">TopComb.ConnectedPartitions.exists_isBranchMap</a></h3>
+<p>Every tree that contains the new vertex has a branch map.</p><pre class="source" tabindex="0"><code>theorem exists_isBranchMap [Nonempty ι] (hv : Function.Injective v)
+    (h : IsBranching (apexGraph G v I) none T S) : ∃ χ, IsBranchMap v T χ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L124">Source · L124 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L67">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-83151987d2915371">
+<h3><a href="#d-83151987d2915371">TopComb.ConnectedPartitions.IsBranchMap.eq_of_mem</a></h3>
+<p>Two branch maps of a tree agree on its vertices.</p><pre class="source" tabindex="0"><code>theorem IsBranchMap.eq_of_mem (h : IsBranching (apexGraph G v I) none T S) (hχ : IsBranchMap v T χ)
+    (hχ&#39; : IsBranchMap v T χ&#39;) {w : V} (hw : some w ∈ S) : χ w = χ&#39; w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L75">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-14f88037c64b865e">
+<h3><a href="#d-14f88037c64b865e">TopComb.ConnectedPartitions.IsBranchMap.mem</a></h3>
+<p>The branches of the vertices of a tree in <code>apexGraph G v I</code> belong to <code>I</code>.</p><pre class="source" tabindex="0"><code>theorem IsBranchMap.mem (h : IsBranching (apexGraph G v I) none T S) (hχ : IsBranchMap v T χ)
+    {w : V} (hw : some w ∈ S) : χ w ∈ I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L183">Source · L183 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L83">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6f5954344770cd4f">
+<h3><a href="#d-6f5954344770cd4f">TopComb.ConnectedPartitions.IsBranchMap.reachable</a></h3>
+<p>If a vertex <code>w</code> of a tree is in the branch <code>i</code>, then <code>v i</code> is in the branch <code>i</code>, and <code>w</code> can be reached from <code>v i</code> in the branch, for every map <code>ψ</code> that agrees with the branch map on the tree.</p><pre class="source" tabindex="0"><code>theorem IsBranchMap.reachable (h : IsBranching (apexGraph G v I) none T S) (hχ : IsBranchMap v T χ)
+    {ψ : V → ι} (hψ : ∀ w, some w ∈ S → ψ w = χ w) {w : V} (hw : some w ∈ S) :
+    ∃ h : ψ (v (ψ w)) = ψ w, (G.induce {x | ψ x = ψ w}).Reachable ⟨v (ψ w), h⟩ ⟨w, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L199">Source · L199 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L91">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-65dc0d9c475c0731">
+<h3><a href="#d-65dc0d9c475c0731">TopComb.ConnectedPartitions.connected_of_mixed</a></h3>
+<p>Mixed spanning trees. Let <code>A</code> be a tree in <code>apexGraph G v I</code>, and for every vertex <code>w</code> let <code>T w</code> be a spanning tree with branch map <code>χ w</code> such that the interval <code>[A, T w]</code> is free in the branching greedoid. If <code>ψ w = χ w w</code> for all <code>w</code>, then for all <code>w</code> the vertices <code>x</code> with <code>ψ x = ψ w</code> induce a connected graph that contains <code>v (ψ w)</code>.</p><pre class="source" tabindex="0"><code>theorem connected_of_mixed (T : V → Finset (Sym2 (Option V))) (χ : V → V → ι)
+    (hT : ∀ w, IsBranching (apexGraph G v I) none (T w) S) (hS : ∀ w, some w ∈ S)
+    (hχ : ∀ w, IsBranchMap v (T w) (χ w))
+    (hfree : ∀ w, IsFree (branching (apexGraph G v I) none) A (T w)) {ψ : V → ι}
+    (hψ : ∀ w, ψ w = χ w w) (w : V) :
+    ψ (v (ψ w)) = ψ w ∧ (G.induce {x | ψ x = ψ w}).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ConnectedPartitions/RootedTrees.lean#L229">Source · L229 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ConnectedPartitions.lean#L99">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Greedoids.Branching/">TopComb.Greedoids.Branching</a><a class="ref" href="../../modules/TopComb.HigherBasisComplexes.FreeIntervals/">TopComb.HigherBasisComplexes.FreeIntervals</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConnectedPartitions.Partitions/">TopComb.ConnectedPartitions.Partitions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Laplacian.MatrixTree · TopComb</title>
+<meta name="description" content="Lean module TopComb.Laplacian.MatrixTree of TopComb. The simplicial matrix tree theorem. Let S be a finite complex and k ≥ 0.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Laplacian.MatrixTree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Laplacian.MatrixTree">
+<meta property="og:description" content="Lean module TopComb.Laplacian.MatrixTree of TopComb. The simplicial matrix tree theorem. Let S be a finite complex and k ≥ 0.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Laplacian.MatrixTree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Laplacian.MatrixTree">
+<meta name="twitter:description" content="Lean module TopComb.Laplacian.MatrixTree of TopComb. The simplicial matrix tree theorem. Let S be a finite complex and k ≥ 0.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MatrixTree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The simplicial matrix tree theorem</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>S</code> be a finite complex and <code>k ≥ 0</code>. For a set <code>T</code> of faces with <code>k + 2</code> vertices, that is, of dimension <code>d = k + 1</code>, let <code>Δ_T</code> be the complex of <code>T</code> and all faces of <code>S</code> of dimension at most <code>k</code> (<code>skeletonWith S T k</code>). The set <code>T</code> is a *spanning tree* of <code>S</code> in dimension <code>d</code> if <code>Δ_T</code> has no nonzero <code>d</code>-cycles and <code>H̃_{d-1}(Δ_T; ℤ)</code> is finite (<code>IsSpanningTree</code>). For <code>d = 1</code> and a connected graph these are the spanning trees.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Laplacian.MatrixTree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f27e0f5a41454f50">
+<h3><a href="#d-f27e0f5a41454f50">TopComb.Laplacian.skeletonWith</a></h3>
+<p>The complex of the faces of <code>S</code> with at most <code>k + 1</code> vertices and of the sets in <code>T</code>.</p><pre class="source" tabindex="0"><code>def skeletonWith (S : Set (Finset α)) (T : Finset (Finset α)) (k : ℕ) : Set (Finset α) :=
+  {s | (s ∈ S ∧ #s ≤ k + 1) ∨ s ∈ T}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d07d97903aea23a6">
+<h3><a href="#d-d07d97903aea23a6">TopComb.Laplacian.IsSpanningTree</a></h3>
+<p>A set <code>T</code> of faces with <code>k + 2</code> vertices is a spanning tree of <code>S</code> in dimension <code>k + 1</code> if there are no nonzero cycles supported on <code>T</code>, and the reduced integral homology in degree <code>k</code> of the complex of <code>T</code> and all faces of dimension at most <code>k</code> is finite.</p><pre class="source" tabindex="0"><code>structure IsSpanningTree (S : Set (Finset α)) (T : Finset (Finset α)) (k : ℕ) : Prop where
+  subset : ∀ t ∈ T, t ∈ S ∧ #t = k + 2
+  eq_zero : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ T) → bd ℤ z = 0 → z = 0
+  finite : Finite (RedHom ℤ (skeletonWith S T k) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-197e0035c6968dca">
+<h3><a href="#d-197e0035c6968dca">TopComb.Laplacian.boundaryGroup</a></h3>
+<p>The group of the boundaries of the integral chains on a family of sets.</p><pre class="source" tabindex="0"><code>def boundaryGroup (A : Set (Finset α)) : AddSubgroup (Finset α →₀ ℤ) :=
+  ((Finsupp.supported ℤ ℤ A).map (bd ℤ)).toAddSubgroup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7b3b40c84566ad2">
+<h3><a href="#d-b7b3b40c84566ad2">TopComb.Laplacian.relTorsion</a></h3>
+<p>The index <code>c_U</code> of the group of the boundaries of the chains on <code>U</code> in the group of the boundaries of the chains on all faces with <code>k + 1</code> vertices, or <code>0</code> if this index is infinite.</p><pre class="source" tabindex="0"><code>def relTorsion (S : Set (Finset α)) (U : Finset (Finset α)) (k : ℕ) : ℕ :=
+  (boundaryGroup (U : Set (Finset α))).relIndex (boundaryGroup (faces S (k + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f1cd692f5e06791">
+<h3><a href="#d-2f1cd692f5e06791">TopComb.Laplacian.faces_skeletonWith</a></h3>
+<pre class="source" tabindex="0"><code>theorem faces_skeletonWith {S : Set (Finset α)} {T : Finset (Finset α)} {k : ℕ}
+    (hT : ∀ t ∈ T, t ∈ S ∧ #t = k + 2) :
+    faces (skeletonWith S T k) (k + 2) = (T : Set (Finset α))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6fd85a8d2fc3fd7">
+<h3><a href="#d-a6fd85a8d2fc3fd7">TopComb.Laplacian.faces_skeletonWith&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem faces_skeletonWith&#39; {S : Set (Finset α)} {T : Finset (Finset α)} {k : ℕ}
+    (hT : ∀ t ∈ T, t ∈ S ∧ #t = k + 2) :
+    faces (skeletonWith S T k) (k + 1) = faces S (k + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-501b1d68232be2dc">
+<h3><a href="#d-501b1d68232be2dc">TopComb.Laplacian.card_redHom</a></h3>
+<p>The number of elements of the reduced homology group is the index of the boundaries in the cycles. Both numbers are <code>0</code> if the group is infinite.</p><pre class="source" tabindex="0"><code>theorem card_redHom (S : Set (Finset α)) (k : ℕ) : Nat.card (RedHom ℤ S k) =
+    (boundaryGroup (faces S (k + 2))).relIndex (cycles ℤ S k).toAddSubgroup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e30e90d66843b433">
+<h3><a href="#d-e30e90d66843b433">TopComb.Laplacian.rowMap</a></h3>
+<p>The projection of the chains to the functions on a finite set of faces.</p><pre class="source" tabindex="0"><code>def rowMap (A : Finset (Finset α)) : (Finset α →₀ ℤ) →+ (A → ℤ) where
+  toFun c s := c s
+  map_zero&#39; := rfl
+  map_add&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c234cab66a21406e">
+<h3><a href="#d-c234cab66a21406e">TopComb.Laplacian.index_map_rowMap</a></h3>
+<p>The index of the projection of a group of cycles.</p><pre class="source" tabindex="0"><code>theorem index_map_rowMap {S : Set (Finset α)} {k : ℕ} {U A : Finset (Finset α)}
+    (hU : ∀ u ∈ U, u ∈ faces S (k + 1)) (hA : ∀ s, s ∈ A ↔ s ∈ faces S (k + 1) ∧ s ∉ U)
+    (hU0 : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ U) → bd ℤ z = 0 → z = 0)
+    {B : AddSubgroup (Finset α →₀ ℤ)} (hB : B ≤ (cycles ℤ S k).toAddSubgroup) :
+    (B.map (rowMap A)).index =
+      relTorsion S U k * B.relIndex (cycles ℤ S k).toAddSubgroup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13e8adb82a40f153">
+<h3><a href="#d-13e8adb82a40f153">TopComb.Laplacian.relTorsion_mul_card</a></h3>
+<p>For <code>d = k + 2 ≥ 2</code> the index <code>c_U</code> satisfies <code>c_U |H̃_k(S; ℤ)| = |H̃_k(Δ_U; ℤ)|</code>, where <code>Δ_U</code> is the complex of <code>U</code> and all faces of dimension at most <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem relTorsion_mul_card {S : Set (Finset α)} (hS : IsLowerSet S) {k : ℕ}
+    {U : Finset (Finset α)} (hU : ∀ u ∈ U, u ∈ S ∧ #u = k + 2) :
+    relTorsion S U (k + 1) * Nat.card (RedHom ℤ S k) =
+      Nat.card (RedHom ℤ (skeletonWith S U k) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b572bf5dbbc40fcd">
+<h3><a href="#d-b572bf5dbbc40fcd">TopComb.Laplacian.bd_eq_sum</a></h3>
+<p>The boundary of a chain on a finite set of faces.</p><pre class="source" tabindex="0"><code>theorem bd_eq_sum {T : Finset (Finset α)} {c : Finset α →₀ ℤ} (hc : ∀ s, c s ≠ 0 → s ∈ T) :
+    bd ℤ c = ∑ t ∈ T, c t • bdFace ℤ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21468f0380bc0756">
+<h3><a href="#d-21468f0380bc0756">TopComb.Laplacian.range_minor</a></h3>
+<p>The columns of a minor of the boundary matrix span the projection of the group of boundaries.</p><pre class="source" tabindex="0"><code>theorem range_minor (A T : Finset (Finset α)) {ι : Type*} [Fintype ι] (e : ι ≃ T) :
+    (LinearMap.range (Matrix.of fun (s : A) (i : ι) =&gt;
+      bdFace ℤ (e i : Finset α) (s : Finset α)).mulVecLin).toAddSubgroup =
+        (boundaryGroup (T : Set (Finset α))).map (rowMap A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L224">Source · L224 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cd324c3ff2ad087">
+<h3><a href="#d-2cd324c3ff2ad087">TopComb.Laplacian.natAbs_det_minor</a></h3>
+<p>The maximal minors of the reduced boundary matrix: <code>|det D_T| = c_U |H̃_k(Δ_T; ℤ)|</code>, where the right side is <code>0</code> if the homology group is infinite.</p><pre class="source" tabindex="0"><code>theorem natAbs_det_minor {S : Set (Finset α)} (hS : IsLowerSet S) {k : ℕ}
+    {U A T : Finset (Finset α)} (hU : ∀ u ∈ U, u ∈ faces S (k + 1))
+    (hA : ∀ s, s ∈ A ↔ s ∈ faces S (k + 1) ∧ s ∉ U)
+    (hU0 : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ U) → bd ℤ z = 0 → z = 0)
+    (hT : ∀ t ∈ T, t ∈ S ∧ #t = k + 2) (e : A ≃ T) :
+    (Matrix.of fun s i : A =&gt; bdFace ℤ (e i : Finset α) (s : Finset α)).det.natAbs =
+      relTorsion S U k * Nat.card (RedHom ℤ (skeletonWith S T k) k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CombinatorialLaplacian.lean#L363">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3bcb25ee6fc7ca1">
+<h3><a href="#d-a3bcb25ee6fc7ca1">TopComb.Laplacian.eq_zero_of_minor_ne_zero</a></h3>
+<p>A set <code>T</code> of faces with a nonzero maximal minor carries no nonzero cycles.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_minor_ne_zero {A T : Finset (Finset α)} (e : A ≃ T)
+    (h : (Matrix.of fun s i : A =&gt; bdFace ℤ (e i : Finset α) (s : Finset α)).det ≠ 0)
+    {z : Finset α →₀ ℤ} (hz : ∀ s, z s ≠ 0 → s ∈ T) (hbd : bd ℤ z = 0) : z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb4790516f7ca2bf">
+<h3><a href="#d-eb4790516f7ca2bf">TopComb.Laplacian.IsSpanningTree.card_eq</a></h3>
+<p>All spanning trees have the same number of faces, the number of rows of the reduced boundary matrix for a set <code>U</code> with <code>c_U ≠ 0</code>.</p><pre class="source" tabindex="0"><code>theorem IsSpanningTree.card_eq {S : Set (Finset α)} (hS : IsLowerSet S) {k : ℕ}
+    {U A T : Finset (Finset α)} (hU : ∀ u ∈ U, u ∈ faces S (k + 1))
+    (hA : ∀ s, s ∈ A ↔ s ∈ faces S (k + 1) ∧ s ∉ U)
+    (hU0 : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ U) → bd ℤ z = 0 → z = 0)
+    (hc : relTorsion S U k ≠ 0) (hT : IsSpanningTree S T k) : #T = #A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L304">Source · L304 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c8172273b8310d5">
+<h3><a href="#d-1c8172273b8310d5">TopComb.Laplacian.bdFace_intCast</a></h3>
+<pre class="source" tabindex="0"><code>theorem bdFace_intCast (R : Type*) [CommRing R] (t s : Finset α) :
+    bdFace R t s = ((bdFace ℤ t s : ℤ) : R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-144ad64669e46017">
+<h3><a href="#d-144ad64669e46017">TopComb.Laplacian.reducedLaplacian</a></h3>
+<p>The reduced Laplacian of <code>S</code> on the faces with <code>k + 1</code> vertices that are not in <code>U</code>, with the weights <code>x t</code> of the faces <code>t</code> with <code>k + 2</code> vertices: the matrix <code>D · diag(x) · Dᵀ</code>, where the entry of <code>D</code> at <code>(s, t)</code> is the coefficient of <code>s</code> in the boundary of <code>t</code>.</p><pre class="source" tabindex="0"><code>def reducedLaplacian (R : Type*) [CommRing R] (S : Set (Finset α)) (U : Finset (Finset α)) (k : ℕ)
+    (x : Finset α → R) :
+    Matrix ↥(facesFin S (k + 1) \ U) ↥(facesFin S (k + 1) \ U) R :=
+  Matrix.of fun s s&#39; =&gt; ∑ t ∈ facesFin S (k + 2),
+    x t * (bdFace R t (s : Finset α) * bdFace R t (s&#39; : Finset α))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5cf6e1448ed93f3">
+<h3><a href="#d-d5cf6e1448ed93f3">TopComb.Laplacian.reducedLaplacian_eq_mul</a></h3>
+<p>The reduced Laplacian is a product <code>D · diag(x) · Dᵀ</code>. The columns of <code>D</code> are indexed by all finite sets, and the weight is <code>0</code> for the sets that are not faces with <code>k + 2</code> vertices.</p><pre class="source" tabindex="0"><code>theorem reducedLaplacian_eq_mul (R : Type*) [CommRing R] (S : Set (Finset α))
+    (U : Finset (Finset α)) (k : ℕ) (x : Finset α → R) :
+    reducedLaplacian R S U k x =
+      (Matrix.of fun (s : ↥(facesFin S (k + 1) \ U)) (t : Finset α) =&gt; bdFace R t (s : Finset α)) *
+        diagonal (fun t =&gt; if t ∈ facesFin S (k + 2) then x t else 0) *
+        (Matrix.of fun (s : ↥(facesFin S (k + 1) \ U)) (t : Finset α) =&gt;
+          bdFace R t (s : Finset α))ᵀ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L393">Source · L393 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37a61a41c143d35a">
+<h3><a href="#d-37a61a41c143d35a">TopComb.Laplacian.det_reducedLaplacian_eq_sum_powersetCard</a></h3>
+<p>The simplicial matrix tree theorem, as a sum over all sets <code>T</code> of faces with <code>k + 2</code> vertices that have as many elements as the reduced Laplacian has rows.</p><pre class="source" tabindex="0"><code>theorem det_reducedLaplacian_eq_sum_powersetCard (R : Type*) [CommRing R] {S : Set (Finset α)}
+    (hS : IsLowerSet S) {k : ℕ} {U : Finset (Finset α)} (hU : ∀ u ∈ U, u ∈ faces S (k + 1))
+    (hU0 : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ U) → bd ℤ z = 0 → z = 0)
+    (x : Finset α → R) :
+    (reducedLaplacian R S U k x).det = (relTorsion S U k : R) ^ 2 *
+      ∑ T ∈ (facesFin S (k + 2)).powersetCard #(facesFin S (k + 1) \ U),
+        (∏ t ∈ T, x t) * (Nat.card (RedHom ℤ (skeletonWith S T k) k) : R) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de97125ae1f8532e">
+<h3><a href="#d-de97125ae1f8532e">TopComb.Laplacian.spanningTrees</a></h3>
+<p>The spanning trees of <code>S</code> in dimension <code>k + 1</code>, as sets of faces with <code>k + 2</code> vertices.</p><pre class="source" tabindex="0"><code>def spanningTrees (S : Set (Finset α)) (k : ℕ) : Finset (Finset (Finset α)) :=
+  univ.filter fun T =&gt; IsSpanningTree S T k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L472">Source · L472 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f379249ae5dd799">
+<h3><a href="#d-2f379249ae5dd799">TopComb.Laplacian.mem_spanningTrees</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_spanningTrees {S : Set (Finset α)} {k : ℕ} {T : Finset (Finset α)} :
+    T ∈ spanningTrees S k ↔ IsSpanningTree S T k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L475">Source · L475 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af9a233b9ea99b61">
+<h3><a href="#d-af9a233b9ea99b61">TopComb.Laplacian.det_reducedLaplacian</a></h3>
+<p>The simplicial matrix tree theorem (Duval, Klivans, Martin, after Kalai): the determinant of the reduced Laplacian is <code>c_U² ∑_T (∏_{t ∈ T} x t) |H̃_k(Δ_T; ℤ)|²</code>, where the sum is over the spanning trees <code>T</code> of <code>S</code> in dimension <code>k + 1</code>. The set <code>U</code> of faces with <code>k + 1</code> vertices is required to have no nonzero cycles.</p><pre class="source" tabindex="0"><code>theorem det_reducedLaplacian (R : Type*) [CommRing R] {S : Set (Finset α)}
+    (hS : IsLowerSet S) {k : ℕ} {U : Finset (Finset α)} (hU : ∀ u ∈ U, u ∈ faces S (k + 1))
+    (hU0 : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ U) → bd ℤ z = 0 → z = 0)
+    (x : Finset α → R) :
+    (reducedLaplacian R S U k x).det = (relTorsion S U k : R) ^ 2 *
+      ∑ T ∈ spanningTrees S k,
+        (∏ t ∈ T, x t) * (Nat.card (RedHom ℤ (skeletonWith S T k) k) : R) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L484">Source · L484 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CombinatorialLaplacian.lean#L371">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a5c9c1a8d1544328">
+<h3><a href="#d-a5c9c1a8d1544328">TopComb.Laplacian.simplicial_matrix_tree</a></h3>
+<p>The simplicial matrix tree theorem in terms of homology: for a set <code>U</code> of faces with <code>k + 2</code> vertices without nonzero cycles, for example a spanning tree of <code>S</code> in dimension <code>k + 1</code>, <code>|H̃_k(S)|² det L_U = |H̃_k(Δ_U)|² ∑_T (∏_{t ∈ T} x t) |H̃_{k+1}(Δ_T)|²</code>, where the sum is over the spanning trees <code>T</code> of <code>S</code> in dimension <code>k + 2</code> and the homology has integer coefficients. (The number <code>|H̃|</code> is <code>0</code> for infinite groups.)</p><pre class="source" tabindex="0"><code>theorem simplicial_matrix_tree (R : Type*) [CommRing R] {S : Set (Finset α)}
+    (hS : IsLowerSet S) {k : ℕ} {U : Finset (Finset α)} (hU : ∀ u ∈ U, u ∈ S ∧ #u = k + 2)
+    (hU0 : ∀ z : Finset α →₀ ℤ, (∀ s, z s ≠ 0 → s ∈ U) → bd ℤ z = 0 → z = 0)
+    (x : Finset α → R) :
+    (Nat.card (RedHom ℤ S k) : R) ^ 2 * (reducedLaplacian R S U (k + 1) x).det =
+      (Nat.card (RedHom ℤ (skeletonWith S U k) k) : R) ^ 2 *
+        ∑ T ∈ spanningTrees S (k + 1),
+          (∏ t ∈ T, x t) * (Nat.card (RedHom ℤ (skeletonWith S T (k + 1)) (k + 1)) : R) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Laplacian/MatrixTree.lean#L521">Source · L521 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CombinatorialLaplacian.lean#L379">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/simplicial-matrix-tree/">Simplicial spanning trees and the matrix-tree theorem</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Laplacian.CauchyBinet/">TopComb.Laplacian.CauchyBinet</a><a class="ref" href="../../modules/TopComb.Simplicial.Garland/">TopComb.Simplicial.Garland</a><a class="ref" href="../../modules/TopComb.Simplicial.OrientedChains/">TopComb.Simplicial.OrientedChains</a><span class="ref muted">Mathlib.GroupTheory.Index</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Localization</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Torsion.Finite</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Laplacian.Kalai/">TopComb.Laplacian.Kalai</a><a class="ref" href="../../modules/TopComb.Laplacian.TreeEigenvalues/">TopComb.Laplacian.TreeEigenvalues</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

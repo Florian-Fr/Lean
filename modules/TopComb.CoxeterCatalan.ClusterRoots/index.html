@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CoxeterCatalan.ClusterRoots · TopComb</title>
+<meta name="description" content="Lean module TopComb.CoxeterCatalan.ClusterRoots of TopComb. The cluster complex and the almost positive roots. Let cs be a finite Coxeter system, ω a word with every simple reflection once, and E the bilinear form of the Coxeter element with the word ω.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CoxeterCatalan.ClusterRoots/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CoxeterCatalan.ClusterRoots">
+<meta property="og:description" content="Lean module TopComb.CoxeterCatalan.ClusterRoots of TopComb. The cluster complex and the almost positive roots. Let cs be a finite Coxeter system, ω a word with every simple reflection once, and E the bilinear form of the Coxeter element with the word ω.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CoxeterCatalan.ClusterRoots/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CoxeterCatalan.ClusterRoots">
+<meta name="twitter:description" content="Lean module TopComb.CoxeterCatalan.ClusterRoots of TopComb. The cluster complex and the almost positive roots. Let cs be a finite Coxeter system, ω a word with every simple reflection once, and E the bilinear form of the Coxeter element with the word ω.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ClusterRoots</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The cluster complex and the almost positive roots</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>cs</code> be a finite Coxeter system, <code>ω</code> a word with every simple reflection once, and <code>E</code> the bilinear form of the Coxeter element with the word <code>ω</code>. The almost positive roots are the positive roots and the negatives <code>-e i</code> of the simple roots. Two almost positive roots are *compatible* if</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CoxeterCatalan.ClusterRoots</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1648edc451eeb5d1">
+<h3><a href="#d-1648edc451eeb5d1">TopComb.CoxeterCatalan.AlmostPositiveRoot</a></h3>
+<p>The almost positive roots: the positive roots, and the negatives of the simple roots. The element <code>Sum.inl i</code> stands for <code>-e i</code>.</p><pre class="source" tabindex="0"><code>abbrev AlmostPositiveRoot : Type _ :=
+  B ⊕ {β : V // β ∈ roots ρ.range ∧ β ∈ span ℝ≥0 (Set.range e)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a8e27b8268f619f">
+<h3><a href="#d-0a8e27b8268f619f">TopComb.CoxeterCatalan.IsCompatible</a></h3>
+<p>Compatibility of almost positive roots with respect to the Coxeter element of the word <code>ω</code>.</p><pre class="source" tabindex="0"><code>def IsCompatible (ω : List B) : AlmostPositiveRoot ρ e → AlmostPositiveRoot ρ e → Prop
+  | .inl _, .inl _ =&gt; True
+  | .inl i, .inr β =&gt; β.1 ∈ span ℝ (e &#39;&#39; {i}ᶜ)
+  | .inr β, .inl i =&gt; β.1 ∈ span ℝ (e &#39;&#39; {i}ᶜ)
+  | .inr β, .inr γ =&gt; 0 ≤ coxForm (coxElt (ω.map e)) β.1 γ.1 ∧
+      0 ≤ coxForm (coxElt (ω.map e)) γ.1 β.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1201561111eabb90">
+<h3><a href="#d-1201561111eabb90">TopComb.CoxeterCatalan.isCompatible_comm</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCompatible_comm {ω : List B} {β γ : AlmostPositiveRoot ρ e} :
+    IsCompatible ω β γ ↔ IsCompatible ω γ β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5122cd85f5e781a4">
+<h3><a href="#d-5122cd85f5e781a4">TopComb.CoxeterCatalan.coxElt_reverse</a></h3>
+<p>The product of the reflections in the opposite order.</p><pre class="source" tabindex="0"><code>theorem coxElt_reverse (l : List V) : coxElt l.reverse = (coxElt l)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-804234c131d0e647">
+<h3><a href="#d-804234c131d0e647">TopComb.CoxeterCatalan.sortingRoot</a></h3>
+<p>The root of a position of the sorting word of the longest element.</p><pre class="source" tabindex="0"><code>noncomputable def sortingRoot (j : Fin (sortingWord cs ω w₀).length) : V :=
+  (rootSeq e (sortingWord cs ω w₀)).getD j 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc9b35a029b06288">
+<h3><a href="#d-fc9b35a029b06288">TopComb.CoxeterCatalan.sortingRoot_eq_getElem</a></h3>
+<pre class="source" tabindex="0"><code>theorem sortingRoot_eq_getElem (j : Fin (sortingWord cs ω w₀).length) :
+    sortingRoot cs e ω w₀ j = (rootSeq e (sortingWord cs ω w₀))[(j : ℕ)]&#39;(by simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-296207e761579ffe">
+<h3><a href="#d-296207e761579ffe">TopComb.CoxeterCatalan.IsCompatiblePair</a></h3>
+<p>The condition on sets of positions that describes the faces: the positions <code>Tᶜ</code> of <code>ω</code> and the positions <code>J</code> of the sorting word give pairwise compatible almost positive roots.</p><pre class="source" tabindex="0"><code>def IsCompatiblePair (cs : CoxeterSystem M G) (e : B → V)
+    (ω : List B) (w₀ : G) (T : Finset (Fin ω.length))
+    (J : Finset (Fin (sortingWord cs ω w₀).length)) : Prop :=
+  (∀ j ∈ J, sortingRoot cs e ω w₀ j ∈ span ℝ {v | v ∈ (subword ω.get T).map e}) ∧
+    ∀ a ∈ J, ∀ b ∈ J, 0 ≤ coxForm (coxElt (ω.map e)) (sortingRoot cs e ω w₀ a)
+      (sortingRoot cs e ω w₀ b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98523c651a9fb2a4">
+<h3><a href="#d-98523c651a9fb2a4">TopComb.CoxeterCatalan.sublist_subword</a></h3>
+<pre class="source" tabindex="0"><code>theorem sublist_subword (T : Finset (Fin ω.length)) :
+    ((subword ω.get T).map e).Sublist (ω.map e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db26a3976b3320e5">
+<h3><a href="#d-db26a3976b3320e5">TopComb.CoxeterCatalan.mem_reverse_subword</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_reverse_subword {J : Finset (Fin (sortingWord cs ω w₀).length)} {v : V} :
+    v ∈ (subword (sortingRoot cs e ω w₀) J).reverse ↔ ∃ j ∈ J, sortingRoot cs e ω w₀ j = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a121cfcf08d11424">
+<h3><a href="#d-a121cfcf08d11424">TopComb.CoxeterCatalan.IsOrthogonalRep.mem_span_subword_iff</a></h3>
+<p>A vector in the span of all simple roots is in the span of a sublist if and only if the coefficients of the other simple roots are zero.</p><pre class="source" tabindex="0"><code>theorem mem_span_subword_iff (hω : ω.Nodup) (hω&#39; : ∀ i, i ∈ ω) (T : Finset (Fin ω.length)) (β : V) :
+    β ∈ span ℝ {v | v ∈ (subword ω.get T).map e} ↔
+      ∀ a ∉ T, β ∈ span ℝ (e &#39;&#39; {ω.get a}ᶜ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64893e62b5e41096">
+<h3><a href="#d-64893e62b5e41096">TopComb.CoxeterCatalan.IsOrthogonalRep.sortingRoot_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem sortingRoot_mem (j : Fin (sortingWord cs ω w₀).length) :
+    sortingRoot cs e ω w₀ j ∈ roots ρ.range ∧
+      sortingRoot cs e ω w₀ j ∈ span ℝ≥0 (Set.range e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbee6035363a91b7">
+<h3><a href="#d-dbee6035363a91b7">TopComb.CoxeterCatalan.IsOrthogonalRep.sortingRoot_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem sortingRoot_injective : Function.Injective (sortingRoot cs e ω w₀)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8d5f9f0384b052e">
+<h3><a href="#d-a8d5f9f0384b052e">TopComb.CoxeterCatalan.IsOrthogonalRep.exists_sortingRoot_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_sortingRoot_eq {β : V} (hβ : β ∈ roots ρ.range)
+    (hβP : β ∈ span ℝ≥0 (Set.range e)) : ∃ j, sortingRoot cs e ω w₀ j = β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d98434021c6e409">
+<h3><a href="#d-0d98434021c6e409">TopComb.CoxeterCatalan.IsOrthogonalRep.coxForm_sortingRoot</a></h3>
+<p>The signs of the form on the roots of two positions.</p><pre class="source" tabindex="0"><code>theorem coxForm_sortingRoot {a b : Fin (sortingWord cs ω w₀).length} (hab : a &lt; b) :
+    coxForm (coxElt (ω.map e)) (sortingRoot cs e ω w₀ a) (sortingRoot cs e ω w₀ b) ≤ 0 ∧
+      0 ≤ coxForm (coxElt (ω.map e)) (sortingRoot cs e ω w₀ b) (sortingRoot cs e ω w₀ a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f738e0e22e50d7d5">
+<h3><a href="#d-f738e0e22e50d7d5">TopComb.CoxeterCatalan.IsOrthogonalRep.pairwise_reverse_subword</a></h3>
+<p>The signs of the form on the roots of a set of positions in decreasing order.</p><pre class="source" tabindex="0"><code>theorem pairwise_reverse_subword (J : Finset (Fin (sortingWord cs ω w₀).length)) :
+    (subword (sortingRoot cs e ω w₀) J).reverse.Pairwise fun v w =&gt;
+      coxForm (coxElt (ω.map e)) w v ≤ 0 ∧ 0 ≤ coxForm (coxElt (ω.map e)) v w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45d10f826e90f275">
+<h3><a href="#d-45d10f826e90f275">TopComb.CoxeterCatalan.IsOrthogonalRep.isClusterList_of_isCompatiblePair</a></h3>
+<p>Compatible positions give a cluster list.</p><pre class="source" tabindex="0"><code>theorem isClusterList_of_isCompatiblePair {T : Finset (Fin ω.length)}
+    {J : Finset (Fin (sortingWord cs ω w₀).length)} (hTJ : IsCompatiblePair cs e ω w₀ T J) :
+    IsClusterList ρ.range ((subword ω.get T).map e)
+      (subword (sortingRoot cs e ω w₀) J).reverse</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3adc6999be001e9">
+<h3><a href="#d-b3adc6999be001e9">TopComb.CoxeterCatalan.IsOrthogonalRep.wordProd_eq_iff_isCompatiblePair</a></h3>
+<p>Reduced words of the longest element and compatible roots. Let <code>T</code> be a set of positions of <code>ω</code> and <code>J</code> a set of positions of the sorting word of <code>w₀</code> with the same number of elements. The word of <code>T</code> and of the complement of <code>J</code> is a word of <code>w₀</code> if and only if <code>Tᶜ</code> and <code>J</code> give pairwise compatible almost positive roots.</p><pre class="source" tabindex="0"><code>theorem wordProd_eq_iff_isCompatiblePair {T : Finset (Fin ω.length)}
+    {J : Finset (Fin (sortingWord cs ω w₀).length)} (hcard : T.card = J.card) :
+    cs.wordProd (subword ω.get T ++ subword (sortingWord cs ω w₀).get Jᶜ) = w₀ ↔
+      IsCompatiblePair cs e ω w₀ T J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15d73a8aa65a99d9">
+<h3><a href="#d-15d73a8aa65a99d9">TopComb.CoxeterCatalan.IsOrthogonalRep.exists_isCompatiblePair_card_eq</a></h3>
+<p>Extension. Compatible positions are contained in compatible positions of the largest possible number.</p><pre class="source" tabindex="0"><code>theorem exists_isCompatiblePair_card_eq {T : Finset (Fin ω.length)}
+    {J : Finset (Fin (sortingWord cs ω w₀).length)} (hTJ : IsCompatiblePair cs e ω w₀ T J) :
+    ∃ T&#39; ⊆ T, ∃ J&#39;, J ⊆ J&#39; ∧ T&#39;.card = J&#39;.card ∧ IsCompatiblePair cs e ω w₀ T&#39; J&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eebaebff3485f40f">
+<h3><a href="#d-eebaebff3485f40f">TopComb.CoxeterCatalan.IsOrthogonalRep.mem_clusterComplex_iff_isCompatiblePair</a></h3>
+<p>The faces of the cluster complex in terms of the positions of the two words.</p><pre class="source" tabindex="0"><code>theorem mem_clusterComplex_iff_isCompatiblePair
+    {F : Finset (Fin (multiclusterWord cs 1 ω w₀).length)} {T : Finset (Fin ω.length)}
+    {J : Finset (Fin (sortingWord cs ω w₀).length)}
+    (hT : ∀ a, a ∈ T ↔ leftPos cs ω w₀ a ∉ F) (hJ : ∀ b, b ∈ J ↔ rightPos cs ω w₀ b ∈ F) :
+    F ∈ clusterComplex cs ω w₀ ↔ F.Nonempty ∧ IsCompatiblePair cs e ω w₀ T J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aeaa6af20d20264f">
+<h3><a href="#d-aeaa6af20d20264f">TopComb.CoxeterCatalan.IsOrthogonalRep.exists_equiv_almostPositiveRoot</a></h3>
+<p>The vertices of the cluster complex are the almost positive roots: a position of <code>ω</code> with the letter <code>i</code> stands for <code>-e i</code>, and a position of the sorting word of the longest element stands for its root.</p><pre class="source" tabindex="0"><code>theorem exists_equiv_almostPositiveRoot :
+    ∃ φ : Fin (multiclusterWord cs 1 ω w₀).length ≃ AlmostPositiveRoot ρ e,
+      (∀ a, φ (leftPos cs ω w₀ a) = Sum.inl (ω.get a)) ∧
+      ∀ b, φ (rightPos cs ω w₀ b) =
+        Sum.inr ⟨sortingRoot cs e ω w₀ b, h.sortingRoot_mem hω hω&#39; hw b⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-770d1753e0dcf86e">
+<h3><a href="#d-770d1753e0dcf86e">TopComb.CoxeterCatalan.IsOrthogonalRep.exists_mem_clusterComplex_iff</a></h3>
+<p>The cluster complex and compatible almost positive roots. The vertices of the cluster complex correspond to the almost positive roots, and its faces are the nonempty sets of pairwise compatible almost positive roots. (C. Ceballos, J.-P. Labbé and C. Stump, *Subword complexes, cluster complexes, and generalized multi-associahedra*, 2014, with the compatibility in the form given by the bilinear form of the Coxeter element.)</p><pre class="source" tabindex="0"><code>theorem exists_mem_clusterComplex_iff :
+    ∃ φ : Fin (multiclusterWord cs 1 ω w₀).length ≃ AlmostPositiveRoot ρ e,
+      (∀ a, φ (leftPos cs ω w₀ a) = Sum.inl (ω.get a)) ∧
+      ∀ F, F ∈ clusterComplex cs ω w₀ ↔
+        F.Nonempty ∧ ∀ a ∈ F, ∀ b ∈ F, IsCompatible ω (φ a) (φ b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CoxeterCatalan.lean#L175">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e78600ca4b96c5be">
+<h3><a href="#d-e78600ca4b96c5be">TopComb.CoxeterCatalan.mem_clusterComplex_iff_forall_pair</a></h3>
+<p>Cluster complexes are flag complexes: a nonempty set of positions is a face if and only if all its subsets with one or two elements are faces.</p><pre class="source" tabindex="0"><code>theorem mem_clusterComplex_iff_forall_pair
+    {F : Finset (Fin (multiclusterWord cs 1 ω w₀).length)} :
+    F ∈ clusterComplex cs ω w₀ ↔
+      F.Nonempty ∧ ∀ a ∈ F, ∀ b ∈ F, {a, b} ∈ clusterComplex cs ω w₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L473">Source · L473 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CoxeterCatalan.lean#L180">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a69be3d17f9c5a2a">
+<h3><a href="#d-a69be3d17f9c5a2a">TopComb.CoxeterCatalan.singleton_mem_clusterComplex</a></h3>
+<p>Every position is a vertex of the cluster complex. The number of the vertices is therefore the number of the reflections plus the number of the simple reflections.</p><pre class="source" tabindex="0"><code>theorem singleton_mem_clusterComplex (a : Fin (multiclusterWord cs 1 ω w₀).length) :
+    {a} ∈ clusterComplex cs ω w₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CoxeterCatalan/ClusterRoots.lean#L493">Source · L493 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CoxeterCatalan.ClusterExtension/">TopComb.CoxeterCatalan.ClusterExtension</a><a class="ref" href="../../modules/TopComb.CoxeterCatalan.RootSequence/">TopComb.CoxeterCatalan.RootSequence</a><a class="ref" href="../../modules/TopComb.CoxeterCatalan.Shelling/">TopComb.CoxeterCatalan.Shelling</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CoxeterCatalan.Compatibility/">TopComb.CoxeterCatalan.Compatibility</a><a class="ref" href="../../modules/TopComb.CoxeterCatalan.RankTwo/">TopComb.CoxeterCatalan.RankTwo</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

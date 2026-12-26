@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LocalHomology.GorensteinStar · TopComb</title>
+<meta name="description" content="Lean module TopComb.LocalHomology.GorensteinStar of TopComb. Gorenstein* complexes. Let k be a field.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.LocalHomology.GorensteinStar/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LocalHomology.GorensteinStar">
+<meta property="og:description" content="Lean module TopComb.LocalHomology.GorensteinStar of TopComb. Gorenstein* complexes. Let k be a field.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.LocalHomology.GorensteinStar/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LocalHomology.GorensteinStar">
+<meta name="twitter:description" content="Lean module TopComb.LocalHomology.GorensteinStar of TopComb. Gorenstein* complexes. Let k be a field.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GorensteinStar</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Gorenstein* complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>k</code> be a field. A finite simplicial complex <code>K</code> of dimension <code>d</code> is *Gorenstein\ over <code>k</code> if for every face <code>σ</code>, including the empty face, the link of <code>σ</code> has the homology of a sphere of dimension <code>d - |σ|</code> with coefficients in <code>k</code>. R. P. Stanley proved that this holds if and only if the face ring <code>k[K]</code> is Gorenstein and <code>K</code> is not a cone; this ring-theoretic characterization is not part of this file. The condition on the links is the definition here.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LocalHomology.GorensteinStar</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 11 of the 17 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a594474317e83f4e">
+<h3><a href="#d-a594474317e83f4e">TopComb.IsGorensteinStar</a></h3>
+<p>A complex <code>K</code> of dimension <code>d</code> is Gorenstein\* over the field <code>k</code> if the link of every face <code>σ</code>, including the empty face, has the reduced homology of a sphere of dimension <code>d - |σ|</code>: it vanishes below this degree, and it is one-dimensional in this degree. As the link has no faces with more than <code>d + 1 - |σ|</code> vertices, the homology in the top degree is the space of the cycles on the faces with <code>d + 1 - |σ|</code> vertices. For a face with <code>d + 1</code> vertices the link is empty, a sphere of dimension <code>-1</code>.</p><pre class="source" tabindex="0"><code>def IsGorensteinStar [DecidableEq ι] : Prop :=
+  (∀ σ ∈ K, σ.card ≤ d + 1) ∧ ∀ σ ∈ augFaces K,
+    IsAcyclicBelow k (link K σ) (d + 1 - σ.card) ∧
+    ∀ _ : LinearOrder ι,
+      Module.finrank k (cyclesOfCard k (augFaces (link K σ)) (d + 1 - σ.card)) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c136a492acdd80ef">
+<h3><a href="#d-c136a492acdd80ef">TopComb.finrank_cyclesOfCard_eq_eulerChar</a></h3>
+<p>The top homology and the Euler characteristic.</p><pre class="source" tabindex="0"><code>theorem finrank_cyclesOfCard_eq_eulerChar [LinearOrder ι] {L : PreAbstractSimplicialComplex ι}
+    (hL : L.faces.Finite) {n : ℕ} (hn : ∀ τ ∈ L, τ.card ≤ n) (h : IsAcyclicBelow k L n) :
+    (Module.finrank k (cyclesOfCard k (augFaces L) n) : ℤ) = (-1) ^ n * (1 - L.eulerChar)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L59">Source · L59 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-96be4e0afdcd7184">
+<h3><a href="#d-96be4e0afdcd7184">TopComb.card_add_card_le_of_mem_link</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_add_card_le_of_mem_link (hd : ∀ σ ∈ K, σ.card ≤ d + 1) {σ τ : Finset ι}
+    (hτ : τ ∈ link K σ) : τ.card ≤ d + 1 - σ.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L89">Source · L89 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-78f816c4aec2bee2">
+<h3><a href="#d-78f816c4aec2bee2">TopComb.link_faces_finite</a></h3>
+<pre class="source" tabindex="0"><code>theorem link_faces_finite [Finite ι] (σ : Finset ι) : (link K σ).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L96">Source · L96 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2440254eea4eea6a">
+<h3><a href="#d-2440254eea4eea6a">TopComb.isGorensteinStar_iff_eulerChar</a></h3>
+<p>The condition on the top homology of the links in terms of Euler characteristics.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_iff_eulerChar [Finite ι] : IsGorensteinStar k K d ↔
+    (∀ σ ∈ K, σ.card ≤ d + 1) ∧ ∀ σ ∈ augFaces K, IsAcyclicBelow k (link K σ) (d + 1 - σ.card) ∧
+      1 - (link K σ).eulerChar = (-1) ^ (d + 1 - σ.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L99">Source · L99 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-afdb51d866c54280">
+<h3><a href="#d-afdb51d866c54280">TopComb.IsGorensteinStar.ne_bot</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsGorensteinStar.ne_bot (h : IsGorensteinStar k K d) : K ≠ ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L120">Source · L120 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-aea13a1e16912956">
+<h3><a href="#d-aea13a1e16912956">TopComb.IsGorensteinStar.isCohenMacaulay</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsGorensteinStar.isCohenMacaulay (h : IsGorensteinStar k K d) : IsCohenMacaulay k K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L126">Source · L126 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2e3fc2cb37cb205c">
+<h3><a href="#d-2e3fc2cb37cb205c">TopComb.IsGorensteinStar.isPure</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsGorensteinStar.isPure [Finite ι] (h : IsGorensteinStar k K d) : IsPure K d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L129">Source · L129 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b0f788ffb23e2008">
+<h3><a href="#d-b0f788ffb23e2008">TopComb.IsGorensteinStar.exists_card_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsGorensteinStar.exists_card_eq [Finite ι] (h : IsGorensteinStar k K d) :
+    ∃ σ ∈ K, σ.card = d + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L132">Source · L132 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-139875871108aaaf">
+<h3><a href="#d-139875871108aaaf">TopComb.isGorensteinStar_iff</a></h3>
+<p>Gorenstein\* complexes are the Eulerian Cohen–Macaulay complexes (compare R. P. Stanley, *Combinatorics and commutative algebra*). A complex on a finite set of vertices is Gorenstein* of dimension <code>d</code> over <code>k</code> if and only if it has the dimension <code>d</code>, is Cohen–Macaulay over <code>k</code>, and the links of its faces have the Euler characteristics of spheres of dimension <code>d - |σ|</code>.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_iff [Finite ι] : IsGorensteinStar k K d ↔
+    (∃ σ ∈ K, σ.card = d + 1) ∧ IsCohenMacaulay k K ∧ K.IsEulerianSphere (d + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LocalHomologyPolyhedra.lean#L266">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-766ee5c0b580c1f5">
+<h3><a href="#d-766ee5c0b580c1f5">TopComb.IsGorensteinStar.hNumber_sub_eq</a></h3>
+<p>The Dehn–Sommerville equations for Gorenstein* complexes.</p><pre class="source" tabindex="0"><code>theorem IsGorensteinStar.hNumber_sub_eq [Finite ι] (h : IsGorensteinStar k K d) {i : ℕ}
+    (hi : i ≤ d + 1) : K.hNumber (d + 1) (d + 1 - i) = K.hNumber (d + 1) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L165">Source · L165 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LocalHomologyPolyhedra.lean#L274">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7a1442751f12b975">
+<h3><a href="#d-7a1442751f12b975">TopComb.isGorensteinStar_map_iff</a></h3>
+<p>The property does not change under injective maps of the vertices.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_map_iff [Finite ι] {κ : Type*} [Finite κ] [DecidableEq κ] {f : ι → κ}
+    (hf : Function.Injective f) : IsGorensteinStar k (K.map f) d ↔ IsGorensteinStar k K d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d77b56cad4a92e6d">
+<h3><a href="#d-d77b56cad4a92e6d">TopComb.LocalHomology.IsHomologySphere</a></h3>
+<p>A space <code>X</code> is a homology sphere of dimension <code>d</code> over the field <code>k</code>, in the strong sense: the reduced homology of <code>X</code> is one-dimensional in degree <code>d</code> and zero in the other degrees, and the same holds for the local homology groups <code>H_i(X, X ∖ {x}; k)</code> at all points <code>x</code>. The second condition says that <code>X</code> is a homology manifold without boundary.</p><pre class="source" tabindex="0"><code>structure IsHomologySphere : Prop where
+  isZero_reduced : ∀ i, i ≠ d →
+    IsZero ((reducedSingularHomologyFunctor (ModuleCat.of k k) i).obj (TopCat.of X))
+  finrank_reduced : Module.finrank k
+    ((reducedSingularHomologyFunctor (ModuleCat.of k k) d).obj (TopCat.of X)) = 1
+  isZero_local : ∀ x : X, ∀ i, i ≠ d → IsZero (localHomology (ModuleCat.of k k) {x} i)
+  finrank_local : ∀ x : X,
+    Module.finrank k (localHomology (ModuleCat.of k k) {x} d : ModuleCat.{0} k) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95a760e9d371454e">
+<h3><a href="#d-95a760e9d371454e">TopComb.LocalHomology.IsHomologySphere.of_homeomorph</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsHomologySphere.of_homeomorph (h : IsHomologySphere k X d) (e : X ≃ₜ Y) :
+    IsHomologySphere k Y d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1eff28c356a943e8">
+<h3><a href="#d-1eff28c356a943e8">TopComb.LocalHomology.isGorensteinStar_iff_poly</a></h3>
+<pre class="source" tabindex="0"><code>theorem isGorensteinStar_iff_poly {ι : Type} [Finite ι] [DecidableEq ι]
+    {K : PreAbstractSimplicialComplex ι} :
+    IsGorensteinStar k K d ↔ IsHomologySphere k (Nerve.Poly K) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8756b614ea34f28f">
+<h3><a href="#d-8756b614ea34f28f">TopComb.LocalHomology.isGorensteinStar_iff_of_homeomorph</a></h3>
+<p>Gorenstein\* complexes are the triangulated homology spheres. A triangulation <code>K</code> of a space <code>X</code> on a finite set of vertices is Gorenstein* of dimension <code>d</code> over the field <code>k</code> if and only if <code>X</code> is a homology manifold with the homology of a sphere of dimension <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_iff_of_homeomorph (e : Nerve.Poly K ≃ₜ X) :
+    IsGorensteinStar k K d ↔ IsHomologySphere k X d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L301">Source · L301 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LocalHomologyPolyhedra.lean#L186">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-471c872a30faa363">
+<h3><a href="#d-471c872a30faa363">TopComb.LocalHomology.isGorensteinStar_congr</a></h3>
+<p>The Gorenstein\* property is a topological invariant.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_congr (e : Nerve.Poly K ≃ₜ Nerve.Poly L) :
+    IsGorensteinStar k K d ↔ IsGorensteinStar k L d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L308">Source · L308 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LocalHomologyPolyhedra.lean#L194">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2c36a4131dae727">
+<h3><a href="#d-e2c36a4131dae727">TopComb.LocalHomology.isGorensteinStar_of_chartedSpace</a></h3>
+<p>Triangulated manifolds with the homology of a sphere are Gorenstein\*.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_of_chartedSpace [T1Space X] [ChartedSpace (EuclideanSpace ℝ (Fin d)) X]
+    (h₁ : ∀ i, i ≠ d →
+      IsZero ((reducedSingularHomologyFunctor (ModuleCat.of k k) i).obj (TopCat.of X)))
+    (h₂ : Module.finrank k
+      ((reducedSingularHomologyFunctor (ModuleCat.of k k) d).obj (TopCat.of X)) = 1)
+    (e : Nerve.Poly K ≃ₜ X) : IsGorensteinStar k K d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L314">Source · L314 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LocalHomologyPolyhedra.lean#L202">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02ac6b3530d63016">
+<h3><a href="#d-02ac6b3530d63016">TopComb.LocalHomology.isGorensteinStar_of_homeomorph_sphere</a></h3>
+<p>Triangulated spheres are Gorenstein\* over every field.</p><pre class="source" tabindex="0"><code>theorem isGorensteinStar_of_homeomorph_sphere {k : Type*} [Field k]
+    (e : Nerve.Poly K ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) :
+    IsGorensteinStar k K d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LocalHomology/GorensteinStar.lean#L329">Source · L329 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LocalHomologyPolyhedra.lean#L210">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FaceNumbers.SimplicialSphere/">TopComb.FaceNumbers.SimplicialSphere</a><a class="ref" href="../../modules/TopComb.LocalHomology.TopDegree/">TopComb.LocalHomology.TopDegree</a></details>
+<details><summary>Directly imported by (8)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ComplexClasses.ConstructibleSpheres/">TopComb.ComplexClasses.ConstructibleSpheres</a><a class="ref" href="../../modules/TopComb.FaceRingLocalCohomology.Gorenstein/">TopComb.FaceRingLocalCohomology.Gorenstein</a><a class="ref" href="../../modules/TopComb.GTheorem.Generic/">TopComb.GTheorem.Generic</a><a class="ref" href="../../modules/TopComb.LocalHomology.Balls/">TopComb.LocalHomology.Balls</a><a class="ref" href="../../modules/TopComb.LocalHomology.Examples/">TopComb.LocalHomology.Examples</a><a class="ref" href="../../modules/TopComb.LocalHomology.Overview/">TopComb.LocalHomology.Overview</a><a class="ref" href="../../modules/TopComb.ManifoldFaceNumbers.KleeFormula/">TopComb.ManifoldFaceNumbers.KleeFormula</a><a class="ref" href="../../modules/TopologicalMethods.Section11.BallsAndSpheres/">TopologicalMethods.Section11.BallsAndSpheres</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

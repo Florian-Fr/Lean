@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopologicalMethods.Section13.CyclicSpaces · TopComb</title>
+<meta name="description" content="Lean module TopologicalMethods.Section13.CyclicSpaces of the formalization of Topological methods in combinatorics. Section 13: the spaces X_{n,p} and Theorem 13.8. A. Björner, *Topological methods*, p. 1865.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopologicalMethods.Section13.CyclicSpaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopologicalMethods.Section13.CyclicSpaces">
+<meta property="og:description" content="Lean module TopologicalMethods.Section13.CyclicSpaces of the formalization of Topological methods in combinatorics. Section 13: the spaces X_{n,p} and Theorem 13.8. A. Björner, *Topological methods*, p. 1865.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopologicalMethods.Section13.CyclicSpaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopologicalMethods.Section13.CyclicSpaces">
+<meta name="twitter:description" content="Lean module TopologicalMethods.Section13.CyclicSpaces of the formalization of Topological methods in combinatorics. Section 13: the spaces X_{n,p} and Theorem 13.8. A. Björner, *Topological methods*, p. 1865.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopologicalMethods/">TopologicalMethods</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CyclicSpaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Topological methods in combinatorics &nbsp; / &nbsp; Module</span>
+<h1>Section 13: the spaces <code>X_{n,p}</code> and Theorem 13.8</h1>
+
+<p>A. Björner, *Topological methods*, p. 1865.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopologicalMethods.Section13.CyclicSpaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-ba696b80fb1c4c85">
+<h3><a href="#d-ba696b80fb1c4c85">TopologicalMethods.BallSpace</a></h3>
+<p>The space <code>X_{n,p}</code> (p. 1865): <code>p</code> balls of dimension <code>n(p - 1)</code> with a common boundary.</p><pre class="source" tabindex="0"><code>abbrev BallSpace (n p : ℕ) : Type :=
+  GluedBalls (ZMod p) (EuclideanSpace ℝ (Fin (n * (p - 1))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dcb44ed7717d0757">
+<h3><a href="#d-dcb44ed7717d0757">TopologicalMethods.BoundarySphere</a></h3>
+<p>The sphere of dimension <code>n(p - 1) - 1</code>, the common boundary of the balls of <code>X_{n,p}</code>.</p><pre class="source" tabindex="0"><code>abbrev BoundarySphere (n p : ℕ) : Type :=
+  sphere (0 : EuclideanSpace ℝ (Fin (n * (p - 1)))) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b360fe65525fc232">
+<h3><a href="#d-b360fe65525fc232">TopologicalMethods.ballPoint</a></h3>
+<p>The point <code>(y, r, q)</code> of <code>X_{n,p}</code> (p. 1865), with <code>y</code> in the sphere, <code>0 ≤ r ≤ 1</code> and <code>q</code> in <code>ℤ/p</code>: the point <code>r y</code> of the ball with the number <code>q</code>.</p><pre class="source" tabindex="0"><code>@[expose] noncomputable def ballPoint {n p : ℕ} (y : BoundarySphere n p) (r : I) (q : ZMod p) :
+    BallSpace n p :=
+  GluedBalls.mk q (GluedBalls.scale r y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-501f0d88305c9289">
+<h3><a href="#d-501f0d88305c9289">TopologicalMethods.section_13_ball_space</a></h3>
+<p>Section 13, the space <code>X_{n,p}</code> (p. 1865), for <code>n ≥ 1</code> and <code>p ≥ 2</code>: its points are the triples <code>(y, r, q)</code>. Two triples are the same point if and only if they have the same <code>r</code>, the same <code>y</code> or <code>r = 0</code>, and the same <code>q</code> or <code>r = 1</code>. The space is compact, Hausdorff, and <code>(n(p - 1) - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem section_13_ball_space {n p : ℕ} (hn : 1 ≤ n) (hp : 2 ≤ p) :
+    (∀ x : BallSpace n p, ∃ y r q, ballPoint y r q = x) ∧
+      (∀ (y y&#39; : BoundarySphere n p) (r r&#39; : I) (q q&#39; : ZMod p),
+        ballPoint y r q = ballPoint y&#39; r&#39; q&#39; ↔
+          r = r&#39; ∧ ((r : ℝ) = 0 ∨ y = y&#39;) ∧ (q = q&#39; ∨ (r : ℝ) = 1)) ∧
+      Continuous (fun a : BoundarySphere n p × I × ZMod p =&gt; ballPoint a.1 a.2.1 a.2.2) ∧
+      CompactSpace (BallSpace n p) ∧ T2Space (BallSpace n p) ∧
+      IsConnBelow (n * (p - 1)) (BallSpace n p)</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-501f0d88305c9289/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection13BorsukUlamForms.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e720e8e58160ee5a">
+<h3><a href="#d-e720e8e58160ee5a">TopologicalMethods.section_13_boundary_map</a></h3>
+<p>Section 13, the map of the boundary sphere (p. 1865): for a prime number <code>p</code> there is a map <code>ν</code> of the sphere of dimension <code>n(p - 1) - 1</code> to itself without fixed points such that <code>νᵖ = id</code>.</p><pre class="source" tabindex="0"><code>theorem section_13_boundary_map {p : ℕ} (hp : p.Prime) (n : ℕ) :
+    ∃ ν : BoundarySphere n p → BoundarySphere n p,
+      Continuous ν ∧ ν^[p] = id ∧ ∀ y, ν y ≠ y</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-e720e8e58160ee5a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection13BorsukUlamForms.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ef15757c84744704">
+<h3><a href="#d-ef15757c84744704">TopologicalMethods.section_13_extended_map</a></h3>
+<p>Section 13, the extension to <code>X_{n,p}</code> (p. 1865): let <code>ν</code> be a map of the sphere of dimension <code>n(p - 1) - 1</code> to itself without fixed points and with <code>νᵖ = id</code>, for <code>n ≥ 1</code> and <code>p ≥ 2</code>. There is exactly one map of <code>X_{n,p}</code> to itself with <code>ν(y, r, q) = (ν(y), r, q + 1)</code>. It is continuous, has no fixed points, and its <code>p</code>-th power is the identity.</p><pre class="source" tabindex="0"><code>theorem section_13_extended_map {n p : ℕ} (hn : 1 ≤ n) (hp : 2 ≤ p)
+    {ν : BoundarySphere n p → BoundarySphere n p} (hν : Continuous ν) (h : ν^[p] = id)
+    (hfix : ∀ y, ν y ≠ y) :
+    (∃! ν&#39; : BallSpace n p → BallSpace n p,
+      ∀ y r q, ν&#39; (ballPoint y r q) = ballPoint (ν y) r (q + 1)) ∧
+      ∀ ν&#39; : BallSpace n p → BallSpace n p,
+        (∀ y r q, ν&#39; (ballPoint y r q) = ballPoint (ν y) r (q + 1)) →
+          Continuous ν&#39; ∧ ν&#39;^[p] = id ∧ ∀ x, ν&#39; x ≠ x</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-ef15757c84744704/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection13BorsukUlamForms.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0de6ba4869a44843">
+<h3><a href="#d-0de6ba4869a44843">TopologicalMethods.section_13_two_balls</a></h3>
+<p>Section 13, the case <code>p = 2</code> (p. 1865): with the antipodal map on the boundary sphere, <code>X_{n,2}</code> is the antipodality space <code>(Sⁿ, α)</code>, for <code>n ≥ 1</code>: there is a homeomorphism <code>X_{n,2} → Sⁿ</code> that carries the extension of <code>y ↦ -y</code> to the antipodal map.</p><pre class="source" tabindex="0"><code>theorem section_13_two_balls {n : ℕ} (hn : 1 ≤ n) {ν : BallSpace n 2 → BallSpace n 2}
+    (hν : ∀ y r q, ν (ballPoint y r q) = ballPoint (-y) r (q + 1)) :
+    ∃ e : BallSpace n 2 ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1,
+      ∀ x, e (ν x) = -e x</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-0de6ba4869a44843/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection13BorsukUlamForms.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-25276f4f7e00cf33">
+<h3><a href="#d-25276f4f7e00cf33">TopologicalMethods.theorem_13_8</a></h3>
+<p>Theorem 13.8 (Bárány, Shlosman and Szűcs, p. 1865): let <code>p</code> be a prime number, <code>n ≥ 1</code>, and let <code>ν : X_{n,p} → X_{n,p}</code> be the extension of a map <code>ν</code> of the boundary sphere with <code>νᵖ = id</code>. For every map <code>f : X_{n,p} → ℝⁿ</code> there is a point <code>x</code> with <code>f(x) = f(ν(x)) = … = f(νᵖ⁻¹(x))</code>. It is not used that <code>ν</code> has no fixed points.</p><pre class="source" tabindex="0"><code>theorem theorem_13_8 {n p : ℕ} (hn : 1 ≤ n) (hp : p.Prime)
+    {ν₀ : BoundarySphere n p → BoundarySphere n p} (hν₀ : Continuous ν₀) (h : ν₀^[p] = id)
+    {ν : BallSpace n p → BallSpace n p}
+    (hν : ∀ y r q, ν (ballPoint y r q) = ballPoint (ν₀ y) r (q + 1))
+    {f : BallSpace n p → EuclideanSpace ℝ (Fin n)} (hf : Continuous f) :
+    ∃ x, ∀ i &lt; p, f (ν^[i] x) = f x</code></pre>
+<div class="actions">
+<a href="../../results/topological-methods/d-25276f4f7e00cf33/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/TopologicalMethods/Section13/CyclicSpaces.lean#L119">Source · L119 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/topological-methods/AuditSection13BorsukUlamForms.lean#L47">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/topological-methods/">Topological methods</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BorsukUlamForms.GluedBalls/">TopComb.BorsukUlamForms.GluedBalls</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricGraphs.Walks · TopComb</title>
+<meta name="description" content="Lean module TopComb.MetricGraphs.Walks of TopComb. Walks in graphs with edge lengths. Let Γ : Multigraph V E be a graph, in which loops and multiple edges are allowed, and let ℓ e ≥ 0 be a length for every edge e.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MetricGraphs.Walks/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MetricGraphs.Walks">
+<meta property="og:description" content="Lean module TopComb.MetricGraphs.Walks of TopComb. Walks in graphs with edge lengths. Let Γ : Multigraph V E be a graph, in which loops and multiple edges are allowed, and let ℓ e ≥ 0 be a length for every edge e.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MetricGraphs.Walks/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MetricGraphs.Walks">
+<meta name="twitter:description" content="Lean module TopComb.MetricGraphs.Walks of TopComb. Walks in graphs with edge lengths. Let Γ : Multigraph V E be a graph, in which loops and multiple edges are allowed, and let ℓ e ≥ 0 be a length for every edge e.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Walks</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Walks in graphs with edge lengths</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>Γ : Multigraph V E</code> be a graph, in which loops and multiple edges are allowed, and let <code>ℓ e ≥ 0</code> be a length for every edge <code>e</code>. A walk is a list of oriented edges, the end of each being the start of the next one (<code>IsWalk</code>). The distance <code>vertexEDist Γ ℓ u v</code> of two vertices is the infimum of the lengths of the walks from <code>u</code> to <code>v</code>; it is <code>∞</code> if there is no walk.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricGraphs.Walks</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 27 of the 31 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f559e0fd56a5d945">
+<h3><a href="#d-f559e0fd56a5d945">TopComb.MetricGraphs.IsWalk</a></h3>
+<p><code>IsWalk Γ u L v</code>: the list <code>L</code> of oriented edges is a walk from <code>u</code> to <code>v</code> in the graph <code>Γ</code>. The pair <code>(e, b)</code> stands for the edge <code>e</code>, traversed from its end <code>ends e b</code> to the other end.</p><pre class="source" tabindex="0"><code>def IsWalk (Γ : Multigraph V E) : V → List (E × Bool) → V → Prop
+  | u, [], v =&gt; u = v
+  | u, p :: L, v =&gt; Γ.ends p.1 p.2 = u ∧ IsWalk Γ (Γ.ends p.1 !p.2) L v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8e2556ebe397680">
+<h3><a href="#d-e8e2556ebe397680">TopComb.MetricGraphs.walkLength</a></h3>
+<p>The length of a list of oriented edges.</p><pre class="source" tabindex="0"><code>def walkLength (ℓ : E → ℝ≥0) (L : List (E × Bool)) : ℝ≥0 := (L.map fun p =&gt; ℓ p.1).sum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df64ea9510689e47">
+<h3><a href="#d-df64ea9510689e47">TopComb.MetricGraphs.isWalk_nil</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem isWalk_nil : IsWalk Γ u [] v ↔ u = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L47">Source · L47 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6e2793a87f7be18f">
+<h3><a href="#d-6e2793a87f7be18f">TopComb.MetricGraphs.isWalk_cons</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem isWalk_cons :
+    IsWalk Γ u (p :: L) v ↔ Γ.ends p.1 p.2 = u ∧ IsWalk Γ (Γ.ends p.1 !p.2) L v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L49">Source · L49 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1404e5a08582deb2">
+<h3><a href="#d-1404e5a08582deb2">TopComb.MetricGraphs.isWalk_append</a></h3>
+<pre class="source" tabindex="0"><code>theorem isWalk_append : IsWalk Γ u (L ++ M) v ↔ ∃ w, IsWalk Γ u L w ∧ IsWalk Γ w M v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L52">Source · L52 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-810de1a61a772d17">
+<h3><a href="#d-810de1a61a772d17">TopComb.MetricGraphs.IsWalk.append</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsWalk.append (h : IsWalk Γ u L w) (h&#39; : IsWalk Γ w M v) : IsWalk Γ u (L ++ M) v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L57">Source · L57 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-88b5b1e252486161">
+<h3><a href="#d-88b5b1e252486161">TopComb.MetricGraphs.isWalk_singleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem isWalk_singleton (e : E) (b : Bool) : IsWalk Γ (Γ.ends e b) [(e, b)] (Γ.ends e !b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L60">Source · L60 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f31de55f5aa95b86">
+<h3><a href="#d-f31de55f5aa95b86">TopComb.MetricGraphs.reverseWalk</a></h3>
+<p>The walk in the opposite direction.</p><pre class="source" tabindex="0"><code>def reverseWalk (L : List (E × Bool)) : List (E × Bool) := (L.map fun p =&gt; (p.1, !p.2)).reverse</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95b09ff7730eccb0">
+<h3><a href="#d-95b09ff7730eccb0">TopComb.MetricGraphs.IsWalk.reverse</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsWalk.reverse (h : IsWalk Γ u L v) : IsWalk Γ v (reverseWalk L) u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L66">Source · L66 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e4fd1d141f41b6ac">
+<h3><a href="#d-e4fd1d141f41b6ac">TopComb.MetricGraphs.mem_reverseWalk</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_reverseWalk {e : E} {b : Bool} : (e, b) ∈ reverseWalk L ↔ (e, !b) ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L73">Source · L73 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-dea8efa9acdd0ceb">
+<h3><a href="#d-dea8efa9acdd0ceb">TopComb.MetricGraphs.walkLength_nil</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem walkLength_nil : walkLength ℓ [] = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36d21b76c68a4791">
+<h3><a href="#d-36d21b76c68a4791">TopComb.MetricGraphs.walkLength_cons</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem walkLength_cons : walkLength ℓ (p :: L) = ℓ p.1 + walkLength ℓ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L82">Source · L82 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c451a758eb8bf6a6">
+<h3><a href="#d-c451a758eb8bf6a6">TopComb.MetricGraphs.walkLength_append</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem walkLength_append : walkLength ℓ (L ++ M) = walkLength ℓ L + walkLength ℓ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L85">Source · L85 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7849a274883fb7a0">
+<h3><a href="#d-7849a274883fb7a0">TopComb.MetricGraphs.walkLength_reverseWalk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem walkLength_reverseWalk : walkLength ℓ (reverseWalk L) = walkLength ℓ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L88">Source · L88 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6a7fddfdc7713573">
+<h3><a href="#d-6a7fddfdc7713573">TopComb.MetricGraphs.walkLength_one</a></h3>
+<p>If all edges have length <code>1</code>, then the length of a walk is the number of its edges.</p><pre class="source" tabindex="0"><code>theorem walkLength_one : walkLength (fun _ : E =&gt; 1) L = L.length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L92">Source · L92 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-93ec45996cee91fa">
+<h3><a href="#d-93ec45996cee91fa">TopComb.MetricGraphs.vertexEDist</a></h3>
+<p>The distance of two vertices of a graph with edge lengths: the infimum of the lengths of the walks between them.</p><pre class="source" tabindex="0"><code>def vertexEDist (u v : V) : ℝ≥0∞ :=
+  ⨅ (L : List (E × Bool)) (_ : IsWalk Γ u L v), (walkLength ℓ L : ℝ≥0∞)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc1ef829540bfe12">
+<h3><a href="#d-bc1ef829540bfe12">TopComb.MetricGraphs.IsWalk.vertexEDist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsWalk.vertexEDist_le (h : IsWalk Γ u L v) : vertexEDist Γ ℓ u v ≤ walkLength ℓ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L103">Source · L103 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b5645afc4a0baf4c">
+<h3><a href="#d-b5645afc4a0baf4c">TopComb.MetricGraphs.vertexEDist_lt_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexEDist_lt_iff {c : ℝ≥0∞} :
+    vertexEDist Γ ℓ u v &lt; c ↔ ∃ L, IsWalk Γ u L v ∧ (walkLength ℓ L : ℝ≥0∞) &lt; c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L106">Source · L106 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d9c24929f572fe66">
+<h3><a href="#d-d9c24929f572fe66">TopComb.MetricGraphs.le_vertexEDist_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_vertexEDist_iff {c : ℝ≥0∞} :
+    c ≤ vertexEDist Γ ℓ u v ↔ ∀ L, IsWalk Γ u L v → c ≤ walkLength ℓ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L110">Source · L110 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a6d2ef306faebea9">
+<h3><a href="#d-a6d2ef306faebea9">TopComb.MetricGraphs.vertexEDist_self</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vertexEDist_self (u : V) : vertexEDist Γ ℓ u u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L114">Source · L114 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9d630664df241e03">
+<h3><a href="#d-9d630664df241e03">TopComb.MetricGraphs.vertexEDist_comm</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexEDist_comm (u v : V) : vertexEDist Γ ℓ u v = vertexEDist Γ ℓ v u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L117">Source · L117 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-18ba03a2fa1695f6">
+<h3><a href="#d-18ba03a2fa1695f6">TopComb.MetricGraphs.vertexEDist_triangle</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexEDist_triangle (u v w : V) :
+    vertexEDist Γ ℓ u w ≤ vertexEDist Γ ℓ u v + vertexEDist Γ ℓ v w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L123">Source · L123 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-913a83024cb59745">
+<h3><a href="#d-913a83024cb59745">TopComb.MetricGraphs.vertexEDist_ends_le</a></h3>
+<p>The ends of an edge have distance at most the length of the edge.</p><pre class="source" tabindex="0"><code>theorem vertexEDist_ends_le (e : E) (b : Bool) :
+    vertexEDist Γ ℓ (Γ.ends e b) (Γ.ends e !b) ≤ ℓ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L131">Source · L131 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-437854e285f6e9de">
+<h3><a href="#d-437854e285f6e9de">TopComb.MetricGraphs.edist_le_vertexEDist</a></h3>
+<p>The universal property of the distance of vertices: a map from the vertices to a space such that the images of the ends of each edge have distance at most the length of the edge does not increase distances.</p><pre class="source" tabindex="0"><code>theorem edist_le_vertexEDist {X : Type*} [PseudoEMetricSpace X] {f : V → X}
+    (hf : ∀ e, edist (f (Γ.ends e false)) (f (Γ.ends e true)) ≤ ℓ e) (u v : V) :
+    edist (f u) (f v) ≤ vertexEDist Γ ℓ u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L138">Source · L138 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4e9a0c3fbb01c2ea">
+<h3><a href="#d-4e9a0c3fbb01c2ea">TopComb.MetricGraphs.vertexEDist_ne_top_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexEDist_ne_top_iff : vertexEDist Γ ℓ u v ≠ ∞ ↔ ∃ L, IsWalk Γ u L v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L154">Source · L154 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a26ba29e5862d639">
+<h3><a href="#d-a26ba29e5862d639">TopComb.MetricGraphs.exists_isWalk_length_eq</a></h3>
+<p>If all edges have length <code>1</code>, then the distance is attained and a natural number.</p><pre class="source" tabindex="0"><code>theorem exists_isWalk_length_eq (h : vertexEDist Γ (fun _ =&gt; 1) u v ≠ ∞) :
+    ∃ L, IsWalk Γ u L v ∧ (L.length : ℝ≥0∞) = vertexEDist Γ (fun _ =&gt; 1) u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eff660886d8defcf">
+<h3><a href="#d-eff660886d8defcf">TopComb.MetricGraphs.exists_isWalk_walkLength_eq</a></h3>
+<p>The infimum is attained if all edges have a positive length and only finitely many numbers occur as lengths, for example in a finite graph.</p><pre class="source" tabindex="0"><code>theorem exists_isWalk_walkLength_eq (hpos : ∀ e, 0 &lt; ℓ e) (hfin : (range ℓ).Finite)
+    (h : vertexEDist Γ ℓ u v ≠ ∞) :
+    ∃ L, IsWalk Γ u L v ∧ (walkLength ℓ L : ℝ≥0∞) = vertexEDist Γ ℓ u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricGraphs.lean#L83">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3dfe83d1fdbe7b55">
+<h3><a href="#d-3dfe83d1fdbe7b55">TopComb.MetricGraphs.HasLengthsBoundedBelow</a></h3>
+<p>The lengths of the edges at each vertex are bounded below by a positive number. This holds if all lengths are at least some <code>ε &gt; 0</code>, and if the graph is locally finite with positive lengths.</p><pre class="source" tabindex="0"><code>def HasLengthsBoundedBelow : Prop :=
+  ∀ v, ∃ ε : ℝ≥0, 0 &lt; ε ∧ ∀ e b, Γ.ends e b = v → ε ≤ ℓ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c7656020007fb6d">
+<h3><a href="#d-3c7656020007fb6d">TopComb.MetricGraphs.IsLocallyFinite</a></h3>
+<p>A graph is locally finite if each vertex is an end of finitely many edges only.</p><pre class="source" tabindex="0"><code>def IsLocallyFinite : Prop := ∀ v, {p : E × Bool | Γ.ends p.1 p.2 = v}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e136199e9cca2bf">
+<h3><a href="#d-1e136199e9cca2bf">TopComb.MetricGraphs.hasLengthsBoundedBelow_of_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasLengthsBoundedBelow_of_le {ε : ℝ≥0} (hε : 0 &lt; ε) (h : ∀ e, ε ≤ ℓ e) :
+    HasLengthsBoundedBelow Γ ℓ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L230">Source · L230 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0b89c4cc064cadbd">
+<h3><a href="#d-0b89c4cc064cadbd">TopComb.MetricGraphs.IsLocallyFinite.hasLengthsBoundedBelow</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsLocallyFinite.hasLengthsBoundedBelow (h : IsLocallyFinite Γ) (hpos : ∀ e, 0 &lt; ℓ e) :
+    HasLengthsBoundedBelow Γ ℓ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L233">Source · L233 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d9d1abe1af293d08">
+<h3><a href="#d-d9d1abe1af293d08">TopComb.MetricGraphs.HasLengthsBoundedBelow.pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasLengthsBoundedBelow.pos (h : HasLengthsBoundedBelow Γ ℓ) (e : E) : 0 &lt; ℓ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L241">Source · L241 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-baa8d2f69f1b1c7e">
+<h3><a href="#d-baa8d2f69f1b1c7e">TopComb.MetricGraphs.isLocallyFinite_of_finite</a></h3>
+<pre class="source" tabindex="0"><code>theorem isLocallyFinite_of_finite [Finite E] : IsLocallyFinite Γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5fc74b71a2569087">
+<h3><a href="#d-5fc74b71a2569087">TopComb.MetricGraphs.le_vertexEDist_of_ne</a></h3>
+<p>If all edges at <code>u</code> have length at least <code>ε</code>, then all other vertices have distance at least <code>ε</code> from <code>u</code>.</p><pre class="source" tabindex="0"><code>theorem le_vertexEDist_of_ne {ε : ℝ≥0} (h : ∀ e b, Γ.ends e b = u → ε ≤ ℓ e) (huv : u ≠ v) :
+    (ε : ℝ≥0∞) ≤ vertexEDist Γ ℓ u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L248">Source · L248 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-cbb287107a8f9e96">
+<h3><a href="#d-cbb287107a8f9e96">TopComb.MetricGraphs.HasLengthsBoundedBelow.vertexEDist_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasLengthsBoundedBelow.vertexEDist_eq_zero_iff (h : HasLengthsBoundedBelow Γ ℓ) :
+    vertexEDist Γ ℓ u v = 0 ↔ u = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L257">Source · L257 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b6b1d7aa52b2260d">
+<h3><a href="#d-b6b1d7aa52b2260d">TopComb.MetricGraphs.vertexEDist_le_of_forall_edge</a></h3>
+<p>If the ends of each edge of <code>Γ'</code> have distance at most its length in <code>Γ</code>, then distances in <code>Γ</code> are at most the distances in <code>Γ'</code>.</p><pre class="source" tabindex="0"><code>theorem vertexEDist_le_of_forall_edge {E&#39; : Type*} {Γ&#39; : Multigraph V E&#39;} {ℓ&#39; : E&#39; → ℝ≥0}
+    (h : ∀ e, vertexEDist Γ ℓ (Γ&#39;.ends e false) (Γ&#39;.ends e true) ≤ ℓ&#39; e) (u v : V) :
+    vertexEDist Γ ℓ u v ≤ vertexEDist Γ&#39; ℓ&#39; u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95ff54d65d91de66">
+<h3><a href="#d-95ff54d65d91de66">TopComb.MetricGraphs.IsConnected</a></h3>
+<p>A graph is connected if it has a vertex and any two vertices are joined by a walk.</p><pre class="source" tabindex="0"><code>structure IsConnected : Prop where
+   
+  nonempty : Nonempty V
+   
+  exists_isWalk : ∀ u v, ∃ L, IsWalk Γ u L v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42cc4ddeaab00a8d">
+<h3><a href="#d-42cc4ddeaab00a8d">TopComb.MetricGraphs.IsTree</a></h3>
+<p>A graph is a tree if it is connected and if each edge separates its ends: every walk between the ends of an edge uses this edge. In particular there are no loops and no multiple edges.</p><pre class="source" tabindex="0"><code>structure IsTree : Prop extends IsConnected Γ where
+   
+  mem_of_isWalk : ∀ e L, IsWalk Γ (Γ.ends e false) L (Γ.ends e true) → ∃ b, (e, b) ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59c1f2b3a8d40ae4">
+<h3><a href="#d-59c1f2b3a8d40ae4">TopComb.MetricGraphs.IsConnected.vertexEDist_ne_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsConnected.vertexEDist_ne_top (h : IsConnected Γ) (u v : V) : vertexEDist Γ ℓ u v ≠ ∞</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricGraphs/Walks.lean#L297">Source · L297 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GraphConfiguration.Realization/">TopComb.GraphConfiguration.Realization</a><span class="ref muted">Mathlib.Topology.EMetricSpace.Basic</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MetricGraphs.Basic/">TopComb.MetricGraphs.Basic</a><a class="ref" href="../../modules/TopComb.MetricGraphs.SimpleGraphs/">TopComb.MetricGraphs.SimpleGraphs</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

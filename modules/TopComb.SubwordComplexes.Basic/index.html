@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SubwordComplexes.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.SubwordComplexes.Basic of TopComb. Subword complexes. Let (W, S) be a Coxeter system, Q a word in the simple reflections and w ∈ W.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SubwordComplexes.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SubwordComplexes.Basic">
+<meta property="og:description" content="Lean module TopComb.SubwordComplexes.Basic of TopComb. Subword complexes. Let (W, S) be a Coxeter system, Q a word in the simple reflections and w ∈ W.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SubwordComplexes.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SubwordComplexes.Basic">
+<meta name="twitter:description" content="Lean module TopComb.SubwordComplexes.Basic of TopComb. Subword complexes. Let (W, S) be a Coxeter system, Q a word in the simple reflections and w ∈ W.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Subword complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>(W, S)</code> be a Coxeter system, <code>Q</code> a word in the simple reflections and <code>w ∈ W</code>. The *subword complex* <code>Δ(Q, w)</code> of Knutson and Miller has the positions of the letters of <code>Q</code> as vertices, and a set <code>F</code> of positions is a face if the word that remains after the letters at the positions in <code>F</code> are removed contains a reduced word for <code>w</code> as a subword.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SubwordComplexes.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-92deae854a9c702a">
+<h3><a href="#d-92deae854a9c702a">TopComb.SubwordComplex.subwordComplex</a></h3>
+<p>The subword complex of the word with the letters <code>q x</code>, <code>x ∈ S</code>, and the element <code>w</code> of a Coxeter group: a nonempty subset <code>F</code> of <code>S</code> is a face if <code>S \ F</code> contains a set of positions whose letters form a reduced word for <code>w</code>. This is the definition of A. Knutson and E. Miller, *Subword complexes in Coxeter groups*, arXiv:math/0309259.</p><pre class="source" tabindex="0"><code>def subwordComplex (S : Finset ι) (w : W) : PreAbstractSimplicialComplex ι where
+  faces := {F | F.Nonempty ∧ F ⊆ S ∧
+    ∃ T ⊆ S \ F, cs.IsReduced (subword q T) ∧ cs.wordProd (subword q T) = w}
+  isRelLowerSet_faces := fun _ ⟨h₁, h₂, T, h₃, h₄⟩ =&gt; ⟨h₁, fun _ hsub hne =&gt;
+    ⟨hne, hsub.trans h₂, T, h₃.trans (sdiff_subset_sdiff Subset.rfl hsub), h₄⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-99c09fccb88b2bbd">
+<h3><a href="#d-99c09fccb88b2bbd">TopComb.SubwordComplex.mem_subwordComplex_iff_exists</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_subwordComplex_iff_exists : F ∈ subwordComplex cs q S w ↔ F.Nonempty ∧ F ⊆ S ∧
+    ∃ T ⊆ S \ F, cs.IsReduced (subword q T) ∧ cs.wordProd (subword q T) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f7996d73958ff4d">
+<h3><a href="#d-7f7996d73958ff4d">TopComb.SubwordComplex.mem_subwordComplex_iff</a></h3>
+<p>The faces of a subword complex are the sets whose complement has a Demazure product that is at least <code>w</code> in the Bruhat order.</p><pre class="source" tabindex="0"><code>theorem mem_subwordComplex_iff : F ∈ subwordComplex cs q S w ↔
+    F.Nonempty ∧ F ⊆ S ∧ cs.BruhatLE w (cs.demazureProd (subword q (S \ F)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b601851daa0f9db3">
+<h3><a href="#d-b601851daa0f9db3">TopComb.SubwordComplex.finite_faces_subwordComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_faces_subwordComplex : (subwordComplex cs q S w).faces.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea560b4253d020e3">
+<h3><a href="#d-ea560b4253d020e3">TopComb.SubwordComplex.card_add_length_le</a></h3>
+<p>The number of elements of a face.</p><pre class="source" tabindex="0"><code>theorem card_add_length_le (h : F ∈ subwordComplex cs q S w) :
+    F.card + cs.length w ≤ S.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b82c1c2f67f8d324">
+<h3><a href="#d-b82c1c2f67f8d324">TopComb.SubwordComplex.subwordComplex_eq_bot_of_card_le</a></h3>
+<p>If the word has at most <code>ℓ w</code> letters, the only possible face is the empty set.</p><pre class="source" tabindex="0"><code>theorem subwordComplex_eq_bot_of_card_le (h : S.card ≤ cs.length w) :
+    subwordComplex cs q S w = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b70e9845f3f628ec">
+<h3><a href="#d-b70e9845f3f628ec">TopComb.SubwordComplex.subwordComplex_eq_bot_of_not_bruhatLE</a></h3>
+<p>If the word does not contain <code>w</code>, the complex has no faces.</p><pre class="source" tabindex="0"><code>theorem subwordComplex_eq_bot_of_not_bruhatLE
+    (h : ¬cs.BruhatLE w (cs.demazureProd (subword q S))) : subwordComplex cs q S w = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83bcae1a93f8e2db">
+<h3><a href="#d-83bcae1a93f8e2db">TopComb.SubwordComplex.mem_and_card_iff</a></h3>
+<p>The facets of the subword complex are the complements of the reduced words for <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem mem_and_card_iff (hS : S.card = cs.length w + d + 1) :
+    F ∈ subwordComplex cs q S w ∧ F.card = d + 1 ↔
+      F ⊆ S ∧ cs.IsReduced (subword q (S \ F)) ∧ cs.wordProd (subword q (S \ F)) = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17307521d2f7a6ed">
+<h3><a href="#d-17307521d2f7a6ed">TopComb.SubwordComplex.isPure_subwordComplex</a></h3>
+<p>Subword complexes are pure. The dimension is one less than the difference of the number of letters and the length of <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem isPure_subwordComplex (hS : S.card = cs.length w + d + 1) :
+    (subwordComplex cs q S w).IsPure d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubwordComplexes.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e526637a5ecdef95">
+<h3><a href="#d-e526637a5ecdef95">TopComb.SubwordComplex.exists_isPure_subwordComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_isPure_subwordComplex : ∃ d, (subwordComplex cs q S w).IsPure d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c41431faf143586">
+<h3><a href="#d-5c41431faf143586">TopComb.SubwordComplex.link_subwordComplex</a></h3>
+<p>The link of a set of positions in a subword complex is the subword complex of the word without these letters.</p><pre class="source" tabindex="0"><code>theorem link_subwordComplex (hF : F ⊆ S) :
+    link (subwordComplex cs q S w) F = subwordComplex cs q (S \ F) w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubwordComplexes.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13d513194be4ae1e">
+<h3><a href="#d-13d513194be4ae1e">TopComb.SubwordComplex.link_singleton_insert</a></h3>
+<p>The link of a letter.</p><pre class="source" tabindex="0"><code>theorem link_singleton_insert {a : ι} (ha : a ∉ S) :
+    link (subwordComplex cs q (insert a S) w) {a} = subwordComplex cs q S w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71dcdffdc853ded8">
+<h3><a href="#d-71dcdffdc853ded8">TopComb.SubwordComplex.deletion_insert_min_of_isLeftDescent</a></h3>
+<p>The deletion of the first letter <code>s</code>, if <code>s w &lt; w</code>: the subword complex of the remaining word for <code>s w</code>.</p><pre class="source" tabindex="0"><code>theorem deletion_insert_min_of_isLeftDescent (hw : cs.IsLeftDescent w (q a)) :
+    deletion (subwordComplex cs q (insert a S) w) {a} =
+      subwordComplex cs q S (cs.simple (q a) * w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0441e9252714963">
+<h3><a href="#d-d0441e9252714963">TopComb.SubwordComplex.deletion_insert_min_of_not_isLeftDescent</a></h3>
+<p>The deletion of the first letter <code>s</code>, if <code>s w &gt; w</code>: the subword complex of the remaining word for <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem deletion_insert_min_of_not_isLeftDescent (hw : ¬cs.IsLeftDescent w (q a)) :
+    deletion (subwordComplex cs q (insert a S) w) {a} = subwordComplex cs q S w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubwordComplexes.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-03d97db349f26caf">
+<h3><a href="#d-03d97db349f26caf">TopComb.SubwordComplex.link_eq_deletion_of_not_isLeftDescent</a></h3>
+<p>If the first letter <code>s</code> satisfies <code>s w &gt; w</code>, its link and its deletion agree, so the complex is a cone.</p><pre class="source" tabindex="0"><code>theorem link_eq_deletion_of_not_isLeftDescent (hw : ¬cs.IsLeftDescent w (q a)) :
+    link (subwordComplex cs q (insert a S) w) {a} =
+      deletion (subwordComplex cs q (insert a S) w) {a}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4de4d445d232a254">
+<h3><a href="#d-4de4d445d232a254">TopComb.SubwordComplex.deletion_insert_max_of_isRightDescent</a></h3>
+<p>The deletion of the last letter <code>s</code>, if <code>w s &lt; w</code>: the subword complex of the remaining word for <code>w s</code>.</p><pre class="source" tabindex="0"><code>theorem deletion_insert_max_of_isRightDescent (hw : cs.IsRightDescent w (q a)) :
+    deletion (subwordComplex cs q (insert a S) w) {a} =
+      subwordComplex cs q S (w * cs.simple (q a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fff31478f27116f5">
+<h3><a href="#d-fff31478f27116f5">TopComb.SubwordComplex.deletion_insert_max_of_not_isRightDescent</a></h3>
+<p>The deletion of the last letter <code>s</code>, if <code>w s &gt; w</code>: the subword complex of the remaining word for <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem deletion_insert_max_of_not_isRightDescent (hw : ¬cs.IsRightDescent w (q a)) :
+    deletion (subwordComplex cs q (insert a S) w) {a} = subwordComplex cs q S w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60095335bd8aeb25">
+<h3><a href="#d-60095335bd8aeb25">TopComb.SubwordComplex.isVertexDecomposable_subwordComplex</a></h3>
+<p>Subword complexes are vertex decomposable. This is a theorem of A. Knutson and E. Miller, *Subword complexes in Coxeter groups*, arXiv:math/0309259.</p><pre class="source" tabindex="0"><code>theorem isVertexDecomposable_subwordComplex :
+    IsVertexDecomposable (subwordComplex cs q S w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubwordComplexes.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-761d226f63d34209">
+<h3><a href="#d-761d226f63d34209">TopComb.SubwordComplex.isShellable_subwordComplex</a></h3>
+<p>Subword complexes are shellable (A. Knutson and E. Miller, *Subword complexes in Coxeter groups*, arXiv:math/0309259).</p><pre class="source" tabindex="0"><code>theorem isShellable_subwordComplex (hS : S.card = cs.length w + d + 1) :
+    (subwordComplex cs q S w).IsShellable d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubwordComplexes/Basic.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubwordComplexes.lean#L46">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/subword-complexes/">When is a subword complex a sphere?</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SubwordComplexes.Words/">TopComb.SubwordComplexes.Words</a><a class="ref" href="../../modules/TopComb.Evasive.Decomposable/">TopComb.Evasive.Decomposable</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SubwordComplexes.BallsAndSpheres/">TopComb.SubwordComplexes.BallsAndSpheres</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

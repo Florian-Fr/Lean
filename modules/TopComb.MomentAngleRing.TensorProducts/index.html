@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MomentAngleRing.TensorProducts · TopComb</title>
+<meta name="description" content="Lean module TopComb.MomentAngleRing.TensorProducts of TopComb. The multiplication as a tensor product followed by a restriction. Let K be a simplicial complex on a finite set, let I and J be disjoint sets of vertices, and let the coefficients be a field.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MomentAngleRing.TensorProducts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MomentAngleRing.TensorProducts">
+<meta property="og:description" content="Lean module TopComb.MomentAngleRing.TensorProducts of TopComb. The multiplication as a tensor product followed by a restriction. Let K be a simplicial complex on a finite set, let I and J be disjoint sets of vertices, and let the coefficients be a field.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MomentAngleRing.TensorProducts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MomentAngleRing.TensorProducts">
+<meta name="twitter:description" content="Lean module TopComb.MomentAngleRing.TensorProducts of TopComb. The multiplication as a tensor product followed by a restriction. Let K be a simplicial complex on a finite set, let I and J be disjoint sets of vertices, and let the coefficients be a field.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TensorProducts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The multiplication as a tensor product followed by a restriction</h1>
+<div class="chips"><a href="../../topics/face-rings/" class="method">Face rings and toric topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>K</code> be a simplicial complex on a finite set, let <code>I</code> and <code>J</code> be disjoint sets of vertices, and let the coefficients be a field. The products of classes of the moment-angle complex of the join <code>K_I * K_J</code> define an isomorphism from the tensor product of the parts for <code>I</code> and <code>J</code> of the cohomology ring of <code>Z_K</code> onto the part for <code>I ∪ J</code> of the cohomology ring of the join. The multiplication of the two parts in the cohomology ring of <code>Z_K</code> is this isomorphism followed by the restriction along…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MomentAngleRing.TensorProducts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-63968a2053454ebf">
+<h3><a href="#d-63968a2053454ebf">TopComb.MomentAngleRing.mulPart</a></h3>
+<p>The multiplication of the parts for <code>I</code> and <code>J</code>.</p><pre class="source" tabindex="0"><code>def mulPart (R : Type) [CommRing R] (hQ : ResetClosed a Q) (I J : Finset ι) :
+    cohomologyPart R hQ I ⊗[R] cohomologyPart R hQ J →ₗ[R] cohomologyPart R hQ (I ∪ J) :=
+  (TensorProduct.lift ((LinearMap.mul R _).compl₁₂ (cohomologyPart R hQ I).subtype
+    (cohomologyPart R hQ J).subtype)).codRestrict _ fun t =&gt; by
+      induction t with
+      | tmul y z =&gt; exact mul_mem_cohomologyPart y.2 z.2
+      | add s t hs ht =&gt; rw [map_add]; exact add_mem hs ht</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00c7964792647c83">
+<h3><a href="#d-00c7964792647c83">TopComb.MomentAngleRing.mulPart_tmul</a></h3>
+<pre class="source" tabindex="0"><code>theorem mulPart_tmul {R : Type} [CommRing R] (hQ : ResetClosed a Q) (y : cohomologyPart R hQ I)
+    (z : cohomologyPart R hQ J) : (mulPart R hQ I J (y ⊗ₜ z)).1 = y.1 * z.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07e50c38685cc756">
+<h3><a href="#d-07e50c38685cc756">TopComb.MomentAngleRing.injective_ringPull_sectionInclusion</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective_ringPull_sectionInclusion {R : Type} [CommRing R] (hQ : ResetClosed a Q)
+    (J : Finset ι) : Function.Injective ((ringPull R (sectionInclusion a Q J)).toLinearMap ∘ₗ
+      (cohomologyPart R hQ J).subtype)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1427510cdbca477e">
+<h3><a href="#d-1427510cdbca477e">TopComb.MomentAngleRing.bijective_mulPart</a></h3>
+<p>The multiplication of the parts for disjoint sets is bijective on the tensor product, over a field, if the section for <code>I ∪ J</code> is the product of the sections for <code>I</code> and <code>J</code>.</p><pre class="source" tabindex="0"><code>theorem bijective_mulPart {F : Type} [Field F] (hQ : ResetClosed a Q) (hIJ : Disjoint I J)
+    (hG : ∀ x, Iᶜ.piecewise a x ∈ Q → Jᶜ.piecewise a x ∈ Q → (I ∪ J)ᶜ.piecewise a x ∈ Q)
+    (hfin : ∀ p, Module.Finite F (CohomologyGroup F (TopCat.of (coordinateSection a Q J)) p)) :
+    Function.Bijective (mulPart F hQ I J)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MomentAngleRing.lean#L608">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-66ecc8f2613b6a26">
+<h3><a href="#d-66ecc8f2613b6a26">TopComb.MomentAngleRing.partExtensionEquiv</a></h3>
+<p>The restriction to a subspace with the same section for <code>I</code>, on the parts for <code>I</code>.</p><pre class="source" tabindex="0"><code>def partExtensionEquiv (R : Type) [CommRing R] (hP : ResetClosed a P) (hQ : ResetClosed a Q)
+    (h : P ⊆ Q) (hI : ∀ x ∈ Q, Iᶜ.piecewise a x ∈ P) :
+    cohomologyPart R hQ I ≃ₗ[R] cohomologyPart R hP I :=
+  LinearEquiv.ofBijective ((ringPull R (ContinuousMap.inclusion h)).toLinearMap.restrict
+    fun _ hw =&gt; ringPull_mem_cohomologyPart (ContinuousMap.inclusion h) (fun _ =&gt; rfl) hw) (by
+    constructor
+    · refine (injective_iff_map_eq_zero _).mpr fun w hw =&gt; Subtype.ext ?_
+      have hw&#39; : ringPull R (ContinuousMap.inclusion h) w.1 = 0 := congrArg Subtype.val hw
+      have h₁ := congrArg (ringPull R (foldMap hI)) hw&#39;
+      rw [map_zero, ← ringPull_comp] at h₁
+      exact (ringPull_resetOn_of_mem w.2 disjoint_compl_left).symm.trans h₁
+    · rintro ⟨z, hz⟩
+      rw [← map_cohomologyPart_inclusion (hQ := hQ) h hI] at hz
+      obtain ⟨w, hw, rfl⟩ := hz
+      exact ⟨⟨w, hw⟩, rfl⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-686a2990ccaba4f3">
+<h3><a href="#d-686a2990ccaba4f3">TopComb.MomentAngleRing.partExtensionEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem partExtensionEquiv_apply {R : Type} [CommRing R] (hP : ResetClosed a P)
+    (hQ : ResetClosed a Q) (h : P ⊆ Q) (hI : ∀ x ∈ Q, Iᶜ.piecewise a x ∈ P)
+    (w : cohomologyPart R hQ I) :
+    (partExtensionEquiv R hP hQ h hI w).1 = ringPull R (ContinuousMap.inclusion h) w.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c197dea4eb033f25">
+<h3><a href="#d-c197dea4eb033f25">TopComb.MomentAngleRing.joinTensorEquiv</a></h3>
+<p>The cohomology of the join. For disjoint sets <code>I</code> and <code>J</code> of vertices and coefficients in a field, the tensor product of the parts for <code>I</code> and <code>J</code> of the cohomology ring of <code>Z_K</code> is isomorphic to the part for <code>I ∪ J</code> of the cohomology ring of the moment-angle complex of the join of <code>K_I</code> and <code>K_J</code>. The isomorphism extends the classes to the join and multiplies them.</p><pre class="source" tabindex="0"><code>def joinTensorEquiv (hIJ : Disjoint I J) :
+    cohomologyPart F (resetClosed_momentAngleComplex K) I ⊗[F]
+      cohomologyPart F (resetClosed_momentAngleComplex K) J ≃ₗ[F]
+        cohomologyPart F (resetClosed_momentAngleComplex (partialJoin K I J)) (I ∪ J)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MomentAngleRing.lean#L118">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-89440540ac910497">
+<h3><a href="#d-89440540ac910497">TopComb.MomentAngleRing.ringPull_joinTensorEquiv</a></h3>
+<p>The multiplication in the cohomology ring of the moment-angle complex. The product of classes of the parts for the disjoint sets <code>I</code> and <code>J</code> is the image of their tensor product under the isomorphism with the cohomology of the join of <code>K_I</code> and <code>K_J</code>, restricted to <code>Z_K</code>. In terms of the full subcomplexes the restriction is induced by the inclusion of <code>K_{I ∪ J}</code> into the join (<code>TopComb.MomentAngleRing.momentAnglePartEquiv_restrictPart</code>).</p><pre class="source" tabindex="0"><code>theorem ringPull_joinTensorEquiv (hIJ : Disjoint I J)
+    (y : cohomologyPart F (resetClosed_momentAngleComplex K) I)
+    (z : cohomologyPart F (resetClosed_momentAngleComplex K) J) :
+    ringPull F (ContinuousMap.inclusion (diskSphereProduct_mono (le_partialJoin K I J)))
+      (joinTensorEquiv F K hIJ (y ⊗ₜ z)).1 = y.1 * z.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MomentAngleRing/TensorProducts.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MomentAngleRing.lean#L125">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MomentAngleRing.JoinProducts/">TopComb.MomentAngleRing.JoinProducts</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MomentAngleRing.Overview/">TopComb.MomentAngleRing.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

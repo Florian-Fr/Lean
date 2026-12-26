@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KuehnelBounds.Bounds · TopComb</title>
+<meta name="description" content="Lean module TopComb.KuehnelBounds.Bounds of TopComb. Kühnel&#39;s bounds for the Betti numbers of triangulated manifolds. Let L be a closed homology manifold of dimension d with n vertices over a field of characteristic two, D = d + 1, and let b_j be …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.KuehnelBounds.Bounds/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.KuehnelBounds.Bounds">
+<meta property="og:description" content="Lean module TopComb.KuehnelBounds.Bounds of TopComb. Kühnel&#39;s bounds for the Betti numbers of triangulated manifolds. Let L be a closed homology manifold of dimension d with n vertices over a field of characteristic two, D = d + 1, and let b_j be …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.KuehnelBounds.Bounds/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.KuehnelBounds.Bounds">
+<meta name="twitter:description" content="Lean module TopComb.KuehnelBounds.Bounds of TopComb. Kühnel&#39;s bounds for the Betti numbers of triangulated manifolds. Let L be a closed homology manifold of dimension d with n vertices over a field of characteristic two, D = d + 1, and let b_j be …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Bounds</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Kühnel's bounds for the Betti numbers of triangulated manifolds</h1>
+<div class="chips"><a href="../../topics/pl-manifolds/" class="method">PL maps and manifolds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>L</code> be a closed homology manifold of dimension <code>d</code> with <code>n</code> vertices over a field of characteristic two, <code>D = d + 1</code>, and let <code>b_j</code> be the dimension of its reduced homology in degree <code>j</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KuehnelBounds.Bounds</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-66bd0582265d947e">
+<h3><a href="#d-66bd0582265d947e">TopComb.KuehnelBounds.exists_lefschetz_numbers</a></h3>
+<p>The numerical consequences of the Lefschetz property. Let <code>L</code> be a closed homology manifold of dimension <code>d ≥ 1</code> with <code>n</code> vertices over a field of characteristic two and <code>T</code> a set of degrees. Then <code>n ≥ d + 2</code>, and there is a sequence <code>g</code> with <code>g_0 = 1</code> that satisfies the inequalities of Macaulay and <code>g_i ≤ binom (n - (d + 1) + i - 2) i</code>, such that for <code>2 i &lt; d + 1</code> the number <code>g_{i+1}</code> is <code>h''_{i+1} - h''_i</code> if <code>i + 1 ∈ T</code>, and <code>h''_{i+1} - h''_i + (d+1 choose i+1) dim H̃_i(L; k)</code> if <code>i + 1 ∉ T</code>.</p><pre class="source" tabindex="0"><code>theorem exists_lefschetz_numbers (hL : IsHomologyManifold k L d) (hne : L ≠ ⊥) (hd : d ≠ 0)
+    (T : Set ℕ) [DecidablePred (· ∈ T)] : d + 2 ≤ L.faceCount 0 ∧ ∃ g : ℕ → ℕ, g 0 = 1 ∧
+      (∀ i, i ≠ 0 → g (i + 1) ≤ pseudopower i (g i)) ∧
+      (∀ i, g i ≤ (L.faceCount 0 - (d + 1) + i - 2).choose i) ∧
+      ∀ i, 2 * i &lt; d + 1 → (g (i + 1) : ℤ) =
+        novikSwartzNumber k L (d + 1) (i + 1) - novikSwartzNumber k L (d + 1) i +
+          if i + 1 ∈ T then 0 else
+            (d + 1).choose (i + 1) * (finrank k (homologyOfCard k (augFaces L) (i + 1)) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dcdb06e4f459082c">
+<h3><a href="#d-dcdb06e4f459082c">TopComb.KuehnelBounds.add_two_le_faceCount</a></h3>
+<p>A closed homology manifold of dimension <code>d ≥ 1</code> over a field of characteristic two has at least <code>d + 2</code> vertices.</p><pre class="source" tabindex="0"><code>theorem add_two_le_faceCount (hL : IsHomologyManifold k L d) (hne : L ≠ ⊥) (hd : d ≠ 0) :
+    d + 2 ≤ L.faceCount 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4b829ce1d4642ea">
+<h3><a href="#d-e4b829ce1d4642ea">TopComb.KuehnelBounds.choose_mul_finrank_le_sub_add</a></h3>
+<p>The Betti number is bounded by the difference of the numbers <code>h''</code>: <code>(d+2 choose i+1) dim H̃_i(L; k) ≤ h''_{i+1} - h''_i + (d+1 choose i+1) dim H̃_i(L; k)</code> for <code>i + 1 ≤ (d + 1) / 2</code>.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_le_sub_add (hL : IsHomologyManifold k L d) (hne : L ≠ ⊥) {i : ℕ}
+    (hi : 2 * (i + 1) ≤ d + 1) :
+    (d + 2).choose (i + 1) * (finrank k (homologyOfCard k (augFaces L) (i + 1)) : ℤ) ≤
+      novikSwartzNumber k L (d + 1) (i + 1) - novikSwartzNumber k L (d + 1) i +
+        (d + 1).choose (i + 1) * (finrank k (homologyOfCard k (augFaces L) (i + 1)) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdad0e1718a19262">
+<h3><a href="#d-fdad0e1718a19262">TopComb.KuehnelBounds.choose_mul_finrank_le</a></h3>
+<p>Kühnel's bounds for the Betti numbers in characteristic two. Let <code>L</code> be a closed homology manifold of dimension <code>d</code> with <code>n</code> vertices over a field <code>k</code> of characteristic two and <code>D = d + 1</code>. Then <code>(D+1 choose j) dim H̃_{j-1}(L; k) ≤ binom (n - D + j - 2) j</code> for <code>1 ≤ j ≤ D / 2</code>. The bounds were conjectured by W. Kühnel and proved by K. Adiprasito (arXiv:1812.10454, Section 1.6 (1)) for the rational Betti numbers of rational homology manifolds.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_le (hL : IsHomologyManifold k L d) (hne : L ≠ ⊥) {j : ℕ} (hj : 1 ≤ j)
+    (hjd : 2 * j ≤ d + 1) :
+    (d + 2).choose j * finrank k (homologyOfCard k (augFaces L) j) ≤
+      (L.faceCount 0 - (d + 1) + j - 2).choose j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0900dd8b85bdbf4e">
+<h3><a href="#d-0900dd8b85bdbf4e">TopComb.KuehnelBounds.choose_mul_finrank_le_of_charZero</a></h3>
+<p>Kühnel's bounds for the Betti numbers in characteristic zero. Let <code>L</code> be a closed homology manifold of dimension <code>d</code> with <code>n</code> vertices over a field <code>k</code> of characteristic two, for example over the field with two elements, and <code>D = d + 1</code>. For every field <code>F</code> of characteristic zero <code>(D+1 choose j) dim H̃_{j-1}(L; F) ≤ binom (n - D + j - 2) j</code> for <code>1 ≤ j ≤ D / 2</code>. This is the bound of K. Adiprasito (arXiv:1812.10454, Section 1.6 (1)) in the case that the rational homology manifold is a homology manifold over the field with two elements.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_le_of_charZero (F : Type*) [Field F] [CharZero F]
+    (hL : IsHomologyManifold k L d) (hne : L ≠ ⊥) {j : ℕ} (hj : 1 ≤ j) (hjd : 2 * j ≤ d + 1) :
+    (d + 2).choose j * finrank F (homologyOfCard F (augFaces L) j) ≤
+      (L.faceCount 0 - (d + 1) + j - 2).choose j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0523128ce9e89de4">
+<h3><a href="#d-0523128ce9e89de4">TopComb.KuehnelBounds.choose_mul_finrank_le_pseudopower</a></h3>
+<p>Bounds for the Betti numbers in terms of the face numbers. Let <code>L</code> be a closed homology manifold of dimension <code>d</code> over a field of characteristic two. Then <code>(d+2 choose j+1) dim H̃_j(L; k) ≤ (h''_j - h''_{j-1})^{&lt;j&gt;}</code> for <code>j ≥ 1</code> and <code>j + 1 ≤ (d + 1) / 2</code>, where <code>x^{&lt;j&gt;}</code> is the bound of Macaulay.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_le_pseudopower (hL : IsHomologyManifold k L d) (hne : L ≠ ⊥) {j : ℕ}
+    (hj : 1 ≤ j) (hjd : 2 * (j + 1) ≤ d + 1) :
+    (d + 2).choose (j + 1) * finrank k (homologyOfCard k (augFaces L) (j + 1)) ≤
+      pseudopower j (novikSwartzNumber k L (d + 1) j -
+        novikSwartzNumber k L (d + 1) (j - 1)).toNat</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L96">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1f4129d45b71c687">
+<h3><a href="#d-1f4129d45b71c687">TopComb.KuehnelBounds.choose_mul_finrank_middle_le_of_charZero</a></h3>
+<p>Kühnel's bound for the middle Betti number in characteristic zero. Let <code>L</code> be a closed homology manifold of dimension <code>2 m ≥ 2</code> with <code>n</code> vertices over a field <code>k</code> of characteristic two. Then <code>(2m+1 choose m+1) dim H̃_m(L; F) ≤ binom (n - m - 2) (m + 1)</code> for every field <code>F</code> of characteristic zero.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_middle_le_of_charZero {m : ℕ} (F : Type*) [Field F] [CharZero F]
+    (hm : m ≠ 0) (hL : IsHomologyManifold k L (2 * m)) (hne : L ≠ ⊥) :
+    (2 * m + 1).choose (m + 1) * finrank F (homologyOfCard F (augFaces L) (m + 1)) ≤
+      (L.faceCount 0 - m - 2).choose (m + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-37638d1b87e8c25f">
+<h3><a href="#d-37638d1b87e8c25f">TopComb.KuehnelBounds.choose_mul_finrank_singularHomology_le</a></h3>
+<p>Kühnel's bounds for closed manifolds in characteristic two. Let <code>K</code> be a triangulation with <code>n</code> vertices of a closed topological manifold <code>M</code> of dimension <code>d</code>, let <code>D = d + 1</code> and let <code>F</code> be a field of characteristic two. Then <code>(D+1 choose j) b_{j-1}(M; F) ≤ binom (n - D + j - 2) j</code> for <code>1 ≤ j ≤ D / 2</code>, where <code>b_i</code> is the dimension of the reduced singular homology in degree <code>i</code>. For <code>j ≥ 2</code> this is <code>dim H_{j-1}(M; F)</code>, and for <code>j = 1</code> it is <code>dim H_0(M; F) - 1</code>.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_singularHomology_le (F : Type) [Field F] [CharP F 2] (hne : K ≠ ⊥)
+    (e : Nerve.Poly K ≃ₜ M) {j : ℕ} (hj : 1 ≤ j) (hjd : 2 * j ≤ d + 1) :
+    (d + 2).choose j * (finrank F (((singularHomologyFunctor (ModuleCat.{0} F) (j - 1)).obj
+      (ModuleCat.of F F)).obj (TopCat.of M)) - (if j = 1 then 1 else 0)) ≤
+        (K.faceCount 0 - (d + 1) + j - 2).choose j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L114">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-998f6b60ec92f0fa">
+<h3><a href="#d-998f6b60ec92f0fa">TopComb.KuehnelBounds.choose_mul_finrank_singularHomology_le_of_charZero</a></h3>
+<p>Kühnel's bounds for closed manifolds in characteristic zero. Let <code>K</code> be a triangulation with <code>n</code> vertices of a closed topological manifold <code>M</code> of dimension <code>d</code>, let <code>D = d + 1</code> and let <code>F</code> be a field of characteristic zero, for example <code>ℚ</code>. Then <code>(D+1 choose j) b_{j-1}(M; F) ≤ binom (n - D + j - 2) j</code> for <code>1 ≤ j ≤ D / 2</code>, where <code>b_i</code> is the dimension of the reduced singular homology in degree <code>i</code>. For <code>j ≥ 2</code> this is <code>dim H_{j-1}(M; F)</code>, and for <code>j = 1</code> it is <code>dim H_0(M; F) - 1</code>. The manifold need not be orientable. This is the statement of K. Adiprasito, arXiv:1812.10454, Section 1.6 (1), for topological manifolds. There it is stated for rational homology manifolds; those that are not homology manifolds over the field with two elements are not covered here. The conjecture is due to W. Kühnel.</p><pre class="source" tabindex="0"><code>theorem choose_mul_finrank_singularHomology_le_of_charZero (F : Type) [Field F] [CharZero F]
+    (hne : K ≠ ⊥) (e : Nerve.Poly K ≃ₜ M) {j : ℕ} (hj : 1 ≤ j) (hjd : 2 * j ≤ d + 1) :
+    (d + 2).choose j * (finrank F (((singularHomologyFunctor (ModuleCat.{0} F) (j - 1)).obj
+      (ModuleCat.of F F)).obj (TopCat.of M)) - (if j = 1 then 1 else 0)) ≤
+        (K.faceCount 0 - (d + 1) + j - 2).choose j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/KuehnelBounds/Bounds.lean#L212">Source · L212 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/KuehnelBounds.lean#L123">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/kuehnel-bounds/">Kühnel’s bounds on the Betti numbers of a triangulated manifold</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KuehnelBounds.LefschetzQuotient/">TopComb.KuehnelBounds.LefschetzQuotient</a><a class="ref" href="../../modules/TopComb.KuehnelBounds.RationalBetti/">TopComb.KuehnelBounds.RationalBetti</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KuehnelBounds.Equality/">TopComb.KuehnelBounds.Equality</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

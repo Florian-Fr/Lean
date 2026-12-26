@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricGeometry.Chapter5.Section4HeisenbergHolonomy · TopComb</title>
+<meta name="description" content="Lean module MetricGeometry.Chapter5.Section4HeisenbergHolonomy of the formalization of A course in metric geometry. Chapter 5, Section 4: lifts, holonomy groups and the curvature form. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter5.Section4HeisenbergHolonomy/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricGeometry.Chapter5.Section4HeisenbergHolonomy">
+<meta property="og:description" content="Lean module MetricGeometry.Chapter5.Section4HeisenbergHolonomy of the formalization of A course in metric geometry. Chapter 5, Section 4: lifts, holonomy groups and the curvature form. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter5.Section4HeisenbergHolonomy/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricGeometry.Chapter5.Section4HeisenbergHolonomy">
+<meta name="twitter:description" content="Lean module MetricGeometry.Chapter5.Section4HeisenbergHolonomy of the formalization of A course in metric geometry. Chapter 5, Section 4: lifts, holonomy groups and the curvature form. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricGeometry/">MetricGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section4HeisenbergHolonomy</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · A course in metric geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 5, Section 4: lifts, holonomy groups and the curvature form</h1>
+
+<p>D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.4.3, pp. 188–191: Exercises 5.4.12–5.4.16.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter5.Section4HeisenbergHolonomy</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-572886a3a3dddb41">
+<h3><a href="#d-572886a3a3dddb41">MetricGeometry.mem_span_iff_horizontal</a></h3>
+<p>The example (p. 188): a vector <code>(x', y', z')</code> at a point over <code>(x, y)</code> is in the plane spanned by <code>(1, 0, 0)</code> and <code>(0, 1, x)</code> if and only if <code>z' = x y'</code>.</p><pre class="source" tabindex="0"><code>theorem mem_span_iff_horizontal (w v : ℂ) (s : ℝ) :
+    (v.re, v.im, s) ∈ Submodule.span ℝ {((1, 0, 0) : ℝ × ℝ × ℝ), (0, 1, w.re)} ↔
+      s = areaConnection w v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b75e563c65eed680">
+<h3><a href="#d-b75e563c65eed680">MetricGeometry.existence_uniqueness_lift</a></h3>
+<p>Lifts of paths (p. 189): for a path <code>γ</code> in the base and a point over <code>γ a</code> there is a lift that starts at this point, and it is unique.</p><pre class="source" tabindex="0"><code>theorem existence_uniqueness_lift (hα : Continuous α) {γ : ℝ → E} {a b : ℝ}
+    (hγ : IsPiecewiseC1 γ a b) (z : ℝ) :
+    ∃ Γ, IsHorizontalLift α Γ γ a b ∧ Γ a = (γ a, z) ∧
+      ∀ Γ&#39;, IsHorizontalLift α Γ&#39; γ a b → Γ&#39; a = (γ a, z) → EqOn Γ&#39; Γ (Icc a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6e79d33ea5779b4">
+<h3><a href="#d-d6e79d33ea5779b4">MetricGeometry.smooth_lift</a></h3>
+<p>Lifts of smooth paths (p. 189) are smooth if the distribution is smooth.</p><pre class="source" tabindex="0"><code>theorem smooth_lift (hα : ContDiff ℝ (⊤ : ℕ∞) α) {γ : ℝ → E} (hγ : ContDiff ℝ (⊤ : ℕ∞) γ)
+    {a b : ℝ} {Γ : ℝ → E × ℝ} (h : IsHorizontalLift α Γ γ a b) :
+    ContDiffOn ℝ (⊤ : ℕ∞) Γ (Icc a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L30">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3842385e0a506ace">
+<h3><a href="#d-3842385e0a506ace">MetricGeometry.exercise_5_4_12</a></h3>
+<p>Exercise 5.4.12 (p. 189): for each path <code>γ</code> the map <code>G_γ</code>, that sends <code>z</code> to <code>z'</code> if the lift of <code>γ</code> from <code>(γ a, z)</code> ends at <code>(γ b, z')</code>, is a diffeomorphism of the fibre. As a permutation of the fibre it is <code>TopComb.HeisenbergGroup.holonomy α γ a b</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_12 (hα : Continuous α) {γ : ℝ → E} {a b : ℝ} (hγ : IsPiecewiseC1 γ a b) :
+    ∃ G : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ (⊤ : ℕ∞), ∀ z z&#39;, G z = z&#39; ↔
+      ∃ Γ, IsHorizontalLift α Γ γ a b ∧ Γ a = (γ a, z) ∧ Γ b = (γ b, z&#39;)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-3842385e0a506ace/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af29ced1bf642058">
+<h3><a href="#d-af29ced1bf642058">MetricGeometry.exercise_5_4_13</a></h3>
+<p>Exercise 5.4.13 (p. 189): the maps <code>G_γ</code> of the loops <code>γ : [0, 1] → B</code> at a point <code>p</code> form a group of diffeomorphisms of the fibre.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_13 (hα : Continuous α) (p : E) :
+    ∃ H : Subgroup (Equiv.Perm ℝ),
+      (∀ G, G ∈ H ↔ ∃ γ, IsPiecewiseC1 γ 0 1 ∧ γ 0 = p ∧ γ 1 = p ∧ G = holonomy α γ 0 1) ∧
+      ∀ G ∈ H, ContDiff ℝ (⊤ : ℕ∞) G ∧ ContDiff ℝ (⊤ : ℕ∞) G.symm</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-af29ced1bf642058/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-123dcd2cacb1a39f">
+<h3><a href="#d-123dcd2cacb1a39f">MetricGeometry.exercise_5_4_13_concatenation</a></h3>
+<p>Exercise 5.4.13 (p. 189), concatenation: if <code>ρ</code> runs through <code>γ</code> on <code>[a, b]</code> and through <code>σ</code> on <code>[b, b + d - c]</code>, then <code>G_ρ</code> is the composition of <code>G_γ</code> and <code>G_σ</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_13_concatenation (hα : Continuous α) {γ σ ρ : ℝ → E} {a b c d : ℝ}
+    (hγ : IsPiecewiseC1 γ a b) (hσ : IsPiecewiseC1 σ c d) (h : γ b = σ c)
+    (h1 : ∀ t ∈ Icc a b, ρ t = γ t) (h2 : ∀ t ∈ Icc b (b + d - c), ρ t = σ (t - b + c)) (z : ℝ) :
+    holonomy α ρ a (b + d - c) z = holonomy α σ c d (holonomy α γ a b z)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-123dcd2cacb1a39f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1f0cdb2b102f8815">
+<h3><a href="#d-1f0cdb2b102f8815">MetricGeometry.exercise_5_4_14</a></h3>
+<p>Exercise 5.4.14 (p. 189): for the example every map <code>G_γ</code> is a translation, by the integral of <code>x dy</code> along <code>γ</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_14 {γ : ℝ → ℂ} {a b : ℝ} (hγ : IsPiecewiseC1 γ a b) (z z&#39; : ℝ) :
+    (∃ Γ, IsHorizontalLift areaConnection Γ γ a b ∧ Γ a = (γ a, z) ∧ Γ b = (γ b, z&#39;)) ↔
+      z&#39; = z + ∫ t in a..b, (γ t).re * (deriv γ t).im</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-1f0cdb2b102f8815/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e23f5b3d5b070a20">
+<h3><a href="#d-e23f5b3d5b070a20">MetricGeometry.holonomyGroup_conjugation</a></h3>
+<p>Holonomy groups at different points (p. 189): a path <code>γ</code> from <code>p</code> to <code>q</code> gives an isomorphism of the holonomy groups, the conjugation by <code>G_γ</code>.</p><pre class="source" tabindex="0"><code>theorem holonomyGroup_conjugation (hα : Continuous α) {γ : ℝ → E} {a b : ℝ}
+    (hγ : IsPiecewiseC1 γ a b) : holonomyGroup α hα (γ b) =
+      (holonomyGroup α hα (γ a)).map (MulAut.conj (holonomy α γ a b)).toMonoidHom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L70">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-13938e4af1a3f5bc">
+<h3><a href="#d-13938e4af1a3f5bc">MetricGeometry.joined_iff_holonomyGroup_transitive</a></h3>
+<p>Admissible paths and holonomy (pp. 189–190): any two points can be connected by an admissible path if and only if the holonomy group at a point <code>p</code> acts transitively on the fibre.</p><pre class="source" tabindex="0"><code>theorem joined_iff_holonomyGroup_transitive (hα : Continuous α) (p : E) :
+    (∀ x y : E × ℝ, ∃ (Γ : ℝ → E × ℝ) (γ : ℝ → E) (a b : ℝ), IsHorizontalLift α Γ γ a b ∧
+      Γ a = x ∧ Γ b = y) ↔ ∀ z z&#39; : ℝ, ∃ G ∈ holonomyGroup α hα p, G z = z&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L78">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-449babff6a1c4f7b">
+<h3><a href="#d-449babff6a1c4f7b">MetricGeometry.exercise_5_4_15</a></h3>
+<p>Exercise 5.4.15 (p. 190): there is a two-form <code>ω</code> on the base such that for all vector fields <code>X</code>, <code>Y</code> on the base with the lifts <code>X̃</code>, <code>Ỹ</code> the vertical component of the bracket <code>[X̃, Ỹ]</code> at a point over <code>x</code> is <code>ω(X(x), Y(x))</code>. The vertical component of <code>(v, s)</code> is <code>s - α x v</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_15 (hα : Differentiable ℝ α) :
+    ∃ ω : E → E [⋀^Fin 2]→L[ℝ] ℝ, ∀ X Y : E → E, Differentiable ℝ X → Differentiable ℝ Y →
+      ∀ p : E × ℝ, vertical α p.1 (VectorField.lieBracket ℝ (fun q =&gt; (X q.1, α q.1 (X q.1)))
+        (fun q =&gt; (Y q.1, α q.1 (Y q.1))) p) = ω p.1 ![X p.1, Y p.1]</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-449babff6a1c4f7b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L86">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-462baa871b0f7eb1">
+<h3><a href="#d-462baa871b0f7eb1">MetricGeometry.curvature_example</a></h3>
+<p>The curvature form of the example (p. 191) is the standard area form.</p><pre class="source" tabindex="0"><code>theorem curvature_example (w u v : ℂ) :
+    curvature areaConnection w ![u, v] = u.re * v.im - u.im * v.re</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L94">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-58bac456ed6c67c1">
+<h3><a href="#d-58bac456ed6c67c1">MetricGeometry.exercise_5_4_16</a></h3>
+<p>Exercise 5.4.16 (p. 190): let <code>γ</code> be a simple closed curve in the plane that is positively oriented. Then <code>G_γ</code> is the translation by the integral of the curvature form over the region bounded by <code>γ</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_16 {α : ℂ → ℂ →L[ℝ] ℝ} (hα : ContDiff ℝ 1 α) {γ : ℝ → ℂ} {a b : ℝ}
+    (hγ : IsPiecewiseC1 γ a b) (hab : a &lt; b) (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b))
+    (horient : Contour.jordanSign γ a b = 1) (z : ℝ) :
+    holonomy α γ a b z = z + ∫ w in filledHull (γ &#39;&#39; Icc a b) \ γ &#39;&#39; Icc a b,
+      curvature α w ![1, Complex.I]</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-58bac456ed6c67c1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L102">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2680950b2ac4393">
+<h3><a href="#d-e2680950b2ac4393">MetricGeometry.exercise_5_4_16_example</a></h3>
+<p>Exercise 5.4.16 (p. 190) for the example (p. 191): <code>G_γ</code> is the translation by the area of the region bounded by <code>γ</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_4_16_example {γ : ℝ → ℂ} {a b : ℝ} (hγ : IsPiecewiseC1 γ a b) (hab : a &lt; b)
+    (hclosed : γ a = γ b) (hinj : InjOn γ (Ico a b)) (horient : Contour.jordanSign γ a b = 1)
+    (z : ℝ) : holonomy areaConnection γ a b z =
+      z + volume.real (filledHull (γ &#39;&#39; Icc a b) \ γ &#39;&#39; Icc a b)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-e2680950b2ac4393/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section4HeisenbergHolonomy.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5Heisenberg.lean#L110">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.HeisenbergGroup.Holonomy/">TopComb.HeisenbergGroup.Holonomy</a><span class="ref muted">Mathlib.Geometry.Manifold.Diffeomorph</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.OrientedMatroid.Chirotope · TopComb</title>
+<meta name="description" content="Lean module TopComb.OrientedMatroid.Chirotope of TopComb. Chirotopes. A *chirotope* of rank r on a finite set E is an alternating map χ from the r-tuples in E to the signs that is not zero and satisfies a combinatorial form of …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.OrientedMatroid.Chirotope/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.OrientedMatroid.Chirotope">
+<meta property="og:description" content="Lean module TopComb.OrientedMatroid.Chirotope of TopComb. Chirotopes. A *chirotope* of rank r on a finite set E is an alternating map χ from the r-tuples in E to the signs that is not zero and satisfies a combinatorial form of …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.OrientedMatroid.Chirotope/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.OrientedMatroid.Chirotope">
+<meta name="twitter:description" content="Lean module TopComb.OrientedMatroid.Chirotope of TopComb. Chirotopes. A *chirotope* of rank r on a finite set E is an alternating map χ from the r-tuples in E to the signs that is not zero and satisfies a combinatorial form of …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chirotope</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Chirotopes</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A *chirotope* of rank <code>r</code> on a finite set <code>E</code> is an alternating map <code>χ</code> from the <code>r</code>-tuples in <code>E</code> to the signs that is not zero and satisfies a combinatorial form of the Grassmann–Plücker relations: if <code>χ x * χ y ≠ 0</code>, then for every <code>j</code> there is an <code>i</code> such that the exchange of <code>x j</code> and <code>y i</code> does not change this product.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.OrientedMatroid.Chirotope</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-78ccb70166b37862">
+<h3><a href="#d-78ccb70166b37862">TopComb.Chirotope</a></h3>
+<p>A chirotope of rank <code>r</code> on <code>E</code>: an alternating map from the <code>r</code>-tuples to the signs that is not zero and satisfies the combinatorial form of the Grassmann–Plücker relations.</p><pre class="source" tabindex="0"><code>structure Chirotope (E : Type*) (r : ℕ) where
+   
+  toFun : (Fin r → E) → SignType
+   
+  exists_ne_zero : ∃ x, toFun x ≠ 0
+   
+  map_swap : ∀ x {i j}, i ≠ j → toFun (x ∘ Equiv.swap i j) = -toFun x
+   
+  exchange : ∀ {x y}, toFun x * toFun y ≠ 0 → ∀ j, ∃ i,
+    toFun (update x j (y i)) * toFun (update y i (x j)) = toFun x * toFun y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75403e374ac0ffbd">
+<h3><a href="#d-75403e374ac0ffbd">TopComb.Chirotope.apply_eq_zero</a></h3>
+<p>A chirotope is zero on tuples with two equal entries.</p><pre class="source" tabindex="0"><code>theorem apply_eq_zero (hij : i ≠ j) (h : x i = x j) : χ x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba7e0a202f4909b9">
+<h3><a href="#d-ba7e0a202f4909b9">TopComb.Chirotope.injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective (h : χ x ≠ 0) : Injective x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb3c678ef9d62acb">
+<h3><a href="#d-cb3c678ef9d62acb">TopComb.Chirotope.apply_update_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem apply_update_eq_zero (hij : i ≠ j) : χ (update x i (x j)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56fc4aaa23f89626">
+<h3><a href="#d-56fc4aaa23f89626">TopComb.Chirotope.update_update_comm</a></h3>
+<p>The exchange of two new entries.</p><pre class="source" tabindex="0"><code>theorem update_update_comm (hij : i ≠ j) (x : Fin r → E) (e f : E) :
+    χ (update (update x i e) j f) = -χ (update (update x i f) j e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afc007ab99aab449">
+<h3><a href="#d-afc007ab99aab449">TopComb.Chirotope.cocircuitVector</a></h3>
+<p>The sign vector <code>e ↦ χ (x₁, …, e, …, x_r)</code> with <code>e</code> at the place <code>j</code>.</p><pre class="source" tabindex="0"><code>def cocircuitVector (x : Fin r → E) (j : Fin r) (e : E) : SignType := χ (update x j e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a351158aa8ec963">
+<h3><a href="#d-2a351158aa8ec963">TopComb.Chirotope.cocircuitVector_apply_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem cocircuitVector_apply_self : χ.cocircuitVector x j (x j) = χ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a09db77d161c6b6">
+<h3><a href="#d-7a09db77d161c6b6">TopComb.Chirotope.cocircuitVector_apply_of_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem cocircuitVector_apply_of_ne (hij : i ≠ j) : χ.cocircuitVector x j (x i) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-316fdabf873609a4">
+<h3><a href="#d-316fdabf873609a4">TopComb.Chirotope.circuitVector</a></h3>
+<p>The sign vector with the value <code>χ x</code> at <code>f</code>, the value <code>-χ (x₁, …, f, …, x_r)</code>, with <code>f</code> at the place <code>i</code>, at <code>x i</code>, and <code>0</code> at the other elements.</p><pre class="source" tabindex="0"><code>noncomputable def circuitVector (x : Fin r → E) (f : E) : E → SignType :=
+  update (extend x (fun i =&gt; -χ (update x i f)) 0) f (χ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aae683691eb24d29">
+<h3><a href="#d-aae683691eb24d29">TopComb.Chirotope.circuitVector_apply_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem circuitVector_apply_self : χ.circuitVector x f f = χ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f23c5a26b20f4f11">
+<h3><a href="#d-f23c5a26b20f4f11">TopComb.Chirotope.circuitVector_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem circuitVector_apply (h : χ x ≠ 0) (hf : f ∉ Set.range x) (i : Fin r) :
+    χ.circuitVector x f (x i) = -χ (update x i f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa830cf493da7283">
+<h3><a href="#d-fa830cf493da7283">TopComb.Chirotope.circuitVector_apply_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem circuitVector_apply_of_notMem (hg : g ≠ f) (hgx : g ∉ Set.range x) :
+    χ.circuitVector x f g = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f11845065b60802a">
+<h3><a href="#d-f11845065b60802a">TopComb.Chirotope.circuitSet</a></h3>
+<p>The signed circuits of a chirotope.</p><pre class="source" tabindex="0"><code>def circuitSet : Set (E → SignType) := {C | ∃ x f, χ x ≠ 0 ∧ f ∉ Set.range x ∧
+  (C = χ.circuitVector x f ∨ C = -χ.circuitVector x f)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24674dfb2eb6d053">
+<h3><a href="#d-24674dfb2eb6d053">TopComb.Chirotope.cocircuitSet</a></h3>
+<p>The signed cocircuits of a chirotope.</p><pre class="source" tabindex="0"><code>def cocircuitSet : Set (E → SignType) := {D | D ≠ 0 ∧ ∃ x j,
+  (D = χ.cocircuitVector x j ∨ D = -χ.cocircuitVector x j)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1dcb2c6e9d09f6ae">
+<h3><a href="#d-1dcb2c6e9d09f6ae">TopComb.Chirotope.orth_of_forall</a></h3>
+<p>A criterion for orthogonality.</p><pre class="source" tabindex="0"><code>theorem orth_of_forall {X Y : E → SignType}
+    (h : ∀ g, X g * Y g ≠ 0 → ∃ g&#39;, X g&#39; * Y g&#39; = -(X g * Y g)) : X ⟂ₛ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9afbdf30a8dd8f26">
+<h3><a href="#d-9afbdf30a8dd8f26">TopComb.Chirotope.orth_circuitVector</a></h3>
+<p>The circuit and cocircuit vectors of a chirotope are orthogonal.</p><pre class="source" tabindex="0"><code>theorem orth_circuitVector (h : χ x ≠ 0) (hf : f ∉ Set.range x) (y : Fin r → E) (k : Fin r) :
+    χ.circuitVector x f ⟂ₛ χ.cocircuitVector y k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f200c02451a9811">
+<h3><a href="#d-7f200c02451a9811">TopComb.Chirotope.exists_maximal_basis</a></h3>
+<p>There is a basis with as many elements as possible in a given set.</p><pre class="source" tabindex="0"><code>theorem exists_maximal_basis [Finite E] (A : Set E) :
+    ∃ x, χ x ≠ 0 ∧ ∀ k, x k ∉ A → ∀ a ∈ A, χ (update x k a) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-010b1cd9fd0fd2f6">
+<h3><a href="#d-010b1cd9fd0fd2f6">TopComb.Chirotope.isDualPair</a></h3>
+<p>The circuit and cocircuit vectors of a chirotope form an orthogonal pair with the painting property.</p><pre class="source" tabindex="0"><code>theorem isDualPair [Finite E] : IsDualPair χ.circuitSet χ.cocircuitSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93db3678849df634">
+<h3><a href="#d-93db3678849df634">TopComb.Chirotope.toOrientedMatroid</a></h3>
+<p>The oriented matroid of a chirotope. The covectors are the sign vectors that are orthogonal to the circuit vectors.</p><pre class="source" tabindex="0"><code>def toOrientedMatroid [Finite E] : OrientedMatroid E := χ.isDualPair.toOrientedMatroid</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L237">Source · L237 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L76">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9f3d85dd27aca5d">
+<h3><a href="#d-d9f3d85dd27aca5d">TopComb.Chirotope.cocircuitVector_eq_or</a></h3>
+<p>Cocircuit vectors whose zero sets are contained in each other are equal up to sign.</p><pre class="source" tabindex="0"><code>theorem cocircuitVector_eq_or (hy : χ.cocircuitVector y k ≠ 0)
+    (h : zeros (χ.cocircuitVector x j) ⊆ zeros (χ.cocircuitVector y k)) :
+    χ.cocircuitVector y k = χ.cocircuitVector x j ∨
+      χ.cocircuitVector y k = -χ.cocircuitVector x j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e48e6c825de5cc7">
+<h3><a href="#d-5e48e6c825de5cc7">TopComb.Chirotope.cocircuits_toOrientedMatroid</a></h3>
+<p>The cocircuits of the oriented matroid of a chirotope.</p><pre class="source" tabindex="0"><code>theorem cocircuits_toOrientedMatroid : χ.toOrientedMatroid.cocircuits = χ.cocircuitSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L84">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3e8123ea9a3d6f1">
+<h3><a href="#d-a3e8123ea9a3d6f1">TopComb.Chirotope.eq_mul_circuitVector</a></h3>
+<p>A sign vector orthogonal to the cocircuits that vanishes outside <code>{x₁, …, x_r, f}</code>, where <code>x</code> is a basis, is a multiple of a circuit vector.</p><pre class="source" tabindex="0"><code>theorem eq_mul_circuitVector (hx : χ x ≠ 0) (hf : f ∉ Set.range x) {Y : E → SignType}
+    (hY : Y ∈ orthogonal χ.cocircuitSet) (h0 : ∀ g, g ≠ f → g ∉ Set.range x → Y g = 0) (g : E) :
+    Y g = (Y f * χ x) * χ.circuitVector x f g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L297">Source · L297 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-faf7cddd36ad6e5e">
+<h3><a href="#d-faf7cddd36ad6e5e">TopComb.Chirotope.circuits_toOrientedMatroid</a></h3>
+<p>The circuits of the oriented matroid of a chirotope.</p><pre class="source" tabindex="0"><code>theorem circuits_toOrientedMatroid : χ.toOrientedMatroid.circuits = χ.circuitSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L338">Source · L338 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L92">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ba4ebe09682d3d28">
+<h3><a href="#d-ba4ebe09682d3d28">TopComb.Chirotope.cocircuitVector_mem_covectors</a></h3>
+<pre class="source" tabindex="0"><code>theorem cocircuitVector_mem_covectors (x : Fin r → E) (j : Fin r) :
+    χ.cocircuitVector x j ∈ χ.toOrientedMatroid.covectors</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7033519460d5025c">
+<h3><a href="#d-7033519460d5025c">TopComb.Chirotope.isBase_range</a></h3>
+<p>The tuples with a nonzero sign are bases of the underlying matroid.</p><pre class="source" tabindex="0"><code>theorem isBase_range (hx : χ x ≠ 0) : χ.toOrientedMatroid.toMatroid.IsBase (Set.range x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-600401fc505c9ec8">
+<h3><a href="#d-600401fc505c9ec8">TopComb.Chirotope.isBase_toMatroid_iff</a></h3>
+<p>The bases of the underlying matroid of a chirotope are the sets of the entries of the tuples with a nonzero sign.</p><pre class="source" tabindex="0"><code>theorem isBase_toMatroid_iff {B : Set E} :
+    χ.toOrientedMatroid.toMatroid.IsBase B ↔ ∃ x, χ x ≠ 0 ∧ Set.range x = B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L412">Source · L412 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L100">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ac63a85d6cfb10da">
+<h3><a href="#d-ac63a85d6cfb10da">TopComb.Chirotope.rank_toOrientedMatroid</a></h3>
+<p>The rank of the oriented matroid of a chirotope of rank <code>r</code> is <code>r</code>.</p><pre class="source" tabindex="0"><code>theorem rank_toOrientedMatroid : χ.toOrientedMatroid.rank = r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d14bedcfb7c4c99c">
+<h3><a href="#d-d14bedcfb7c4c99c">TopComb.Chirotope.det_smul_eq_sum</a></h3>
+<p>Cramer's rule.</p><pre class="source" tabindex="0"><code>theorem det_smul_eq_sum (b : Basis (Fin r) K V) (y : Fin r → V) (hy : b.det y ≠ 0) (u : V) :
+    b.det y • u = ∑ i, b.det (update y i u) • y i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L445">Source · L445 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e90346afa3dded1a">
+<h3><a href="#d-e90346afa3dded1a">TopComb.Chirotope.det_mul_det_eq_sum</a></h3>
+<p>The Grassmann–Plücker relation for a determinant.</p><pre class="source" tabindex="0"><code>theorem det_mul_det_eq_sum (b : Basis (Fin r) K V) (x y : Fin r → V) (hy : b.det y ≠ 0)
+    (j : Fin r) :
+    b.det x * b.det y = ∑ i, b.det (update x j (y i)) * b.det (update y i (x j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L464">Source · L464 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a44c4b8ac4d9191">
+<h3><a href="#d-8a44c4b8ac4d9191">TopComb.Chirotope.ofVectors</a></h3>
+<p>The signs of the determinants of the <code>r</code>-tuples of a configuration of vectors that spans a space of dimension <code>r</code> over an ordered field.</p><pre class="source" tabindex="0"><code>def ofVectors (b : Basis (Fin r) K V) (v : E → V) (hv : Submodule.span K (Set.range v) = ⊤) :
+    Chirotope E r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L503">Source · L503 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L116">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-48da80756b265b30">
+<h3><a href="#d-48da80756b265b30">TopComb.Chirotope.ofVectors_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofVectors_apply (x : Fin r → E) :
+    ofVectors b v hv x = SignType.sign (b.det (v ∘ x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L532">Source · L532 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8091c50a4801d51">
+<h3><a href="#d-e8091c50a4801d51">TopComb.Chirotope.ofVectors_basisFun</a></h3>
+<p>For vectors in <code>ℝ ^ r</code> the chirotope is the family of signs <code>TopComb.chirotope</code>.</p><pre class="source" tabindex="0"><code>theorem ofVectors_basisFun (v : E → Fin r → ℝ) (hv : Submodule.span ℝ (Set.range v) = ⊤)
+    (x : Fin r → E) : ofVectors (Pi.basisFun ℝ (Fin r)) v hv x = TopComb.chirotope v x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L537">Source · L537 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L124">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b38fb6f8329e938">
+<h3><a href="#d-3b38fb6f8329e938">TopComb.Chirotope.toOrientedMatroid_ofVectors</a></h3>
+<p>The chirotope of a vector configuration defines the oriented matroid of the configuration: if the vectors <code>v e</code> span a space of dimension <code>r</code> over an ordered field, then the signs of the determinants of the <code>r</code>-tuples define the oriented matroid whose covectors are the signs of the values of the linear functionals.</p><pre class="source" tabindex="0"><code>theorem toOrientedMatroid_ofVectors :
+    (ofVectors b v hv).toOrientedMatroid = OrientedMatroid.ofVectors K v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OrientedMatroid/Chirotope.lean#L546">Source · L546 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OrientedMatroidAxioms.lean#L132">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.OrientedMatroid.DualPair/">TopComb.OrientedMatroid.DualPair</a><a class="ref" href="../../modules/TopComb.OrientedMatroid.UnderlyingMatroid/">TopComb.OrientedMatroid.UnderlyingMatroid</a><span class="ref muted">Mathlib.LinearAlgebra.Determinant</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.OrientedMatroid.ChirotopeExistence/">TopComb.OrientedMatroid.ChirotopeExistence</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

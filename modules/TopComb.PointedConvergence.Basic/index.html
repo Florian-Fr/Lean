@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PointedConvergence.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.PointedConvergence.Basic of TopComb. Pointed convergence of metric spaces. Let X i be metric spaces with points p i, for i in an index type with a filter l, and let q be a point of a metric space Y.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PointedConvergence.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PointedConvergence.Basic">
+<meta property="og:description" content="Lean module TopComb.PointedConvergence.Basic of TopComb. Pointed convergence of metric spaces. Let X i be metric spaces with points p i, for i in an index type with a filter l, and let q be a point of a metric space Y.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PointedConvergence.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PointedConvergence.Basic">
+<meta name="twitter:description" content="Lean module TopComb.PointedConvergence.Basic of TopComb. Pointed convergence of metric spaces. Let X i be metric spaces with points p i, for i in an index type with a filter l, and let q be a point of a metric space Y.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Pointed convergence of metric spaces</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>X i</code> be metric spaces with points <code>p i</code>, for <code>i</code> in an index type with a filter <code>l</code>, and let <code>q</code> be a point of a metric space <code>Y</code>. The pointed spaces <code>(X i, p i)</code> converge to <code>(Y, q)</code> in the sense of Gromov and Hausdorff if for all <code>r</code> and <code>ε &gt; 0</code> there are, for all <code>i</code> in a set of the filter, maps <code>f : X i → Y</code> that send <code>p i</code> to <code>q</code>, change the distances in the ball of radius <code>r</code> about <code>p i</code> by at most <code>ε</code>, and whose values on this ball come <code>ε</code>-close to every point of the ball of radius…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PointedConvergence.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 29 of the 35 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bb11593e8c8bb506">
+<h3><a href="#d-bb11593e8c8bb506">TopComb.PointedConvergence.IsPointedApprox</a></h3>
+<p>The map <code>f : X → Y</code> is an approximation of the pointed space <code>(Y, q)</code> by <code>(X, p)</code> on the ball of radius <code>r</code>, with error <code>ε</code>: it sends <code>p</code> to <code>q</code>, it changes the distances in the closed ball of radius <code>r</code> about <code>p</code> by at most <code>ε</code>, and every point of the closed ball of radius <code>r - ε</code> about <code>q</code> is at distance at most <code>ε</code> from the image of the ball.</p><pre class="source" tabindex="0"><code>structure IsPointedApprox (r ε : ℝ) (p : X) (q : Y) (f : X → Y) : Prop where
+  map_base : f p = q
+  abs_dist_sub_le : ∀ ⦃x⦄, x ∈ closedBall p r → ∀ ⦃x&#39;⦄, x&#39; ∈ closedBall p r →
+    |dist (f x) (f x&#39;) - dist x x&#39;| ≤ ε
+  exists_dist_le : ∀ ⦃y⦄, y ∈ closedBall q (r - ε) → ∃ x ∈ closedBall p r, dist (f x) y ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3f29f5ad62f228d">
+<h3><a href="#d-c3f29f5ad62f228d">TopComb.PointedConvergence.IsPointedApprox.nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonneg (hf : IsPointedApprox r ε p q f) (hr : 0 ≤ r) : 0 ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L64">Source · L64 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-082c2526b6e42797">
+<h3><a href="#d-082c2526b6e42797">TopComb.PointedConvergence.IsPointedApprox.dist_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_le (hf : IsPointedApprox r ε p q f) {x x&#39; : X} (hx : x ∈ closedBall p r)
+    (hx&#39; : x&#39; ∈ closedBall p r) : dist (f x) (f x&#39;) ≤ dist x x&#39; + ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L67">Source · L67 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8f5a023424769fcc">
+<h3><a href="#d-8f5a023424769fcc">TopComb.PointedConvergence.IsPointedApprox.dist_le&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_le&#39; (hf : IsPointedApprox r ε p q f) {x x&#39; : X} (hx : x ∈ closedBall p r)
+    (hx&#39; : x&#39; ∈ closedBall p r) : dist x x&#39; ≤ dist (f x) (f x&#39;) + ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L71">Source · L71 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-da6346a86963607d">
+<h3><a href="#d-da6346a86963607d">TopComb.PointedConvergence.IsPointedApprox.dist_base_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_base_le (hf : IsPointedApprox r ε p q f) {x : X} (hx : x ∈ closedBall p r) :
+    dist (f x) q ≤ dist x p + ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L75">Source · L75 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-68947e7db7b0f594">
+<h3><a href="#d-68947e7db7b0f594">TopComb.PointedConvergence.IsPointedApprox.dist_base_le&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_base_le&#39; (hf : IsPointedApprox r ε p q f) {x : X} (hx : x ∈ closedBall p r) :
+    dist x p ≤ dist (f x) q + ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L80">Source · L80 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-dd38e12132482fd4">
+<h3><a href="#d-dd38e12132482fd4">TopComb.PointedConvergence.IsPointedApprox.mapsTo_closedBall</a></h3>
+<p>The ball of radius <code>r</code> is mapped to the ball of radius <code>r + ε</code>.</p><pre class="source" tabindex="0"><code>theorem mapsTo_closedBall (hf : IsPointedApprox r ε p q f) :
+    MapsTo f (closedBall p r) (closedBall q (r + ε))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L86">Source · L86 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2814b85f69762134">
+<h3><a href="#d-2814b85f69762134">TopComb.PointedConvergence.IsPointedApprox.exists_dist_le_of_mem</a></h3>
+<p>A point <code>y</code> of the ball of radius <code>r - ε</code> is <code>ε</code>-close to the image of a point whose distance from <code>p</code> is at most <code>d(y, q) + 2ε</code>.</p><pre class="source" tabindex="0"><code>theorem exists_dist_le_of_mem (hf : IsPointedApprox r ε p q f) {y : Y}
+    (hy : y ∈ closedBall q (r - ε)) :
+    ∃ x ∈ closedBall p r, dist (f x) y ≤ ε ∧ dist x p ≤ dist y q + 2 * ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L93">Source · L93 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0611da9b9281fd4b">
+<h3><a href="#d-0611da9b9281fd4b">TopComb.PointedConvergence.IsPointedApprox.mono</a></h3>
+<p>An approximation on a ball is an approximation on smaller balls, with twice the error.</p><pre class="source" tabindex="0"><code>theorem mono (hf : IsPointedApprox r ε p q f) (hr : r&#39; ≤ r) (h : 2 * ε ≤ ε&#39;) (hε : 0 ≤ ε) :
+    IsPointedApprox r&#39; ε&#39; p q f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L100">Source · L100 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-302bf10d136d3621">
+<h3><a href="#d-302bf10d136d3621">TopComb.PointedConvergence.IsPointedApprox.congr</a></h3>
+<p>Only the values of the map on the ball matter.</p><pre class="source" tabindex="0"><code>theorem congr (hf : IsPointedApprox r ε p q f) (h0 : f&#39; p = q) (h : EqOn f f&#39; (closedBall p r)) :
+    IsPointedApprox r ε p q f&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ed81726bc486b25">
+<h3><a href="#d-7ed81726bc486b25">TopComb.PointedConvergence.IsPointedApprox.comp</a></h3>
+<p>Composition. If <code>f</code> is an approximation on the ball of radius <code>r</code> with error <code>ε</code> and <code>g</code> is an approximation on a ball of radius at least <code>r + ε</code> with error <code>δ</code>, then <code>g ∘ f</code> is an approximation on the ball of radius <code>r</code> with error <code>ε + 2δ</code>.</p><pre class="source" tabindex="0"><code>theorem comp (hg : IsPointedApprox r&#39; δ q o g) (hf : IsPointedApprox r ε p q f) (hr : r + ε ≤ r&#39;)
+    (hε : 0 ≤ ε) (hδ : 0 ≤ δ) : IsPointedApprox r (ε + 2 * δ) p o (g ∘ f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L123">Source · L123 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-deaca5366bbaa173">
+<h3><a href="#d-deaca5366bbaa173">TopComb.PointedConvergence.IsPointedApprox.exists_inverse</a></h3>
+<p>Approximate inverse. An approximation <code>f</code> on the ball of radius <code>r</code> with error <code>ε</code> has an approximation <code>g</code> in the other direction on the ball of radius <code>r - ε</code>, with error <code>3ε</code>, such that <code>f ∘ g</code> is <code>ε</code>-close and <code>g ∘ f</code> is <code>2ε</code>-close to the identity on balls.</p><pre class="source" tabindex="0"><code>theorem exists_inverse (hf : IsPointedApprox r ε p q f) (hε : 0 ≤ ε) (hr : 0 ≤ r) :
+    ∃ g : Y → X, IsPointedApprox (r - ε) (3 * ε) q p g ∧
+      (∀ y ∈ closedBall q (r - ε), g y ∈ closedBall p r ∧ dist (f (g y)) y ≤ ε) ∧
+      ∀ x ∈ closedBall p (r - 2 * ε), dist (g (f x)) x ≤ 2 * ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L143">Source · L143 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b6a3176bd5f62b55">
+<h3><a href="#d-b6a3176bd5f62b55">TopComb.PointedConvergence.IsPointedApprox.of_dist_base_le</a></h3>
+<p>A map with the metric properties of an approximation with error <code>ε</code> that sends <code>p</code> to a point at distance at most <code>ε</code> from <code>q</code> becomes an approximation with error <code>2ε</code> when its value at <code>p</code> is replaced by <code>q</code>.</p><pre class="source" tabindex="0"><code>theorem of_dist_base_le [DecidableEq X] (h0 : dist (f p) q ≤ ε)
+    (h1 : ∀ ⦃x⦄, x ∈ closedBall p r → ∀ ⦃x&#39;⦄, x&#39; ∈ closedBall p r →
+      |dist (f x) (f x&#39;) - dist x x&#39;| ≤ ε)
+    (h2 : ∀ ⦃y⦄, y ∈ closedBall q (r - 2 * ε) → ∃ x ∈ closedBall p r, dist (f x) y ≤ ε) :
+    IsPointedApprox r (2 * ε) p q (Function.update f p q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L180">Source · L180 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-be424e6facdad312">
+<h3><a href="#d-be424e6facdad312">TopComb.PointedConvergence.IsPointedApprox.of_dist_le</a></h3>
+<p>A map that is <code>δ</code>-close on the ball to an approximation is an approximation.</p><pre class="source" tabindex="0"><code>theorem of_dist_le (hf : IsPointedApprox r ε p q f) (h0 : f&#39; p = q)
+    (h : ∀ x ∈ closedBall p r, dist (f x) (f&#39; x) ≤ δ) (hδ : 0 ≤ δ) :
+    IsPointedApprox r (ε + 2 * δ) p q f&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56d96be393370b1c">
+<h3><a href="#d-56d96be393370b1c">TopComb.MetricConvergence.IsApproxIsometry.isPointedApprox</a></h3>
+<p>An <code>ε</code>-isometry that sends <code>p</code> to <code>q</code> is an approximation on all balls, with error <code>2ε</code>.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.MetricConvergence.IsApproxIsometry.isPointedApprox
+    (hf : IsApproxIsometry ε f) (h0 : f p = q) (r : ℝ) : IsPointedApprox r (2 * ε) p q f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L235">Source · L235 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d7bfb71a3e60a976">
+<h3><a href="#d-d7bfb71a3e60a976">TopComb.PointedConvergence.isPointedApprox_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPointedApprox_id (hε : 0 ≤ ε) (r : ℝ) (p : X) : IsPointedApprox r ε p p id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L249">Source · L249 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9e7ae71af04a36d8">
+<h3><a href="#d-9e7ae71af04a36d8">IsometryEquiv.isPointedApprox</a></h3>
+<p>An isometry onto <code>Y</code> that sends <code>p</code> to <code>q</code> is an approximation on all balls.</p><pre class="source" tabindex="0"><code>theorem _root_.IsometryEquiv.isPointedApprox (e : X ≃ᵢ Y) (h0 : e p = q) (hε : 0 ≤ ε) (r : ℝ) :
+    IsPointedApprox r ε p q e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L255">Source · L255 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a1713de493eda414">
+<h3><a href="#d-a1713de493eda414">TopComb.PointedConvergence.IsPointedApprox.of_restrict</a></h3>
+<p>A map whose restriction to the closed ball of radius <code>r</code> is an <code>ε</code>-isometry onto the closed ball of radius <code>r</code> is an approximation.</p><pre class="source" tabindex="0"><code>theorem IsPointedApprox.of_restrict (hr : 0 ≤ r) (h0 : f p = q)
+    {F : closedBall p r → closedBall q r} (hF : IsApproxIsometry ε F)
+    (h : ∀ x : closedBall p r, f x = F x) : IsPointedApprox r ε p q f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8e7c5f69f49e3e5">
+<h3><a href="#d-e8e7c5f69f49e3e5">TopComb.PointedConvergence.TendstoPointed</a></h3>
+<p>Pointed convergence in the sense of Gromov and Hausdorff. The pointed spaces <code>(X i, p i)</code> converge to <code>(Y, q)</code> along the filter <code>l</code> if for every <code>r</code> and every <code>ε &gt; 0</code> there is eventually a map <code>f : X i → Y</code> with <code>f (p i) = q</code> that changes the distances in the ball of radius <code>r</code> about <code>p i</code> by at most <code>ε</code> and whose values on this ball come <code>ε</code>-close to every point of the ball of radius <code>r - ε</code> about <code>q</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 8.1.1). For a sequence take <code>l = atTop</code>.</p><pre class="source" tabindex="0"><code>def TendstoPointed {ι : Type*} {X : ι → Type*} [∀ i, PseudoMetricSpace (X i)] (p : ∀ i, X i)
+    (l : Filter ι) (q : Y) : Prop :=
+  ∀ r : ℝ, ∀ ε &gt; 0, ∀ᶠ i in l, ∃ f : X i → Y, IsPointedApprox r ε (p i) q f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f06b19f322eb7f2d">
+<h3><a href="#d-f06b19f322eb7f2d">TopComb.PointedConvergence.PointedIsometric</a></h3>
+<p>The pointed spaces <code>(X, p)</code> and <code>(Y, q)</code> are isometric as pointed spaces: there is an isometry of <code>X</code> onto <code>Y</code> that sends <code>p</code> to <code>q</code> (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 8.1.6).</p><pre class="source" tabindex="0"><code>def PointedIsometric (p : X) (q : Y) : Prop := ∃ e : X ≃ᵢ Y, e p = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19670a978ffb7c76">
+<h3><a href="#d-19670a978ffb7c76">TopComb.PointedConvergence.PointedIsometric.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem PointedIsometric.refl (p : X) : PointedIsometric p p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L290">Source · L290 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4aa8fc233074c758">
+<h3><a href="#d-4aa8fc233074c758">TopComb.PointedConvergence.PointedIsometric.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem PointedIsometric.symm (h : PointedIsometric p q) : PointedIsometric q p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L292">Source · L292 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e0c4bba8d9e35e4e">
+<h3><a href="#d-e0c4bba8d9e35e4e">TopComb.PointedConvergence.PointedIsometric.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem PointedIsometric.trans (h : PointedIsometric p q) (h&#39; : PointedIsometric q o) :
+    PointedIsometric p o</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L296">Source · L296 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-75a85613328a93c4">
+<h3><a href="#d-75a85613328a93c4">TopComb.PointedConvergence.tendstoPointed_of_forall_ge</a></h3>
+<p>It suffices to have the approximations for large radii, with errors at most a constant times <code>ε</code>.</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_of_forall_ge (C : ℝ) (r₀ : ℝ) (h : ∀ r ≥ r₀, ∀ ε &gt; 0, ε ≤ 1 → ∀ᶠ i in l,
+      ∃ f : X i → Y, IsPointedApprox r (C * ε) (p i) q f) :
+    TendstoPointed p l q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L309">Source · L309 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-54bd6a6fbde370f1">
+<h3><a href="#d-54bd6a6fbde370f1">TopComb.PointedConvergence.TendstoPointed.mono_filter</a></h3>
+<pre class="source" tabindex="0"><code>theorem TendstoPointed.mono_filter {l&#39; : Filter ι} (h : TendstoPointed p l q) (hl : l&#39; ≤ l) :
+    TendstoPointed p l&#39; q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e665571e0d44de32">
+<h3><a href="#d-e665571e0d44de32">TopComb.PointedConvergence.TendstoPointed.comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem TendstoPointed.comp {κ : Type*} {k : Filter κ} (h : TendstoPointed p l q) {φ : κ → ι}
+    (hφ : Tendsto φ k l) : TendstoPointed (fun j ↦ p (φ j)) k q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L326">Source · L326 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0db6f5cc73b33ace">
+<h3><a href="#d-0db6f5cc73b33ace">TopComb.PointedConvergence.tendstoPointed_iff_seq</a></h3>
+<p>For a countably generated filter, for example <code>atTop</code> on <code>ℕ</code> or <code>ℝ</code> and <code>𝓝[&gt;] 0</code> on <code>ℝ</code>, convergence means convergence along every sequence of parameters.</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_iff_seq [l.IsCountablyGenerated] :
+    TendstoPointed p l q ↔
+      ∀ u : ℕ → ι, Tendsto u atTop l → TendstoPointed (fun n ↦ p (u n)) atTop q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L332">Source · L332 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PointedConvergence.lean#L21">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-46b8424a3e8f6bd9">
+<h3><a href="#d-46b8424a3e8f6bd9">TopComb.PointedConvergence.tendstoPointed_const</a></h3>
+<p>A constant family converges to itself.</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_const (l : Filter ι) (q : Y) : TendstoPointed (fun _ : ι ↦ q) l q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L339">Source · L339 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d43a2ce9accc363b">
+<h3><a href="#d-d43a2ce9accc363b">TopComb.PointedConvergence.TendstoPointed.of_approx</a></h3>
+<p>Close families have the same limits. Let <code>(X' i, p' i)</code> be a second family such that for all <code>r</code> and <code>ε &gt; 0</code> there is eventually an approximation <code>X' i → X i</code> on the ball of radius <code>r</code> with error <code>ε</code>. If the spaces <code>(X i, p i)</code> converge to <code>(Y, q)</code>, then so do the spaces <code>(X' i, p' i)</code>.</p><pre class="source" tabindex="0"><code>theorem TendstoPointed.of_approx (h : TendstoPointed p l q)
+    (h&#39; : ∀ r : ℝ, ∀ ε &gt; 0, ∀ᶠ i in l, ∃ g : X&#39; i → X i, IsPointedApprox r ε (p&#39; i) (p i) g) :
+    TendstoPointed p&#39; l q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L346">Source · L346 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2a5bb8ff0fac81c5">
+<h3><a href="#d-2a5bb8ff0fac81c5">TopComb.PointedConvergence.TendstoPointed.of_approx&#39;</a></h3>
+<p>The same with approximations <code>X i → X' i</code>.</p><pre class="source" tabindex="0"><code>theorem TendstoPointed.of_approx&#39; (h : TendstoPointed p l q)
+    (h&#39; : ∀ r : ℝ, ∀ ε &gt; 0, ∀ᶠ i in l, ∃ g : X i → X&#39; i, IsPointedApprox r ε (p i) (p&#39; i) g) :
+    TendstoPointed p&#39; l q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L354">Source · L354 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd1384727808f6dd">
+<h3><a href="#d-bd1384727808f6dd">TopComb.PointedConvergence.TendstoPointed.congr</a></h3>
+<p>If the spaces <code>(X i, p i)</code> and <code>(X' i, p' i)</code> are isometric as pointed spaces, they have the same limits.</p><pre class="source" tabindex="0"><code>theorem TendstoPointed.congr (h : TendstoPointed p l q)
+    (h&#39; : ∀ᶠ i in l, PointedIsometric (p&#39; i) (p i)) : TendstoPointed p&#39; l q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L364">Source · L364 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PointedConvergence.lean#L45">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1b0a19de734a8dd7">
+<h3><a href="#d-1b0a19de734a8dd7">TopComb.PointedConvergence.TendstoPointed.congr_limit</a></h3>
+<p>A space that is isometric to a limit is a limit.</p><pre class="source" tabindex="0"><code>theorem TendstoPointed.congr_limit (h : TendstoPointed p l q) (h&#39; : PointedIsometric q o) :
+    TendstoPointed p l o</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L369">Source · L369 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d10fed2e21dc9119">
+<h3><a href="#d-d10fed2e21dc9119">TopComb.PointedConvergence.tendstoPointed_iff_exists_symm</a></h3>
+<p>Convergence by maps in the other direction, from the limit to the spaces <code>X i</code>.</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_iff_exists_symm :
+    TendstoPointed p l q ↔
+      ∀ r : ℝ, ∀ ε &gt; 0, ∀ᶠ i in l, ∃ g : Y → X i, IsPointedApprox r ε q (p i) g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L378">Source · L378 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PointedConvergence.lean#L29">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7ec68e41e82e80f4">
+<h3><a href="#d-7ec68e41e82e80f4">TopComb.PointedConvergence.tendstoPointed_iff_one_div</a></h3>
+<p>Radius and error can be combined into one parameter.</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_iff_one_div :
+    TendstoPointed p l q ↔
+      ∀ ε &gt; 0, ∀ᶠ i in l, ∃ f : X i → Y, IsPointedApprox (1 / ε) ε (p i) q f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L387">Source · L387 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c6bcc3a4c7d78f9">
+<h3><a href="#d-5c6bcc3a4c7d78f9">TopComb.PointedConvergence.tendstoPointed_iff_nat</a></h3>
+<p>It suffices to consider radii <code>n</code> and errors <code>1 / (n + 1)</code>.</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_iff_nat :
+    TendstoPointed p l q ↔ ∀ n : ℕ, ∀ᶠ i in l, ∃ f : X i → Y,
+      IsPointedApprox n (1 / ((n : ℝ) + 1)) (p i) q f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L400">Source · L400 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PointedConvergence.lean#L37">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-dddcac4373136a8d">
+<h3><a href="#d-dddcac4373136a8d">TopComb.PointedConvergence.TendstoPointed.exists_maps</a></h3>
+<p>One map for all balls. If there is a function on the index set that tends to infinity, for example for sequences, then a convergent family has maps <code>f i : X i → Y</code> such that for all <code>r</code> and <code>ε &gt; 0</code> the map <code>f i</code> is eventually an approximation on the ball of radius <code>r</code> with error <code>ε</code>.</p><pre class="source" tabindex="0"><code>theorem TendstoPointed.exists_maps (h : TendstoPointed p l q) {k : ι → ℕ}
+    (hk : Tendsto k l atTop) :
+    ∃ f : ∀ i, X i → Y, ∀ r : ℝ, ∀ ε &gt; 0, ∀ᶠ i in l, IsPointedApprox r ε (p i) q (f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L417">Source · L417 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a59ca7f57119c34e">
+<h3><a href="#d-a59ca7f57119c34e">TopComb.PointedConvergence.tendstoPointed_iff_ball</a></h3>
+<p>The printed form of the definition, with open balls, maps on the balls, and strict inequalities (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Definition 8.1.1).</p><pre class="source" tabindex="0"><code>theorem tendstoPointed_iff_ball :
+    TendstoPointed p l q ↔ ∀ r &gt; 0, ∀ ε &gt; 0, ∀ᶠ i in l, ∃ f : ball (p i) r → Y,
+      (∀ h, f ⟨p i, h⟩ = q) ∧ (∃ ε&#39; &lt; ε, ∀ x x&#39;, |dist (f x) (f x&#39;) - dist x x&#39;| ≤ ε&#39;) ∧
+        ball q (r - ε) ⊆ thickening ε (range f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L443">Source · L443 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PointedConvergence.lean#L13">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-abb2e00d587c1476">
+<h3><a href="#d-abb2e00d587c1476">TopComb.PointedConvergence.TendstoPointed.eventually_exists_points</a></h3>
+<p>Finite sets of points. Finitely many points of the limit are approximated, together with all their distances from each other and from the base point, by points of the spaces <code>X i</code>.</p><pre class="source" tabindex="0"><code>theorem TendstoPointed.eventually_exists_points (h : TendstoPointed p l q) {κ : Type*} [Finite κ]
+    (y : κ → Y) (hε : 0 &lt; ε) :
+    ∀ᶠ i in l, ∃ x : κ → X i, (∀ a, |dist (x a) (p i) - dist (y a) q| ≤ ε) ∧
+      ∀ a b, |dist (x a) (x b) - dist (y a) (y b)| ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PointedConvergence/Basic.lean#L476">Source · L476 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricConvergence.ApproxIsometry/">TopComb.MetricConvergence.ApproxIsometry</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AlexandrovLimits.Quadruples/">TopComb.AlexandrovLimits.Quadruples</a><a class="ref" href="../../modules/TopComb.PointedConvergence.Nets/">TopComb.PointedConvergence.Nets</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

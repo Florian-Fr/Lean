@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SubgroupComplexes.SubgroupLattice · TopComb</title>
+<meta name="description" content="Lean module TopComb.SubgroupComplexes.SubgroupLattice of TopComb. The subgroup lattice of a finite solvable group. Let G be a finite solvable group with a chief series 1 = N₀ &lt; N₁ &lt; ⋯ &lt; N_c = G, that is, all Nᵢ are normal in G and there is no normal …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SubgroupComplexes.SubgroupLattice/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SubgroupComplexes.SubgroupLattice">
+<meta property="og:description" content="Lean module TopComb.SubgroupComplexes.SubgroupLattice of TopComb. The subgroup lattice of a finite solvable group. Let G be a finite solvable group with a chief series 1 = N₀ &lt; N₁ &lt; ⋯ &lt; N_c = G, that is, all Nᵢ are normal in G and there is no normal …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SubgroupComplexes.SubgroupLattice/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SubgroupComplexes.SubgroupLattice">
+<meta name="twitter:description" content="Lean module TopComb.SubgroupComplexes.SubgroupLattice of TopComb. The subgroup lattice of a finite solvable group. Let G be a finite solvable group with a chief series 1 = N₀ &lt; N₁ &lt; ⋯ &lt; N_c = G, that is, all Nᵢ are normal in G and there is no normal …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SubgroupLattice</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The subgroup lattice of a finite solvable group</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>G</code> be a finite solvable group with a chief series <code>1 = N₀ &lt; N₁ &lt; ⋯ &lt; N_c = G</code>, that is, all <code>Nᵢ</code> are normal in <code>G</code> and there is no normal subgroup of <code>G</code> strictly between <code>Nᵢ</code> and <code>Nᵢ₊₁</code>. Let <code>mᵢ</code> be the number of the complements of the chief factor <code>Nᵢ₊₁ / Nᵢ</code> in <code>G / Nᵢ</code>, that is, of the subgroups <code>K ≥ Nᵢ</code> with <code>K Nᵢ₊₁ = G</code> and <code>K ∩ Nᵢ₊₁ = Nᵢ</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SubgroupComplexes.SubgroupLattice</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-768f7fb9ccc361f3">
+<h3><a href="#d-768f7fb9ccc361f3">TopComb.SubgroupComplexes.IsChiefSeries</a></h3>
+<p>The first <code>c + 1</code> members of the sequence <code>N</code> form a chief series <code>1 = N 0 &lt; N 1 &lt; ⋯ &lt; N c = G</code>: they are normal subgroups of <code>G</code>, and there is no normal subgroup of <code>G</code> strictly between consecutive members.</p><pre class="source" tabindex="0"><code>structure IsChiefSeries (N : ℕ → Subgroup G) (c : ℕ) : Prop where
+   
+  normal : ∀ i ≤ c, (N i).Normal
+   
+  zero : N 0 = ⊥
+   
+  last : N c = ⊤
+   
+  lt : ∀ i &lt; c, N i &lt; N (i + 1)
+   
+  eq_or_eq : ∀ i &lt; c, ∀ M : Subgroup G, M.Normal → N i ≤ M → M ≤ N (i + 1) →
+    M = N i ∨ M = N (i + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7125e900523a6a5a">
+<h3><a href="#d-7125e900523a6a5a">TopComb.SubgroupComplexes.exists_isChiefSeries</a></h3>
+<p>Every finite group has a chief series.</p><pre class="source" tabindex="0"><code>theorem exists_isChiefSeries (G : Type*) [Group G] [Finite G] :
+    ∃ (N : ℕ → Subgroup G) (c : ℕ), IsChiefSeries N c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubgroupComplexes.lean#L215">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7df2e5e9b9bc87d5">
+<h3><a href="#d-7df2e5e9b9bc87d5">TopComb.SubgroupComplexes.complementCount</a></h3>
+<p>The number of the subgroups <code>K ≥ A</code> with <code>K ⊔ B = G</code> and <code>K ⊓ B = A</code>. For normal subgroups <code>A ≤ B</code> of <code>G</code> this is the number of the complements of <code>B / A</code> in <code>G / A</code>.</p><pre class="source" tabindex="0"><code>noncomputable def complementCount (A B : Subgroup G) : ℕ :=
+  Nat.card {K : Subgroup G // A ≤ K ∧ K ⊔ B = ⊤ ∧ K ⊓ B = A}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3608f3394827eb80">
+<h3><a href="#d-3608f3394827eb80">TopComb.SubgroupComplexes.commutator_le_of_isChiefFactor</a></h3>
+<p>A chief factor of a solvable group is abelian: <code>[B, B] ≤ A</code> for normal subgroups <code>A &lt; B</code> without normal subgroups strictly between them.</p><pre class="source" tabindex="0"><code>theorem commutator_le_of_isChiefFactor [Group.IsSolvable G] {A B : Subgroup G} [hA : A.Normal]
+    [B.Normal] (hlt : A &lt; B)
+    (h : ∀ M : Subgroup G, M.Normal → A ≤ M → M ≤ B → M = A ∨ M = B) : ⁅B, B⁆ ≤ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b909959d1915e0ff">
+<h3><a href="#d-b909959d1915e0ff">TopComb.SubgroupComplexes.inf_eq_of_sup_eq_top</a></h3>
+<p>Let <code>A &lt; B</code> be normal subgroups of a solvable group <code>G</code> without normal subgroups strictly between them. A proper subgroup <code>H ≥ A</code> with <code>H B = G</code> satisfies <code>H ∩ B = A</code>.</p><pre class="source" tabindex="0"><code>theorem inf_eq_of_sup_eq_top [Group.IsSolvable G] {A B : Subgroup G} [A.Normal]
+    [hB : B.Normal] (hlt : A &lt; B)
+    (h : ∀ M : Subgroup G, M.Normal → A ≤ M → M ≤ B → M = A ∨ M = B) {H : Subgroup G}
+    (hAH : A ≤ H) (hHB : H ⊔ B = ⊤) (hH : H ≠ ⊤) : H ⊓ B = A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a823ae418a201d3f">
+<h3><a href="#d-a823ae418a201d3f">TopComb.SubgroupComplexes.sup_inf_le_of_normal</a></h3>
+<p>The modular law for a normal subgroup <code>B</code>: <code>(X ⊔ B) ⊓ Y = X ⊔ (B ⊓ Y)</code> for <code>X ≤ Y</code>.</p><pre class="source" tabindex="0"><code>theorem sup_inf_le_of_normal {B X Y : Subgroup G} [B.Normal] (hXY : X ≤ Y) :
+    (X ⊔ B) ⊓ Y ≤ X ⊔ B ⊓ Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8219dbb272dd43e7">
+<h3><a href="#d-8219dbb272dd43e7">TopComb.SubgroupComplexes.sup_inf_le_of_normal_of_le</a></h3>
+<p>The modular law for a normal subgroup <code>B</code>: <code>(X ⊔ B) ⊓ Y = (X ⊓ Y) ⊔ B</code> for <code>B ≤ Y</code>.</p><pre class="source" tabindex="0"><code>theorem sup_inf_le_of_normal_of_le {B X Y : Subgroup G} [B.Normal] (hBY : B ≤ Y) :
+    (X ⊔ B) ⊓ Y ≤ X ⊓ Y ⊔ B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d5153a7e82a5205">
+<h3><a href="#d-4d5153a7e82a5205">TopComb.SubgroupComplexes.hasSpherePosetMatching_subgroupLattice</a></h3>
+<p>The acyclic matching for the subgroup lattice of a finite solvable group with a chief series of length <code>n + 1</code>.</p><pre class="source" tabindex="0"><code>theorem hasSpherePosetMatching_subgroupLattice [Finite G] [Group.IsSolvable G]
+    {N : ℕ → Subgroup G} {n : ℕ} (hN : IsChiefSeries N (n + 1)) :
+    HasSpherePosetMatching (Set.Ioo (⊥ : Subgroup G) ⊤) n
+      (∏ i ∈ Finset.range (n + 1), complementCount (N i) (N (i + 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-366f7d84c72dd736">
+<h3><a href="#d-366f7d84c72dd736">TopComb.SubgroupComplexes.nonempty_homotopyEquiv_sphereBouquet_subgroupLattice</a></h3>
+<p>The homotopy type of the subgroup lattice of a finite solvable group (C. Kratzer, J. Thévenaz, *Type d'homotopie des treillis et treillis des sous-groupes d'un groupe fini*, 1985). Let <code>1 = N₀ &lt; N₁ &lt; ⋯ &lt; N_{n+2} = G</code> be a chief series of a finite solvable group <code>G</code>. Then the order complex of the poset of the subgroups different from <code>1</code> and <code>G</code> is homotopy equivalent to a wedge of spheres of dimension <code>n</code>, whose number is the product of the numbers of the complements of the chief factors.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereBouquet_subgroupLattice {G : Type} [Group G] [Finite G]
+    [Group.IsSolvable G] {N : ℕ → Subgroup G} {n : ℕ} (hN : IsChiefSeries N (n + 2)) :
+    Nonempty ((orderComplex (Set.Ioo (⊥ : Subgroup G) ⊤)).Realization ≃ₕ TopCat.sphereBouquet
+      (∏ i ∈ Finset.range (n + 2), complementCount (N i) (N (i + 1))) n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubgroupComplexes.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b726cacf17524196">
+<h3><a href="#d-b726cacf17524196">TopComb.SubgroupComplexes.contractibleSpace_subgroupLattice</a></h3>
+<p>The subgroup lattice of a finite solvable group with a chief factor that has no complement: the order complex of the proper part is contractible.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_subgroupLattice {G : Type} [Group G] [Finite G]
+    [Group.IsSolvable G] {N : ℕ → Subgroup G} {c i : ℕ} (hN : IsChiefSeries N c) (hi : i &lt; c)
+    (h : complementCount (N i) (N (i + 1)) = 0) :
+    ContractibleSpace (orderComplex (Set.Ioo (⊥ : Subgroup G) ⊤)).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubgroupComplexes.lean#L231">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c767f7f5513e3c8">
+<h3><a href="#d-2c767f7f5513e3c8">TopComb.SubgroupComplexes.mu_bot_top_subgroup</a></h3>
+<p>The Möbius number of a finite solvable group (C. Kratzer, J. Thévenaz, 1985): for a chief series <code>1 = N₀ &lt; N₁ &lt; ⋯ &lt; N_c = G</code> the Möbius function of the subgroup lattice satisfies <code>μ(1, G) = (-1) ^ c m₀ m₁ ⋯ m_{c-1}</code>, where <code>mᵢ</code> is the number of the complements of the chief factor <code>Nᵢ₊₁ / Nᵢ</code> in <code>G / Nᵢ</code>.</p><pre class="source" tabindex="0"><code>theorem mu_bot_top_subgroup {G : Type} [Group G] [Finite G] [Group.IsSolvable G]
+    [DecidableEq (Subgroup G)] [LocallyFiniteOrder (Subgroup G)] {N : ℕ → Subgroup G} {c : ℕ}
+    (hN : IsChiefSeries N c) : IncidenceAlgebra.mu ℤ (⊥ : Subgroup G) ⊤ =
+      (-1) ^ c * ∏ i ∈ Finset.range c, (complementCount (N i) (N (i + 1)) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SubgroupComplexes/SubgroupLattice.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SubgroupComplexes.lean#L239">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SubgroupComplexes.ComplementMatching/">TopComb.SubgroupComplexes.ComplementMatching</a><a class="ref" href="../../modules/TopComb.AcyclicCat.HallTheorem/">TopComb.AcyclicCat.HallTheorem</a><span class="ref muted">Mathlib.GroupTheory.Solvable</span><span class="ref muted">Mathlib.GroupTheory.Index</span><span class="ref muted">Mathlib.Order.OrderIsoNat</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SubgroupComplexes.CosetPoset/">TopComb.SubgroupComplexes.CosetPoset</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

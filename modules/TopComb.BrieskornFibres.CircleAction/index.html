@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BrieskornFibres.CircleAction · TopComb</title>
+<meta name="description" content="Lean module TopComb.BrieskornFibres.CircleAction of TopComb. Circle actions on Brieskorn fibres. Let a be exponents on κ, extended by the exponent 2 for r pairs of further coordinates.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BrieskornFibres.CircleAction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BrieskornFibres.CircleAction">
+<meta property="og:description" content="Lean module TopComb.BrieskornFibres.CircleAction of TopComb. Circle actions on Brieskorn fibres. Let a be exponents on κ, extended by the exponent 2 for r pairs of further coordinates.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BrieskornFibres.CircleAction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BrieskornFibres.CircleAction">
+<meta name="twitter:description" content="Lean module TopComb.BrieskornFibres.CircleAction of TopComb. Circle actions on Brieskorn fibres. Let a be exponents on κ, extended by the exponent 2 for r pairs of further coordinates.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CircleAction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Circle actions on Brieskorn fibres</h1>
+<div class="chips"><a href="../../topics/manifold-topology/" class="method">Manifolds and Morse theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>a</code> be exponents on <code>κ</code>, extended by the exponent <code>2</code> for <code>r</code> pairs of further coordinates. The circle acts by rotation of the <code>r</code> pairs. The sum <code>z² + w²</code> and the norm are invariant under a rotation of <code>(z, w)</code>, so the circle acts on the compact fibre <code>TopComb.BrieskornFibres.CircleFibre a r</code> and on its boundary, the Brieskorn manifold <code>TopComb.BrieskornFibres.CircleBoundary a r</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BrieskornFibres.CircleAction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 34 of the 52 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-16c93e22bcec8a6c">
+<h3><a href="#d-16c93e22bcec8a6c">TopComb.BrieskornFibres.Coord</a></h3>
+<p>The space <code>ℂ^κ × (ℂ²)^r</code> of points with <code>r</code> pairs of coordinates.</p><pre class="source" tabindex="0"><code>abbrev Coord (κ : Type) (r : ℕ) : Type := EuclideanSpace ℂ (κ ⊕ Fin r × Fin 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L42">Source · L42 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L838">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6adbe6f87abcb492">
+<h3><a href="#d-6adbe6f87abcb492">TopComb.BrieskornFibres.rot</a></h3>
+<p>The rotation of the <code>r</code> pairs.</p><pre class="source" tabindex="0"><code>def rot (c : ℂ) (x : Coord κ r) : Coord κ r :=
+  WithLp.toLp 2 (Sum.elim (fun k =&gt; x (.inl k)) fun p =&gt;
+    if p.2 = 0 then (c.re : ℂ) * x (.inr (p.1, 0)) - c.im * x (.inr (p.1, 1))
+    else (c.im : ℂ) * x (.inr (p.1, 0)) + c.re * x (.inr (p.1, 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L843">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-259e7b2a532bc959">
+<h3><a href="#d-259e7b2a532bc959">TopComb.BrieskornFibres.rot_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_inl (c : ℂ) (x : Coord κ r) (k : κ) :
+    rot c x (.inl k) = x (.inl k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L848">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffa875a715b35d62">
+<h3><a href="#d-ffa875a715b35d62">TopComb.BrieskornFibres.rot_inr_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_inr_zero (c : ℂ) (x : Coord κ r) (i : Fin r) :
+    rot c x (.inr (i, 0)) = c.re * x (.inr (i, 0)) - c.im * x (.inr (i, 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L853">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-a83a3e6df887f3de">
+<h3><a href="#d-a83a3e6df887f3de">TopComb.BrieskornFibres.rot_inr_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_inr_one (c : ℂ) (x : Coord κ r) (i : Fin r) :
+    rot c x (.inr (i, 1)) = c.im * x (.inr (i, 0)) + c.re * x (.inr (i, 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L858">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-5ad17d462a3f2563">
+<h3><a href="#d-5ad17d462a3f2563">TopComb.BrieskornFibres.ext_coord</a></h3>
+<p>Points are equal if their coordinates are.</p><pre class="source" tabindex="0"><code>theorem ext_coord {x y : Coord κ r} (h : ∀ k, x (.inl k) = y (.inl k))
+    (h₀ : ∀ i, x (.inr (i, 0)) = y (.inr (i, 0))) (h₁ : ∀ i, x (.inr (i, 1)) = y (.inr (i, 1))) :
+    x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L863">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-93f786ba29aca124">
+<h3><a href="#d-93f786ba29aca124">TopComb.BrieskornFibres.rot_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_one (x : Coord κ r) : rot 1 x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L868">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-1f132c33ecbe3240">
+<h3><a href="#d-1f132c33ecbe3240">TopComb.BrieskornFibres.rot_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_mul (c d : ℂ) (x : Coord κ r) :
+    rot (c * d) x = rot c (rot d x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L873">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-f0a7e8bda2a080d5">
+<h3><a href="#d-f0a7e8bda2a080d5">TopComb.BrieskornFibres.contDiff_rot</a></h3>
+<pre class="source" tabindex="0"><code>theorem contDiff_rot : ContDiff ℝ ∞ fun p : ℂ × Coord κ r =&gt;
+    rot p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L878">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-0fd3e598a08469b3">
+<h3><a href="#d-0fd3e598a08469b3">TopComb.BrieskornFibres.sum_coord</a></h3>
+<p>The sum over the pairs of coordinates.</p><pre class="source" tabindex="0"><code>theorem sum_coord {M : Type*} [AddCommMonoid M] (f : κ ⊕ Fin r × Fin 2 → M) :
+    ∑ j, f j = ∑ k, f (.inl k) + ∑ i, (f (.inr (i, 0)) + f (.inr (i, 1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L883">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d8e953aca6f1d914">
+<h3><a href="#d-d8e953aca6f1d914">TopComb.BrieskornFibres.norm_rot</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_rot {c : ℂ} (hc : ‖c‖ = 1) (x : Coord κ r) :
+    ‖rot c x‖ = ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L888">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-33d84a03cc6a3de6">
+<h3><a href="#d-33d84a03cc6a3de6">TopComb.BrieskornFibres.pairExp</a></h3>
+<p>The exponents <code>a</code>, followed by <code>2 r</code> entries <code>2</code>.</p><pre class="source" tabindex="0"><code>def pairExp : κ ⊕ Fin r × Fin 2 → ℕ := Sum.elim a fun _ =&gt; 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L893">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-176c1d6230f85632">
+<h3><a href="#d-176c1d6230f85632">TopComb.BrieskornFibres.poly_rot</a></h3>
+<pre class="source" tabindex="0"><code>theorem poly_rot {c : ℂ} (hc : ‖c‖ = 1) (x : Coord κ r) :
+    poly (pairExp r a) (rot c x) = poly (pairExp r a) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L142">Source · L142 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L898">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d8b70f8ed662d92c">
+<h3><a href="#d-d8b70f8ed662d92c">TopComb.BrieskornFibres.eq_zero_of_rot_eq</a></h3>
+<p>The fixed vectors of a rotation different from the identity have vanishing pair coordinates.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_rot_eq {c : ℂ} (hc : c ≠ 1) (hc₁ : ‖c‖ = 1)
+    {x : Coord κ r} (h : rot c x = x) (p : Fin r × Fin 2) :
+    x (.inr p) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L159">Source · L159 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L903">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d9a59f233b4b7a31">
+<h3><a href="#d-d9a59f233b4b7a31">TopComb.BrieskornFibres.rot_eq_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem rot_eq_self {x : Coord κ r} (h : ∀ p, x (.inr p) = 0) (c : ℂ) :
+    rot c x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L908">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-19bcb3edde6ba004">
+<h3><a href="#d-19bcb3edde6ba004">TopComb.BrieskornFibres.CircleFibre</a></h3>
+<p>The compact fibre of <code>∑ x_k^{a_k} + ∑ (zᵢ² + wᵢ²)</code> with the circle action that rotates the <code>r</code> pairs <code>(zᵢ, wᵢ)</code>.</p><pre class="source" tabindex="0"><code>def CircleFibre (a : κ → ℕ) (r : ℕ) : Type := Fibre (pairExp r a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L913">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6a61057f2e2c31ed">
+<h3><a href="#d-6a61057f2e2c31ed">TopComb.BrieskornFibres.CircleBoundary</a></h3>
+<p>The Brieskorn manifold of <code>∑ x_k^{a_k} + ∑ (zᵢ² + wᵢ²)</code> with the circle action that rotates the <code>r</code> pairs <code>(zᵢ, wᵢ)</code>.</p><pre class="source" tabindex="0"><code>def CircleBoundary [DecidableEq κ] (a : κ → ℕ) (r : ℕ) : Type := Brieskorn (pairExp r a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L197">Source · L197 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L918">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de9a28b49363fc5f">
+<h3><a href="#d-de9a28b49363fc5f">TopComb.BrieskornFibres.CircleFibre.val</a></h3>
+<p>The point of <code>ℂ^ι</code> of a point of the fibre.</p><pre class="source" tabindex="0"><code>def val (x : CircleFibre a r) : Coord κ r := Fibre.val x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L206">Source · L206 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L923">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2af4e4ac585f9aa3">
+<h3><a href="#d-2af4e4ac585f9aa3">TopComb.BrieskornFibres.CircleFibre.ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem ext {x y : CircleFibre a r} (h : x.val = y.val) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L208">Source · L208 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L928">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-fc0dd8347d3383cb">
+<h3><a href="#d-fc0dd8347d3383cb">TopComb.BrieskornFibres.CircleFibre.isEmbedding_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEmbedding_val : IsEmbedding (val : CircleFibre a r → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L210">Source · L210 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L933">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-acc76cf0bc10aca2">
+<h3><a href="#d-acc76cf0bc10aca2">TopComb.BrieskornFibres.CircleFibre.val_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem val_smul (c : Circle) (x : CircleFibre a r) : (c • x).val = rot c x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L222">Source · L222 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L938">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-27587a78bcd4d554">
+<h3><a href="#d-27587a78bcd4d554">TopComb.BrieskornFibres.CircleFibre.mem_fixedPoints_iff</a></h3>
+<p>The fixed points are the points with vanishing pair coordinates.</p><pre class="source" tabindex="0"><code>theorem mem_fixedPoints_iff {x : CircleFibre a r} :
+    x ∈ MulAction.fixedPoints Circle (CircleFibre a r) ↔ ∀ p, x.val (.inr p) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L225">Source · L225 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L943">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-65a549fe42cc8e93">
+<h3><a href="#d-65a549fe42cc8e93">TopComb.BrieskornFibres.CircleFibre.eq_one_or_mem_fixedPoints</a></h3>
+<p>The action is semifree: an element <code>c ≠ 1</code> of the circle fixes only the points that are fixed by the whole circle.</p><pre class="source" tabindex="0"><code>theorem eq_one_or_mem_fixedPoints {c : Circle} {x : CircleFibre a r} (h : c • x = x) :
+    c = 1 ∨ x ∈ MulAction.fixedPoints Circle (CircleFibre a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L234">Source · L234 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L948">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d5f354701171adad">
+<h3><a href="#d-d5f354701171adad">TopComb.BrieskornFibres.CircleBoundary.val</a></h3>
+<p>The point of <code>ℂ^ι</code> of a point of the Brieskorn manifold.</p><pre class="source" tabindex="0"><code>def val (x : CircleBoundary a r) : Coord κ r := Subtype.val x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L253">Source · L253 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L953">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fec63c773bcab85d">
+<h3><a href="#d-fec63c773bcab85d">TopComb.BrieskornFibres.CircleBoundary.ext</a></h3>
+<pre class="source" tabindex="0"><code>theorem ext {x y : CircleBoundary a r} (h : x.val = y.val) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L255">Source · L255 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L958">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-7c48d2ba88feab55">
+<h3><a href="#d-7c48d2ba88feab55">TopComb.BrieskornFibres.CircleBoundary.isEmbedding_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEmbedding_val : IsEmbedding (val : CircleBoundary a r → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L257">Source · L257 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L963">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-75d86d31780c9437">
+<h3><a href="#d-75d86d31780c9437">TopComb.BrieskornFibres.CircleBoundary.val_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem val_smul (c : Circle) (x : CircleBoundary a r) : (c • x).val = rot c x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L266">Source · L266 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L968">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-24d0122c70bdd031">
+<h3><a href="#d-24d0122c70bdd031">TopComb.BrieskornFibres.CircleBoundary.mem_fixedPoints_iff</a></h3>
+<p>The fixed points are the points with vanishing pair coordinates.</p><pre class="source" tabindex="0"><code>theorem mem_fixedPoints_iff {x : CircleBoundary a r} :
+    x ∈ MulAction.fixedPoints Circle (CircleBoundary a r) ↔ ∀ p, x.val (.inr p) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L269">Source · L269 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L973">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d281654b9848bc4b">
+<h3><a href="#d-d281654b9848bc4b">TopComb.BrieskornFibres.CircleBoundary.eq_one_or_mem_fixedPoints</a></h3>
+<p>The action is semifree: an element <code>c ≠ 1</code> of the circle fixes only the points that are fixed by the whole circle.</p><pre class="source" tabindex="0"><code>theorem eq_one_or_mem_fixedPoints {c : Circle} {x : CircleBoundary a r} (h : c • x = x) :
+    c = 1 ∨ x ∈ MulAction.fixedPoints Circle (CircleBoundary a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L278">Source · L278 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L978">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-606cf3168d1f4385">
+<h3><a href="#d-606cf3168d1f4385">TopComb.BrieskornFibres.circleIncl</a></h3>
+<p>The inclusion of the boundary.</p><pre class="source" tabindex="0"><code>def circleIncl [DecidableEq κ] (x : CircleBoundary a r) : CircleFibre a r := boundaryIncl x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L288">Source · L288 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L983">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e92e15b9f82aa1a2">
+<h3><a href="#d-e92e15b9f82aa1a2">TopComb.BrieskornFibres.val_circleIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem val_circleIncl [DecidableEq κ] (x : CircleBoundary a r) : (circleIncl x).val = x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L291">Source · L291 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L988">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-93be0f7577b93e58">
+<h3><a href="#d-93be0f7577b93e58">TopComb.BrieskornFibres.circleIncl_smul</a></h3>
+<p>The inclusion of the boundary is equivariant.</p><pre class="source" tabindex="0"><code>theorem circleIncl_smul [DecidableEq κ] (c : Circle) (x : CircleBoundary a r) :
+    circleIncl (c • x) = c • circleIncl x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L294">Source · L294 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L993">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-fd38c5d11a2a3186">
+<h3><a href="#d-fd38c5d11a2a3186">TopComb.BrieskornFibres.CircleFibre.contMDiff_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem CircleFibre.contMDiff_val :
+    ContMDiff (𝓡∂ (n + 1)) 𝓘(ℝ, Coord κ r) ∞ (val : CircleFibre a r → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L309">Source · L309 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L998">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-5be357b77a3e8f13">
+<h3><a href="#d-5be357b77a3e8f13">TopComb.BrieskornFibres.CircleFibre.contMDiff_iff</a></h3>
+<p>Maps into the compact fibre are smooth if and only if they are smooth as maps into <code>ℂ^ι</code>.</p><pre class="source" tabindex="0"><code>theorem CircleFibre.contMDiff_iff {E&#39; H M : Type*} [NormedAddCommGroup E&#39;] [NormedSpace ℝ E&#39;]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E&#39; H} [TopologicalSpace M] [ChartedSpace H M]
+    {f : M → CircleFibre a r} :
+    ContMDiff I (𝓡∂ (n + 1)) ∞ f ↔ ContMDiff I 𝓘(ℝ, Coord κ r) ∞ fun x =&gt; (f x).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L315">Source · L315 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1003">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-06a7727482d41ea1">
+<h3><a href="#d-06a7727482d41ea1">TopComb.BrieskornFibres.CircleBoundary.contMDiff_val</a></h3>
+<pre class="source" tabindex="0"><code>theorem CircleBoundary.contMDiff_val :
+    ContMDiff (𝓡 n) 𝓘(ℝ, Coord κ r) ∞ (val : CircleBoundary a r → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L337">Source · L337 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1008">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-c18d51a8d8a04515">
+<h3><a href="#d-c18d51a8d8a04515">TopComb.BrieskornFibres.CircleBoundary.contMDiff_iff</a></h3>
+<p>Maps into the Brieskorn manifold are smooth if and only if they are smooth as maps into <code>ℂ^ι</code>.</p><pre class="source" tabindex="0"><code>theorem CircleBoundary.contMDiff_iff {E&#39; H M : Type*} [NormedAddCommGroup E&#39;] [NormedSpace ℝ E&#39;]
+    [TopologicalSpace H] {I : ModelWithCorners ℝ E&#39; H} [TopologicalSpace M] [ChartedSpace H M]
+    {f : M → CircleBoundary a r} :
+    ContMDiff I (𝓡 n) ∞ f ↔ ContMDiff I 𝓘(ℝ, Coord κ r) ∞ fun x =&gt; (f x).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L343">Source · L343 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1013">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-b337c617f79aac49">
+<h3><a href="#d-b337c617f79aac49">TopComb.BrieskornFibres.isSmoothEmbedding_circleIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem isSmoothEmbedding_circleIncl :
+    IsSmoothEmbedding (𝓡 n) (𝓡∂ (n + 1)) ∞ (circleIncl : CircleBoundary a r → CircleFibre a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L355">Source · L355 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1018">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-3e04fd208e51dfe0">
+<h3><a href="#d-3e04fd208e51dfe0">TopComb.BrieskornFibres.range_circleIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem range_circleIncl :
+    range (circleIncl : CircleBoundary a r → _) = (𝓡∂ (n + 1)).boundary (CircleFibre a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L359">Source · L359 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1023">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-605912622283a874">
+<h3><a href="#d-605912622283a874">TopComb.BrieskornFibres.extendZero</a></h3>
+<p>The inclusion <code>x ↦ (x, 0)</code> of the space without pair coordinates.</p><pre class="source" tabindex="0"><code>def extendZero (κ : Type) (r : ℕ) : Coord κ 0 →L[ℝ] Coord κ r :=
+  { toFun x := WithLp.toLp 2 (Sum.elim (fun k =&gt; x (.inl k)) fun _ =&gt; 0)
+    map_add&#39; _ _ := ext_coord (fun _ =&gt; rfl) (fun _ =&gt; (add_zero _).symm)
+      fun _ =&gt; (add_zero _).symm
+    map_smul&#39; c _ := ext_coord (fun _ =&gt; rfl) (fun _ =&gt; (smul_zero (c : ℝ)).symm)
+      fun _ =&gt; (smul_zero (c : ℝ)).symm
+    cont := (PiLp.continuous_toLp 2 _).comp (continuous_pi fun j =&gt; match j with
+      | .inl k =&gt; (EuclideanSpace.proj (𝕜 := ℂ) (Sum.inl k : κ ⊕ Fin 0 × Fin 2)).continuous
+      | .inr _ =&gt; continuous_const) }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L368">Source · L368 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1028">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a6d28baf7ca85d43">
+<h3><a href="#d-a6d28baf7ca85d43">TopComb.BrieskornFibres.extendZero_inl</a></h3>
+<pre class="source" tabindex="0"><code>theorem extendZero_inl (x : Coord κ 0) (k : κ) : extendZero κ r x (.inl k) = x (.inl k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L380">Source · L380 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1033">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7c2b3e7e637e615d">
+<h3><a href="#d-7c2b3e7e637e615d">TopComb.BrieskornFibres.extendZero_inr</a></h3>
+<pre class="source" tabindex="0"><code>theorem extendZero_inr (x : Coord κ 0) (p : Fin r × Fin 2) : extendZero κ r x (.inr p) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L384">Source · L384 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1038">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b6cbb36b6568e8f4">
+<h3><a href="#d-b6cbb36b6568e8f4">TopComb.BrieskornFibres.injective_extendZero</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective_extendZero : Injective (extendZero κ r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L387">Source · L387 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1043">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-aa7ff5cbe13b6921">
+<h3><a href="#d-aa7ff5cbe13b6921">TopComb.BrieskornFibres.norm_extendZero</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_extendZero (x : Coord κ 0) : ‖extendZero κ r x‖ = ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L391">Source · L391 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1048">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-2871d660405c3aee">
+<h3><a href="#d-2871d660405c3aee">TopComb.BrieskornFibres.poly_extendZero</a></h3>
+<pre class="source" tabindex="0"><code>theorem poly_extendZero (x : Coord κ 0) :
+    poly (pairExp r a) (extendZero κ r x) = poly (pairExp 0 a) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L396">Source · L396 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1053">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-c1ef7ae6a3f2fbac">
+<h3><a href="#d-c1ef7ae6a3f2fbac">TopComb.BrieskornFibres.topExp_pairExp</a></h3>
+<pre class="source" tabindex="0"><code>theorem topExp_pairExp (r : ℕ) : topExp (pairExp r a) = max 2 (Finset.univ.sup a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L401">Source · L401 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1058">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f97abca5be23fb8e">
+<h3><a href="#d-f97abca5be23fb8e">TopComb.BrieskornFibres.exists_extendZero_eq</a></h3>
+<p>A point with vanishing pair coordinates is in the image of <code>x ↦ (x, 0)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_extendZero_eq {x : Coord κ r} (h : ∀ p, x (.inr p) = 0) :
+    ∃ y, extendZero κ r y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L410">Source · L410 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1063">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-1148d98fbbd59380">
+<h3><a href="#d-1148d98fbbd59380">TopComb.BrieskornFibres.CircleFibre.fixedIncl</a></h3>
+<p>The inclusion of the fibre without pair coordinates.</p><pre class="source" tabindex="0"><code>def fixedIncl (r : ℕ) (x : CircleFibre a 0) : CircleFibre a r :=
+  Fibre.mk (extendZero κ r x.val) (by
+    rw [mem_openFibre, poly_extendZero, norm_extendZero, topExp_pairExp, ← topExp_pairExp 0]
+    exact Fibre.poly_eq x) (by
+    rw [norm_extendZero]
+    exact Fibre.norm_sq_le x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L418">Source · L418 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1068">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-44a4367814974250">
+<h3><a href="#d-44a4367814974250">TopComb.BrieskornFibres.CircleFibre.val_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem val_fixedIncl (x : CircleFibre a 0) : (fixedIncl r x).val = extendZero κ r x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L426">Source · L426 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1073">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-77e2238dc965d7de">
+<h3><a href="#d-77e2238dc965d7de">TopComb.BrieskornFibres.CircleFibre.injective_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective_fixedIncl : Injective (fixedIncl r : CircleFibre a 0 → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L428">Source · L428 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1078">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-43d6e9e7d6e53b21">
+<h3><a href="#d-43d6e9e7d6e53b21">TopComb.BrieskornFibres.CircleFibre.continuous_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_fixedIncl : Continuous (fixedIncl r : CircleFibre a 0 → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L431">Source · L431 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1083">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3266c5b97cd5f310">
+<h3><a href="#d-3266c5b97cd5f310">TopComb.BrieskornFibres.CircleFibre.range_fixedIncl</a></h3>
+<p>The fixed set is the image of the fibre without pair coordinates.</p><pre class="source" tabindex="0"><code>theorem range_fixedIncl :
+    range (fixedIncl r : CircleFibre a 0 → _) = MulAction.fixedPoints Circle (CircleFibre a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L435">Source · L435 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1088">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9418889da0ead938">
+<h3><a href="#d-9418889da0ead938">TopComb.BrieskornFibres.CircleFibre.smul_eq_self</a></h3>
+<p>The circle acts trivially on the fibre without pair coordinates.</p><pre class="source" tabindex="0"><code>theorem smul_eq_self (c : Circle) (x : CircleFibre a 0) : c • x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L451">Source · L451 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1093">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8db4a593216323d7">
+<h3><a href="#d-8db4a593216323d7">TopComb.BrieskornFibres.CircleBoundary.fixedIncl</a></h3>
+<p>The inclusion of the Brieskorn manifold without pair coordinates.</p><pre class="source" tabindex="0"><code>def fixedIncl (r : ℕ) (x : CircleBoundary a 0) : CircleBoundary a r :=
+  ⟨extendZero κ r x.val, (norm_extendZero _).trans x.2.1, (poly_extendZero _).trans x.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L461">Source · L461 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1098">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5339f72239e69895">
+<h3><a href="#d-5339f72239e69895">TopComb.BrieskornFibres.CircleBoundary.val_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem val_fixedIncl (x : CircleBoundary a 0) : (fixedIncl r x).val = extendZero κ r x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L465">Source · L465 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e1db74bbcb0321b2">
+<h3><a href="#d-e1db74bbcb0321b2">TopComb.BrieskornFibres.CircleBoundary.circleIncl_fixedIncl</a></h3>
+<p>The inclusions of the fixed sets commute with the inclusions of the boundaries.</p><pre class="source" tabindex="0"><code>theorem circleIncl_fixedIncl (x : CircleBoundary a 0) :
+    circleIncl (fixedIncl r x) = CircleFibre.fixedIncl r (circleIncl x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L468">Source · L468 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1108">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6d91efe121dca93f">
+<h3><a href="#d-6d91efe121dca93f">TopComb.BrieskornFibres.CircleBoundary.injective_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem injective_fixedIncl : Injective (fixedIncl r : CircleBoundary a 0 → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L471">Source · L471 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1113">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-8f9418aa7636bc1c">
+<h3><a href="#d-8f9418aa7636bc1c">TopComb.BrieskornFibres.CircleBoundary.continuous_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_fixedIncl : Continuous (fixedIncl r : CircleBoundary a 0 → _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L474">Source · L474 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1118">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-9b2b8aee1bb1712e">
+<h3><a href="#d-9b2b8aee1bb1712e">TopComb.BrieskornFibres.CircleBoundary.range_fixedIncl</a></h3>
+<p>The fixed set is the image of the Brieskorn manifold without pair coordinates.</p><pre class="source" tabindex="0"><code>theorem range_fixedIncl : range (fixedIncl r : CircleBoundary a 0 → _) =
+    MulAction.fixedPoints Circle (CircleBoundary a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L478">Source · L478 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1123">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-14cc338f41ef0525">
+<h3><a href="#d-14cc338f41ef0525">TopComb.BrieskornFibres.CircleBoundary.smul_eq_self</a></h3>
+<p>The circle acts trivially on the Brieskorn manifold without pair coordinates.</p><pre class="source" tabindex="0"><code>theorem smul_eq_self (c : Circle) (x : CircleBoundary a 0) : c • x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L491">Source · L491 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1128">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e21a67f22b6dae51">
+<h3><a href="#d-e21a67f22b6dae51">TopComb.BrieskornFibres.CircleFibre.contMDiff_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem CircleFibre.contMDiff_fixedIncl :
+    ContMDiff (𝓡∂ (d + 1)) (𝓡∂ (n + 1)) ∞ (fixedIncl r : CircleFibre a 0 → CircleFibre a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L501">Source · L501 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1133">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-217316c64f8e354a">
+<h3><a href="#d-217316c64f8e354a">TopComb.BrieskornFibres.CircleFibre.injective_mfderiv_fixedIncl</a></h3>
+<p>The inclusion of the fixed set is an immersion.</p><pre class="source" tabindex="0"><code>theorem CircleFibre.injective_mfderiv_fixedIncl (x : CircleFibre a 0) : Injective
+    (mfderiv (𝓡∂ (d + 1)) (𝓡∂ (n + 1)) (fixedIncl r : CircleFibre a 0 → CircleFibre a r) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L507">Source · L507 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1138">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3f80b099f7e4a0e6">
+<h3><a href="#d-3f80b099f7e4a0e6">TopComb.BrieskornFibres.CircleBoundary.contMDiff_fixedIncl</a></h3>
+<pre class="source" tabindex="0"><code>theorem CircleBoundary.contMDiff_fixedIncl :
+    ContMDiff (𝓡 d) (𝓡 n) ∞ (fixedIncl r : CircleBoundary a 0 → CircleBoundary a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L525">Source · L525 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1143">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-287e1ea962126487">
+<h3><a href="#d-287e1ea962126487">TopComb.BrieskornFibres.CircleBoundary.isSmoothEmbedding_fixedIncl</a></h3>
+<p>The inclusion of the fixed set of the boundary is a smooth embedding.</p><pre class="source" tabindex="0"><code>theorem CircleBoundary.isSmoothEmbedding_fixedIncl : IsSmoothEmbedding (𝓡 d) (𝓡 n) ∞
+    (fixedIncl r : CircleBoundary a 0 → CircleBoundary a r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BrieskornFibres/CircleAction.lean#L531">Source · L531 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BrieskornFibres.lean#L1148">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BrieskornFibres.SmoothStructure/">TopComb.BrieskornFibres.SmoothStructure</a><span class="ref muted">Mathlib.Geometry.Manifold.Algebra.SMul</span><span class="ref muted">Mathlib.Analysis.Calculus.ContDiff.WithLp</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BrieskornFibres.CircleFillings/">TopComb.BrieskornFibres.CircleFillings</a><a class="ref" href="../../modules/TopComb.BrieskornFibres.Parallelizable/">TopComb.BrieskornFibres.Parallelizable</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricGeometry.Chapter9.Section4Billiards · TopComb</title>
+<meta name="description" content="Lean module MetricGeometry.Chapter9.Section4Billiards of the formalization of A course in metric geometry. Chapter 9, Section 4: semi-dispersing billiards. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.4, pp. 341–349.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter9.Section4Billiards/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricGeometry.Chapter9.Section4Billiards">
+<meta property="og:description" content="Lean module MetricGeometry.Chapter9.Section4Billiards of the formalization of A course in metric geometry. Chapter 9, Section 4: semi-dispersing billiards. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.4, pp. 341–349.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter9.Section4Billiards/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricGeometry.Chapter9.Section4Billiards">
+<meta name="twitter:description" content="Lean module MetricGeometry.Chapter9.Section4Billiards of the formalization of A course in metric geometry. Chapter 9, Section 4: semi-dispersing billiards. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.4, pp. 341–349.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricGeometry/">MetricGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section4Billiards</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · A course in metric geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 9, Section 4: semi-dispersing billiards</h1>
+
+<p>D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 9.4, pp. 341–349: Definition 9.4.1, Exercises 9.4.3 and 9.4.6, Theorem 9.4.4 for two walls, and the statements in the text on systems of balls and on the development of trajectories.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter9.Section4Billiards</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-00e72417dee91c87">
+<h3><a href="#d-00e72417dee91c87">MetricGeometry.definition_9_4_1</a></h3>
+<p>Definition 9.4.1 (p. 343). The billiard table is the closure of the complement of the walls. Let the walls be closed convex sets with interior points and smooth boundaries. A curve <code>γ</code> is a billiard trajectory if it is in the table and near every time <code>t</code> it is straight on both sides of <code>t</code>, with unit velocities <code>u</code> and <code>v</code>, where <code>u = v</code> or <code>γ t</code> is in the boundary of a wall and <code>u</code> and <code>v</code> have equal projections onto the tangent plane of the wall. Trajectories that hit several walls at the same time are not excluded.</p><pre class="source" tabindex="0"><code>theorem definition_9_4_1 [CompleteSpace E] {I : Set ℝ} (hI : I.OrdConnected)
+    (hB : ∀ i, Convex ℝ (B i)) (hcl : ∀ i, IsClosed (B i)) (hne : ∀ i, (interior (B i)).Nonempty)
+    (hsm : ∀ i, ∀ w ∈ frontier (B i), IsSmoothAt (B i) w) :
+    IsTrajectoryOn B γ I ↔ (∀ t ∈ I, γ t ∈ closure (⋃ i, B i)ᶜ) ∧
+      ∀ t ∈ I, ∃ u v : E, ‖u‖ = 1 ∧ ‖v‖ = 1 ∧
+        (∀ᶠ s in 𝓝[I ∩ Iic t] t, γ s = γ t + (s - t) • u) ∧
+        (∀ᶠ s in 𝓝[I ∩ Ici t] t, γ s = γ t + (s - t) • v) ∧
+        (u = v ∨ ∃ i, γ t ∈ frontier (B i) ∧ ∀ ν, IsOuterNormal (B i) (γ t) ν →
+          (ℝ ∙ ν)ᗮ.starProjection u = (ℝ ∙ ν)ᗮ.starProjection v)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-00e72417dee91c87/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2a76b3f76f7e5e6b">
+<h3><a href="#d-2a76b3f76f7e5e6b">MetricGeometry.definition_9_4_1_smooth</a></h3>
+<p>Definition 9.4.1 (p. 343), smooth walls: a convex set with interior points that is given near the boundary point <code>w</code> by an inequality <code>f ≤ f w</code>, where <code>f</code> has the gradient <code>g ≠ 0</code> at <code>w</code>, has a unique unit outer normal at <code>w</code>, that is, a tangent plane.</p><pre class="source" tabindex="0"><code>theorem definition_9_4_1_smooth [CompleteSpace E] {C : Set E} (hC : Convex ℝ C)
+    (hne : (interior C).Nonempty) {w g : E} (hw : w ∈ frontier C) {f : E → ℝ}
+    (hf : HasGradientAt f g w) (hg : g ≠ 0) (hfC : ∀ᶠ z in 𝓝 w, z ∈ C ↔ f z ≤ f w) :
+    ∃! ν, ‖ν‖ = 1 ∧ ∀ z ∈ C, ⟪ν, z - w⟫ ≤ 0</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-2a76b3f76f7e5e6b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-761fc80504fae941">
+<h3><a href="#d-761fc80504fae941">MetricGeometry.definition_9_4_1_piecewise</a></h3>
+<p>Definition 9.4.1 (p. 343), addition: on a compact interval a trajectory is a broken line with finitely many break points, and it has unit speed.</p><pre class="source" tabindex="0"><code>theorem definition_9_4_1_piecewise (h : IsTrajectoryOn B γ (Icc a b)) (hab : a &lt; b) :
+    (collisionTimes γ (Icc a b)).Finite ∧ HasUnitSpeedOn γ (Icc a b) ∧
+      ∃ (N : ℕ) (T : ℕ → ℝ) (C : ℕ → Set E) (u : ℕ → E), IsItinerary B γ a b N T C u</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-761fc80504fae941/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e5b66aa267f3c84">
+<h3><a href="#d-9e5b66aa267f3c84">MetricGeometry.definition_9_4_1_length</a></h3>
+<p>Definition 9.4.1 (p. 343), addition: the law of reflection by lengths. A path runs from <code>x</code> to the point <code>w</code> of the convex wall <code>C</code> with the velocity <code>u</code>, and from <code>w</code> to <code>y</code> with the velocity <code>v</code>. Among the paths from <code>x</code> to <code>y</code> through a point of <code>C</code> it is a shortest one if and only if <code>u = v</code> or it is reflected at <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem definition_9_4_1_length {C : Set E} (hC : Convex ℝ C) {x y w u v : E} (hw : w ∈ C) {r s : ℝ}
+    (hr : 0 &lt; r) (hs : 0 &lt; s) (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) (hx : w - x = r • u)
+    (hy : y - w = s • v) :
+    (∀ z ∈ C, dist x w + dist w y ≤ dist x z + dist z y) ↔ u = v ∨ ReflectsAt C w u v</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-9e5b66aa267f3c84/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e058867fe7c9d4ac">
+<h3><a href="#d-e058867fe7c9d4ac">MetricGeometry.text_9_4_balls</a></h3>
+<p>Text on p. 342: systems of balls as billiards. For balls with masses <code>m i</code> and radii <code>r i</code> in a Euclidean space <code>V</code> a configuration is a point in the space of all centers, with the scalar product of the kinetic energy. The system moves with kinetic energy <code>1</code>, freely and with elastic collisions of pairs of balls, if and only if this point is on a billiard trajectory outside the cylinders <code>ballWall V m r (i, j)</code>.</p><pre class="source" tabindex="0"><code>theorem text_9_4_balls {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [CompleteSpace V] {m r : Fin n → ℝ} (hm : ∀ i, 0 &lt; m i) (hr : ∀ i, 0 &lt; r i) :
+    (∀ v w : Fin n → V, ⟪configPoint m v, configPoint m w⟫ = ∑ i, m i * ⟪v i, w i⟫) ∧
+    (∀ (a : Fin n → V) (p : BallPair (Fin n)), configPoint m a ∈ ballWall V m r p ↔
+      dist (a p.1.1) (a p.1.2) ≤ r p.1.1 + r p.1.2) ∧
+    ∀ (a : ℝ → Fin n → V) (I : Set ℝ),
+      IsTrajectoryOn (ballWall V m r) (fun t ↦ configPoint m (a t)) I ↔
+        (∀ t ∈ I, ∀ i j, i &lt; j → r i + r j ≤ dist (a t i) (a t j)) ∧ ∀ t ∈ I, ∃ v v&#39; : Fin n → V,
+          ∑ i, m i * ‖v i‖ ^ 2 = 1 ∧ ∑ i, m i * ‖v&#39; i‖ ^ 2 = 1 ∧
+          (∀ i, ∀ᶠ s in 𝓝[I ∩ Iic t] t, a s i = a t i + (s - t) • v i) ∧
+          (∀ i, ∀ᶠ s in 𝓝[I ∩ Ici t] t, a s i = a t i + (s - t) • v&#39; i) ∧
+          (v = v&#39; ∨ ∃ i j, i &lt; j ∧ IsElasticCollision m r i j (a t) v v&#39;)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-e058867fe7c9d4ac/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L82">Source · L82 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8d43b66d447c3e37">
+<h3><a href="#d-8d43b66d447c3e37">MetricGeometry.text_9_4_collision</a></h3>
+<p>Text on p. 342: the elastic collision of two balls is determined by the conservation of momentum and energy, for a force in the direction of the line through the centers.</p><pre class="source" tabindex="0"><code>theorem text_9_4_collision {n : ℕ} {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    {m r : Fin n → ℝ} (hm : ∀ i, 0 &lt; m i) (hr : ∀ i, 0 &lt; r i) {i j : Fin n} {a v v&#39; : Fin n → V} :
+    IsElasticCollision m r i j a v v&#39; ↔ dist (a i) (a j) = r i + r j ∧
+      ⟪v i - v j, a i - a j⟫ &lt; 0 ∧ v i ≠ v&#39; i ∧
+      m i • v i + m j • v j = m i • v&#39; i + m j • v&#39; j ∧
+      m i * ‖v i‖ ^ 2 + m j * ‖v j‖ ^ 2 = m i * ‖v&#39; i‖ ^ 2 + m j * ‖v&#39; j‖ ^ 2 ∧
+      (∃ α : ℝ, v&#39; i - v i = α • (a i - a j)) ∧ ∀ k, k ≠ i → k ≠ j → v&#39; k = v k</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-8d43b66d447c3e37/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ec5e5b9de414e486">
+<h3><a href="#d-ec5e5b9de414e486">MetricGeometry.text_9_4_development</a></h3>
+<p>Text on p. 345, the main construction: a trajectory <code>γ</code> on <code>[a, b]</code> hits a sequence <code>C</code> of walls. Copies of the space, glued in a row along these walls, form a complete CAT(0) space <code>X</code>. The development <code>δ</code> of the trajectory, which changes to the next copy at every collision, is a shortest path in <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem text_9_4_development [CompleteSpace E] (hB : ∀ i, Convex ℝ (B i))
+    (hcl : ∀ i, IsClosed (B i)) (h : IsTrajectoryOn B γ (Icc a b)) (hab : a &lt; b) :
+    ∃ (N : ℕ) (T : ℕ → ℝ) (C : ℕ → Set E) (u : ℕ → E) (_ : IsItinerary B γ a b N T C u)
+      (X : Type u) (_ : MetricSpace X) (_ : CompleteSpace X) (_ : IsCATZeroSpace X) (j : ℕ → E → X)
+      (_ : IsDevelopment C N j) (δ : ℝ → X),
+      (∀ k ≤ N, ∀ s ∈ Icc (T k) (T (k + 1)), δ s = j k (γ s)) ∧
+        ∀ s ∈ Icc a b, ∀ t ∈ Icc a b, dist (δ s) (δ t) = |s - t|</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-ec5e5b9de414e486/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-98b5eb1e9631f310">
+<h3><a href="#d-98b5eb1e9631f310">MetricGeometry.text_9_4_length</a></h3>
+<p>Text on p. 348: the length <code>b - a</code> of a trajectory from <code>γ a</code> to <code>γ b</code> is at most the sum of the distances of these points from any point <code>z</code> of the intersection of the walls.</p><pre class="source" tabindex="0"><code>theorem text_9_4_length (h : IsTrajectoryOn B γ (Icc a b)) (hab : a &lt; b) {z : E}
+    (hz : ∀ i, z ∈ B i) : eVariationOn γ (Icc a b) = ENNReal.ofReal (b - a) ∧
+      b - a ≤ dist (γ a) z + dist z (γ b)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-98b5eb1e9631f310/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2c917106ff6446f">
+<h3><a href="#d-e2c917106ff6446f">MetricGeometry.exercise_9_4_3</a></h3>
+<p>Exercise 9.4.3 (p. 347). The nondegeneracy condition holds for every system of balls in <code>ℝ³</code>: there is a number <code>c</code> such that for all sufficiently small <code>ε</code> a point that is <code>ε</code>-close to all walls in a set <code>J</code> is <code>c ε</code>-close to the intersection of these walls.</p><pre class="source" tabindex="0"><code>theorem exercise_9_4_3 {n : ℕ} {m r : Fin n → ℝ} (hm : ∀ i, 0 &lt; m i) (hr : ∀ i, 0 &lt; r i) :
+    ∃ c ε₀ : ℝ, 0 &lt; ε₀ ∧ ∀ J : Set (BallPair (Fin n)), J.Nonempty → ∀ ε, 0 &lt; ε → ε &lt; ε₀ → ∀ p,
+      (∀ i ∈ J, ∃ y ∈ ballWall (EuclideanSpace ℝ (Fin 3)) m r i, dist p y ≤ ε) →
+      ∃ z ∈ ⋂ i ∈ J, ballWall (EuclideanSpace ℝ (Fin 3)) m r i, dist p z ≤ c * ε</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-e2c917106ff6446f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9bbf3b33e76ba638">
+<h3><a href="#d-9bbf3b33e76ba638">MetricGeometry.theorem_9_4_4</a></h3>
+<p>Theorem 9.4.4 (p. 347) for two walls. If two convex walls satisfy the nondegeneracy condition then there is a number <code>P</code> such that every point <code>p</code> of the table has a neighborhood <code>U</code> for which every trajectory segment in <code>U</code> has at most <code>P</code> collisions.</p><pre class="source" tabindex="0"><code>theorem theorem_9_4_4 {B₁ B₂ : Set E} (h₁ : Convex ℝ B₁) (h₂ : Convex ℝ B₂)
+    (hnd : IsNondegenerate ![B₁, B₂]) :
+    ∃ P : ℕ, ∀ p ∈ table ![B₁, B₂], ∃ U ∈ 𝓝 p, ∀ (γ : ℝ → E) (a b : ℝ),
+      IsTrajectoryOn ![B₁, B₂] γ (Icc a b) → MapsTo γ (Icc a b) U →
+        (collisionTimes γ (Icc a b)).encard ≤ P</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-9bbf3b33e76ba638/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fd04e5250caf3f67">
+<h3><a href="#d-fd04e5250caf3f67">MetricGeometry.theorem_9_4_4_explicit</a></h3>
+<p>Theorem 9.4.4 (p. 347) for two walls, with explicit constants. If the nondegeneracy condition holds with the constant <code>c</code> for all <code>ε &lt; ε₀</code>, then a trajectory at the times in an interval <code>I</code> that stays in a ball with radius <code>ε₀ / 2</code> has at most <code>2 (c + 1)² + 4</code> collisions.</p><pre class="source" tabindex="0"><code>theorem theorem_9_4_4_explicit {B₁ B₂ : Set E} (h₁ : Convex ℝ B₁) (h₂ : Convex ℝ B₂) {c ε₀ : ℝ}
+    (hnd : IsNondegenerateWith ![B₁, B₂] c ε₀) {I : Set ℝ} (hI : I.OrdConnected)
+    (h : IsTrajectoryOn ![B₁, B₂] γ I) {p : E} (hU : ∀ t ∈ I, dist (γ t) p &lt; ε₀ / 2) :
+    (collisionTimes γ I).encard ≤ ⌊2 * (c + 1) ^ 2 + 4⌋₊</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-fd04e5250caf3f67/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c07eed0147f0db9b">
+<h3><a href="#d-c07eed0147f0db9b">MetricGeometry.exercise_9_4_6_le</a></h3>
+<p>Exercise 9.4.6 (p. 347), two balls in <code>ℝ³</code>, part 1: there is at most one collision in infinite time. The masses and the radii are arbitrary.</p><pre class="source" tabindex="0"><code>theorem exercise_9_4_6_le {m r : Fin 2 → ℝ} {a : ℝ → Fin 2 → EuclideanSpace ℝ (Fin 3)}
+    (h : IsTrajectoryOn (ballWall _ m r) (fun t ↦ configPoint m (a t)) univ) :
+    (collisionTimes (fun t ↦ configPoint m (a t)) univ).encard ≤ 1</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-c07eed0147f0db9b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L163">Source · L163 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5cc1cc6e1c76c3bc">
+<h3><a href="#d-5cc1cc6e1c76c3bc">MetricGeometry.exercise_9_4_6_exists</a></h3>
+<p>Exercise 9.4.6 (p. 347), two balls in <code>ℝ³</code>, part 2: for balls of equal masses <code>μ</code> and equal radii <code>ρ</code> one collision is possible.</p><pre class="source" tabindex="0"><code>theorem exercise_9_4_6_exists {μ ρ : ℝ} (hμ : 0 &lt; μ) (hρ : 0 &lt; ρ) :
+    ∃ a : ℝ → Fin 2 → EuclideanSpace ℝ (Fin 3),
+      IsTrajectoryOn (ballWall _ (fun _ ↦ μ) fun _ ↦ ρ) (fun t ↦ configPoint (fun _ ↦ μ) (a t))
+        univ ∧
+      (collisionTimes (fun t ↦ configPoint (fun _ ↦ μ) (a t)) univ).encard = 1</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-5cc1cc6e1c76c3bc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L109">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a63ceb3f5926224f">
+<h3><a href="#d-a63ceb3f5926224f">MetricGeometry.exercise_9_4_6_three</a></h3>
+<p>Exercise 9.4.6 (p. 347), three balls in <code>ℝ³</code>: for balls of equal masses <code>μ</code> and equal radii <code>ρ</code> four collisions are possible. That there are never more than four is not proved here.</p><pre class="source" tabindex="0"><code>theorem exercise_9_4_6_three {μ ρ : ℝ} (hμ : 0 &lt; μ) (hρ : 0 &lt; ρ) :
+    ∃ a : ℝ → Fin 3 → EuclideanSpace ℝ (Fin 3),
+      IsTrajectoryOn (ballWall _ (fun _ ↦ μ) fun _ ↦ ρ) (fun t ↦ configPoint (fun _ ↦ μ) (a t))
+        univ ∧
+      (collisionTimes (fun t ↦ configPoint (fun _ ↦ μ) (a t)) univ).encard = 4</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-a63ceb3f5926224f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter9/Section4Billiards.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter9Billiards.lean#L117">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Billiards.Overview/">TopComb.Billiards.Overview</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

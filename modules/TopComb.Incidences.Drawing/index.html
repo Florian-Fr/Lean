@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Incidences.Drawing · TopComb</title>
+<meta name="description" content="Lean module TopComb.Incidences.Drawing of TopComb. Drawings of graphs with crossings. * TopComb.Incidences.CrossingDrawing ends X: a drawing in a space X, in which edges may cross, of the multigraph with the edges E and the ends ends : E → Sym2 V.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Incidences.Drawing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Incidences.Drawing">
+<meta property="og:description" content="Lean module TopComb.Incidences.Drawing of TopComb. Drawings of graphs with crossings. * TopComb.Incidences.CrossingDrawing ends X: a drawing in a space X, in which edges may cross, of the multigraph with the edges E and the ends ends : E → Sym2 V.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Incidences.Drawing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Incidences.Drawing">
+<meta name="twitter:description" content="Lean module TopComb.Incidences.Drawing of TopComb. Drawings of graphs with crossings. * TopComb.Incidences.CrossingDrawing ends X: a drawing in a space X, in which edges may cross, of the multigraph with the edges E and the ends ends : E → Sym2 V.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Drawing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Drawings of graphs with crossings</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>* <code>TopComb.Incidences.CrossingDrawing ends X</code>: a drawing in a space <code>X</code>, in which edges may cross, of the multigraph with the edges <code>E</code> and the ends <code>ends : E → Sym2 V</code>. The vertices are different points; an edge is an arbitrary continuous curve that joins the points of its ends, is injective on the open interval, and whose interior avoids the points of the vertices. This is <code>TopComb.GraphDrawing</code> without the condition that the interiors of the edges are disjoint. *…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Incidences.Drawing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-68674e0b77e0f871">
+<h3><a href="#d-68674e0b77e0f871">TopComb.Incidences.CrossingDrawing</a></h3>
+<p>A drawing with crossings of the multigraph <code>ends : E → Sym2 V</code> in a space <code>X</code>.</p><pre class="source" tabindex="0"><code>structure CrossingDrawing (ends : E → Sym2 V) (X : Type w) [TopologicalSpace X] where
+   
+  point : V → X
+   
+  arc : E → C(I, X)
+   
+  point_injective : Function.Injective point
+   
+  arc_ends : ∀ e, s(arc e 0, arc e 1) = (ends e).map point
+   
+  arc_injOn : ∀ e, InjOn (arc e) (Ioo 0 1)
+   
+  arc_ne_point : ∀ e, ∀ t ∈ Ioo (0 : I) 1, ∀ v, arc e t ≠ point v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-692a63714e745edd">
+<h3><a href="#d-692a63714e745edd">TopComb.Incidences.ofGraphDrawing</a></h3>
+<p>A drawing without self-intersections is a drawing.</p><pre class="source" tabindex="0"><code>def ofGraphDrawing {ends : E → Sym2 V} {X : Type w} [TopologicalSpace X] (D : GraphDrawing ends X) :
+    CrossingDrawing ends X where
+  point := D.point
+  arc := D.arc
+  point_injective := D.point_injective
+  arc_ends := D.arc_ends
+  arc_injOn := D.arc_injOn
+  arc_ne_point := D.arc_ne_point</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a41ec934722f5e9">
+<h3><a href="#d-7a41ec934722f5e9">TopComb.Incidences.CrossingDrawing.interior</a></h3>
+<p>The interior of an edge in the drawing.</p><pre class="source" tabindex="0"><code>def interior (e : E) : Set X :=
+  D.arc e &#39;&#39; Ioo 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f8ed914ea9c9fb0">
+<h3><a href="#d-6f8ed914ea9c9fb0">TopComb.Incidences.CrossingDrawing.Crosses</a></h3>
+<p>Two different edges *cross* if their interiors have a common point.</p><pre class="source" tabindex="0"><code>def Crosses (e e&#39; : E) : Prop :=
+  e ≠ e&#39; ∧ (D.interior e ∩ D.interior e&#39;).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d85619d2593b4ad1">
+<h3><a href="#d-d85619d2593b4ad1">TopComb.Incidences.CrossingDrawing.Crosses.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem Crosses.symm {e e&#39; : E} (h : D.Crosses e e&#39;) : D.Crosses e&#39; e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-961e5996d686814c">
+<h3><a href="#d-961e5996d686814c">TopComb.Incidences.CrossingDrawing.crossingPairs</a></h3>
+<p>The crossing pairs of a drawing: the unordered pairs of different edges whose interiors have a common point.</p><pre class="source" tabindex="0"><code>def crossingPairs : Set (Sym2 E) :=
+  {z | Sym2.lift ⟨D.Crosses, fun _ _ =&gt; propext ⟨Crosses.symm, Crosses.symm⟩⟩ z}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95ccdc7be6c1a591">
+<h3><a href="#d-95ccdc7be6c1a591">TopComb.Incidences.CrossingDrawing.mk_mem_crossingPairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_mem_crossingPairs {e e&#39; : E} : s(e, e&#39;) ∈ D.crossingPairs ↔ D.Crosses e e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9437107443031b91">
+<h3><a href="#d-9437107443031b91">TopComb.Incidences.CrossingDrawing.IsProper</a></h3>
+<p>A drawing is *proper* if edges with a common end do not cross.</p><pre class="source" tabindex="0"><code>def IsProper : Prop :=
+  ∀ e e&#39;, D.Crosses e e&#39; → ∀ v ∈ ends e, v ∉ ends e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49789e0cf35d2ae7">
+<h3><a href="#d-49789e0cf35d2ae7">TopComb.Incidences.CrossingDrawing.ncard_crossingPairs_le_sum</a></h3>
+<p>The number of crossing pairs is at most the number of crossings: the sum over the pairs of different edges of the number of common points of their interiors, if these numbers are finite.</p><pre class="source" tabindex="0"><code>theorem ncard_crossingPairs_le_sum (F : Finset (Sym2 E)) (hF : ↑F = D.crossingPairs)
+    (h : ∀ e e&#39;, e ≠ e&#39; → (D.interior e ∩ D.interior e&#39;).Finite) :
+    D.crossingPairs.ncard ≤ ∑ z ∈ F, (Sym2.lift ⟨fun e e&#39; =&gt; (D.interior e ∩ D.interior e&#39;).ncard,
+      fun e e&#39; =&gt; by simp only [inter_comm]⟩ z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52df1d99ba1c5c62">
+<h3><a href="#d-52df1d99ba1c5c62">TopComb.Incidences.CrossingDrawing.toGraphDrawing</a></h3>
+<p>A drawing without crossing pairs is a drawing without self-intersections.</p><pre class="source" tabindex="0"><code>def toGraphDrawing (D : CrossingDrawing ends X) (h : D.crossingPairs = ∅) :
+    GraphDrawing ends X where
+  point := D.point
+  arc := D.arc
+  point_injective := D.point_injective
+  arc_ends := D.arc_ends
+  arc_injOn := D.arc_injOn
+  arc_ne_point := D.arc_ne_point
+  arc_ne_arc e e&#39; he t ht t&#39; ht&#39; hc := by
+    have : s(e, e&#39;) ∈ D.crossingPairs :=
+      mk_mem_crossingPairs.2 ⟨he, _, mem_image_of_mem _ ht, hc ▸ mem_image_of_mem _ ht&#39;⟩
+    rw [h] at this
+    exact this</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-510ba7ce3b8f4d99">
+<h3><a href="#d-510ba7ce3b8f4d99">TopComb.Incidences.CrossingDrawing.crossingPairs_ofGraphDrawing</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingPairs_ofGraphDrawing (D : GraphDrawing ends X) :
+    (ofGraphDrawing D).crossingPairs = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9344412048c2ebd5">
+<h3><a href="#d-9344412048c2ebd5">TopComb.Incidences.CrossingDrawing.restrict</a></h3>
+<p>The drawing of a subgraph: a multigraph <code>ends'</code> with injective maps of the vertices and of the edges to those of <code>ends</code>, compatible with the ends.</p><pre class="source" tabindex="0"><code>def restrict (D : CrossingDrawing ends X) {V&#39; E&#39; : Type*} {ends&#39; : E&#39; → Sym2 V&#39;} (i : V&#39; → V)
+    (j : E&#39; → E) (hi : Function.Injective i) (h : ∀ e, ends (j e) = (ends&#39; e).map i) :
+    CrossingDrawing ends&#39; X where
+  point v := D.point (i v)
+  arc e := D.arc (j e)
+  point_injective := D.point_injective.comp hi
+  arc_ends e := by rw [D.arc_ends, h, Sym2.map_map]; rfl
+  arc_injOn e := D.arc_injOn (j e)
+  arc_ne_point e t ht v := D.arc_ne_point (j e) t ht (i v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d8cb13ab9146022">
+<h3><a href="#d-9d8cb13ab9146022">TopComb.Incidences.CrossingDrawing.crosses_restrict</a></h3>
+<pre class="source" tabindex="0"><code>theorem crosses_restrict {e e&#39; : E&#39;} :
+    (D.restrict i j hi h).Crosses e e&#39; ↔ D.Crosses (j e) (j e&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2231c109afaff67c">
+<h3><a href="#d-2231c109afaff67c">TopComb.Incidences.CrossingDrawing.crossingPairs_restrict</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingPairs_restrict :
+    (D.restrict i j hi h).crossingPairs = Sym2.map j ⁻¹&#39; D.crossingPairs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee5d1c5ebe6436e3">
+<h3><a href="#d-ee5d1c5ebe6436e3">TopComb.Incidences.CrossingDrawing.IsProper.restrict</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsProper.restrict (hD : D.IsProper) : (D.restrict i j hi h).IsProper</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b28779ec13af45b2">
+<h3><a href="#d-b28779ec13af45b2">TopComb.Incidences.CrossingDrawing.exists_card_le_add</a></h3>
+<p>Deletion of one edge from each crossing pair of a finite multigraph leaves a set <code>S</code> of edges without crossing pairs.</p><pre class="source" tabindex="0"><code>theorem exists_card_le_add [Finite E] (D : CrossingDrawing ends X) :
+    ∃ S : Set E, Nat.card E ≤ S.ncard + D.crossingPairs.ncard ∧
+      ∀ e ∈ S, ∀ e&#39; ∈ S, ¬ D.Crosses e e&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76749c14e905546c">
+<h3><a href="#d-76749c14e905546c">TopComb.Incidences.card_le_ncard_edgeSet</a></h3>
+<p>The number of edges of a multigraph without loops and parallel edges, as the number of edges of a simple graph.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.Incidences.card_le_ncard_edgeSet (hinj : Function.Injective ends)
+    (hloop : ∀ e, ¬ (ends e).IsDiag) : Nat.card E ≤ (edgeGraph ends univ).edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-420382145d422843">
+<h3><a href="#d-420382145d422843">TopComb.Incidences.CrossingDrawing.card_add_six_le_add_ncard_crossingPairs</a></h3>
+<p>A drawing in the plane of a simple graph with <code>v ≥ 3</code> vertices and <code>e</code> edges has at least <code>e - (3 v - 6)</code> crossing pairs. The plane is any space homeomorphic to <code>ℂ</code>.</p><pre class="source" tabindex="0"><code>theorem card_add_six_le_add_ncard_crossingPairs (h : X ≃ₜ ℂ) (D : CrossingDrawing ends X)
+    (hinj : Function.Injective ends) (hloop : ∀ e, ¬ (ends e).IsDiag) (hV : 3 ≤ Nat.card V) :
+    Nat.card E + 6 ≤ 3 * Nat.card V + D.crossingPairs.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df114f02c23a4925">
+<h3><a href="#d-df114f02c23a4925">TopComb.Incidences.CrossingDrawing.card_le_add_ncard_crossingPairs</a></h3>
+<p>A drawing in the plane of a simple graph with <code>v</code> vertices and <code>e</code> edges has at least <code>e - 3 v</code> crossing pairs. The plane is any space homeomorphic to <code>ℂ</code>.</p><pre class="source" tabindex="0"><code>theorem card_le_add_ncard_crossingPairs (h : X ≃ₜ ℂ) (D : CrossingDrawing ends X)
+    (hinj : Function.Injective ends) (hloop : ∀ e, ¬ (ends e).IsDiag) :
+    Nat.card E ≤ 3 * Nat.card V + D.crossingPairs.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Incidences/Drawing.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Incidences.lean#L15">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Planar.FiveColorPlane/">TopComb.Planar.FiveColorPlane</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Incidences.CrossingLemma/">TopComb.Incidences.CrossingLemma</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

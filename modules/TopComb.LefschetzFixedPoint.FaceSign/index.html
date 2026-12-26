@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.LefschetzFixedPoint.FaceSign · TopComb</title>
+<meta name="description" content="Lean module TopComb.LefschetzFixedPoint.FaceSign of TopComb. The sign of a vertex map on a face. Let f be a map of the vertices of a simplicial complex and s a finite set of vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.LefschetzFixedPoint.FaceSign/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.LefschetzFixedPoint.FaceSign">
+<meta property="og:description" content="Lean module TopComb.LefschetzFixedPoint.FaceSign of TopComb. The sign of a vertex map on a face. Let f be a map of the vertices of a simplicial complex and s a finite set of vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.LefschetzFixedPoint.FaceSign/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.LefschetzFixedPoint.FaceSign">
+<meta name="twitter:description" content="Lean module TopComb.LefschetzFixedPoint.FaceSign of TopComb. The sign of a vertex map on a face. Let f be a map of the vertices of a simplicial complex and s a finite set of vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FaceSign</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The sign of a vertex map on a face</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>f</code> be a map of the vertices of a simplicial complex and <code>s</code> a finite set of vertices. If <code>f(s) = s</code>, then <code>f</code> permutes <code>s</code>, and <code>TopComb.faceSign f s</code> is the sign <code>±1</code> of this permutation: it is <code>1</code> if <code>f</code> preserves the orientation of the face <code>s</code> and <code>-1</code> if <code>f</code> reverses it. If <code>f(s) ≠ s</code>, then <code>TopComb.faceSign f s = 0</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.LefschetzFixedPoint.FaceSign</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 11 of the 12 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-07c9de54b136c4cd">
+<h3><a href="#d-07c9de54b136c4cd">TopComb.facePerm</a></h3>
+<p>The permutation of a finite set <code>s</code> with <code>f(s) = s</code> that is given by <code>f</code>.</p><pre class="source" tabindex="0"><code>def facePerm (h : Set.BijOn f s s) : Equiv.Perm s :=
+  Equiv.ofBijective (fun x =&gt; ⟨f x, h.mapsTo x.2⟩)
+    ⟨fun x y hxy =&gt; Subtype.ext (h.injOn x.2 y.2 (congrArg Subtype.val hxy)), fun y =&gt; by
+      obtain ⟨x, hx, hxy⟩ := h.surjOn y.2
+      exact ⟨⟨x, hx⟩, Subtype.ext hxy⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b19922b8e63aebad">
+<h3><a href="#d-b19922b8e63aebad">TopComb.faceSign</a></h3>
+<p>The sign of a vertex map on a face: if <code>f(s) = s</code>, the sign of the permutation of <code>s</code> that is given by <code>f</code>, and <code>0</code> otherwise.</p><pre class="source" tabindex="0"><code>def faceSign : ℤ := if h : Set.BijOn f s s then Equiv.Perm.sign (facePerm f s h) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LefschetzFixedPoint.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb601f3ef30fd8ef">
+<h3><a href="#d-fb601f3ef30fd8ef">TopComb.coe_facePerm</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_facePerm (h : Set.BijOn f s s) (x : s) : (facePerm f s h x : ι) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L49">Source · L49 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-9d683a61d087dd66">
+<h3><a href="#d-9d683a61d087dd66">TopComb.faceSign_eq_sign</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceSign_eq_sign [DecidableEq ι] (h : Set.BijOn f s s) :
+    faceSign f s = Equiv.Perm.sign (facePerm f s h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L51">Source · L51 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f432d83c6b644b2a">
+<h3><a href="#d-f432d83c6b644b2a">TopComb.faceSign_of_not_bijOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceSign_of_not_bijOn (h : ¬ Set.BijOn f s s) : faceSign f s = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L56">Source · L56 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-9622bb972534cda6">
+<h3><a href="#d-9622bb972534cda6">TopComb.bijOn_iff_image_eq</a></h3>
+<p>A map of a finite set onto itself is bijective.</p><pre class="source" tabindex="0"><code>theorem bijOn_iff_image_eq [DecidableEq ι] : Set.BijOn f s s ↔ s.image f = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L60">Source · L60 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3ef04a56d7416225">
+<h3><a href="#d-3ef04a56d7416225">TopComb.faceSign_of_image_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceSign_of_image_ne [DecidableEq ι] (h : s.image f ≠ s) : faceSign f s = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L68">Source · L68 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1cddbcc7d0747f0c">
+<h3><a href="#d-1cddbcc7d0747f0c">TopComb.faceSign_of_forall_eq</a></h3>
+<p>The sign is <code>1</code> if <code>f</code> fixes all elements of the face.</p><pre class="source" tabindex="0"><code>theorem faceSign_of_forall_eq (h : ∀ v ∈ s, f v = v) : faceSign f s = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L72">Source · L72 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b1889db17ac836e5">
+<h3><a href="#d-b1889db17ac836e5">TopComb.faceSign_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceSign_empty : faceSign f ∅ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L80">Source · L80 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f8f6a25de2b9265c">
+<h3><a href="#d-f8f6a25de2b9265c">TopComb.faceSign_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceSign_id : faceSign id s = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e62b785dd008397">
+<h3><a href="#d-7e62b785dd008397">TopComb.SetChain.chainMap_perm_single_univ</a></h3>
+<p>A permutation of the vertices maps the face of all vertices to its multiple by the sign.</p><pre class="source" tabindex="0"><code>theorem chainMap_perm_single_univ {β : Type*} [LinearOrder β] [Fintype β] (π : Equiv.Perm β) :
+    chainMap R π (single univ 1) = ((Equiv.Perm.sign π : ℤ) : R) • single univ (1 : R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L94">Source · L94 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-5afc3b570ab4f7db">
+<h3><a href="#d-5afc3b570ab4f7db">TopComb.SetChain.chainMap_single_apply_self</a></h3>
+<p>The coefficient of a face in its image under the chain map of a vertex map <code>f</code> is the sign of <code>f</code> on this face.</p><pre class="source" tabindex="0"><code>theorem chainMap_single_apply_self (f : ι → ι) (s : Finset ι) :
+    chainMap R f (single s 1) s = (faceSign f s : R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/LefschetzFixedPoint.lean#L66">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-f9a0fe02dbc1c996">
+<h3><a href="#d-f9a0fe02dbc1c996">TopComb.traceOn_supported_eq_sum</a></h3>
+<p>The trace of an endomorphism on the chains with a finite set of basis faces is the sum of the diagonal coefficients.</p><pre class="source" tabindex="0"><code>theorem traceOn_supported_eq_sum {ι : Type*} {k : Type*} [Field k]
+    (φ : (Finset ι →₀ k) →ₗ[k] (Finset ι →₀ k)) {A : Set (Finset ι)} (hA : A.Finite)
+    (h : ∀ c ∈ Finsupp.supported k k A, φ c ∈ Finsupp.supported k k A) :
+    traceOn φ (Finsupp.supported k k A) h = ∑ s ∈ hA.toFinset, φ (single s 1) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L183">Source · L183 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2b0c2fdb7b41bbe1">
+<h3><a href="#d-2b0c2fdb7b41bbe1">TopComb.traceOn_chainMap_eq_sum_faceSign</a></h3>
+<p>The trace of a vertex map on the chains is the sum of its signs on the faces.</p><pre class="source" tabindex="0"><code>theorem traceOn_chainMap_eq_sum_faceSign {ι : Type*} [LinearOrder ι] {k : Type*} [Field k]
+    (f : ι → ι) {A : Set (Finset ι)} (hA : A.Finite)
+    (h : ∀ c ∈ Finsupp.supported k k A, chainMap k f c ∈ Finsupp.supported k k A) :
+    traceOn (chainMap k f) (Finsupp.supported k k A) h = ∑ s ∈ hA.toFinset, (faceSign f s : k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/LefschetzFixedPoint/FaceSign.lean#L201">Source · L201 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/hopf-trace/">The signed Hopf trace formula</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PosetHomology.HopfTrace/">TopComb.PosetHomology.HopfTrace</a><span class="ref muted">Mathlib.GroupTheory.Perm.Sign</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.LefschetzFixedPoint.SimplicialTrace/">TopComb.LefschetzFixedPoint.SimplicialTrace</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

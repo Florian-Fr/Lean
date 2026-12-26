@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CellShelling.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.CellShelling.Basic of TopComb. Shellings of regular cell complexes. A finite regular cell complex is determined by its face poset.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CellShelling.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CellShelling.Basic">
+<meta property="og:description" content="Lean module TopComb.CellShelling.Basic of TopComb. Shellings of regular cell complexes. A finite regular cell complex is determined by its face poset.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CellShelling.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CellShelling.Basic">
+<meta name="twitter:description" content="Lean module TopComb.CellShelling.Basic of TopComb. Shellings of regular cell complexes. A finite regular cell complex is determined by its face poset.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Shellings of regular cell complexes</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A finite regular cell complex is determined by its face poset. Let <code>P</code> be the face poset together with a least element <code>⊥</code>, the empty face. A subcomplex is a lower set <code>K</code> of <code>P</code>; for instance the boundary of a cell <code>a</code> is <code>Set.Iio a</code>, the set of the elements smaller than <code>a</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CellShelling.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e960f35fb7ad11c9">
+<h3><a href="#d-e960f35fb7ad11c9">TopComb.CellShelling.IsShelling</a></h3>
+<p>Shellings of regular cell complexes (A. Björner). Here <code>P</code> is the face poset of a regular cell complex with the empty face, and <code>K</code> is a subcomplex. The list <code>l</code> contains each maximal cell of <code>K</code> exactly once. The boundary <code>Set.Iio a</code> of each such cell <code>a</code> has a shelling <code>next a</code>. If <code>u</code> is the list of the predecessors of <code>a</code> in <code>l</code>, then an initial part <code>m₁</code> of <code>next a</code> generates the intersection of the boundary of <code>a</code> with the cells of <code>u</code>.</p><pre class="source" tabindex="0"><code>inductive IsShelling : Set P → List P → Prop
+  | intro {K : Set P} {l : List P} (next : P → List P) (nodup : l.Nodup)
+    (mem_iff : ∀ a, a ∈ l ↔ Maximal (· ∈ K) a)
+    (boundary : ∀ a, Maximal (· ∈ K) a → IsShelling (Iio a) (next a))
+    (initial : ∀ u a v, l = u ++ a :: v → ∃ m₁ m₂, next a = m₁ ++ m₂ ∧
+      Iio a ∩ {c | ∃ b ∈ u, c ≤ b} = {c | ∃ z ∈ m₁, c ≤ z}) : IsShelling K l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdc82468249bf426">
+<h3><a href="#d-cdc82468249bf426">TopComb.CellShelling.IsShellable</a></h3>
+<p>A subcomplex is *shellable* if it has a shelling.</p><pre class="source" tabindex="0"><code>def IsShellable (K : Set P) : Prop := ∃ l, IsShelling K l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a7c930f08340163">
+<h3><a href="#d-8a7c930f08340163">TopComb.CellShelling.IsShelling.nodup</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsShelling.nodup (h : IsShelling K l) : l.Nodup</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a341c5a2e3babc00">
+<h3><a href="#d-a341c5a2e3babc00">TopComb.CellShelling.IsShelling.mem_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsShelling.mem_iff (h : IsShelling K l) (a : P) : a ∈ l ↔ Maximal (· ∈ K) a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39a5f3c84e41b091">
+<h3><a href="#d-39a5f3c84e41b091">TopComb.CellShelling.IsShelling.boundary</a></h3>
+<p>The boundary of a maximal cell of a shellable complex is shellable.</p><pre class="source" tabindex="0"><code>theorem IsShelling.boundary (h : IsShelling K l) {a : P} (ha : a ∈ l) : IsShellable (Iio a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15ce17479f07fa5d">
+<h3><a href="#d-15ce17479f07fa5d">TopComb.CellShelling.maximal_mem_Iio_iff</a></h3>
+<p>The maximal elements of the boundary of a cell are the elements that it covers.</p><pre class="source" tabindex="0"><code>theorem maximal_mem_Iio_iff {a : P} : Maximal (· ∈ Iio x) a ↔ a ⋖ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e61a6752cab263f1">
+<h3><a href="#d-e61a6752cab263f1">TopComb.CellShelling.inter_eq_iff</a></h3>
+<p>The conditions on the initial part of the shelling of the boundary of a cell, for shellings and for recursive atom orderings. The set <code>u</code> consists of the preceding cells and <code>m₁ ++ m₂</code> of the cells that are covered by <code>a</code>.</p><pre class="source" tabindex="0"><code>theorem inter_eq_iff {a : P} {u m₁ m₂ : List P} (hu&#39; : ∀ b ∈ u, ¬ b ≤ a)
+    (hn : (m₁ ++ m₂).Nodup) (hm : ∀ z, z ∈ m₁ ++ m₂ ↔ z ⋖ a) :
+    Iio a ∩ {c | ∃ b ∈ u, c ≤ b} = {c | ∃ z ∈ m₁, c ≤ z} ↔
+      ((∀ z ∈ m₁, ∃ b ∈ u, z &lt; b) ∧ ∀ z ∈ m₂, ∀ b ∈ u, ¬ z &lt; b) ∧
+        ∀ b ∈ u, ∀ y, y &lt; a → y &lt; b → ∃ z, z ⋖ a ∧ y ≤ z ∧ ∃ c ∈ u, z &lt; c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5ee6cef5e1e6984">
+<h3><a href="#d-d5ee6cef5e1e6984">TopComb.CellShelling.not_le_of_covBy</a></h3>
+<p>Two different elements that are covered by the same element are not comparable.</p><pre class="source" tabindex="0"><code>theorem not_le_of_covBy {a b : P} (ha : a ⋖ x) (hb : b ⋖ x) (h : b ≠ a) : ¬ a ≤ b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4eb73d5b7c8eec05">
+<h3><a href="#d-4eb73d5b7c8eec05">TopComb.CellShelling.not_le_of_eq_append</a></h3>
+<p>In a list without repetitions of the elements covered by <code>x</code>, the predecessors of <code>a</code> are not comparable with <code>a</code>.</p><pre class="source" tabindex="0"><code>theorem not_le_of_eq_append {u v : List P} {a : P} (hl : l.Nodup) (hm : ∀ a, a ∈ l ↔ a ⋖ x)
+    (h : l = u ++ a :: v) : ∀ b ∈ u, ¬ b ≤ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-654155a0a5a6a4a8">
+<h3><a href="#d-654155a0a5a6a4a8">TopComb.CellShelling.map_ofDual_map_toDual</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_ofDual_map_toDual (l : List A) : (l.map toDual).map ofDual = l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ab3d42f56ab0832">
+<h3><a href="#d-3ab3d42f56ab0832">TopComb.CellShelling.map_toDual_map_ofDual</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_toDual_map_ofDual (l : List Aᵒᵈ) : (l.map ofDual).map toDual = l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8006de5e78c6e08e">
+<h3><a href="#d-8006de5e78c6e08e">TopComb.CellShelling.mem_map_toDual</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_map_toDual {l : List A} {a : Aᵒᵈ} : a ∈ l.map toDual ↔ ofDual a ∈ l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e387138a29cfb4a7">
+<h3><a href="#d-e387138a29cfb4a7">TopComb.CellShelling.mem_map_ofDual</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_map_ofDual {l : List Aᵒᵈ} {a : A} : a ∈ l.map ofDual ↔ toDual a ∈ l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7119e4daf56b758c">
+<h3><a href="#d-7119e4daf56b758c">TopComb.CellShelling.dual_covBy_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem dual_covBy_iff {a b : Pᵒᵈ} : a ⋖ b ↔ ofDual b ⋖ ofDual a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdddd48e500a5cf7">
+<h3><a href="#d-cdddd48e500a5cf7">TopComb.CellShelling.isShelling_of_isRecursiveAtomOrder</a></h3>
+<pre class="source" tabindex="0"><code>theorem isShelling_of_isRecursiveAtomOrder {x : Pᵒᵈ} {l : List Pᵒᵈ}
+    (h : IsRecursiveAtomOrder x l) : IsShelling (Iio (ofDual x)) (l.map ofDual)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7dc50b57fb1c6e4f">
+<h3><a href="#d-7dc50b57fb1c6e4f">TopComb.CellShelling.IsShelling.isRecursiveAtomOrder</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsShelling.isRecursiveAtomOrder {l : List P} (h : IsShelling (Iio x) l) :
+    IsRecursiveAtomOrder (toDual x) (l.map toDual)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f75d517833a34219">
+<h3><a href="#d-f75d517833a34219">TopComb.CellShelling.isShelling_Iio_iff</a></h3>
+<p>Shellings of the boundary of a cell are recursive atom orderings of the dual poset (A. Björner, 1984). A list of cells is a shelling of the boundary of the cell <code>x</code> if and only if it is a recursive atom ordering above <code>x</code> in the dual of the face poset, that is, a recursive coatom ordering of the interval of the faces of <code>x</code>. No finiteness is needed.</p><pre class="source" tabindex="0"><code>theorem isShelling_Iio_iff :
+    IsShelling (Iio x) l ↔ IsRecursiveAtomOrder (toDual x) (l.map toDual)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L227">Source · L227 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b0a78391cde6bfc8">
+<h3><a href="#d-b0a78391cde6bfc8">TopComb.CellShelling.isShellable_Iio_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isShellable_Iio_iff :
+    IsShellable (Iio x) ↔ ∃ l, IsRecursiveAtomOrder (toDual x) l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17e95882dd3d7683">
+<h3><a href="#d-17e95882dd3d7683">TopComb.CellShelling.IsShelling.map_of_image</a></h3>
+<p>Transport of shellings. Let <code>φ</code> be an embedding of <code>P</code> in <code>Q</code> that identifies the subcomplex <code>K</code> with <code>K'</code> and the boundary of every cell of <code>K</code> with the boundary of its image. Then <code>φ</code> maps shellings of <code>K</code> to shellings of <code>K'</code>.</p><pre class="source" tabindex="0"><code>theorem IsShelling.map_of_image (φ : P ↪o Q) {K : Set P} {l : List P} (h : IsShelling K l)
+    (hK : IsLowerSet K) {K&#39; : Set Q} (hK&#39; : φ &#39;&#39; K = K&#39;) (hK&#39;&#39; : IsLowerSet K&#39;) :
+    IsShelling K&#39; (l.map φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a514aa4e6cffb932">
+<h3><a href="#d-a514aa4e6cffb932">TopComb.CellShelling.IsShelling.exists_map_eq</a></h3>
+<p>Shellings of the image of a subcomplex come from shellings of the subcomplex.</p><pre class="source" tabindex="0"><code>theorem IsShelling.exists_map_eq (φ : P ↪o Q) {K&#39; : Set Q} {l&#39; : List Q} (h : IsShelling K&#39; l&#39;)
+    (hK&#39;&#39; : IsLowerSet K&#39;) {K : Set P} (hK&#39; : φ &#39;&#39; K = K&#39;) (hK : IsLowerSet K) :
+    ∃ l, l.map φ = l&#39; ∧ IsShelling K l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L300">Source · L300 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8cf6544b49cfbc88">
+<h3><a href="#d-8cf6544b49cfbc88">TopComb.CellShelling.isShelling_map_iff</a></h3>
+<p>Let <code>φ</code> be an embedding that identifies the subcomplex <code>K</code> of <code>P</code> with the subcomplex <code>K'</code> of <code>Q</code>. A list is a shelling of <code>K</code> if and only if its image is a shelling of <code>K'</code>.</p><pre class="source" tabindex="0"><code>theorem isShelling_map_iff (φ : P ↪o Q) (hK : IsLowerSet K) {K&#39; : Set Q} (hK&#39; : φ &#39;&#39; K = K&#39;)
+    (hK&#39;&#39; : IsLowerSet K&#39;) : IsShelling K&#39; (l.map φ) ↔ IsShelling K l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L351">Source · L351 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b55ef592abc1f0b">
+<h3><a href="#d-7b55ef592abc1f0b">TopComb.CellShelling.isShellable_congr_of_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem isShellable_congr_of_image (φ : P ↪o Q) (hK : IsLowerSet K) {K&#39; : Set Q}
+    (hK&#39; : φ &#39;&#39; K = K&#39;) (hK&#39;&#39; : IsLowerSet K&#39;) : IsShellable K&#39; ↔ IsShellable K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L357">Source · L357 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c59db88a14e05dd">
+<h3><a href="#d-2c59db88a14e05dd">TopComb.CellShelling.IsShelling.exists_of_orderIso</a></h3>
+<p>Isomorphic boundaries. Let the poset of the faces of a cell <code>x</code> be isomorphic to a poset <code>Q</code> with greatest element. Then the shellings of the boundary of <code>x</code> give shellings of <code>Q ∖ {⊤}</code>.</p><pre class="source" tabindex="0"><code>theorem IsShelling.exists_of_orderIso [OrderTop Q] (φ : Iic x ≃o Q) (h : IsShelling (Iio x) l) :
+    ∃ l&#39; : List Q, l&#39;.map (fun q =&gt; (φ.symm q).1) = l ∧ IsShelling (Iio (⊤ : Q)) l&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L364">Source · L364 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5719378e870b47f3">
+<h3><a href="#d-5719378e870b47f3">TopComb.CellShelling.IsShelling.map</a></h3>
+<p>Shellings are invariant under order isomorphisms.</p><pre class="source" tabindex="0"><code>theorem IsShelling.map (φ : P ≃o Q) (h : IsShelling (univ : Set P) l) :
+    IsShelling (univ : Set Q) (l.map φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L381">Source · L381 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-34dcd2cb31056a34">
+<h3><a href="#d-34dcd2cb31056a34">TopComb.CellShelling.isShellable_univ_congr</a></h3>
+<pre class="source" tabindex="0"><code>theorem isShellable_univ_congr (φ : P ≃o Q) :
+    IsShellable (univ : Set P) ↔ IsShellable (univ : Set Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L385">Source · L385 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83312c9fadaba4f5">
+<h3><a href="#d-83312c9fadaba4f5">TopComb.CellShelling.isShelling_univ_coe_iff</a></h3>
+<p>The shellings of a subcomplex are the shellings of the subcomplex as a complex of its own.</p><pre class="source" tabindex="0"><code>theorem isShelling_univ_coe_iff (hK : IsLowerSet K) {l : List K} :
+    IsShelling (univ : Set K) l ↔ IsShelling K (l.map (↑))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f46991174409cdb">
+<h3><a href="#d-6f46991174409cdb">TopComb.CellShelling.isShellable_univ_coe_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isShellable_univ_coe_iff (hK : IsLowerSet K) :
+    IsShellable (univ : Set K) ↔ IsShellable K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L394">Source · L394 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0c39430e5bd0fdc">
+<h3><a href="#d-b0c39430e5bd0fdc">TopComb.CellShelling.isShelling_univ_iff_withTop</a></h3>
+<p>The poset with a greatest element: the complex is the boundary of an additional cell.</p><pre class="source" tabindex="0"><code>theorem isShelling_univ_iff_withTop :
+    IsShelling (univ : Set P) l ↔ IsShelling (Iio (⊤ : WithTop P)) (l.map (↑))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L401">Source · L401 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-485b57f6eab0eddb">
+<h3><a href="#d-485b57f6eab0eddb">TopComb.CellShelling.isRecursiveAtomOrder_map</a></h3>
+<p>Recursive atom orderings are invariant under order isomorphisms.</p><pre class="source" tabindex="0"><code>theorem isRecursiveAtomOrder_map (φ : P ≃o Q) (h : IsRecursiveAtomOrder x l) :
+    IsRecursiveAtomOrder (φ x) (l.map φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L407">Source · L407 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-143ed6df87406cd0">
+<h3><a href="#d-143ed6df87406cd0">TopComb.CellShelling.isShelling_univ_iff</a></h3>
+<p>Shellings of a complex are recursive atom orderings (A. Björner, 1984). A list of cells of a regular cell complex is a shelling of the complex if and only if it is a recursive atom ordering of the dual of the face poset, with a least element added.</p><pre class="source" tabindex="0"><code>theorem isShelling_univ_iff {l : List P} : IsShelling (univ : Set P) l ↔
+    IsRecursiveAtomOrder (⊥ : WithBot Pᵒᵈ) (l.map fun a =&gt; ((toDual a : Pᵒᵈ) : WithBot Pᵒᵈ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L440">Source · L440 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-873fc0368647d912">
+<h3><a href="#d-873fc0368647d912">TopComb.CellShelling.isShellable_univ_iff_withTop</a></h3>
+<p>The boundary of the greatest cell.</p><pre class="source" tabindex="0"><code>theorem isShellable_univ_iff_withTop :
+    IsShellable (univ : Set P) ↔ IsShellable (Iio (⊤ : WithTop P))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L454">Source · L454 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c70a10fdd5e73e8f">
+<h3><a href="#d-c70a10fdd5e73e8f">TopComb.CellShelling.isShellable_Iio_top_iff</a></h3>
+<p>The boundary of the greatest cell is shellable if and only if the dual poset is CL-shellable (A. Björner; A. Björner and M. L. Wachs). For instance <code>P</code> can be the face lattice of a polytope.</p><pre class="source" tabindex="0"><code>theorem isShellable_Iio_top_iff [Finite P] [OrderTop P] :
+    IsShellable (Iio (⊤ : P)) ↔ IsCLShellable Pᵒᵈ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L461">Source · L461 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c54315b624a0e8e">
+<h3><a href="#d-4c54315b624a0e8e">TopComb.CellShelling.isShellable_univ_iff</a></h3>
+<p>A finite regular cell complex is shellable if and only if its dual augmented face poset is CL-shellable (A. Björner; A. Björner and M. L. Wachs).</p><pre class="source" tabindex="0"><code>theorem isShellable_univ_iff [Finite P] :
+    IsShellable (univ : Set P) ↔ IsCLShellable (WithTop P)ᵒᵈ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L467">Source · L467 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-36c0260e8908389a">
+<h3><a href="#d-36c0260e8908389a">TopComb.CellShelling.isShellable_Iio_iff_isCLShellable</a></h3>
+<p>The boundary of a cell is shellable if and only if the dual of the poset of its faces is CL-shellable.</p><pre class="source" tabindex="0"><code>theorem isShellable_Iio_iff_isCLShellable [Finite P] :
+    IsShellable (Iio x) ↔ IsCLShellable (Iic x)ᵒᵈ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L474">Source · L474 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e3fdd2d93f5a2ee">
+<h3><a href="#d-5e3fdd2d93f5a2ee">TopComb.CellShelling.IsShellable.Iio</a></h3>
+<p>In a shellable complex the boundary of every cell is shellable.</p><pre class="source" tabindex="0"><code>theorem IsShellable.Iio [Finite P] (h : IsShellable K) (hx : x ∈ K) :
+    IsShellable (Set.Iio x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellShelling/Basic.lean#L483">Source · L483 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellShelling.lean#L45">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.LexShelling.Products/">TopComb.LexShelling.Products</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CellShelling.OrderComplexes/">TopComb.CellShelling.OrderComplexes</a><a class="ref" href="../../modules/TopComb.CellShelling.OrientedMatroids/">TopComb.CellShelling.OrientedMatroids</a><a class="ref" href="../../modules/TopComb.CellShelling.Simplicial/">TopComb.CellShelling.Simplicial</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

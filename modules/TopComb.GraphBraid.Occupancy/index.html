@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphBraid.Occupancy · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphBraid.Occupancy of TopComb. The poset of occupation numbers of a graph. Let Γ be a finite graph.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphBraid.Occupancy/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphBraid.Occupancy">
+<meta property="og:description" content="Lean module TopComb.GraphBraid.Occupancy of TopComb. The poset of occupation numbers of a graph. Let Γ be a finite graph.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphBraid.Occupancy/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphBraid.Occupancy">
+<meta name="twitter:description" content="Lean module TopComb.GraphBraid.Occupancy of TopComb. The poset of occupation numbers of a graph. Let Γ be a finite graph.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Occupancy</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The poset of occupation numbers of a graph</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>Γ</code> be a finite graph. The combinatorial type of a configuration of unordered points on <code>Γ</code> is given by the state of every vertex, which is empty, occupied by a point at rest, or the start of a point that moves away on one of the ends of edges at the vertex, and by the number of the points in the middle of every edge. These data form a poset: a moving point can be put back to its vertex, or into the middle of its edge. The poset for <code>n</code> points is isomorphic to the poset of the orbits of the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphBraid.Occupancy</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-837b5604017c1dd1">
+<h3><a href="#d-837b5604017c1dd1">TopComb.Multigraph.HalfEdge</a></h3>
+<p>The ends of edges at a vertex.</p><pre class="source" tabindex="0"><code>abbrev HalfEdge (Γ : Multigraph V E) (v : V) : Type v := {h : E × Bool // Γ.ends h.1 h.2 = v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e36f3ba73ec63be0">
+<h3><a href="#d-e36f3ba73ec63be0">TopComb.Multigraph.Occupancy</a></h3>
+<p>Occupation numbers of a graph: the state of every vertex and the number of the points in the middle of every edge.</p><pre class="source" tabindex="0"><code>structure Occupancy where
+   
+
+  state : ∀ v, Option (Option (Γ.HalfEdge v))
+   
+  count : E → ℕ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-75d296ddbe1f7d63">
+<h3><a href="#d-75d296ddbe1f7d63">TopComb.Multigraph.Occupancy.pushed</a></h3>
+<p>The number of the points (one or zero) that are moved from the vertex <code>v</code> into the middle of the edge <code>e</code> if <code>t</code> is replaced by <code>s</code>.</p><pre class="source" tabindex="0"><code>def pushed (s t : Γ.Occupancy) (e : E) (v : V) : ℕ :=
+  if s.state v = none ∧ ∃ h, t.state v = some (some h) ∧ h.1.1 = e then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f9cd7bf18fe52ca">
+<h3><a href="#d-6f9cd7bf18fe52ca">TopComb.Multigraph.Occupancy.le_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_def {s t : Γ.Occupancy} : s ≤ t ↔ (∀ v, s.state v = t.state v ∨
+      (∃ h, t.state v = some (some h)) ∧ ∀ h, s.state v ≠ some (some h)) ∧
+    ∀ e, s.count e = t.count e + ∑ v, pushed s t e v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f35398793dac9b1c">
+<h3><a href="#d-f35398793dac9b1c">TopComb.Multigraph.Occupancy.pushed_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem pushed_eq_zero {s t : Γ.Occupancy} {e : E} {v : V} (h : s.state v = t.state v) :
+    pushed s t e v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80a477927f378542">
+<h3><a href="#d-80a477927f378542">TopComb.Multigraph.Occupancy.eq_of_le_of_le</a></h3>
+<p>The states of the vertices determine the numbers of the points on the edges.</p><pre class="source" tabindex="0"><code>theorem eq_of_le_of_le {s s&#39; t : Γ.Occupancy} (h : s ≤ t) (h&#39; : s&#39; ≤ t)
+    (hs : s.state = s&#39;.state) : s = s&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f62806fce7212561">
+<h3><a href="#d-f62806fce7212561">TopComb.Multigraph.Occupancy.total</a></h3>
+<p>The number of the points.</p><pre class="source" tabindex="0"><code>def total (s : Γ.Occupancy) : ℕ := (∑ v, if s.state v = none then 0 else 1) + ∑ e, s.count e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GraphBraid.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5b835a5cefcdb45b">
+<h3><a href="#d-5b835a5cefcdb45b">TopComb.Multigraph.placeEquiv</a></h3>
+<p>The places at a vertex are the vertex itself and the ends of edges at the vertex.</p><pre class="source" tabindex="0"><code>def placeEquiv (Γ : Multigraph V E) (v : V) :
+    {a : Place V E // a.occ Γ = some v} ≃ Option (Γ.HalfEdge v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b841518040e73510">
+<h3><a href="#d-b841518040e73510">TopComb.Multigraph.Pattern.IsOccupancy</a></h3>
+<p>The occupation numbers <code>s</code> belong to the pattern <code>p</code>.</p><pre class="source" tabindex="0"><code>structure IsOccupancy (p : Γ.Pattern n) (s : Γ.Occupancy) : Prop where
+   
+  rest_iff : ∀ v, s.state v = some none ↔ ∃ i, p.place i = .rest v
+   
+  move_iff : ∀ v (h : Γ.HalfEdge v), s.state v = some (some h) ↔ ∃ i, p.place i = .move h.1.1 h.1.2
+   
+  count_eq : ∀ e, s.count e = (Finset.univ.filter fun i =&gt; p.place i = .mid e).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5aee8c98b23ffa5a">
+<h3><a href="#d-5aee8c98b23ffa5a">TopComb.Multigraph.Pattern.IsOccupancy.state_eq_none_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem state_eq_none_iff (h : p.IsOccupancy s) {v : V} :
+    s.state v = none ↔ ∀ i, (p.place i).occ Γ ≠ some v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5adb8b5dedff91d5">
+<h3><a href="#d-5adb8b5dedff91d5">TopComb.Multigraph.Pattern.IsOccupancy.eq</a></h3>
+<p>The occupation numbers of a pattern are unique.</p><pre class="source" tabindex="0"><code>theorem eq (h : p.IsOccupancy s) (h&#39; : p.IsOccupancy t) : s = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e16700171fee232">
+<h3><a href="#d-6e16700171fee232">TopComb.Multigraph.Pattern.IsOccupancy.smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem smul (h : p.IsOccupancy s) (σ : Equiv.Perm (Fin n)) : (σ • p).IsOccupancy s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3a9701a310568091">
+<h3><a href="#d-3a9701a310568091">TopComb.Multigraph.Pattern.IsOccupancy.state_of_rest</a></h3>
+<pre class="source" tabindex="0"><code>theorem state_of_rest (h : p.IsOccupancy s) {i : Fin n} {v : V} (hi : p.place i = .rest v) :
+    s.state v = some none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f66d23253e59f87">
+<h3><a href="#d-9f66d23253e59f87">TopComb.Multigraph.Pattern.IsOccupancy.state_of_move</a></h3>
+<pre class="source" tabindex="0"><code>theorem state_of_move (h : p.IsOccupancy s) {i : Fin n} {v : V} {k : Γ.HalfEdge v}
+    (hi : p.place i = .move k.1.1 k.1.2) : s.state v = some (some k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c2551353f1af4f1">
+<h3><a href="#d-3c2551353f1af4f1">TopComb.Multigraph.Pattern.IsOccupancy.state_of_mid</a></h3>
+<p>If a point that occupied <code>v</code> is put into the middle of its edge, then <code>v</code> is empty.</p><pre class="source" tabindex="0"><code>theorem state_of_mid (h : p.IsOccupancy s) (hpq : p ≤ q) {i : Fin n} {v : V}
+    (hq : (q.place i).occ Γ = some v) {e : E} (hi : p.place i = .mid e) : s.state v = none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-faf44df20e21d3cc">
+<h3><a href="#d-faf44df20e21d3cc">TopComb.Multigraph.Pattern.IsOccupancy.mono</a></h3>
+<p>The occupation numbers of a pattern depend monotonically on the pattern.</p><pre class="source" tabindex="0"><code>theorem mono (hp : p.IsOccupancy s) (hq : q.IsOccupancy t) (h : p ≤ q) : s ≤ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-527e2444bd534ffa">
+<h3><a href="#d-527e2444bd534ffa">TopComb.Multigraph.occupationEquiv</a></h3>
+<p>The occupation numbers in terms of ends of edges.</p><pre class="source" tabindex="0"><code>def _root_.TopComb.Multigraph.occupationEquiv (Γ : Multigraph V E) :
+    Γ.Occupation ≃ Γ.Occupancy where
+  toFun x := ⟨fun v =&gt; (x.1 v).map (placeEquiv Γ v), x.2⟩
+  invFun s := (fun v =&gt; (s.state v).map (placeEquiv Γ v).symm, s.count)
+  left_inv x := Prod.ext (funext fun v =&gt; by simp [Option.map_map]) rfl
+  right_inv s := Occupancy.ext (funext fun v =&gt; by simp [Option.map_map]) rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f853961cd2778e4">
+<h3><a href="#d-5f853961cd2778e4">TopComb.Multigraph.total_occupationEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem _root_.TopComb.Multigraph.total_occupationEquiv (x : Γ.Occupation) :
+    (occupationEquiv Γ x).total = x.size</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6eadb2fcdae2679a">
+<h3><a href="#d-6eadb2fcdae2679a">TopComb.Multigraph.Pattern.isOccupancy_occupationEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOccupancy_occupationEquiv {p : Γ.Pattern n} {x : Γ.Occupation}
+    (h : x.places = Finset.univ.val.map p.place) : p.IsOccupancy (occupationEquiv Γ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eed3768c18287761">
+<h3><a href="#d-eed3768c18287761">TopComb.Multigraph.Pattern.exists_isOccupancy</a></h3>
+<p>Every pattern has occupation numbers.</p><pre class="source" tabindex="0"><code>theorem exists_isOccupancy (p : Γ.Pattern n) : ∃ s, p.IsOccupancy s ∧ s.total = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7fbeeb84272cc5c">
+<h3><a href="#d-a7fbeeb84272cc5c">TopComb.Multigraph.Pattern.exists_pattern_isOccupancy</a></h3>
+<p>All occupation numbers belong to patterns.</p><pre class="source" tabindex="0"><code>theorem exists_pattern_isOccupancy {s : Γ.Occupancy} (hs : s.total = n) :
+    ∃ p : Γ.Pattern n, p.IsOccupancy s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L361">Source · L361 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f487dcf3f237d46">
+<h3><a href="#d-8f487dcf3f237d46">TopComb.Multigraph.Pattern.IsOccupancy.exists_smul_eq</a></h3>
+<p>Patterns with the same occupation numbers are in the same orbit.</p><pre class="source" tabindex="0"><code>theorem IsOccupancy.exists_smul_eq {p q : Γ.Pattern n} {s : Γ.Occupancy} (hp : p.IsOccupancy s)
+    (hq : q.IsOccupancy s) : ∃ σ : Equiv.Perm (Fin n), σ • q = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4fa4c5d12d6cc80d">
+<h3><a href="#d-4fa4c5d12d6cc80d">TopComb.Multigraph.Pattern.IsOccupancy.exists_le</a></h3>
+<p>The occupation numbers below those of <code>q</code> belong to patterns below <code>q</code>.</p><pre class="source" tabindex="0"><code>theorem IsOccupancy.exists_le {q : Γ.Pattern n} {s t : Γ.Occupancy} (hq : q.IsOccupancy t)
+    (h : s ≤ t) : ∃ p ≤ q, p.IsOccupancy s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-854ffbcb70989bc7">
+<h3><a href="#d-854ffbcb70989bc7">TopComb.Multigraph.Pattern.occupancy</a></h3>
+<p>The occupation numbers of a pattern.</p><pre class="source" tabindex="0"><code>def occupancy (p : Γ.Pattern n) : Γ.Occupancy := p.exists_isOccupancy.choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L435">Source · L435 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b6b14300d6ac0e1">
+<h3><a href="#d-9b6b14300d6ac0e1">TopComb.Multigraph.Pattern.isOccupancy_occupancy</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOccupancy_occupancy (p : Γ.Pattern n) : p.IsOccupancy p.occupancy</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L437">Source · L437 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe351c056c47bac4">
+<h3><a href="#d-fe351c056c47bac4">TopComb.Multigraph.Pattern.total_occupancy</a></h3>
+<pre class="source" tabindex="0"><code>theorem total_occupancy (p : Γ.Pattern n) : p.occupancy.total = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L440">Source · L440 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-033eef974650c2eb">
+<h3><a href="#d-033eef974650c2eb">TopComb.Multigraph.occupancyOrbitIso</a></h3>
+<p>The poset of the orbits of patterns is the poset of the occupation numbers.</p><pre class="source" tabindex="0"><code>def occupancyOrbitIso (Γ : Multigraph V E) (n : ℕ) :
+    orbitRel.Quotient (Equiv.Perm (Fin n)) (Γ.Pattern n) ≃o {s : Γ.Occupancy | s.total = n}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L450">Source · L450 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GraphBraid.lean#L228">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1ca59f42eaebed66">
+<h3><a href="#d-1ca59f42eaebed66">TopComb.Multigraph.nonempty_homotopyEquiv_unordered_occupancy</a></h3>
+<p>The space of <code>n</code> unordered points on a finite graph is homotopy equivalent to the order complex of the poset of the occupation numbers with total <code>n</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_unordered_occupancy (Γ : Multigraph V E) (n : ℕ) :
+    Nonempty (Γ.UnorderedPoints n ≃ₕ
+      (orderComplex {s : Γ.Occupancy | s.total = n}).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphBraid/Occupancy.lean#L479">Source · L479 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GraphBraid.lean#L233">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GraphBraid.BraidGroup/">TopComb.GraphBraid.BraidGroup</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GraphBraid.VertexStep/">TopComb.GraphBraid.VertexStep</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

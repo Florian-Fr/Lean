@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BorsukUlamForms.GluedBalls · TopComb</title>
+<meta name="description" content="Lean module TopComb.BorsukUlamForms.GluedBalls of TopComb. Balls with a common boundary. TopComb.BorsukUlamForms.GluedBalls ι E is the space that is obtained from copies of the closed unit ball of a normed space E, one for each element of ι, by the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BorsukUlamForms.GluedBalls/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BorsukUlamForms.GluedBalls">
+<meta property="og:description" content="Lean module TopComb.BorsukUlamForms.GluedBalls of TopComb. Balls with a common boundary. TopComb.BorsukUlamForms.GluedBalls ι E is the space that is obtained from copies of the closed unit ball of a normed space E, one for each element of ι, by the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BorsukUlamForms.GluedBalls/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BorsukUlamForms.GluedBalls">
+<meta name="twitter:description" content="Lean module TopComb.BorsukUlamForms.GluedBalls of TopComb. Balls with a common boundary. TopComb.BorsukUlamForms.GluedBalls ι E is the space that is obtained from copies of the closed unit ball of a normed space E, one for each element of ι, by the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GluedBalls</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Balls with a common boundary</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p><code>TopComb.BorsukUlamForms.GluedBalls ι E</code> is the space that is obtained from copies of the closed unit ball of a normed space <code>E</code>, one for each element of <code>ι</code>, by the identification of their boundaries. For <code>ι = ℤ/p</code> and <code>E = ℝᴺ</code> with <code>N = n(p - 1)</code> this is the space <code>X_{n,p}</code> of I. Bárány, S. B. Shlosman and A. Szűcs. A map <code>ν</code> of the unit sphere to itself extends to <code>GluedBalls (ℤ/p) E</code>: the point with the direction <code>y</code> and the norm <code>r</code> in the ball with the number <code>q</code> goes to the point with…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BorsukUlamForms.GluedBalls</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 37 of the 39 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9a1b00820c1f2314">
+<h3><a href="#d-9a1b00820c1f2314">TopComb.BorsukUlamForms.gluedBallsSetoid</a></h3>
+<p>Points of the boundary spheres of two balls are identified if they are equal.</p><pre class="source" tabindex="0"><code>def gluedBallsSetoid : Setoid (ι × closedBall (0 : E) 1) where
+  r a b := a.2 = b.2 ∧ (a.1 = b.1 ∨ ‖(a.2 : E)‖ = 1)
+  iseqv := by
+    refine ⟨fun a =&gt; ⟨rfl, Or.inl rfl⟩, fun {a b} h =&gt; ⟨h.1.symm, ?_⟩, fun {a b c} h h&#39; =&gt; ?_⟩
+    · exact h.2.imp Eq.symm fun h&#39; =&gt; h.1 ▸ h&#39;
+    · refine ⟨h.1.trans h&#39;.1, ?_⟩
+      rcases h.2 with h1 | h1
+      · rcases h&#39;.2 with h2 | h2
+        · exact Or.inl (h1.trans h2)
+        · exact Or.inr (h.1 ▸ h2)
+      · exact Or.inr h1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98f8d69715fe0cc6">
+<h3><a href="#d-98f8d69715fe0cc6">TopComb.BorsukUlamForms.GluedBalls</a></h3>
+<p>Balls with a common boundary: copies of the closed unit ball of <code>E</code>, one for each element of <code>ι</code>, with identified boundaries.</p><pre class="source" tabindex="0"><code>def GluedBalls : Type _ := Quotient (gluedBallsSetoid ι E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9b3c9d8fcb5a2f7">
+<h3><a href="#d-a9b3c9d8fcb5a2f7">TopComb.BorsukUlamForms.GluedBalls.mk</a></h3>
+<p>The point <code>x</code> of the ball with the number <code>q</code>.</p><pre class="source" tabindex="0"><code>def mk (q : ι) (x : closedBall (0 : E) 1) : GluedBalls ι E := Quotient.mk _ (q, x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58688683885944be">
+<h3><a href="#d-58688683885944be">TopComb.BorsukUlamForms.GluedBalls.mk_eq_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_eq_mk {q q&#39; : ι} {x x&#39; : closedBall (0 : E) 1} :
+    mk q x = mk q&#39; x&#39; ↔ x = x&#39; ∧ (q = q&#39; ∨ ‖(x : E)‖ = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L15">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-98cb686e2fb556d1">
+<h3><a href="#d-98cb686e2fb556d1">TopComb.BorsukUlamForms.GluedBalls.exists_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_mk (z : GluedBalls ι E) : ∃ q x, mk q x = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L23">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-b20d304adfba77e6">
+<h3><a href="#d-b20d304adfba77e6">TopComb.BorsukUlamForms.GluedBalls.continuous_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_mk : Continuous fun a : ι × closedBall (0 : E) 1 =&gt; mk a.1 a.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L31">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-cc9b817e77b1769e">
+<h3><a href="#d-cc9b817e77b1769e">TopComb.BorsukUlamForms.GluedBalls.isQuotientMap_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem isQuotientMap_mk :
+    Topology.IsQuotientMap fun a : ι × closedBall (0 : E) 1 =&gt; mk a.1 a.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L92">Source · L92 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-74fb8dbf17d91470">
+<h3><a href="#d-74fb8dbf17d91470">TopComb.BorsukUlamForms.GluedBalls.scale</a></h3>
+<p>The point <code>t y</code> of the ball, for a point <code>y</code> of the sphere and <code>0 ≤ t ≤ 1</code>.</p><pre class="source" tabindex="0"><code>def scale (t : I) (y : sphere (0 : E) 1) : closedBall (0 : E) 1 :=
+  ⟨(t : ℝ) • (y : E), by
+    rw [mem_closedBall_zero_iff, norm_smul, mem_sphere_zero_iff_norm.1 y.2, mul_one,
+      Real.norm_of_nonneg t.2.1]
+    exact t.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3132612feddf5733">
+<h3><a href="#d-3132612feddf5733">TopComb.BorsukUlamForms.GluedBalls.coe_scale</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_scale (t : I) (y : sphere (0 : E) 1) : (scale t y : E) = (t : ℝ) • (y : E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L136">Source · L136 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L47">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-df18886526c6ff84">
+<h3><a href="#d-df18886526c6ff84">TopComb.BorsukUlamForms.GluedBalls.norm_scale</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_scale (t : I) (y : sphere (0 : E) 1) : ‖(scale t y : E)‖ = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L55">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7b7e073a1bade8a1">
+<h3><a href="#d-7b7e073a1bade8a1">TopComb.BorsukUlamForms.GluedBalls.exists_scale</a></h3>
+<p>Every point of the ball is <code>t y</code> with <code>t = ‖x‖</code>, if the sphere is not empty.</p><pre class="source" tabindex="0"><code>theorem exists_scale [Nontrivial E] (x : closedBall (0 : E) 1) : ∃ t y, scale t y = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L63">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7c7c5c7f23d87622">
+<h3><a href="#d-7c7c5c7f23d87622">TopComb.BorsukUlamForms.GluedBalls.mk_scale_eq_mk_scale</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_scale_eq_mk_scale {q q&#39; : ι} {t t&#39; : I} {y y&#39; : sphere (0 : E) 1} :
+    mk q (scale t y) = mk q&#39; (scale t&#39; y&#39;) ↔
+      t = t&#39; ∧ ((t : ℝ) = 0 ∨ y = y&#39;) ∧ (q = q&#39; ∨ (t : ℝ) = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L71">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c8a4ab6f6dd041ad">
+<h3><a href="#d-c8a4ab6f6dd041ad">TopComb.BorsukUlamForms.GluedBalls.ofJoin</a></h3>
+<p>The map from the join to the space of balls: the point <code>(q, y, t)</code> goes to the point <code>(1 - t) y</code> of the ball with the number <code>q</code>.</p><pre class="source" tabindex="0"><code>def ofJoin : QuotientJoin ι (sphere (0 : E) 1) → GluedBalls ι E :=
+  Quotient.lift (fun p : ι × sphere (0 : E) 1 × I =&gt; mk p.1 (scale (σ p.2.2) p.2.1)) (by
+    rintro ⟨q, y, t⟩ ⟨q&#39;, y&#39;, t&#39;⟩ (h | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩)
+    · rw [h]
+    · change t = 0 at h1
+      change t&#39; = 0 at h2
+      change y = y&#39; at h3
+      exact mk_scale_eq_mk_scale.2 (by simp [h1, h2, h3])
+    · change t = 1 at h1
+      change t&#39; = 1 at h2
+      change q = q&#39; at h3
+      exact mk_scale_eq_mk_scale.2 (by simp [h1, h2, h3]))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0801bbecffd46705">
+<h3><a href="#d-0801bbecffd46705">TopComb.BorsukUlamForms.GluedBalls.ofJoin_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem ofJoin_mk (q : ι) (y : sphere (0 : E) 1) (t : I) :
+    ofJoin (QuotientJoin.mk (q, y, t)) = mk q (scale (σ t) y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L79">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a7b20c2e30bf813a">
+<h3><a href="#d-a7b20c2e30bf813a">TopComb.BorsukUlamForms.GluedBalls.continuous_ofJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_ofJoin : Continuous (ofJoin (ι := ι) (E := E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L188">Source · L188 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L87">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-915891b972546b5c">
+<h3><a href="#d-915891b972546b5c">TopComb.BorsukUlamForms.GluedBalls.bijective_ofJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem bijective_ofJoin [Nontrivial E] : Bijective (ofJoin (ι := ι) (E := E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L95">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7e034d5d361e5183">
+<h3><a href="#d-7e034d5d361e5183">TopComb.BorsukUlamForms.GluedBalls.joinHomeomorph</a></h3>
+<p>Balls with a common boundary form a join: the ball with the number <code>q</code> is the cone with the apex <code>q</code> over the sphere. The point <code>(q, y, t)</code> of the join goes to the point <code>(1 - t) y</code> of the ball with the number <code>q</code>.</p><pre class="source" tabindex="0"><code>def joinHomeomorph [Finite ι] [DiscreteTopology ι] [Nontrivial E] [FiniteDimensional ℝ E] :
+    QuotientJoin ι (sphere (0 : E) 1) ≃ₜ GluedBalls ι E :=
+  have : ProperSpace E := FiniteDimensional.proper_real E
+  continuous_ofJoin.homeoOfEquivCompactToT2 (f := .ofBijective ofJoin bijective_ofJoin)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f9357768a43b2f2">
+<h3><a href="#d-5f9357768a43b2f2">TopComb.BorsukUlamForms.GluedBalls.joinHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem joinHomeomorph_mk [Finite ι] [DiscreteTopology ι] [Nontrivial E]
+    [FiniteDimensional ℝ E] (q : ι) (y : sphere (0 : E) 1) (t : I) :
+    joinHomeomorph ι E (QuotientJoin.mk (q, y, t)) = mk q (scale (σ t) y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L224">Source · L224 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L103">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-108ce42703e1033e">
+<h3><a href="#d-108ce42703e1033e">TopComb.BorsukUlamForms.GluedBalls.isConnBelow</a></h3>
+<p>Connectivity: finitely many balls of dimension <code>N</code> with a common boundary form an <code>(N - 1)</code>-connected space.</p><pre class="source" tabindex="0"><code>theorem isConnBelow {ι E : Type} [TopologicalSpace ι] [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [Finite ι] [DiscreteTopology ι] [Nonempty ι] [FiniteDimensional ℝ E] :
+    IsConnBelow (finrank ℝ E) (GluedBalls ι E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L230">Source · L230 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L111">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-03d0795fa8a42f54">
+<h3><a href="#d-03d0795fa8a42f54">TopComb.BorsukUlamForms.GluedBalls.coneMap</a></h3>
+<p>The extension of a map <code>ν</code> of the unit sphere to the unit ball by <code>t y ↦ t ν(y)</code>.</p><pre class="source" tabindex="0"><code>def coneMap (x : closedBall (0 : E) 1) : closedBall (0 : E) 1 :=
+  if h : (x : E) = 0 then x else
+    scale ⟨‖(x : E)‖, norm_nonneg _, mem_closedBall_zero_iff.1 x.2⟩
+      (ν ⟨‖(x : E)‖⁻¹ • (x : E), by simp [norm_smul, h]⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40cec2679469cf63">
+<h3><a href="#d-40cec2679469cf63">TopComb.BorsukUlamForms.GluedBalls.coneMap_scale</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coneMap_scale (t : I) (y : sphere (0 : E) 1) :
+    coneMap ν (scale t y) = scale t (ν y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L257">Source · L257 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L119">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-93c82c3053212ebd">
+<h3><a href="#d-93c82c3053212ebd">TopComb.BorsukUlamForms.GluedBalls.norm_coneMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_coneMap (x : closedBall (0 : E) 1) : ‖(coneMap ν x : E)‖ = ‖(x : E)‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L271">Source · L271 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L127">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-bb60ff2761481936">
+<h3><a href="#d-bb60ff2761481936">TopComb.BorsukUlamForms.GluedBalls.coneMap_iterate</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneMap_iterate (k : ℕ) (x : closedBall (0 : E) 1) :
+    (coneMap ν)^[k] x = coneMap (ν^[k]) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L277">Source · L277 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L135">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-db2003288197615e">
+<h3><a href="#d-db2003288197615e">TopComb.BorsukUlamForms.GluedBalls.coneMap_id</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneMap_id (x : closedBall (0 : E) 1) : coneMap id x = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L287">Source · L287 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L143">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c86add0f125c8696">
+<h3><a href="#d-c86add0f125c8696">TopComb.BorsukUlamForms.GluedBalls.continuous_coneMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_coneMap [FiniteDimensional ℝ E] (hν : Continuous ν) :
+    Continuous (coneMap ν)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L295">Source · L295 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L151">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1045dfcab2aa0d2e">
+<h3><a href="#d-1045dfcab2aa0d2e">TopComb.BorsukUlamForms.GluedBalls.shift</a></h3>
+<p>The extension of a map <code>ν</code> of the sphere to balls with a common boundary: the point <code>t y</code> of the ball with the number <code>q</code> goes to the point <code>t ν(y)</code> of the ball with the number <code>q + 1</code>.</p><pre class="source" tabindex="0"><code>def shift : GluedBalls (ZMod p) E → GluedBalls (ZMod p) E :=
+  Quotient.lift (fun a : ZMod p × closedBall (0 : E) 1 =&gt; mk (a.1 + 1) (coneMap ν a.2)) (by
+    rintro ⟨q, x⟩ ⟨q&#39;, x&#39;⟩ ⟨h, h&#39;⟩
+    obtain rfl : x = x&#39; := h
+    refine mk_eq_mk.2 ⟨rfl, h&#39;.imp (congrArg (· + 1)) fun h&#39; =&gt; ?_⟩
+    rwa [norm_coneMap])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L321">Source · L321 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9d21bf871c5e9ef">
+<h3><a href="#d-a9d21bf871c5e9ef">TopComb.BorsukUlamForms.GluedBalls.shift_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem shift_mk (q : ZMod p) (x : closedBall (0 : E) 1) :
+    shift ν (mk q x) = mk (q + 1) (coneMap ν x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L328">Source · L328 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L159">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-63b090194052fb3f">
+<h3><a href="#d-63b090194052fb3f">TopComb.BorsukUlamForms.GluedBalls.shift_mk_scale</a></h3>
+<pre class="source" tabindex="0"><code>theorem shift_mk_scale (q : ZMod p) (t : I) (y : sphere (0 : E) 1) :
+    shift ν (mk q (scale t y)) = mk (q + 1) (scale t (ν y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L167">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-35b140fa90ba10e1">
+<h3><a href="#d-35b140fa90ba10e1">TopComb.BorsukUlamForms.GluedBalls.shift_iterate_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem shift_iterate_mk (k : ℕ) (q : ZMod p) (x : closedBall (0 : E) 1) :
+    (shift ν)^[k] (mk q x) = mk (q + k) (coneMap (ν^[k]) x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L335">Source · L335 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L175">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c83712b3a9a9ce63">
+<h3><a href="#d-c83712b3a9a9ce63">TopComb.BorsukUlamForms.GluedBalls.continuous_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_shift [FiniteDimensional ℝ E] (hν : Continuous ν) :
+    Continuous (shift (p := p) ν)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L183">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-262380f062985b32">
+<h3><a href="#d-262380f062985b32">TopComb.BorsukUlamForms.GluedBalls.shift_iterate_eq_id</a></h3>
+<p>If <code>ν^p = id</code>, then the extension has the same property.</p><pre class="source" tabindex="0"><code>theorem shift_iterate_eq_id (h : ν^[p] = id) : (shift (p := p) ν)^[p] = id</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L354">Source · L354 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L191">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6a2df33b50688d7a">
+<h3><a href="#d-6a2df33b50688d7a">TopComb.BorsukUlamForms.GluedBalls.shift_ne_self</a></h3>
+<p>If <code>ν</code> has no fixed points, then the extension has no fixed points.</p><pre class="source" tabindex="0"><code>theorem shift_ne_self (hp : p ≠ 1) (h : ∀ y, ν y ≠ y) (z : GluedBalls (ZMod p) E) :
+    shift ν z ≠ z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L360">Source · L360 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L199">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-ae68c44ef9308ab7">
+<h3><a href="#d-ae68c44ef9308ab7">TopComb.BorsukUlamForms.GluedBalls.exists_forall_iterate_shift_eq</a></h3>
+<p>The theorem of I. Bárány, S. B. Shlosman and A. Szűcs (Björner, *Topological methods*, Theorem 13.8). Let <code>p</code> be a prime number, <code>N = n(p - 1)</code>, and let <code>ν</code> be a map of the sphere <code>Sᴺ⁻¹</code> to itself with <code>ν^p = id</code>. Every map from the space of <code>p</code> balls of dimension <code>N</code> with a common boundary to <code>ℝⁿ</code> is constant on some orbit of the extension of <code>ν</code>.</p><pre class="source" tabindex="0"><code>theorem exists_forall_iterate_shift_eq {p n : ℕ} [Fact p.Prime]
+    {ν : sphere (0 : EuclideanSpace ℝ (Fin (n * (p - 1)))) 1 →
+      sphere (0 : EuclideanSpace ℝ (Fin (n * (p - 1)))) 1} (hν : Continuous ν) (hp : ν^[p] = id)
+    (f : C(GluedBalls (ZMod p) (EuclideanSpace ℝ (Fin (n * (p - 1)))), EuclideanSpace ℝ (Fin n))) :
+    ∃ x, ∀ i, f ((shift ν)^[i] x) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L378">Source · L378 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L207">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3bee2b817e2e49b6">
+<h3><a href="#d-3bee2b817e2e49b6">TopComb.BorsukUlamForms.exists_sphere_map_of_prime</a></h3>
+<p>Free actions of <code>ℤ/p</code> on spheres: for a prime number <code>p</code> there is a map <code>ν</code> of the sphere of dimension <code>n(p - 1) - 1</code> to itself with <code>ν^p = id</code> and without fixed points.</p><pre class="source" tabindex="0"><code>theorem exists_sphere_map_of_prime {p : ℕ} (hp : p.Prime) (n : ℕ) :
+    ∃ ν : sphere (0 : EuclideanSpace ℝ (Fin (n * (p - 1)))) 1 →
+      sphere (0 : EuclideanSpace ℝ (Fin (n * (p - 1)))) 1,
+      Continuous ν ∧ ν^[p] = id ∧ ∀ y, ν y ≠ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L390">Source · L390 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L215">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-024bc5b2b594bb7b">
+<h3><a href="#d-024bc5b2b594bb7b">TopComb.BorsukUlamForms.GluedBalls.hemisphereSign</a></h3>
+<p>The sign of the last coordinate on the two hemispheres.</p><pre class="source" tabindex="0"><code>def hemisphereSign (q : ZMod 2) : ℝ := if q = 0 then 1 else -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L450">Source · L450 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f440402f0f6ef54">
+<h3><a href="#d-4f440402f0f6ef54">TopComb.BorsukUlamForms.GluedBalls.hemisphereSign_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemisphereSign_zero : hemisphereSign 0 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L452">Source · L452 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L223">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-0d75767d86aabd99">
+<h3><a href="#d-0d75767d86aabd99">TopComb.BorsukUlamForms.GluedBalls.hemisphereSign_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemisphereSign_one : hemisphereSign 1 = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L454">Source · L454 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L231">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-96afc29b9f5bc128">
+<h3><a href="#d-96afc29b9f5bc128">TopComb.BorsukUlamForms.GluedBalls.eq_zero_or_eq_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_zero_or_eq_one : ∀ q : ZMod 2, q = 0 ∨ q = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L456">Source · L456 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L239">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-60fa468a43e4496e">
+<h3><a href="#d-60fa468a43e4496e">TopComb.BorsukUlamForms.GluedBalls.hemisphereSign_add_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemisphereSign_add_one (q : ZMod 2) : hemisphereSign (q + 1) = -hemisphereSign q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L458">Source · L458 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L247">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-e72ac7f7db41c136">
+<h3><a href="#d-e72ac7f7db41c136">TopComb.BorsukUlamForms.GluedBalls.hemisphereSign_sq</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemisphereSign_sq (q : ZMod 2) : hemisphereSign q ^ 2 = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L463">Source · L463 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L255">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a9aa2289d803b521">
+<h3><a href="#d-a9aa2289d803b521">TopComb.BorsukUlamForms.GluedBalls.hemisphereSign_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemisphereSign_injective : Injective hemisphereSign</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L467">Source · L467 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L263">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-7086b5d38fc3bc81">
+<h3><a href="#d-7086b5d38fc3bc81">TopComb.BorsukUlamForms.GluedBalls.hemispherePoint</a></h3>
+<p>The point over <code>x</code> in the upper or lower hemisphere.</p><pre class="source" tabindex="0"><code>def hemispherePoint (q : ZMod 2) (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :
+    sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
+  ⟨WithLp.toLp 2 (Fin.snoc (α := fun _ =&gt; ℝ) x.1.ofLp
+    (hemisphereSign q * √(1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2))), by
+    have h1 : 0 ≤ 1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2 := by
+      have := mem_closedBall_zero_iff.1 x.2
+      nlinarith [norm_nonneg (x : EuclideanSpace ℝ (Fin n))]
+    rw [mem_sphere_zero_iff_norm, ← sq_eq_sq₀ (norm_nonneg _) zero_le_one,
+      EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_castSucc]
+    simp only [Fin.snoc_castSucc, Fin.snoc_last, mul_pow, hemisphereSign_sq, Real.sq_sqrt h1]
+    rw [← EuclideanSpace.real_norm_sq_eq]
+    ring⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L473">Source · L473 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7aed3acdb74478e2">
+<h3><a href="#d-7aed3acdb74478e2">TopComb.BorsukUlamForms.GluedBalls.hemispherePoint_castSucc</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemispherePoint_castSucc (q : ZMod 2) (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1)
+    (i : Fin n) : (hemispherePoint q x).1 i.castSucc = x.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L486">Source · L486 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L271">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-4eaa06ae682770ac">
+<h3><a href="#d-4eaa06ae682770ac">TopComb.BorsukUlamForms.GluedBalls.hemispherePoint_last</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemispherePoint_last (q : ZMod 2) (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :
+    (hemispherePoint q x).1 (Fin.last n) =
+      hemisphereSign q * √(1 - ‖(x : EuclideanSpace ℝ (Fin n))‖ ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L490">Source · L490 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L279">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-601be418b47d28dc">
+<h3><a href="#d-601be418b47d28dc">TopComb.BorsukUlamForms.GluedBalls.hemispherePoint_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem hemispherePoint_eq_iff {q q&#39; : ZMod 2}
+    {x x&#39; : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1} :
+    hemispherePoint q x = hemispherePoint q&#39; x&#39; ↔ mk q x = mk q&#39; x&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L495">Source · L495 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L287">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-38cf56fbcf519317">
+<h3><a href="#d-38cf56fbcf519317">TopComb.BorsukUlamForms.GluedBalls.exists_hemispherePoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_hemispherePoint (z : sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) :
+    ∃ q x, hemispherePoint q x = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L517">Source · L517 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L295">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2246fa2c6f28f2be">
+<h3><a href="#d-2246fa2c6f28f2be">TopComb.BorsukUlamForms.GluedBalls.continuous_hemispherePoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_hemispherePoint :
+    Continuous fun a : ZMod 2 × closedBall (0 : EuclideanSpace ℝ (Fin n)) 1 =&gt;
+      hemispherePoint a.1 a.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L536">Source · L536 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L303">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-2e5f1d957424d96d">
+<h3><a href="#d-2e5f1d957424d96d">TopComb.BorsukUlamForms.GluedBalls.sphereHomeomorph</a></h3>
+<p>Two balls of dimension <code>n</code> with a common boundary form the sphere <code>Sⁿ</code>: the two balls are the hemispheres.</p><pre class="source" tabindex="0"><code>def sphereHomeomorph : GluedBalls (ZMod 2) (EuclideanSpace ℝ (Fin n)) ≃ₜ
+    sphere (0 : EuclideanSpace ℝ (Fin (n + 1))) 1 :=
+  have : CompactSpace (GluedBalls (ZMod 2) (EuclideanSpace ℝ (Fin n))) :=
+    inferInstanceAs (CompactSpace (Quotient (gluedBallsSetoid _ _)))
+  (Continuous.quotient_lift continuous_hemispherePoint fun _ _ h =&gt;
+      hemispherePoint_eq_iff.2 (Quotient.sound h)).homeoOfEquivCompactToT2
+    (f := .ofBijective (Quotient.lift (fun a =&gt; hemispherePoint a.1 a.2) fun _ _ h =&gt;
+      hemispherePoint_eq_iff.2 (Quotient.sound h)) ⟨fun z z&#39; h =&gt; by
+        obtain ⟨q, x, rfl⟩ := exists_mk z
+        obtain ⟨q&#39;, x&#39;, rfl⟩ := exists_mk z&#39;
+        exact hemispherePoint_eq_iff.1 h, fun z =&gt;
+        let ⟨q, x, h⟩ := exists_hemispherePoint z
+        ⟨mk q x, h⟩⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L549">Source · L549 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45691f19ebbcc52e">
+<h3><a href="#d-45691f19ebbcc52e">TopComb.BorsukUlamForms.GluedBalls.sphereHomeomorph_mk</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem sphereHomeomorph_mk (q : ZMod 2)
+    (x : closedBall (0 : EuclideanSpace ℝ (Fin n)) 1) :
+    sphereHomeomorph (mk q x) = hemispherePoint q x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L563">Source · L563 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L311">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-01dd095e86ff7415">
+<h3><a href="#d-01dd095e86ff7415">TopComb.BorsukUlamForms.GluedBalls.sphereHomeomorph_shift</a></h3>
+<p>For the antipodal map of the common boundary the extension is the antipodal map.</p><pre class="source" tabindex="0"><code>theorem sphereHomeomorph_shift (z : GluedBalls (ZMod 2) (EuclideanSpace ℝ (Fin n))) :
+    sphereHomeomorph (shift (fun y =&gt; -y) z) = -sphereHomeomorph z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BorsukUlamForms/GluedBalls.lean#L568">Source · L568 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BorsukUlamForms.lean#L319">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Connectivity.SpaceJoin/">TopComb.Connectivity.SpaceJoin</a><a class="ref" href="../../modules/TopComb.Dimension.Sphere/">TopComb.Dimension.Sphere</a><a class="ref" href="../../modules/TopComb.FixedPointTheorems.CyclicActions/">TopComb.FixedPointTheorems.CyclicActions</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BorsukUlamForms.Overview/">TopComb.BorsukUlamForms.Overview</a><a class="ref" href="../../modules/TopologicalMethods.Section13.CyclicSpaces/">TopologicalMethods.Section13.CyclicSpaces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PeriodicMetrics.StableNorm · TopComb</title>
+<meta name="description" content="Lean module TopComb.PeriodicMetrics.StableNorm of TopComb. The stable norm. An invariant pseudometric d on an abelian group G is the same as a seminorm p on the group (AddGroupSeminorm G): p g = d (0, g).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PeriodicMetrics.StableNorm/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PeriodicMetrics.StableNorm">
+<meta property="og:description" content="Lean module TopComb.PeriodicMetrics.StableNorm of TopComb. The stable norm. An invariant pseudometric d on an abelian group G is the same as a seminorm p on the group (AddGroupSeminorm G): p g = d (0, g).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PeriodicMetrics.StableNorm/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PeriodicMetrics.StableNorm">
+<meta name="twitter:description" content="Lean module TopComb.PeriodicMetrics.StableNorm of TopComb. The stable norm. An invariant pseudometric d on an abelian group G is the same as a seminorm p on the group (AddGroupSeminorm G): p g = d (0, g).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">StableNorm</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The stable norm</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>An invariant pseudometric <code>d</code> on an abelian group <code>G</code> is the same as a seminorm <code>p</code> on the group (<code>AddGroupSeminorm G</code>): <code>p g = d (0, g)</code>. The limit of <code>p (n • g) / n</code> exists for every <code>g</code> (<code>tendsto_stableLimit</code>), by Fekete's lemma.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PeriodicMetrics.StableNorm</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 25 of the 28 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-30529d3d590e2241">
+<h3><a href="#d-30529d3d590e2241">TopComb.PeriodicMetrics.ofInvariantDist</a></h3>
+<p>The seminorm of an invariant pseudometric <code>m</code> on an abelian group: the distance from <code>0</code>.</p><pre class="source" tabindex="0"><code>def ofInvariantDist (m : PseudoMetricSpace G)
+    (h : ∀ a b c : G, m.dist (a + b) (a + c) = m.dist b c) : AddGroupSeminorm G where
+  toFun g := m.dist 0 g
+  map_zero&#39; := m.dist_self 0
+  add_le&#39; a b := by
+    have h1 := h a 0 b
+    rw [add_zero] at h1
+    exact (m.dist_triangle 0 a (a + b)).trans_eq (by rw [h1])
+  neg&#39; a := by
+    have h1 := h a 0 (-a)
+    rw [add_zero, add_neg_cancel] at h1
+    rw [← h1, m.dist_comm]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dfe24cc79bdfbb28">
+<h3><a href="#d-dfe24cc79bdfbb28">TopComb.PeriodicMetrics.ofInvariantDist_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofInvariantDist_apply (m : PseudoMetricSpace G)
+    (h : ∀ a b c : G, m.dist (a + b) (a + c) = m.dist b c) (g : G) :
+    ofInvariantDist m h g = m.dist 0 g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c468be92f9efe086">
+<h3><a href="#d-c468be92f9efe086">TopComb.PeriodicMetrics.ofInvariantDist_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem ofInvariantDist_sub (m : PseudoMetricSpace G)
+    (h : ∀ a b c : G, m.dist (a + b) (a + c) = m.dist b c) (g g&#39; : G) :
+    ofInvariantDist m h (g&#39; - g) = m.dist g g&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L62">Source · L62 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-27e8de1793e80f36">
+<h3><a href="#d-27e8de1793e80f36">TopComb.PeriodicMetrics.map_nsmul_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_nsmul_le (n : ℕ) (g : G) : p (n • g) ≤ n * p g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L69">Source · L69 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2803d9766e84173f">
+<h3><a href="#d-2803d9766e84173f">TopComb.PeriodicMetrics.subadditive_nsmul</a></h3>
+<pre class="source" tabindex="0"><code>theorem subadditive_nsmul (g : G) : Subadditive fun n : ℕ ↦ p (n • g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L76">Source · L76 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-ef488ec9d8c294a6">
+<h3><a href="#d-ef488ec9d8c294a6">TopComb.PeriodicMetrics.bddBelow_nsmul_div</a></h3>
+<pre class="source" tabindex="0"><code>theorem bddBelow_nsmul_div (g : G) : BddBelow (range fun n : ℕ ↦ p (n • g) / n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7f372271bfa2a361">
+<h3><a href="#d-7f372271bfa2a361">TopComb.PeriodicMetrics.stableLimit</a></h3>
+<p>The limit of <code>p (n • g) / n</code>, for a seminorm <code>p</code> on an abelian group.</p><pre class="source" tabindex="0"><code>noncomputable def stableLimit (g : G) : ℝ := (subadditive_nsmul p g).lim</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f40c53f82f1e9db">
+<h3><a href="#d-5f40c53f82f1e9db">TopComb.PeriodicMetrics.tendsto_stableLimit</a></h3>
+<p>The limit of <code>p (n • g) / n</code> exists. (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Proposition 8.5.1.)</p><pre class="source" tabindex="0"><code>theorem tendsto_stableLimit (g : G) :
+    Tendsto (fun n : ℕ ↦ p (n • g) / n) atTop (𝓝 (stableLimit p g))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PeriodicMetrics.lean#L13">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-eaff68e8d4ecfafc">
+<h3><a href="#d-eaff68e8d4ecfafc">TopComb.PeriodicMetrics.stableLimit_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem stableLimit_nonneg (g : G) : 0 ≤ stableLimit p g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74df1cef85989ffc">
+<h3><a href="#d-74df1cef85989ffc">TopComb.PeriodicMetrics.stableLimit_le_div</a></h3>
+<pre class="source" tabindex="0"><code>theorem stableLimit_le_div {n : ℕ} (hn : n ≠ 0) (g : G) : stableLimit p g ≤ p (n • g) / n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L94">Source · L94 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-15d7c98a34d077a0">
+<h3><a href="#d-15d7c98a34d077a0">TopComb.PeriodicMetrics.stableLimit_le</a></h3>
+<p>The limit is at most the seminorm itself.</p><pre class="source" tabindex="0"><code>theorem stableLimit_le (g : G) : stableLimit p g ≤ p g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L98">Source · L98 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-450b4e14522fb978">
+<h3><a href="#d-450b4e14522fb978">TopComb.PeriodicMetrics.stableLimit_congr</a></h3>
+<p>Two seminorms with bounded difference have the same limit.</p><pre class="source" tabindex="0"><code>theorem stableLimit_congr {p q : AddGroupSeminorm G} {C : ℝ} (h : ∀ g, |p g - q g| ≤ C) :
+    stableLimit p = stableLimit q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L102">Source · L102 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-41235d4f6fbcfe3a">
+<h3><a href="#d-41235d4f6fbcfe3a">TopComb.PeriodicMetrics.exists_seminorm_le_mul_norm</a></h3>
+<p>A seminorm on a finite-dimensional space is bounded by a multiple of the norm.</p><pre class="source" tabindex="0"><code>theorem exists_seminorm_le_mul_norm (N : Seminorm ℝ V) : ∃ C : ℝ, 0 &lt; C ∧ ∀ x, N x ≤ C * ‖x‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L119">Source · L119 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f243c68966d6fc45">
+<h3><a href="#d-f243c68966d6fc45">TopComb.PeriodicMetrics.continuous_seminorm</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_seminorm (N : Seminorm ℝ V) : Continuous N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L137">Source · L137 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-19aae4cdb8ea0259">
+<h3><a href="#d-19aae4cdb8ea0259">TopComb.PeriodicMetrics.exists_le_mul_norm</a></h3>
+<p>An additive seminorm on a lattice is bounded by a multiple of the norm of the space.</p><pre class="source" tabindex="0"><code>theorem exists_le_mul_norm (p : AddGroupSeminorm L) : ∃ C : ℝ, 0 &lt; C ∧ ∀ g, p g ≤ C * ‖g‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L146">Source · L146 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b0f18c99862e4057">
+<h3><a href="#d-b0f18c99862e4057">TopComb.PeriodicMetrics.finite_norm_le</a></h3>
+<p>The number of points of a lattice in a bounded set is finite.</p><pre class="source" tabindex="0"><code>theorem finite_norm_le (R : ℝ) : {g : L | ‖g‖ ≤ R}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L169">Source · L169 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7e2a29a374952f1b">
+<h3><a href="#d-7e2a29a374952f1b">TopComb.PeriodicMetrics.exists_rounding</a></h3>
+<p>There is a map from <code>V</code> to the lattice <code>L</code> that fixes the points of <code>L</code> and moves all points by at most a constant.</p><pre class="source" tabindex="0"><code>theorem exists_rounding :
+    ∃ (r : V → L) (D : ℝ), 0 ≤ D ∧ (∀ x, ‖(r x : V) - x‖ ≤ D) ∧ ∀ g : L, r g = g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L182">Source · L182 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0b9eba5372366fc7">
+<h3><a href="#d-0b9eba5372366fc7">TopComb.PeriodicMetrics.existsUnique_stableNorm</a></h3>
+<p>The stable norm. For a seminorm <code>p</code> on a lattice <code>L</code> in <code>V</code> there is a unique seminorm on <code>V</code> whose value at every <code>g ∈ L</code> is the limit of <code>p (n • g) / n</code>. (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Proposition 8.5.3.)</p><pre class="source" tabindex="0"><code>theorem existsUnique_stableNorm : ∃! N : Seminorm ℝ V,
+    ∀ g : L, Tendsto (fun n : ℕ ↦ p (n • g) / n) atTop (𝓝 (N g))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L305">Source · L305 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PeriodicMetrics.lean#L21">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-215feaa6b58c10d3">
+<h3><a href="#d-215feaa6b58c10d3">TopComb.PeriodicMetrics.stableNorm</a></h3>
+<p>The stable norm of a seminorm <code>p</code> on a lattice <code>L</code> in <code>V</code>: the unique seminorm on <code>V</code> whose value at <code>g ∈ L</code> is the limit of <code>p (n • g) / n</code>.</p><pre class="source" tabindex="0"><code>noncomputable def stableNorm : Seminorm ℝ V := (existsUnique_stableNorm p).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd65ef377998e4ac">
+<h3><a href="#d-cd65ef377998e4ac">TopComb.PeriodicMetrics.tendsto_stableNorm</a></h3>
+<pre class="source" tabindex="0"><code>theorem tendsto_stableNorm (g : L) :
+    Tendsto (fun n : ℕ ↦ p (n • g) / n) atTop (𝓝 (stableNorm p g))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L340">Source · L340 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6f66cb33dad39715">
+<h3><a href="#d-6f66cb33dad39715">TopComb.PeriodicMetrics.eq_stableNorm</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_stableNorm {N : Seminorm ℝ V}
+    (h : ∀ g : L, Tendsto (fun n : ℕ ↦ p (n • g) / n) atTop (𝓝 (N g))) : N = stableNorm p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L344">Source · L344 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f960051b035f901d">
+<h3><a href="#d-f960051b035f901d">TopComb.PeriodicMetrics.stableNorm_coe</a></h3>
+<pre class="source" tabindex="0"><code>theorem stableNorm_coe (g : L) : stableNorm p g = stableLimit p g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L348">Source · L348 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9d66c2aa6ea4498c">
+<h3><a href="#d-9d66c2aa6ea4498c">TopComb.PeriodicMetrics.eq_stableNorm_of_forall_eq</a></h3>
+<p>A seminorm with the values of <code>stableLimit p</code> on the lattice is the stable norm.</p><pre class="source" tabindex="0"><code>theorem eq_stableNorm_of_forall_eq {N : Seminorm ℝ V} (h : ∀ g : L, N g = stableLimit p g) :
+    N = stableNorm p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L352">Source · L352 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0be5265395cb8e38">
+<h3><a href="#d-0be5265395cb8e38">TopComb.PeriodicMetrics.stableNorm_le</a></h3>
+<p>The stable norm is at most the seminorm.</p><pre class="source" tabindex="0"><code>theorem stableNorm_le (g : L) : stableNorm p g ≤ p g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L357">Source · L357 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b24020bdccba7329">
+<h3><a href="#d-b24020bdccba7329">TopComb.PeriodicMetrics.stableNorm_congr</a></h3>
+<p>Seminorms with bounded difference have the same stable norm.</p><pre class="source" tabindex="0"><code>theorem stableNorm_congr {p q : AddGroupSeminorm L} {C : ℝ} (h : ∀ g, |p g - q g| ≤ C) :
+    stableNorm p = stableNorm q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L361">Source · L361 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-088d01c19f6a2115">
+<h3><a href="#d-088d01c19f6a2115">TopComb.PeriodicMetrics.tendsto_rounding_stableNorm</a></h3>
+<p>For a map <code>r : V → L</code> that moves all points by at most a constant, <code>p (r (k • x)) / k</code> converges to the stable norm of <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem tendsto_rounding_stableNorm {r : V → L} {D : ℝ} (hD : ∀ x, ‖(r x : V) - x‖ ≤ D)
+    (hr : ∀ g : L, r g = g) (x : V) :
+    Tendsto (fun k : ℕ ↦ p (r ((k : ℝ) • x)) / k) atTop (𝓝 (stableNorm p x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L367">Source · L367 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d7fc054e69fd3145">
+<h3><a href="#d-d7fc054e69fd3145">TopComb.PeriodicMetrics.exists_le_stableNorm_add</a></h3>
+<p>The seminorm and its stable norm are asymptotically equal, with an error that is small compared to the norm of <code>V</code>: for every <code>ε &gt; 0</code> there is a constant <code>C</code> with <code>p g ≤ stableNorm p g + ε * ‖g‖ + C</code> for all <code>g ∈ L</code>. The other inequality is <code>stableNorm_le</code>. (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Theorem 8.5.4 and Remark 8.5.6.)</p><pre class="source" tabindex="0"><code>theorem exists_le_stableNorm_add {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ g : L, p g ≤ stableNorm p g + ε * ‖g‖ + C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L382">Source · L382 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PeriodicMetrics.lean#L29">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-985f81ac6677c83f">
+<h3><a href="#d-985f81ac6677c83f">TopComb.PeriodicMetrics.exists_abs_sub_stableNorm_le</a></h3>
+<p>The difference of a seminorm and its stable norm is small compared to the norm: for every <code>ε &gt; 0</code> it is at most <code>ε * ‖g‖</code> for all <code>g ∈ L</code> outside of a ball.</p><pre class="source" tabindex="0"><code>theorem exists_abs_sub_stableNorm_le {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ R : ℝ, 0 &lt; R ∧ ∀ g : L, R ≤ ‖g‖ → |p g - stableNorm p g| ≤ ε * ‖g‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L442">Source · L442 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a0ddb1b5da4cf660">
+<h3><a href="#d-a0ddb1b5da4cf660">TopComb.PeriodicMetrics.tendsto_sub_stableNorm_div_norm</a></h3>
+<p><code>(p g - stableNorm p g) / ‖g‖</code> tends to zero for <code>g → ∞</code> in the lattice.</p><pre class="source" tabindex="0"><code>theorem tendsto_sub_stableNorm_div_norm :
+    Tendsto (fun g : L ↦ (p g - stableNorm p g) / ‖g‖) cofinite (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L454">Source · L454 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-88879b9842f4b0b8">
+<h3><a href="#d-88879b9842f4b0b8">TopComb.PeriodicMetrics.exists_mul_norm_le</a></h3>
+<p>A seminorm on <code>V</code> that is positive outside of <code>0</code> is bounded below by a multiple of the norm.</p><pre class="source" tabindex="0"><code>theorem exists_mul_norm_le {N : Seminorm ℝ V} (hN : ∀ x, N x = 0 → x = 0) :
+    ∃ c : ℝ, 0 &lt; c ∧ ∀ x, c * ‖x‖ ≤ N x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L470">Source · L470 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-81745e90fdca69ca">
+<h3><a href="#d-81745e90fdca69ca">TopComb.PeriodicMetrics.exists_abs_div_stableNorm_sub_one_le</a></h3>
+<p>If the stable norm is a norm, then <code>p g / stableNorm p g → 1</code> for <code>g → ∞</code> in the lattice. (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Theorem 8.5.4 (1).)</p><pre class="source" tabindex="0"><code>theorem exists_abs_div_stableNorm_sub_one_le (hN : ∀ x, stableNorm p x = 0 → x = 0) {ε : ℝ}
+    (hε : 0 &lt; ε) :
+    ∃ R : ℝ, ∀ g : L, R ≤ stableNorm p g → |p g / stableNorm p g - 1| ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PeriodicMetrics/StableNorm.lean#L489">Source · L489 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PeriodicMetrics.lean#L37">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.Module.ZLattice.Summable</span><span class="ref muted">Mathlib.Analysis.Subadditive</span><span class="ref muted">Mathlib.Analysis.Normed.Module.Seminorm.Basic</span><span class="ref muted">Mathlib.Analysis.Normed.Group.Seminorm</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PeriodicMetrics.AsymptoticCone/">TopComb.PeriodicMetrics.AsymptoticCone</a><a class="ref" href="../../modules/TopComb.PeriodicMetrics.BoundedDifference/">TopComb.PeriodicMetrics.BoundedDifference</a><a class="ref" href="../../modules/TopComb.SystolicGeometry.VolumeGrowth/">TopComb.SystolicGeometry.VolumeGrowth</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

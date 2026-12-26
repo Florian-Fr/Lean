@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CellPosets.CWPosets · TopComb</title>
+<meta name="description" content="Lean module TopComb.CellPosets.CWPosets of TopComb. CW posets. A.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CellPosets.CWPosets/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CellPosets.CWPosets">
+<meta property="og:description" content="Lean module TopComb.CellPosets.CWPosets of TopComb. CW posets. A.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CellPosets.CWPosets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CellPosets.CWPosets">
+<meta name="twitter:description" content="Lean module TopComb.CellPosets.CWPosets of TopComb. CW posets. A.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CWPosets</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>CW posets</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A. Björner calls a poset <code>P</code> with least element <code>⊥</code> a *CW poset* if it has a further element and if for every <code>x &gt; ⊥</code> the order complex of the open interval <code>(⊥, x)</code> is homeomorphic to a sphere. The finite CW posets are the face posets of the finite regular CW complexes, where the empty face is added as the least element.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CellPosets.CWPosets</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 4 of the 9 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-437ffcf316d2add5">
+<h3><a href="#d-437ffcf316d2add5">TopComb.CellPosets.IsCWPoset</a></h3>
+<p>CW posets (A. Björner): a poset with least element <code>⊥</code> and a further element, such that for every <code>x &gt; ⊥</code> the order complex of the open interval between <code>⊥</code> and <code>x</code> is homeomorphic to a sphere. For <code>n = 0</code> the sphere is empty; this is the case where <code>x</code> covers <code>⊥</code>.</p><pre class="source" tabindex="0"><code>def IsCWPoset (P : Type*) [PartialOrder P] [OrderBot P] : Prop :=
+  Nontrivial P ∧ ∀ x : P, ⊥ &lt; x → ∃ n : ℕ, Nonempty ((orderComplex (Ioo ⊥ x)).Realization ≃ₜ
+    sphere (0 : EuclideanSpace ℝ (Fin n)) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-437af2c9262b879e">
+<h3><a href="#d-437af2c9262b879e">TopComb.CellPosets.lowerIsoIoo</a></h3>
+<p>The elements below <code>q</code> in the poset without the least element.</p><pre class="source" tabindex="0"><code>def lowerIsoIoo {P : Type*} [PartialOrder P] [OrderBot P] (q : Ioi (⊥ : P)) :
+    Iio q ≃o Ioo ⊥ q.1 where
+  toFun p := ⟨p.1.1, p.1.2, p.2⟩
+  invFun p := ⟨⟨p.1, p.2.1⟩, p.2.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_rel_iff&#39; := Iff.rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4bfa1fb5d52dc40">
+<h3><a href="#d-f4bfa1fb5d52dc40">TopComb.CellPosets.nonempty_homeomorph_sphere_of_isEmpty</a></h3>
+<p>The order complex of the empty poset is the sphere of dimension <code>-1</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homeomorph_sphere_of_isEmpty (Q : Type*) [PartialOrder Q] [IsEmpty Q] :
+    Nonempty ((orderComplex Q).Realization ≃ₜ sphere (0 : EuclideanSpace ℝ (Fin 0)) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L66">Source · L66 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-47a06bb1220a5c69">
+<h3><a href="#d-47a06bb1220a5c69">TopComb.CellPosets.hasSphericalLowerIntervals_iff</a></h3>
+<p>The condition of the definition for the poset without the least element.</p><pre class="source" tabindex="0"><code>theorem hasSphericalLowerIntervals_iff {P : Type*} [PartialOrder P] [OrderBot P] :
+    HasSphericalLowerIntervals (Ioi (⊥ : P)) ↔ ∀ x : P, ⊥ &lt; x → ∃ n : ℕ,
+      Nonempty ((orderComplex (Ioo ⊥ x)).Realization ≃ₜ
+        sphere (0 : EuclideanSpace ℝ (Fin n)) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellPosets.lean#L50">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3c7ed09c8446ea20">
+<h3><a href="#d-3c7ed09c8446ea20">TopComb.CellPosets.HasSphericalLowerIntervals.of_orderIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasSphericalLowerIntervals.of_orderIso {Q Q&#39; : Type*} [PartialOrder Q] [PartialOrder Q&#39;]
+    (h : HasSphericalLowerIntervals Q) (e : Q ≃o Q&#39;) : HasSphericalLowerIntervals Q&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L90">Source · L90 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-9e124451c085253b">
+<h3><a href="#d-9e124451c085253b">TopComb.CellPosets.realizationHomeomorph_mem_cellFrontier_iff</a></h3>
+<p>The boundary of a closed cell consists of the simplices of smaller cells.</p><pre class="source" tabindex="0"><code>theorem realizationHomeomorph_mem_cellFrontier_iff (x : (orderComplex (FacePoset X)).Realization)
+    (F : FacePoset X) :
+    realizationHomeomorph X x ∈ cellFrontier F.dim F.cell ↔ ∀ e, x.1 e ≠ 0 → e &lt; F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L113">Source · L113 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c99824f3ff5869d4">
+<h3><a href="#d-c99824f3ff5869d4">TopComb.CellPosets.frontierHomeomorph</a></h3>
+<p>The boundary of a closed cell of a regular CW complex is a sphere.</p><pre class="source" tabindex="0"><code>def frontierHomeomorph {n : ℕ} (i : RelCWComplex.cell (univ : Set X) n) :
+    cellFrontier n i ≃ₜ sphere (0 : Fin n → ℝ) 1 where
+  toFun x := ⟨cellInv n i x.1, cellInv_mem_sphere i x.2⟩
+  invFun v := ⟨RelCWComplex.map n i v.1, v.1, v.2, rfl⟩
+  left_inv x := Subtype.ext
+    (map_cellInv i (RelCWComplex.cellFrontier_subset_closedCell _ _ x.2))
+  right_inv v := Subtype.ext (cellInv_map i (sphere_subset_closedBall v.2))
+  continuous_toFun := Continuous.subtype_mk (((continuousOn_cellInv i).mono
+    (RelCWComplex.cellFrontier_subset_closedCell _ _)).domRestrict) _
+  continuous_invFun := Continuous.subtype_mk (((RelCWComplex.continuousOn n i).mono
+    sphere_subset_closedBall).domRestrict) _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cf99fee1806723f">
+<h3><a href="#d-7cf99fee1806723f">TopComb.CellPosets.lowerFrontierHomeomorph</a></h3>
+<p>The boundary of a cell. The order complex of the closed cells that are properly contained in <code>F</code> is homeomorphic to the boundary of <code>F</code>.</p><pre class="source" tabindex="0"><code>def lowerFrontierHomeomorph (F : FacePoset X) :
+    (orderComplex (Iio F)).Realization ≃ₜ cellFrontier F.dim F.cell :=
+  letI := Classical.decEq (FacePoset X)
+  ((Nerve.orderComplexHomeomorph (OrderEmbedding.subtype (· ∈ Iio F))).trans
+    (Nerve.polyHomeomorph _ (K := orderComplex (FacePoset X)) fun _ h =&gt; h.1)).trans
+      ((realizationHomeomorph X).subtype fun x =&gt; by
+        rw [realizationHomeomorph_mem_cellFrontier_iff]
+        have h1 : x.1.support ∈ orderComplex (FacePoset X) := support_mem _ x
+        have h2 : range (OrderEmbedding.subtype (· ∈ Iio F)) = Iio F := Subtype.range_coe
+        change (x.1.support ∈ orderComplex (FacePoset X) ∧
+          (x.1.support : Set (FacePoset X)) ⊆ _) ↔ _
+        rw [h2, and_iff_right h1]
+        exact ⟨fun h e he =&gt; h (Finset.mem_coe.mpr (Finsupp.mem_support_iff.mpr he)),
+          fun h e he =&gt; h e (Finsupp.mem_support_iff.mp (Finset.mem_coe.mp he))⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellPosets.lean#L58">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eb5bf16b9b2ccd4e">
+<h3><a href="#d-eb5bf16b9b2ccd4e">TopComb.CellPosets.hasSphericalLowerIntervals_facePoset</a></h3>
+<p>The face poset of a regular CW complex has spherical lower intervals.</p><pre class="source" tabindex="0"><code>theorem hasSphericalLowerIntervals_facePoset : HasSphericalLowerIntervals (FacePoset X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L164">Source · L164 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellPosets.lean#L66">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-e9963e42b72f283d">
+<h3><a href="#d-e9963e42b72f283d">TopComb.CellPosets.isCWPoset_iff</a></h3>
+<p>Björner's characterization of the face posets of regular CW complexes (A. Björner, *Posets, regular CW complexes and Bruhat order*, 1984). A finite poset with least element is a CW poset if and only if the elements above the least element form the face poset of a nonempty finite regular CW complex.</p><pre class="source" tabindex="0"><code>theorem isCWPoset_iff {P : Type u} [PartialOrder P] [OrderBot P] [Finite P] :
+    IsCWPoset P ↔ ∃ (X : Type u) (_ : TopologicalSpace X) (_ : T2Space X)
+      (_ : CWComplex (univ : Set X)), Nonempty X ∧ CW.IsRegularCW (univ : Set X) ∧
+        RelCWComplex.Finite (univ : Set X) ∧ Nonempty (Ioi (⊥ : P) ≃o CW.FacePoset X)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L174">Source · L174 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellPosets.lean#L74">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d81bad8e3b4ec518">
+<h3><a href="#d-d81bad8e3b4ec518">TopComb.CellPosets.iooIccIso</a></h3>
+<p>The open interval below <code>x</code> in the closed interval.</p><pre class="source" tabindex="0"><code>def iooIccIso (x : P) [Fact (⊥ ≤ x)] : Ioo (⊥ : Icc ⊥ x) ⊤ ≃o Ioo ⊥ x where
+  toFun p := ⟨p.1.1, p.2.1, p.2.2⟩
+  invFun p := ⟨⟨p.1, p.2.1.le, p.2.2.le⟩, p.2.1, p.2.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_rel_iff&#39; := Iff.rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-191af3051e49651b">
+<h3><a href="#d-191af3051e49651b">TopComb.CellPosets.lowerProperIso</a></h3>
+<p>The elements below <code>q</code> in the proper part.</p><pre class="source" tabindex="0"><code>def lowerProperIso (q : Ioo (⊥ : P) ⊤) : Iio q ≃o Ioo ⊥ q.1 where
+  toFun p := ⟨p.1.1, p.1.2.1, p.2⟩
+  invFun p := ⟨⟨p.1, p.2.1, p.2.2.trans q.2.2⟩, p.2.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  map_rel_iff&#39; := Iff.rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cb9561208a3cb1f">
+<h3><a href="#d-5cb9561208a3cb1f">TopComb.CellPosets.exists_isShellable_Iio</a></h3>
+<p>In a poset whose order complex is shellable, the order complex of the elements below <code>q</code> is shellable, if there are such elements.</p><pre class="source" tabindex="0"><code>theorem exists_isShellable_Iio {Q : Type*} [PartialOrder Q] {d : ℕ}
+    (hQ : (orderComplex Q).IsShellable d) (q : Q) (hq : (Iio q).Nonempty) :
+    ∃ e, (orderComplex (Iio q)).IsShellable e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a763703f87eb4ac8">
+<h3><a href="#d-a763703f87eb4ac8">TopComb.CellPosets.hasSphericalLowerIntervals_of_isThinPoset</a></h3>
+<p>The lower intervals in a thin shellable poset are spheres.</p><pre class="source" tabindex="0"><code>theorem hasSphericalLowerIntervals_of_isThinPoset (hP : Order.IsThinPoset P) {d : ℕ}
+    (hshell : (orderComplex (Ioo (⊥ : P) ⊤)).IsShellable d) :
+    HasSphericalLowerIntervals (Ioo (⊥ : P) ⊤)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L244">Source · L244 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellPosets.lean#L82">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8b4b9c75e093e855">
+<h3><a href="#d-8b4b9c75e093e855">TopComb.CellPosets.exists_regular_sphere_of_isThinPoset</a></h3>
+<p>Thin shellable posets are face posets of regular CW spheres (A. Björner, 1984; G. Danaraj and V. Klee). Let <code>P</code> be a finite graded poset of rank <code>d + 2</code> with least and greatest element in which every interval of rank two has four elements, and suppose that the order complex of the open interval from <code>⊥</code> to <code>⊤</code> is shellable, for example by an EL- or a CL-labeling of <code>P</code>. Then this order complex is homeomorphic to the sphere of dimension <code>d</code>, and it has the structure of a regular CW complex whose face poset is the open interval.</p><pre class="source" tabindex="0"><code>theorem exists_regular_sphere_of_isThinPoset [Finite P] (hP : Order.IsThinPoset P) {d : ℕ}
+    (hrank : grade ℕ (⊤ : P) = grade ℕ (⊥ : P) + (d + 2))
+    (hshell : (orderComplex (Ioo (⊥ : P) ⊤)).IsShellable d) :
+    Nonempty ((orderComplex (Ioo (⊥ : P) ⊤)).Realization ≃ₜ
+      sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1) ∧
+    ∃ _ : CWComplex (univ : Set (orderComplex (Ioo (⊥ : P) ⊤)).Realization),
+      CW.IsRegularCW (univ : Set (orderComplex (Ioo (⊥ : P) ⊤)).Realization) ∧
+      RelCWComplex.Finite (univ : Set (orderComplex (Ioo (⊥ : P) ⊤)).Realization) ∧
+      Nonempty (Ioo (⊥ : P) ⊤ ≃o CW.FacePoset (orderComplex (Ioo (⊥ : P) ⊤)).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CellPosets/CWPosets.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellPosets.lean#L90">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/regular-cw-posets/">Recognizing regular CW complexes from posets</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.ShellableSphere/">PaperLib.AlgebraicTopology.SimplicialComplex.ShellableSphere</a><a class="ref" href="../../modules/TopComb.CellPosets.SphericalIntervals/">TopComb.CellPosets.SphericalIntervals</a><a class="ref" href="../../modules/TopComb.CohenMacaulay.Poset/">TopComb.CohenMacaulay.Poset</a><a class="ref" href="../../modules/TopComb.CohenMacaulay.Shellable/">TopComb.CohenMacaulay.Shellable</a><a class="ref" href="../../modules/TopComb.CW.BarycentricSubdivision/">TopComb.CW.BarycentricSubdivision</a><a class="ref" href="../../modules/TopComb.Nerve.FiberLemma/">TopComb.Nerve.FiberLemma</a></details>
+<details><summary>Directly imported by (7)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CellPosets.EuclideanRealization/">TopComb.CellPosets.EuclideanRealization</a><a class="ref" href="../../modules/TopComb.CellPosets.Overview/">TopComb.CellPosets.Overview</a><a class="ref" href="../../modules/TopComb.CellPosets.ShellableExamples/">TopComb.CellPosets.ShellableExamples</a><a class="ref" href="../../modules/TopComb.CellShelling.RegularCW/">TopComb.CellShelling.RegularCW</a><a class="ref" href="../../modules/TopComb.ConstructibleComplexes.RegularCells/">TopComb.ConstructibleComplexes.RegularCells</a><a class="ref" href="../../modules/TopComb.PolygonComplexes.Cells/">TopComb.PolygonComplexes.Cells</a><a class="ref" href="../../modules/TopologicalMethods.Section12.RegularComplexes/">TopologicalMethods.Section12.RegularComplexes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

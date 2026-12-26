@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Buildings.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.Buildings.Basic of TopComb. Buildings as sets with a Weyl distance. Let (W, S) be a Coxeter system, cs : CoxeterSystem M W with S = {s i | i ∈ B}.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Buildings.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Buildings.Basic">
+<meta property="og:description" content="Lean module TopComb.Buildings.Basic of TopComb. Buildings as sets with a Weyl distance. Let (W, S) be a Coxeter system, cs : CoxeterSystem M W with S = {s i | i ∈ B}.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Buildings.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Buildings.Basic">
+<meta name="twitter:description" content="Lean module TopComb.Buildings.Basic of TopComb. Buildings as sets with a Weyl distance. Let (W, S) be a Coxeter system, cs : CoxeterSystem M W with S = {s i | i ∈ B}.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Buildings as sets with a Weyl distance</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>(W, S)</code> be a Coxeter system, <code>cs : CoxeterSystem M W</code> with <code>S = {s i | i ∈ B}</code>. A building of type <code>(W, S)</code> is a set <code>C</code> of chambers with a function <code>δ : C × C → W</code>, the Weyl distance, that behaves like the relative position of two chambers in a Coxeter complex. This description of buildings goes back to J. Tits; the axioms are those in the book of P. Abramenko and K. S. Brown. Neither <code>W</code> nor the set of the chambers has to be finite.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Buildings.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 15 of the 21 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2071297e025a2fb7">
+<h3><a href="#d-2071297e025a2fb7">TopComb.Building</a></h3>
+<p>Buildings. A building of type <code>cs</code> with the set <code>C</code> of chambers is a function <code>dist : C → C → W</code>, the Weyl distance, with these properties: * <code>dist c d = 1</code> if and only if <code>c = d</code>; * if <code>dist c' c = s i</code>, then <code>dist c' d</code> is one of the elements <code>s i * dist c d</code> and <code>dist c d</code>; it is the first of them if <code>s i * dist c d</code> is longer than <code>dist c d</code>; * for all <code>c</code>, <code>d</code> and <code>i</code> there is <code>c'</code> with <code>dist c' c = s i</code> and <code>dist c' d = s i * dist c d</code>. See P. Abramenko and K. S. Brown, *Buildings: Theory and Applications*, Chapter 5.</p><pre class="source" tabindex="0"><code>structure Building (cs : CoxeterSystem M W) (C : Type*) where
+   
+  dist : C → C → W
+  dist_eq_one_iff : ∀ {c d : C}, dist c d = 1 ↔ c = d
+  dist_eq_or : ∀ {c c&#39; d : C} {i : B}, dist c&#39; c = cs.simple i →
+    dist c&#39; d = cs.simple i * dist c d ∨ dist c&#39; d = dist c d
+  dist_of_lt : ∀ {c c&#39; d : C} {i : B}, dist c&#39; c = cs.simple i →
+    cs.length (dist c d) &lt; cs.length (cs.simple i * dist c d) → dist c&#39; d = cs.simple i * dist c d
+  exists_dist : ∀ (c d : C) (i : B), ∃ c&#39;, dist c&#39; c = cs.simple i ∧
+    dist c&#39; d = cs.simple i * dist c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-683536602ecc1bb7">
+<h3><a href="#d-683536602ecc1bb7">TopComb.Building.dist_self</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem dist_self (c : C) : b.dist c c = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L75">Source · L75 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-4c269ba0032f39f7">
+<h3><a href="#d-4c269ba0032f39f7">TopComb.Building.exists_dist_symm</a></h3>
+<p>The first step of a minimal gallery: a left descent of <code>δ(c, d)</code> gives a chamber <code>c'</code> adjacent to <code>c</code> that is closer to <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem exists_dist_symm (c d : C) (i : B) : ∃ c&#39;, b.dist c&#39; c = cs.simple i ∧
+    b.dist c c&#39; = cs.simple i ∧ b.dist c&#39; d = cs.simple i * b.dist c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3bdaf82bb554ac16">
+<h3><a href="#d-3bdaf82bb554ac16">TopComb.Building.induction_left</a></h3>
+<p>Induction along minimal galleries, at the first chamber: if a property of <code>c</code> holds for <code>c = d</code> and passes from <code>c'</code> to an adjacent chamber <code>c</code> with <code>ℓ(δ(c, d)) = ℓ(δ(c', d)) + 1</code>, then it holds for all chambers.</p><pre class="source" tabindex="0"><code>theorem induction_left (d : C) {p : C → Prop} (h₁ : p d)
+    (h₂ : ∀ c c&#39; i, b.dist c c&#39; = cs.simple i → b.dist c&#39; c = cs.simple i →
+      b.dist c d = cs.simple i * b.dist c&#39; d →
+      cs.length (b.dist c d) = cs.length (b.dist c&#39; d) + 1 → p c&#39; → p c) (c : C) : p c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L93">Source · L93 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-10254d7782decb36">
+<h3><a href="#d-10254d7782decb36">TopComb.Building.dist_eq_mul_of_length_mul</a></h3>
+<p>Galleries can be joined: if the lengths of <code>δ(c, d)</code> and <code>δ(d, e)</code> add in the product, then <code>δ(c, e) = δ(c, d) δ(d, e)</code>.</p><pre class="source" tabindex="0"><code>theorem dist_eq_mul_of_length_mul {c d e : C}
+    (h : cs.length (b.dist c d * b.dist d e) = cs.length (b.dist c d) + cs.length (b.dist d e)) :
+    b.dist c e = b.dist c d * b.dist d e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L111">Source · L111 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-e5eabc63f76763eb">
+<h3><a href="#d-e5eabc63f76763eb">TopComb.Building.dist_comm</a></h3>
+<p>The Weyl distance is symmetric up to inversion: <code>δ(d, c) = δ(c, d)⁻¹</code>.</p><pre class="source" tabindex="0"><code>theorem dist_comm (c d : C) : b.dist d c = (b.dist c d)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Buildings.lean#L15">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c1763b474a361bca">
+<h3><a href="#d-c1763b474a361bca">TopComb.Building.dist_eq_or_right</a></h3>
+<p>The axiom on adjacent chambers for the second argument.</p><pre class="source" tabindex="0"><code>theorem dist_eq_or_right {c d d&#39; : C} {i : B} (h : b.dist d d&#39; = cs.simple i) :
+    b.dist c d&#39; = b.dist c d * cs.simple i ∨ b.dist c d&#39; = b.dist c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0badd9836f109915">
+<h3><a href="#d-0badd9836f109915">TopComb.Building.exists_dist_right</a></h3>
+<p>The axiom on the existence of adjacent chambers for the second argument.</p><pre class="source" tabindex="0"><code>theorem exists_dist_right (c d : C) (i : B) : ∃ d&#39;, b.dist d d&#39; = cs.simple i ∧
+    b.dist c d&#39; = b.dist c d * cs.simple i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L145">Source · L145 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-bfbfba2bf0b6d001">
+<h3><a href="#d-bfbfba2bf0b6d001">TopComb.Building.length_dist_triangle</a></h3>
+<p>The triangle inequality for the length of the Weyl distance.</p><pre class="source" tabindex="0"><code>theorem length_dist_triangle (c d e : C) :
+    cs.length (b.dist c e) ≤ cs.length (b.dist c d) + cs.length (b.dist d e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39638e7f82f5c434">
+<h3><a href="#d-39638e7f82f5c434">TopComb.Building.dist_eq_mul_of_length</a></h3>
+<p>If equality holds in the triangle inequality, then the Weyl distances multiply.</p><pre class="source" tabindex="0"><code>theorem dist_eq_mul_of_length {c d e : C}
+    (h : cs.length (b.dist c e) = cs.length (b.dist c d) + cs.length (b.dist d e)) :
+    b.dist c e = b.dist c d * b.dist d e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00c32ae95e4ce6ea">
+<h3><a href="#d-00c32ae95e4ce6ea">TopComb.Building.dist_mem_parabolic_trans</a></h3>
+<p>If <code>δ(c, d)</code> and <code>δ(d, e)</code> are in <code>W_J</code>, then <code>δ(c, e)</code> is in <code>W_J</code>.</p><pre class="source" tabindex="0"><code>theorem dist_mem_parabolic_trans {J : Set B} {c d e : C} (h₁ : b.dist c d ∈ cs.parabolic J)
+    (h₂ : b.dist d e ∈ cs.parabolic J) : b.dist c e ∈ cs.parabolic J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L182">Source · L182 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-741b3b838df8a06c">
+<h3><a href="#d-741b3b838df8a06c">TopComb.Building.residue</a></h3>
+<p>Residues. Two chambers are in the same residue of type <code>J</code> if their Weyl distance is in the standard parabolic subgroup <code>W_J</code>.</p><pre class="source" tabindex="0"><code>def residue (J : Set B) : Setoid C where
+  r c d := b.dist c d ∈ cs.parabolic J
+  iseqv := {
+    refl := fun c =&gt; by rw [b.dist_self]; exact one_mem _
+    symm := fun {c d} h =&gt; by rw [b.dist_comm c d]; exact inv_mem h
+    trans := b.dist_mem_parabolic_trans }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52e81701dc52485d">
+<h3><a href="#d-52e81701dc52485d">TopComb.Building.residue_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem residue_iff {J : Set B} {c d : C} :
+    b.residue J c d ↔ b.dist c d ∈ cs.parabolic J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L206">Source · L206 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-70cfea02b1ab5bcc">
+<h3><a href="#d-70cfea02b1ab5bcc">TopComb.Building.residue_iff_forall</a></h3>
+<p>The residue of type <code>J</code> is the intersection of the residues of type <code>B \ {i}</code> for <code>i ∉ J</code>.</p><pre class="source" tabindex="0"><code>theorem residue_iff_forall {J : Set B} {c d : C} :
+    b.residue J c d ↔ ∀ i ∉ J, b.residue {i}ᶜ c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L210">Source · L210 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-4e883ed11d270612">
+<h3><a href="#d-4e883ed11d270612">TopComb.Building.residue_empty_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem residue_empty_iff {c d : C} : b.residue ∅ c d ↔ c = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L213">Source · L213 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a368ddcfe5a0fca1">
+<h3><a href="#d-a368ddcfe5a0fca1">TopComb.Building.residue_singleton_iff</a></h3>
+<p>Different chambers in a residue of rank one have the Weyl distance <code>s i</code>.</p><pre class="source" tabindex="0"><code>theorem residue_singleton_iff {i : B} {c d : C} :
+    b.residue {i} c d ↔ c = d ∨ b.dist c d = cs.simple i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b6e06a5d0c8e2ea">
+<h3><a href="#d-3b6e06a5d0c8e2ea">TopComb.Building.complex</a></h3>
+<p>The simplicial complex of a building of type <code>(W, S)</code>. The vertices of type <code>i</code> are the residues of type <code>B \ {i}</code>. Vertices span a simplex if and only if these residues have a common chamber.</p><pre class="source" tabindex="0"><code>def complex : AbstractSimplicialComplex (ChamberSystem.Vertex fun i =&gt; b.residue {i}ᶜ) :=
+  ChamberSystem.complex fun i =&gt; b.residue {i}ᶜ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L242">Source · L242 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f06a66f0c72e1fa">
+<h3><a href="#d-1f06a66f0c72e1fa">TopComb.Building.face</a></h3>
+<p>The face of the chamber <code>c</code> with the set <code>I</code> of types. It corresponds to the residue of <code>c</code> of type <code>B \ I</code>.</p><pre class="source" tabindex="0"><code>abbrev face (c : C) (I : Finset B) : Finset (ChamberSystem.Vertex fun i =&gt; b.residue {i}ᶜ) :=
+  ChamberSystem.face (fun i =&gt; b.residue {i}ᶜ) c I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9974c74625a0796c">
+<h3><a href="#d-9974c74625a0796c">TopComb.Building.face_subset_face_iff</a></h3>
+<p>The faces of a building are its residues, with the reverse inclusion: the face of <code>c</code> of type <code>I</code> is contained in the face of <code>d</code> of type <code>J</code> if and only if <code>I ⊆ J</code> and <code>c</code>, <code>d</code> are in the same residue of type <code>B \ I</code>.</p><pre class="source" tabindex="0"><code>theorem face_subset_face_iff {c d : C} {I J : Finset B} :
+    b.face c I ⊆ b.face d J ↔ I ⊆ J ∧ b.residue (I : Set B)ᶜ c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L253">Source · L253 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1d3d5588be4cf3c1">
+<h3><a href="#d-1d3d5588be4cf3c1">TopComb.Building.facet</a></h3>
+<p>The facet of a chamber.</p><pre class="source" tabindex="0"><code>abbrev facet (c : C) : Finset (ChamberSystem.Vertex fun i =&gt; b.residue {i}ᶜ) :=
+  b.face c Finset.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L263">Source · L263 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50cc503a25bc4e3c">
+<h3><a href="#d-50cc503a25bc4e3c">TopComb.Building.facet_injective</a></h3>
+<p>The facets of the complex of a building are the chambers.</p><pre class="source" tabindex="0"><code>theorem facet_injective : Function.Injective b.facet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L267">Source · L267 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c66ac0244426ad06">
+<h3><a href="#d-c66ac0244426ad06">TopComb.Building.vertexAt_mem_facet_iff</a></h3>
+<p>The faces of the facet of <code>c</code> in the facet of <code>d</code>: the vertex of type <code>i</code> is shared if and only if <code>δ(c, d) ∈ W_{B \ {i}}</code>.</p><pre class="source" tabindex="0"><code>theorem vertexAt_mem_facet_iff {c d : C} {i : B} :
+    ChamberSystem.vertexAt (fun i =&gt; b.residue {i}ᶜ) c i ∈ b.facet d ↔ b.residue {i}ᶜ c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L273">Source · L273 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-4739ab0079039c77">
+<h3><a href="#d-4739ab0079039c77">TopComb.Building.WeakLE</a></h3>
+<p>The weak order of the chambers with least element <code>c₀</code>: <code>c ≤ d</code> if there is a minimal gallery from <code>c₀</code> to <code>d</code> that passes through <code>c</code>, that is, if <code>ℓ(δ(c₀, d)) = ℓ(δ(c₀, c)) + ℓ(δ(c, d))</code>.</p><pre class="source" tabindex="0"><code>def WeakLE (c₀ c d : C) : Prop :=
+  cs.length (b.dist c₀ d) = cs.length (b.dist c₀ c) + cs.length (b.dist c d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-482e5f85bc1995bb">
+<h3><a href="#d-482e5f85bc1995bb">TopComb.Building.WeakLE.length_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem WeakLE.length_le {c₀ c d : C} (h : b.WeakLE c₀ c d) :
+    cs.length (b.dist c₀ c) ≤ cs.length (b.dist c₀ d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef9a8a056f02adba">
+<h3><a href="#d-ef9a8a056f02adba">TopComb.Building.weakOrder</a></h3>
+<p>The weak order is a partial order. The chamber <code>c₀</code> is its least element.</p><pre class="source" tabindex="0"><code>def weakOrder (c₀ : C) : PartialOrder C where
+  le := b.WeakLE c₀
+  le_refl c := by simp [WeakLE]
+  le_trans c d e h₁ h₂ := by
+    have h₃ := b.length_dist_triangle c d e
+    have h₄ := b.length_dist_triangle c₀ c e
+    simp only [WeakLE] at *
+    omega
+  le_antisymm c d h₁ h₂ := by
+    simp only [WeakLE] at *
+    exact b.dist_eq_one_iff.mp (cs.length_eq_zero_iff.mp (by omega))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9eca80981678de13">
+<h3><a href="#d-9eca80981678de13">TopComb.Building.weakLE_bot</a></h3>
+<pre class="source" tabindex="0"><code>theorem weakLE_bot (c₀ c : C) : b.WeakLE c₀ c₀ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6ccb4639889e92d">
+<h3><a href="#d-e6ccb4639889e92d">TopComb.Building.exists_weakLE_of_mem_descentSet</a></h3>
+<p>A descent <code>i</code> of <code>δ(c₀, c)</code> gives a chamber below <code>c</code> in the residue of rank one of type <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem exists_weakLE_of_mem_descentSet {c₀ c : C} {i : B}
+    (hi : i ∈ descentSet cs (b.dist c₀ c)) : ∃ c&#39;, b.dist c c&#39; = cs.simple i ∧
+      b.dist c₀ c&#39; = b.dist c₀ c * cs.simple i ∧ b.WeakLE c₀ c&#39; c ∧
+        cs.length (b.dist c₀ c&#39;) + 1 = cs.length (b.dist c₀ c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L310">Source · L310 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-37e7b8b75a526d0c">
+<h3><a href="#d-37e7b8b75a526d0c">TopComb.Building.weakLE_of_disjoint</a></h3>
+<p>The first chamber of a residue. If no element of <code>J</code> is a descent of <code>δ(c₀, c)</code>, then <code>c</code> is the least element of its residue of type <code>J</code> in the weak order with least element <code>c₀</code>.</p><pre class="source" tabindex="0"><code>theorem weakLE_of_disjoint {c₀ c d : C} {J : Set B}
+    (hJ : Disjoint (descentSet cs (b.dist c₀ c)) J) (h : b.residue J c d) : b.WeakLE c₀ c d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Buildings/Basic.lean#L323">Source · L323 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CoxeterComplex.Parabolic/">TopComb.CoxeterComplex.Parabolic</a><a class="ref" href="../../modules/TopComb.CoxeterComplex.ChamberComplex/">TopComb.CoxeterComplex.ChamberComplex</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Buildings.Shelling/">TopComb.Buildings.Shelling</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

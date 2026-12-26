@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.VanKampen.Cohomology · TopComb</title>
+<meta name="description" content="Lean module TopComb.VanKampen.Cohomology of TopComb. Equivariant cohomology of deleted products with twisted coefficients. Let Π = Π_r^{d₁,…,d_r}(K) be the deleted product of a complex K (cells: the r-tuples of pairwise disjoint faces whose …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.VanKampen.Cohomology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.VanKampen.Cohomology">
+<meta property="og:description" content="Lean module TopComb.VanKampen.Cohomology of TopComb. Equivariant cohomology of deleted products with twisted coefficients. Let Π = Π_r^{d₁,…,d_r}(K) be the deleted product of a complex K (cells: the r-tuples of pairwise disjoint faces whose …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.VanKampen.Cohomology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.VanKampen.Cohomology">
+<meta name="twitter:description" content="Lean module TopComb.VanKampen.Cohomology of TopComb. Equivariant cohomology of deleted products with twisted coefficients. Let Π = Π_r^{d₁,…,d_r}(K) be the deleted product of a complex K (cells: the r-tuples of pairwise disjoint faces whose …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Cohomology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Equivariant cohomology of deleted products with twisted coefficients</h1>
+<div class="chips"><a href="../../topics/unknotting/" class="method">Embeddings and unknotting</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>Π = Π_r^{d₁,…,d_r}(K)</code> be the deleted product of a complex <code>K</code> (cells: the <code>r</code>-tuples of pairwise disjoint faces whose dimensions fit <code>(d₁, …, d_r)</code>, <code>IsPiCell</code>), with the action of <code>𝔖_r</code> that permutes the factors, and let <code>A</code> be an abelian group on which <code>π</code> acts by <code>(sign π)^d</code>. <code>PL/Cochain.lean</code> and <code>PL/Coboundary.lean</code> treat the equivariant cellular cochains of <code>Π</code> for <code>A = ℤ</code> as functions on cells. This file defines the cohomology groups for every <code>A</code>:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.VanKampen.Cohomology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e66aa02a9a3f2807">
+<h3><a href="#d-e66aa02a9a3f2807">TopComb.VanKampen.equivariantCochains</a></h3>
+<p>The group <code>C^m_{𝔖_r}(Π_r^{d₁,…,d_r}(K); A)</code> of equivariant <code>m</code>-cochains with coefficients in <code>A</code>, on which <code>π</code> acts by <code>(sign π)^d</code>: functions on tuples of vertex sets that vanish off the <code>m</code>-cells, with <code>c (π • μ) = twist d π μ • c μ</code>.</p><pre class="source" tabindex="0"><code>def equivariantCochains (K : Cx N) (dd : Fin r → ℕ) (d m : ℕ) (A : Type*) [AddCommGroup A] :
+    AddSubgroup ((Fin r → Finset (Fin (N + 1))) → A) where
+  carrier := {c | (∀ μ, ¬ IsCell K dd m μ → c μ = 0) ∧
+    ∀ π μ, c (tupAct π μ) = twist d π μ • c μ}
+  zero_mem&#39; := ⟨fun _ _ =&gt; rfl, fun _ _ =&gt; by simp⟩
+  add_mem&#39; := fun {a b} ha hb =&gt;
+    ⟨fun μ hμ =&gt; by simp [ha.1 μ hμ, hb.1 μ hμ], fun π μ =&gt; by simp [ha.2 π μ, hb.2 π μ]⟩
+  neg_mem&#39; := fun {a} ha =&gt; ⟨fun μ hμ =&gt; by simp [ha.1 μ hμ], fun π μ =&gt; by simp [ha.2 π μ]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8852ebf178b87b03">
+<h3><a href="#d-8852ebf178b87b03">TopComb.VanKampen.mem_equivariantCochains_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_equivariantCochains_iff {K : Cx N} {dd : Fin r → ℕ} {d m : ℕ}
+    {c : (Fin r → Finset (Fin (N + 1))) → A} :
+    c ∈ equivariantCochains K dd d m A ↔ (∀ μ, ¬ IsCell K dd m μ → c μ = 0) ∧
+      ∀ π μ, c (tupAct π μ) = twist d π μ • c μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-214214d7e54e46ef">
+<h3><a href="#d-214214d7e54e46ef">TopComb.VanKampen.mem_equivariantCochains_int_iff</a></h3>
+<p>For integer coefficients the equivariant cochains are those of <code>PL/Cochain.lean</code>.</p><pre class="source" tabindex="0"><code>theorem mem_equivariantCochains_int_iff {K : Cx N} {dd : Fin r → ℕ} {d m : ℕ}
+    {c : Cochain r N} :
+    c ∈ equivariantCochains K dd d m ℤ ↔ IsCochain K dd m c ∧ IsEquivariant d c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a3285adc3b0064a">
+<h3><a href="#d-0a3285adc3b0064a">TopComb.VanKampen.coboundaryMap</a></h3>
+<p>The coboundary <code>(δ c)(ν) = c(∂ν)</code> for coefficients in <code>A</code>; for <code>A = ℤ</code> it is <code>cobdry</code> (<code>coboundaryMap_int</code>).</p><pre class="source" tabindex="0"><code>def coboundaryMap (K : Cx N) (dd : Fin r → ℕ) (A : Type*) [AddCommGroup A] :
+    ((Fin r → Finset (Fin (N + 1))) → A) →+ ((Fin r → Finset (Fin (N + 1))) → A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-37319845a19ffb6c">
+<h3><a href="#d-37319845a19ffb6c">TopComb.VanKampen.coboundaryMap_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem coboundaryMap_apply (K : Cx N) (dd : Fin r → ℕ) (c : (Fin r → Finset (Fin (N + 1))) → A)
+    (ν : Fin r → Finset (Fin (N + 1))) :
+    coboundaryMap K dd A c ν = if IsPiCell K dd ν then
+      ∑ i, ∑ v ∈ ν i, if 2 ≤ #(ν i) then incid ν i v • c (delFacet ν i v) else 0 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95eab224ba16408c">
+<h3><a href="#d-95eab224ba16408c">TopComb.VanKampen.coboundaryMap_int</a></h3>
+<pre class="source" tabindex="0"><code>theorem coboundaryMap_int (K : Cx N) (dd : Fin r → ℕ) (c : Cochain r N) :
+    coboundaryMap K dd ℤ c = cobdry K dd c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1630120ce3e63fec">
+<h3><a href="#d-1630120ce3e63fec">TopComb.VanKampen.coboundaryMap_eq_sum</a></h3>
+<p>The matrix of the coboundary: <code>δ c = ∑_μ (δ e_μ) • c μ</code> for the integral cochains <code>e_μ</code>.</p><pre class="source" tabindex="0"><code>theorem coboundaryMap_eq_sum (K : Cx N) (dd : Fin r → ℕ)
+    (c : (Fin r → Finset (Fin (N + 1))) → A) (ν : Fin r → Finset (Fin (N + 1))) :
+    coboundaryMap K dd A c ν = ∑ μ, cobdry K dd (Pi.single μ (1 : ℤ)) ν • c μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f5481fb10336b35">
+<h3><a href="#d-3f5481fb10336b35">TopComb.VanKampen.coboundaryMap_coboundaryMap</a></h3>
+<p><code>δ ∘ δ = 0</code>.</p><pre class="source" tabindex="0"><code>theorem coboundaryMap_coboundaryMap (K : Cx N) (dd : Fin r → ℕ)
+    (c : (Fin r → Finset (Fin (N + 1))) → A) :
+    coboundaryMap K dd A (coboundaryMap K dd A c) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/VanKampen.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2edb83a497c8ff76">
+<h3><a href="#d-2edb83a497c8ff76">TopComb.VanKampen.coboundaryMap_mem</a></h3>
+<p><code>δ</code> preserves equivariance and raises the degree by one.</p><pre class="source" tabindex="0"><code>theorem coboundaryMap_mem {K : Cx N} {dd : Fin r → ℕ} {d m : ℕ}
+    {c : (Fin r → Finset (Fin (N + 1))) → A} (hc : c ∈ equivariantCochains K dd d m A) :
+    coboundaryMap K dd A c ∈ equivariantCochains K dd d (m + 1) A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-609abc218d19efc7">
+<h3><a href="#d-609abc218d19efc7">TopComb.VanKampen.cocycles</a></h3>
+<p>The equivariant <code>m</code>-cocycles.</p><pre class="source" tabindex="0"><code>def cocycles (K : Cx N) (dd : Fin r → ℕ) (d m : ℕ) (A : Type*) [AddCommGroup A] :
+    AddSubgroup ((Fin r → Finset (Fin (N + 1))) → A) :=
+  equivariantCochains K dd d m A ⊓ (coboundaryMap K dd A).ker</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80136a87a6e33069">
+<h3><a href="#d-80136a87a6e33069">TopComb.VanKampen.coboundaries</a></h3>
+<p>The coboundaries of equivariant <code>(m - 1)</code>-cochains (<code>0</code> for <code>m = 0</code>).</p><pre class="source" tabindex="0"><code>def coboundaries (K : Cx N) (dd : Fin r → ℕ) (d : ℕ) (m : ℕ) (A : Type*) [AddCommGroup A] :
+    AddSubgroup ((Fin r → Finset (Fin (N + 1))) → A) :=
+  match m with
+  | 0 =&gt; ⊥
+  | m + 1 =&gt; (equivariantCochains K dd d m A).map (coboundaryMap K dd A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddfe1a64ee06a1dd">
+<h3><a href="#d-ddfe1a64ee06a1dd">TopComb.VanKampen.mem_cocycles_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cocycles_iff {K : Cx N} {dd : Fin r → ℕ} {d m : ℕ}
+    {c : (Fin r → Finset (Fin (N + 1))) → A} :
+    c ∈ cocycles K dd d m A ↔
+      c ∈ equivariantCochains K dd d m A ∧ coboundaryMap K dd A c = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4b50a9bc367ea82">
+<h3><a href="#d-c4b50a9bc367ea82">TopComb.VanKampen.mem_coboundaries_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_coboundaries_iff {K : Cx N} {dd : Fin r → ℕ} {d m : ℕ} (hm : 1 ≤ m)
+    {c : (Fin r → Finset (Fin (N + 1))) → A} :
+    c ∈ coboundaries K dd d m A ↔
+      ∃ b ∈ equivariantCochains K dd d (m - 1) A, coboundaryMap K dd A b = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db1dd734101d5f17">
+<h3><a href="#d-db1dd734101d5f17">TopComb.VanKampen.coboundaries_le_cocycles</a></h3>
+<pre class="source" tabindex="0"><code>theorem coboundaries_le_cocycles (K : Cx N) (dd : Fin r → ℕ) (d m : ℕ) :
+    coboundaries K dd d m A ≤ cocycles K dd d m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7badc6bd2097c604">
+<h3><a href="#d-7badc6bd2097c604">TopComb.VanKampen.EquivariantCohomology</a></h3>
+<p>The equivariant cohomology group <code>H^m_{𝔖_r}(Π_r^{d₁,…,d_r}(K); A)</code>, where <code>π ∈ 𝔖_r</code> acts on the coefficients <code>A</code> by <code>(sign π)^d</code>; equivalently, the cohomology of the quotient <code>Π_r^{d₁,…,d_r}(K)/𝔖_r</code> with coefficients in <code>A</code> twisted by <code>sign^d</code>.</p><pre class="source" tabindex="0"><code>def EquivariantCohomology (K : Cx N) (dd : Fin r → ℕ) (d m : ℕ) (A : Type*) [AddCommGroup A] :
+    Type _ :=
+  cocycles K dd d m A ⧸ (coboundaries K dd d m A).addSubgroupOf (cocycles K dd d m A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efa274800adcd96c">
+<h3><a href="#d-efa274800adcd96c">TopComb.VanKampen.EquivariantCohomology.mk</a></h3>
+<p>The class of a cocycle.</p><pre class="source" tabindex="0"><code>def mk : cocycles K dd d m A →+ EquivariantCohomology K dd d m A :=
+  QuotientAddGroup.mk&#39; _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c9b3bc834a2d813">
+<h3><a href="#d-6c9b3bc834a2d813">TopComb.VanKampen.EquivariantCohomology.mk_surjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_surjective : Function.Surjective (mk (K := K) (dd := dd) (d := d) (m := m) (A := A))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82ec3c113b52c905">
+<h3><a href="#d-82ec3c113b52c905">TopComb.VanKampen.EquivariantCohomology.mk_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_eq_zero_iff {c : cocycles K dd d m A} :
+    mk c = 0 ↔ c.1 ∈ coboundaries K dd d m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97322860ef1a130f">
+<h3><a href="#d-97322860ef1a130f">TopComb.VanKampen.EquivariantCohomology.mk_eq_mk_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mk_eq_mk_iff {c c&#39; : cocycles K dd d m A} :
+    mk c = mk c&#39; ↔ c.1 - c&#39;.1 ∈ coboundaries K dd d m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L226">Source · L226 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bc2e0308dae69f54">
+<h3><a href="#d-bc2e0308dae69f54">TopComb.VanKampen.EquivariantCohomology.mk_eq_zero_iff_isEqCoboundary</a></h3>
+<p>For integer coefficients the class of a cocycle of positive degree vanishes exactly when it is an equivariant coboundary in the sense of <code>IsEqCoboundary</code>.</p><pre class="source" tabindex="0"><code>theorem mk_eq_zero_iff_isEqCoboundary (hm : 1 ≤ m) {c : cocycles K dd d m ℤ} :
+    mk c = 0 ↔ IsEqCoboundary K dd d (m - 1) c.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L233">Source · L233 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/VanKampen.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d7fe69f333a494f5">
+<h3><a href="#d-d7fe69f333a494f5">TopComb.VanKampen.EquivariantCohomology.comp_mem_equivariantCochains</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_mem_equivariantCochains (φ : A →+ B) {c : (Fin r → Finset (Fin (N + 1))) → A}
+    (hc : c ∈ equivariantCochains K dd d m A) :
+    (fun μ =&gt; φ (c μ)) ∈ equivariantCochains K dd d m B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b82e88f21e911c9">
+<h3><a href="#d-4b82e88f21e911c9">TopComb.VanKampen.EquivariantCohomology.coboundaryMap_comp</a></h3>
+<pre class="source" tabindex="0"><code>theorem coboundaryMap_comp (φ : A →+ B) (c : (Fin r → Finset (Fin (N + 1))) → A) :
+    coboundaryMap K dd B (fun μ =&gt; φ (c μ)) = fun μ =&gt; φ (coboundaryMap K dd A c μ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c758906b2aa8bc7">
+<h3><a href="#d-0c758906b2aa8bc7">TopComb.VanKampen.EquivariantCohomology.mapCocycles</a></h3>
+<p>The map on cocycles induced by a homomorphism of the coefficients.</p><pre class="source" tabindex="0"><code>def mapCocycles (φ : A →+ B) : cocycles K dd d m A →+ cocycles K dd d m B where
+  toFun c := ⟨fun μ =&gt; φ (c.1 μ), comp_mem_equivariantCochains φ c.2.1, by
+    have h : coboundaryMap K dd A c.1 = 0 := c.2.2
+    change coboundaryMap K dd B _ = 0
+    rw [coboundaryMap_comp, h]
+    funext μ
+    simp⟩
+  map_zero&#39; := Subtype.ext (funext fun _ =&gt; map_zero φ)
+  map_add&#39; _ _ := Subtype.ext (funext fun _ =&gt; map_add φ _ _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-564d369ca766c814">
+<h3><a href="#d-564d369ca766c814">TopComb.VanKampen.EquivariantCohomology.map</a></h3>
+<p>The map in cohomology induced by a homomorphism of the coefficients.</p><pre class="source" tabindex="0"><code>def map (φ : A →+ B) : EquivariantCohomology K dd d m A →+ EquivariantCohomology K dd d m B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-570f1ee2f6ca16e3">
+<h3><a href="#d-570f1ee2f6ca16e3">TopComb.VanKampen.EquivariantCohomology.map_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_mk (φ : A →+ B) (c : cocycles K dd d m A) : map φ (mk c) = mk (mapCocycles φ c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e61e3354c068e06e">
+<h3><a href="#d-e61e3354c068e06e">TopComb.VanKampen.restrictCochain</a></h3>
+<p>The restriction of a cochain to the cells of <code>Π_r^{dd'}(K')</code>.</p><pre class="source" tabindex="0"><code>def restrictCochain (K&#39; : Cx N) (dd&#39; : Fin r → ℕ) (A : Type*) [AddCommGroup A] :
+    ((Fin r → Finset (Fin (N + 1))) → A) →+ ((Fin r → Finset (Fin (N + 1))) → A) where
+  toFun c μ := if IsPiCell K&#39; dd&#39; μ then c μ else 0
+  map_zero&#39; := by
+    funext μ
+    simp
+  map_add&#39; c c&#39; := by
+    funext μ
+    simp only [Pi.add_apply]
+    split_ifs &lt;;&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4237a6cb43310e4f">
+<h3><a href="#d-4237a6cb43310e4f">TopComb.VanKampen.restrictCochain_of_cell</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictCochain_of_cell {μ : Fin r → Finset (Fin (N + 1))} (hμ : IsPiCell K&#39; dd&#39; μ)
+    (c : (Fin r → Finset (Fin (N + 1))) → A) : restrictCochain K&#39; dd&#39; A c μ = c μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b74665fe5ae9d46">
+<h3><a href="#d-5b74665fe5ae9d46">TopComb.VanKampen.restrictCochain_of_not_cell</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictCochain_of_not_cell {μ : Fin r → Finset (Fin (N + 1))} (hμ : ¬ IsPiCell K&#39; dd&#39; μ)
+    (c : (Fin r → Finset (Fin (N + 1))) → A) : restrictCochain K&#39; dd&#39; A c μ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6b22f31016efb76">
+<h3><a href="#d-d6b22f31016efb76">TopComb.VanKampen.restrictCochain_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictCochain_mem {c : (Fin r → Finset (Fin (N + 1))) → A}
+    (hc : c ∈ equivariantCochains K dd d m A) :
+    restrictCochain K&#39; dd&#39; A c ∈ equivariantCochains K&#39; dd&#39; d m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caf75cb0ab16f818">
+<h3><a href="#d-caf75cb0ab16f818">TopComb.VanKampen.coboundaryMap_restrictCochain</a></h3>
+<pre class="source" tabindex="0"><code>theorem coboundaryMap_restrictCochain (h : ∀ μ, IsPiCell K&#39; dd&#39; μ → IsPiCell K dd μ)
+    (c : (Fin r → Finset (Fin (N + 1))) → A) :
+    coboundaryMap K&#39; dd&#39; A (restrictCochain K&#39; dd&#39; A c) =
+      restrictCochain K&#39; dd&#39; A (coboundaryMap K dd A c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-709e47ded42e2a6a">
+<h3><a href="#d-709e47ded42e2a6a">TopComb.VanKampen.restrictCocycles</a></h3>
+<p>The restriction of cocycles to a subcomplex.</p><pre class="source" tabindex="0"><code>def restrictCocycles (h : ∀ μ, IsPiCell K&#39; dd&#39; μ → IsPiCell K dd μ) :
+    cocycles K dd d m A →+ cocycles K&#39; dd&#39; d m A where
+  toFun c := ⟨restrictCochain K&#39; dd&#39; A c.1, restrictCochain_mem c.2.1, by
+    have h0 : coboundaryMap K dd A c.1 = 0 := c.2.2
+    change coboundaryMap K&#39; dd&#39; A _ = 0
+    rw [coboundaryMap_restrictCochain h, h0, map_zero]⟩
+  map_zero&#39; := Subtype.ext (map_zero _)
+  map_add&#39; _ _ := Subtype.ext (map_add _ _ _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6cad3aac6493d3d9">
+<h3><a href="#d-6cad3aac6493d3d9">TopComb.VanKampen.EquivariantCohomology.restrict</a></h3>
+<p>The restriction homomorphism <code>H^m_{𝔖_r}(Π; A) → H^m_{𝔖_r}(Π'; A)</code> when every cell of <code>Π' = Π_r^{dd'}(K')</code> is a cell of <code>Π = Π_r^{dd}(K)</code>.</p><pre class="source" tabindex="0"><code>def EquivariantCohomology.restrict (h : ∀ μ, IsPiCell K&#39; dd&#39; μ → IsPiCell K dd μ) :
+    EquivariantCohomology K dd d m A →+ EquivariantCohomology K&#39; dd&#39; d m A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L356">Source · L356 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd41a1fe93262a9d">
+<h3><a href="#d-fd41a1fe93262a9d">TopComb.VanKampen.EquivariantCohomology.restrict_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem EquivariantCohomology.restrict_mk (h : ∀ μ, IsPiCell K&#39; dd&#39; μ → IsPiCell K dd μ)
+    (c : cocycles K dd d m A) :
+    EquivariantCohomology.restrict h (.mk c) = .mk (restrictCocycles h c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L374">Source · L374 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17a764f8fe9894f1">
+<h3><a href="#d-17a764f8fe9894f1">TopComb.VanKampen.EquivariantCohomology.map_restrict</a></h3>
+<p>Restriction commutes with changes of the coefficients.</p><pre class="source" tabindex="0"><code>theorem EquivariantCohomology.map_restrict (φ : A →+ B)
+    (h : ∀ μ, IsPiCell K&#39; dd&#39; μ → IsPiCell K dd μ) (x : EquivariantCohomology K dd d m A) :
+    map φ (restrict h x) = restrict h (map φ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L380">Source · L380 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/VanKampen.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6f1511d219791931">
+<h3><a href="#d-6f1511d219791931">TopComb.VanKampen.isPiCell_of_faces_subset</a></h3>
+<p>The cells of the deleted product of a subcomplex are cells of the deleted product.</p><pre class="source" tabindex="0"><code>theorem isPiCell_of_faces_subset (h : K&#39;.faces ⊆ K.faces) (μ : Fin r → Finset (Fin (N + 1)))
+    (hμ : IsPiCell K&#39; dd μ) : IsPiCell K dd μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/VanKampen/Cohomology.lean#L394">Source · L394 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PL.Coboundary/">TopComb.PL.Coboundary</a><span class="ref muted">Mathlib.Algebra.Module.BigOperators</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.VanKampen.GeneralPosition/">TopComb.VanKampen.GeneralPosition</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

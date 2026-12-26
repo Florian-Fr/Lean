@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CarnotCaratheodory.SmoothPaths · TopComb</title>
+<meta name="description" content="Lean module TopComb.CarnotCaratheodory.SmoothPaths of TopComb. Smooth admissible paths. Let V i be a family of vector fields on an open subset Ω of a finite-dimensional space E whose iterated brackets span E at each point.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CarnotCaratheodory.SmoothPaths/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CarnotCaratheodory.SmoothPaths">
+<meta property="og:description" content="Lean module TopComb.CarnotCaratheodory.SmoothPaths of TopComb. Smooth admissible paths. Let V i be a family of vector fields on an open subset Ω of a finite-dimensional space E whose iterated brackets span E at each point.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CarnotCaratheodory.SmoothPaths/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CarnotCaratheodory.SmoothPaths">
+<meta name="twitter:description" content="Lean module TopComb.CarnotCaratheodory.SmoothPaths of TopComb. Smooth admissible paths. Let V i be a family of vector fields on an open subset Ω of a finite-dimensional space E whose iterated brackets span E at each point.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SmoothPaths</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Smooth admissible paths</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>V i</code> be a family of vector fields on an open subset <code>Ω</code> of a finite-dimensional space <code>E</code> whose iterated brackets span <code>E</code> at each point. If <code>Ω</code> is connected, then any two points of <code>Ω</code> are joined by a path <code>γ</code> with <code>γ' = Σ uᵢ Vᵢ(γ)</code>, where <code>γ</code> is as smooth as the fields and the controls <code>uᵢ</code> are of class <code>C^∞</code> (<code>joinedByControls_of_isBracketGenerating</code>). In particular the paths of the theorem of Chow and Rashevsky need no corners.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CarnotCaratheodory.SmoothPaths</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 6 of the 7 measured in this module are used.</p><section class="declaration" data-item id="d-7c5fa30cb64834d4">
+<h3><a href="#d-7c5fa30cb64834d4">TopComb.CarnotCaratheodory.JoinedByControls</a></h3>
+<p>The points <code>x</code> and <code>y</code> are joined in <code>Ω</code> by a path with smooth controls: there are a path <code>γ</code> of class <code>C^n</code> in <code>Ω</code> and controls <code>u i</code> of class <code>C^∞</code>, which are zero for all <code>i</code> outside a finite set <code>J</code>, with <code>γ' = Σ uᵢ Vᵢ(γ)</code>. The path is <code>x</code> near <code>(-∞, 0]</code> and <code>y</code> near <code>[1, ∞)</code>.</p><pre class="source" tabindex="0"><code>def JoinedByControls (n : ℕ∞) (V : ι → E → E) (Ω : Set E) (x y : E) : Prop :=
+  ∃ (γ : ℝ → E) (J : Finset ι) (u : ι → ℝ → ℝ), ContDiff ℝ n γ ∧ (∀ i, ContDiff ℝ ∞ (u i)) ∧
+    (∀ i ∉ J, u i = 0) ∧ (∀ t, γ t ∈ Ω) ∧
+    (∀ t, HasDerivAt γ (∑ i ∈ J, u i t • V i (γ t)) t) ∧
+    ∃ η &gt; 0, (∀ t ≤ η, γ t = x ∧ ∀ i, u i t = 0) ∧ ∀ t ≥ 1 - η, γ t = y ∧ ∀ i, u i t = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd8f82d997d77197">
+<h3><a href="#d-cd8f82d997d77197">TopComb.CarnotCaratheodory.JoinedByControls.mem</a></h3>
+<p>The two ends of the path belong to the set.</p><pre class="source" tabindex="0"><code>theorem JoinedByControls.mem (h : JoinedByControls n V Ω x y) : x ∈ Ω ∧ y ∈ Ω</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d29818166974cadc">
+<h3><a href="#d-d29818166974cadc">TopComb.CarnotCaratheodory.JoinedByControls.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem JoinedByControls.refl (n : ℕ∞) (V : ι → E → E) (hx : x ∈ Ω) :
+    JoinedByControls n V Ω x x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L54">Source · L54 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9b59551ec1441bac">
+<h3><a href="#d-9b59551ec1441bac">TopComb.CarnotCaratheodory.JoinedByControls.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem JoinedByControls.symm (h : JoinedByControls n V Ω x y) : JoinedByControls n V Ω y x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L59">Source · L59 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-99dc12da2529b034">
+<h3><a href="#d-99dc12da2529b034">TopComb.CarnotCaratheodory.JoinedByControls.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem JoinedByControls.trans (h : JoinedByControls n V Ω x y) (h&#39; : JoinedByControls n V Ω y z) :
+    JoinedByControls n V Ω x z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L73">Source · L73 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d6d700f0056c93e1">
+<h3><a href="#d-d6d700f0056c93e1">TopComb.CarnotCaratheodory.contDiff_of_hasDerivAt_smul</a></h3>
+<p>A path with <code>c' = w v(c)</code> for a smooth function <code>w</code> and a field <code>v</code> of class <code>C^n</code> is of class <code>C^n</code>.</p><pre class="source" tabindex="0"><code>theorem contDiff_of_hasDerivAt_smul (hΩ : IsOpen Ω) {v : E → E} (hv : ContDiffOn ℝ n v Ω)
+    {w : ℝ → ℝ} (hw : ContDiff ℝ ∞ w) {c : ℝ → E} (hcΩ : ∀ t, c t ∈ Ω)
+    (hc : ∀ t, HasDerivAt c (w t • v (c t)) t) : ContDiff ℝ n c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L122">Source · L122 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-381dea3bae39b538">
+<h3><a href="#d-381dea3bae39b538">TopComb.CarnotCaratheodory.joinedByControls_of_integralCurve</a></h3>
+<p>The ends of an integral curve of one of the fields are joined by a path with smooth controls: change the parameter by a smooth function that is constant near <code>(-∞, 0]</code> and <code>[1, ∞)</code>.</p><pre class="source" tabindex="0"><code>theorem joinedByControls_of_integralCurve (hΩ : IsOpen Ω) {i : ι} (hv : ContDiffOn ℝ n (V i) Ω)
+    {γ : ℝ → E} {τ : ℝ} (h : ∀ s ∈ uIcc 0 τ, HasDerivAt γ (V i (γ s)) s ∧ γ s ∈ Ω) :
+    JoinedByControls n V Ω (γ 0) (γ τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L146">Source · L146 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6e87804b06282766">
+<h3><a href="#d-6e87804b06282766">TopComb.CarnotCaratheodory.joinedByControls_of_isBracketGenerating</a></h3>
+<p>The theorem of Chow and Rashevsky with smooth controls (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Theorem 5.4.6, Exercises 5.4.7 and 5.4.9). Let the iterated brackets of the fields <code>V i</code> of class <code>C^n</code>, <code>n ≥ 2</code>, span the finite-dimensional space at each point of the connected open set <code>Ω</code>. Then any two points of <code>Ω</code> are joined in <code>Ω</code> by a path <code>γ</code> of class <code>C^n</code> with <code>γ' = Σ uᵢ Vᵢ(γ)</code> for controls <code>u i</code> of class <code>C^∞</code>.</p><pre class="source" tabindex="0"><code>theorem joinedByControls_of_isBracketGenerating [FiniteDimensional ℝ E] (hΩ : IsOpen Ω)
+    (hconn : IsPreconnected Ω) (hn : 2 ≤ n) (hV : ∀ i, ContDiffOn ℝ n (V i) Ω)
+    (hspan : IsBracketGenerating V Ω) (hx : x ∈ Ω) (hy : y ∈ Ω) : JoinedByControls n V Ω x y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CarnotCaratheodory/SmoothPaths.lean#L202">Source · L202 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CarnotCaratheodory.lean#L91">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.CarnotCaratheodory.FinslerOn/">TopComb.CarnotCaratheodory.FinslerOn</a><span class="ref muted">Mathlib.Analysis.Calculus.ContDiff.Deriv</span><span class="ref muted">Mathlib.Analysis.Calculus.Deriv.Add</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.SmoothTransition</span><span class="ref muted">Mathlib.Tactic.Linarith</span><span class="ref muted">Mathlib.Tactic.Positivity</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CarnotCaratheodory.ManifoldPaths/">TopComb.CarnotCaratheodory.ManifoldPaths</a><a class="ref" href="../../modules/TopComb.CarnotCaratheodory.Overview/">TopComb.CarnotCaratheodory.Overview</a><a class="ref" href="../../modules/MetricGeometry.Chapter5.Section4ChowRashevsky/">MetricGeometry.Chapter5.Section4ChowRashevsky</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

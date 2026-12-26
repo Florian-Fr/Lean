@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FiberPolytopes.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.FiberPolytopes.Basic of TopComb. Fiber polytopes. Let P be a polytope in a finite-dimensional real vector space V and π : V → E a linear map such that the polytope π &#39;&#39; P has full dimension in E.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FiberPolytopes.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FiberPolytopes.Basic">
+<meta property="og:description" content="Lean module TopComb.FiberPolytopes.Basic of TopComb. Fiber polytopes. Let P be a polytope in a finite-dimensional real vector space V and π : V → E a linear map such that the polytope π &#39;&#39; P has full dimension in E.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FiberPolytopes.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FiberPolytopes.Basic">
+<meta name="twitter:description" content="Lean module TopComb.FiberPolytopes.Basic of TopComb. Fiber polytopes. Let P be a polytope in a finite-dimensional real vector space V and π : V → E a linear map such that the polytope π &#39;&#39; P has full dimension in E.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Fiber polytopes</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>P</code> be a polytope in a finite-dimensional real vector space <code>V</code> and <code>π : V → E</code> a linear map such that the polytope <code>π '' P</code> has full dimension in <code>E</code>. A section is a map <code>γ</code> from <code>π '' P</code> to <code>P</code> with <code>π (γ x) = x</code>. The fiber polytope <code>fiberPolytope μ P π</code> of Billera and Sturmfels is the set of the averages of the continuous sections over <code>π '' P</code>, the normalized Minkowski integral of the fibers.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FiberPolytopes.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d13ad2002a72a2df">
+<h3><a href="#d-d13ad2002a72a2df">TopComb.FiberPolytopes.IsSection</a></h3>
+<p>A section of the linear map <code>π</code> over the image of the set <code>P</code>, continuous on this image.</p><pre class="source" tabindex="0"><code>structure IsSection (P : Set V) (π : V →ₗ[ℝ] E) (γ : E → V) : Prop where
+  continuousOn : ContinuousOn γ (π &#39;&#39; P)
+  mem {x : E} : x ∈ π &#39;&#39; P → γ x ∈ P
+  map_eq {x : E} : x ∈ π &#39;&#39; P → π (γ x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bafef58fc186be8">
+<h3><a href="#d-5bafef58fc186be8">TopComb.FiberPolytopes.fiberPolytope</a></h3>
+<p>The fiber polytope of a polytope <code>P</code> and a linear map <code>π</code>: the set of the averages of the continuous sections of <code>π</code> over <code>π '' P</code>.</p><pre class="source" tabindex="0"><code>def fiberPolytope (μ : Measure E) (P : Set V) (π : V →ₗ[ℝ] E) : Set V :=
+  {v | ∃ γ : E → V, IsSection P π γ ∧ ⨍ x in π &#39;&#39; P, γ x ∂μ = v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-80e62090dcc7a024">
+<h3><a href="#d-80e62090dcc7a024">TopComb.FiberPolytopes.image_convexHull_range</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_convexHull_range (p : ι → V) (π : V →ₗ[ℝ] E) :
+    π &#39;&#39; convexHull ℝ (range p) = convexHull ℝ (range fun i =&gt; π (p i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d4f5c36c115236f">
+<h3><a href="#d-5d4f5c36c115236f">TopComb.FiberPolytopes.convex_fiberPolytope</a></h3>
+<pre class="source" tabindex="0"><code>theorem convex_fiberPolytope (hP : IsCompact P) (hc : Convex ℝ P) :
+    Convex ℝ (fiberPolytope μ P π)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a675dd48c0907b6">
+<h3><a href="#d-7a675dd48c0907b6">TopComb.FiberPolytopes.map_eq_average_of_mem_fiberPolytope</a></h3>
+<p>The fiber polytope lies in a fiber of the projection: all its points are mapped to the mean value of the identity over <code>π '' P</code>.</p><pre class="source" tabindex="0"><code>theorem map_eq_average_of_mem_fiberPolytope (hP : IsCompact P) {v : V}
+    (hv : v ∈ fiberPolytope μ P π) : π v = ⨍ x in π &#39;&#39; P, x ∂μ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c1fe5174ada93cab">
+<h3><a href="#d-c1fe5174ada93cab">TopComb.FiberPolytopes.fiberFactor</a></h3>
+<p>The factor between the secondary polytope and the fiber polytope of a simplex.</p><pre class="source" tabindex="0"><code>noncomputable def fiberFactor (Q : Set E) : ℝ := (((finrank ℝ E : ℝ) + 1) * μ.real Q)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d88dcc247ee17e9">
+<h3><a href="#d-7d88dcc247ee17e9">TopComb.FiberPolytopes.fiberFactor_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem fiberFactor_pos {a : ι → E} (ha : affineSpan ℝ (range a) = ⊤) :
+    0 &lt; fiberFactor μ (convexHull ℝ (range a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e043c5f594cb3e2">
+<h3><a href="#d-7e043c5f594cb3e2">TopComb.FiberPolytopes.gkzPoint_mem_fiberPolytope</a></h3>
+<p>A triangulation of the projected points gives a section; its average is a multiple of the point of the triangulation.</p><pre class="source" tabindex="0"><code>theorem gkzPoint_mem_fiberPolytope {T : Subdivision fun i =&gt; π (p i)} (hT : T.IsTriangulation) :
+    fiberFactor μ (convexHull ℝ (range fun i =&gt; π (p i))) • gkzPoint μ _ p T ∈
+      fiberPolytope μ (convexHull ℝ (range p)) π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70a3f64df819b1ed">
+<h3><a href="#d-70a3f64df819b1ed">TopComb.FiberPolytopes.lowerHull_le_apply</a></h3>
+<p>The value of a functional at a point of the polytope is at least the lower hull at its projection.</p><pre class="source" tabindex="0"><code>theorem lowerHull_le_apply (f : V →ₗ[ℝ] ℝ) {z : V} (hz : z ∈ convexHull ℝ (range p)) :
+    lowerHull (fun i =&gt; π (p i)) (fun i =&gt; f (p i)) (π z) ≤ f z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ae80aa3ac561645">
+<h3><a href="#d-9ae80aa3ac561645">TopComb.FiberPolytopes.average_mem_smul_secondaryImage</a></h3>
+<p>The average of an integrable section lies in the scaled image of the secondary polytope.</p><pre class="source" tabindex="0"><code>theorem average_mem_smul_secondaryImage (ha : affineSpan ℝ (range fun i =&gt; π (p i)) = ⊤) {γ : E → V}
+    (hγ : IntegrableOn γ (convexHull ℝ (range fun i =&gt; π (p i))) μ)
+    (hsec : ∀ᵐ x ∂μ, x ∈ convexHull ℝ (range fun i =&gt; π (p i)) →
+      γ x ∈ convexHull ℝ (range p) ∧ π (γ x) = x) :
+    ⨍ x in convexHull ℝ (range fun i =&gt; π (p i)), γ x ∂μ ∈
+      secondaryImage μ (fun i =&gt; π (p i))
+        fun i =&gt; fiberFactor μ (convexHull ℝ (range fun i =&gt; π (p i))) • p i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5481f7fe9d176ee8">
+<h3><a href="#d-5481f7fe9d176ee8">TopComb.FiberPolytopes.fiberPolytope_eq_secondaryImage</a></h3>
+<p>The fiber polytope is a linear image of the secondary polytope of the projected points, up to a factor.</p><pre class="source" tabindex="0"><code>theorem fiberPolytope_eq_secondaryImage (ha : affineSpan ℝ (range fun i =&gt; π (p i)) = ⊤) :
+    fiberPolytope μ (convexHull ℝ (range p)) π = secondaryImage μ (fun i =&gt; π (p i))
+      fun i =&gt; fiberFactor μ (convexHull ℝ (range fun i =&gt; π (p i))) • p i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L194">Source · L194 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-24f18c621c7c9dd4">
+<h3><a href="#d-24f18c621c7c9dd4">TopComb.FiberPolytopes.average_mem_fiberPolytope</a></h3>
+<p>Integrable sections, defined almost everywhere, have the same averages as continuous sections.</p><pre class="source" tabindex="0"><code>theorem average_mem_fiberPolytope (ha : affineSpan ℝ (range fun i =&gt; π (p i)) = ⊤) {γ : E → V}
+    (hγ : IntegrableOn γ (π &#39;&#39; convexHull ℝ (range p)) μ)
+    (hsec : ∀ᵐ x ∂μ, x ∈ π &#39;&#39; convexHull ℝ (range p) → γ x ∈ convexHull ℝ (range p) ∧ π (γ x) = x) :
+    ⨍ x in π &#39;&#39; convexHull ℝ (range p), γ x ∂μ ∈ fiberPolytope μ (convexHull ℝ (range p)) π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L215">Source · L215 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-556a2559aa9da9e1">
+<h3><a href="#d-556a2559aa9da9e1">TopComb.FiberPolytopes.isPolytope_fiberPolytope</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPolytope_fiberPolytope (ha : affineSpan ℝ (range fun i =&gt; π (p i)) = ⊤) :
+    Convex.IsPolytope (fiberPolytope μ (convexHull ℝ (range p)) π)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L223">Source · L223 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-34416b56432f3406">
+<h3><a href="#d-34416b56432f3406">TopComb.FiberPolytopes.isCoherent_smul_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCoherent_smul_iff {a : ι → E} {S : Subdivision a} {c : ℝ} (hc : 0 &lt; c) :
+    S.IsCoherent (fun i =&gt; c • p i) ↔ S.IsCoherent p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14cce74c49ce155c">
+<h3><a href="#d-14cce74c49ce155c">TopComb.FiberPolytopes.fiberFaceOrderIso</a></h3>
+<p>The theorem of Billera and Sturmfels: the nonempty faces of the fiber polytope are the coherent subdivisions of the projected points, ordered by refinement.</p><pre class="source" tabindex="0"><code>noncomputable def fiberFaceOrderIso (ha : affineSpan ℝ (range fun i =&gt; π (p i)) = ⊤) :
+    {S : Subdivision fun i =&gt; π (p i) // S.IsCoherent p} ≃o
+      {F : Set V // F ∈ PaperLib.polytopeFaces (fiberPolytope μ (convexHull ℝ (range p)) π)} :=
+  let e : {S : Subdivision fun i =&gt; π (p i) // S.IsCoherent p} ≃o {S : Subdivision fun i =&gt; π (p i) //
+      S.IsCoherent fun i =&gt; fiberFactor μ (convexHull ℝ (range fun i =&gt; π (p i))) • p i} :=
+    ⟨Equiv.subtypeEquivRight fun _ =&gt; (isCoherent_smul_iff (fiberFactor_pos μ ha)).symm, Iff.rfl⟩
+  (e.trans (secondaryImageFaceOrderIso μ _ ha)).trans
+    (Set.orderIsoOfEq _ _ (by rw [fiberPolytope_eq_secondaryImage μ ha]))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L241">Source · L241 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3db49bc56065c898">
+<h3><a href="#d-3db49bc56065c898">TopComb.FiberPolytopes.isFace_convexHull_of_mem_cells</a></h3>
+<p>The cells of a coherent subdivision are the projections of faces of the polytope: the convex hull of the points <code>p i</code> with <code>i</code> in the cell is a face, and the cell consists of all labels of points on this face.</p><pre class="source" tabindex="0"><code>theorem isFace_convexHull_of_mem_cells (hS : S.IsCoherent p) {C : Finset ι} (hC : C ∈ S.cells) :
+    Convex.IsFace (convexHull ℝ (range p)) (convexHull ℝ (p &#39;&#39; (C : Set ι))) ∧
+      ∀ i, p i ∈ convexHull ℝ (p &#39;&#39; (C : Set ι)) → i ∈ C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L254">Source · L254 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6a5012415179f9ee">
+<h3><a href="#d-6a5012415179f9ee">TopComb.FiberPolytopes.mem_vectorSpan_range_iff</a></h3>
+<p>The direction space of a finite set of points in terms of weights.</p><pre class="source" tabindex="0"><code>theorem mem_vectorSpan_range_iff {v : V} :
+    v ∈ vectorSpan ℝ (range p) ↔ ∃ z : ι → ℝ, ∑ i, z i = 0 ∧ ∑ i, z i • p i = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1316bdd927824fb0">
+<h3><a href="#d-1316bdd927824fb0">TopComb.FiberPolytopes.map_dependences</a></h3>
+<pre class="source" tabindex="0"><code>theorem map_dependences (p : ι → V) (π : V →ₗ[ℝ] E) {c : ℝ} (hc : c ≠ 0) :
+    (dependences fun i =&gt; π (p i)).map (Fintype.linearCombination ℝ fun i =&gt; c • p i) =
+      vectorSpan ℝ (range p) ⊓ LinearMap.ker π</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L340">Source · L340 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0638ce79dbf419c3">
+<h3><a href="#d-0638ce79dbf419c3">TopComb.FiberPolytopes.affineDim_fiberPolytope</a></h3>
+<p>The dimension of the fiber polytope is <code>dim P - dim (π '' P)</code>.</p><pre class="source" tabindex="0"><code>theorem affineDim_fiberPolytope (ha : affineSpan ℝ (range fun i =&gt; π (p i)) = ⊤) :
+    Convex.affineDim (fiberPolytope μ (convexHull ℝ (range p)) π) + finrank ℝ E =
+      Convex.affineDim (convexHull ℝ (range p))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L365">Source · L365 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-35310d4f995c87bb">
+<h3><a href="#d-35310d4f995c87bb">TopComb.FiberPolytopes.fiberPolytope_simplex</a></h3>
+<p>The secondary polytope is a fiber polytope: for the standard simplex and the linear map that sends its vertices to the points of the configuration, the fiber polytope is the secondary polytope, multiplied by a positive factor.</p><pre class="source" tabindex="0"><code>theorem fiberPolytope_simplex (a : ι → E) (ha : affineSpan ℝ (range a) = ⊤) :
+    fiberPolytope μ (convexHull ℝ (range fun i =&gt; (Pi.single i 1 : ι → ℝ)))
+        (Fintype.linearCombination ℝ a) =
+      fiberFactor μ (convexHull ℝ (range a)) • secondaryPolytope μ a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FiberPolytopes/Basic.lean#L397">Source · L397 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FiberPolytopes.lean#L45">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Subdivisions.SecondaryPolytope/">TopComb.Subdivisions.SecondaryPolytope</a><span class="ref muted">Mathlib.MeasureTheory.Integral.Average</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FiberPolytopes.Cube/">TopComb.FiberPolytopes.Cube</a><a class="ref" href="../../modules/TopComb.FiberPolytopes.Simplex/">TopComb.FiberPolytopes.Simplex</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

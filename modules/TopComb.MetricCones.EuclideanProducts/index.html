@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MetricCones.EuclideanProducts · TopComb</title>
+<meta name="description" content="Lean module TopComb.MetricCones.EuclideanProducts of TopComb. Direct products of metric spaces. The direct product of two metric spaces X and Y is Mathlib&#39;s WithLp 2 (X × Y), with the metric d² = d_X² + d_Y² (SplittingTheorem.prod_dist_sq).">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MetricCones.EuclideanProducts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MetricCones.EuclideanProducts">
+<meta property="og:description" content="Lean module TopComb.MetricCones.EuclideanProducts of TopComb. Direct products of metric spaces. The direct product of two metric spaces X and Y is Mathlib&#39;s WithLp 2 (X × Y), with the metric d² = d_X² + d_Y² (SplittingTheorem.prod_dist_sq).">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MetricCones.EuclideanProducts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MetricCones.EuclideanProducts">
+<meta name="twitter:description" content="Lean module TopComb.MetricCones.EuclideanProducts of TopComb. Direct products of metric spaces. The direct product of two metric spaces X and Y is Mathlib&#39;s WithLp 2 (X × Y), with the metric d² = d_X² + d_Y² (SplittingTheorem.prod_dist_sq).">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">EuclideanProducts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Direct products of metric spaces</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The direct product of two metric spaces <code>X</code> and <code>Y</code> is Mathlib's <code>WithLp 2 (X × Y)</code>, with the metric <code>d² = d_X² + d_Y²</code> (<code>SplittingTheorem.prod_dist_sq</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MetricCones.EuclideanProducts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 17 of the 18 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6479cdbcf2938545">
+<h3><a href="#d-6479cdbcf2938545">TopComb.MetricCones.normProdEquivWithLp</a></h3>
+<p>The direct product is the product with respect to the Euclidean norm.</p><pre class="source" tabindex="0"><code>def normProdEquivWithLp (X Y : Type*) [PseudoMetricSpace X] [PseudoMetricSpace Y] :
+    NormProd .euclidean X Y ≃ᵢ WithLp 2 (X × Y) where
+  toFun p := WithLp.toLp 2 (p.fst, p.snd)
+  invFun p := NormProd.mk _ p.fst p.snd
+  left_inv _ := rfl
+  right_inv _ := rfl
+  isometry_toFun := .of_dist_eq fun p q =&gt; by
+    rw [NormProd.dist_euclidean, ← Real.sqrt_sq (dist_nonneg (x := WithLp.toLp 2 (p.fst, p.snd))),
+      prod_dist_sq]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eca4ec7b441653b7">
+<h3><a href="#d-eca4ec7b441653b7">TopComb.MetricCones.prodIsometryHom</a></h3>
+<p>Pairs of isometries act on the direct product.</p><pre class="source" tabindex="0"><code>def prodIsometryHom : (X ≃ᵢ X) × (Y ≃ᵢ Y) →* (WithLp 2 (X × Y) ≃ᵢ WithLp 2 (X × Y)) where
+  toFun e := e.1.withLpProdCongr 2 e.2
+  map_one&#39; := rfl
+  map_mul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-104e28f97c5080f6">
+<h3><a href="#d-104e28f97c5080f6">TopComb.MetricCones.prodIsometryHom_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem prodIsometryHom_apply (e : (X ≃ᵢ X) × (Y ≃ᵢ Y)) (x : X) (y : Y) :
+    prodIsometryHom X Y e (WithLp.toLp 2 (x, y)) = WithLp.toLp 2 (e.1 x, e.2 y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L70">Source · L70 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-df4d93a27f904d93">
+<h3><a href="#d-df4d93a27f904d93">TopComb.MetricCones.prodIsometryHom_injective</a></h3>
+<p>The isometry group of the direct product of nonempty spaces contains an isomorphic copy of the product of the isometry groups.</p><pre class="source" tabindex="0"><code>theorem prodIsometryHom_injective [Nonempty X] [Nonempty Y] :
+    Function.Injective (prodIsometryHom X Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L19">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-aae8e3ab89251f28">
+<h3><a href="#d-aae8e3ab89251f28">TopComb.MetricCones.components_of_between</a></h3>
+<p>If <code>m</code> lies between <code>x</code> and <code>y</code> in the direct product, then the components of <code>m</code> lie between the components of <code>x</code> and <code>y</code>, and all distances are divided in the same ratio.</p><pre class="source" tabindex="0"><code>theorem components_of_between {x m y : WithLp 2 (X × Y)} (h : dist x m + dist m y = dist x y) :
+    (dist x.fst m.fst + dist m.fst y.fst = dist x.fst y.fst ∧
+      dist x.snd m.snd + dist m.snd y.snd = dist x.snd y.snd) ∧
+    dist x.fst m.fst * dist x y = dist x.fst y.fst * dist x m ∧
+    dist x.snd m.snd * dist x y = dist x.snd y.snd * dist x m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L124">Source · L124 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2244f2a4d9fd56fa">
+<h3><a href="#d-2244f2a4d9fd56fa">TopComb.MetricCones.IsShortestWithSpeed</a></h3>
+<p>The curve <code>γ</code> is a shortest path with the speed <code>v</code> on <code>I</code>: the distance of <code>γ s</code> and <code>γ t</code> is <code>v |s - t|</code>. For <code>v = 1</code> this is <code>LengthSpaces.IsShortestOn</code>.</p><pre class="source" tabindex="0"><code>def IsShortestWithSpeed {Z : Type*} [PseudoMetricSpace Z] (v : ℝ) (γ : ℝ → Z) (I : Set ℝ) : Prop :=
+  ∀ s ∈ I, ∀ t ∈ I, dist (γ s) (γ t) = v * |s - t|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad48c0a1cdf60b88">
+<h3><a href="#d-ad48c0a1cdf60b88">TopComb.MetricCones.IsGeodesicWithSpeed</a></h3>
+<p>The curve <code>γ</code> is a geodesic with the speed <code>v</code> on <code>I</code>: every <code>t ∈ I</code> has a neighbourhood in <code>I</code> on which <code>γ</code> is a shortest path with the speed <code>v</code>.</p><pre class="source" tabindex="0"><code>def IsGeodesicWithSpeed {Z : Type*} [PseudoMetricSpace Z] (v : ℝ) (γ : ℝ → Z) (I : Set ℝ) : Prop :=
+  ∀ t ∈ I, ∃ U ∈ 𝓝[I] t, IsShortestWithSpeed v γ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-775a31b5ee35f514">
+<h3><a href="#d-775a31b5ee35f514">TopComb.MetricCones.isShortestWithSpeed_one_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isShortestWithSpeed_one_iff {Z : Type*} [PseudoMetricSpace Z] {γ : ℝ → Z} {I : Set ℝ} :
+    IsShortestWithSpeed 1 γ I ↔ IsShortestOn γ I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63ab54723101872d">
+<h3><a href="#d-63ab54723101872d">TopComb.MetricCones.isGeodesicSegment_iff_isShortestWithSpeed</a></h3>
+<pre class="source" tabindex="0"><code>theorem isGeodesicSegment_iff_isShortestWithSpeed {Z : Type*} [PseudoMetricSpace Z] {γ : ℝ → Z}
+    {x y : Z} : IsGeodesicSegment γ x y ↔
+      γ 0 = x ∧ γ 1 = y ∧ IsShortestWithSpeed (dist x y) γ (Icc 0 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L154">Source · L154 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3028a2a4b9519ece">
+<h3><a href="#d-3028a2a4b9519ece">TopComb.MetricCones.exists_isGeodesicWithSpeed_of_local</a></h3>
+<p>If a curve on an interval is near each parameter a shortest path with some constant speed, then the speeds agree.</p><pre class="source" tabindex="0"><code>theorem exists_isGeodesicWithSpeed_of_local {Z : Type*} [PseudoMetricSpace Z] {σ : ℝ → Z}
+    {I : Set ℝ} (hI : I.OrdConnected)
+    (h : ∀ t ∈ I, ∃ U ∈ 𝓝[I] t, ∃ w, IsShortestWithSpeed w σ U) :
+    ∃ w, IsGeodesicWithSpeed w σ I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L162">Source · L162 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c815ab91a9cf247f">
+<h3><a href="#d-c815ab91a9cf247f">TopComb.MetricCones.IsShortestWithSpeed.prod</a></h3>
+<p>The speed of a pair of paths is given by the theorem of Pythagoras.</p><pre class="source" tabindex="0"><code>theorem IsShortestWithSpeed.prod (h₁ : IsShortestWithSpeed v₁ (fun t =&gt; (γ t).fst) I)
+    (h₂ : IsShortestWithSpeed v₂ (fun t =&gt; (γ t).snd) I) :
+    IsShortestWithSpeed (√(v₁ ^ 2 + v₂ ^ 2)) γ I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L204">Source · L204 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-57bb646ed80ec467">
+<h3><a href="#d-57bb646ed80ec467">TopComb.MetricCones.IsShortestWithSpeed.exists_components</a></h3>
+<p>The components of a shortest path with constant speed on an interval are shortest paths with constant speeds.</p><pre class="source" tabindex="0"><code>theorem IsShortestWithSpeed.exists_components (h : IsShortestWithSpeed v γ I)
+    (hI : I.OrdConnected) : (∃ v₁, IsShortestWithSpeed v₁ (fun t =&gt; (γ t).fst) I) ∧
+      ∃ v₂, IsShortestWithSpeed v₂ (fun t =&gt; (γ t).snd) I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L253">Source · L253 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d101df1c4f1b8774">
+<h3><a href="#d-d101df1c4f1b8774">TopComb.MetricCones.exists_isShortestWithSpeed_prod_iff</a></h3>
+<p>Shortest paths in products (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Lemma 3.6.4): a path on an interval is a shortest path with constant speed if and only if both components are shortest paths with constant speeds.</p><pre class="source" tabindex="0"><code>theorem exists_isShortestWithSpeed_prod_iff (hI : I.OrdConnected) :
+    (∃ v, IsShortestWithSpeed v γ I) ↔ (∃ v₁, IsShortestWithSpeed v₁ (fun t =&gt; (γ t).fst) I) ∧
+      ∃ v₂, IsShortestWithSpeed v₂ (fun t =&gt; (γ t).snd) I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L293">Source · L293 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L35">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6ce42d26d0f958c4">
+<h3><a href="#d-6ce42d26d0f958c4">TopComb.MetricCones.isGeodesicSegment_prod_iff</a></h3>
+<p>Geodesic segments in products (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Lemma 3.6.4): a path on <code>[0, 1]</code> is a geodesic segment if and only if both components are geodesic segments.</p><pre class="source" tabindex="0"><code>theorem isGeodesicSegment_prod_iff {p q : WithLp 2 (X × Y)} :
+    IsGeodesicSegment γ p q ↔ IsGeodesicSegment (fun t =&gt; (γ t).fst) p.fst q.fst ∧
+      IsGeodesicSegment (fun t =&gt; (γ t).snd) p.snd q.snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L301">Source · L301 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L27">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d94d622810424989">
+<h3><a href="#d-d94d622810424989">TopComb.MetricCones.exists_isGeodesicWithSpeed_prod_iff</a></h3>
+<p>Geodesics in products (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Lemma 3.6.4): a path on an interval is a geodesic with constant speed if and only if both components are geodesics with constant speeds.</p><pre class="source" tabindex="0"><code>theorem exists_isGeodesicWithSpeed_prod_iff (hI : I.OrdConnected) :
+    (∃ v, IsGeodesicWithSpeed v γ I) ↔ (∃ v₁, IsGeodesicWithSpeed v₁ (fun t =&gt; (γ t).fst) I) ∧
+      ∃ v₂, IsGeodesicWithSpeed v₂ (fun t =&gt; (γ t).snd) I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L324">Source · L324 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L43">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e2642a4207983c5b">
+<h3><a href="#d-e2642a4207983c5b">TopComb.MetricCones.dist_add_dist_of_eVariationOn_eq</a></h3>
+<p>On a curve whose length is the distance of its ends, every point lies between the points before and after it.</p><pre class="source" tabindex="0"><code>theorem dist_add_dist_of_eVariationOn_eq {Z : Type*} [PseudoMetricSpace Z] {σ : ℝ → Z} {a b : ℝ}
+    (h : eVariationOn σ (Icc a b) = edist (σ a) (σ b)) {s t u : ℝ} (hs : a ≤ s) (hst : s ≤ t)
+    (htu : t ≤ u) (hu : u ≤ b) : dist (σ s) (σ t) + dist (σ t) (σ u) = dist (σ s) (σ u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L360">Source · L360 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f7ed1567fd2bad70">
+<h3><a href="#d-f7ed1567fd2bad70">TopComb.MetricCones.eVariationOn_eq_edist_of_between</a></h3>
+<p>If every point of a curve lies between the points before and after it, then the length of the curve is the distance of its ends.</p><pre class="source" tabindex="0"><code>theorem eVariationOn_eq_edist_of_between {Z : Type*} [PseudoMetricSpace Z] {σ : ℝ → Z} {a b : ℝ}
+    (hab : a ≤ b) (h : ∀ s t u, a ≤ s → s ≤ t → t ≤ u → u ≤ b →
+      dist (σ s) (σ t) + dist (σ t) (σ u) = dist (σ s) (σ u)) :
+    eVariationOn σ (Icc a b) = edist (σ a) (σ b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L389">Source · L389 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b8713826726391b5">
+<h3><a href="#d-b8713826726391b5">TopComb.MetricCones.eVariationOn_fst_of_shortest</a></h3>
+<p>The first component of a shortest curve is a shortest curve, for every parametrization (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Section 3.6.1).</p><pre class="source" tabindex="0"><code>theorem eVariationOn_fst_of_shortest (hab : a ≤ b)
+    (h : eVariationOn γ (Icc a b) = edist (γ a) (γ b)) :
+    eVariationOn (fun t =&gt; (γ t).fst) (Icc a b) = edist (γ a).fst (γ b).fst</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L412">Source · L412 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L51">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-191f1d54905893ce">
+<h3><a href="#d-191f1d54905893ce">TopComb.MetricCones.eVariationOn_snd_of_shortest</a></h3>
+<p>The second component of a shortest curve is a shortest curve, for every parametrization.</p><pre class="source" tabindex="0"><code>theorem eVariationOn_snd_of_shortest (hab : a ≤ b)
+    (h : eVariationOn γ (Icc a b) = edist (γ a) (γ b)) :
+    eVariationOn (fun t =&gt; (γ t).snd) (Icc a b) = edist (γ a).snd (γ b).snd</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L419">Source · L419 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L59">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-530238014a495d80">
+<h3><a href="#d-530238014a495d80">TopComb.MetricCones.rectangle</a></h3>
+<p>The Euclidean rectangle <code>[a, b] × [c, d]</code>.</p><pre class="source" tabindex="0"><code>def rectangle (a b c d : ℝ) : Set (WithLp 2 (ℝ × ℝ)) := {p | p.fst ∈ Icc a b ∧ p.snd ∈ Icc c d}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L432">Source · L432 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-044e99677323afbd">
+<h3><a href="#d-044e99677323afbd">TopComb.MetricCones.isometry_prod_paths</a></h3>
+<p>The map <code>(s, t) ↦ (α s, β t)</code> on the rectangle preserves distances.</p><pre class="source" tabindex="0"><code>theorem isometry_prod_paths (hα : IsShortestOn α (Icc a b)) (hβ : IsShortestOn β (Icc c d)) :
+    Isometry fun p : rectangle a b c d =&gt;
+      (WithLp.toLp 2 (α (p : WithLp 2 (ℝ × ℝ)).fst, β (p : WithLp 2 (ℝ × ℝ)).snd) :
+        WithLp 2 (X × Y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L437">Source · L437 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-766b2748f5995cef">
+<h3><a href="#d-766b2748f5995cef">TopComb.MetricCones.exists_rectangle_equiv</a></h3>
+<p>Products of shortest paths (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Proposition 3.6.11): the product of the images of two shortest paths is isometric to a Euclidean rectangle. The paths are parametrized by arc length.</p><pre class="source" tabindex="0"><code>theorem exists_rectangle_equiv (hα : IsShortestOn α (Icc a b)) (hβ : IsShortestOn β (Icc c d)) :
+    ∃ e : rectangle a b c d ≃ᵢ
+        {z : WithLp 2 (X × Y) | z.fst ∈ α &#39;&#39; Icc a b ∧ z.snd ∈ β &#39;&#39; Icc c d},
+      ∀ p, (e p : WithLp 2 (X × Y)) = WithLp.toLp 2 (α (p : WithLp 2 (ℝ × ℝ)).fst,
+        β (p : WithLp 2 (ℝ × ℝ)).snd)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L450">Source · L450 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L67">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a2fca95f82d5e32c">
+<h3><a href="#d-a2fca95f82d5e32c">TopComb.MetricCones.isMetricallyConvex_prod_paths</a></h3>
+<p>The product of the images of two shortest paths is convex (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Proposition 3.6.11).</p><pre class="source" tabindex="0"><code>theorem isMetricallyConvex_prod_paths (hα : IsShortestOn α (Icc a b))
+    (hβ : IsShortestOn β (Icc c d)) :
+    IsMetricallyConvex
+      {z : WithLp 2 (X × Y) | z.fst ∈ α &#39;&#39; Icc a b ∧ z.snd ∈ β &#39;&#39; Icc c d}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/MetricCones/EuclideanProducts.lean#L468">Source · L468 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/MetricCones.lean#L75">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricCones.ConvexSets/">TopComb.MetricCones.ConvexSets</a><a class="ref" href="../../modules/TopComb.MetricCones.NormProducts/">TopComb.MetricCones.NormProducts</a><a class="ref" href="../../modules/TopComb.SplittingTheorem.Splitting/">TopComb.SplittingTheorem.Splitting</a><span class="ref muted">Mathlib.Tactic.LinearCombination</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MetricCones.Overview/">TopComb.MetricCones.Overview</a><a class="ref" href="../../modules/TopComb.ModelSpaces.Products/">TopComb.ModelSpaces.Products</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

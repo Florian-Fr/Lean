@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.OddFunctionTubes.TubeCut · TopComb</title>
+<meta name="description" content="Lean module TopComb.OddFunctionTubes.TubeCut of TopComb. Cutting a space along an odd function. Let T be an involution of a Hausdorff space X, f a function with f ∘ T = -f, e a tube as in TopComb.OddFunctionTubes.IsTubeOf, and let X have a collar at …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.OddFunctionTubes.TubeCut/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.OddFunctionTubes.TubeCut">
+<meta property="og:description" content="Lean module TopComb.OddFunctionTubes.TubeCut of TopComb. Cutting a space along an odd function. Let T be an involution of a Hausdorff space X, f a function with f ∘ T = -f, e a tube as in TopComb.OddFunctionTubes.IsTubeOf, and let X have a collar at …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.OddFunctionTubes.TubeCut/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.OddFunctionTubes.TubeCut">
+<meta name="twitter:description" content="Lean module TopComb.OddFunctionTubes.TubeCut of TopComb. Cutting a space along an odd function. Let T be an involution of a Hausdorff space X, f a function with f ∘ T = -f, e a tube as in TopComb.OddFunctionTubes.IsTubeOf, and let X have a collar at …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TubeCut</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cutting a space along an odd function</h1>
+<div class="chips"><a href="../../topics/manifold-topology/" class="method">Manifolds and Morse theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>T</code> be an involution of a Hausdorff space <code>X</code>, <code>f</code> a function with <code>f ∘ T = -f</code>, <code>e</code> a tube as in <code>TopComb.OddFunctionTubes.IsTubeOf</code>, and let <code>X</code> have a collar at infinity along which <code>f</code> is constant (<code>TopComb.OddFunctionTubes.IsCollarOf</code>), with the level function <code>r</code> and the tube in <code>{r &lt; a}</code>. For small <code>δ &gt; 0</code> let <code>g</code> be the invariant function <code>min(δ, -δ + (A + W) / 8)</code> on the tube, extended by <code>δ</code>. The sets</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.OddFunctionTubes.TubeCut</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 27 of the 29 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e318350b4f9bcc26">
+<h3><a href="#d-e318350b4f9bcc26">TopComb.OddFunctionTubes.IsCollarOf</a></h3>
+<p>Collars at infinity for an involution <code>T</code> and a function <code>f</code> with <code>f ∘ T = -f</code>: a proper invariant function <code>r</code>, and a point <code>c x q</code> with <code>r = q</code> for each <code>x</code> with <code>r(x) ≥ a</code> and each <code>q ≥ a</code>, with the same value of <code>f</code>.</p><pre class="source" tabindex="0"><code>structure IsCollarOf {X : Type*} [TopologicalSpace X] (T : X → X) (f r : X → ℝ) (a : ℝ)
+    (c : X → ℝ → X) : Prop where
+  continuous_invol : Continuous T
+  invol : ∀ x, T (T x) = x
+  continuous : Continuous f
+  odd : ∀ x, f (T x) = -f x
+  continuous_level : Continuous r
+  level_invol : ∀ x, r (T x) = r x
+  isCompact_le : ∀ q, IsCompact {x | r x ≤ q}
+  continuousOn : ContinuousOn (fun p : X × ℝ =&gt; c p.1 p.2) {p | a ≤ r p.1 ∧ a ≤ p.2}
+  apply_self : ∀ x, a ≤ r x → c x (r x) = x
+  level_apply : ∀ x q, a ≤ r x → a ≤ q → r (c x q) = q
+  value_apply : ∀ x q, a ≤ r x → a ≤ q → f (c x q) = f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a487b5f441e5f157">
+<h3><a href="#d-a487b5f441e5f157">TopComb.OddFunctionTubes.IsCollarOf.exists_movement</a></h3>
+<p>The movement along the collar: a homotopy of the identity that preserves <code>f</code> and moves the points with <code>r ≥ a + 1</code> to the level <code>m</code>.</p><pre class="source" tabindex="0"><code>theorem IsCollarOf.exists_movement {X : Type*} [TopologicalSpace X] {T : X → X} {f r : X → ℝ}
+    {a : ℝ} {c : X → ℝ → X} (h : IsCollarOf T f r a c) {m : ℝ} (hm : a + 1 ≤ m) :
+    ∃ (β : ℝ → ℝ) (B : C(X × I, X)), (∀ x, B (x, 0) = x) ∧ (∀ x t, r x ≤ a → B (x, t) = x) ∧
+      (∀ x t, a ≤ r x → f (B (x, t)) = f x ∧ r (B (x, t)) = (1 - t) * r x + t * β (r x)) ∧
+      (∀ q, a ≤ q → q ≤ m → q ≤ β q) ∧ (∀ q, a ≤ q → β q ≤ m) ∧ ∀ q, a + 1 ≤ q → β q = m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L849">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-4d06ff8ed91477e3">
+<h3><a href="#d-4d06ff8ed91477e3">TopComb.OddFunctionTubes.IsTubeOf.threshold</a></h3>
+<p>The function <code>min(δ, -δ + (A + W) / 8)</code> on the tube, extended by <code>δ</code>.</p><pre class="source" tabindex="0"><code>def threshold (h : IsTubeOf T f A W k τ e S) (δ : ℝ) (x : X) : ℝ := min δ (-δ + h.level x / 8)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b033e431c1e0e91d">
+<h3><a href="#d-b033e431c1e0e91d">TopComb.OddFunctionTubes.IsTubeOf.low</a></h3>
+<p>The set <code>{f &lt; g, r &lt; a + 3}</code>.</p><pre class="source" tabindex="0"><code>def low (h : IsTubeOf T f A W k τ e S) (r : X → ℝ) (a δ : ℝ) : Set X :=
+  {x | f x &lt; h.threshold δ x ∧ r x &lt; a + 3}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8179c0b0873fa1d6">
+<h3><a href="#d-8179c0b0873fa1d6">TopComb.OddFunctionTubes.IsTubeOf.part</a></h3>
+<p>The set <code>{A + W &lt; S} ∪ {r &gt; a + 2}</code>.</p><pre class="source" tabindex="0"><code>def part (h : IsTubeOf T f A W k τ e S) (r : X → ℝ) (a : ℝ) : Set X :=
+  {x | h.level x &lt; S ∨ a + 2 &lt; r x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35553c7cbc26d4ba">
+<h3><a href="#d-35553c7cbc26d4ba">TopComb.OddFunctionTubes.IsTubeOf.core</a></h3>
+<p>The set <code>{f &lt; -g, r &lt; a + 4} ∪ {a + 3 &lt; r &lt; a + 4}</code>.</p><pre class="source" tabindex="0"><code>def core (h : IsTubeOf T f A W k τ e S) (r : X → ℝ) (a δ : ℝ) : Set X :=
+  {x | (f x &lt; -h.threshold δ x ∧ r x &lt; a + 4) ∨ (a + 3 &lt; r x ∧ r x &lt; a + 4)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-673458b241beee8d">
+<h3><a href="#d-673458b241beee8d">TopComb.OddFunctionTubes.IsTubeOf.continuous_threshold</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_threshold [T2Space X] : Continuous (h.threshold δ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L854">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-7a8bb7b2721654fd">
+<h3><a href="#d-7a8bb7b2721654fd">TopComb.OddFunctionTubes.IsTubeOf.isOpen_low</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_low [T2Space X] (hc : IsCollarOf T f r a c) : IsOpen (h.low r a δ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L859">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-a6e373e44020f9c8">
+<h3><a href="#d-a6e373e44020f9c8">TopComb.OddFunctionTubes.IsTubeOf.isOpen_part</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_part [T2Space X] (hc : IsCollarOf T f r a c) : IsOpen (h.part r a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L864">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-a4cd0688d5f22dbc">
+<h3><a href="#d-a4cd0688d5f22dbc">TopComb.OddFunctionTubes.IsTubeOf.isOpen_core</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_core [T2Space X] (hc : IsCollarOf T f r a c) : IsOpen (h.core r a δ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L141">Source · L141 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L869">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-54818b8a9a8486c5">
+<h3><a href="#d-54818b8a9a8486c5">TopComb.OddFunctionTubes.IsTubeOf.threshold_invol</a></h3>
+<pre class="source" tabindex="0"><code>theorem threshold_invol (hT : ∀ x, T (T x) = x) (x : X) :
+    h.threshold δ (T x) = h.threshold δ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L874">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-180f8adc0106ed92">
+<h3><a href="#d-180f8adc0106ed92">TopComb.OddFunctionTubes.IsTubeOf.mapsTo_part</a></h3>
+<pre class="source" tabindex="0"><code>theorem mapsTo_part (hc : IsCollarOf T f r a c) : MapsTo T (h.part r a) (h.part r a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L879">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-c26fcd9650798be5">
+<h3><a href="#d-c26fcd9650798be5">TopComb.OddFunctionTubes.IsTubeOf.fin_subset_part</a></h3>
+<p>The set <code>{r &gt; a + 4}</code> lies in <code>part</code>.</p><pre class="source" tabindex="0"><code>theorem fin_subset_part : {x | a + 4 &lt; r x} ⊆ h.part r a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L884">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-868d81add8e7177e">
+<h3><a href="#d-868d81add8e7177e">TopComb.OddFunctionTubes.IsTubeOf.level_le_of_threshold_nonpos</a></h3>
+<p>The points with <code>g ≤ 0</code> lie in the tube, near the zero section.</p><pre class="source" tabindex="0"><code>theorem level_le_of_threshold_nonpos (hδ : 0 &lt; δ) {x : X} (hx : h.threshold δ x ≤ 0) :
+    h.level x ≤ 8 * δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L161">Source · L161 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L889">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-5532c75cc1f60a7b">
+<h3><a href="#d-5532c75cc1f60a7b">TopComb.OddFunctionTubes.IsTubeOf.threshold_eq</a></h3>
+<p>Away from the zero section <code>g = δ</code>.</p><pre class="source" tabindex="0"><code>theorem threshold_eq {x : X} (hδ : 16 * δ ≤ h.level x) : h.threshold δ x = δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L894">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-54326ca0d6ce71b5">
+<h3><a href="#d-54326ca0d6ce71b5">TopComb.OddFunctionTubes.IsTubeOf.cover</a></h3>
+<p>The three sets cover the space.</p><pre class="source" tabindex="0"><code>theorem cover (hc : IsCollarOf T f r a c) (hδ : 0 &lt; δ) (hδS : 8 * δ &lt; S) (x : X) :
+    x ∈ h.low r a δ ∨ T x ∈ h.low r a δ ∨ x ∈ h.part r a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L899">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-a1ff1d9a57a968a1">
+<h3><a href="#d-a1ff1d9a57a968a1">TopComb.OddFunctionTubes.IsTubeOf.invol_notMem_low</a></h3>
+<p>The set <code>core</code> is disjoint from <code>T(low)</code>.</p><pre class="source" tabindex="0"><code>theorem invol_notMem_low (hc : IsCollarOf T f r a c) {x : X} (hx : x ∈ h.core r a δ) :
+    T x ∉ h.low r a δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L185">Source · L185 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L904">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-5f3a6f1f355f0d9d">
+<h3><a href="#d-5f3a6f1f355f0d9d">TopComb.OddFunctionTubes.IsTubeOf.threshold_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem threshold_mono {x y : X} (hxy : h.level x ≤ h.level y) :
+    h.threshold δ x ≤ h.threshold δ y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L192">Source · L192 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L909">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9a01ce9a7e2ec4d">
+<h3><a href="#d-d9a01ce9a7e2ec4d">TopComb.OddFunctionTubes.IsTubeOf.threshold_sub_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem threshold_sub_le {x y : X} {d : ℝ} (hd : 0 ≤ d) (hxy : h.level y - d ≤ h.level x) :
+    h.threshold δ y - d / 8 ≤ h.threshold δ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L195">Source · L195 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L914">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-07b49d2e54055901">
+<h3><a href="#d-07b49d2e54055901">TopComb.OddFunctionTubes.IsTubeOf.threshold_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem threshold_le (x : X) : h.threshold δ x ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L201">Source · L201 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L919">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-ee313d6d265898f6">
+<h3><a href="#d-ee313d6d265898f6">TopComb.OddFunctionTubes.IsTubeOf.threshold_le_level</a></h3>
+<pre class="source" tabindex="0"><code>theorem threshold_le_level (x : X) : h.threshold δ x ≤ -δ + h.level x / 8</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L924">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d373a43d672ed28f">
+<h3><a href="#d-d373a43d672ed28f">TopComb.OddFunctionTubes.IsTubeOf.level_of_le</a></h3>
+<p>The collar has the level <code>2 S</code>.</p><pre class="source" tabindex="0"><code>theorem level_of_le (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) {x : X} (hx : a ≤ r x) :
+    h.level x = 2 * S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L206">Source · L206 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L929">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-780c51f81d53dc9c">
+<h3><a href="#d-780c51f81d53dc9c">TopComb.OddFunctionTubes.IsTubeOf.exists_homotopic_of_mem</a></h3>
+<p>A homotopy of the identity of <code>X</code> that preserves the image of a map to <code>Q</code> gives a homotopy of maps to <code>Q</code>.</p><pre class="source" tabindex="0"><code>theorem exists_homotopic_of_mem {X : Type*} [TopologicalSpace X] {Q : Set X} (φ : C(Q, Q))
+    (F : C(X × I, X)) (h0 : ∀ x, F (x, 0) = x) (hm : ∀ (x : Q) t, F (φ x, t) ∈ Q) :
+    ∃ ψ : C(Q, Q), φ.Homotopic ψ ∧ ∀ x, (ψ x : X) = F (φ x, 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L934">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-641dfa3fe14964a4">
+<h3><a href="#d-641dfa3fe14964a4">TopComb.OddFunctionTubes.IsTubeOf.exists_contraction_low</a></h3>
+<p>The contraction in the tube decreases <code>f - g</code> and preserves the level sets.</p><pre class="source" tabindex="0"><code>theorem exists_contraction_low (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) :
+    ∃ K : C(X × I, X), (∀ x, K (x, 0) = x) ∧
+      (∀ x t, ∃ d, 0 ≤ d ∧ f (K (x, t)) = f x - d / 4 ∧ h.level (K (x, t)) ≤ h.level x ∧
+        h.level x - d ≤ h.level (K (x, t)) ∧ (K (x, t) = x ∨ r (K (x, t)) &lt; a ∧ r x &lt; a)) ∧
+      (∀ x, h.level x &lt; S → r (K (x, 1)) &lt; a ∧ f (K (x, 1)) = -h.level (K (x, 1)) / 4) ∧
+      ∀ x t δ, 0 ≤ δ → S ≤ h.level x → f x ≤ δ → S / 2 - 2 * δ ≤ h.level (K (x, t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L232">Source · L232 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L939">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-6714155cd8eee3cf">
+<h3><a href="#d-6714155cd8eee3cf">TopComb.OddFunctionTubes.IsTubeOf.exists_push_low</a></h3>
+<p>Pushing the zeros of <code>f</code> away from the zero section: the push does not move the points with <code>A + W ≤ S / 8</code> or <code>r ≥ a + 2</code>, and for small <code>δ</code> it moves the points with <code>f ≤ δ</code> and <code>A + W ≥ S / 4</code> to points with <code>f &lt; -δ</code> or <code>r &gt; a + 1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_push_low (h : IsTubeOf T f A W k τ e S) (hc : IsCollarOf T f r a c)
+    (hf : ∀ x, f x = 0 → 0 &lt; h.level x →
+      HasFlatChart (fun p : X × ℝ =&gt; (f p.1 : ℂ) + p.2 * Complex.I) (x, 0)) :
+    ∃ (Q : C(X × I, X)) (δ₀ : ℝ), 0 &lt; δ₀ ∧ 128 * δ₀ ≤ S ∧ (∀ x, Q (x, 0) = x) ∧
+      (∀ x t, Q (x, t) = x ∨ S / 8 &lt; h.level x ∧ r x &lt; a + 2 ∧
+        S / 8 &lt; h.level (Q (x, t)) ∧ r (Q (x, t)) &lt; a + 2 ∧ f (Q (x, t)) ≤ f x) ∧
+      ∀ x δ, δ ≤ δ₀ → S / 4 ≤ h.level x → f x ≤ δ → r (Q (x, 1)) ≤ a + 1 →
+        f (Q (x, 1)) &lt; -δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L293">Source · L293 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L944">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-7919bd3f946de9ab">
+<h3><a href="#d-7919bd3f946de9ab">TopComb.OddFunctionTubes.IsTubeOf.exists_homotopic_core</a></h3>
+<p>The deformation into <code>core</code>. Let <code>f</code> be a coordinate function near its zeros outside of the zero section of the tube, and let the tube lie in <code>{r &lt; a}</code>. For small <code>δ &gt; 0</code> the identity of <code>low ∪ part</code> is homotopic, in <code>low ∪ part</code>, to a map with values in <code>core</code>.</p><pre class="source" tabindex="0"><code>theorem exists_homotopic_core (h : IsTubeOf T f A W k τ e S) (hc : IsCollarOf T f r a c)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a)
+    (hf : ∀ x, f x = 0 → 0 &lt; h.level x →
+      HasFlatChart (fun p : X × ℝ =&gt; (f p.1 : ℂ) + p.2 * Complex.I) (x, 0)) :
+    ∃ δ₀, 0 &lt; δ₀ ∧ 128 * δ₀ ≤ S ∧ ∀ δ, 0 &lt; δ → δ ≤ δ₀ →
+      ∃ ψ : C(↥(h.low r a δ ∪ h.part r a), ↥(h.low r a δ ∪ h.part r a)),
+        (ContinuousMap.id _).Homotopic ψ ∧ ∀ x, (ψ x : X) ∈ h.core r a δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L363">Source · L363 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L949">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-b7d6017a22294b18">
+<h3><a href="#d-b7d6017a22294b18">TopComb.OddFunctionTubes.IsTubeOf.apply_mem_low_iff</a></h3>
+<p>The set <code>low</code> in the tube <code>{A + W &lt; 2 S}</code>, by inequalities for <code>A</code> and <code>W</code>.</p><pre class="source" tabindex="0"><code>theorem apply_mem_low_iff (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) {p : P} (hp : A p + W p &lt; 2 * S) :
+    e p ∈ h.low r a δ ↔ W p &lt; A p + 4 * δ ∧ W p + 8 * δ &lt; 3 * A p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L492">Source · L492 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L954">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-961c32c86d1f4799">
+<h3><a href="#d-961c32c86d1f4799">TopComb.OddFunctionTubes.IsTubeOf.fst_pos_of_mem_low</a></h3>
+<p>The points of <code>low</code> in the tube have <code>A &gt; 0</code>.</p><pre class="source" tabindex="0"><code>theorem fst_pos_of_mem_low (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) (hδ : 0 &lt; δ) {p : P} (hp : A p + W p &lt; 2 * S)
+    (hpl : e p ∈ h.low r a δ) : 0 &lt; A p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L502">Source · L502 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L959">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-4634a2fc73147f3a">
+<h3><a href="#d-4634a2fc73147f3a">TopComb.OddFunctionTubes.IsTubeOf.mem_low_of_le</a></h3>
+<p>The set <code>low</code> contains with a point of the tube each point with the same or a larger <code>A</code> and the same or a smaller <code>W</code>.</p><pre class="source" tabindex="0"><code>theorem mem_low_of_le (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) {p q : P} (hp : A p + W p &lt; 2 * S)
+    (hq : A q + W q &lt; 2 * S) (hA : A p ≤ A q) (hW : W q ≤ W p) (hpl : e p ∈ h.low r a δ) :
+    e q ∈ h.low r a δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L509">Source · L509 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L964">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-79dc9ce56d115aaf">
+<h3><a href="#d-79dc9ce56d115aaf">TopComb.OddFunctionTubes.IsTubeOf.mem_low_of_snd_eq_zero</a></h3>
+<p>The set <code>low</code> contains the points of the tube with <code>W = 0</code> and <code>A &gt; 8 δ / 3</code>.</p><pre class="source" tabindex="0"><code>theorem mem_low_of_snd_eq_zero (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) (hδ : 0 &lt; δ) {p : P} (hp : A p &lt; 2 * S)
+    (hW : W p = 0) (hA : 8 * δ &lt; 3 * A p) : e p ∈ h.low r a δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L518">Source · L518 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L969">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-f22de7c381609d01">
+<h3><a href="#d-f22de7c381609d01">TopComb.OddFunctionTubes.IsTubeOf.apply_mem_part_iff</a></h3>
+<p>The points of the tube with <code>A + W &lt; 2 S</code> lie in <code>part</code> if and only if <code>A + W &lt; S</code>.</p><pre class="source" tabindex="0"><code>theorem apply_mem_part_iff (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) {p : P} (hp : A p + W p &lt; 2 * S) :
+    e p ∈ h.part r a ↔ A p + W p &lt; S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L525">Source · L525 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L974">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6cabc6b4d06632ed">
+<h3><a href="#d-6cabc6b4d06632ed">TopComb.OddFunctionTubes.IsTubeOf.mem_low_iff_of_le</a></h3>
+<p>The set <code>low</code> in the collar <code>{r ≥ a}</code>: the points with <code>f &lt; δ</code> and <code>r &lt; a + 3</code>.</p><pre class="source" tabindex="0"><code>theorem mem_low_iff_of_le (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) (hδ : 8 * δ ≤ S) {x : X} (hx : a ≤ r x) :
+    x ∈ h.low r a δ ↔ f x &lt; δ ∧ r x &lt; a + 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L534">Source · L534 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L979">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-483aa3b32ca1eb1c">
+<h3><a href="#d-483aa3b32ca1eb1c">TopComb.OddFunctionTubes.IsTubeOf.setOf_level_lt</a></h3>
+<p>The first piece of <code>part</code> is the image of <code>{A + W &lt; S}</code>.</p><pre class="source" tabindex="0"><code>theorem setOf_level_lt (h : IsTubeOf T f A W k τ e S) :
+    {x | h.level x &lt; S} = e &#39;&#39; {p | A p + W p &lt; S}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L541">Source · L541 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L984">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-bc002106ee813899">
+<h3><a href="#d-bc002106ee813899">TopComb.OddFunctionTubes.IsTubeOf.disjoint_part</a></h3>
+<p>The two pieces <code>{A + W &lt; S}</code> and <code>{r &gt; a + 2}</code> of <code>part</code> are disjoint.</p><pre class="source" tabindex="0"><code>theorem disjoint_part (h : IsTubeOf T f A W k τ e S)
+    (hr : ∀ p, A p + W p &lt; 4 * S → r (e p) &lt; a) :
+    Disjoint {x | h.level x &lt; S} {x | a + 2 &lt; r x}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/OddFunctionTubes/TubeCut.lean#L556">Source · L556 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/OddFunctionTubes.lean#L989">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.OddFunctionTubes.TubeLevel/">TopComb.OddFunctionTubes.TubeLevel</a><a class="ref" href="../../modules/TopComb.TransformationGroups.InvolutionOrder.OddPush/">TopComb.TransformationGroups.InvolutionOrder.OddPush</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.OddFunctionTubes.EuclideanCut/">TopComb.OddFunctionTubes.EuclideanCut</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

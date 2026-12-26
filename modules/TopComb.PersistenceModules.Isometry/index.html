@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PersistenceModules.Isometry · TopComb</title>
+<meta name="description" content="Lean module TopComb.PersistenceModules.Isometry of TopComb. Algebraic stability and the isometry theorem. Let V and W be pointwise finite-dimensional persistence modules over a field, indexed by the real line, with barcodes I and J.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PersistenceModules.Isometry/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PersistenceModules.Isometry">
+<meta property="og:description" content="Lean module TopComb.PersistenceModules.Isometry of TopComb. Algebraic stability and the isometry theorem. Let V and W be pointwise finite-dimensional persistence modules over a field, indexed by the real line, with barcodes I and J.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PersistenceModules.Isometry/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PersistenceModules.Isometry">
+<meta name="twitter:description" content="Lean module TopComb.PersistenceModules.Isometry of TopComb. Algebraic stability and the isometry theorem. Let V and W be pointwise finite-dimensional persistence modules over a field, indexed by the real line, with barcodes I and J.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Isometry</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Algebraic stability and the isometry theorem</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>V</code> and <code>W</code> be pointwise finite-dimensional persistence modules over a field, indexed by the real line, with barcodes <code>I</code> and <code>J</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PersistenceModules.Isometry</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-763db788a1c808a7">
+<h3><a href="#d-763db788a1c808a7">TopComb.PersistenceModules.ShiftHom</a></h3>
+<p>A family of linear maps <code>V_t → W_{t + δ}</code> that commutes with the structure maps.</p><pre class="source" tabindex="0"><code>structure ShiftHom (V W : ℝ ⥤ ModuleCat.{v} k) (δ : ℝ) where
+   
+  app (t : ℝ) : V.obj t →ₗ[k] W.obj (t + δ)
+  app_structureMap {s t : ℝ} (h : s ≤ t) (x : V.obj s) :
+    app t (structureMap V h x) = structureMap W (add_le_add_left h δ) (app s x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d89052594eea38d">
+<h3><a href="#d-2d89052594eea38d">TopComb.PersistenceModules.shiftHomOfInterleaving</a></h3>
+<p>The forward maps of an interleaving.</p><pre class="source" tabindex="0"><code>def shiftHomOfInterleaving {hδ : 0 ≤ δ} (F : Interleaving V W hδ) : ShiftHom V W δ where
+  app t := (F.φ t).hom
+  app_structureMap h x :=
+    LinearMap.congr_fun (congrArg ModuleCat.Hom.hom (F.naturality_φ h)) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e924a5054cfaea8">
+<h3><a href="#d-7e924a5054cfaea8">TopComb.PersistenceModules.entry</a></h3>
+<p>The matrix entry of a shifted morphism at the bars <code>a</code> and <code>b</code>.</p><pre class="source" tabindex="0"><code>def entry (a : A) (b : B) : k :=
+  if h : ∃ t, t ∈ I a ∧ t + δ ∈ J b then
+    E.coord (h.choose + δ) b (f.app h.choose (D.gen h.choose a))
+  else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69e3575afc757a7e">
+<h3><a href="#d-69e3575afc757a7e">TopComb.PersistenceModules.coord_app_gen_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem coord_app_gen_eq {s t : ℝ} (hst : s ≤ t) {a : A} {b : B} (hs : s ∈ I a)
+    (ht&#39; : t + δ ∈ J b) :
+    E.coord (t + δ) b (f.app t (D.gen t a)) = E.coord (s + δ) b (f.app s (D.gen s a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a8b82ae103023d1">
+<h3><a href="#d-9a8b82ae103023d1">TopComb.PersistenceModules.coord_app_gen</a></h3>
+<pre class="source" tabindex="0"><code>theorem coord_app_gen {t : ℝ} {a : A} {b : B} (ht : t ∈ I a) (ht&#39; : t + δ ∈ J b) :
+    E.coord (t + δ) b (f.app t (D.gen t a)) = entry f D E a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bab04486c5d6d981">
+<h3><a href="#d-bab04486c5d6d981">TopComb.PersistenceModules.shifts_of_entry_ne_zero</a></h3>
+<p>If the entry at <code>a</code> and <code>b</code> is not zero, then the bar <code>b</code> begins and ends at most <code>δ</code> after the bar <code>a</code>.</p><pre class="source" tabindex="0"><code>theorem shifts_of_entry_ne_zero {a : A} {b : B} (h : entry f D E a b ≠ 0) :
+    Shifts δ (I a) (J b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72edbc91d37657be">
+<h3><a href="#d-72edbc91d37657be">TopComb.PersistenceModules.fwd</a></h3>
+<p>The matrix entries of the forward maps of an interleaving.</p><pre class="source" tabindex="0"><code>def fwd (a : A) (b : B) : k := entry (shiftHomOfInterleaving F) D E a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f09b6229d962b018">
+<h3><a href="#d-f09b6229d962b018">TopComb.PersistenceModules.bwd</a></h3>
+<p>The matrix entries of the backward maps of an interleaving.</p><pre class="source" tabindex="0"><code>def bwd (b : B) (a : A) : k := entry (shiftHomOfInterleaving F.symm) E D b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-166c795247b80b0b">
+<h3><a href="#d-166c795247b80b0b">TopComb.PersistenceModules.sum_fwd_mul_bwd</a></h3>
+<p>The product of the two matrices at two bars <code>a</code> and <code>a'</code> that are not short, if the key of <code>a</code> is at most the key of <code>a'</code>: the sum over any finite set of bars that contains all bars close to <code>a</code> or <code>a'</code> is <code>1</code> if <code>a = a'</code> and <code>0</code> otherwise.</p><pre class="source" tabindex="0"><code>theorem sum_fwd_mul_bwd {a a&#39; : A} (ha : ¬ IsShort δ (I a)) (ha&#39; : ¬ IsShort δ (I a&#39;))
+    (hle : barKey (I a) ≤ barKey (I a&#39;)) (M : Finset B)
+    (hM : ∀ b, IsClose δ (I a) (J b) ∨ IsClose δ (J b) (I a&#39;) → b ∈ M) :
+    ∑ b ∈ M, fwd F D E a b * bwd F D E b a&#39; = if a = a&#39; then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df468a7b2b977f4c">
+<h3><a href="#d-df468a7b2b977f4c">TopComb.PersistenceModules.card_le_card_of_sum_mul</a></h3>
+<p>Linear algebra behind the condition of Hall's theorem: if the product of an <code>S × M</code> matrix and an <code>M × S</code> matrix is unitriangular with respect to a preorder of <code>S</code>, then <code>S</code> has at most as many elements as <code>M</code>.</p><pre class="source" tabindex="0"><code>theorem card_le_card_of_sum_mul {L : Type*} [LinearOrder L] (key : A → L) (S : Finset A)
+    (M : Finset B) (f : A → B → k) (g : B → A → k)
+    (h : ∀ a ∈ S, ∀ a&#39; ∈ S, key a ≤ key a&#39; → ∑ b ∈ M, f a b * g b a&#39; = if a = a&#39; then 1 else 0) :
+    S.card ≤ M.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bdd4d64a83ea4c5">
+<h3><a href="#d-5bdd4d64a83ea4c5">TopComb.PersistenceModules.exists_injective_isClose</a></h3>
+<p>The bars of <code>V</code> that are not <code>δ</code>-short can be matched injectively with <code>δ</code>-close bars of <code>W</code>.</p><pre class="source" tabindex="0"><code>theorem exists_injective_isClose :
+    ∃ g : {a // ¬ IsShort δ (I a)} → B, Function.Injective g ∧
+      ∀ a, IsClose δ (I a.1) (J (g a))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b4f19e946f1d433">
+<h3><a href="#d-2b4f19e946f1d433">TopComb.PersistenceModules.exists_isBarMatching_of_interleaving</a></h3>
+<p>Algebraic stability theorem. If two pointwise finite-dimensional persistence modules over the real line are <code>δ</code>-interleaved, then there is a <code>δ</code>-matching of their barcodes. F. Chazal, D. Cohen-Steiner, M. Glisse, L. J. Guibas and S. Y. Oudot, *Proximity of persistence modules and their diagrams* (2009); the proof follows H. B. Bjerkevik, arXiv:1609.02086.</p><pre class="source" tabindex="0"><code>theorem exists_isBarMatching_of_interleaving {hδ : 0 ≤ δ} (F : Interleaving V W hδ)
+    (D : IntervalDecomposition V I) (E : IntervalDecomposition W J) :
+    ∃ m : A ≃. B, IsBarMatching δ I J m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L274">Source · L274 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L102">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-26621cb5941952be">
+<h3><a href="#d-26621cb5941952be">TopComb.PersistenceModules.matchingMap</a></h3>
+<p>The linear maps <code>V_t → W_{t + δ}</code> defined by a partial matching: the basis vector of a bar is sent to the basis vector of the matched bar.</p><pre class="source" tabindex="0"><code>def matchingMap (D : IntervalDecomposition V I) (E : IntervalDecomposition W J) (δ : ℝ)
+    (m : A ≃. B) (t : ℝ) : V.obj t →ₗ[k] W.obj (t + δ) :=
+  (D.basis t).constr k fun a ↦ if h : ∃ b, b ∈ m a.1 then E.gen (t + δ) h.choose else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2eb2417f5cb08ede">
+<h3><a href="#d-2eb2417f5cb08ede">TopComb.PersistenceModules.matchingMap_gen_of_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem matchingMap_gen_of_mem {t : ℝ} {a : A} {b : B} (ht : t ∈ I a) (hb : b ∈ m a) :
+    matchingMap D E δ m t (D.gen t a) = E.gen (t + δ) b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61ec41f418bec801">
+<h3><a href="#d-61ec41f418bec801">TopComb.PersistenceModules.matchingMap_gen_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem matchingMap_gen_of_notMem {t : ℝ} {a : A} (ht : t ∈ I a) (hb : ∀ b, b ∉ m a) :
+    matchingMap D E δ m t (D.gen t a) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14a855758a53954c">
+<h3><a href="#d-14a855758a53954c">TopComb.PersistenceModules.matchingMap_structureMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem matchingMap_structureMap (hm : IsBarMatching δ I J m) {s t : ℝ} (h : s ≤ t)
+    (x : V.obj s) : matchingMap D E δ m t (structureMap V h x) =
+      structureMap W (add_le_add_left h δ) (matchingMap D E δ m s x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L311">Source · L311 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2723965914275c2f">
+<h3><a href="#d-2723965914275c2f">TopComb.PersistenceModules.matchingMap_matchingMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem matchingMap_matchingMap (hδ : 0 ≤ δ) (hm : IsBarMatching δ I J m) (t : ℝ) (x : V.obj t) :
+    matchingMap E D δ m.symm (t + δ) (matchingMap D E δ m t x) =
+      structureMap V (show t ≤ t + δ + δ by linarith) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d12c9617f1812277">
+<h3><a href="#d-d12c9617f1812277">TopComb.PersistenceModules.interleavingOfBarMatching</a></h3>
+<p>A matching defines an interleaving: if two persistence modules over the real line have interval decompositions and there is a <code>δ</code>-matching of their barcodes, then they are <code>δ</code>-interleaved.</p><pre class="source" tabindex="0"><code>def interleavingOfBarMatching (hδ : 0 ≤ δ) (D : IntervalDecomposition V I)
+    (E : IntervalDecomposition W J) (hm : IsBarMatching δ I J m) : Interleaving V W hδ where
+  φ t := ModuleCat.ofHom (matchingMap D E δ m t)
+  ψ t := ModuleCat.ofHom (matchingMap E D δ m.symm t)
+  naturality_φ h := ModuleCat.hom_ext (LinearMap.ext (matchingMap_structureMap hm h))
+  naturality_ψ h := ModuleCat.hom_ext (LinearMap.ext (matchingMap_structureMap hm.symm h))
+  φ_ψ t := ModuleCat.hom_ext (LinearMap.ext (matchingMap_matchingMap hδ hm t))
+  ψ_φ t := ModuleCat.hom_ext (LinearMap.ext (matchingMap_matchingMap hδ hm.symm t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L365">Source · L365 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b314ecab737c330e">
+<h3><a href="#d-b314ecab737c330e">TopComb.PersistenceModules.realShiftRay</a></h3>
+<p>The inclusion of the nonnegative real numbers, as the ray of shifts of the real line.</p><pre class="source" tabindex="0"><code>def realShiftRay : ℝ≥0 →+ ℝ where
+  toFun δ := δ
+  map_zero&#39; := rfl
+  map_add&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L379">Source · L379 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b636593d14d75595">
+<h3><a href="#d-b636593d14d75595">TopComb.PersistenceModules.monotone_realShiftRay</a></h3>
+<pre class="source" tabindex="0"><code>theorem monotone_realShiftRay : Monotone realShiftRay</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3555b2f54e9dee9">
+<h3><a href="#d-c3555b2f54e9dee9">TopComb.PersistenceModules.realInterleavingDist</a></h3>
+<p>The interleaving distance of two persistence modules over the real line.</p><pre class="source" tabindex="0"><code>abbrev realInterleavingDist (V W : ℝ ⥤ ModuleCat.{v} k) : ℝ≥0∞ :=
+  interleavingDist realShiftRay monotone_realShiftRay V W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L387">Source · L387 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29dbee45037aafb9">
+<h3><a href="#d-29dbee45037aafb9">TopComb.PersistenceModules.nonempty_interleaving_iff</a></h3>
+<p>Two pointwise finite-dimensional persistence modules over the real line are <code>δ</code>-interleaved if and only if there is a <code>δ</code>-matching of their barcodes.</p><pre class="source" tabindex="0"><code>theorem nonempty_interleaving_iff (hδ : 0 ≤ δ) (D : IntervalDecomposition V I)
+    (E : IntervalDecomposition W J) :
+    Nonempty (Interleaving V W hδ) ↔ ∃ m : A ≃. B, IsBarMatching δ I J m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L394">Source · L394 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L107">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f73c39786229b838">
+<h3><a href="#d-f73c39786229b838">TopComb.PersistenceModules.interleavingDist_eq_bottleneckDist</a></h3>
+<p>Isometry theorem. The interleaving distance of two pointwise finite-dimensional persistence modules over the real line is the bottleneck distance of their barcodes. M. Lesnick, *The theory of the interleaving distance on multidimensional persistence modules* (2015), and F. Chazal, V. de Silva, M. Glisse and S. Oudot, *The structure and stability of persistence modules* (arXiv:1207.3674).</p><pre class="source" tabindex="0"><code>theorem interleavingDist_eq_bottleneckDist (D : IntervalDecomposition V I)
+    (E : IntervalDecomposition W J) : realInterleavingDist V W = bottleneckDist I J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L405">Source · L405 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L112">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c0adaa3cdc283d77">
+<h3><a href="#d-c0adaa3cdc283d77">TopComb.PersistenceModules.interleavingDist_eq_bottleneckDist_barcode</a></h3>
+<p>The isometry theorem for the canonical barcodes.</p><pre class="source" tabindex="0"><code>theorem interleavingDist_eq_bottleneckDist_barcode (V W : ℝ ⥤ ModuleCat.{v} k)
+    [IsPointwiseFinite V] [IsPointwiseFinite W] :
+    realInterleavingDist V W = bottleneckDist (barcode V) (barcode W)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L412">Source · L412 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8ce888bdf398255">
+<h3><a href="#d-d8ce888bdf398255">TopComb.PersistenceModules.bottleneckDist_le_of_interleaving</a></h3>
+<p>Algebraic stability, as an inequality: a <code>δ</code>-interleaving bounds the bottleneck distance of the barcodes by <code>δ</code>.</p><pre class="source" tabindex="0"><code>theorem bottleneckDist_le_of_interleaving {δ : ℝ≥0} (F : Interleaving V W δ.2)
+    (D : IntervalDecomposition V I) (E : IntervalDecomposition W J) : bottleneckDist I J ≤ δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/Isometry.lean#L419">Source · L419 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L122">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/barcode-isometry/">Matching intervals and interleaving modules</a><a href="../../families/rips-stability/">Stability of Vietoris–Rips and Čech barcodes</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.PersistentHomology.Interleaving/">PaperLib.AlgebraicTopology.PersistentHomology.Interleaving</a><a class="ref" href="../../modules/TopComb.PersistenceModules.BarOrder/">TopComb.PersistenceModules.BarOrder</a><a class="ref" href="../../modules/TopComb.PersistenceModules.Decomposition/">TopComb.PersistenceModules.Decomposition</a><span class="ref muted">Mathlib.Combinatorics.Hall.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Constructions</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PersistenceModules.Examples/">TopComb.PersistenceModules.Examples</a><a class="ref" href="../../modules/TopComb.PersistenceModules.PersistentHomology/">TopComb.PersistenceModules.PersistentHomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

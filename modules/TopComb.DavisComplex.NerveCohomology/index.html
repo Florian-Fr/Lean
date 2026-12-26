@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.DavisComplex.NerveCohomology · TopComb</title>
+<meta name="description" content="Lean module TopComb.DavisComplex.NerveCohomology of TopComb. The formula in terms of the nerve. For a field k the groups in Davis&#39;s formula for the cohomology of a Coxeter group W with coefficients in the group ring are dual to the homology groups of full …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.DavisComplex.NerveCohomology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.DavisComplex.NerveCohomology">
+<meta property="og:description" content="Lean module TopComb.DavisComplex.NerveCohomology of TopComb. The formula in terms of the nerve. For a field k the groups in Davis&#39;s formula for the cohomology of a Coxeter group W with coefficients in the group ring are dual to the homology groups of full …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.DavisComplex.NerveCohomology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.DavisComplex.NerveCohomology">
+<meta name="twitter:description" content="Lean module TopComb.DavisComplex.NerveCohomology of TopComb. The formula in terms of the nerve. For a field k the groups in Davis&#39;s formula for the cohomology of a Coxeter group W with coefficients in the group ring are dual to the homology groups of full …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NerveCohomology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The formula in terms of the nerve</h1>
+<div class="chips"><a href="../../topics/face-rings/" class="method">Face rings and toric topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For a field <code>k</code> the groups in Davis's formula for the cohomology of a Coxeter group <code>W</code> with coefficients in the group ring are dual to the homology groups of full subcomplexes of the nerve.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.DavisComplex.NerveCohomology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/DavisComplex/NerveCohomology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-0b1d210b06ffa4e9">
+<h3><a href="#d-0b1d210b06ffa4e9">TopComb.DavisComplex.restrictChainMap_mem_tripleChains</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictChainMap_mem_tripleChains {n : ℕ}
+    (x : RelChain (K.restrict S) ((⊥ : PreAbstractSimplicialComplex V).restrict S) R n) :
+    restrictChainMap S R n x ∈
+      tripleChains (K := K) (L := ⊥) R (fullSub K.toPreAbstractSimplicialComplex S) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/DavisComplex/NerveCohomology.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a4b3bd56b6231fb">
+<h3><a href="#d-8a4b3bd56b6231fb">TopComb.DavisComplex.restrictChainEquiv</a></h3>
+<p>The chains of the restriction are the chains of the full subcomplex.</p><pre class="source" tabindex="0"><code>def restrictChainEquiv (n : ℕ) :
+    RelChain (K.restrict S) ((⊥ : PreAbstractSimplicialComplex V).restrict S) R n ≃ₗ[R]
+      tripleChains (K := K) (L := ⊥) R (fullSub K.toPreAbstractSimplicialComplex S) n :=
+  LinearEquiv.ofBijective ((restrictChainMap S R n).codRestrict _
+    (restrictChainMap_mem_tripleChains K S R)) ⟨fun x y h =&gt;
+      restrictChainMap_injective S (congrArg Subtype.val h), fun y =&gt; by
+        obtain ⟨x, hx⟩ := exists_restrictChainMap_eq S (y := y.1) fun c hc =&gt; (y.2 hc).2
+        exact ⟨x, Subtype.ext hx⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/DavisComplex/NerveCohomology.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2348c28562ac923c">
+<h3><a href="#d-2348c28562ac923c">TopComb.DavisComplex.nonempty_homologyIso_restrict</a></h3>
+<p>The chain complex of a full subcomplex has the homology of the restriction to its vertices.</p><pre class="source" tabindex="0"><code>theorem nonempty_homologyIso_restrict (n : ℕ) :
+    Nonempty ((preComplexChainComplex K R (fullSub K.toPreAbstractSimplicialComplex S)).homology n ≅
+      (orderedSimplicialChainComplex (K.restrict S) R).homology n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/DavisComplex/NerveCohomology.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/DavisComplex.lean#L477">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3233a489daec3d1">
+<h3><a href="#d-a3233a489daec3d1">TopComb.DavisComplex.nonempty_mirrorHomologyIso</a></h3>
+<p>The homology of the union of mirrors <code>K^w</code> is the homology of the full subcomplex of the nerve on the simple reflections that are not descents of <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_mirrorHomologyIso [Finite B] [LinearOrder {T : Set B // IsSpherical cs T}]
+    (R : Type u) [CommRing R] (w : W) (n : ℕ) :
+    Nonempty ((preComplexChainComplex (sphericalComplex cs) R (outComplex cs w)).homology n ≅
+      ((AlgebraicTopology.singularHomologyFunctor.{u} (ModuleCat.{u} R) n).obj
+        (ModuleCat.of R R)).obj
+          (TopCat.of ((nerve cs).restrict (descentSet cs w)ᶜ).Realization))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/DavisComplex/NerveCohomology.lean#L86">Source · L86 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/DavisComplex.lean#L482">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-10e6d23f2db3afba">
+<h3><a href="#d-10e6d23f2db3afba">TopComb.DavisComplex.nonempty_groupCohomologyIso_nerve</a></h3>
+<p>The cohomology of a Coxeter group with coefficients in the group ring (M. W. Davis), in terms of the nerve. Let <code>k</code> be a field and let <code>Γ</code> be a subgroup of finite index of the Coxeter group <code>W</code> with finite set of simple reflections, such that the orders of the stabilizers in <code>Γ</code> of the spherical cosets are not zero in <code>k</code>. Then the group <code>H^(n+2)(Γ; k Γ)</code> is the direct sum over all <code>w</code> in <code>W</code> of the duals of the vector spaces <code>H_(n+1)(L_w; k)</code>, where <code>L_w</code> is the full subcomplex of the nerve on the simple reflections that are not descents of <code>w</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_groupCohomologyIso_nerve [Finite B] (Γ : Subgroup W) [Γ.FiniteIndex]
+    (k : Type u) [Field k] (hst : ∀ C : SphericalCoset cs, Finite (stabilizer Γ C) ∧
+      (Nat.card (stabilizer Γ C) : k) ≠ 0) (n : ℕ) :
+    Nonempty (groupCohomology (Rep.leftRegular k Γ) (n + 2) ≅ ModuleCat.of k (⨁ w : W,
+      Module.Dual k (((AlgebraicTopology.singularHomologyFunctor.{u} (ModuleCat.{u} k) (n + 1)).obj
+        (ModuleCat.of k k)).obj
+          (TopCat.of ((nerve cs).restrict (descentSet cs w)ᶜ).Realization))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/DavisComplex/NerveCohomology.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/DavisComplex.lean#L487">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.DavisComplex.EquivariantHomology/">TopComb.DavisComplex.EquivariantHomology</a><a class="ref" href="../../modules/TopComb.DavisComplex.MirrorNerve/">TopComb.DavisComplex.MirrorNerve</a><a class="ref" href="../../modules/TopComb.Shelling.RankSelection/">TopComb.Shelling.RankSelection</a><a class="ref" href="../../modules/TopComb.Smith.CohomologyRank/">TopComb.Smith.CohomologyRank</a><a class="ref" href="../../modules/TopComb.Smith.QuotientVanishing/">TopComb.Smith.QuotientVanishing</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.DavisComplex.GroupRingNonvanishing/">TopComb.DavisComplex.GroupRingNonvanishing</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

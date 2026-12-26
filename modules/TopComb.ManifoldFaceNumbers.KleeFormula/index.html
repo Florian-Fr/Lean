@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ManifoldFaceNumbers.KleeFormula · TopComb</title>
+<meta name="description" content="Lean module TopComb.ManifoldFaceNumbers.KleeFormula of TopComb. Klee&#39;s formula for semi-Eulerian complexes. A complex K with at most D vertices in each face is semi-Eulerian if the link of every nonempty face has the Euler characteristic of a sphere …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ManifoldFaceNumbers.KleeFormula/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ManifoldFaceNumbers.KleeFormula">
+<meta property="og:description" content="Lean module TopComb.ManifoldFaceNumbers.KleeFormula of TopComb. Klee&#39;s formula for semi-Eulerian complexes. A complex K with at most D vertices in each face is semi-Eulerian if the link of every nonempty face has the Euler characteristic of a sphere …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ManifoldFaceNumbers.KleeFormula/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ManifoldFaceNumbers.KleeFormula">
+<meta name="twitter:description" content="Lean module TopComb.ManifoldFaceNumbers.KleeFormula of TopComb. Klee&#39;s formula for semi-Eulerian complexes. A complex K with at most D vertices in each face is semi-Eulerian if the link of every nonempty face has the Euler characteristic of a sphere …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">KleeFormula</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Klee's formula for semi-Eulerian complexes</h1>
+<div class="chips"><a href="../../topics/pl-manifolds/" class="method">PL maps and manifolds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A complex <code>K</code> with at most <code>D</code> vertices in each face is semi-Eulerian if the link of every nonempty face has the Euler characteristic of a sphere of the same dimension. Triangulated closed manifolds are examples.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ManifoldFaceNumbers.KleeFormula</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ManifoldFaceNumbers/KleeFormula.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1a622fb6ad7d10df">
+<h3><a href="#d-1a622fb6ad7d10df">TopComb.ManifoldFaceNumbers.IsSemiEulerian</a></h3>
+<p>A complex with at most <code>D</code> vertices in each face is semi-Eulerian if the link of each nonempty face <code>σ</code> has the Euler characteristic of a sphere of dimension <code>D - |σ| - 1</code>. The complex is not required to be pure of dimension <code>D - 1</code>, which is often a part of the definition.</p><pre class="source" tabindex="0"><code>def IsSemiEulerian (K : PreAbstractSimplicialComplex ι) (D : ℕ) : Prop :=
+  (∀ σ ∈ K, σ.card ≤ D) ∧ ∀ σ ∈ K, 1 - (link K σ).eulerChar = (-1 : ℤ) ^ (D - σ.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ManifoldFaceNumbers/KleeFormula.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1c9512c505cf687">
+<h3><a href="#d-c1c9512c505cf687">TopComb.ManifoldFaceNumbers.IsSemiEulerian.sum_eq_hPolynomial_add</a></h3>
+<p>Klee's formula for the h-polynomial. For a semi-Eulerian complex the polynomials <code>∑ f_{j-1} (X - 1)^{D-j}</code> and <code>∑ f_{j-1} X^j (1 - X)^{D-j}</code> differ by a multiple of <code>(1 - X)^D</code>.</p><pre class="source" tabindex="0"><code>theorem IsSemiEulerian.sum_eq_hPolynomial_add [Finite ι] (h : IsSemiEulerian K D) :
+    ∑ j ∈ Finset.range (D + 1),
+        Polynomial.C (K.augFaceCount j : ℤ) * (Polynomial.X - 1) ^ (D - j) =
+      K.hPolynomial D + Polynomial.C ((-1 : ℤ) ^ D * (1 - K.eulerChar) - 1) *
+        (1 - Polynomial.X) ^ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ManifoldFaceNumbers/KleeFormula.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f9b792ae085b9ac">
+<h3><a href="#d-8f9b792ae085b9ac">TopComb.ManifoldFaceNumbers.IsSemiEulerian.hNumber_sub_sub&#39;</a></h3>
+<p>The difference of the h-numbers of a semi-Eulerian complex in complementary degrees.</p><pre class="source" tabindex="0"><code>theorem IsSemiEulerian.hNumber_sub_sub&#39; [Finite ι] (h : IsSemiEulerian K D) {i : ℕ} (hi : i ≤ D) :
+    K.hNumber D (D - i) - K.hNumber D i =
+      (-1) ^ i * D.choose i * ((-1) ^ D * (1 - K.eulerChar) - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ManifoldFaceNumbers/KleeFormula.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed9f63caa83412cf">
+<h3><a href="#d-ed9f63caa83412cf">TopComb.ManifoldFaceNumbers.IsSemiEulerian.eulerChar_eq_zero</a></h3>
+<p>A semi-Eulerian complex of odd dimension <code>D - 1</code> has Euler characteristic zero.</p><pre class="source" tabindex="0"><code>theorem IsSemiEulerian.eulerChar_eq_zero [Finite ι] (h : IsSemiEulerian K D) (hD : Even D) :
+    K.eulerChar = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ManifoldFaceNumbers/KleeFormula.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ManifoldFaceNumbers.lean#L87">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f287b8c3b761b316">
+<h3><a href="#d-f287b8c3b761b316">TopComb.ManifoldFaceNumbers.IsSemiEulerian.hNumber_sub_sub</a></h3>
+<p>Klee's formula (V. Klee, 1964). For a semi-Eulerian complex <code>K</code> with at most <code>D</code> vertices in each face, for example a pure one of dimension <code>D - 1</code>, <code>h_{D-i} - h_i = (-1)^i (D choose i) (χ(K) - χ(S^{D-1}))</code>. The Euler characteristic of the sphere of dimension <code>D - 1</code> is written <code>1 - (-1)^D</code>.</p><pre class="source" tabindex="0"><code>theorem IsSemiEulerian.hNumber_sub_sub [Finite ι] (h : IsSemiEulerian K D) {i : ℕ} (hi : i ≤ D) :
+    K.hNumber D (D - i) - K.hNumber D i =
+      (-1) ^ i * D.choose i * (K.eulerChar - (1 - (-1) ^ D))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/ManifoldFaceNumbers/KleeFormula.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/ManifoldFaceNumbers.lean#L78">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.DehnSommerville/">PaperLib.AlgebraicTopology.SimplicialComplex.FaceVector.DehnSommerville</a><a class="ref" href="../../modules/TopComb.LocalHomology.GorensteinStar/">TopComb.LocalHomology.GorensteinStar</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ManifoldFaceNumbers.HomologyManifold/">TopComb.ManifoldFaceNumbers.HomologyManifold</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

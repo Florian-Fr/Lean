@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.1.8 Exercise, embedded surfaces and their induced metric, p. 144 · A course in metric geometry · TopComb</title>
+<meta name="description" content="Exercise 5.1.8, part 1 (p. 144): let n be the unit normal of the surface r(Ω) at r(p). For q close to p, the plane through r(p) and r(q) that contains the normal intersects the surface near …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/metric-geometry/d-4d895aa57e5178e8/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="5.1.8 Exercise, embedded surfaces and their induced metric, p. 144 · A course in metric geometry">
+<meta property="og:description" content="Exercise 5.1.8, part 1 (p. 144): let n be the unit normal of the surface r(Ω) at r(p). For q close to p, the plane through r(p) and r(q) that contains the normal intersects the surface near …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/metric-geometry/d-4d895aa57e5178e8/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="5.1.8 Exercise, embedded surfaces and their induced metric, p. 144 · A course in metric geometry">
+<meta name="twitter:description" content="Exercise 5.1.8, part 1 (p. 144): let n be the unit normal of the surface r(Ω) at r(p). For q close to p, the plane through r(p) and r(q) that contains the normal intersects the surface near …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/metric-geometry/">A course in metric geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">5.1.8 Exercise, embedded surfaces and their induced metric, p. 144</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>5.1.8 Exercise, embedded surfaces and their induced metric, p. 144</h1>
+<p class="subtitle"><a href="../../../books/metric-geometry/chapter-5-sections-1-2/#row-394">Chapter 5 · A Course in Metric Geometry · ISBN 978-0-8218-2129-9</a></p><p class="lean-name"><code>MetricGeometry.exercise_5_1_8_1</code></p>
+<div class="chips"><a href="../../../topics/metric-geometry/" class="area">Metric geometry and applied topology</a></div>
+<p class="intro">Exercise 5.1.8, part 1 (p. 144): let <code>n</code> be the unit normal of the surface <code>r(Ω)</code> at <code>r(p)</code>. For <code>q</code> close to <code>p</code>, the plane through <code>r(p)</code> and <code>r(q)</code> that contains the normal intersects the surface near <code>r(p)</code> in a smooth curve <code>t ↦ r(c_q(t))</code> from <code>r(p)</code> to <code>r(q)</code>, and its length <code>ρ(p, q)</code> satisfies <code>ρ(p, q) - |r(p) r(q)| = o(|r(p) r(q)|)</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter5.Section1EmbeddedSurfaces
+
+#check MetricGeometry.exercise_5_1_8_1</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/metric-geometry/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem exercise_5_1_8_1 {r : ℝ × ℝ → ℝ³} {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)
+    (hr : ContDiffOn ℝ ∞ r Ω) {p : ℝ × ℝ} (hp : p ∈ Ω) (hinj : Function.Injective (fderiv ℝ r p))
+    {n : ℝ³} (hn : ‖n‖ = 1) (hnr : ∀ u, inner ℝ n (fderiv ℝ r p u) = 0) :
+    ∃ W ∈ 𝓝 p, W ⊆ Ω ∧ InjOn r W ∧ ∃ c : ℝ × ℝ → ℝ → ℝ × ℝ,
+      (∀ᶠ q in 𝓝 p, c q 0 = p ∧ c q 1 = q ∧ ContDiffOn ℝ ∞ (c q) (Icc 0 1) ∧
+        MapsTo (c q) (Icc 0 1) W ∧ ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ W,
+          (∃ b : ℝ, r z = r p + t • (r q - r p) + b • n) ↔ z = c q t) ∧
+      (fun q ↦ (eVariationOn (r ∘ c q) (Icc 0 1)).toReal - dist (r p) (r q)) =o[𝓝 p]
+        fun q ↦ dist (r p) (r q)</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><section class="diffbox calm" id="difference-metric-geometry-232">
+<div class="dhead"><h3>Differs from the book · 5.1.8 Exercise</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div>
+<p><em>Reading</em>, part (1): The map <code>r</code> is an embedding near <code>p</code>, and <code>ρ(p, q)</code> is the length of the part of the normal section between the two points.</p>
+<p class="caption">From the package notes of the book A course in metric geometry, for the row 5.1.8 Exercise, embedded surfaces and their induced metric, p. 144. <a href="../../../books/metric-geometry/chapter-5-sections-1-2/#difference-232">All differences of this book →</a></p>
+</section>
+<section class="diffbox" id="difference-metric-geometry-233">
+<div class="dhead"><h3>Differs from the book · 5.1.8 Exercise</h3><span class="kind kind-correction" title="The printed statement does not hold as stated; the formalization proves a corrected one.">Correction</span></div>
+<p><em>Correction</em>, part (2): The length of the smooth curve is at most <code>L + ε</code>, as in the hint; the text has <code>L - ε</code>. The curve is of class <code>C¹</code>.</p>
+<p class="caption">From the package notes of the book A course in metric geometry, for the row 5.1.8 Exercise, embedded surfaces and their induced metric, p. 144. <a href="../../../books/metric-geometry/chapter-5-sections-1-2/#difference-233">All differences of this book →</a></p>
+</section>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L40">Lean source ↗</a>
+<a href="../../../modules/MetricGeometry.Chapter5.Section1EmbeddedSurfaces/#d-4d895aa57e5178e8">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L73">Axiom audit ↗</a></div>
+<h2>Other formalizations of this statement</h2>
+<p class="caption">Declarations that the result table lists for the same printed statement.</p>
+<a class="ref" href="../../../results/metric-geometry/d-987fb808b1924e29/">MetricGeometry.exercise_5_1_8_2</a><a class="ref" href="../../../results/metric-geometry/d-32ba9e7565549e3a/">MetricGeometry.exercise_5_1_8_distance</a><h2>In the literature</h2>
+<a class="row" href="../../../books/metric-geometry/chapter-5-sections-1-2/#row-394"><small>Chapter 5 · 5.1.8 Exercise, embedded surfaces and their induced metric, p. 144 · ISBN 978-0-8218-2129-9</small><h3>A Course in Metric Geometry →</h3><p>Dmitri Burago, Yuri Burago, Sergei Ivanov</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L40">MetricGeometry.exercise_5_1_8_1 ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+MetricGeometry.exercise_5_1_8_1+metric-geometry&amp;body=Revision+26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b%0AReference%3A+MetricGeometry.exercise_5_1_8_1+metric-geometry%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricGeometry.Chapter4.Section3Monotonicity · TopComb</title>
+<meta name="description" content="Lean module MetricGeometry.Chapter4.Section3Monotonicity of the formalization of A course in metric geometry. Chapter 4, Section 3: monotonicity of angles and Alexandrov&#39;s lemma. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, pp. …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter4.Section3Monotonicity/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricGeometry.Chapter4.Section3Monotonicity">
+<meta property="og:description" content="Lean module MetricGeometry.Chapter4.Section3Monotonicity of the formalization of A course in metric geometry. Chapter 4, Section 3: monotonicity of angles and Alexandrov&#39;s lemma. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, pp. …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter4.Section3Monotonicity/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricGeometry.Chapter4.Section3Monotonicity">
+<meta name="twitter:description" content="Lean module MetricGeometry.Chapter4.Section3Monotonicity of the formalization of A course in metric geometry. Chapter 4, Section 3: monotonicity of angles and Alexandrov&#39;s lemma. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, pp. …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricGeometry/">MetricGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section3Monotonicity</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · A course in metric geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 4, Section 3: monotonicity of angles and Alexandrov's lemma</h1>
+
+<p>D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, pp. 114–118: 4.3.1–4.3.4, 4.3.7, 4.3.8.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter4.Section3Monotonicity</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d539570220859e01">
+<h3><a href="#d-d539570220859e01">MetricGeometry.definition_4_3_1</a></h3>
+<p>Definition 4.3.1 (p. 114), the monotonicity condition: <code>X</code> has nonpositive (nonnegative) curvature if and only if every point has a neighbourhood such that for all hinges in it the angle <code>θ(x, y)</code> is nondecreasing (nonincreasing) in each of the variables <code>x ∈ (0, a]</code> and <code>y ∈ (0, b]</code> with the other one fixed.</p><pre class="source" tabindex="0"><code>theorem definition_4_3_1 [IsGeodesicSpace X] :
+    (CurvatureLE 0 X ↔ ∀ q : X, ∃ U ∈ 𝓝 q, ∀ (α β : ℝ → X) (a b : ℝ), IsShortestOn α (Icc 0 a) →
+      IsShortestOn β (Icc 0 b) → α 0 = β 0 → MapsTo α (Icc 0 a) U → MapsTo β (Icc 0 b) U →
+      (∀ y ∈ Ioc 0 b, MonotoneOn (fun x =&gt; compAngle 0 x y (dist (α x) (β y))) (Ioc 0 a)) ∧
+      ∀ x ∈ Ioc 0 a, MonotoneOn (fun y =&gt; compAngle 0 x y (dist (α x) (β y))) (Ioc 0 b)) ∧
+    (CurvatureGE 0 X ↔ ∀ q : X, ∃ U ∈ 𝓝 q, ∀ (α β : ℝ → X) (a b : ℝ), IsShortestOn α (Icc 0 a) →
+      IsShortestOn β (Icc 0 b) → α 0 = β 0 → MapsTo α (Icc 0 a) U → MapsTo β (Icc 0 b) U →
+      (∀ y ∈ Ioc 0 b, AntitoneOn (fun x =&gt; compAngle 0 x y (dist (α x) (β y))) (Ioc 0 a)) ∧
+      ∀ x ∈ Ioc 0 a, AntitoneOn (fun y =&gt; compAngle 0 x y (dist (α x) (β y))) (Ioc 0 b))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-d539570220859e01/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter4Definitions.lean#L64">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c916b2ec11d0987b">
+<h3><a href="#d-c916b2ec11d0987b">MetricGeometry.proposition_4_3_2</a></h3>
+<p>Proposition 4.3.2 (p. 114): if the monotonicity condition holds near every point, with nondecreasing or with nonincreasing angles, then the angle between any two shortest paths with a common starting point is defined.</p><pre class="source" tabindex="0"><code>theorem proposition_4_3_2 [IsGeodesicSpace X]
+    (h : (∀ q : X, ∃ U ∈ 𝓝 q, MonotonicityConditionLE 0 U) ∨
+      ∀ q : X, ∃ U ∈ 𝓝 q, MonotonicityConditionGE 0 U)
+    {α β : ℝ → X} {a b : ℝ} (ha : 0 &lt; a) (hb : 0 &lt; b) (hα : IsShortestOn α (Icc 0 a))
+    (hβ : IsShortestOn β (Icc 0 b)) (h0 : α 0 = β 0) : ∃ θ, HasAngle α β θ</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-c916b2ec11d0987b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter4Definitions.lean#L72">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-59ea92484da325c2">
+<h3><a href="#d-59ea92484da325c2">MetricGeometry.lemma_4_3_7</a></h3>
+<p>Lemma 4.3.7 (p. 117): in a space with nonnegative curvature in the sense of the monotonicity condition the sum of adjacent angles is <code>π</code>. The shortest path <code>γ</code> from <code>p₀</code> to <code>r₀</code> has the inner point <code>q₀ = γ 0</code>, and <code>η</code> is a shortest path from <code>q₀</code> to <code>s₀</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_4_3_7 [IsGeodesicSpace X] (h : ∀ q : X, ∃ U ∈ 𝓝 q, MonotonicityConditionGE 0 U)
+    {γ η : ℝ → X} {a b c : ℝ} (ha : 0 &lt; a) (hb : 0 &lt; b) (hc : 0 &lt; c)
+    (hγ : IsShortestOn γ (Icc (-a) b)) (hη : IsShortestOn η (Icc 0 c)) (h0 : γ 0 = η 0) :
+    ∃ θ₁ θ₂, HasAngle (fun t =&gt; γ (-t)) η θ₁ ∧ HasAngle η γ θ₂ ∧ θ₁ + θ₂ = π</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-59ea92484da325c2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter4Definitions.lean#L96">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0e89e0b24b165a4b">
+<h3><a href="#d-0e89e0b24b165a4b">MetricGeometry.lemma_4_3_3</a></h3>
+<p>Lemma 4.3.3 (p. 115), Alexandrov's lemma: let <code>a</code>, <code>b</code>, <code>c</code>, <code>d</code> be points of the plane, let <code>a'b'c'</code> be a triangle with <code>|a'b'| = |ab|</code>, <code>|b'c'| = |bc|</code>, <code>|a'c'| = |ad| + |dc|</code>, and let <code>d'</code> be the point of <code>[a'c']</code> with <code>|a'd'| = |ad|</code>. Then <code>∠adb + ∠bdc &lt; π</code> if and only if <code>|b'd'| &lt; |bd|</code>, and in this case <code>∠b'a'd' &lt; ∠bad</code> and <code>∠b'c'd' &lt; ∠bcd</code>; and the same holds for the reversed inequalities. In the book <code>a</code> and <code>c</code> are in different half-planes of the line <code>bd</code>; only <code>a, b, c ≠ d</code> is needed, and <code>a, c ≠ b</code> for the statement on the angles at <code>a</code> and <code>c</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_4_3_3 {a b c d a&#39; b&#39; c&#39; d&#39; : 𝔼²} (hab : dist a b = dist a&#39; b&#39;)
+    (hbc : dist b c = dist b&#39; c&#39;) (hac : dist a d + dist d c = dist a&#39; c&#39;)
+    (hd&#39; : d&#39; ∈ segment ℝ a&#39; c&#39;) (had : dist a d = dist a&#39; d&#39;) (ha : a ≠ d) (hb : b ≠ d)
+    (hc : c ≠ d) :
+    (∠ a d b + ∠ b d c &lt; π ↔ dist b&#39; d&#39; &lt; dist b d) ∧
+      (π &lt; ∠ a d b + ∠ b d c ↔ dist b d &lt; dist b&#39; d&#39;) ∧
+      (b ≠ a → b ≠ c → (dist b&#39; d&#39; &lt; dist b d → ∠ b&#39; a&#39; d&#39; &lt; ∠ b a d ∧ ∠ b&#39; c&#39; d&#39; &lt; ∠ b c d) ∧
+        (dist b d &lt; dist b&#39; d&#39; → ∠ b a d &lt; ∠ b&#39; a&#39; d&#39; ∧ ∠ b c d &lt; ∠ b&#39; c&#39; d&#39;))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-0e89e0b24b165a4b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter4Definitions.lean#L80">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e23864526bdb7303">
+<h3><a href="#d-e23864526bdb7303">MetricGeometry.hasAngle_kPlane</a></h3>
+<p>Angles in the <code>k</code>-plane: the angle between two shortest paths <code>[y, x]</code> and <code>[y, z]</code> exists and is given by the law of cosines.</p><pre class="source" tabindex="0"><code>theorem hasAngle_kPlane {k : ℝ} {γ η : ℝ → kPlane k} {a b : ℝ} (ha : 0 &lt; a) (hb : 0 &lt; b)
+    (hγ : IsShortestOn γ (Icc 0 a)) (hη : IsShortestOn η (Icc 0 b)) (h0 : γ 0 = η 0)
+    (hp : √k * (a + dist (γ a) (η b) + b) &lt; 2 * π) :
+    HasAngle γ η (compAngle k a b (dist (γ a) (η b)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2dd1cf369b7198f">
+<h3><a href="#d-a2dd1cf369b7198f">MetricGeometry.remark_4_3_4</a></h3>
+<p>Remark 4.3.4 (p. 116): Alexandrov's lemma in the <code>k</code>-plane, thus in a sphere and in a hyperbolic plane. The angles <code>α₁ = ∠adb</code> and <code>α₂ = ∠bdc</code> are those of the shortest paths <code>γ₁</code>, <code>η</code>, <code>γ₂</code> from <code>d</code> to <code>a</code>, <code>b</code>, <code>c</code>; the angles at <code>a</code>, <code>c</code>, <code>a'</code>, <code>c'</code> are written as <code>compAngle k</code> of the sides (<code>hasAngle_kPlane</code>). The triangle <code>a'b'c'</code> has perimeter less than <code>2π / √k</code>, which is no condition for <code>k ≤ 0</code>.</p><pre class="source" tabindex="0"><code>theorem remark_4_3_4 {k : ℝ} {a b c d a&#39; b&#39; c&#39; d&#39; : kPlane k} (hab : dist a b = dist a&#39; b&#39;)
+    (hbc : dist b c = dist b&#39; c&#39;) (hac : dist a d + dist d c = dist a&#39; c&#39;)
+    (had : dist a d = dist a&#39; d&#39;) (hd&#39; : dist a&#39; d&#39; + dist d&#39; c&#39; = dist a&#39; c&#39;) (ha : a ≠ d)
+    (hb : b ≠ d) (hc : c ≠ d) (hp : √k * (dist a&#39; b&#39; + dist b&#39; c&#39; + dist a&#39; c&#39;) &lt; 2 * π)
+    {γ₁ η γ₂ : ℝ → kPlane k} (h₁ : IsShortestOn γ₁ (Icc 0 (dist d a)))
+    (h₂ : IsShortestOn η (Icc 0 (dist d b))) (h₃ : IsShortestOn γ₂ (Icc 0 (dist d c)))
+    (s₁ : γ₁ 0 = d) (s₂ : η 0 = d) (s₃ : γ₂ 0 = d) (e₁ : γ₁ (dist d a) = a) (e₂ : η (dist d b) = b)
+    (e₃ : γ₂ (dist d c) = c) {α₁ α₂ : ℝ} (hα₁ : HasAngle γ₁ η α₁) (hα₂ : HasAngle η γ₂ α₂) :
+    (α₁ + α₂ &lt; π ↔ dist b&#39; d&#39; &lt; dist b d) ∧ (π &lt; α₁ + α₂ ↔ dist b d &lt; dist b&#39; d&#39;) ∧
+      (b ≠ a → b ≠ c → (dist b&#39; d&#39; &lt; dist b d ↔ compAngle k (dist a&#39; b&#39;) (dist a&#39; d&#39;) (dist b&#39; d&#39;) &lt;
+          compAngle k (dist a b) (dist a d) (dist b d)) ∧
+        (dist b&#39; d&#39; &lt; dist b d ↔ compAngle k (dist c&#39; b&#39;) (dist c&#39; d&#39;) (dist b&#39; d&#39;) &lt;
+          compAngle k (dist c b) (dist c d) (dist b d)) ∧
+        (dist b d &lt; dist b&#39; d&#39; ↔ compAngle k (dist a b) (dist a d) (dist b d) &lt;
+          compAngle k (dist a&#39; b&#39;) (dist a&#39; d&#39;) (dist b&#39; d&#39;)) ∧
+        (dist b d &lt; dist b&#39; d&#39; ↔ compAngle k (dist c b) (dist c d) (dist b d) &lt;
+          compAngle k (dist c&#39; b&#39;) (dist c&#39; d&#39;) (dist b&#39; d&#39;)))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-a2dd1cf369b7198f/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L156">Source · L156 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter4Definitions.lean#L88">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b59ea208402baad1">
+<h3><a href="#d-b59ea208402baad1">MetricGeometry.exercise_4_3_8</a></h3>
+<p>Exercise 4.3.8 (p. 117): nonpositive (nonnegative) curvature is equivalent to the following condition. Every point has a neighbourhood such that for all triangles <code>pqr</code> in it, with comparison triangle <code>p'q'r'</code>, and for points <code>p₁ ∈ [qp]</code>, <code>r₁ ∈ [qr]</code> and <code>p₁' ∈ [q'p']</code>, <code>r₁' ∈ [q'r']</code> with <code>|qp₁| = |q'p₁'|</code>, <code>|qr₁| = |q'r₁'|</code> one has <code>|p₁r₁| ≤ |p₁'r₁'|</code> (<code>|p₁r₁| ≥ |p₁'r₁'|</code>). The sides <code>α</code> from <code>q</code> to <code>p</code> and <code>β</code> from <code>q</code> to <code>r</code> are parametrized by arc length, and <code>p₁ = α s</code>, <code>r₁ = β t</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_4_3_8 [IsGeodesicSpace X] :
+    (CurvatureLE 0 X ↔ ∀ x : X, ∃ U ∈ 𝓝 x, ∀ (α β ζ : ℝ → X) (a b : ℝ), 0 &lt; a → 0 &lt; b →
+      IsShortestOn α (Icc 0 a) → IsShortestOn β (Icc 0 b) → α 0 = β 0 →
+      IsGeodesicSegment ζ (α a) (β b) → MapsTo α (Icc 0 a) U → MapsTo β (Icc 0 b) U →
+      MapsTo ζ (Icc 0 1) U → ∀ p&#39; q&#39; r&#39; : 𝔼², dist q&#39; p&#39; = a → dist q&#39; r&#39; = b →
+      dist p&#39; r&#39; = dist (α a) (β b) → ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b, dist (α s) (β t) ≤
+        dist (AffineMap.lineMap q&#39; p&#39; (s / a) : 𝔼²) (AffineMap.lineMap q&#39; r&#39; (t / b))) ∧
+    (CurvatureGE 0 X ↔ ∀ x : X, ∃ U ∈ 𝓝 x, ∀ (α β ζ : ℝ → X) (a b : ℝ), 0 &lt; a → 0 &lt; b →
+      IsShortestOn α (Icc 0 a) → IsShortestOn β (Icc 0 b) → α 0 = β 0 →
+      IsGeodesicSegment ζ (α a) (β b) → MapsTo α (Icc 0 a) U → MapsTo β (Icc 0 b) U →
+      MapsTo ζ (Icc 0 1) U → ∀ p&#39; q&#39; r&#39; : 𝔼², dist q&#39; p&#39; = a → dist q&#39; r&#39; = b →
+      dist p&#39; r&#39; = dist (α a) (β b) → ∀ s ∈ Icc 0 a, ∀ t ∈ Icc 0 b,
+        dist (AffineMap.lineMap q&#39; p&#39; (s / a) : 𝔼²) (AffineMap.lineMap q&#39; r&#39; (t / b)) ≤
+          dist (α s) (β t))</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-b59ea208402baad1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter4/Section3Monotonicity.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter4Definitions.lean#L104">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/MetricGeometry.Chapter4.Section1Conditions/">MetricGeometry.Chapter4.Section1Conditions</a><a class="ref" href="../../modules/TopComb.LengthSpaces.TriangleGluing/">TopComb.LengthSpaces.TriangleGluing</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

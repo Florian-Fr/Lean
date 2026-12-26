@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Arrangement.Salvetti.Configuration · TopComb</title>
+<meta name="description" content="Lean module TopComb.Arrangement.Salvetti.Configuration of TopComb. Finite models of ordered configuration spaces. Let W be a finite set.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Arrangement.Salvetti.Configuration/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Arrangement.Salvetti.Configuration">
+<meta property="og:description" content="Lean module TopComb.Arrangement.Salvetti.Configuration of TopComb. Finite models of ordered configuration spaces. Let W be a finite set.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Arrangement.Salvetti.Configuration/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Arrangement.Salvetti.Configuration">
+<meta name="twitter:description" content="Lean module TopComb.Arrangement.Salvetti.Configuration of TopComb. Finite models of ordered configuration spaces. Let W be a finite set.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Configuration</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Finite models of ordered configuration spaces</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>W</code> be a finite set. The space of the injective maps <code>W → ℝ ^ d</code> is the complement of the arrangement of the subspaces <code>x a = x b</code>. This is the tensor product of the braid arrangement with <code>ℝ ^ d</code>; for <code>d = 2</code> it is the complexification of the braid arrangement. The strata by leading signs are given by comparing the points lexicographically: the stratum of a configuration <code>x</code> determines, for each <code>k</code>, the order of the points by the first <code>k</code> coordinates. This is a flag of ordered partitions…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Arrangement.Salvetti.Configuration</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-512306ba33a46acf">
+<h3><a href="#d-512306ba33a46acf">TopComb.ConfigurationCell</a></h3>
+<p>A flag of ordered partitions of a set <code>W</code>, with the index set <code>κ</code>: total preorders <code>R k</code> on <code>W</code>, such that <code>R k</code> refines <code>R j</code> for <code>j ≤ k</code>, and such that two different elements are separated by one of them.</p><pre class="source" tabindex="0"><code>structure ConfigurationCell (κ W : Type*) [LinearOrder κ] where
+   
+
+  R : κ → W → W → Prop
+   
+  total : ∀ k a b, R k a b ∨ R k b a
+   
+  trans : ∀ k a b c, R k a b → R k b c → R k a c
+   
+  refines : ∀ j k, j ≤ k → ∀ a b, R k a b → R j a b
+   
+  separates : ∀ a b, (∀ k, R k a b ∧ R k b a) → a = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8636c74c0c0003a">
+<h3><a href="#d-d8636c74c0c0003a">TopComb.ConfigurationCell.Before</a></h3>
+<p><code>a</code> comes before <code>b</code> in the partition with index <code>k</code>, and <code>a</code> and <code>b</code> belong to the same block in all partitions with a smaller index.</p><pre class="source" tabindex="0"><code>def Before (p : ConfigurationCell κ W) (k : κ) (a b : W) : Prop :=
+  ¬p.R k b a ∧ ∀ j &lt; k, p.R j b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdb96b16161b7cdc">
+<h3><a href="#d-cdb96b16161b7cdc">TopComb.ConfigurationCell.R_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem R_iff (p : ConfigurationCell κ W) {k : κ} {a b : W} :
+    p.R k a b ↔ ∀ j ≤ k, ¬p.Before j b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebb590dcb4fc37c0">
+<h3><a href="#d-ebb590dcb4fc37c0">TopComb.ConfigurationCell.ext</a></h3>
+<pre class="source" tabindex="0"><code>@[ext] theorem ext {p q : ConfigurationCell κ W} (h : ∀ k a b, p.Before k a b ↔ q.Before k a b) :
+    p = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cc1762dde2db8b1">
+<h3><a href="#d-7cc1762dde2db8b1">TopComb.ConfigurationCell.exists_before</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_before (p : ConfigurationCell κ W) {a b : W} (h : a ≠ b) :
+    ∃ k, p.Before k a b ∨ p.Before k b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97bd07984e584a51">
+<h3><a href="#d-97bd07984e584a51">TopComb.ConfigurationCell.Before.unique</a></h3>
+<p>At most one index separates two elements for the first time, and it does so in one order.</p><pre class="source" tabindex="0"><code>theorem Before.unique {p : ConfigurationCell κ W} {j k : κ} {a b : W} (h : p.Before k a b)
+    (h&#39; : p.Before j a b ∨ p.Before j b a) : j = k ∧ p.Before j a b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbc6381de6501ed6">
+<h3><a href="#d-bbc6381de6501ed6">TopComb.ConfigurationCell.le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_iff {p q : ConfigurationCell κ W} : p ≤ q ↔ ∀ k a b, p.Before k a b →
+    q.Before k a b ∨ ∃ j &lt; k, q.Before j a b ∨ q.Before j b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b95ca98118d39645">
+<h3><a href="#d-b95ca98118d39645">TopComb.ConfigurationCell.ofInjective</a></h3>
+<p>The flag of a configuration of different points <code>x a ∈ ℝ ^ κ</code>, <code>a ∈ W</code>: the preorder with the index <code>k</code> is the lexicographic order of the points by the coordinates with an index at most <code>k</code>.</p><pre class="source" tabindex="0"><code>def ofInjective (x : W → κ → ℝ) (hx : Function.Injective x) : ConfigurationCell κ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ffcc775e90bc97f3">
+<h3><a href="#d-ffcc775e90bc97f3">TopComb.ConfigurationCell.before_ofInjective</a></h3>
+<pre class="source" tabindex="0"><code>theorem before_ofInjective {x : W → κ → ℝ} {hx : Function.Injective x} {k : κ} {a b : W} :
+    (ofInjective x hx).Before k a b ↔ (∀ j &lt; k, x a j = x b j) ∧ x a k &lt; x b k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3c46fe6b50607c1">
+<h3><a href="#d-f3c46fe6b50607c1">TopComb.ConfigurationCell.exists_ofInjective_eq</a></h3>
+<p>Every flag is the flag of a configuration: the coordinate with the index <code>k</code> of the point <code>a</code> is the number of the elements that do not come after <code>a</code> in the preorder with the index <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_ofInjective_eq [Finite W] (p : ConfigurationCell κ W) :
+    ∃ x hx, ofInjective x hx = p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d0f6b48c07b1734">
+<h3><a href="#d-0d0f6b48c07b1734">TopComb.coordinateForm</a></h3>
+<p>The coordinate <code>x a k</code> of the point <code>x a</code> of a configuration <code>x : W → κ → ℝ</code>.</p><pre class="source" tabindex="0"><code>def coordinateForm (k : κ) (a : W) : (W → κ → ℝ) →ₗ[ℝ] ℝ :=
+  (LinearMap.proj (R := ℝ) (φ := fun _ : κ =&gt; ℝ) k).comp
+    (LinearMap.proj (R := ℝ) (φ := fun _ : W =&gt; κ → ℝ) a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9a937173dd3a5b8">
+<h3><a href="#d-b9a937173dd3a5b8">TopComb.configurationForms</a></h3>
+<p>The differences of the coordinates of the points of a configuration <code>x : W → κ → ℝ</code>: the forms of the tensor product of the braid arrangement with <code>ℝ ^ κ</code>.</p><pre class="source" tabindex="0"><code>def configurationForms : κ → {p : W × W // p.1 &lt; p.2} → (W → κ → ℝ) →ᵃ[ℝ] ℝ :=
+  fun k p =&gt; (coordinateForm κ W k p.1.1 - coordinateForm κ W k p.1.2).toAffineMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a1aa571a1cfb897">
+<h3><a href="#d-8a1aa571a1cfb897">TopComb.configurationForms_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem configurationForms_apply {k : κ} {p : {p : W × W // p.1 &lt; p.2}} {x : W → κ → ℝ} :
+    configurationForms κ W k p x = x p.1.1 k - x p.1.2 k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4973acf13f2fb38c">
+<h3><a href="#d-4973acf13f2fb38c">TopComb.mem_subspaceComplement_configurationForms</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_subspaceComplement_configurationForms {x : W → κ → ℝ} :
+    x ∈ subspaceComplement (configurationForms κ W) ↔ Function.Injective x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e07b8fbd4abc755d">
+<h3><a href="#d-e07b8fbd4abc755d">TopComb.leadingSigns_configurationForms</a></h3>
+<pre class="source" tabindex="0"><code>theorem leadingSigns_configurationForms {x : W → κ → ℝ} (hx : Function.Injective x)
+    (p : {p : W × W // p.1 &lt; p.2}) (k : κ) :
+    (leadingSigns (configurationForms κ W) x p k = -1 ↔
+        (ConfigurationCell.ofInjective x hx).Before k p.1.1 p.1.2) ∧
+      (leadingSigns (configurationForms κ W) x p k = 1 ↔
+        (ConfigurationCell.ofInjective x hx).Before k p.1.2 p.1.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23df5242359be9f9">
+<h3><a href="#d-23df5242359be9f9">TopComb.nonempty_configurationCell_orderIso</a></h3>
+<p>The strata of the configuration space by leading signs correspond to the flags of ordered partitions.</p><pre class="source" tabindex="0"><code>theorem nonempty_configurationCell_orderIso [Finite W] :
+    Nonempty (ConfigurationCell κ W ≃o LeadingStratum (configurationForms κ W))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L295">Source · L295 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HyperplaneArrangements.lean#L166">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6d80489e15c2b48">
+<h3><a href="#d-d6d80489e15c2b48">TopComb.nonempty_homotopyEquiv_configurationCell</a></h3>
+<p>A finite model of the ordered configuration space: the space of the injective maps from a finite set <code>W</code> to <code>ℝ ^ κ</code> is homotopy equivalent to the order complex of the poset of the flags of ordered partitions of <code>W</code> with the index set <code>κ</code>. For two coordinates this is Salvetti's complex for the braid arrangement, and in general the complex of A. Björner and G. M. Ziegler for its tensor product with <code>ℝ ^ κ</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_configurationCell [Finite W] :
+    Nonempty ((orderComplex (ConfigurationCell κ W)).Realization ≃ₕ
+      {x : W → κ → ℝ // Function.Injective x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HyperplaneArrangements.lean#L171">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fc39873f98133e19">
+<h3><a href="#d-fc39873f98133e19">TopComb.nonempty_homotopyEquiv_configurationCell_euclidean</a></h3>
+<p>A finite model of the space of <code>n</code> different points of the Euclidean space <code>ℝ ^ d</code>: the order complex of the poset of the flags of <code>d</code> ordered partitions of <code>Fin n</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_configurationCell_euclidean (n d : ℕ) :
+    Nonempty ((orderComplex (ConfigurationCell (Fin d) (Fin n))).Realization ≃ₕ
+      {x : Fin n → EuclideanSpace ℝ (Fin d) // Function.Injective x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L363">Source · L363 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HyperplaneArrangements.lean#L176">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-817dea754700c227">
+<h3><a href="#d-817dea754700c227">TopComb.nonempty_homotopyEquiv_configurationCell_complex</a></h3>
+<p>A finite model of the ordered configuration space of the plane: the space of the injective maps from a finite set <code>W</code> to <code>ℂ</code> is homotopy equivalent to the order complex of the poset of the pairs of an ordered partition of <code>W</code> and a linear order that refines it.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_configurationCell_complex [Finite W] :
+    Nonempty ((orderComplex (ConfigurationCell (Fin 2) W)).Realization ≃ₕ
+      {z : W → ℂ // Function.Injective z})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L376">Source · L376 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/HyperplaneArrangements.lean#L181">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-715f3247be1a3577">
+<h3><a href="#d-715f3247be1a3577">TopComb.ConfigurationCell.eq_of_R_one</a></h3>
+<p>For two coordinates the second preorder of a flag is antisymmetric, so a flag is an ordered partition together with a linear order that refines it.</p><pre class="source" tabindex="0"><code>theorem ConfigurationCell.eq_of_R_one (p : ConfigurationCell (Fin 2) W) {a b : W} (h : p.R 1 a b)
+    (h&#39; : p.R 1 b a) : a = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Arrangement/Salvetti/Configuration.lean#L389">Source · L389 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><a class="ref" href="../../modules/TopComb.Arrangement.Salvetti.LeadingSigns/">TopComb.Arrangement.Salvetti.LeadingSigns</a><a class="ref" href="../../modules/TopComb.Arrangement.Zaslavsky.Graphic/">TopComb.Arrangement.Zaslavsky.Graphic</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Arrangement.HyperplaneOverview/">TopComb.Arrangement.HyperplaneOverview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Necklace.CutSets · TopComb</title>
+<meta name="description" content="Lean module TopComb.Necklace.CutSets of TopComb. Splittings of necklaces, given by the places of the cuts. The module TopComb.Necklace.Beads describes a splitting by a monotone sequence of cut positions, with repetitions, and a distribution of the pieces.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Necklace.CutSets/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Necklace.CutSets">
+<meta property="og:description" content="Lean module TopComb.Necklace.CutSets of TopComb. Splittings of necklaces, given by the places of the cuts. The module TopComb.Necklace.Beads describes a splitting by a monotone sequence of cut positions, with repetitions, and a distribution of the pieces.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Necklace.CutSets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Necklace.CutSets">
+<meta name="twitter:description" content="Lean module TopComb.Necklace.CutSets of TopComb. Splittings of necklaces, given by the places of the cuts. The module TopComb.Necklace.Beads describes a splitting by a monotone sequence of cut positions, with repetitions, and a distribution of the pieces.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CutSets</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Splittings of necklaces, given by the places of the cuts</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The module <code>TopComb.Necklace.Beads</code> describes a splitting by a monotone sequence of cut positions, with repetitions, and a distribution of the pieces. Here a splitting of a necklace with the beads <code>0, …, N - 1</code> is given by the set <code>C</code> of the places where it is cut, a set of numbers strictly between <code>0</code> and <code>N</code> (the cut <code>m</code> is between the beads <code>m - 1</code> and <code>m</code>), and the map that assigns to each bead its pile. The map is constant on the segments: it can change only at a cut.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Necklace.CutSets</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Necklace/CutSets.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 3 of the 3 measured in this module are used.</p><section class="declaration" data-item id="d-74a7b974fed54966">
+<h3><a href="#d-74a7b974fed54966">TopComb.Necklace.exists_cutSet_of_beadCount_eq_mul</a></h3>
+<p>The necklace theorem (N. Alon and D. B. West, *The Borsuk–Ulam theorem and bisection of necklaces* (1986), for <code>k = 2</code>; N. Alon, *Splitting necklaces* (1987)): an open necklace with <code>k * a i</code> beads of color <code>i</code>, for <code>q</code> colors <code>i</code>, can be cut at a set <code>C</code> of at most <code>q (k - 1)</code> places so that the segments can be arranged into <code>k</code> piles with exactly <code>a i</code> beads of color <code>i</code> in each pile.</p><pre class="source" tabindex="0"><code>theorem exists_cutSet_of_beadCount_eq_mul (hk : 1 ≤ k) (b : Fin N → Fin q) (a : Fin q → ℕ)
+    (hb : ∀ i, #{m | b m = i} = k * a i) :
+    ∃ (C : Finset ℕ) (pile : Fin N → Fin k), #C ≤ q * (k - 1) ∧ (∀ m ∈ C, 0 &lt; m ∧ m &lt; N) ∧
+      (∀ (m : ℕ) (hm : m + 1 &lt; N), m + 1 ∉ C →
+        pile ⟨m, m.lt_succ_self.trans hm⟩ = pile ⟨m + 1, hm⟩) ∧
+      ∀ j i, #{m | pile m = j ∧ b m = i} = a i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Necklace/CutSets.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/NecklaceCutSets.lean#L15">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-42215315e926fa78">
+<h3><a href="#d-42215315e926fa78">TopComb.Necklace.card_image_Icc_le</a></h3>
+<p>A map on the numbers <code>u, …, v</code> that changes only at the elements of <code>C</code> has at most <code>#(C ∩ (u, v]) + 1</code> values.</p><pre class="source" tabindex="0"><code>theorem card_image_Icc_le {β : Type*} [DecidableEq β] (f : ℕ → β) (C : Finset ℕ) {u v : ℕ}
+    (huv : u ≤ v) (h : ∀ m, u ≤ m → m &lt; v → m + 1 ∉ C → f m = f (m + 1)) :
+    #((Icc u v).image f) ≤ #(C.filter fun m =&gt; u &lt; m ∧ m ≤ v) + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Necklace/CutSets.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/NecklaceCutSets.lean#L23">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-bec2a90516bd53df">
+<h3><a href="#d-bec2a90516bd53df">TopComb.Necklace.le_card_cutSet_of_ordConnected</a></h3>
+<p>Sharpness of the necklace theorem. If the beads of each of the <code>q</code> colors are consecutive and every one of the <code>k</code> piles contains a bead of every color, then the necklace is cut in at least <code>q (k - 1)</code> places.</p><pre class="source" tabindex="0"><code>theorem le_card_cutSet_of_ordConnected (b : Fin N → Fin q)
+    (hb : ∀ i, {m | b m = i}.OrdConnected) (C : Finset ℕ) (pile : Fin N → Fin k)
+    (hC : ∀ (m : ℕ) (hm : m + 1 &lt; N), m + 1 ∉ C →
+      pile ⟨m, m.lt_succ_self.trans hm⟩ = pile ⟨m + 1, hm⟩)
+    (h : ∀ j i, ∃ m, pile m = j ∧ b m = i) : q * (k - 1) ≤ #C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Necklace/CutSets.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/NecklaceCutSets.lean#L31">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Necklace.BeadRounding/">TopComb.Necklace.BeadRounding</a><span class="ref muted">Mathlib.Order.Interval.Finset.Nat</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopologicalMethods.Section5.PointSetsAndNecklaces/">TopologicalMethods.Section5.PointSetsAndNecklaces</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PolyhedralProducts.DiskSphere · TopComb</title>
+<meta name="description" content="Lean module TopComb.PolyhedralProducts.DiskSphere of TopComb. Polyhedral products of disks and spheres. Let E i be normed spaces, for i in a finite set, and let D i and S i be the closed unit ball and the unit sphere of E i.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PolyhedralProducts.DiskSphere/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PolyhedralProducts.DiskSphere">
+<meta property="og:description" content="Lean module TopComb.PolyhedralProducts.DiskSphere of TopComb. Polyhedral products of disks and spheres. Let E i be normed spaces, for i in a finite set, and let D i and S i be the closed unit ball and the unit sphere of E i.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PolyhedralProducts.DiskSphere/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PolyhedralProducts.DiskSphere">
+<meta name="twitter:description" content="Lean module TopComb.PolyhedralProducts.DiskSphere of TopComb. Polyhedral products of disks and spheres. Let E i be normed spaces, for i in a finite set, and let D i and S i be the closed unit ball and the unit sphere of E i.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DiskSphere</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Polyhedral products of disks and spheres</h1>
+<div class="chips"><a href="../../topics/face-rings/" class="method">Face rings and toric topology</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>E i</code> be normed spaces, for <code>i</code> in a finite set, and let <code>D i</code> and <code>S i</code> be the closed unit ball and the unit sphere of <code>E i</code>. For a simplicial complex <code>K</code> on this set, <code>(D, S)^K</code> is the subspace of the product of the <code>E i</code> of the points with all coordinates in the balls, such that the coordinates that do not lie on the spheres belong to a face of <code>K</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PolyhedralProducts.DiskSphere</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 2 of the 27 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-32059892032285e7">
+<h3><a href="#d-32059892032285e7">TopComb.PolyhedralProducts.subspaceHomeomorph</a></h3>
+<p>Let <code>A i</code> and <code>D i</code> be subsets of <code>X i</code>. The polyhedral product of the pairs <code>(D i, D i ∩ A i)</code> is the subspace of the polyhedral product of the pairs <code>(X i, A i)</code> of the points with all coordinates in <code>D i</code>.</p><pre class="source" tabindex="0"><code>def subspaceHomeomorph {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
+    (K : PreAbstractSimplicialComplex ι) (A D : ∀ i, Set (X i)) :
+    polyhedralProduct K (fun i =&gt; {x : D i | x.1 ∈ A i}) ≃ₜ
+      ↥{x : ∀ i, X i | (∀ i, x i ∈ D i) ∧ x ∈ polyhedralProduct K A} where
+  toFun x := ⟨fun i =&gt; x.1 i, fun i =&gt; (x.1 i).2, x.2⟩
+  invFun x := ⟨fun i =&gt; ⟨x.1 i, x.2.1 i⟩, x.2.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := (continuous_pi fun i =&gt;
+    continuous_subtype_val.comp ((continuous_apply i).comp continuous_subtype_val)).subtype_mk _
+  continuous_invFun := (continuous_pi fun i =&gt;
+    ((continuous_apply i).comp continuous_subtype_val).subtype_mk _).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4053c78662689039">
+<h3><a href="#d-4053c78662689039">TopComb.PolyhedralProducts.diskSphereProduct</a></h3>
+<p>The polyhedral product <code>(D, S)^K</code> of the unit balls and the unit spheres of the normed spaces <code>E i</code>, as a subspace of the product of the <code>E i</code>.</p><pre class="source" tabindex="0"><code>def diskSphereProduct : Set (∀ i, E i) :=
+  {z | (∀ i, z i ∈ closedBall 0 1) ∧ z ∈ polyhedralProduct K fun _ =&gt; sphere 0 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a35d56bb928e81b9">
+<h3><a href="#d-a35d56bb928e81b9">TopComb.PolyhedralProducts.coordinateComplement</a></h3>
+<p>The points of the product of the <code>E i</code> whose zero coordinates form a face of <code>K</code> or the empty set. This is the polyhedral product of the pairs <code>(E i, E i \ {0})</code>.</p><pre class="source" tabindex="0"><code>def coordinateComplement : Set (∀ i, E i) := polyhedralProduct K fun i =&gt; ({0}ᶜ : Set (E i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d668450e66d600b5">
+<h3><a href="#d-d668450e66d600b5">TopComb.PolyhedralProducts.diskSphereProductHomeomorph</a></h3>
+<p>The space <code>(D, S)^K</code> is the polyhedral product of the pairs of the closed unit ball and the unit sphere of <code>E i</code>.</p><pre class="source" tabindex="0"><code>def diskSphereProductHomeomorph :
+    polyhedralProduct K (fun i =&gt; {x : closedBall (0 : E i) 1 | x.1 ∈ sphere (0 : E i) 1}) ≃ₜ
+      diskSphereProduct K E :=
+  subspaceHomeomorph K (fun i =&gt; sphere (0 : E i) 1) fun _ =&gt; closedBall 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51812b83f5572ecb">
+<h3><a href="#d-51812b83f5572ecb">TopComb.PolyhedralProducts.mem_diskSphereProduct</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_diskSphereProduct {z : ∀ i, E i} :
+    z ∈ diskSphereProduct K E ↔ (∀ i, ‖z i‖ ≤ 1) ∧ ∃ σ ∈ augFaces K, ∀ i ∉ σ, ‖z i‖ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L89">Source · L89 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-53f7e5b52064d801">
+<h3><a href="#d-53f7e5b52064d801">TopComb.PolyhedralProducts.mem_coordinateComplement</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_coordinateComplement {z : ∀ i, E i} :
+    z ∈ coordinateComplement K E ↔ ∃ σ ∈ augFaces K, ∀ i ∉ σ, z i ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d741c2fe85a30b2">
+<h3><a href="#d-4d741c2fe85a30b2">TopComb.PolyhedralProducts.diskSphereProduct_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskSphereProduct_mono {L : PreAbstractSimplicialComplex ι} (h : K ≤ L) :
+    diskSphereProduct K E ⊆ diskSphereProduct L E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f81a3e5a8028e86">
+<h3><a href="#d-8f81a3e5a8028e86">TopComb.PolyhedralProducts.diskSphereProduct_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem diskSphereProduct_subset : diskSphereProduct K E ⊆ coordinateComplement K E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-222c589e8f2b238d">
+<h3><a href="#d-222c589e8f2b238d">TopComb.PolyhedralProducts.isClosed_diskSphereProduct</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed_diskSphereProduct [Finite ι] : IsClosed (diskSphereProduct K E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d000573f488372b">
+<h3><a href="#d-4d000573f488372b">TopComb.PolyhedralProducts.isOpen_coordinateComplement</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_coordinateComplement [Finite ι] : IsOpen (coordinateComplement K E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a54a76acfc44c95">
+<h3><a href="#d-8a54a76acfc44c95">TopComb.PolyhedralProducts.coordinateComplement_eq</a></h3>
+<p>The set <code>coordinateComplement K E</code> is the complement of the union of the coordinate subspaces <code>{z | z i = 0 for all i ∈ σ}</code> for the nonempty sets <code>σ</code> that are not faces of <code>K</code>.</p><pre class="source" tabindex="0"><code>theorem coordinateComplement_eq [Finite ι] : coordinateComplement K E =
+    (⋃ σ ∈ {σ : Finset ι | σ.Nonempty ∧ σ ∉ K}, {z : ∀ i, E i | ∀ i ∈ σ, z i = 0})ᶜ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9bb3c326dc6faf92">
+<h3><a href="#d-9bb3c326dc6faf92">TopComb.PolyhedralProducts.diskSphereJoinHomeomorph</a></h3>
+<p>Joins of complexes give products: <code>(D, S)^(K * L) ≅ (D, S)^K × (D, S)^L</code>.</p><pre class="source" tabindex="0"><code>def diskSphereJoinHomeomorph {α β : Type*} (K : PreAbstractSimplicialComplex α)
+    (L : PreAbstractSimplicialComplex β) (E : α ⊕ β → Type*) [∀ i, NormedAddCommGroup (E i)] :
+    diskSphereProduct (PreAbstractSimplicialComplex.join K L) E ≃ₜ
+      diskSphereProduct K (fun i =&gt; E (.inl i)) × diskSphereProduct L (fun i =&gt; E (.inr i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46ec2c8c7642aeb4">
+<h3><a href="#d-46ec2c8c7642aeb4">TopComb.PolyhedralProducts.diskSphereProduct_simplexBoundary</a></h3>
+<p>For the boundary of the simplex, <code>(D, S)^{∂Δ}</code> is the unit sphere of the product of the spaces <code>E i</code> with the maximum norm.</p><pre class="source" tabindex="0"><code>theorem diskSphereProduct_simplexBoundary [Fintype ι] [Nonempty ι] :
+    diskSphereProduct (simplexBoundary Finset.univ) E = sphere (0 : ∀ i, E i) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36bc7443f5858df0">
+<h3><a href="#d-36bc7443f5858df0">TopComb.PolyhedralProducts.unitSphereMap</a></h3>
+<p>The map <code>x ↦ e x / ‖e x‖</code> of the unit spheres for a continuous linear isomorphism <code>e</code>.</p><pre class="source" tabindex="0"><code>noncomputable def unitSphereMap (x : sphere (0 : E) 1) : sphere (0 : F) 1 :=
+  ⟨‖e x.1‖⁻¹ • e x.1, mem_sphere_zero_iff_norm.mpr (by
+    rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.mpr
+      ((map_ne_zero_iff e e.injective).mpr (ne_zero_of_mem_unit_sphere x)))])⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5eabe8a5ab22a214">
+<h3><a href="#d-5eabe8a5ab22a214">TopComb.PolyhedralProducts.continuous_unitSphereMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_unitSphereMap : Continuous (unitSphereMap e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L189">Source · L189 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d51249d21a783d6">
+<h3><a href="#d-8d51249d21a783d6">TopComb.PolyhedralProducts.unitSphereMap_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem unitSphereMap_symm (x : sphere (0 : E) 1) :
+    unitSphereMap e.symm (unitSphereMap e x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0dc487be36b59534">
+<h3><a href="#d-0dc487be36b59534">TopComb.PolyhedralProducts.unitSphereHomeomorph</a></h3>
+<p>A continuous linear isomorphism induces a homeomorphism of the unit spheres, by <code>x ↦ e x / ‖e x‖</code>. In particular the unit spheres of two norms on a finite-dimensional space are homeomorphic.</p><pre class="source" tabindex="0"><code>noncomputable def unitSphereHomeomorph : sphere (0 : E) 1 ≃ₜ sphere (0 : F) 1 where
+  toFun := unitSphereMap e
+  invFun := unitSphereMap e.symm
+  left_inv := unitSphereMap_symm e
+  right_inv := unitSphereMap_symm e.symm
+  continuous_toFun := continuous_unitSphereMap e
+  continuous_invFun := continuous_unitSphereMap e.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4caf4b24c75cf4f">
+<h3><a href="#d-d4caf4b24c75cf4f">TopComb.PolyhedralProducts.diskSphereBoundaryHomeomorph</a></h3>
+<p>The polyhedral product of disks and spheres over the boundary of a simplex is a sphere: if <code>∑ dim E i = N</code>, then <code>(D, S)^{∂Δ}</code> is homeomorphic to the unit sphere in <code>ℝ^N</code>. For <code>n</code> copies of <code>E i = ℂ</code> this is <code>(D², S¹)^{∂Δ^{n-1}} ≅ S^{2n-1}</code>.</p><pre class="source" tabindex="0"><code>noncomputable def diskSphereBoundaryHomeomorph [Nonempty ι] [∀ i, FiniteDimensional ℝ (E i)] {N : ℕ}
+    (hN : ∑ i, Module.finrank ℝ (E i) = N) :
+    diskSphereProduct (simplexBoundary Finset.univ) E ≃ₜ
+      sphere (0 : EuclideanSpace ℝ (Fin N)) 1 :=
+  (Homeomorph.setCongr diskSphereProduct_simplexBoundary).trans
+    (unitSphereHomeomorph (ContinuousLinearEquiv.ofFinrankEq (by
+      rw [Module.finrank_pi_fintype, hN, finrank_euclideanSpace_fin])))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L224">Source · L224 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolyhedralProducts.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ffb4462854896318">
+<h3><a href="#d-ffb4462854896318">TopComb.PolyhedralProducts.faceRadius</a></h3>
+<p>The minimum of <code>1</code> and of the numbers <code>max_{i ∈ σ} ‖z i‖</code> for all <code>σ</code> that are not faces.</p><pre class="source" tabindex="0"><code>noncomputable def faceRadius (z : ∀ i, E i) : ℝ≥0 :=
+  Finset.univ.inf&#39; (Finset.univ_nonempty (α := Finset ι)) fun σ =&gt;
+    if σ ∈ augFaces K then 1 else min 1 (σ.sup fun i =&gt; ‖z i‖₊)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c657cf64b9e85ffd">
+<h3><a href="#d-c657cf64b9e85ffd">TopComb.PolyhedralProducts.continuous_faceRadius</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_faceRadius : Continuous (faceRadius K : (∀ i, E i) → ℝ≥0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a56e182a645b5ec">
+<h3><a href="#d-2a56e182a645b5ec">TopComb.PolyhedralProducts.faceRadius_le_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceRadius_le_one (z : ∀ i, E i) : faceRadius K z ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ef84c5b95bdd62d">
+<h3><a href="#d-9ef84c5b95bdd62d">TopComb.PolyhedralProducts.faceRadius_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceRadius_pos {z : ∀ i, E i} (hz : z ∈ coordinateComplement K E) :
+    0 &lt; faceRadius K z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fb3aa2528679d59">
+<h3><a href="#d-7fb3aa2528679d59">TopComb.PolyhedralProducts.faceRadius_eq_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceRadius_eq_one {z : ∀ i, E i} (hz : z ∈ diskSphereProduct K E) :
+    faceRadius K z = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83ac586c60130506">
+<h3><a href="#d-83ac586c60130506">TopComb.PolyhedralProducts.filter_lt_faceRadius_mem</a></h3>
+<p>The coordinates with a norm less than <code>faceRadius K z</code> form a face.</p><pre class="source" tabindex="0"><code>theorem filter_lt_faceRadius_mem {z : ∀ i, E i} (hz : z ∈ coordinateComplement K E) :
+    Finset.univ.filter (fun i =&gt; ‖z i‖₊ &lt; faceRadius K z) ∈ augFaces K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af6729587073736e">
+<h3><a href="#d-af6729587073736e">TopComb.PolyhedralProducts.retractionFactor</a></h3>
+<p>The factor of the retraction for the coordinate <code>i</code>.</p><pre class="source" tabindex="0"><code>noncomputable def retractionFactor (K : PreAbstractSimplicialComplex ι) (z : ∀ i, E i) (i : ι) :
+    ℝ := (max (faceRadius K z : ℝ) ‖z i‖)⁻¹</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8423c7e782072f2">
+<h3><a href="#d-e8423c7e782072f2">TopComb.PolyhedralProducts.retractionFactor_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem retractionFactor_pos {z : ∀ i, E i} (hz : z ∈ coordinateComplement K E) (i : ι) :
+    0 &lt; retractionFactor K z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L299">Source · L299 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9aa145d339dc99e4">
+<h3><a href="#d-9aa145d339dc99e4">TopComb.PolyhedralProducts.retractionFactor_eq_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem retractionFactor_eq_one {z : ∀ i, E i} (hz : z ∈ diskSphereProduct K E) (i : ι) :
+    retractionFactor K z i = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L303">Source · L303 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57bd52b2e7fbe033">
+<h3><a href="#d-57bd52b2e7fbe033">TopComb.PolyhedralProducts.continuous_retractionFactor</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_retractionFactor (i : ι) :
+    Continuous fun z : coordinateComplement K E =&gt; retractionFactor K z.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1c201bb329ee89d">
+<h3><a href="#d-a1c201bb329ee89d">TopComb.PolyhedralProducts.retraction_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem retraction_mem {z : ∀ i, E i} (hz : z ∈ coordinateComplement K E) :
+    (fun i =&gt; retractionFactor K z i • z i) ∈ diskSphereProduct K E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5ba0b14e32589be">
+<h3><a href="#d-c5ba0b14e32589be">TopComb.PolyhedralProducts.complementRetraction</a></h3>
+<p>The retraction of the complement of the coordinate subspaces to <code>(D, S)^K</code>. It divides the coordinate <code>z i</code> by the maximum of <code>‖z i‖</code> and <code>faceRadius K z</code>.</p><pre class="source" tabindex="0"><code>noncomputable def complementRetraction (K : PreAbstractSimplicialComplex ι) (E : ι → Type*)
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)] :
+    C(coordinateComplement K E, diskSphereProduct K E) where
+  toFun z := ⟨fun i =&gt; retractionFactor K z.1 i • z.1 i, retraction_mem z.2⟩
+  continuous_toFun := (continuous_pi fun i =&gt; (continuous_retractionFactor i).smul
+    ((continuous_apply i).comp continuous_subtype_val)).subtype_mk _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L335">Source · L335 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb4c5ba889e50892">
+<h3><a href="#d-cb4c5ba889e50892">TopComb.PolyhedralProducts.complementRetraction_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem complementRetraction_apply (z : coordinateComplement K E) (i : ι) :
+    (complementRetraction K E z).1 i = retractionFactor K z.1 i • z.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ad18a13cfa87430">
+<h3><a href="#d-1ad18a13cfa87430">TopComb.PolyhedralProducts.complementRetraction_eq_self</a></h3>
+<p>The retraction is the identity on <code>(D, S)^K</code>.</p><pre class="source" tabindex="0"><code>theorem complementRetraction_eq_self {z : coordinateComplement K E}
+    (hz : z.1 ∈ diskSphereProduct K E) : (complementRetraction K E z).1 = z.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L346">Source · L346 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb2c0c3a42879363">
+<h3><a href="#d-eb2c0c3a42879363">TopComb.PolyhedralProducts.complementDeformation</a></h3>
+<p>The complement of the coordinate subspaces deformation retracts to <code>(D, S)^K</code>: the homotopy from the identity to the retraction. It fixes the points of <code>(D, S)^K</code> (<code>complementDeformation_eq_self</code>).</p><pre class="source" tabindex="0"><code>noncomputable def complementDeformation (K : PreAbstractSimplicialComplex ι) (E : ι → Type*)
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)] :
+    (ContinuousMap.id (coordinateComplement K E)).Homotopy
+      ((ContinuousMap.inclusion diskSphereProduct_subset).comp (complementRetraction K E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-192c7fd641b8c19a">
+<h3><a href="#d-192c7fd641b8c19a">TopComb.PolyhedralProducts.complementDeformation_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem complementDeformation_apply (t : unitInterval) (z : coordinateComplement K E) (i : ι) :
+    (complementDeformation K E (t, z)).1 i =
+      (1 - (t : ℝ) + t * retractionFactor K z.1 i) • z.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-917ef778e086e3e6">
+<h3><a href="#d-917ef778e086e3e6">TopComb.PolyhedralProducts.complementDeformation_eq_self</a></h3>
+<p>The deformation fixes the points of <code>(D, S)^K</code>.</p><pre class="source" tabindex="0"><code>theorem complementDeformation_eq_self (t : unitInterval) {z : coordinateComplement K E}
+    (hz : z.1 ∈ diskSphereProduct K E) : complementDeformation K E (t, z) = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L382">Source · L382 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e15f260be4217376">
+<h3><a href="#d-e15f260be4217376">TopComb.PolyhedralProducts.complementHomotopyEquiv</a></h3>
+<p>The inclusion of <code>(D, S)^K</code> into the complement of the coordinate subspaces is a homotopy equivalence.</p><pre class="source" tabindex="0"><code>noncomputable def complementHomotopyEquiv (K : PreAbstractSimplicialComplex ι) (E : ι → Type*)
+    [∀ i, NormedAddCommGroup (E i)] [∀ i, NormedSpace ℝ (E i)] :
+    ContinuousMap.HomotopyEquiv (diskSphereProduct K E) (coordinateComplement K E) where
+  toFun := ContinuousMap.inclusion diskSphereProduct_subset
+  invFun := complementRetraction K E
+  left_inv := by
+    have h : (complementRetraction K E).comp (ContinuousMap.inclusion diskSphereProduct_subset) =
+        .id _ := ContinuousMap.ext fun z =&gt; Subtype.ext (complementRetraction_eq_self z.2)
+    exact h ▸ .refl _
+  right_inv := ⟨(complementDeformation K E).symm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L389">Source · L389 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolyhedralProducts.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ed432d0c152bf816">
+<h3><a href="#d-ed432d0c152bf816">TopComb.PolyhedralProducts.retractionFactor_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem retractionFactor_map {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)]
+    {φ : ∀ i, E i → F i} (hφ : ∀ i x, ‖φ i x‖ = ‖x‖) (z : ∀ i, E i) (i : ι) :
+    retractionFactor K (fun i =&gt; φ i (z i)) i = retractionFactor K z i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L401">Source · L401 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-23ed8ea0b2a27a68">
+<h3><a href="#d-23ed8ea0b2a27a68">TopComb.PolyhedralProducts.map_mem_coordinateComplement</a></h3>
+<p>Norm-preserving maps of the coordinates preserve the complement of the coordinate subspaces.</p><pre class="source" tabindex="0"><code>theorem map_mem_coordinateComplement {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)]
+    {φ : ∀ i, E i → F i} (hφ : ∀ i x, ‖φ i x‖ = ‖x‖) {z : ∀ i, E i}
+    (hz : z ∈ coordinateComplement K E) :
+    (fun i =&gt; φ i (z i)) ∈ coordinateComplement K F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L409">Source · L409 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-210968f69f7fd7f2">
+<h3><a href="#d-210968f69f7fd7f2">TopComb.PolyhedralProducts.map_mem_diskSphereProduct</a></h3>
+<p>Norm-preserving maps of the coordinates preserve <code>(D, S)^K</code>.</p><pre class="source" tabindex="0"><code>theorem map_mem_diskSphereProduct {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)]
+    {φ : ∀ i, E i → F i} (hφ : ∀ i x, ‖φ i x‖ = ‖x‖) {z : ∀ i, E i}
+    (hz : z ∈ diskSphereProduct K E) : (fun i =&gt; φ i (z i)) ∈ diskSphereProduct K F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L418">Source · L418 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-3e31fcccfcbdeb75">
+<h3><a href="#d-3e31fcccfcbdeb75">TopComb.PolyhedralProducts.complementDeformation_map</a></h3>
+<p>The deformation commutes with norm-preserving linear maps of the coordinates. In particular it is equivariant for the action of a product of orthogonal groups.</p><pre class="source" tabindex="0"><code>theorem complementDeformation_map {F : ι → Type*} [∀ i, NormedAddCommGroup (F i)]
+    [∀ i, NormedSpace ℝ (F i)] (φ : ∀ i, E i →ₗᵢ[ℝ] F i) (t : unitInterval)
+    (z : coordinateComplement K E) :
+    (complementDeformation K F (t, ⟨fun i =&gt; φ i (z.1 i),
+      map_mem_coordinateComplement (fun i =&gt; (φ i).norm_map) z.2⟩)).1 =
+      fun i =&gt; φ i ((complementDeformation K E (t, z)).1 i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PolyhedralProducts/DiskSphere.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Normed.Lp.PiLp</span><span class="ref muted">Mathlib.Topology.Homotopy.Equiv</span><a class="ref" href="../../modules/TopComb.PolyhedralProducts.Basic/">TopComb.PolyhedralProducts.Basic</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PolyhedralProducts.MomentAngle/">TopComb.PolyhedralProducts.MomentAngle</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

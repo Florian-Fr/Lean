@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SphereGraphs.RadialDrawing · TopComb</title>
+<meta name="description" content="Lean module TopComb.SphereGraphs.RadialDrawing of TopComb. Drawings with straight radii near the vertices. A drawing of a multigraph in the plane with arbitrary continuous arcs is changed near the vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SphereGraphs.RadialDrawing/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SphereGraphs.RadialDrawing">
+<meta property="og:description" content="Lean module TopComb.SphereGraphs.RadialDrawing of TopComb. Drawings with straight radii near the vertices. A drawing of a multigraph in the plane with arbitrary continuous arcs is changed near the vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SphereGraphs.RadialDrawing/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SphereGraphs.RadialDrawing">
+<meta name="twitter:description" content="Lean module TopComb.SphereGraphs.RadialDrawing of TopComb. Drawings with straight radii near the vertices. A drawing of a multigraph in the plane with arbitrary continuous arcs is changed near the vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RadialDrawing</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Drawings with straight radii near the vertices</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A drawing of a multigraph in the plane with arbitrary continuous arcs is changed near the vertices. Let every vertex <code>v</code> have a disc with radius <code>r v</code>, let the discs of different vertices be disjoint, and let every edge have two parameters <code>cut e false &lt; cut e true</code> at which it is on the circles of its first and its second end, such that between these parameters it is outside all discs. The part of the edge before the first and the part after the second parameter are replaced by radii of the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SphereGraphs.RadialDrawing</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 17 of the 17 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-24fdc4852231b5d1">
+<h3><a href="#d-24fdc4852231b5d1">TopComb.GraphDrawing.endParam</a></h3>
+<p>The parameter of the first end (<code>false</code>) and of the second end (<code>true</code>) of an edge.</p><pre class="source" tabindex="0"><code>def endParam (d : Bool) : I := if d then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07d6ab46dc310751">
+<h3><a href="#d-07d6ab46dc310751">TopComb.GraphDrawing.RadialCut</a></h3>
+<p>Discs around the vertices of a drawing and, for every edge, the parameters at which it leaves the disc of its first end and enters the disc of its second end.</p><pre class="source" tabindex="0"><code>structure RadialCut (D : GraphDrawing ends ℂ) where
+   
+  r : V → ℝ
+   
+  cut : E → Bool → I
+  r_pos : ∀ v, 0 &lt; r v
+  add_lt_dist : ∀ v w, v ≠ w → r v + r w &lt; dist (D.point v) (D.point w)
+  cut_pos : ∀ e, 0 &lt; cut e false
+  cut_lt_cut : ∀ e, cut e false &lt; cut e true
+  cut_lt_one : ∀ e, cut e true &lt; 1
+  dist_cut : ∀ e d v, D.arc e (endParam d) = D.point v →
+    dist (D.arc e (cut e d)) (D.point v) = r v
+  lt_dist : ∀ e, ∀ t ∈ Ioo (cut e false) (cut e true), ∀ v, r v &lt; dist (D.arc e t) (D.point v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ada76b926d9be865">
+<h3><a href="#d-ada76b926d9be865">TopComb.GraphDrawing.RadialCut.cut_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem cut_mem (e : E) (d : Bool) : C.cut e d ∈ Ioo (0 : I) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L683">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-8d8fd13aaef34ceb">
+<h3><a href="#d-8d8fd13aaef34ceb">TopComb.GraphDrawing.RadialCut.radius</a></h3>
+<p>The point <code>s</code> of the radius of an end of an edge; <code>s = 0</code> is the vertex, <code>s = 1</code> the point on the circle.</p><pre class="source" tabindex="0"><code>def radius (e : E) (d : Bool) (s : ℝ) : ℂ :=
+  lineMap (D.arc e (endParam d)) (D.arc e (C.cut e d)) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2fae52143792db45">
+<h3><a href="#d-2fae52143792db45">TopComb.GraphDrawing.RadialCut.param</a></h3>
+<p>The parameter of the new edge that belongs to the point <code>s</code> of the radius.</p><pre class="source" tabindex="0"><code>def param (e : E) (d : Bool) (s : ℝ) : ℝ :=
+  if d then 1 - (1 - C.cut e true) * s else C.cut e false * s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9350ba331b7cdabf">
+<h3><a href="#d-9350ba331b7cdabf">TopComb.GraphDrawing.RadialCut.arcFun</a></h3>
+<p>The new curve of an edge.</p><pre class="source" tabindex="0"><code>def arcFun (e : E) (t : I) : ℂ :=
+  if t ≤ C.cut e false then C.radius e false (t / C.cut e false)
+  else if C.cut e true ≤ t then C.radius e true ((1 - t) / (1 - C.cut e true))
+  else D.arc e t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3bddfefdadcdd543">
+<h3><a href="#d-3bddfefdadcdd543">TopComb.GraphDrawing.RadialCut.continuous_arcFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_arcFun (e : E) : Continuous (C.arcFun e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L691">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1520935dc1feec33">
+<h3><a href="#d-1520935dc1feec33">TopComb.GraphDrawing.RadialCut.arcFun_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem arcFun_zero (e : E) : C.arcFun e 0 = D.arc e 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L699">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-6466f7183cda51ea">
+<h3><a href="#d-6466f7183cda51ea">TopComb.GraphDrawing.RadialCut.arcFun_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem arcFun_one (e : E) : C.arcFun e 1 = D.arc e 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L707">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-e92f3f006abe6309">
+<h3><a href="#d-e92f3f006abe6309">TopComb.GraphDrawing.RadialCut.arcFun_cases</a></h3>
+<p>A point of a new edge is on a radius or, outside of the discs, on the old edge.</p><pre class="source" tabindex="0"><code>theorem arcFun_cases (e : E) {t : I} (ht : t ∈ Ioo (0 : I) 1) :
+    (∃ d, ∃ s ∈ Ioc (0 : ℝ) 1, (t : ℝ) = C.param e d s ∧ C.arcFun e t = C.radius e d s) ∨
+      t ∈ Ioo (C.cut e false) (C.cut e true) ∧ C.arcFun e t = D.arc e t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L109">Source · L109 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L715">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a16e5628e34b8445">
+<h3><a href="#d-a16e5628e34b8445">TopComb.GraphDrawing.RadialCut.dist_radius</a></h3>
+<pre class="source" tabindex="0"><code>theorem dist_radius {e : E} {d : Bool} {v : V} (hv : D.arc e (endParam d) = D.point v) {s : ℝ}
+    (hs : 0 ≤ s) : dist (C.radius e d s) (D.point v) = s * C.r v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L723">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-644c6d3b26bc415d">
+<h3><a href="#d-644c6d3b26bc415d">TopComb.GraphDrawing.RadialCut.exists_vertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_vertex (e : E) (d : Bool) : ∃ v, D.arc e (endParam d) = D.point v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L731">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c7e197814260d8a4">
+<h3><a href="#d-c7e197814260d8a4">TopComb.GraphDrawing.RadialCut.eq_of_dist_le</a></h3>
+<p>A point in the closed discs of two vertices.</p><pre class="source" tabindex="0"><code>theorem eq_of_dist_le {y : ℂ} {v w : V} (hv : dist y (D.point v) ≤ C.r v)
+    (hw : dist y (D.point w) ≤ C.r w) : v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L739">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-e91beedc0f175a47">
+<h3><a href="#d-e91beedc0f175a47">TopComb.GraphDrawing.RadialCut.radius_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem radius_injective {e e&#39; : E} {d d&#39; : Bool} {s s&#39; : ℝ} (hs : s ∈ Ioc (0 : ℝ) 1)
+    (hs&#39; : s&#39; ∈ Ioc (0 : ℝ) 1) (h : C.radius e d s = C.radius e&#39; d&#39; s&#39;) :
+    e = e&#39; ∧ d = d&#39; ∧ s = s&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L147">Source · L147 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L747">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-0a3bf46b7ea81876">
+<h3><a href="#d-0a3bf46b7ea81876">TopComb.GraphDrawing.RadialCut.radius_ne_arc</a></h3>
+<pre class="source" tabindex="0"><code>theorem radius_ne_arc {e e&#39; : E} {d : Bool} {s : ℝ} (hs : s ∈ Ioc (0 : ℝ) 1) {t : I}
+    (ht : t ∈ Ioo (C.cut e&#39; false) (C.cut e&#39; true)) : C.radius e d s ≠ D.arc e&#39; t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L755">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-bf02e4f42bb52d86">
+<h3><a href="#d-bf02e4f42bb52d86">TopComb.GraphDrawing.RadialCut.radius_ne_point</a></h3>
+<pre class="source" tabindex="0"><code>theorem radius_ne_point {e : E} {d : Bool} {s : ℝ} (hs : s ∈ Ioc (0 : ℝ) 1) (w : V) :
+    C.radius e d s ≠ D.point w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L763">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-0f88a70cf78842e9">
+<h3><a href="#d-0f88a70cf78842e9">TopComb.GraphDrawing.RadialCut.Ioo_cut_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem Ioo_cut_subset (e : E) : Ioo (C.cut e false) (C.cut e true) ⊆ Ioo 0 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L195">Source · L195 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L771">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-0a0fda6ac4d03cac">
+<h3><a href="#d-0a0fda6ac4d03cac">TopComb.GraphDrawing.RadialCut.arcFun_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem arcFun_injective {e e&#39; : E} {t t&#39; : I} (ht : t ∈ Ioo (0 : I) 1) (ht&#39; : t&#39; ∈ Ioo (0 : I) 1)
+    (h : C.arcFun e t = C.arcFun e&#39; t&#39;) : e = e&#39; ∧ t = t&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L779">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-0fa0502aebfcd58c">
+<h3><a href="#d-0fa0502aebfcd58c">TopComb.GraphDrawing.RadialCut.drawing</a></h3>
+<p>The drawing with straight radii near the vertices.</p><pre class="source" tabindex="0"><code>def drawing : GraphDrawing ends ℂ where
+  point := D.point
+  arc e := ⟨C.arcFun e, C.continuous_arcFun e⟩
+  point_injective := D.point_injective
+  arc_ends e := by
+    simp only [ContinuousMap.coe_mk, arcFun_zero, arcFun_one]
+    exact D.arc_ends e
+  arc_injOn e _ ht _ ht&#39; h := (C.arcFun_injective ht ht&#39; h).2
+  arc_ne_point e t ht v h := by
+    rcases C.arcFun_cases e ht with ⟨d, s, hs, -, h2⟩ | ⟨h1, h2⟩
+    · exact C.radius_ne_point hs v (h2.symm.trans h)
+    · exact D.arc_ne_point e t ht v (h2.symm.trans h)
+  arc_ne_arc e e&#39; he t ht t&#39; ht&#39; h := he (C.arcFun_injective ht ht&#39; h).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L213">Source · L213 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46302af93577840a">
+<h3><a href="#d-46302af93577840a">TopComb.GraphDrawing.RadialCut.eq_or_exists_of_mem_support</a></h3>
+<p>Inside the disc of a vertex the new drawing consists of the vertex and the open radii.</p><pre class="source" tabindex="0"><code>theorem eq_or_exists_of_mem_support {y : ℂ} (hy : y ∈ C.drawing.support univ) {v : V}
+    (hv : dist y (D.point v) &lt; C.r v) : y = D.point v ∨
+      ∃ e d, D.arc e (endParam d) = D.point v ∧ ∃ s ∈ Ioo (0 : ℝ) 1, y = C.radius e d s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L228">Source · L228 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L787">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-aabd9ad820815484">
+<h3><a href="#d-aabd9ad820815484">TopComb.GraphDrawing.RadialCut.param_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem param_mem (e : E) (d : Bool) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) :
+    C.param e d s ∈ Ioo (0 : ℝ) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L251">Source · L251 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L795">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-cf625f7a3ae3812d">
+<h3><a href="#d-cf625f7a3ae3812d">TopComb.GraphDrawing.RadialCut.radius_mem_interior</a></h3>
+<p>The open radii belong to the interiors of the new edges.</p><pre class="source" tabindex="0"><code>theorem radius_mem_interior (e : E) (d : Bool) {s : ℝ} (hs : s ∈ Ioo (0 : ℝ) 1) :
+    C.radius e d s ∈ C.drawing.interior e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L264">Source · L264 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L803">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-fdac27d67e92559e">
+<h3><a href="#d-fdac27d67e92559e">TopComb.GraphDrawing.RadialCut.endPart</a></h3>
+<p>The part of a new edge near an end.</p><pre class="source" tabindex="0"><code>def endPart (e : E) (d : Bool) : Set I :=
+  if d then Ioo (C.cut e true) 1 else Ioo 0 (C.cut e false)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbda9f660a456991">
+<h3><a href="#d-dbda9f660a456991">TopComb.GraphDrawing.RadialCut.exists_radius_of_mem_image</a></h3>
+<p>The parts of the new edges near their ends are open radii.</p><pre class="source" tabindex="0"><code>theorem exists_radius_of_mem_image {e : E} {d : Bool} {y : ℂ}
+    (hy : y ∈ C.drawing.arc e &#39;&#39; C.endPart e d) : ∃ s ∈ Ioo (0 : ℝ) 1, y = C.radius e d s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/SphereGraphs/RadialDrawing.lean#L294">Source · L294 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/SphereGraphs.lean#L811">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Planar.Drawing/">TopComb.Planar.Drawing</a><span class="ref muted">Mathlib.Analysis.Complex.Basic</span><span class="ref muted">Mathlib.Analysis.Normed.Affine.AddTorsor</span><span class="ref muted">Mathlib.Topology.Algebra.Order.Group</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SphereGraphs.VertexCorners/">TopComb.SphereGraphs.VertexCorners</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

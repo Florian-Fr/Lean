@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphConfiguration.Pattern · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphConfiguration.Pattern of TopComb. Patterns of configurations on a graph. A configuration of n points on a graph is described by a *pattern*.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphConfiguration.Pattern/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphConfiguration.Pattern">
+<meta property="og:description" content="Lean module TopComb.GraphConfiguration.Pattern of TopComb. Patterns of configurations on a graph. A configuration of n points on a graph is described by a *pattern*.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphConfiguration.Pattern/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphConfiguration.Pattern">
+<meta name="twitter:description" content="Lean module TopComb.GraphConfiguration.Pattern of TopComb. Patterns of configurations on a graph. A configuration of n points on a graph is described by a *pattern*.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Pattern</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Patterns of configurations on a graph</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A configuration of <code>n</code> points on a graph is described by a *pattern*. Every point has a place: it rests at a vertex <code>v</code>, or it moves on the edge <code>e</code> next to one of its ends, or it belongs to the list of the points in the middle of the edge <code>e</code>. Every vertex is occupied by at most one resting or moving point, and the points on an edge are linearly ordered, such that moving points come first or last. The patterns with <code>k</code> moving points are the <code>k</code>-dimensional cubes of the cube complex of J.…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphConfiguration.Pattern</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9a2e937a3dc5a925">
+<h3><a href="#d-9a2e937a3dc5a925">TopComb.Multigraph.Place</a></h3>
+<p>The place of a point of a configuration on a graph.</p><pre class="source" tabindex="0"><code>inductive Place (V : Type u) (E : Type v) : Type (max u v)
+   
+  | rest (v : V) : Place V E
+   
+  | move (e : E) (b : Bool) : Place V E
+   
+  | mid (e : E) : Place V E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab98d9cff87336ec">
+<h3><a href="#d-ab98d9cff87336ec">TopComb.Multigraph.Place.edge?</a></h3>
+<p>The edge that contains the point.</p><pre class="source" tabindex="0"><code>def edge? : Place V E → Option E
+  | rest _ =&gt; none
+  | move e _ =&gt; some e
+  | mid e =&gt; some e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba60dc19c49751d8">
+<h3><a href="#d-ba60dc19c49751d8">TopComb.Multigraph.Place.occ</a></h3>
+<p>The vertex that is occupied by the point.</p><pre class="source" tabindex="0"><code>def occ (Γ : Multigraph V E) : Place V E → Option V
+  | rest v =&gt; some v
+  | move e b =&gt; some (Γ.ends e b)
+  | mid _ =&gt; none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-204f9c589b3a5afc">
+<h3><a href="#d-204f9c589b3a5afc">TopComb.Multigraph.Place.IsFace</a></h3>
+<p>A moving point can be put at the vertex, or into the middle of the edge.</p><pre class="source" tabindex="0"><code>def IsFace (Γ : Multigraph V E) (a b : Place V E) : Prop :=
+  a = b ∨ ∃ e c, b = move e c ∧ (a = rest (Γ.ends e c) ∨ a = mid e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e3bc1c12bbe9c4b">
+<h3><a href="#d-4e3bc1c12bbe9c4b">TopComb.Multigraph.Place.IsFace.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFace.refl (a : Place V E) : IsFace Γ a a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d31c4660d9d93275">
+<h3><a href="#d-d31c4660d9d93275">TopComb.Multigraph.Place.IsFace.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFace.trans (h : IsFace Γ a b) (h&#39; : IsFace Γ b c) : IsFace Γ a c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c8f3b9008791296">
+<h3><a href="#d-7c8f3b9008791296">TopComb.Multigraph.Place.IsFace.antisymm</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFace.antisymm (h : IsFace Γ a b) (h&#39; : IsFace Γ b a) : a = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b1ad9586b794360">
+<h3><a href="#d-2b1ad9586b794360">TopComb.Multigraph.Place.IsFace.edge?_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFace.edge?_eq {e : E} (h : IsFace Γ a b) (ha : a.edge? = some e) : b.edge? = some e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a77f9c82078dc214">
+<h3><a href="#d-a77f9c82078dc214">TopComb.Multigraph.Place.IsFace.occ_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsFace.occ_eq {v : V} (h : IsFace Γ a b) (ha : a.occ Γ = some v) : b.occ Γ = some v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8fb92edf9d518274">
+<h3><a href="#d-8fb92edf9d518274">TopComb.Multigraph.Place.edge?_eq_none_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem edge?_eq_none_iff : a.edge? = none ↔ ∃ v, a = rest v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a61e0c6aba87dd6">
+<h3><a href="#d-0a61e0c6aba87dd6">TopComb.Multigraph.endDist</a></h3>
+<p>The distance to an end of the point with parameter <code>t</code> of an edge of length <code>l</code>.</p><pre class="source" tabindex="0"><code>def endDist (l : ℕ) : Bool → ℝ → ℝ
+  | false, t =&gt; l * t
+  | true, t =&gt; l * (1 - t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3b26a6db322460c">
+<h3><a href="#d-c3b26a6db322460c">TopComb.Multigraph.continuous_endDist</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_endDist (l : ℕ) (b : Bool) : Continuous (endDist l b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20b29d9af994e7af">
+<h3><a href="#d-20b29d9af994e7af">TopComb.Multigraph.endDist_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem endDist_pos {l : ℕ} (hl : 0 &lt; l) (b : Bool) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) :
+    0 &lt; endDist l b t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1ae018eb332b094">
+<h3><a href="#d-f1ae018eb332b094">TopComb.Multigraph.endDist_add_endDist_not</a></h3>
+<p>The distances to the two ends add up to the length.</p><pre class="source" tabindex="0"><code>theorem endDist_add_endDist_not (l : ℕ) (b : Bool) (t : ℝ) :
+    endDist l b t + endDist l (!b) t = l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e10727f0adacce3b">
+<h3><a href="#d-e10727f0adacce3b">TopComb.Multigraph.vertexDist_lt_iff</a></h3>
+<p>The distance to a vertex is given by the distances to the ends.</p><pre class="source" tabindex="0"><code>theorem vertexDist_lt_iff {l : E → ℕ} {v : V} {e : E} {x : Γ.Realization} (hx : x ∈ Γ.openEdge e)
+    {r : ℝ} (hr : r ≤ 1) :
+    vertexDist l v x &lt; r ↔ ∃ b, Γ.ends e b = v ∧ endDist (l e) b (coord e x) &lt; r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a751933688771f07">
+<h3><a href="#d-a751933688771f07">TopComb.Multigraph.vertexDist_ends_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexDist_ends_le {l : E → ℕ} {e : E} {x : Γ.Realization} (hx : x ∈ Γ.openEdge e)
+    (b : Bool) : vertexDist l (Γ.ends e b) x ≤ endDist (l e) b (coord e x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e67095b31025f37f">
+<h3><a href="#d-e67095b31025f37f">TopComb.Multigraph.vertexDist_eq_endDist</a></h3>
+<p>Close to an end, the distance to the vertex is the distance to this end.</p><pre class="source" tabindex="0"><code>theorem vertexDist_eq_endDist {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {e : E} {x : Γ.Realization}
+    (hx : x ∈ Γ.openEdge e) {b : Bool} (h : endDist (l e) b (coord e x) &lt; 1) :
+    vertexDist l (Γ.ends e b) x = endDist (l e) b (coord e x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7b02e1e92a055d67">
+<h3><a href="#d-7b02e1e92a055d67">TopComb.Multigraph.region</a></h3>
+<p>The region of a place: the points that are close to the place.</p><pre class="source" tabindex="0"><code>def region (l : E → ℕ) : Place V E → Set Γ.Realization
+  | .rest v =&gt; {x | vertexDist l v x &lt; 1}
+  | .move e b =&gt; {x | x ∈ Γ.openEdge e ∧ endDist (l e) b (coord e x) &lt; 1}
+  | .mid e =&gt; Γ.openEdge e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd211745fa75f681">
+<h3><a href="#d-cd211745fa75f681">TopComb.Multigraph.region_anti</a></h3>
+<pre class="source" tabindex="0"><code>theorem region_anti {l : E → ℕ} {a b : Place V E} (h : a.IsFace Γ b) :
+    Γ.region l b ⊆ Γ.region l a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a77f11663d56072b">
+<h3><a href="#d-a77f11663d56072b">TopComb.Multigraph.vertexDist_lt_of_occ</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexDist_lt_of_occ {l : E → ℕ} {a : Place V E} {v : V} (h : a.occ Γ = some v)
+    {x : Γ.Realization} (hx : x ∈ Γ.region l a) : vertexDist l v x &lt; 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36ab36b0d85c5e02">
+<h3><a href="#d-36ab36b0d85c5e02">TopComb.Multigraph.mem_openEdge_of_mem_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_openEdge_of_mem_region {l : E → ℕ} {a : Place V E} {e : E} (h : a.edge? = some e)
+    {x : Γ.Realization} (hx : x ∈ Γ.region l a) : x ∈ Γ.openEdge e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cff14e5e00182a43">
+<h3><a href="#d-cff14e5e00182a43">TopComb.Multigraph.isOpen_region</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_region {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) (a : Place V E) : IsOpen (Γ.region l a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c73542e30ca27309">
+<h3><a href="#d-c73542e30ca27309">TopComb.Multigraph.eq_vertex_or_of_vertexDist_lt</a></h3>
+<p>A point close to a vertex is the vertex or lies close to an end of an edge.</p><pre class="source" tabindex="0"><code>theorem eq_vertex_or_of_vertexDist_lt {l : E → ℕ} {v : V} {x : Γ.Realization}
+    (h : vertexDist l v x &lt; 1) :
+    x = vertex v ∨ ∃ e b, Γ.ends e b = v ∧ x ∈ Γ.region l (.move e b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9918d752d529d762">
+<h3><a href="#d-9918d752d529d762">TopComb.Multigraph.eq_of_vertexDist_lt</a></h3>
+<p>A point is close to at most one vertex.</p><pre class="source" tabindex="0"><code>theorem eq_of_vertexDist_lt {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {x : Γ.Realization} {u v : V}
+    (hu : vertexDist l u x &lt; 1) (hv : vertexDist l v x &lt; 1) : u = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f89da059630ebc01">
+<h3><a href="#d-f89da059630ebc01">TopComb.Multigraph.Pattern</a></h3>
+<p>A pattern of <code>n</code> points on a graph: the places of the points, and an order of the points on each edge.</p><pre class="source" tabindex="0"><code>structure Pattern (Γ : Multigraph V E) (n : ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8254a2db03945000">
+<h3><a href="#d-8254a2db03945000">TopComb.Multigraph.Pattern.ext</a></h3>
+<pre class="source" tabindex="0"><code>@[ext] theorem ext {p q : Γ.Pattern n} (h : p.place = q.place)
+    (h&#39; : ∀ i j, p.lt i j ↔ q.lt i j) : p = q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7fc4ec74264e9bc">
+<h3><a href="#d-c7fc4ec74264e9bc">TopComb.Multigraph.Pattern.asymm</a></h3>
+<pre class="source" tabindex="0"><code>theorem asymm (p : Γ.Pattern n) {i j : Fin n} (h : p.lt i j) : ¬p.lt j i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L269">Source · L269 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-761574456a27f0e3">
+<h3><a href="#d-761574456a27f0e3">TopComb.Multigraph.Pattern.le_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem le_def {p q : Γ.Pattern n} : p ≤ q ↔ (∀ i, (p.place i).IsFace Γ (q.place i)) ∧
+    ∀ i j, p.lt i j ↔ q.lt i j ∧ (p.place i).edge? ≠ none ∧ (p.place j).edge? ≠ none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L296">Source · L296 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5ef00a609065ede">
+<h3><a href="#d-b5ef00a609065ede">TopComb.Multigraph.Pattern.star</a></h3>
+<p>The star of a pattern: the configurations such that every point lies in the region of its place, resting and moving points are closer to their vertices than all other points, and the points on an edge have the given order.</p><pre class="source" tabindex="0"><code>def star (l : E → ℕ) (p : Γ.Pattern n) : Set (Fin n → Γ.Realization) :=
+  {x | (∀ i, x i ∈ Γ.region l (p.place i)) ∧
+    (∀ i v, (p.place i).occ Γ = some v → ∀ j ≠ i, vertexDist l v (x i) &lt; vertexDist l v (x j)) ∧
+    ∀ i j e, (p.place i).edge? = some e → p.lt i j → coord e (x i) &lt; coord e (x j)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0f596095b26f227">
+<h3><a href="#d-f0f596095b26f227">TopComb.Multigraph.Pattern.injective_of_mem_star</a></h3>
+<p>The points of a configuration in a star are different.</p><pre class="source" tabindex="0"><code>theorem injective_of_mem_star {l : E → ℕ} {p : Γ.Pattern n} {x : Fin n → Γ.Realization}
+    (hx : x ∈ p.star l) : Function.Injective x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90c16589ccc9667f">
+<h3><a href="#d-90c16589ccc9667f">TopComb.Multigraph.Pattern.isOpen_star</a></h3>
+<p>The star of a pattern is open.</p><pre class="source" tabindex="0"><code>theorem isOpen_star {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) (p : Γ.Pattern n) : IsOpen (p.star l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5718cd72122a4b7d">
+<h3><a href="#d-5718cd72122a4b7d">TopComb.Multigraph.Pattern.star_anti</a></h3>
+<p>The stars decrease.</p><pre class="source" tabindex="0"><code>theorem star_anti (l : E → ℕ) : Antitone (star l : Γ.Pattern n → Set (Fin n → Γ.Realization))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L371">Source · L371 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06b618f6551e7dc5">
+<h3><a href="#d-06b618f6551e7dc5">TopComb.Multigraph.Pattern.ofPoint</a></h3>
+<p>The pattern of a configuration, for given places of its points.</p><pre class="source" tabindex="0"><code>def ofPoint {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) (x : Fin n → Γ.Realization)
+    (hx : Function.Injective x) (a : Fin n → Place V E) (h1 : ∀ i, x i ∈ Γ.region l (a i))
+    (h2 : ∀ i v, (a i).occ Γ = some v → ∀ j ≠ i, vertexDist l v (x i) &lt; vertexDist l v (x j)) :
+    Γ.Pattern n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e61fd2d474691d1">
+<h3><a href="#d-3e61fd2d474691d1">TopComb.Multigraph.Pattern.mem_star_ofPoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_star_ofPoint {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {x : Fin n → Γ.Realization}
+    (hx : Function.Injective x) {a : Fin n → Place V E} (h1 : ∀ i, x i ∈ Γ.region l (a i))
+    (h2 : ∀ i v, (a i).occ Γ = some v → ∀ j ≠ i, vertexDist l v (x i) &lt; vertexDist l v (x j)) :
+    x ∈ (ofPoint hl x hx a h1 h2).star l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L416">Source · L416 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e359aca2498aa87">
+<h3><a href="#d-0e359aca2498aa87">TopComb.Multigraph.Pattern.le_ofPoint</a></h3>
+<p>A pattern whose star contains <code>x</code> lies below the pattern of <code>x</code> for finer places.</p><pre class="source" tabindex="0"><code>theorem le_ofPoint {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {x : Fin n → Γ.Realization}
+    (hx : Function.Injective x) {a : Fin n → Place V E} (h1 : ∀ i, x i ∈ Γ.region l (a i))
+    (h2 : ∀ i v, (a i).occ Γ = some v → ∀ j ≠ i, vertexDist l v (x i) &lt; vertexDist l v (x j))
+    {p : Γ.Pattern n} (hp : x ∈ p.star l) (hpa : ∀ i, (p.place i).IsFace Γ (a i)) :
+    p ≤ ofPoint hl x hx a h1 h2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-29c0df9d09a3d6f1">
+<h3><a href="#d-29c0df9d09a3d6f1">TopComb.Multigraph.Pattern.exists_mem_star</a></h3>
+<p>The stars cover the configuration space.</p><pre class="source" tabindex="0"><code>theorem exists_mem_star {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {x : Fin n → Γ.Realization}
+    (hx : Function.Injective x) : ∃ p : Γ.Pattern n, x ∈ p.star l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L446">Source · L446 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cbdae461be87647">
+<h3><a href="#d-2cbdae461be87647">TopComb.Multigraph.Pattern.exists_isFace_isFace</a></h3>
+<p>Two places with a common point have a common refinement.</p><pre class="source" tabindex="0"><code>theorem exists_isFace_isFace {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {a b : Place V E}
+    {x : Γ.Realization} (ha : x ∈ Γ.region l a) (hb : x ∈ Γ.region l b) :
+    (∃ c : Place V E, a.IsFace Γ c ∧ b.IsFace Γ c ∧ x ∈ Γ.region l c ∧
+      ∀ v, c.occ Γ = some v → a.occ Γ = some v ∨ b.occ Γ = some v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L464">Source · L464 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71fe14b0a8b5ce4b">
+<h3><a href="#d-71fe14b0a8b5ce4b">TopComb.Multigraph.Pattern.exists_le_le_mem_star</a></h3>
+<p>Every point in the intersection of two stars lies in the star of a pattern above both.</p><pre class="source" tabindex="0"><code>theorem exists_le_le_mem_star {l : E → ℕ} (hl : ∀ e, 2 ≤ l e) {p q : Γ.Pattern n}
+    {x : Fin n → Γ.Realization} (hp : x ∈ p.star l) (hq : x ∈ q.star l) :
+    ∃ r : Γ.Pattern n, p ≤ r ∧ q ≤ r ∧ x ∈ r.star l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/GraphConfiguration/Pattern.lean#L523">Source · L523 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Basic.Finite.Prod</span><span class="ref muted">Mathlib.Basic.Finite.Sum</span><a class="ref" href="../../modules/TopComb.GraphConfiguration.Realization/">TopComb.GraphConfiguration.Realization</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GraphConfiguration.Contraction/">TopComb.GraphConfiguration.Contraction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

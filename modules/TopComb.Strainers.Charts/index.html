@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Strainers.Charts · TopComb</title>
+<meta name="description" content="Lean module TopComb.Strainers.Charts of TopComb. Distance coordinates of a maximal strainer are bi-Lipschitz charts. Let (a, b) be a strainer of m pairs for p with a small constant ε, and suppose that there are no (m + 1)-strained points near p.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Strainers.Charts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Strainers.Charts">
+<meta property="og:description" content="Lean module TopComb.Strainers.Charts of TopComb. Distance coordinates of a maximal strainer are bi-Lipschitz charts. Let (a, b) be a strainer of m pairs for p with a small constant ε, and suppose that there are no (m + 1)-strained points near p.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Strainers.Charts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Strainers.Charts">
+<meta name="twitter:description" content="Lean module TopComb.Strainers.Charts of TopComb. Distance coordinates of a maximal strainer are bi-Lipschitz charts. Let (a, b) be a strainer of m pairs for p with a small constant ε, and suppose that there are no (m + 1)-strained points near p.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Charts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Distance coordinates of a maximal strainer are bi-Lipschitz charts</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>(a, b)</code> be a strainer of <code>m</code> pairs for <code>p</code> with a small constant <code>ε</code>, and suppose that there are no <code>(m + 1)</code>-strained points near <code>p</code>. Then two points <code>u</code>, <code>v</code> near <code>p</code> differ in some distance coordinate by at least <code>2 ε * dist u v</code> (<code>IsStrainer.eventually_exists_lt_abs</code>): otherwise the pair <code>(u, v)</code> could be added to the strainer. Hence the distance coordinates are a bi-Lipschitz homeomorphism from a ball about <code>p</code> onto an open subset of <code>ℝ^m</code> (<code>IsStrainer.eventually_chart</code>). An <code>m</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Strainers.Charts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 5 of the 7 measured in this module are used.</p><section class="declaration" data-item id="d-dd60ef707114e998">
+<h3><a href="#d-dd60ef707114e998">TopComb.Strainers.openChart</a></h3>
+<p>A continuous map that is injective on an open set <code>s</code> and maps the open subsets of <code>s</code> onto open sets, as an open partial homeomorphism with source <code>s</code>.</p><pre class="source" tabindex="0"><code>noncomputable def openChart {f : X → E} {s : Set X} (hf : ContinuousOn f s) (hs : IsOpen s)
+    (hinj : InjOn f s) (hopen : ∀ U ⊆ s, IsOpen U → IsOpen (f &#39;&#39; U)) [Nonempty X] :
+    OpenPartialHomeomorph X E :=
+  .ofContinuousOpenRestrict hinj.toPartialEquiv hf (fun U hU =&gt; by
+    have h1 : hinj.toPartialEquiv.source.domRestrict hinj.toPartialEquiv &#39;&#39; U =
+        f &#39;&#39; (Subtype.val &#39;&#39; U) := by
+      rw [image_image]; rfl
+    rw [h1]
+    exact hopen _ (by rintro _ ⟨x, -, rfl⟩; exact x.2) (hs.isOpenMap_subtype_val U hU)) hs</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L667">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2f3a2daaf6032695">
+<h3><a href="#d-2f3a2daaf6032695">TopComb.Strainers.coe_openChart</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_openChart {f : X → E} {s : Set X} (hf : ContinuousOn f s) (hs : IsOpen s)
+    (hinj : InjOn f s) (hopen : ∀ U ⊆ s, IsOpen U → IsOpen (f &#39;&#39; U)) [Nonempty X] :
+    ⇑(openChart hf hs hinj hopen) = f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L675">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3668beb069d07d9c">
+<h3><a href="#d-3668beb069d07d9c">TopComb.Strainers.openChart_source</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem openChart_source {f : X → E} {s : Set X} (hf : ContinuousOn f s) (hs : IsOpen s)
+    (hinj : InjOn f s) (hopen : ∀ U ⊆ s, IsOpen U → IsOpen (f &#39;&#39; U)) [Nonempty X] :
+    (openChart hf hs hinj hopen).source = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L49">Source · L49 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L683">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9c9a90a06249585f">
+<h3><a href="#d-9c9a90a06249585f">TopComb.Strainers.IsStrainer.option</a></h3>
+<p>Adding a pair to a strainer.</p><pre class="source" tabindex="0"><code>theorem IsStrainer.option (h : IsStrainer κ ε p a b) {u v : X} (huv : π - ε &lt; pointAngle κ p u v)
+    (hc : ∀ i, IsCross κ ε p (a i) (b i) u v) :
+    IsStrainer κ ε p (fun o : Option ι =&gt; o.elim u a) (fun o : Option ι =&gt; o.elim v b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L691">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1a257b1e4351127e">
+<h3><a href="#d-1a257b1e4351127e">TopComb.Strainers.IsStrainer.eventually_exists_lt_abs</a></h3>
+<p>Distance coordinates of a maximal strainer separate points. Let <code>(a, b)</code> be a strainer of <code>m</code> pairs for <code>p</code> with constant <code>ε ≤ 1 / (24 (m + 1))</code>, and suppose that there are no <code>(m + 1)</code>-strained points near <code>p</code>. Then for <code>u ≠ v</code> near <code>p</code> the distances from some point <code>a i</code> differ by more than <code>2 ε * dist u v</code>. For <code>m = 0</code> this says that <code>p</code> is an isolated point.</p><pre class="source" tabindex="0"><code>theorem IsStrainer.eventually_exists_lt_abs [Fintype ι] (h : IsStrainer κ ε p a b) (hε0 : 0 &lt; ε)
+    (hε : 24 * (Fintype.card ι + 1) * ε ≤ 1)
+    (hmax : ∀ᶠ q in 𝓝 p, ¬ IsStrainedPoint κ (Fintype.card ι + 1) q) :
+    ∀ᶠ r in 𝓝[&gt;] (0 : ℝ), ∀ u ∈ Metric.ball p r, ∀ v ∈ Metric.ball p r, u ≠ v →
+      ∃ i, 2 * ε * dist u v &lt; |dist u (a i) - dist v (a i)|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L699">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9597933371882d23">
+<h3><a href="#d-9597933371882d23">TopComb.Strainers.IsStrainer.eventually_chart</a></h3>
+<p>Bi-Lipschitz charts from maximal strainers (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Theorem 10.8.18): under the hypotheses of <code>eventually_exists_lt_abs</code> the distance coordinates are a homeomorphism from every small ball about <code>p</code> onto an open subset of <code>ℝ^m</code>. They are Lipschitz with constant <code>√m</code>, and the inverse with constant <code>1 / (2 ε)</code>.</p><pre class="source" tabindex="0"><code>theorem IsStrainer.eventually_chart [Fintype ι] (h : IsStrainer κ ε p a b) (hε0 : 0 &lt; ε)
+    (hε : 24 * (Fintype.card ι + 1) * ε ≤ 1)
+    (hmax : ∀ᶠ q in 𝓝 p, ¬ IsStrainedPoint κ (Fintype.card ι + 1) q) :
+    ∀ᶠ r in 𝓝[&gt;] (0 : ℝ), ∃ φ : OpenPartialHomeomorph X (EuclideanSpace ℝ ι),
+      φ.source = Metric.ball p r ∧ ⇑φ = distCoord a ∧
+        BiLipschitzOnWith (1 / (2 * ε)).toNNReal (NNReal.sqrt (Fintype.card ι)) φ φ.source</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L707">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-cd0a237a6e369ee7">
+<h3><a href="#d-cd0a237a6e369ee7">TopComb.Strainers.IsStrainer.eventually_chart_of_fin</a></h3>
+<p>Charts at strained points (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Theorem 10.8.18). Let <code>(a, b)</code> be an <code>m</code>-strainer for <code>p</code>, and suppose that there are no <code>(m + 1)</code>-strained points near <code>p</code>. Then on every small ball about <code>p</code> the distance coordinates are a homeomorphism onto an open subset of <code>ℝ^m</code>. They are Lipschitz with constant <code>√m</code>, and the inverse with constant <code>50 m</code>. For <code>m = 0</code> the ball is a point.</p><pre class="source" tabindex="0"><code>theorem IsStrainer.eventually_chart_of_fin {m : ℕ} {a b : Fin m → X}
+    (h : IsStrainer κ (1 / (100 * m)) p a b) (hmax : ∀ᶠ q in 𝓝 p, ¬ IsStrainedPoint κ (m + 1) q) :
+    ∀ᶠ r in 𝓝[&gt;] (0 : ℝ), ∃ φ : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin m)),
+      φ.source = Metric.ball p r ∧ ⇑φ = distCoord a ∧
+        BiLipschitzOnWith (50 * m) (NNReal.sqrt m) φ φ.source</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L155">Source · L155 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L715">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-675d640dff1f9fbe">
+<h3><a href="#d-675d640dff1f9fbe">TopComb.Strainers.IsStrainedPoint.exists_chart</a></h3>
+<p>Charts at strained points, without the choice of a strainer: an <code>m</code>-strained point near which there are no <code>(m + 1)</code>-strained points has a bi-Lipschitz chart in every neighbourhood.</p><pre class="source" tabindex="0"><code>theorem IsStrainedPoint.exists_chart {m : ℕ} (h : IsStrainedPoint κ m p)
+    (hmax : ∀ᶠ q in 𝓝 p, ¬ IsStrainedPoint κ (m + 1) q) {U : Set X} (hU : U ∈ 𝓝 p) :
+    ∃ φ : OpenPartialHomeomorph X (EuclideanSpace ℝ (Fin m)), p ∈ φ.source ∧ φ.source ⊆ U ∧
+      BiLipschitzOnWith (50 * m) (NNReal.sqrt m) φ φ.source</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Strainers/Charts.lean#L182">Source · L182 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/Strainers.lean#L723">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Strainers.Improvement/">TopComb.Strainers.Improvement</a><span class="ref muted">Mathlib.Topology.OpenPartialHomeomorph.Constructions</span><a class="ref" href="../../modules/PaperLib.Topology.MetricSpace.BiLipschitz/">PaperLib.Topology.MetricSpace.BiLipschitz</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Strainers.Dimension/">TopComb.Strainers.Dimension</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FinslerVolume.NormedSpaceMeasures · TopComb</title>
+<meta name="description" content="Lean module TopComb.FinslerVolume.NormedSpaceMeasures of TopComb. Finsler volumes from measures on normed spaces. Let every normed space X of dimension n carry a translation invariant Borel measure W X, such that W ℝⁿ is Lebesgue measure and linear …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.FinslerVolume.NormedSpaceMeasures/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FinslerVolume.NormedSpaceMeasures">
+<meta property="og:description" content="Lean module TopComb.FinslerVolume.NormedSpaceMeasures of TopComb. Finsler volumes from measures on normed spaces. Let every normed space X of dimension n carry a translation invariant Borel measure W X, such that W ℝⁿ is Lebesgue measure and linear …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.FinslerVolume.NormedSpaceMeasures/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FinslerVolume.NormedSpaceMeasures">
+<meta name="twitter:description" content="Lean module TopComb.FinslerVolume.NormedSpaceMeasures of TopComb. Finsler volumes from measures on normed spaces. Let every normed space X of dimension n carry a translation invariant Borel measure W X, such that W ℝⁿ is Lebesgue measure and linear …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NormedSpaceMeasures</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Finsler volumes from measures on normed spaces</h1>
+<div class="chips"><a href="../../topics/length-spaces/" class="method">Length spaces and curvature bounds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let every normed space <code>X</code> of dimension <code>n</code> carry a translation invariant Borel measure <code>W X</code>, such that <code>W ℝⁿ</code> is Lebesgue measure and linear isomorphisms that do not increase norms do not increase the measure (<code>IsNormedMeasureFamily</code>). Then there is a local Finsler volume functional that has the values <code>W X</code> on normed spaces, and it is unique (<code>IsNormedMeasureFamily.exists_isFinslerVolume</code>, <code>IsFinslerVolume.eq_of_normed</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FinslerVolume.NormedSpaceMeasures</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 9 of the 9 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b388f4bdb487cab2">
+<h3><a href="#d-b388f4bdb487cab2">TopComb.FinslerVolume.IsNormedMeasureFamily</a></h3>
+<p>The conditions on a family of Borel measures on the normed spaces of dimension <code>n</code>. Since the inverse of a linear isometry is an isometry, the condition <code>mono</code> implies that linear isometries preserve the measures. All measures are finite on bounded sets and positive on nonempty open sets, see <code>IsNormedMeasureFamily.apply_image</code>.</p><pre class="source" tabindex="0"><code>structure IsNormedMeasureFamily (n : ℕ)
+    (W : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X], @Measure X (borel X)) : Prop where
+   
+  translation (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    (hX : finrank ℝ X = n) (a : X) (s : Set X) (hs : MeasurableSet[borel X] s) :
+    W X ((fun x ↦ a + x) &#39;&#39; s) = W X s
+   
+  euclidean (s : Set (𝔼 n)) (hs : MeasurableSet s) : W (𝔼 n) s = MeasureTheory.volume s
+   
+  mono (X Y : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] [FiniteDimensional ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] [FiniteDimensional ℝ Y] (hX : finrank ℝ X = n)
+    (e : X ≃L[ℝ] Y) (he : ∀ v, ‖e v‖ ≤ ‖v‖) (s : Set X) (hs : MeasurableSet[borel X] s) :
+    W Y (e &#39;&#39; s) ≤ W X s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf8938c9aa54e623">
+<h3><a href="#d-bf8938c9aa54e623">TopComb.FinslerVolume.IsNormedMeasureFamily.measurableSet_borel_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem measurableSet_borel_iff {s : Set (𝔼 n)} :
+    MeasurableSet[borel (𝔼 n)] s ↔ MeasurableSet s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L53">Source · L53 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-39b1dce41ae60fd0">
+<h3><a href="#d-39b1dce41ae60fd0">TopComb.FinslerVolume.IsNormedMeasureFamily.measurableSet_image</a></h3>
+<p>Images of Borel sets under linear isomorphisms are Borel sets.</p><pre class="source" tabindex="0"><code>theorem measurableSet_image {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [NormedAddCommGroup Y] [NormedSpace ℝ Y] (L : X ≃L[ℝ] Y) {s : Set X}
+    (hs : MeasurableSet[borel X] s) : MeasurableSet[borel Y] (L &#39;&#39; s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L58">Source · L58 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-88956d15a2cc855d">
+<h3><a href="#d-88956d15a2cc855d">TopComb.FinslerVolume.IsNormedMeasureFamily.apply_image</a></h3>
+<p>In linear coordinates every measure of the family is a multiple of Lebesgue measure.</p><pre class="source" tabindex="0"><code>theorem apply_image (hW : IsNormedMeasureFamily n W) {X : Type} [NormedAddCommGroup X]
+    [NormedSpace ℝ X] (L : 𝔼 n ≃L[ℝ] X) {s : Set (𝔼 n)} (hs : MeasurableSet s) :
+    W X (L &#39;&#39; s) = ENNReal.ofReal (W X (L &#39;&#39; unitCube n)).toReal * MeasureTheory.volume s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L64">Source · L64 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-455cac660af6e03c">
+<h3><a href="#d-455cac660af6e03c">TopComb.FinslerVolume.IsNormedMeasureFamily.apply_image_unitCube_ne_top</a></h3>
+<pre class="source" tabindex="0"><code>theorem apply_image_unitCube_ne_top (hW : IsNormedMeasureFamily n W) {X : Type}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] (L : 𝔼 n ≃L[ℝ] X) : W X (L &#39;&#39; unitCube n) ≠ ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L117">Source · L117 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-ffb10e8325b8734d">
+<h3><a href="#d-ffb10e8325b8734d">TopComb.FinslerVolume.IsNormedMeasureFamily.toReal_apply_le</a></h3>
+<p>Two linear coordinate systems with an inequality between the norms.</p><pre class="source" tabindex="0"><code>theorem toReal_apply_le (hW : IsNormedMeasureFamily n W) {X Y : Type} [NormedAddCommGroup X]
+    [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (L : 𝔼 n ≃L[ℝ] X)
+    (L&#39; : 𝔼 n ≃L[ℝ] Y) (h : ∀ v, ‖L&#39; v‖ ≤ ‖L v‖) :
+    (W Y (L&#39; &#39;&#39; unitCube n)).toReal ≤ (W X (L &#39;&#39; unitCube n)).toReal</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L123">Source · L123 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-86f57446ce90558c">
+<h3><a href="#d-86f57446ce90558c">TopComb.FinslerVolume.IsNormedMeasureFamily.cubeVolume</a></h3>
+<p>The measure of the unit cube in the normed space <code>(ℝⁿ, p)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def cubeVolume (W : ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X],
+    @Measure X (borel X)) (p : Seminorm ℝ (𝔼 n)) : ℝ :=
+  if hp : IsDefinite p then
+    letI := hp.exists_continuousLinearEquiv.choose_spec.choose
+    letI := hp.exists_continuousLinearEquiv.choose_spec.choose_spec.choose
+    (W hp.exists_continuousLinearEquiv.choose
+      (hp.exists_continuousLinearEquiv.choose_spec.choose_spec.choose_spec.choose &#39;&#39;
+        unitCube n)).toReal
+  else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44c8e62220dbd6e1">
+<h3><a href="#d-44c8e62220dbd6e1">TopComb.FinslerVolume.IsNormedMeasureFamily.cubeVolume_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem cubeVolume_eq (hW : IsNormedMeasureFamily n W) {p : Seminorm ℝ (𝔼 n)} {X : Type}
+    [NormedAddCommGroup X] [NormedSpace ℝ X] (L : 𝔼 n ≃L[ℝ] X) (hL : ∀ v, ‖L v‖ = p v) :
+    cubeVolume W p = (W X (L &#39;&#39; unitCube n)).toReal</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L151">Source · L151 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-da73af0415f080cb">
+<h3><a href="#d-da73af0415f080cb">TopComb.FinslerVolume.IsNormedMeasureFamily.isNormVolume_cubeVolume</a></h3>
+<p>The measure of the unit cube is a volume of norms.</p><pre class="source" tabindex="0"><code>theorem isNormVolume_cubeVolume (hW : IsNormedMeasureFamily n W) :
+    IsNormVolume (cubeVolume W : Seminorm ℝ (𝔼 n) → ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L165">Source · L165 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-be5fa63f3de2eca5">
+<h3><a href="#d-be5fa63f3de2eca5">TopComb.FinslerVolume.IsNormedMeasureFamily.exists_isFinslerVolume</a></h3>
+<p>Measures on normed spaces extend to Finsler manifolds. For a family of measures on the normed spaces of dimension <code>n</code> there is a local Finsler volume functional that has the given values on all normed spaces, written in linear coordinates (D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, 2001, Proposition 5.5.12).</p><pre class="source" tabindex="0"><code>theorem exists_isFinslerVolume (hW : IsNormedMeasureFamily n W) :
+    ∃ V : ∀ M : FinslerSpace n, Measure M, IsFinslerVolume V ∧ IsLocalFinslerVolume V ∧
+      ∀ (X : Type) [NormedAddCommGroup X] [NormedSpace ℝ X] (L : 𝔼 n ≃L[ℝ] X)
+        (p : Seminorm ℝ (𝔼 n)) (hp : IsDefinite p), (∀ v, ‖L v‖ = p v) →
+        ∀ s : Set (𝔼 n), MeasurableSet s → V (.normed p hp) s = W X (L &#39;&#39; s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L195">Source · L195 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/FinslerVolume.lean#L274">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2b446e85c9195c37">
+<h3><a href="#d-2b446e85c9195c37">TopComb.FinslerVolume.IsFinslerVolume.eq_of_normed</a></h3>
+<p>Local Finsler volume functionals that agree on normed spaces are equal.</p><pre class="source" tabindex="0"><code>theorem IsFinslerVolume.eq_of_normed {n : ℕ} {V V&#39; : ∀ M : FinslerSpace n, Measure M}
+    (hV : IsFinslerVolume V) (hloc : IsLocalFinslerVolume V) (hV&#39; : IsFinslerVolume V&#39;)
+    (hloc&#39; : IsLocalFinslerVolume V&#39;)
+    (h : ∀ (p : Seminorm ℝ (𝔼 n)) (hp : IsDefinite p) (s : Set (𝔼 n)), MeasurableSet s →
+      V (.normed p hp) s = V&#39; (.normed p hp) s) : V = V&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/FinslerVolume/NormedSpaceMeasures.lean#L210">Source · L210 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/metric-geometry/">A course in metric geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FinslerVolume.FinslerComparison/">TopComb.FinslerVolume.FinslerComparison</a><a class="ref" href="../../modules/TopComb.MetricVolume.VolumeFunctional/">TopComb.MetricVolume.VolumeFunctional</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FinslerVolume.Overview/">TopComb.FinslerVolume.Overview</a><a class="ref" href="../../modules/MetricGeometry.Chapter5.Section5FinslerVolumes/">MetricGeometry.Chapter5.Section5FinslerVolumes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

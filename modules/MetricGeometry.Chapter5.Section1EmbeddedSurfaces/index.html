@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricGeometry.Chapter5.Section1EmbeddedSurfaces · TopComb</title>
+<meta name="description" content="Lean module MetricGeometry.Chapter5.Section1EmbeddedSurfaces of the formalization of A course in metric geometry. Chapter 5, Section 1: embedded surfaces. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.1.4, pp. 143–145.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter5.Section1EmbeddedSurfaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MetricGeometry.Chapter5.Section1EmbeddedSurfaces">
+<meta property="og:description" content="Lean module MetricGeometry.Chapter5.Section1EmbeddedSurfaces of the formalization of A course in metric geometry. Chapter 5, Section 1: embedded surfaces. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.1.4, pp. 143–145.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/MetricGeometry.Chapter5.Section1EmbeddedSurfaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="MetricGeometry.Chapter5.Section1EmbeddedSurfaces">
+<meta name="twitter:description" content="Lean module MetricGeometry.Chapter5.Section1EmbeddedSurfaces of the formalization of A course in metric geometry. Chapter 5, Section 1: embedded surfaces. D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.1.4, pp. 143–145.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/MetricGeometry/">MetricGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section1EmbeddedSurfaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · A course in metric geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 5, Section 1: embedded surfaces</h1>
+
+<p>D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Section 5.1.4, pp. 143–145.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import MetricGeometry.Chapter5.Section1EmbeddedSurfaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4d895aa57e5178e8">
+<h3><a href="#d-4d895aa57e5178e8">MetricGeometry.exercise_5_1_8_1</a></h3>
+<p>Exercise 5.1.8, part 1 (p. 144): let <code>n</code> be the unit normal of the surface <code>r(Ω)</code> at <code>r(p)</code>. For <code>q</code> close to <code>p</code>, the plane through <code>r(p)</code> and <code>r(q)</code> that contains the normal intersects the surface near <code>r(p)</code> in a smooth curve <code>t ↦ r(c_q(t))</code> from <code>r(p)</code> to <code>r(q)</code>, and its length <code>ρ(p, q)</code> satisfies <code>ρ(p, q) - |r(p) r(q)| = o(|r(p) r(q)|)</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_1_8_1 {r : ℝ × ℝ → ℝ³} {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω)
+    (hr : ContDiffOn ℝ ∞ r Ω) {p : ℝ × ℝ} (hp : p ∈ Ω) (hinj : Function.Injective (fderiv ℝ r p))
+    {n : ℝ³} (hn : ‖n‖ = 1) (hnr : ∀ u, inner ℝ n (fderiv ℝ r p u) = 0) :
+    ∃ W ∈ 𝓝 p, W ⊆ Ω ∧ InjOn r W ∧ ∃ c : ℝ × ℝ → ℝ → ℝ × ℝ,
+      (∀ᶠ q in 𝓝 p, c q 0 = p ∧ c q 1 = q ∧ ContDiffOn ℝ ∞ (c q) (Icc 0 1) ∧
+        MapsTo (c q) (Icc 0 1) W ∧ ∀ t ∈ Icc (0 : ℝ) 1, ∀ z ∈ W,
+          (∃ b : ℝ, r z = r p + t • (r q - r p) + b • n) ↔ z = c q t) ∧
+      (fun q ↦ (eVariationOn (r ∘ c q) (Icc 0 1)).toReal - dist (r p) (r q)) =o[𝓝 p]
+        fun q ↦ dist (r p) (r q)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-4d895aa57e5178e8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L40">Source · L40 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-987fb808b1924e29">
+<h3><a href="#d-987fb808b1924e29">MetricGeometry.exercise_5_1_8_2</a></h3>
+<p>Exercise 5.1.8, part 2 (p. 144): let <code>Ω</code> carry the metric that is induced by <code>r</code>. For every continuous curve in the surface of finite length <code>L</code> and every <code>ε &gt; 0</code> there is a <code>C¹</code> curve with the same endpoints whose length is at most <code>L + ε</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_1_8_2 (hr : ContMDiff I 𝓘(ℝ, ℝ³) 1 r)
+    (hΩ : ∀ x (v : TangentSpace I x), ‖mvfderiv I r x v‖ = ‖v‖) {c : ℝ → Ω}
+    (hc : ContinuousOn c (Icc 0 1)) {L : ℝ≥0∞} (hL : eVariationOn (r ∘ c) (Icc 0 1) = L)
+    (hL&#39; : L ≠ ⊤) {ε : ℝ≥0∞} (hε : ε ≠ 0) :
+    ∃ γ : ℝ → Ω, γ 0 = c 0 ∧ γ 1 = c 1 ∧ ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) ∧
+      eVariationOn (r ∘ γ) (Icc 0 1) ≤ L + ε</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-987fb808b1924e29/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L78">Source · L78 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-32ba9e7565549e3a">
+<h3><a href="#d-32ba9e7565549e3a">MetricGeometry.exercise_5_1_8_distance</a></h3>
+<p>The conclusion of Exercise 5.1.8 (p. 144): the Riemannian distance <code>d</code> of the induced metric is the intrinsic distance <code>d_I</code> that is given by the Euclidean lengths of all continuous curves in the surface, and both lengths of every continuous curve agree.</p><pre class="source" tabindex="0"><code>theorem exercise_5_1_8_distance (hr : ContMDiff I 𝓘(ℝ, ℝ³) 1 r)
+    (hΩ : ∀ x (v : TangentSpace I x), ‖mvfderiv I r x v‖ = ‖v‖) :
+    IsArcwiseIsometry r ∧
+      ∀ x y : Ω, edist x y = ((ofMetric ℝ³).comap r).pathEDist x y</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-32ba9e7565549e3a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L89">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-689f7b5d854e6e94">
+<h3><a href="#d-689f7b5d854e6e94">MetricGeometry.exercise_5_1_9</a></h3>
+<p>Exercise 5.1.9 (p. 144): the maps <code>ϕ(u, v) = (u, v, 0)</code> and <code>ψ(u, v) = (sin u, cos u, v)</code> are injective on the unit square and induce the same metric, with <code>E = G = 1</code> and <code>F = 0</code>.</p><pre class="source" tabindex="0"><code>theorem exercise_5_1_9 :
+    let ϕ : ℝ × ℝ → ℝ³</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-689f7b5d854e6e94/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L97">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f1f354ae5d5b94c0">
+<h3><a href="#d-f1f354ae5d5b94c0">MetricGeometry.exercise_5_1_10</a></h3>
+<p>Exercise 5.1.10 (p. 144): let <code>γ</code> be a curve parametrized by arc length with nonvanishing curvature, and <code>ϕ(u, v) = γ(u) + v γ'(u)</code>. Every point <code>(u₀, v₀)</code> with <code>v₀ ≠ 0</code> has a neighbourhood that, with the metric induced by <code>ϕ</code>, is isometric to a planar region: there is a diffeomorphism <code>e</code> onto an open subset of the plane that preserves the scalar products of tangent vectors.</p><pre class="source" tabindex="0"><code>theorem exercise_5_1_10 {γ : ℝ → ℝ³} (hγ : ContDiff ℝ ∞ γ) (h1 : ∀ u, ‖deriv γ u‖ = 1)
+    (h2 : ∀ u, deriv (deriv γ) u ≠ 0) (u₀ : ℝ) {v₀ : ℝ} (hv : v₀ ≠ 0) :
+    let ϕ : ℝ × ℝ → ℝ³</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-f1f354ae5d5b94c0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fff937ce0a9978f6">
+<h3><a href="#d-fff937ce0a9978f6">MetricGeometry.exercise_5_1_11</a></h3>
+<p>Exercise 5.1.11 (p. 145): let <code>r</code> be an embedding of a nonempty planar region <code>Ω</code> whose image belongs to a sphere. Then <code>Ω</code> with the metric induced by <code>r</code> is not isometric to a planar region: no smooth map <code>f</code> from <code>Ω</code> to the plane preserves the scalar products of tangent vectors.</p><pre class="source" tabindex="0"><code>theorem exercise_5_1_11 {r : ℝ × ℝ → ℝ³} {Ω : Set (ℝ × ℝ)} (hΩ : IsOpen Ω) (hne : Ω.Nonempty)
+    (hr : ContDiffOn ℝ ∞ r Ω) (hinj : ∀ x ∈ Ω, Function.Injective (fderiv ℝ r x)) {c : ℝ³} {R : ℝ}
+    (hR : MapsTo r Ω (sphere c R)) :
+    ¬∃ f : ℝ × ℝ → EuclideanSpace ℝ (Fin 2), ContDiffOn ℝ ∞ f Ω ∧ ∀ x ∈ Ω, ∀ a b,
+      (inner ℝ (fderiv ℝ f x a) (fderiv ℝ f x b) : ℝ) =
+        inner ℝ (fderiv ℝ r x a) (fderiv ℝ r x b)</code></pre>
+<div class="actions">
+<a href="../../results/metric-geometry/d-fff937ce0a9978f6/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/MetricGeometry/Chapter5/Section1EmbeddedSurfaces.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/books/metric-geometry/AuditChapter5RiemannianMetrics.lean#L113">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/metric-geometry/">A Course in Metric Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (11)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Asymptotics.Defs</span><a class="ref" href="../../modules/TopComb.MetricCoverings.ArcwiseIsometries/">TopComb.MetricCoverings.ArcwiseIsometries</a><a class="ref" href="../../modules/TopComb.RiemannianMetrics.AlmostEuclidean/">TopComb.RiemannianMetrics.AlmostEuclidean</a><a class="ref" href="../../modules/TopComb.RiemannianMetrics.EuclideanCoordinates/">TopComb.RiemannianMetrics.EuclideanCoordinates</a><a class="ref" href="../../modules/TopComb.RiemannianMetrics.NormalSections/">TopComb.RiemannianMetrics.NormalSections</a><a class="ref" href="../../modules/TopComb.RiemannianMetrics.SphericalRegions/">TopComb.RiemannianMetrics.SphericalRegions</a><a class="ref" href="../../modules/TopComb.RiemannianMetrics.TangentDevelopable/">TopComb.RiemannianMetrics.TangentDevelopable</a><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Calculus</span><span class="ref muted">Mathlib.Analysis.Real.Pi.Bounds</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv</span><span class="ref muted">TauCeti.Geometry.Manifold.Riemannian.LengthSpace</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

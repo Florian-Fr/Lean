@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CohenMacaulay.SubspaceLattice · TopComb</title>
+<meta name="description" content="Lean module TopComb.CohenMacaulay.SubspaceLattice of TopComb. The lattice of subspaces of a vector space over a finite field. Let V be a vector space of dimension n over a field K with q elements.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CohenMacaulay.SubspaceLattice/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CohenMacaulay.SubspaceLattice">
+<meta property="og:description" content="Lean module TopComb.CohenMacaulay.SubspaceLattice of TopComb. The lattice of subspaces of a vector space over a finite field. Let V be a vector space of dimension n over a field K with q elements.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CohenMacaulay.SubspaceLattice/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CohenMacaulay.SubspaceLattice">
+<meta name="twitter:description" content="Lean module TopComb.CohenMacaulay.SubspaceLattice of TopComb. The lattice of subspaces of a vector space over a finite field. Let V be a vector space of dimension n over a field K with q elements.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SubspaceLattice</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The lattice of subspaces of a vector space over a finite field</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>V</code> be a vector space of dimension <code>n</code> over a field <code>K</code> with <code>q</code> elements. The lattice of the subspaces of <code>V</code> is modular and atomistic, so it is a geometric lattice.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CohenMacaulay.SubspaceLattice</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-853ed0b60ac4d633">
+<h3><a href="#d-853ed0b60ac4d633">TopComb.isComplEquivLinearMap</a></h3>
+<p>The complements of a subspace <code>P</code> correspond to the linear maps from one complement to <code>P</code>.</p><pre class="source" tabindex="0"><code>noncomputable def isComplEquivLinearMap {P Q : Submodule K V} (h : IsCompl P Q) :
+    {Q&#39; : Submodule K V // IsCompl P Q&#39;} ≃ (Q →ₗ[K] P) :=
+  P.isComplEquivProj.trans
+    { toFun := fun f =&gt; f.1.domRestrict Q
+      invFun := fun g =&gt; ⟨LinearMap.ofIsCompl h .id g, fun x =&gt; by simp⟩
+      left_inv := fun f =&gt; Subtype.ext &lt;| LinearMap.ofIsCompl_eq h (fun x =&gt; (f.2 x).symm)
+        fun _ =&gt; rfl
+      right_inv := fun g =&gt; by ext x; simp }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e73ee8697b5482e">
+<h3><a href="#d-0e73ee8697b5482e">TopComb.natCard_isCompl</a></h3>
+<p>Over a field with <code>q</code> elements a subspace <code>P</code> of a finite-dimensional space has <code>q ^ (dim P * dim Q)</code> complements, where <code>Q</code> is one of them.</p><pre class="source" tabindex="0"><code>theorem natCard_isCompl [FiniteDimensional K V] {P Q : Submodule K V}
+    (h : IsCompl P Q) :
+    Nat.card {Q&#39; : Submodule K V // IsCompl P Q&#39;} = Nat.card K ^ (finrank K P * finrank K Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GeometricLattices.lean#L82">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-638267161ac90b2b">
+<h3><a href="#d-638267161ac90b2b">TopComb.covByEquivIsCompl</a></h3>
+<p>The elements <code>Q ⋖ W</code> of the lattice of subspaces that do not contain a given line <code>P ≤ W</code> correspond to the complements of <code>P</code> in <code>W</code>.</p><pre class="source" tabindex="0"><code>noncomputable def covByEquivIsCompl {P W : Submodule K V} (hP : IsAtom P) (hW : P ≤ W) :
+    {Q : Submodule K V // Q ⋖ W ∧ ¬ P ≤ Q} ≃
+      {Q : Submodule K W // IsCompl (P.comap W.subtype) Q}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc2a78b0a89f434e">
+<h3><a href="#d-fc2a78b0a89f434e">TopComb.natCard_covBy_not_le</a></h3>
+<p>In a space over a field with <code>q</code> elements, a subspace <code>W</code> of dimension <code>n + 1</code> has <code>q ^ n</code> subspaces of dimension <code>n</code> that do not contain a given line <code>P ≤ W</code>.</p><pre class="source" tabindex="0"><code>theorem natCard_covBy_not_le [FiniteDimensional K V] {P W : Submodule K V}
+    (hP : IsAtom P) (hW : P ≤ W) {n : ℕ} (hn : finrank K W = n + 1) :
+    Nat.card {Q : Submodule K V // Q ⋖ W ∧ ¬ P ≤ Q} = Nat.card K ^ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L87">Source · L87 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GeometricLattices.lean#L90">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d59bd930eb3b44f3">
+<h3><a href="#d-d59bd930eb3b44f3">TopComb.height_submodule</a></h3>
+<p>The height of a subspace in the lattice of subspaces is its dimension.</p><pre class="source" tabindex="0"><code>theorem height_submodule [FiniteDimensional K V] (W : Submodule K V) :
+    Order.height W = finrank K W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa910bf5451b31d7">
+<h3><a href="#d-fa910bf5451b31d7">TopComb.mu_bot_submodule</a></h3>
+<p>The Möbius function of the lattice of subspaces of a space over a field with <code>q</code> elements: <code>μ ⊥ W = (-1) ^ k * q ^ (k choose 2)</code>, where <code>k</code> is the dimension of <code>W</code>.</p><pre class="source" tabindex="0"><code>theorem mu_bot_submodule (R : Type*) [Ring R] [Finite K] [FiniteDimensional K V]
+    [LocallyFiniteOrder (Submodule K V)] [DecidableEq (Submodule K V)] (W : Submodule K V) :
+    IncidenceAlgebra.mu R ⊥ W =
+      (-1) ^ finrank K W * (Nat.card K : R) ^ (finrank K W).choose 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L113">Source · L113 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GeometricLattices.lean#L98">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c7ba1d322909e941">
+<h3><a href="#d-c7ba1d322909e941">TopComb.nonempty_proper_submodule</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonempty_proper_submodule [FiniteDimensional K V] (hn : 2 ≤ finrank K V) :
+    Nonempty {W : Submodule K V // W ≠ ⊥ ∧ W ≠ ⊤}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebd78dba6109dbbf">
+<h3><a href="#d-ebd78dba6109dbbf">TopComb.isNonpureShellable_orderComplex_submodule</a></h3>
+<p>The poset of proper subspaces is shellable: the order complex of the poset of the subspaces different from <code>0</code> and <code>V</code> is shellable, if <code>V</code> has dimension at least <code>2</code> over a finite field.</p><pre class="source" tabindex="0"><code>theorem isNonpureShellable_orderComplex_submodule (hn : 2 ≤ finrank K V) :
+    IsNonpureShellable
+      (orderComplex {W : Submodule K V // W ≠ ⊥ ∧ W ≠ ⊤}).toPreAbstractSimplicialComplex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GeometricLattices.lean#L106">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ac40ae29e348a5b8">
+<h3><a href="#d-ac40ae29e348a5b8">TopComb.nonempty_homotopyEquiv_sphereWedge_submodule</a></h3>
+<p>The homotopy type of the poset of proper subspaces (the Solomon–Tits theorem for the general linear group). Let <code>V</code> be a vector space of dimension <code>n ≥ 2</code> over a field with <code>q</code> elements. The order complex of the poset of the subspaces different from <code>0</code> and <code>V</code> is homotopy equivalent to a wedge of <code>q ^ (n choose 2)</code> spheres of dimension <code>n - 2</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereWedge_submodule (hn : 2 ≤ finrank K V) :
+    Nonempty (Nerve.Poly
+      (orderComplex {W : Submodule K V // W ≠ ⊥ ∧ W ≠ ⊤}).toPreAbstractSimplicialComplex ≃ₕ
+        TopCat.sphereWedge.{u} fun _ : ULift.{u} (Fin (Nat.card K ^ (finrank K V).choose 2)) =&gt;
+          finrank K V - 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GeometricLattices.lean#L114">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3bd88372f8574a13">
+<h3><a href="#d-3bd88372f8574a13">TopComb.nonempty_homotopyEquiv_sphereBouquet_submodule</a></h3>
+<p>The homotopy type of the poset of proper subspaces for <code>V : Type</code>, with the realization of the order complex and the bouquet <code>TopCat.sphereBouquet</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphereBouquet_submodule (V : Type) [AddCommGroup V] [Module K V]
+    [FiniteDimensional K V] (hn : 2 ≤ finrank K V) :
+    Nonempty ((orderComplex {W : Submodule K V // W ≠ ⊥ ∧ W ≠ ⊤}).Realization ≃ₕ
+      TopCat.sphereBouquet (Nat.card K ^ (finrank K V).choose 2) (finrank K V - 2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/CohenMacaulay/SubspaceLattice.lean#L186">Source · L186 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/GeometricLattices.lean#L122">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/geometric-lattices/">The order complex of a geometric lattice</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.FieldTheory.Finiteness</span><span class="ref muted">Mathlib.LinearAlgebra.Projection</span><span class="ref muted">Mathlib.RingTheory.Length</span><a class="ref" href="../../modules/TopComb.CohenMacaulay.GeometricLattice/">TopComb.CohenMacaulay.GeometricLattice</a><a class="ref" href="../../modules/TopComb.Morse.Wedge/">TopComb.Morse.Wedge</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.CohenMacaulay.GeometricLatticeProperPart/">TopComb.CohenMacaulay.GeometricLatticeProperPart</a><a class="ref" href="../../modules/TopComb.CohenMacaulay.Main/">TopComb.CohenMacaulay.Main</a><a class="ref" href="../../modules/TopComb.SubgroupComplexes.GeneralLinear/">TopComb.SubgroupComplexes.GeneralLinear</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

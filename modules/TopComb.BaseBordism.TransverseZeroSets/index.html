@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BaseBordism.TransverseZeroSets · TopComb</title>
+<meta name="description" content="Lean module TopComb.BaseBordism.TransverseZeroSets of TopComb. Zero sets of transverse sections, and the sum with a trivial bundle. Let P be a continuous family of projections over a space K, O an open subset of a normed space X, g : O → K a map …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BaseBordism.TransverseZeroSets/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BaseBordism.TransverseZeroSets">
+<meta property="og:description" content="Lean module TopComb.BaseBordism.TransverseZeroSets of TopComb. Zero sets of transverse sections, and the sum with a trivial bundle. Let P be a continuous family of projections over a space K, O an open subset of a normed space X, g : O → K a map …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BaseBordism.TransverseZeroSets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BaseBordism.TransverseZeroSets">
+<meta name="twitter:description" content="Lean module TopComb.BaseBordism.TransverseZeroSets of TopComb. Zero sets of transverse sections, and the sum with a trivial bundle. Let P be a continuous family of projections over a space K, O an open subset of a normed space X, g : O → K a map …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TransverseZeroSets</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Zero sets of transverse sections, and the sum with a trivial bundle</h1>
+<div class="chips"><a href="../../topics/manifold-topology/" class="method">Manifolds and Morse theory</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>P</code> be a continuous family of projections over a space <code>K</code>, <code>O</code> an open subset of a normed space <code>X</code>, <code>g : O → K</code> a map such that <code>P ∘ g</code> is smooth, and let <code>S</code> be a smooth section of the bundle of the ranges of <code>P ∘ g</code> that is transverse to zero, with a compact set <code>A</code> of zeros (<code>TopComb.BaseBordism.IsTransverseZeroSet</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BaseBordism.TransverseZeroSets</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 22 of the 23 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b6f5b54ba1fda2a8">
+<h3><a href="#d-b6f5b54ba1fda2a8">TopComb.BaseBordism.IsTransverseZeroSet</a></h3>
+<p>Transverse zero sets: <code>A</code> is the compact set of the zeros of a smooth section <code>S</code> over the open set <code>O</code> of the bundle of the ranges of the projections <code>Q(p) = P(g(p))</code>, and <code>S</code> is transverse to zero.</p><pre class="source" tabindex="0"><code>structure IsTransverseZeroSet {X K E : Type} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    [TopologicalSpace K] [NormedAddCommGroup E] [NormedSpace ℝ E] (P : C(K, E →L[ℝ] E)) (O : Set X)
+    (g : C(O, K)) (Q : X → E →L[ℝ] E) (S : X → E) (A : Set X) : Prop where
+  isOpen : IsOpen O
+  contDiffOn_proj : ContDiffOn ℝ ∞ Q O
+  proj_eq : ∀ p : O, Q p = P (g p)
+  contDiffOn : ContDiffOn ℝ ∞ S O
+  apply_eq : ∀ p ∈ O, Q p (S p) = S p
+  transverse : ∀ p ∈ O, S p = 0 → ∀ z, ∃ ξ, Q p (fderiv ℝ S p ξ) = Q p z
+  mem_iff : ∀ p, p ∈ A ↔ p ∈ O ∧ S p = 0
+  isCompact : IsCompact A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7bfa60e635a5d18">
+<h3><a href="#d-c7bfa60e635a5d18">TopComb.BaseBordism.IsTransverseZeroSet.subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem subset : A ⊆ O</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L812">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-66be7581389efdac">
+<h3><a href="#d-66be7581389efdac">TopComb.BaseBordism.IsTransverseZeroSet.isClosed</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClosed : IsClosed A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L818">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-bf36177ac8171f1c">
+<h3><a href="#d-bf36177ac8171f1c">TopComb.BaseBordism.IsTransverseZeroSet.continuous_section</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_section : Continuous fun p : O =&gt; S p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L58">Source · L58 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L824">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d852436a2738907f">
+<h3><a href="#d-d852436a2738907f">TopComb.BaseBordism.IsTransverseZeroSet.apply_section</a></h3>
+<pre class="source" tabindex="0"><code>theorem apply_section (p : O) : P (g p) (S p) = S p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L61">Source · L61 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L830">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-6db02ebcb4706f37">
+<h3><a href="#d-6db02ebcb4706f37">TopComb.BaseBordism.IsTransverseZeroSet.toTot</a></h3>
+<p>The map <code>p ↦ (g(p), S(p))</code> to the total space.</p><pre class="source" tabindex="0"><code>def toTot : C(O, Tot P) :=
+  ⟨fun p =&gt; .of (g p) (S p) (H.apply_section p), Tot.continuous_iff.2
+    ⟨g.continuous, H.continuous_section⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20c1db7c26421c4c">
+<h3><a href="#d-20c1db7c26421c4c">TopComb.BaseBordism.IsTransverseZeroSet.mapsTo_toTot</a></h3>
+<pre class="source" tabindex="0"><code>theorem mapsTo_toTot : MapsTo H.toTot {p : O | p.1 ∉ A} {z : Tot P | z.vec ≠ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L70">Source · L70 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L836">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-8befbb886660e87e">
+<h3><a href="#d-8befbb886660e87e">TopComb.BaseBordism.isOpen_vec_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_vec_ne_zero {K E : Type} [TopologicalSpace K] [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {P : C(K, E →L[ℝ] E)} : IsOpen {z : Tot P | z.vec ≠ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L842">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-d808fde47bac3ee7">
+<h3><a href="#d-d808fde47bac3ee7">TopComb.BaseBordism.sumId</a></h3>
+<p>The sum of an operator with the identity of <code>V</code>, as a function of the operator.</p><pre class="source" tabindex="0"><code>def sumId (E V : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup V]
+    [NormedSpace ℝ V] (f : E →L[ℝ] E) : E × V →L[ℝ] E × V := f.prodMap (.id ℝ V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c22ba767bc4062e7">
+<h3><a href="#d-c22ba767bc4062e7">TopComb.BaseBordism.sumId_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem sumId_apply (f : E →L[ℝ] E) (z : E × V) : sumId E V f z = (f z.1, z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L848">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0d6bd32bb6adb71b">
+<h3><a href="#d-0d6bd32bb6adb71b">TopComb.BaseBordism.contDiff_sumId</a></h3>
+<pre class="source" tabindex="0"><code>theorem contDiff_sumId : ContDiff ℝ ∞ (sumId E V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L854">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-a392d45843d6a18c">
+<h3><a href="#d-a392d45843d6a18c">TopComb.BaseBordism.stabProj</a></h3>
+<p>The sum with a trivial bundle: the projections <code>P(x) ⊕ 1</code> of <code>E × V</code>.</p><pre class="source" tabindex="0"><code>def stabProj : C(K, E × V →L[ℝ] E × V) := ⟨fun x =&gt; sumId E V (P x),
+  (contDiff_sumId (E := E) (V := V)).continuous.comp P.continuous⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19a8b39f6bc93476">
+<h3><a href="#d-19a8b39f6bc93476">TopComb.BaseBordism.stabProj_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem stabProj_apply (x : K) (z : E × V) : stabProj V P x z = (P x z.1, z.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L99">Source · L99 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L860">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-67545763953baa8c">
+<h3><a href="#d-67545763953baa8c">TopComb.BaseBordism.isIdempotentElem_stabProj</a></h3>
+<pre class="source" tabindex="0"><code>theorem isIdempotentElem_stabProj (hP : ∀ x, IsIdempotentElem (P x)) (x : K) :
+    IsIdempotentElem (stabProj V P x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L101">Source · L101 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L866">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-390622ab138f8ee9">
+<h3><a href="#d-390622ab138f8ee9">TopComb.BaseBordism.norm_stabProj_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem norm_stabProj_le {C : ℝ} (hC : ∀ x, ‖P x‖ ≤ C) (x : K) : ‖stabProj V P x‖ ≤ max C 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L872">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-8e2b8fd70a106a70">
+<h3><a href="#d-8e2b8fd70a106a70">TopComb.BaseBordism.finrank_range_stabProj</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_range_stabProj [FiniteDimensional ℝ E] [FiniteDimensional ℝ V] (x : K) :
+    finrank ℝ (LinearMap.range (stabProj V P x : E × V →ₗ[ℝ] E × V)) =
+      finrank ℝ (LinearMap.range (P x : E →ₗ[ℝ] E)) + finrank ℝ V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L878">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-6b5876cd1f890bed">
+<h3><a href="#d-6b5876cd1f890bed">TopComb.BaseBordism.totFst</a></h3>
+<p>The projection of the total space of the sum to the total space of the first summand.</p><pre class="source" tabindex="0"><code>def totFst : C(Tot (stabProj V P), Tot P) :=
+  ⟨fun z =&gt; .of z.pt z.vec.1 (congrArg Prod.fst z.apply_vec), Tot.continuous_iff.2
+    ⟨Tot.continuous_pt, continuous_fst.comp Tot.continuous_vec⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-194e9a7d525b3009">
+<h3><a href="#d-194e9a7d525b3009">TopComb.BaseBordism.totSnd</a></h3>
+<p>The second component of the vectors of the sum.</p><pre class="source" tabindex="0"><code>def totSnd : C(Tot (stabProj V P), V) := ⟨fun z =&gt; z.vec.2, continuous_snd.comp Tot.continuous_vec⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f29dcd9875c90b69">
+<h3><a href="#d-f29dcd9875c90b69">TopComb.BaseBordism.totFst_or_totSnd</a></h3>
+<pre class="source" tabindex="0"><code>theorem totFst_or_totSnd (z : Tot (stabProj V P)) (hz : z ∈ {z : Tot (stabProj V P) | z.vec ≠ 0}) :
+    totFst z ∈ {z : Tot P | z.vec ≠ 0} ∨ totSnd z ∈ ({0}ᶜ : Set V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L884">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-f4d0a39390aa48c9">
+<h3><a href="#d-f4d0a39390aa48c9">TopComb.BaseBordism.stabClass</a></h3>
+<p>The product class <code>Θ × w</code> of the total space of the sum.</p><pre class="source" tabindex="0"><code>def stabClass {r s n : ℕ} (h : r + s = n) (Θ : PairH ℝ (Tot P) {z | z.vec ≠ 0} r)
+    (w : PairH ℝ V {0}ᶜ s) : PairH ℝ (Tot (stabProj V P)) {z | z.vec ≠ 0} n :=
+  relCup totFst totSnd isOpen_vec_ne_zero isOpen_compl_singleton totFst_or_totSnd h Θ w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48d1cee4d50d14a8">
+<h3><a href="#d-48d1cee4d50d14a8">TopComb.BaseBordism.isFibrewiseNonzero_stabClass</a></h3>
+<p>The product class is nonzero on each fibre.</p><pre class="source" tabindex="0"><code>theorem isFibrewiseNonzero_stabClass [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
+    {F F&#39; : Type} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    [NormedAddCommGroup F&#39;] [NormedSpace ℝ F&#39;] [FiniteDimensional ℝ F&#39;]
+    (hr : ∀ x, finrank ℝ (LinearMap.range (P x : E →ₗ[ℝ] E)) = finrank ℝ F)
+    (hP : ∀ x, IsIdempotentElem (P x)) (hF : 2 ≤ finrank ℝ F) (hV : 2 ≤ finrank ℝ V)
+    (h : finrank ℝ F + finrank ℝ V = finrank ℝ F&#39;)
+    {Θ : PairH ℝ (Tot P) {z | z.vec ≠ 0} (finrank ℝ F)} (hΘ : IsFibrewiseNonzero F Θ)
+    {w : PairH ℝ V {0}ᶜ (finrank ℝ V)} (hw : w ≠ 0) : IsFibrewiseNonzero F&#39; (stabClass h Θ w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L150">Source · L150 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L890">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-10231558ec51b4e0">
+<h3><a href="#d-10231558ec51b4e0">TopComb.BaseBordism.overFst</a></h3>
+<p>The projection of the part of <code>X × V</code> over a subset of <code>X</code>.</p><pre class="source" tabindex="0"><code>def overFst (O : Set X) : C((Prod.fst ⁻¹&#39; O : Set (X × V)), O) :=
+  ⟨fun z =&gt; ⟨z.1.1, z.2⟩, by fun_prop⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4d96d61bdf5a018b">
+<h3><a href="#d-4d96d61bdf5a018b">TopComb.BaseBordism.IsTransverseZeroSet.stabilize</a></h3>
+<p>The zero set <code>A × 0</code> of the section <code>(S, v)</code> of the sum with a trivial bundle.</p><pre class="source" tabindex="0"><code>theorem IsTransverseZeroSet.stabilize (H : IsTransverseZeroSet P O g Q S A) :
+    IsTransverseZeroSet (stabProj V P) (Prod.fst ⁻¹&#39; O) (g.comp (overFst V O))
+      (fun z =&gt; sumId E V (Q z.1)) (fun z =&gt; (S z.1, z.2)) (A ×ˢ {0})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L216">Source · L216 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L896">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-6f93668ef1ab6d67">
+<h3><a href="#d-6f93668ef1ab6d67">TopComb.BaseBordism.mem_or_mem_of_notMem_prod</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_or_mem_of_notMem_prod {X V : Type} [Zero V] (A : Set X) (z : X × V)
+    (hz : z ∈ (A ×ˢ {(0 : V)})ᶜ) :
+    z.1 ∈ Aᶜ ∨ z.2 ∈ ({0}ᶜ : Set V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L242">Source · L242 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L902">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-5b9fe7323ec95291">
+<h3><a href="#d-5b9fe7323ec95291">TopComb.BaseBordism.timesFibre</a></h3>
+<p>The product <code>z × w ∈ Hⁿ(X × V, X × V ∖ A × 0)</code> of <code>z ∈ Hʳ(X, X ∖ A)</code> and <code>w ∈ Hˢ(V, V ∖ 0)</code>.</p><pre class="source" tabindex="0"><code>def timesFibre (hA : IsClosed A) (h : r + s = n) (w : PairH ℝ V {0}ᶜ s) :
+    PairH ℝ X Aᶜ r →ₗ[ℝ] PairH ℝ (X × V) (A ×ˢ {0})ᶜ n :=
+  (relCup ContinuousMap.fst ContinuousMap.snd hA.isOpen_compl isOpen_compl_singleton
+    (mem_or_mem_of_notMem_prod A) h).flip w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L251">Source · L251 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f73af25732b4f5e9">
+<h3><a href="#d-f73af25732b4f5e9">TopComb.BaseBordism.overFst_or</a></h3>
+<pre class="source" tabindex="0"><code>theorem overFst_or (A E : Set X) (z : (Prod.fst ⁻¹&#39; E : Set (X × V)))
+    (hz : z ∈ {z : (Prod.fst ⁻¹&#39; E : Set (X × V)) | z.1 ∉ A ×ˢ {(0 : V)}}) :
+    overFst V E z ∈ {x : E | x.1 ∉ A} ∨ (ContinuousMap.snd.comp (inclMap (Prod.fst ⁻¹&#39; E))) z ∈
+      ({0}ᶜ : Set V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L257">Source · L257 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L908">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-c466963f71d1116c">
+<h3><a href="#d-c466963f71d1116c">TopComb.BaseBordism.isOpen_notMem</a></h3>
+<pre class="source" tabindex="0"><code>theorem isOpen_notMem (hA : IsClosed A) (E : Set X) : IsOpen {x : E | x.1 ∉ A}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L263">Source · L263 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L914">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-bb93cf4bdd85f51a">
+<h3><a href="#d-bb93cf4bdd85f51a">TopComb.BaseBordism.res_timesFibre</a></h3>
+<p>The restriction of a product to the part over a subset of <code>X</code>.</p><pre class="source" tabindex="0"><code>theorem res_timesFibre (hA : IsClosed A) (h : r + s = n) (w : PairH ℝ V {0}ᶜ s) (E : Set X)
+    (z : PairH ℝ X Aᶜ r) : res (Prod.fst ⁻¹&#39; E) n (timesFibre hA h w z) =
+      relCup (overFst V E) (ContinuousMap.snd.comp (inclMap (Prod.fst ⁻¹&#39; E))) (isOpen_notMem hA E)
+        isOpen_compl_singleton (overFst_or A E) h (res E r z) w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L268">Source · L268 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L920">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-1415a9d837787bc0">
+<h3><a href="#d-1415a9d837787bc0">TopComb.BaseBordism.isGysin_timesFibre</a></h3>
+<p>The product with <code>w</code> is linear over the cohomology near <code>A</code>, so it is compatible with the Gysin homomorphism.</p><pre class="source" tabindex="0"><code>theorem isGysin_timesFibre (hA : IsClosed A) {U : PairH ℝ X Aᶜ r} {x : AbsH ℝ A d}
+    {y : PairH ℝ X Aᶜ q} {hdr : d + r = q} (H : IsGysin hdr U x y) (h : r + s = n) {m : ℕ}
+    (hq : q + s = m) (hm : d + n = m) (w : PairH ℝ V {0}ᶜ s) (π : C((A ×ˢ {0} : Set (X × V)), A))
+    (hπ : ∀ z, (π z : X) = z.1.1) :
+    IsGysin hm (timesFibre hA h w U) (absPull π d x) (timesFibre hA hq w y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L280">Source · L280 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L926">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-e213b218fa701634">
+<h3><a href="#d-e213b218fa701634">TopComb.BaseBordism.res_timesFibre_eq</a></h3>
+<p>The class <code>U × w</code> is the pull back of the class <code>Θ × w</code>.</p><pre class="source" tabindex="0"><code>theorem res_timesFibre_eq (H : IsTransverseZeroSet P O g Q S A)
+    {Θ : PairH ℝ (Tot P) {z | z.vec ≠ 0} r} {U : PairH ℝ X Aᶜ r}
+    (hU : res O r U = pairPull H.toTot H.mapsTo_toTot r Θ) (h : r + s = n)
+    (w : PairH ℝ V {0}ᶜ s) :
+    res (Prod.fst ⁻¹&#39; O) n (timesFibre H.isClosed h w U) =
+      pairPull (H.stabilize (V := V)).toTot H.stabilize.mapsTo_toTot n (stabClass h Θ w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L295">Source · L295 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L932">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-5af5b229121ef93c">
+<h3><a href="#d-5af5b229121ef93c">TopComb.BaseBordism.exists_functional_timesFibre</a></h3>
+<p>Functionals on <code>Hⁿ(X, X ∖ Q)</code> come from functionals on <code>Hᵐ(X × V, X × V ∖ Q × 0)</code> along the product with a generator <code>w</code> of <code>Hˢ(V, V ∖ 0)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_functional_timesFibre [FiniteDimensional ℝ X] [FiniteDimensional ℝ V]
+    (hX : 2 ≤ finrank ℝ X) (hV : 2 ≤ finrank ℝ V) (hA : IsClosed A) {a : X} (ha : a ∈ A) {B : Set X}
+    (hAB : A ⊆ B) (hBc : IsClosed B) (hB : Convex ℝ B) (hBb : Bornology.IsBounded B)
+    {w : PairH ℝ V {0}ᶜ (finrank ℝ V)} (hw : w ≠ 0) {m : ℕ} (h : finrank ℝ X + finrank ℝ V = m)
+    (ξ : PairH ℝ X Bᶜ (finrank ℝ X) →ₗ[ℝ] ℝ) :
+    ∃ ξ&#39; : PairH ℝ (X × V) (B ×ˢ {0})ᶜ m →ₗ[ℝ] ℝ, ∀ z : PairH ℝ X Aᶜ (finrank ℝ X),
+      ξ&#39; (pairPull (ContinuousMap.id (X × V)) (mapsTo_id_compl (prod_mono_left hAB)) m
+        (timesFibre hA h w z)) =
+          ξ (pairPull (ContinuousMap.id X) (mapsTo_id_compl hAB) (finrank ℝ X) z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L307">Source · L307 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L938">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<section class="declaration" data-item id="d-fef2607946ba926c">
+<h3><a href="#d-fef2607946ba926c">TopComb.BaseBordism.gysinFunctional</a></h3>
+<p>The functional of a zero set: <code>x ↦ ξ(x_!)</code> on <code>Hᵈ(A; ℝ)</code>, for the Gysin homomorphism of a class <code>U ∈ Hʳ(X, X ∖ A; ℝ)</code> and a functional <code>ξ</code> on <code>H^q(X, X ∖ B; ℝ)</code>, <code>A ⊆ B</code>.</p><pre class="source" tabindex="0"><code>def gysinFunctional {X : Type} [TopologicalSpace X] {A : Set X} (hA : IsClosed A) {N : Set X}
+    (hN : IsOpen N) (hAN : A ⊆ N) (ρ : C(N, A)) {B : Set X} (hAB : A ⊆ B) (hq : d + r = q)
+    (U : PairH ℝ X Aᶜ r) (ξ : PairH ℝ X Bᶜ q →ₗ[ℝ] ℝ) : AbsH ℝ A d →ₗ[ℝ] ℝ :=
+  ξ ∘ₗ pairPull (ContinuousMap.id X) (mapsTo_id_compl hAB) q ∘ₗ gysin hA hN hAN ρ hq U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L352">Source · L352 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51f4d5c63679539f">
+<h3><a href="#d-51f4d5c63679539f">TopComb.BaseBordism.exists_cupIndex_stabilize</a></h3>
+<p>The index does not change under the sum with a trivial bundle: the forms of <code>A</code> and of <code>A × 0</code> have the same index, for suitable functionals.</p><pre class="source" tabindex="0"><code>theorem exists_cupIndex_stabilize [FiniteDimensional ℝ X] [FiniteDimensional ℝ V]
+    (hX : 2 ≤ finrank ℝ X) (hV : 2 ≤ finrank ℝ V) (hA : IsClosed A) {a : X} (ha : a ∈ A) {B : Set X}
+    (hAB : A ⊆ B) (hBc : IsClosed B) (hB : Convex ℝ B) (hBb : Bornology.IsBounded B)
+    {w : PairH ℝ V {0}ᶜ (finrank ℝ V)} (hw : w ≠ 0) {m : ℕ} (hm : finrank ℝ X + finrank ℝ V = m)
+    {N : Set X} (hN : IsOpen N) (hAN : A ⊆ N) (ρ : C(N, A))
+    (hρ : ∀ z, ρ (inclusionMap hAN z) = z) (hq : d + r = finrank ℝ X)
+    (hr : r + finrank ℝ V = n) (hd : d + n = m) (U : PairH ℝ X Aᶜ r)
+    (ξ : PairH ℝ X Bᶜ (finrank ℝ X) →ₗ[ℝ] ℝ) {j : ℕ} (hj : j + j = d) {N&#39; : Set (X × V)}
+    (hN&#39; : IsOpen N&#39;) (hAN&#39; : A ×ˢ {0} ⊆ N&#39;) (ρ&#39; : C(N&#39;, (A ×ˢ {0} : Set (X × V))))
+    (hρ&#39; : ∀ z, ρ&#39; (inclusionMap hAN&#39; z) = z) :
+    ∃ ξ&#39; : PairH ℝ (X × V) (B ×ˢ {0})ᶜ m →ₗ[ℝ] ℝ,
+      cupIndex hj (gysinFunctional hA hN hAN ρ hAB hq U ξ) =
+        cupIndex hj (gysinFunctional (hA.prod isClosed_singleton) hN&#39; hAN&#39; ρ&#39;
+          (prod_mono_left hAB) hd (timesFibre hA hr w U) ξ&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/BaseBordism/TransverseZeroSets.lean#L359">Source · L359 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/BaseBordism.lean#L944">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/compact-transformation-groups/">Compact transformation groups</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/compact-transformation-groups/">Introduction to Compact Transformation Groups</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BaseBordism.Copies/">TopComb.BaseBordism.Copies</a><a class="ref" href="../../modules/TopComb.BaseBordism.LinearProducts/">TopComb.BaseBordism.LinearProducts</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BaseBordism.SectionCollapses/">TopComb.BaseBordism.SectionCollapses</a><a class="ref" href="../../modules/TopComb.IndexClasses.Bundles/">TopComb.IndexClasses.Bundles</a><a class="ref" href="../../modules/TopComb.NormalFieldCuts.FixedSetSections/">TopComb.NormalFieldCuts.FixedSetSections</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

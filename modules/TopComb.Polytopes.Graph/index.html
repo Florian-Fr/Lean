@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.Graph · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.Graph of TopComb. The graph of a polytope. The graph of a polytope P has the vertices of P as vertices; two of them are adjacent if the segment between them is a face of P.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.Graph/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.Graph">
+<meta property="og:description" content="Lean module TopComb.Polytopes.Graph of TopComb. The graph of a polytope. The graph of a polytope P has the vertices of P as vertices; two of them are adjacent if the segment between them is a face of P.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.Graph/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.Graph">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.Graph of TopComb. The graph of a polytope. The graph of a polytope P has the vertices of P as vertices; two of them are adjacent if the segment between them is a face of P.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Graph</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The graph of a polytope</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The graph of a polytope <code>P</code> has the vertices of <code>P</code> as vertices; two of them are adjacent if the segment between them is a face of <code>P</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.Graph</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 7 of the 17 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4ac14827b08c4c32">
+<h3><a href="#d-4ac14827b08c4c32">TopComb.Polytopes.neighbors</a></h3>
+<p>The neighbors of a vertex <code>v</code> of <code>P</code>: the vertices <code>w ≠ v</code> such that the segment <code>[v, w]</code> is a face of <code>P</code>.</p><pre class="source" tabindex="0"><code>def neighbors (P : Set E) (v : E) : Set E :=
+  {w | w ∈ P.extremePoints ℝ ∧ w ≠ v ∧ IsFace P (segment ℝ v w)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d6a80855d67d4646">
+<h3><a href="#d-d6a80855d67d4646">TopComb.Polytopes.graph</a></h3>
+<p>The graph of a polytope: its vertices are the vertices of <code>P</code>, its edges the edges of <code>P</code>.</p><pre class="source" tabindex="0"><code>def graph (P : Set E) : SimpleGraph (P.extremePoints ℝ) where
+  Adj u v := u ≠ v ∧ IsFace P (segment ℝ (u : E) v)
+  symm := ⟨fun _ _ h =&gt; ⟨h.1.symm, by rw [segment_symm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ce2e1a4922cdafd">
+<h3><a href="#d-8ce2e1a4922cdafd">TopComb.Polytopes.graph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem graph_adj {P : Set E} {u v : P.extremePoints ℝ} :
+    (graph P).Adj u v ↔ u ≠ v ∧ IsFace P (segment ℝ (u : E) v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2b0ae063b49fefc">
+<h3><a href="#d-c2b0ae063b49fefc">TopComb.Polytopes.graph_adj_iff_mem_neighbors</a></h3>
+<pre class="source" tabindex="0"><code>theorem graph_adj_iff_mem_neighbors {P : Set E} {u v : P.extremePoints ℝ} :
+    (graph P).Adj u v ↔ (v : E) ∈ neighbors P u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-957b62e6cdeef0df">
+<h3><a href="#d-957b62e6cdeef0df">TopComb.Polytopes.isFace_singleton_iff</a></h3>
+<p>The vertices are the faces with one point.</p><pre class="source" tabindex="0"><code>theorem isFace_singleton_iff (hP : IsPolytope P) : IsFace P {v} ↔ v ∈ P.extremePoints ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L68">Source · L68 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-ed1bc9ece327feba">
+<h3><a href="#d-ed1bc9ece327feba">TopComb.Polytopes.exists_strict_max</a></h3>
+<p>A functional that is maximal on <code>P</code> in the vertex <code>v</code> only.</p><pre class="source" tabindex="0"><code>theorem exists_strict_max (hP : IsPolytope P) (hv : v ∈ P.extremePoints ℝ) :
+    ∃ l : StrongDual ℝ E, ∀ x ∈ P, x ≠ v → l x &lt; l v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L72">Source · L72 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-1f0d6a40a68650e1">
+<h3><a href="#d-1f0d6a40a68650e1">TopComb.Polytopes.exists_vertex_max</a></h3>
+<p>The maximum of a functional on <code>P</code> is attained in a vertex.</p><pre class="source" tabindex="0"><code>theorem exists_vertex_max (hP : IsPolytope P) (hne : P.Nonempty) (f : StrongDual ℝ E) :
+    ∃ v ∈ P.extremePoints ℝ, ∀ x ∈ P, f x ≤ f v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L83">Source · L83 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a748e414fe92d610">
+<h3><a href="#d-a748e414fe92d610">TopComb.Polytopes.sub_mem_hull_neighbors</a></h3>
+<p>The cone at a vertex: a polytope lies in the cone that is spanned by the edges at a vertex.</p><pre class="source" tabindex="0"><code>theorem sub_mem_hull_neighbors (hP : IsPolytope P) (hv : v ∈ P.extremePoints ℝ) (hx : x ∈ P) :
+    x - v ∈ PointedCone.hull ℝ ((fun w =&gt; w - v) &#39;&#39; neighbors P v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L14">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-a277699dd67a7269">
+<h3><a href="#d-a277699dd67a7269">TopComb.Polytopes.span_neighbors</a></h3>
+<p>The span of the edges at a vertex is the linear space of the affine span of <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem span_neighbors (hP : IsPolytope P) (hv : v ∈ P.extremePoints ℝ) :
+    Submodule.span ℝ ((fun w =&gt; w - v) &#39;&#39; neighbors P v) = vectorSpan ℝ P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L228">Source · L228 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-d68a8f23bb5dc011">
+<h3><a href="#d-d68a8f23bb5dc011">TopComb.Polytopes.finite_neighbors</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_neighbors (hP : IsPolytope P) (v : E) : (neighbors P v).Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L243">Source · L243 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-9642829b79c09b27">
+<h3><a href="#d-9642829b79c09b27">TopComb.Polytopes.affineDim_le_card_neighbors</a></h3>
+<p>Every vertex of a polytope of dimension <code>d</code> has at least <code>d</code> neighbors.</p><pre class="source" tabindex="0"><code>theorem affineDim_le_card_neighbors (hP : IsPolytope P) (hv : v ∈ P.extremePoints ℝ) :
+    affineDim P ≤ (neighbors P v).ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L30">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/topological-methods/">Topological methods in combinatorics</a></p></details></section>
+<section class="declaration" data-item id="d-c2184cffcac058dd">
+<h3><a href="#d-c2184cffcac058dd">TopComb.Polytopes.exists_adj_lt</a></h3>
+<p>The simplex algorithm makes progress: a vertex that does not maximize a linear functional on <code>P</code> has a neighbor with a larger value.</p><pre class="source" tabindex="0"><code>theorem exists_adj_lt (hP : IsPolytope P) (hv : v ∈ P.extremePoints ℝ) (f : E →ₗ[ℝ] ℝ)
+    (hx : x ∈ P) (hlt : f v &lt; f x) : ∃ w ∈ neighbors P v, f v &lt; f w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L258">Source · L258 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ff386173cddc7daf">
+<h3><a href="#d-ff386173cddc7daf">TopComb.Polytopes.mem_extremePoints_face</a></h3>
+<p>The vertices of a face are the vertices of <code>P</code> in the face.</p><pre class="source" tabindex="0"><code>theorem mem_extremePoints_face (hF : IsFace P F) :
+    v ∈ F.extremePoints ℝ ↔ v ∈ P.extremePoints ℝ ∧ v ∈ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c04507045fbd90e9">
+<h3><a href="#d-c04507045fbd90e9">TopComb.Polytopes.neighbors_face</a></h3>
+<p>The graph of a face is an induced subgraph: the neighbors of <code>v</code> in a face <code>F</code> are the neighbors in <code>P</code> that lie in <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem neighbors_face (hP : IsPolytope P) (hF : IsFace P F) (hv : v ∈ F) :
+    neighbors F v = neighbors P v ∩ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16529e0fcc12021e">
+<h3><a href="#d-16529e0fcc12021e">TopComb.Polytopes.exists_reachable_max</a></h3>
+<p>From every vertex of a face there is an increasing path in the face to a vertex with the maximal value.</p><pre class="source" tabindex="0"><code>theorem exists_reachable_max (hP : IsPolytope P) (hF : IsFace P F) (f : E →ₗ[ℝ] ℝ)
+    {A : Set (P.extremePoints ℝ)} (v : P.extremePoints ℝ) (hvF : (v : E) ∈ F) (hv : v ∈ A)
+    (hA : ∀ w : P.extremePoints ℝ, (w : E) ∈ F → f v &lt; f w → w ∈ A) :
+    ∃ (m : P.extremePoints ℝ) (hm : m ∈ A), (m : E) ∈ F ∧ (∀ x ∈ F, f x ≤ f m) ∧ f v ≤ f m ∧
+      ((graph P).induce A).Reachable ⟨v, hv⟩ ⟨m, hm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53db10b20a542cc6">
+<h3><a href="#d-53db10b20a542cc6">TopComb.Polytopes.reachable_of_isFace</a></h3>
+<p>Any two vertices of a face are joined by a path in the graph of the face.</p><pre class="source" tabindex="0"><code>theorem reachable_of_isFace (hP : IsPolytope P) (hF : IsFace P F) {A : Set (P.extremePoints ℝ)}
+    (hA : ∀ w : P.extremePoints ℝ, (w : E) ∈ F → w ∈ A) {u v : P.extremePoints ℝ}
+    (hu : (u : E) ∈ F) (hv : (v : E) ∈ F) :
+    ((graph P).induce A).Reachable ⟨u, hA u hu⟩ ⟨v, hA v hv⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f0de7edb25656f7">
+<h3><a href="#d-8f0de7edb25656f7">TopComb.Polytopes.connected_graph</a></h3>
+<p>The graph of a polytope is connected.</p><pre class="source" tabindex="0"><code>theorem connected_graph (hP : IsPolytope P) (hne : P.Nonempty) : (graph P).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L341">Source · L341 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L38">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7eb38c571de6915d">
+<h3><a href="#d-7eb38c571de6915d">TopComb.Polytopes.exists_functional</a></h3>
+<p>A linear functional that is constant on a set of at most <code>dim P</code> points and not constant on <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem exists_functional {T : Set E} (hT : T.Finite) (hne : T.Nonempty)
+    (hc : T.ncard ≤ affineDim P) :
+    ∃ f : E →ₗ[ℝ] ℝ, (∀ x ∈ T, ∀ y ∈ T, f x = f y) ∧ ∃ x ∈ P, ∃ y ∈ P, f x &lt; f y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L362">Source · L362 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-849c720e65823842">
+<h3><a href="#d-849c720e65823842">TopComb.Polytopes.isVertexConnected_graph</a></h3>
+<p>Balinski's theorem (M. L. Balinski, *On the graph structure of convex polyhedra in n-space*, 1961): the graph of a polytope of dimension <code>d</code> is <code>d</code>-connected, that is, it has more than <code>d</code> vertices, and it remains connected if fewer than <code>d</code> vertices are removed.</p><pre class="source" tabindex="0"><code>theorem isVertexConnected_graph (hP : IsPolytope P) (hne : P.Nonempty) :
+    (graph P).IsVertexConnected (affineDim P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/Graph.lean#L403">Source · L403 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L46">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/polytope-connectivity/">How many vertices can a polytope graph lose?</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/topological-methods/">Topological methods</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/PaperLib.Analysis.PolyhedralBanach.FacePoly/">PaperLib.Analysis.PolyhedralBanach.FacePoly</a><a class="ref" href="../../modules/PaperLib.AlgebraicTopology.SimplicialComplex.PolytopeFaceGeometry/">PaperLib.AlgebraicTopology.SimplicialComplex.PolytopeFaceGeometry</a><span class="ref muted">TauCeti.Combinatorics.SimpleGraph.Connectivity.VertexConnectivity</span><span class="ref muted">TauCeti.Geometry.Convex.Cone.Face.Generation</span><span class="ref muted">TauCeti.Geometry.Convex.Cone.Face.Finite</span></details>
+<details><summary>Directly imported by (7)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MatroidGeometry.MatroidPolytope/">TopComb.MatroidGeometry.MatroidPolytope</a><a class="ref" href="../../modules/TopComb.Polytopes.BlindMani/">TopComb.Polytopes.BlindMani</a><a class="ref" href="../../modules/TopComb.Polytopes.FaceLattice/">TopComb.Polytopes.FaceLattice</a><a class="ref" href="../../modules/TopComb.Polytopes.Tamari/">TopComb.Polytopes.Tamari</a><a class="ref" href="../../modules/TopComb.Polytopes.UpFaces/">TopComb.Polytopes.UpFaces</a><a class="ref" href="../../modules/TopComb.Polytopes.ZonotopeFaces/">TopComb.Polytopes.ZonotopeFaces</a><a class="ref" href="../../modules/TopComb.Subdivisions.SecondaryPolytope/">TopComb.Subdivisions.SecondaryPolytope</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.CellularStrings · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.CellularStrings of TopComb. Cellular strings on a polytope. Let P be a polytope and f a linear functional that is not constant on any edge of P.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.CellularStrings/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.CellularStrings">
+<meta property="og:description" content="Lean module TopComb.Polytopes.CellularStrings of TopComb. Cellular strings on a polytope. Let P be a polytope and f a linear functional that is not constant on any edge of P.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.CellularStrings/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.CellularStrings">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.CellularStrings of TopComb. Cellular strings on a polytope. Let P be a polytope and f a linear functional that is not constant on any edge of P.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CellularStrings</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cellular strings on a polytope</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>P</code> be a polytope and <code>f</code> a linear functional that is not constant on any edge of <code>P</code>. A cellular string on <code>P</code> is a sequence of faces <code>F₁, …, F_k</code> of dimension at least one such that <code>F₁</code> contains the minimum of <code>f</code> on <code>P</code>, <code>F_k</code> contains the maximum, and <code>F_i</code> and <code>F_{i+1}</code> have a point in common that is the maximum of <code>f</code> on <code>F_i</code> and the minimum on <code>F_{i+1}</code>. The strings of edges are the monotone paths. The strings are ordered by refinement: <code>σ ≤ τ</code> if every face of <code>σ</code> is contained in…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.CellularStrings</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-58ded8088438a08e">
+<h3><a href="#d-58ded8088438a08e">TopComb.Polytopes.IsCellularString</a></h3>
+<p>The list <code>F₁, …, F_k</code> is a cellular string on <code>P</code> with respect to <code>f</code>: the <code>F_i</code> are faces of <code>P</code> with more than one point, <code>F₁</code> contains a minimum of <code>f</code> on <code>P</code>, <code>F_k</code> contains a maximum, and <code>F_i</code> and <code>F_{i+1}</code> have a common point that is a maximum on <code>F_i</code> and a minimum on <code>F_{i+1}</code>.</p><pre class="source" tabindex="0"><code>structure IsCellularString (P : Set E) (f : E →ₗ[ℝ] ℝ) (l : List (Set E)) : Prop where
+  ne_nil : l ≠ []
+  isFace : ∀ F ∈ l, IsFace P F
+  nontrivial : ∀ F ∈ l, F.Nontrivial
+  exists_min : ∃ v ∈ l.head ne_nil, IsMinOn f P v
+  isChain : l.IsChain fun F G =&gt; ∃ v ∈ F ∩ G, IsMaxOn f F v ∧ IsMinOn f G v
+  exists_max : ∃ v ∈ l.getLast ne_nil, IsMaxOn f P v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efca4c3aaabcb39f">
+<h3><a href="#d-efca4c3aaabcb39f">TopComb.Polytopes.ValueOrder</a></h3>
+<p>The vertices of <code>P</code>, ordered by the value of <code>f</code>: <code>u ≤ v</code> if <code>u = v</code> or <code>f u &lt; f v</code>.</p><pre class="source" tabindex="0"><code>def ValueOrder (P : Set E) (_ : E →ₗ[ℝ] ℝ) : Type _ := P.extremePoints ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb3259dfaa68c8e6">
+<h3><a href="#d-bb3259dfaa68c8e6">TopComb.Polytopes.ValueOrder.lt_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem ValueOrder.lt_iff {u v : ValueOrder P f} : u &lt; v ↔ f u.1 &lt; f v.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76ac9d298c82a300">
+<h3><a href="#d-76ac9d298c82a300">TopComb.Polytopes.IsGeneric.neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsGeneric.neg (hf : IsGeneric P f) : IsGeneric P (-f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fff2601427609e48">
+<h3><a href="#d-fff2601427609e48">TopComb.Polytopes.IsGeneric.exists_min</a></h3>
+<p>A generic functional has a unique minimum on every face; it is a vertex.</p><pre class="source" tabindex="0"><code>theorem IsGeneric.exists_min (hP : IsPolytope P) (hf : IsGeneric P f) {F : Set E} (hF : IsFace P F)
+    (hne : F.Nonempty) :
+    ∃ v ∈ P.extremePoints ℝ, v ∈ F ∧ ∀ x ∈ F, x ≠ v → f v &lt; f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64d7d17875bf4375">
+<h3><a href="#d-64d7d17875bf4375">TopComb.Polytopes.IsGeneric.exists_max</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsGeneric.exists_max (hP : IsPolytope P) (hf : IsGeneric P f) {F : Set E} (hF : IsFace P F)
+    (hne : F.Nonempty) :
+    ∃ v ∈ P.extremePoints ℝ, v ∈ F ∧ ∀ x ∈ F, x ≠ v → f x &lt; f v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8835f6d4d31d892">
+<h3><a href="#d-e8835f6d4d31d892">TopComb.Polytopes.Cell</a></h3>
+<p>The faces of <code>P</code> with more than one point.</p><pre class="source" tabindex="0"><code>abbrev Cell (P : Set E) : Type _ := {F : FaceLattice P // F.1.Nontrivial}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7524297c4f9ca51">
+<h3><a href="#d-b7524297c4f9ca51">TopComb.Polytopes.minVertex</a></h3>
+<p>The vertex of a face where the generic functional <code>f</code> is minimal.</p><pre class="source" tabindex="0"><code>noncomputable def minVertex (hP : IsPolytope P) (hf : IsGeneric P f) (F : Cell P) :
+    ValueOrder P f :=
+  ⟨(hf.exists_min hP F.1.2 F.2.nonempty).choose,
+    (hf.exists_min hP F.1.2 F.2.nonempty).choose_spec.1⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95f44ac894631a9c">
+<h3><a href="#d-95f44ac894631a9c">TopComb.Polytopes.maxVertex</a></h3>
+<p>The vertex of a face where the generic functional <code>f</code> is maximal.</p><pre class="source" tabindex="0"><code>noncomputable def maxVertex (hP : IsPolytope P) (hf : IsGeneric P f) (F : Cell P) :
+    ValueOrder P f :=
+  ⟨(hf.exists_max hP F.1.2 F.2.nonempty).choose,
+    (hf.exists_max hP F.1.2 F.2.nonempty).choose_spec.1⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4330faaa9d1c4a35">
+<h3><a href="#d-4330faaa9d1c4a35">TopComb.Polytopes.minVertex_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem minVertex_mem (F : Cell P) : (minVertex hP hf F).1 ∈ F.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19f45976240ca888">
+<h3><a href="#d-19f45976240ca888">TopComb.Polytopes.maxVertex_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxVertex_mem (F : Cell P) : (maxVertex hP hf F).1 ∈ F.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bb128f1bcb51a84">
+<h3><a href="#d-5bb128f1bcb51a84">TopComb.Polytopes.minVertex_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem minVertex_lt (F : Cell P) {x : E} (hx : x ∈ F.1.1) (hne : x ≠ (minVertex hP hf F).1) :
+    f (minVertex hP hf F).1 &lt; f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d0164c5c3844162">
+<h3><a href="#d-5d0164c5c3844162">TopComb.Polytopes.lt_maxVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem lt_maxVertex (F : Cell P) {x : E} (hx : x ∈ F.1.1) (hne : x ≠ (maxVertex hP hf F).1) :
+    f x &lt; f (maxVertex hP hf F).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19e6a9c727dd336f">
+<h3><a href="#d-19e6a9c727dd336f">TopComb.Polytopes.isMinOn_minVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem isMinOn_minVertex (F : Cell P) : IsMinOn f F.1.1 (minVertex hP hf F).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f8384497ff8fcc5">
+<h3><a href="#d-4f8384497ff8fcc5">TopComb.Polytopes.isMaxOn_maxVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem isMaxOn_maxVertex (F : Cell P) : IsMaxOn f F.1.1 (maxVertex hP hf F).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-16c29fbb0a01532c">
+<h3><a href="#d-16c29fbb0a01532c">TopComb.Polytopes.mem_of_minVertex_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_of_minVertex_eq {F : Cell P} {v : ValueOrder P f} (h : minVertex hP hf F = v) :
+    v.1 ∈ F.1.1 ∧ IsMinOn f F.1.1 v.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4e4652b245d6185">
+<h3><a href="#d-a4e4652b245d6185">TopComb.Polytopes.eq_minVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_minVertex {F : Cell P} {x : E} (hx : x ∈ F.1.1) (h : IsMinOn f F.1.1 x) :
+    x = (minVertex hP hf F).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6942bea76593050e">
+<h3><a href="#d-6942bea76593050e">TopComb.Polytopes.eq_maxVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_maxVertex {F : Cell P} {x : E} (hx : x ∈ F.1.1) (h : IsMaxOn f F.1.1 x) :
+    x = (maxVertex hP hf F).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d24468f3b47aa36">
+<h3><a href="#d-0d24468f3b47aa36">TopComb.Polytopes.faceStringSystem</a></h3>
+<p>The faces of <code>P</code> with more than one point, with their minimal and their maximal vertex.</p><pre class="source" tabindex="0"><code>noncomputable def faceStringSystem : StringSystem (Cell P) (ValueOrder P f) where
+  bot := minVertex hP hf
+  top := maxVertex hP hf
+  bot_lt_top F := by
+    rw [ValueOrder.lt_iff]
+    obtain ⟨x, hx, hne⟩ := F.2.exists_ne (minVertex hP hf F).1
+    exact (minVertex_lt hP hf F hx hne).trans_le (isMaxOn_maxVertex hP hf F hx)
+  bot_le_bot {F G} h := by
+    by_cases h&#39; : (minVertex hP hf F).1 = (minVertex hP hf G).1
+    · exact Or.inl (Subtype.ext h&#39;.symm)
+    · exact Or.inr (minVertex_lt hP hf G (h (minVertex_mem hP hf F)) h&#39;)
+  top_le_top {F G} h := by
+    by_cases h&#39; : (maxVertex hP hf F).1 = (maxVertex hP hf G).1
+    · exact Or.inl (Subtype.ext h&#39;)
+    · exact Or.inr (lt_maxVertex hP hf G (h (maxVertex_mem hP hf F)) h&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d28fa57575e4a1b4">
+<h3><a href="#d-d28fa57575e4a1b4">TopComb.Polytopes.contractibleSpace_firstCell</a></h3>
+<p>The cells of <code>G</code> whose minimal vertex is the maximal vertex of <code>y</code> are the faces of <code>G</code> above this vertex.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_firstCell (y G : Cell P) (hy : y ≤ G)
+    (hne : maxVertex hP hf y ≠ maxVertex hP hf G) :
+    ContractibleSpace (orderComplex ((faceStringSystem hP hf).FirstCell G (maxVertex hP hf y)
+      fun _ =&gt; True)).Realization</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L197">Source · L197 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69aef28204dee95b">
+<h3><a href="#d-69aef28204dee95b">TopComb.Polytopes.topCell</a></h3>
+<p>The face <code>P</code> as a cell.</p><pre class="source" tabindex="0"><code>def topCell (h : P.Nontrivial) : Cell P := ⟨⊤, h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81e4a2c58aa01797">
+<h3><a href="#d-81e4a2c58aa01797">TopComb.Polytopes.isString_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isString_iff (hn : P.Nontrivial) (l : List (Cell P)) (hl : l ≠ []) (w : ValueOrder P f) :
+    (faceStringSystem hP hf).IsString w (maxVertex hP hf (topCell hn)) l ↔
+      minVertex hP hf (l.head hl) = w ∧
+      (l.map fun F =&gt; F.1.1).IsChain (fun F G =&gt; ∃ v ∈ F ∩ G, IsMaxOn f F v ∧ IsMinOn f G v) ∧
+      maxVertex hP hf (l.getLast hl) = maxVertex hP hf (topCell hn)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7251218e6cb4bea9">
+<h3><a href="#d-7251218e6cb4bea9">TopComb.Polytopes.isCellularString_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isCellularString_iff (hn : P.Nontrivial) (l : List (Cell P)) :
+    (faceStringSystem hP hf).IsString (minVertex hP hf (topCell hn))
+      (maxVertex hP hf (topCell hn)) l ↔ IsCellularString P f (l.map fun F =&gt; F.1.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-934fdb2aa5dfbb69">
+<h3><a href="#d-934fdb2aa5dfbb69">TopComb.Polytopes.IsCellularString.exists_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCellularString.exists_map {l : List (Set E)} (h : IsCellularString P f l) :
+    ∃ l&#39; : List (Cell P), (l&#39;.map fun F =&gt; F.1.1) = l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe46d9e8a50ae820">
+<h3><a href="#d-fe46d9e8a50ae820">TopComb.Polytopes.refines_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem refines_map {l l&#39; : List (Cell P)} :
+    StringSystem.Refines (l.map fun F =&gt; F.1.1) (l&#39;.map fun F =&gt; F.1.1) ↔
+      StringSystem.Refines l l&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L307">Source · L307 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d75ba99cd8d4723">
+<h3><a href="#d-2d75ba99cd8d4723">TopComb.Polytopes.IsCellularString.nontrivial_polytope</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsCellularString.nontrivial_polytope {l : List (Set E)} (h : IsCellularString P f l) :
+    P.Nontrivial</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb96a81ab2bc7796">
+<h3><a href="#d-bb96a81ab2bc7796">TopComb.Polytopes.CellularString</a></h3>
+<p>The poset of the cellular strings on <code>P</code> with respect to a generic functional, ordered by refinement: <code>σ ≤ τ</code> if every face of <code>σ</code> is contained in a face of <code>τ</code>.</p><pre class="source" tabindex="0"><code>def CellularString (_ : IsPolytope P) (_ : IsGeneric P f) : Type _ :=
+  {l : List (Set E) // IsCellularString P f l}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L321">Source · L321 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26c9d777628d6ea5">
+<h3><a href="#d-26c9d777628d6ea5">TopComb.Polytopes.CellularString.le_def</a></h3>
+<pre class="source" tabindex="0"><code>theorem CellularString.le_def {σ τ : CellularString hP hf} :
+    σ ≤ τ ↔ ∀ F ∈ σ.1, ∃ G ∈ τ.1, F ⊆ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3dab0b162061e023">
+<h3><a href="#d-3dab0b162061e023">TopComb.Polytopes.ProperCellularString</a></h3>
+<p>The strings other than <code>(P)</code>.</p><pre class="source" tabindex="0"><code>abbrev ProperCellularString : Type _ := {σ : CellularString hP hf // σ.1 ≠ [P]}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-584b58cc60efba19">
+<h3><a href="#d-584b58cc60efba19">TopComb.Polytopes.properStringOrderIso</a></h3>
+<p>The proper cellular strings as strings of cells.</p><pre class="source" tabindex="0"><code>noncomputable def properStringOrderIso (hn : P.Nontrivial) :
+    {σ : (faceStringSystem hP hf).CellString (topCell hn) (minVertex hP hf (topCell hn)) //
+      σ.1 ≠ [topCell hn]} ≃o ProperCellularString hP hf</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L345">Source · L345 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d3afc6e5ea98993">
+<h3><a href="#d-2d3afc6e5ea98993">TopComb.Polytopes.firstCellOrderIso</a></h3>
+<p>The proper faces of <code>P</code> above the minimal vertex.</p><pre class="source" tabindex="0"><code>noncomputable def firstCellOrderIso (hn : P.Nontrivial) :
+    (faceStringSystem hP hf).FirstCell (topCell hn) (minVertex hP hf (topCell hn))
+        (· ≠ topCell hn) ≃o
+      Ioo (⟨{(minVertex hP hf (topCell hn)).1},
+        (isFace_singleton_iff hP).2 (minVertex hP hf (topCell hn)).2⟩ : FaceLattice P) ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L363">Source · L363 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c36f9cdc2b48d2f">
+<h3><a href="#d-6c36f9cdc2b48d2f">TopComb.Polytopes.nonempty_homotopyEquiv_Ioo_cellularString</a></h3>
+<p>The proper cellular strings are homotopy equivalent to the proper part of the vertex figure at the minimal vertex.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_Ioo_cellularString (hn : P.Nontrivial) :
+    ∃ v : FaceLattice P, (∃ x ∈ P.extremePoints ℝ, v.1 = {x} ∧ IsMinOn f P x) ∧
+      Nonempty ((orderComplex (ProperCellularString hP hf)).Realization ≃ₕ
+        (orderComplex (Ioo v ⊤)).Realization)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L387">Source · L387 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellularStrings.lean#L46">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ef525a3310d09d74">
+<h3><a href="#d-ef525a3310d09d74">TopComb.Polytopes.nonempty_homotopyEquiv_sphere_cellularString</a></h3>
+<p>The theorem of Billera, Kapranov and Sturmfels (*Cellular strings on polytopes*, 1994): if <code>P</code> is a polytope of dimension <code>d + 2</code> and the linear functional <code>f</code> is not constant on any edge of <code>P</code>, then the poset of the cellular strings on <code>P</code> other than <code>(P)</code> is homotopy equivalent to the sphere of dimension <code>d</code>.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_sphere_cellularString {d : ℕ} (hd : affineDim P = d + 2) :
+    Nonempty ((orderComplex (ProperCellularString hP hf)).Realization ≃ₕ
+      Metric.sphere (0 : EuclideanSpace ℝ (Fin (d + 1))) 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/CellularStrings.lean#L407">Source · L407 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/CellularStrings.lean#L54">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/cellular-strings/">Cellular strings and monotone paths on a polytope</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.UpFaces/">TopComb.Polytopes.UpFaces</a><a class="ref" href="../../modules/TopComb.Polytopes.StringSystem/">TopComb.Polytopes.StringSystem</a><a class="ref" href="../../modules/TopComb.Polytopes.Eulerian/">TopComb.Polytopes.Eulerian</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.MonotonePaths/">TopComb.Polytopes.MonotonePaths</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

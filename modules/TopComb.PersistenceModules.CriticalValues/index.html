@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PersistenceModules.CriticalValues · TopComb</title>
+<meta name="description" content="Lean module TopComb.PersistenceModules.CriticalValues of TopComb. Persistence modules with finitely many critical values. A finite set C of indices of a linear order is a set of *critical values* of a persistence module V (HasCriticalValues V C) if …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PersistenceModules.CriticalValues/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PersistenceModules.CriticalValues">
+<meta property="og:description" content="Lean module TopComb.PersistenceModules.CriticalValues of TopComb. Persistence modules with finitely many critical values. A finite set C of indices of a linear order is a set of *critical values* of a persistence module V (HasCriticalValues V C) if …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PersistenceModules.CriticalValues/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PersistenceModules.CriticalValues">
+<meta name="twitter:description" content="Lean module TopComb.PersistenceModules.CriticalValues of TopComb. Persistence modules with finitely many critical values. A finite set C of indices of a linear order is a set of *critical values* of a persistence module V (HasCriticalValues V C) if …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CriticalValues</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Persistence modules with finitely many critical values</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A finite set <code>C</code> of indices of a linear order is a set of *critical values* of a persistence module <code>V</code> (<code>HasCriticalValues V C</code>) if <code>V_t = 0</code> for all <code>t</code> before <code>C</code>, and the map <code>V_s → V_t</code> is an isomorphism if there is no element of <code>C</code> in the half-open interval <code>(s, t]</code>. The persistent homology of a filtered finite simplicial complex has this property.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PersistenceModules.CriticalValues</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-59c633df24d5aef3">
+<h3><a href="#d-59c633df24d5aef3">TopComb.PersistenceModules.HasCriticalValues</a></h3>
+<p>The finite set <code>C</code> contains all critical values of the persistence module <code>V</code>: <code>V_t = 0</code> for all <code>t</code> before <code>C</code>, and <code>V_s → V_t</code> is bijective if there is no <code>c ∈ C</code> with <code>s &lt; c ≤ t</code>.</p><pre class="source" tabindex="0"><code>structure HasCriticalValues (V : P ⥤ ModuleCat.{v} k) (C : Finset P) : Prop where
+  eq_zero {t : P} (h : ∀ c ∈ C, t &lt; c) (x : V.obj t) : x = 0
+  bijective {s t : P} (h : s ≤ t) (hC : ∀ c ∈ C, ¬ (s &lt; c ∧ c ≤ t)) :
+    Function.Bijective (structureMap V h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7ef92169d3ff810">
+<h3><a href="#d-c7ef92169d3ff810">TopComb.PersistenceModules.HasCriticalValues.mem_iff_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_iff_mem (D : IntervalDecomposition V I) {s t : P} (h : s ≤ t)
+    (hC : ∀ c ∈ C, ¬ (s &lt; c ∧ c ≤ t)) (a : A) : s ∈ I a ↔ t ∈ I a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1634aac3ea716df">
+<h3><a href="#d-a1634aac3ea716df">TopComb.PersistenceModules.HasCriticalValues.exists_floor</a></h3>
+<p>Every index of a bar has a largest critical value below it, and that value is in the bar.</p><pre class="source" tabindex="0"><code>theorem exists_floor (D : IntervalDecomposition V I) {t : P} {a : A} (ht : t ∈ I a) :
+    ∃ c ∈ C, c ≤ t ∧ c ∈ I a ∧ ∀ x, c ≤ x → x ≤ t → x ∈ I a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-014dd5d8521fe669">
+<h3><a href="#d-014dd5d8521fe669">TopComb.PersistenceModules.HasCriticalValues.eq_Ico_or_eq_Ici</a></h3>
+<p>The nonempty bars of a persistence module with finitely many critical values are half-open intervals <code>[b, d)</code> or <code>[b, ∞)</code>, and their end points are critical values.</p><pre class="source" tabindex="0"><code>theorem eq_Ico_or_eq_Ici (D : IntervalDecomposition V I) (a : A) (ha : (I a).Nonempty) :
+    ∃ b ∈ C, I a = Ici b ∨ ∃ d ∈ C, b &lt; d ∧ I a = Ico b d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L72">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cb3ab9f0aa200199">
+<h3><a href="#d-cb3ab9f0aa200199">TopComb.PersistenceModules.HasCriticalValues.finite</a></h3>
+<p>A pointwise finite-dimensional persistence module with finitely many critical values has finitely many nonempty bars.</p><pre class="source" tabindex="0"><code>theorem finite (D : IntervalDecomposition V I) [IsPointwiseFinite V] :
+    {a | (I a).Nonempty}.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6aea71b9eb3013d3">
+<h3><a href="#d-6aea71b9eb3013d3">TopComb.PersistenceModules.HasCriticalValues.finite_barIndex</a></h3>
+<p>The canonical barcode of a pointwise finite-dimensional persistence module with finitely many critical values is finite.</p><pre class="source" tabindex="0"><code>theorem finite_barIndex [IsPointwiseFinite V] : Finite (BarIndex V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-126a27f1c884a8bd">
+<h3><a href="#d-126a27f1c884a8bd">TopComb.PersistenceModules.rankMap</a></h3>
+<p>The rank of a structure map of a persistence module, as a number that is zero for <code>t &lt; s</code>.</p><pre class="source" tabindex="0"><code>def rankMap (V : P ⥤ ModuleCat.{v} k) (s t : P) : ℕ :=
+  if h : s ≤ t then finrank k (LinearMap.range (structureMap V h)) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5dca31a90dde334">
+<h3><a href="#d-f5dca31a90dde334">TopComb.PersistenceModules.rankMap_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem rankMap_eq {V : P ⥤ ModuleCat.{v} k} [IsPointwiseFinite V] {A : Type*} {I : A → Set P}
+    (D : IntervalDecomposition V I) {s t : P} (h : s ≤ t) :
+    rankMap V s t = {a | s ∈ I a ∧ t ∈ I a}.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65b1d84ec25cefb0">
+<h3><a href="#d-65b1d84ec25cefb0">TopComb.PersistenceModules.HasCriticalValues.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem mono (hV : HasCriticalValues V C) (h : C ⊆ C&#39;) : HasCriticalValues V C&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f826a3f18a50d5b">
+<h3><a href="#d-5f826a3f18a50d5b">TopComb.PersistenceModules.HasCriticalValues.nonempty_iso_iff_rankMap_eq</a></h3>
+<p>The rank invariant determines the barcode: two pointwise finite-dimensional persistence modules with finitely many critical values are isomorphic if and only if their structure maps have the same ranks. After G. Carlsson and A. Zomorodian, *The theory of multidimensional persistence* (2009).</p><pre class="source" tabindex="0"><code>theorem nonempty_iso_iff_rankMap_eq [IsPointwiseFinite V] [IsPointwiseFinite W]
+    (hV : HasCriticalValues V C) (hW : HasCriticalValues W C&#39;) :
+    Nonempty (V ≅ W) ↔ ∀ s t, rankMap V s t = rankMap W s t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/PersistenceModules/CriticalValues.lean#L260">Source · L260 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PersistenceModules.lean#L82">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/barcodes/">What does a barcode record?</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PersistenceModules.Decomposition/">TopComb.PersistenceModules.Decomposition</a><span class="ref muted">Mathlib.Order.Interval.Set.LinearOrder</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PersistenceModules.PersistentHomology/">TopComb.PersistenceModules.PersistentHomology</a><a class="ref" href="../../modules/TopComb.PersistenceModules.SimplexBars/">TopComb.PersistenceModules.SimplexBars</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

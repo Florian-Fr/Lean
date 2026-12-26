@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.SimpleFaceSystem · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.SimpleFaceSystem of TopComb. Kalai&#39;s argument for the reconstruction of a simple polytope from its graph. The faces of a simple polytope give a family 𝓕 of sets of vertices of its graph G with the properties in …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.SimpleFaceSystem/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.SimpleFaceSystem">
+<meta property="og:description" content="Lean module TopComb.Polytopes.SimpleFaceSystem of TopComb. Kalai&#39;s argument for the reconstruction of a simple polytope from its graph. The faces of a simple polytope give a family 𝓕 of sets of vertices of its graph G with the properties in …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.SimpleFaceSystem/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.SimpleFaceSystem">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.SimpleFaceSystem of TopComb. Kalai&#39;s argument for the reconstruction of a simple polytope from its graph. The faces of a simple polytope give a family 𝓕 of sets of vertices of its graph G with the properties in …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SimpleFaceSystem</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Kalai's argument for the reconstruction of a simple polytope from its graph</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The faces of a simple polytope give a family <code>𝓕</code> of sets of vertices of its graph <code>G</code> with the properties in <code>TopComb.Polytopes.IsSimpleFaceSystem</code>. Here a labeling <code>ℓ : V → ℝ</code> with distinct values takes the place of an acyclic orientation of the graph. A labeling is *good* for <code>𝓕</code> if on every member of <code>𝓕</code> every local maximum is the maximum.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.SimpleFaceSystem</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1dd6c4b4d8e2a700">
+<h3><a href="#d-1dd6c4b4d8e2a700">TopComb.Polytopes.IsGood</a></h3>
+<p>A labeling is good for a family of sets of vertices if on every member of the family every local maximum is the maximum.</p><pre class="source" tabindex="0"><code>def IsGood (G : SimpleGraph V) (𝓕 : Set (Set V)) (l : V → ℝ) : Prop :=
+  ∀ F ∈ 𝓕, ∀ v ∈ F, (∀ w ∈ F, G.Adj v w → l w &lt; l v) → ∀ w ∈ F, l w ≤ l v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7354b986e9085b38">
+<h3><a href="#d-7354b986e9085b38">TopComb.Polytopes.IsSimpleFaceSystem</a></h3>
+<p>The properties of the vertex sets of the nonempty faces of a simple polytope that Kalai's proof uses.</p><pre class="source" tabindex="0"><code>structure IsSimpleFaceSystem (G : SimpleGraph V) (𝓕 : Set (Set V)) : Prop where
+   
+  preconnected : ∀ F ∈ 𝓕, (G.induce F).Preconnected
+   
+  regular : ∀ F ∈ 𝓕, ∀ v ∈ F, ∀ w ∈ F, (G.neighborSet v ∩ F).ncard = (G.neighborSet w ∩ F).ncard
+   
+  existsUnique : ∀ v, ∀ T ⊆ G.neighborSet v, ∃! F, F ∈ 𝓕 ∧ v ∈ F ∧ G.neighborSet v ∩ F = T
+   
+  exists_good : ∀ F ∈ 𝓕, F.Nonempty ∧ ∃ l : V → ℝ, Function.Injective l ∧ IsGood G 𝓕 l ∧
+    ∀ v ∈ F, ∀ w ∉ F, l v &lt; l w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-743eb4a8bf195399">
+<h3><a href="#d-743eb4a8bf195399">TopComb.Polytopes.weight</a></h3>
+<p>The number that Kalai assigns to an orientation: the sum of <code>2 ^ #{lower neighbors of v}</code>.</p><pre class="source" tabindex="0"><code>noncomputable def weight [Fintype V] (G : SimpleGraph V) (l : V → ℝ) : ℕ :=
+  ∑ v, 2 ^ {w | G.Adj v w ∧ l w &lt; l v}.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae399ee0c436cc15">
+<h3><a href="#d-ae399ee0c436cc15">TopComb.Polytopes.ncard_le_weight</a></h3>
+<p>The number of the members of <code>𝓕</code> is at most the weight of any labeling.</p><pre class="source" tabindex="0"><code>theorem ncard_le_weight [Fintype V] (h : IsSimpleFaceSystem G 𝓕) (hl : Function.Injective l) :
+    𝓕.ncard ≤ weight G l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56b21d4adca02bbc">
+<h3><a href="#d-56b21d4adca02bbc">TopComb.Polytopes.isGood_iff</a></h3>
+<p>A labeling is good if and only if its weight is the number of the members of <code>𝓕</code>.</p><pre class="source" tabindex="0"><code>theorem isGood_iff [Fintype V] (h : IsSimpleFaceSystem G 𝓕) (hl : Function.Injective l) :
+    IsGood G 𝓕 l ↔ weight G l = 𝓕.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L117">Source · L117 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L54">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3708654fb3843970">
+<h3><a href="#d-3708654fb3843970">TopComb.Polytopes.IsSimpleFaceSystem.unique</a></h3>
+<p>Kalai's theorem: a finite graph has at most one family of vertex sets with the properties of the family of faces of a simple polytope.</p><pre class="source" tabindex="0"><code>theorem IsSimpleFaceSystem.unique [Finite V] (h : IsSimpleFaceSystem G 𝓕)
+    (h&#39; : IsSimpleFaceSystem G 𝓖) : 𝓕 = 𝓖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/Audit/PolytopeGraphs.lean#L62">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-90032f2a43b782d5">
+<h3><a href="#d-90032f2a43b782d5">TopComb.Polytopes.IsSimpleFaceSystem.image</a></h3>
+<p>The transport of a family of sets of vertices by an isomorphism of graphs.</p><pre class="source" tabindex="0"><code>theorem IsSimpleFaceSystem.image {W : Type*} {G&#39; : SimpleGraph W} (h : IsSimpleFaceSystem G 𝓕)
+    (e : G ≃g G&#39;) : IsSimpleFaceSystem G&#39; (image e &#39;&#39; 𝓕)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/lib/TopComb/Polytopes/SimpleFaceSystem.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+<h2><a href="../../families/">Theorem families</a></h2>
+<a href="../../families/simple-polytope-graphs/">Recovering a simple polytope from its graph</a>
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected</span><span class="ref muted">Mathlib.Basic.Real.Basic</span><span class="ref muted">Mathlib.Data.Set.Card</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.BlindMani/">TopComb.Polytopes.BlindMani</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b">26ffe43</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/26ffe43c50e976a2c9c0b76ea9b7d58fa852e48b/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
