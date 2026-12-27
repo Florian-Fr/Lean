@@ -1,7 +1,7 @@
 module
 
 public import TopComb.Rigidity.Cone
-public import TopComb.Rigidity.StackedEquality
+public import TopComb.Rigidity.Manifolds
 
 /-!
 # Rigidity of graphs and the lower bound theorem
@@ -51,6 +51,10 @@ generic rigidity the graphs are finite and the field `K` is infinite.
   (`TopComb.Rigidity.isStacked_iff_faceCount_one_eq`,
   `TopComb.Rigidity.isStacked_iff_hNumber_eq`, `TopComb.Rigidity.isStacked_iff_faceCount_eq`,
   `TopComb.Rigidity.isStacked_iff_faceCount_facets_eq`).
+* Triangulated connected manifolds without boundary are normal pseudomanifolds
+  (`TopComb.Rigidity.isNormalPseudomanifold_of_chartedSpace`). The theorems of G. Kalai for them are
+  `TopComb.Rigidity.genericallyRigid_of_chartedSpace`, `TopComb.Rigidity.lowerBound_of_chartedSpace`
+  and `TopComb.Rigidity.isStacked_of_chartedSpace`.
 
 ## Example
 

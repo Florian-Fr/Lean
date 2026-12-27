@@ -93,6 +93,8 @@ explains where the formal statements differ from the printed ones.
 | [`books/equivariant-cohomology-configuration-spaces`](books/equivariant-cohomology-configuration-spaces/) | P. V. M. Blagojević, F. R. Cohen, M. C. Crabb, W. Lück and G. M. Ziegler, *Equivariant Cohomology of Configuration Spaces Mod 2: The State of the Art*, Lecture Notes in Mathematics 2282, Springer, 2021, ISBN 978-3-030-84137-9, [doi:10.1007/978-3-030-84138-6](https://doi.org/10.1007/978-3-030-84138-6); [arXiv:2004.12350](https://arxiv.org/abs/2004.12350) | `configurationSpacesModTwo` | `lib/` |
 | [`books/metric-geometry`](books/metric-geometry/) | D. Burago, Y. Burago, S. Ivanov, *A Course in Metric Geometry*, Graduate Studies in Mathematics 33, American Mathematical Society, 2001, ISBN 978-0-8218-2129-9 | `metricGeometry` | `lib/` |
 | [`books/topological-methods`](books/topological-methods/) | A. Björner, *Topological methods*, Chapter 34 of the *Handbook of Combinatorics* (R. L. Graham, M. Grötschel, L. Lovász, eds.), Volume 2, Elsevier, 1995, pp. 1819–1872, ISBN 978-0-444-82351-9 | `topologicalMethods` | `lib/` |
+| [`books/lectures-on-polytopes`](books/lectures-on-polytopes/) | G. M. Ziegler, *Lectures on Polytopes*, Graduate Texts in Mathematics 152, Springer, 1995, corrected and updated printing 2007, ISBN 978-0-387-94365-7 | `lecturesOnPolytopes` | `lib/` |
+| [`books/lectures-on-discrete-geometry`](books/lectures-on-discrete-geometry/) | J. Matoušek, *Lectures on Discrete Geometry*, Graduate Texts in Mathematics 212, Springer, 2002, ISBN 978-0-387-95374-8 | `lecturesOnDiscreteGeometry` | `lib/` |
 
 ## The library
 
@@ -101,7 +103,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and further modules: 9,877 modules, about 2,695,000 lines, plus 199 modules vendored
+catalogue use, and further modules: 10,967 modules, about 2,996,000 lines, plus 201 modules vendored
 from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
@@ -125,7 +127,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (214 papers); the authors of these papers were not involved. Each
+formalized in this collection (250 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the

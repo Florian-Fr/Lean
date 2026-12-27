@@ -22,7 +22,8 @@ shielded `W_{k+1}`-map (`isShieldedK_testMap`), and the reference map on the cel
   Enumeration 4.9).
 * `four_le_massDelta_one_four`, `massDelta_one_four_le`, `eight_le_massDelta_two_four`,
   `massDelta_two_four_le`: arXiv:1509.02959, Corollary 1.7, `4 ≤ Δ(1, 4) ≤ 5` and
-  `8 ≤ Δ(2, 4) ≤ 10`.
+  `8 ≤ Δ(2, 4) ≤ 10` (`Δ(1, 4) = 5` is proved in
+  `FourHyperplanes/Main.lean`).
 -/
 
 @[expose] public section

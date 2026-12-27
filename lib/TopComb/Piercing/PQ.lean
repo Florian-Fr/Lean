@@ -21,6 +21,8 @@ for `p ≥ q ≥ d + 1` every finite family of nonempty convex sets in a real ve
   nonempty convex sets, with the number `TopComb.Piercing.pqBound d p` of points.
 * `TopComb.Piercing.exists_piercing_of_hasPQProperty_of_isCompact`: the theorem for arbitrary
   families of nonempty compact convex sets.
+* `TopComb.Piercing.exists_piercing_of_forall_exists_piercing`: the consequence for families such
+  that any `p` members are pierced by fewer than `p / d` points.
 * `TopComb.Piercing.exists_forall_le_load_of_hasPQProperty`: the fractional version; for all
   probability weights on the sets some point lies in sets of total weight at least
   `1 / ((d + 1) C(d (p - 1) + 1, d + 1))`.
@@ -38,6 +40,8 @@ the points for which every set has at least a fixed weight `β`, and a weak `β`
 
 * N. Alon, D. J. Kleitman, *Piercing convex sets and the Hadwiger–Debrunner (p, q)-problem*,
   Adv. Math. 96 (1992), 103–112.
+* N. Alon, D. J. Kleitman, *Piercing convex sets*, Bull. Amer. Math. Soc. 27 (1992), 252–256,
+  arXiv:math/9210213.
 * H. Hadwiger, H. Debrunner, *Über eine Variante zum Hellyschen Satz*, Arch. Math. 8 (1957),
   309–313.
 -/
@@ -294,5 +298,42 @@ theorem exists_piercing_of_hasPQProperty_of_isCompact [TopologicalSpace E] [T2Sp
   choose z hz using hcol
   exact ⟨univ.image z, card_image_le.trans_eq (by simp), fun i =>
     ⟨z (χ i), mem_image_of_mem z (mem_univ _), hz _ i rfl⟩⟩
+
+/-! ### Families whose subfamilies are pierced by few points -/
+
+/-- If any `p` members of a family of sets are pierced by some number `m` of points with `d m < p`,
+then the family has the `(p, d + 1)`-property. -/
+theorem hasPQProperty_of_forall_exists_piercing {ι Y : Type*} {U : ι → Set Y} {d p : ℕ}
+    (h : ∀ s : Finset ι, #s = p → ∃ N : Finset Y, d * #N < p ∧ ∀ i ∈ s, ∃ x ∈ N, x ∈ U i) :
+    HasPQProperty p (d + 1) U := by
+  classical
+  intro s hs
+  obtain ⟨N, hN, hNU⟩ := h s hs
+  have : Nonempty Y := by
+    obtain ⟨i, hi⟩ := card_pos.1 (show 0 < #s by omega)
+    obtain ⟨x, -, -⟩ := hNU i hi
+    exact ⟨x⟩
+  choose! x hx hxU using hNU
+  obtain ⟨z, -, hz⟩ := exists_lt_card_fiber_of_mul_lt_card_of_maps_to hx
+    (show #N * d < #s by rw [hs, mul_comm]; exact hN)
+  obtain ⟨t, hts, ht⟩ := exists_subset_card_eq (Nat.succ_le_of_lt hz)
+  refine ⟨t, hts.trans (filter_subset _ _), ht, z, Set.mem_iInter₂.2 fun i hi => ?_⟩
+  obtain ⟨his, rfl⟩ := mem_filter.1 (hts hi)
+  exact hxU i his
+
+/-- **Piercing numbers of infinite families** (N. Alon, D. J. Kleitman, *Piercing convex sets*,
+arXiv:math/9210213, Theorem 1.2). Let `p ≥ d + 1`, and let `U i`, `i ∈ ι`, be nonempty compact
+convex sets in a Hausdorff topological vector space of dimension `d` such that any `p` members are
+pierced by fewer than `p / d` points. Then the family has the `(p, d + 1)`-property, and there is a
+set of at most `pqBound d p` points that meets all `U i`. -/
+theorem exists_piercing_of_forall_exists_piercing [TopologicalSpace E] [T2Space E] {ι : Type*}
+    {U : ι → Set E} (hU : ∀ i, Convex ℝ (U i)) (hne : ∀ i, (U i).Nonempty)
+    (hc : ∀ i, IsCompact (U i)) {p : ℕ} (hp : finrank ℝ E + 1 ≤ p)
+    (h : ∀ s : Finset ι, #s = p →
+      ∃ N : Finset E, finrank ℝ E * #N < p ∧ ∀ i ∈ s, ∃ x ∈ N, x ∈ U i) :
+    HasPQProperty p (finrank ℝ E + 1) U ∧
+      ∃ N : Finset E, #N ≤ pqBound (finrank ℝ E) p ∧ ∀ i, ∃ x ∈ N, x ∈ U i :=
+  have hPQ := hasPQProperty_of_forall_exists_piercing h
+  ⟨hPQ, exists_piercing_of_hasPQProperty_of_isCompact hU hne hc le_rfl hp hPQ⟩
 
 end TopComb.Piercing

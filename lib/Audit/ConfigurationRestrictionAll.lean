@@ -35,69 +35,69 @@ info: 'TopComb.ConfigurationCells.CellPairing.mem_range_coboundary' depends on a
 
 namespace TopComb.ConfigurationRestriction
 
-#check @apply_eq_zero_of_shape_eq_append
+#check @TopComb.ConfigurationRestriction.apply_eq_zero_of_shape_eq_append
 /--
 info: 'TopComb.ConfigurationRestriction.apply_eq_zero_of_shape_eq_append' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms apply_eq_zero_of_shape_eq_append
+#print axioms TopComb.ConfigurationRestriction.apply_eq_zero_of_shape_eq_append
 
-#check @exists_gen_of_critical
+#check @TopComb.ConfigurationRestriction.exists_gen_of_critical
 /--
 info: 'TopComb.ConfigurationRestriction.exists_gen_of_critical' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms exists_gen_of_critical
+#print axioms TopComb.ConfigurationRestriction.exists_gen_of_critical
 
-#check @indexSym_injective
+#check @TopComb.ConfigurationRestriction.indexSym_injective
 /--
 info: 'TopComb.ConfigurationRestriction.indexSym_injective' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms indexSym_injective
+#print axioms TopComb.ConfigurationRestriction.indexSym_injective
 
-#check @card_critical_le
+#check @TopComb.ConfigurationRestriction.card_critical_le
 /--
 info: 'TopComb.ConfigurationRestriction.card_critical_le' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms card_critical_le
+#print axioms TopComb.ConfigurationRestriction.card_critical_le
 
-#check @splitRank_le_card
+#check @TopComb.ConfigurationRestriction.splitRank_le_card
 /--
 info: 'TopComb.ConfigurationRestriction.splitRank_le_card' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms splitRank_le_card
+#print axioms TopComb.ConfigurationRestriction.splitRank_le_card
 
-#check @sum_splitRank_le
+#check @TopComb.ConfigurationRestriction.sum_splitRank_le
 /--
 info: 'TopComb.ConfigurationRestriction.sum_splitRank_le' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms sum_splitRank_le
+#print axioms TopComb.ConfigurationRestriction.sum_splitRank_le
 
-#check @pull_orbitSphereEpicycles_injective
+#check @TopComb.ConfigurationRestriction.pull_orbitSphereEpicycles_injective
 /--
 info: 'TopComb.ConfigurationRestriction.pull_orbitSphereEpicycles_injective' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms pull_orbitSphereEpicycles_injective
+#print axioms TopComb.ConfigurationRestriction.pull_orbitSphereEpicycles_injective
 
-#check @finrank_ker_halfMap_eq
+#check @TopComb.ConfigurationRestriction.finrank_ker_halfMap_eq
 /--
 info: 'TopComb.ConfigurationRestriction.finrank_ker_halfMap_eq' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms finrank_ker_halfMap_eq
+#print axioms TopComb.ConfigurationRestriction.finrank_ker_halfMap_eq
 
 /-! For `d = 3` the kernel of the restriction to pairs of configurations of two points has dimension
 three, and for `d = 4` dimension six. -/

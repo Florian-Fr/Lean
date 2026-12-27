@@ -23,7 +23,7 @@ I. Bárány and D. G. Larman, *A colored version of Tverberg's theorem*, J. Lond
 The points are given by labels, so that a point can occur several times. The forms for finite sets
 of points are `exists_rainbow_simplices_of_succ_prime_finset` and
 `exists_rainbow_simplices_line_finset`. The theorem of Bárány and Larman for `d = 2` and all `r` is
-not contained in this file.
+not contained in this file. The case of a prime number `r` is proved in `BaranyLarmanPrime.lean`.
 
 The proofs follow the module `TverbergConstraints.CompleteTransversals` of the formalization of
 arXiv:1401.0690.

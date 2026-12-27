@@ -49,6 +49,13 @@ Statements and transitive axiom checks for fractional transversals, weak ε-nets
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Piercing.exists_weakNet_mass
 
+#check TopComb.Piercing.exists_forall_le_load_of_hasPQProperty
+
+/-- info: 'TopComb.Piercing.exists_forall_le_load_of_hasPQProperty' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Piercing.exists_forall_le_load_of_hasPQProperty
+
 #check TopComb.Piercing.exists_piercing_of_hasPQProperty
 
 /-- info: 'TopComb.Piercing.exists_piercing_of_hasPQProperty' depends on axioms:
@@ -97,3 +104,17 @@ Statements and transitive axiom checks for fractional transversals, weak ε-nets
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Piercing.exists_piercing_of_four_three
+
+#check TopComb.Piercing.hasPQProperty_of_forall_exists_piercing
+
+/-- info: 'TopComb.Piercing.hasPQProperty_of_forall_exists_piercing' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Piercing.hasPQProperty_of_forall_exists_piercing
+
+#check TopComb.Piercing.exists_piercing_of_forall_exists_piercing
+
+/-- info: 'TopComb.Piercing.exists_piercing_of_forall_exists_piercing' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Piercing.exists_piercing_of_forall_exists_piercing

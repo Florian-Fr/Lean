@@ -243,6 +243,20 @@ a guard that it depends only on the axioms `propext`, `Classical.choice` and
 #guard_msgs (whitespace := lax) in
 #print axioms TopBounds.Nerve.homotopyEquiv_cliqueComplex
 
+-- conf.sym.bz (formalized)
+
+#check @TopBounds.Conf.exists_srMap_iff
+/-- info: 'TopBounds.Conf.exists_srMap_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Conf.exists_srMap_iff
+
+#check @TopBounds.Conf.not_exists_sylow_map
+/-- info: 'TopBounds.Conf.not_exists_sylow_map' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Conf.not_exists_sylow_map
+
 -- conf.sym.conn (formalized)
 
 #check @TopBounds.Conf.conn_eq
@@ -262,6 +276,14 @@ a guard that it depends only on the axioms `propext`, `Classical.choice` and
 [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopBounds.Conf.not_connGE
+
+-- conf.zn.blz (formalized)
+
+#check @TopBounds.Conf.exists_cyclic_map_iff
+/-- info: 'TopBounds.Conf.exists_cyclic_map_iff' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopBounds.Conf.exists_cyclic_map_iff
 
 -- conf2.z2.ind (formalized)
 

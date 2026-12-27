@@ -211,7 +211,8 @@ theorem two_mul_choose_mul_le (hfin : K.faces.Finite) (n j : ℕ)
     ((n + 1).choose j : ℤ) * e3 + (j + 1 : ℤ) * e2
 
 /-- **The lower bound theorem** (D. Barnette, *A proof of the lower bound conjecture for convex
-polytopes* (1973); G. Kalai, *Rigidity and the lower bound theorem 1* (1987)). A finite normal
+polytopes* (1973); G. Kalai, *Rigidity and the lower bound theorem 1* (1987), for manifolds;
+B. Bagchi and B. Datta, arXiv:0802.3747, for normal pseudomanifolds). A finite normal
 pseudomanifold of dimension `n` satisfies `C(n + 1, j) f_0 ≤ f_j + j C(n + 2, j + 1)` for
 `1 ≤ j < n`. -/
 theorem choose_mul_faceCount_zero_le {j : ℕ} (hj : 1 ≤ j) (hjn : j < n) (hfin : K.faces.Finite)

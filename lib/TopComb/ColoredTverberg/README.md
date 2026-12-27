@@ -123,6 +123,8 @@ ambient simplices. The padding also covers `d=0`.
 | `NonCoboundary`, `Core` | Nonzero obstruction and standard-coloring theorem |
 | `Statement`, `Packing`, `Extension`, `Reduction`, `Main` | General coloring, arbitrary simplex size, and public interfaces |
 | `SuccPrime`, `Corollaries`, `Bertrand` | Prime-successor and factor-two corollaries |
+| `SkeletonTverberg`, `RainbowExtension`, `BaranyLarman`, `BaranyLarmanPrime` | Cases of the conjecture of Bárány and Larman; `r` prime from the theorem on the `d`-skeleton (arXiv:2609.37876) |
+| `FourParts/` | Points in `ℝ^d`, `d ≥ 3`, without a colored Tverberg partition into four parts (arXiv:2609.37876, Section 3) |
 | `SubgroupOrbit`, `CyclicArithmetic`, `CyclicCycle`, `CyclicNonCoboundary`, `CyclicCore` | Cyclic `ℤ/r` obstruction (Lemma 4.3 of arXiv:1806.02484) |
 
 ## Use in Tverberg plus constraints

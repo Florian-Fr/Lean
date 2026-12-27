@@ -1,14 +1,15 @@
 module
 
+public import TopComb.Polytopes.AffineIsomorphism
 public import TopComb.Polytopes.CellularStrings
 
 /-!
 # Monotone paths on a polytope
 
-Let `P` be a polytope and `f` a linear functional that is not constant on any edge of `P`. The minimal
-elements of the poset of the cellular strings are the **monotone paths** from the minimal to the
-maximal vertex, that is, the strings of edges: `TopComb.Polytopes.isMin_cellularString_iff`. Every
-string has a monotone path below it: `TopComb.Polytopes.exists_monotonePath_le`.
+Let `P` be a polytope and `f` a linear functional that is not constant on any edge of `P`. The
+minimal elements of the poset of the cellular strings are the **monotone paths** from the minimal to
+the maximal vertex, that is, the strings of edges: `TopComb.Polytopes.isMin_cellularString_iff`.
+Every string has a monotone path below it: `TopComb.Polytopes.exists_monotonePath_le`.
 -/
 
 @[expose] public section
@@ -60,10 +61,6 @@ theorem IsString.exists_refines {p : 𝓕 → Prop}
 end StringSystem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {P : Set E} {f : E →ₗ[ℝ] ℝ}
-
-theorem affineDim_segment {u v : E} (h : u ≠ v) : affineDim (segment ℝ u v) = 1 := by
-  rw [affineDim, ← convexHull_pair, ← direction_affineSpan, affineSpan_convexHull,
-    direction_affineSpan, vectorSpan_pair, finrank_span_singleton (vsub_ne_zero.2 h)]
 
 variable [FiniteDimensional ℝ E] (hP : IsPolytope P) (hf : IsGeneric P f)
 

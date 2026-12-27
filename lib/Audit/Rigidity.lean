@@ -253,3 +253,31 @@ info: 'TopComb.Rigidity.faceCount_le_of_homeomorph_three_sphere' depends on axio
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Rigidity.faceCount_le_of_homeomorph_three_sphere
+
+#check TopComb.Rigidity.isNormalPseudomanifold_of_chartedSpace
+
+/-- info: 'TopComb.Rigidity.isNormalPseudomanifold_of_chartedSpace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rigidity.isNormalPseudomanifold_of_chartedSpace
+
+#check TopComb.Rigidity.genericallyRigid_of_chartedSpace
+
+/-- info: 'TopComb.Rigidity.genericallyRigid_of_chartedSpace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rigidity.genericallyRigid_of_chartedSpace
+
+#check TopComb.Rigidity.lowerBound_of_chartedSpace
+
+/-- info: 'TopComb.Rigidity.lowerBound_of_chartedSpace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rigidity.lowerBound_of_chartedSpace
+
+#check TopComb.Rigidity.isStacked_of_chartedSpace
+
+/-- info: 'TopComb.Rigidity.isStacked_of_chartedSpace' depends on axioms:
+[propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.Rigidity.isStacked_of_chartedSpace

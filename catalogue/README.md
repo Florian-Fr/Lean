@@ -64,6 +64,8 @@ with `status: withdrawn` and the label of its replacement.
 | `multiple-chessboard.conn` | `conn Δ^{k;1}_{m,n} ≥ ∑ kᵢ - 2` for `m ≥ ∑ kᵢ + n - 1` | `TopBounds.Chessboard.connGE_multi`, `isShellable_multi` | [`Chessboard.lean`](TopBounds/Chessboard.lean) |
 | `conf2.z2.ind` | `ind = coind = ht = d - 1` for `Conf₂(ℝ^d)` | `TopBounds.Conf.ind_eq`, `coind_eq`, `ht_eq` | [`Conf.lean`](TopBounds/Conf.lean) |
 | `conf.sym.conn` | `conn Conf_n(ℝ^d) = d - 2` for `n ≥ 2`, `d ≥ 1` | `TopBounds.Conf.conn_eq`, `connGE`, `not_connGE` | [`Conf.lean`](TopBounds/Conf.lean) |
+| `conf.sym.bz` | an `𝔖_n`-map `Conf_n(ℝ^d) → S(W_n^{⊕(d-1)})` exists iff `n` is not a prime power, `n, d ≥ 2`; none for a Sylow `p`-subgroup, `n = p^k` | `TopBounds.Conf.exists_srMap_iff`, `not_exists_sylow_map` | [`Conf.lean`](TopBounds/Conf.lean) |
+| `conf.zn.blz` | a `ℤ/n`-map `Conf_n(ℝ^d) → S(W_n^{⊕(d-1)})` exists iff `n` is not a prime, `n, d ≥ 2` | `TopBounds.Conf.exists_cyclic_map_iff` | [`Conf.lean`](TopBounds/Conf.lean) |
 | `sarkaria.sym` | Sarkaria's inequality | `TopBounds.Kneser.le_familyChromatic`, `exists_tverberg_of_kgColorable`, `sarkaria` | [`Kneser.lean`](TopBounds/Kneser.lean) |
 | `kneser-hypergraph.sym` | `χ(KG^r(N+1, n)) = ⌈(N+1-r(n-1))/(r-1)⌉`, `r` a prime power; `≥ ⌊N/(r-1)⌋ - d` through Sarkaria's inequality | `TopBounds.Kneser.familyChromatic_kneser`, `le_familyChromatic_kneser`, `not_familyColorable_kneser` | [`Kneser.lean`](TopBounds/Kneser.lean) |
 | `box-complex.z2.chain` | `ω(G) - 1 ≤ coind B₀(G) ≤ ind B₀(G) ≤ χ(G) - 1` | `TopBounds.BoxComplex.ind_le`, `le_coind`, `le_coind_of_clique`, `indexLE`, `coindexGE`, `index_le` | [`BoxComplex.lean`](TopBounds/BoxComplex.lean) |

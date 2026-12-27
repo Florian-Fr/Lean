@@ -9,206 +9,206 @@ The statements and the axioms of the theorems of `TopComb.ConfigurationProducts`
 
 namespace TopComb.ConfigurationProducts
 
-#check @SwapSquare.mk_eq_mk_iff
+#check @TopComb.ConfigurationProducts.SwapSquare.mk_eq_mk_iff
 /--
 info: 'TopComb.ConfigurationProducts.SwapSquare.mk_eq_mk_iff' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms SwapSquare.mk_eq_mk_iff
+#print axioms TopComb.ConfigurationProducts.SwapSquare.mk_eq_mk_iff
 
-#check @swapSquareEquiv
+#check @TopComb.ConfigurationProducts.swapSquareEquiv
 /--
 info: 'TopComb.ConfigurationProducts.swapSquareEquiv' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms swapSquareEquiv
+#print axioms TopComb.ConfigurationProducts.swapSquareEquiv
 
-#check @swapSquareEquiv_mk
+#check @TopComb.ConfigurationProducts.swapSquareEquiv_mk
 /--
 info: 'TopComb.ConfigurationProducts.swapSquareEquiv_mk' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms swapSquareEquiv_mk
+#print axioms TopComb.ConfigurationProducts.swapSquareEquiv_mk
 
-#check @swapSquareEquiv_symm_mk
+#check @TopComb.ConfigurationProducts.swapSquareEquiv_symm_mk
 /--
 info: 'TopComb.ConfigurationProducts.swapSquareEquiv_symm_mk' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms swapSquareEquiv_symm_mk
+#print axioms TopComb.ConfigurationProducts.swapSquareEquiv_symm_mk
 
-#check @cubesProj_eq_iff
+#check @TopComb.ConfigurationProducts.cubesProj_eq_iff
 /--
 info: 'TopComb.ConfigurationProducts.cubesProj_eq_iff' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms cubesProj_eq_iff
+#print axioms TopComb.ConfigurationProducts.cubesProj_eq_iff
 
-#check @cubesProj_composePair_congr
+#check @TopComb.ConfigurationProducts.cubesProj_composePair_congr
 /--
 info: 'TopComb.ConfigurationProducts.cubesProj_composePair_congr' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms cubesProj_composePair_congr
+#print axioms TopComb.ConfigurationProducts.cubesProj_composePair_congr
 
-#check @cubesProj_composePair_swap
+#check @TopComb.ConfigurationProducts.cubesProj_composePair_swap
 /--
 info: 'TopComb.ConfigurationProducts.cubesProj_composePair_swap' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms cubesProj_composePair_swap
+#print axioms TopComb.ConfigurationProducts.cubesProj_composePair_swap
 
-#check @structureMap
+#check @TopComb.ConfigurationProducts.structureMap
 /--
 info: 'TopComb.ConfigurationProducts.structureMap' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms structureMap
+#print axioms TopComb.ConfigurationProducts.structureMap
 
-#check @structureMap_mk
+#check @TopComb.ConfigurationProducts.structureMap_mk
 /--
 info: 'TopComb.ConfigurationProducts.structureMap_mk' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms structureMap_mk
+#print axioms TopComb.ConfigurationProducts.structureMap_mk
 
-#check @structureMap_mk_eq_comp
+#check @TopComb.ConfigurationProducts.structureMap_mk_eq_comp
 /--
 info: 'TopComb.ConfigurationProducts.structureMap_mk_eq_comp' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms structureMap_mk_eq_comp
+#print axioms TopComb.ConfigurationProducts.structureMap_mk_eq_comp
 
-#check @sphereCubes
+#check @TopComb.ConfigurationProducts.sphereCubes
 /--
 info: 'TopComb.ConfigurationProducts.sphereCubes' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms sphereCubes
+#print axioms TopComb.ConfigurationProducts.sphereCubes
 
-#check @twoCubesEquivSphere_sphereCubes
+#check @TopComb.ConfigurationProducts.twoCubesEquivSphere_sphereCubes
 /--
 info: 'TopComb.ConfigurationProducts.twoCubesEquivSphere_sphereCubes' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms twoCubesEquivSphere_sphereCubes
+#print axioms TopComb.ConfigurationProducts.twoCubesEquivSphere_sphereCubes
 
-#check @cubesSphereEquiv
+#check @TopComb.ConfigurationProducts.cubesSphereEquiv
 /--
 info: 'TopComb.ConfigurationProducts.cubesSphereEquiv' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms cubesSphereEquiv
+#print axioms TopComb.ConfigurationProducts.cubesSphereEquiv
 
-#check @unorderedCubesEquiv
+#check @TopComb.ConfigurationProducts.unorderedCubesEquiv
 /--
 info: 'TopComb.ConfigurationProducts.unorderedCubesEquiv' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms unorderedCubesEquiv
+#print axioms TopComb.ConfigurationProducts.unorderedCubesEquiv
 
-#check @unorderedCubesEquiv_proj
+#check @TopComb.ConfigurationProducts.unorderedCubesEquiv_proj
 /--
 info: 'TopComb.ConfigurationProducts.unorderedCubesEquiv_proj' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms unorderedCubesEquiv_proj
+#print axioms TopComb.ConfigurationProducts.unorderedCubesEquiv_proj
 
-#check @cubeSquareEquiv
+#check @TopComb.ConfigurationProducts.cubeSquareEquiv
 /--
 info: 'TopComb.ConfigurationProducts.cubeSquareEquiv' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms cubeSquareEquiv
+#print axioms TopComb.ConfigurationProducts.cubeSquareEquiv
 
-#check @linePoint_injective
+#check @TopComb.ConfigurationProducts.linePoint_injective
 /--
 info: 'TopComb.ConfigurationProducts.linePoint_injective' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms linePoint_injective
+#print axioms TopComb.ConfigurationProducts.linePoint_injective
 
-#check @linePoint_ne
+#check @TopComb.ConfigurationProducts.linePoint_ne
 /--
 info: 'TopComb.ConfigurationProducts.linePoint_ne' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms linePoint_ne
+#print axioms TopComb.ConfigurationProducts.linePoint_ne
 
-#check @homotopic_doubleMap
+#check @TopComb.ConfigurationProducts.homotopic_doubleMap
 /--
 info: 'TopComb.ConfigurationProducts.homotopic_doubleMap' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms homotopic_doubleMap
+#print axioms TopComb.ConfigurationProducts.homotopic_doubleMap
 
-#check @evaluation_comp_structureMap
+#check @TopComb.ConfigurationProducts.evaluation_comp_structureMap
 /--
 info: 'TopComb.ConfigurationProducts.evaluation_comp_structureMap' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms evaluation_comp_structureMap
+#print axioms TopComb.ConfigurationProducts.evaluation_comp_structureMap
 
-#check @orbitSphereEpicycles_homotopic_structureMap
+#check @TopComb.ConfigurationProducts.orbitSphereEpicycles_homotopic_structureMap
 /--
 info: 'TopComb.ConfigurationProducts.orbitSphereEpicycles_homotopic_structureMap' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms orbitSphereEpicycles_homotopic_structureMap
+#print axioms TopComb.ConfigurationProducts.orbitSphereEpicycles_homotopic_structureMap
 
-#check @pull_doubleMap_injective
+#check @TopComb.ConfigurationProducts.pull_doubleMap_injective
 /--
 info: 'TopComb.ConfigurationProducts.pull_doubleMap_injective' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms pull_doubleMap_injective
+#print axioms TopComb.ConfigurationProducts.pull_doubleMap_injective
 
-#check @pull_structureMap_injective
+#check @TopComb.ConfigurationProducts.pull_structureMap_injective
 /--
 info: 'TopComb.ConfigurationProducts.pull_structureMap_injective' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms pull_structureMap_injective
+#print axioms TopComb.ConfigurationProducts.pull_structureMap_injective
 
-#check @pushHomology_structureMap_surjective
+#check @TopComb.ConfigurationProducts.pushHomology_structureMap_surjective
 /--
 info: 'TopComb.ConfigurationProducts.pushHomology_structureMap_surjective' depends on axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms pushHomology_structureMap_surjective
+#print axioms TopComb.ConfigurationProducts.pushHomology_structureMap_surjective
 
-#check @pull_orbitSphereEpicycles_injective_of_structureMap
+#check @TopComb.ConfigurationProducts.pull_orbitSphereEpicycles_injective_of_structureMap
 /--
 info: 'TopComb.ConfigurationProducts.pull_orbitSphereEpicycles_injective_of_structureMap' depends on
 axioms:
 [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs (whitespace := lax) in
-#print axioms pull_orbitSphereEpicycles_injective_of_structureMap
+#print axioms TopComb.ConfigurationProducts.pull_orbitSphereEpicycles_injective_of_structureMap
 
 /-! The structural map `(C_2(2)/𝔖 × C_2(2)/𝔖) ×_{ℤ/2} C_2(2) → C_2(4)/𝔖` for squares is surjective
 in mod-2 homology. -/

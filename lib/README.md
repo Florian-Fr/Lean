@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 9,877 modules, about 2,695,000 lines, plus 199 vendored PaperLib modules;
+* 10,967 modules, about 2,996,000 lines, plus 201 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * 799 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
   5, Brown's theorem on bicollared spheres and the smooth h-cobordism theorem, with a form for
@@ -104,6 +104,9 @@ descriptive name proves it (`PorStatement`, `exists_dense_occurs_of_colorful`). 
   (`imagesMeet_of_simplexJoinTestMap_eq`). With Dold's theorem, `exists_imagesMeet_of_cyclic`
   gives such faces, with supports from the space, for every `((p−1)(d+1) − 1)`-connected
   `ℤ/p`-space over `(Δ_n)^{*p}`. The audit is `Audit/JoinTestMap.lean`.
+* `Tverberg/JoinTestMapPrimePower.lean`: the same for a prime power `q` and spaces with an action of
+  the symmetric group (`exists_imagesMeet_of_isPrimePow`), with disjoint supports, and for maps that
+  are defined on a closed subset of the simplex. The audit is `Audit/ProductTverberg.lean`.
 * `Tverberg/NumberBasic.lean`, `Number.lean`, `NumberLower.lean`: the Tverberg property
   `TverbergAt`, its actual least simplex dimension `tverbergNumber`, deletion of vertices,
   the prime-power upper bound, the affine lower bound and exact prime-power values, and
@@ -300,6 +303,13 @@ descriptive name proves it (`PorStatement`, `exists_dense_occurs_of_colorful`). 
   arXiv:1607.01003): for a `2`-stable `n`-subset `S` of `ℤ/m`, the other `2`-stable `n`-subsets
   are `(m + 1 - 2n)`-colorable (`familyColorable_isStable_ne`, `familyColorable_stable_ne`), by
   an explicit cover with stars and majority classes of triples.
+* `Kneser/StableVector.lean`: the chromatic number of the `k`-subsets of `[n]` with gaps at least
+  `s₁, …, s_{k-1}, 2`, where all `s_i ≥ 2` (Daneshpajouh and Osztényi). `Kneser/ThreeStableLarge.lean`,
+  `Kneser/ThreeStableTriples.lean`: the Kneser graph of the `3`-stable `k`-subsets has chromatic
+  number `n - 3k + 3` if `k ≥ 3` and `n ≥ k³ + 3k²`, and for `k = 3` if `n ≥ 9` (W.-C. Chen, A. Parker and
+  S. Zerbib, arXiv:2607.12912). `Kneser/StableCount.lean` counts stable sets, and
+  `Kneser/ThreeStableTriplesBound.lean` bounds intersecting families of `3`-stable triples. Audit:
+  `Audit/ThreeStableKneser.lean`.
 * `Kneser/SphereKneser.lean`: the cone over a complex (`Cx.cone`, same minimal nonfaces),
   monotonicity of the chromatic number in the complex (`Cx.familyChromatic_minNonfaces_anti`), the
   embedding of the cone over a sphere into `ℝ^d`, large faces of triangulated spheres
@@ -2219,7 +2229,7 @@ Audit: `Audit/HWSB9.lean`.
 
 ## Vendored code
 
-`Vendor/PaperLib/` holds 199 modules copied unmodified from
+`Vendor/PaperLib/` holds 201 modules copied unmodified from
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) under the Apache
 License 2.0 (`Vendor/PaperLib/LICENSE`; provenance in `Vendor/PaperLib/NOTICE`): the simplicial Dold
 theorem, indexed-join connectivity, Bárány's colorful Carathéodory theorem, Kozlov's theorem on
@@ -3782,6 +3792,11 @@ The printed cyclic form of Lemma 4.3 rests on the subgroup and cyclic obstructio
   `Necklace.exists_zero_of_cyclicMap_bmzJoin`, for Lemma 4.3 of arXiv:1806.02484, also checked in
   `Audit/CyclicObstruction.lean`.
 
+`TopComb/MultiNecklace/` treats necklaces on the cube `[0, 1]^d` (de Longueville and Živaljević,
+arXiv:math/0610800; `Audit/MultiNecklace.lean`): `Main` divides `n` measures fairly among `k`
+persons by `m₁ + ⋯ + m_d = n(k - 1)` hyperplanes perpendicular to the axes, with prescribed `mᵢ`;
+`Connectivity` shows that the space of these divisions is `(m₁ + ⋯ + m_d - 1)`-connected.
+
 `TopComb/Loops/` defines simple loops, parallelograms with four distinct vertices,
 and nondegenerate rectangles. `Basic.lean` proves the distinctness lemma,
 including endpoint and diagonal coincidences, the converse British flag identity,
@@ -4822,6 +4837,18 @@ The audit files are `Audit/LocallyConnectedExtension.lean`, `MaximalRankEuler.le
   exceptional simplicial 3-spheres with 8 vertices* (2002).
 * `Planar/TopologicalMinors.lean`: topological minors, and planar graphs contain no subdivision of
   K₅ or K₃,₃ (`IsPlanarGraph.not_isTopologicalMinorOf`).
+* `Planar/Minors.lean`, `Planar/MinorOperations.lean`: minors by branch sets, and by deletions and
+  contractions of edges.
+* `Planar/GridGraphs.lean`, `Planar/GridMinors.lean`: every finite planar graph is a minor of a grid
+  graph (`exists_isMinorOf_gridGraph`).
+* `Planar/DeltaWye.lean`, `Planar/DeltaWyeMinors.lean`, `Planar/DeltaWyeReducible.lean`,
+  `Planar/DeltaWyeExamples.lean`: ΔY transformations of simple graphs. Every minor of a ΔY-reducible
+  graph is ΔY-reducible. After G. M. Ziegler, *Lectures on Polytopes*, Lecture 4.
+* `Planar/TriangulatedGrids.lean`, `Planar/GridReductions.lean`, `Planar/TruncatedGrids.lean`: grid
+  graphs, and hence all finite planar graphs, are ΔY-reducible.
+* `Planar/DeltaWyeConnectivity.lean`, `Planar/SimpleDeltaWye.lean`: ΔY transformations of 3-connected
+  graphs. Every finite 3-connected planar graph reduces to K₄ by 3-connected graphs, and there is the
+  corresponding induction principle (`IsPlanarGraph.induction_isVertexConnected_three`).
 * `Simplicial/MetricRealization.lean`: the metric topology on a simplicial complex, and the homotopy
   equivalence given by the identity map from the weak to the metric topology
   (`MetricRealization.homotopyEquiv`). After Dowker, *Topology of metric complexes* (1952).
@@ -4916,6 +4943,17 @@ The audit files are `Audit/SeparatedKneser.lean`, `KneserIntersections.lean`,
   very colorful Carathéodory theorem, versions of the colorful theorem with a prescribed point and
   for cones (Bárány), the colorful Kirchberger–Tverberg theorem, and a point in a positive fraction
   of all simplices.
+* `ColorfulCaratheodory/`: cone and constrained versions of the colorful Carathéodory theorem for
+  vectors and for oriented matroids (Blagojević, Karasev and Zsigri, arXiv:2607.06172).
+  * `Vectors`, `SpanningSets`: the theorems for matroids, for pairs of classes, and with a connected
+    bipartite graph between two of the classes, for vectors. `CubeExample`: there is no version with
+    two such graphs. `Tverberg`: Tverberg's theorem with two points in prescribed relation.
+  * `OrientedMatroidTheorems`, `OrientedMatroidThreeClasses`: the theorems for oriented matroids.
+    `OrientedMatroidVectors`: the comparison with vectors over an ordered field.
+  * `AvoidingComplex`, `OrientedMatroidLeray`: the Leray properties of the complexes of sets that
+    avoid zero, or a vector or an element. `Connectivity`: joins and complexes of matroids. The
+    general theorem that a highly connected complex is not contained in a complex with Leray
+    properties is in `Leray/NonContainment.lean`.
 * `Convex/SteinitzConfinement.lean`, `LevySteinitz.lean`, `SteinitzInterior.lean`: Steinitz' lemma
   on bounded partial sums, the Lévy–Steinitz theorem on the sums of rearrangements, and interior
   points of convex hulls with at most `2 d` points.
@@ -4932,6 +4970,15 @@ The audit files are `Audit/SeparatedKneser.lean`, `KneserIntersections.lean`,
   probability of ambiguous generalization (Cover, 1965).
 * `SphericalCodes/SpherePacking.lean`: the density of sphere packings is bounded by spherical codes;
   the bound `2 ^ (-0.599 n)` of Kabatiansky and Levenshtein.
+* `BorsukPartition/`: partitions of bounded sets into parts of smaller diameter and the
+  counterexample to Borsuk's conjecture (Kahn and Kalai, arXiv:math/9307229). Audit:
+  `Audit/BorsukPartition.lean`.
+  * `Number`: the Borsuk number of a set, and the least number `f(d)` of parts that is enough for all
+    sets of diameter one in `ℝ^d`. `FranklWilson`: families of `2 k`-subsets of a set with `4 k`
+    elements without two members with exactly `k` common elements, for a prime power `k`.
+  * `Construction`, `ExplicitDimensions`: finite sets in `ℝ^d` that need more than `d + 1` parts, for
+    `1325 ≤ d ≤ 1560` and for all `d > 2014`. `BinomialQuotient`, `Growth`: `f(d) ≥ 1.2 ^ √d` for all
+    large `d`.
 * `Configuration/`: rank bounds for design matrices, Kelly's theorem over fields of characteristic
   zero with quantitative forms, configurations with many special flats, and sets with few directions
   (Dvir, Saraf and Wigderson, arXiv:1211.0330). The constants for lines and flats are better than
@@ -4942,7 +4989,8 @@ The audit files are `Audit/SeparatedKneser.lean`, `KneserIntersections.lean`,
 The audit files are `Audit/StrongGenPosCriterion.lean`, `VeryColorfulCaratheodory.lean`,
 `SteinitzTheorems.lean`, `VertexFacetProducts.lean`, `HyperplaneRealizations.lean`,
 `VoronoiInversion.lean`, `SeparatingCapacity.lean`, `SpherePacking.lean`,
-`DesignMatrixConfigurations.lean` and `PhaseRetrievalHyperplanes.lean`.
+`DesignMatrixConfigurations.lean`, `PhaseRetrievalHyperplanes.lean` and
+`ConeColorfulCaratheodory.lean`.
 
 ## Annihilating phases, phase retrieval and random matrices
 
@@ -5207,6 +5255,19 @@ The audit files are `Audit/NeuralIdeal.lean`, `OpenConvexNerve.lean` and `Orbito
   [`WeightSphere`](TopComb/LensSpace/WeightSphere.lean), the maps of joins from
   [`GroupJoinMaps`](TopComb/Volovikov/GroupJoinMaps.lean). Audits: [free and elementary
   abelian](Audit/JoinRepresentation.lean), [cyclic and symmetric](Audit/RepresentationJoins.lean).
+* Soberón and Zerbib, [*Improved Tverberg theorems for certain families of
+  polytopes*](https://arxiv.org/abs/2404.11533).
+  [`GreatCircles`](TopComb/PolytopeTverberg/GreatCircles.lean): for an odd prime `p`, `p` equally spaced
+  points of a great circle with the same value, for maps from the sphere of dimension
+  `d (p - 1) / 2 + 1` to `ℝᵈ`.
+  Disjoint faces with intersecting images: [`SmallFaces`](TopComb/PolytopeTverberg/SmallFaces.lean)
+  for polytopes with faces of small diameter,
+  [`PrimePower`](TopComb/PolytopeTverberg/PrimePower.lean) for all polytopes of large dimension
+  (a prime power `r` of faces, and every `r` if `d = 1`),
+  [`CrossPolytope`](TopComb/PolytopeTverberg/CrossPolytope.lean) with a count,
+  [`Neighborly`](TopComb/PolytopeTverberg/Neighborly.lean), and
+  [`TriangleFree`](TopComb/PolytopeTverberg/TriangleFree.lean) for real functions.
+  [Audit](Audit/PolytopeTverberg.lean).
 
 ## Further results on hypergraphs, matchings and families of sets
 
@@ -5450,6 +5511,29 @@ arXiv:1509.02959 for all `k ≥ 1` (`massDelta_eq_ramosBound_of_odd`), Theorem 1
 `massDelta_two_four_le`).
 
 `Audit/Hyperoctahedral.lean` checks these results and guards their axioms.
+
+`MassPartition/FourHyperplanes/` (namespace `TopComb.MassPartition`) formalizes P. Soberón, *Four
+hyperplanes do not always equipartition a mass in ℝ⁴*, arXiv:2608.23312: there is a smooth positive
+probability density on `ℝ⁴` without an equipartition by four affine hyperplanes
+(`exists_smooth_density_not_isEquipartitionK`), so `Δ(1, 4) = 5` (`massDelta_one_four`).
+
+* `TensorForms.lean`, `TensorZeros.lean`, `Tensors.lean`: explicit symmetric tensors of degree
+  three and four whose five values on the vectors of an orthonormal frame do not all vanish
+  (`exists_symmetric_tensors_no_common_zero`, Theorem 2).
+  For the explicit cubic and quartic forms this is `exists_forall_not_isCommonZero` (Theorem 3).
+* `WalshIntegrals.lean`: hyperplanes that are null sets equipartition a finite measure if and only if
+  the integrals of all nonempty products of their signs vanish
+  (`isEquipartitionK_iff_integral_signProd`, every `k`, `d`).
+* `GaussianParity.lean`, `GaussianExpansion.lean`: integrals of products of signs against
+  multilinear forms and Gaussian weights, and the first-order term of the Gaussian integral when
+  the hyperplanes move (`hasFDerivAt_integral_mul_exp`, `signDeriv_eq_zero`).
+* `FrameCoordinates.lean`, `Perturbation.lean`: if `h` is bounded and measurable and for every
+  orthonormal basis some product of at least three signs has nonzero integral against
+  `h exp(-‖x‖²/2)`, then `(1 + ε h) exp(-‖x‖²/2)` has no equipartition by `d` hyperplanes of `ℝ^d`
+  for small `ε > 0`
+  (`eventually_not_isEquipartitionK_perturbation`).
+
+`Audit/FourHyperplanes.lean` checks these results and guards their axioms.
 
 ## Gray codes and equiparting matrices (arXiv:1509.02959)
 
@@ -17139,6 +17223,16 @@ The audits are [`MatchingConnectivity`](Audit/MatchingConnectivity.lean),
   at most `d`. For a continuous map of the `(d + 1)(r − 1)`-simplex, the images of
   all faces of dimension `d(r − 1)` meet. The proof uses Borsuk–Ulam on the sphere
   with coordinates weighted by a partition of unity. [Audit](Audit/CentralPoint.lean).
+* Holmsen and Hubard, [*Overlap-Helly theorems*](https://arxiv.org/abs/2609.10023), Theorems 1
+  and 5, Corollary 2 and Propositions 3, 8 and 10. Let `d + 1` finite families of convex sets have
+  the colorful intersection property and let `f` be a continuous map to a space of dimension at most
+  `d`. Then some fiber of `f` meets all members of one of the families
+  ([`Colorful`](TopComb/OverlapHelly/Colorful.lean)). This follows from a theorem on the slices of
+  a cube ([`SlicedCube`](TopComb/OverlapHelly/SlicedCube.lean)).
+  [`GoodCovers`](TopComb/OverlapHelly/GoodCovers.lean) has the colorful Helly theorem for good
+  covers, [`WeakNets`](TopComb/OverlapHelly/WeakNets.lean) weak `ε`-nets for continuous maps of a
+  simplex, [`FractionalHelly`](TopComb/OverlapHelly/FractionalHelly.lean) the step from an overlap
+  property of the nerve to a fractional Helly theorem. [Audit](Audit/OverlapHelly.lean).
 * Hell, [*On the number of Tverberg partitions in the prime power case*](https://arxiv.org/abs/math/0404406),
   Theorem 2. For `q = p^r` and `N = (d + 1)(q − 1)`, every continuous map of the
   `N`-simplex to `ℝᵈ` has at least `(q/(r + 1))^⌈N/2⌉ / (q − 1)!` unordered
@@ -17150,6 +17244,60 @@ The audits are [`MatchingConnectivity`](Audit/MatchingConnectivity.lean),
   `HellCounting.many_covering_tverberg_partitions` requires the parts to exhaust the
   vertices. `HellCounting.many_tverberg_partitions` gives the same bound for the
   families of faces in `ManyTverberg.tverbergSets`. [Audit](Audit/HellCounting.lean).
+* McGinnis and Zerbib,
+  [*Line transversals in families of connected sets the plane*](https://arxiv.org/abs/2103.05565).
+  Let six families of compact connected sets in the plane be given such that for any three sets from
+  different families the convex hulls of the pairwise unions have a common point; then three lines
+  meet all sets of one family. A family in which any three sets have a line transversal is met by
+  three lines, and one line meets a third of the sets if the family is finite
+  ([`ThreeLines`](TopComb/LineTransversals/ThreeLines.lean)).
+  [`TwoLines`](TopComb/LineTransversals/TwoLines.lean): two lines for one of four families in which
+  any four sets from different families have a line transversal.
+  [Audit](Audit/LineTransversals.lean).
+* Lopez and Soberón, [*Asymptotically sharp bounds for the number of Tverberg
+  partitions*](https://arxiv.org/abs/2612.22686), the case of a prime number of parts, and Theorem 2.
+  For a prime `p` and `n = (d + 1)(p − 1)`, every continuous map of the `n`-simplex to `ℝᵈ` has at
+  least `(p/π)^n / (p − 1)!` unordered Tverberg partitions of all vertices, and hence at least
+  `((p − 1)!)^d / 4^n` ([`CountPrime`](TopComb/TverbergNumbers/CountPrime.lean)). For every
+  continuous map of a simplex with `N ≥ d + 1` vertices some point is in the images of at least
+  `(d + 1)! / (4^(d + 1) (d + 1)^(d + 1)) · C(N, d + 1)` of the `d`-dimensional faces
+  ([`SelectionLemma`](TopComb/TverbergNumbers/SelectionLemma.lean)). The modules `Rank…` contain the
+  rank bound for functions with the pairing of the cup power of the carry cocycle
+  ([`RankBound`](TopComb/TverbergNumbers/RankBound.lean)), the modules `Cocycle…` and `Degree…` the
+  relation to Tverberg partitions
+  ([`DegreeTestMap`](TopComb/TverbergNumbers/DegreeTestMap.lean)).
+  [Audit](Audit/TverbergPartitionCount.lean).
+* Dobbins, Holmsen and Lee,
+  [*Colorful Intersections and Tverberg Partitions*](https://arxiv.org/abs/2403.14909), for every
+  number `m ≥ 1` of families. Let `k` be a prime power and let `m` families of `n` convex sets in
+  `ℝᵈ` be given such that sets from different families always have a common point. If
+  `(d + m)(k − 1) < m n`, one of the families has a Tverberg partition into `k` parts
+  ([`Main`](TopComb/ColorfulIntersections/Main.lean)).
+  [`Transversal`](TopComb/ColorfulIntersections/Transversal.lean) has the flat transversals,
+  [`HellyProjection`](TopComb/ColorfulIntersections/HellyProjection.lean) the bounds from the colorful
+  Helly theorem for every `k`, [`Optimality`](TopComb/ColorfulIntersections/Optimality.lean) the
+  example for `m ∣ d`. [`IteratedJoin`](TopComb/ColorfulIntersections/IteratedJoin.lean) contains
+  joins of finitely many spaces with their coordinates, group actions and connectivity.
+  [Audit](Audit/ColorfulIntersections.lean).
+* Holmsen, McCourt, McGinnis and Zerbib,
+  [*A topological product Tverberg Theorem*](https://arxiv.org/abs/2412.16055). The vertices of a
+  simplex form the array `[n]^m`, `p` is a prime power and `(d + m)(p − 1) < m n`. For every
+  continuous map to `ℝᵈ` there are a direction of the array and a partition of `[n]` into `p` parts
+  such that the images of the `p` faces spanned by the layers of the parts have a common point
+  ([`Main`](TopComb/ProductTverberg/Main.lean)).
+  [`Optimality`](TopComb/ProductTverberg/Optimality.lean): the bound is optimal if `m ∣ d`.
+  [`CommonPoint`](TopComb/ProductTverberg/CommonPoint.lean): for `m = d + 1` a common point of the
+  images of at least `(1/(2d + 1) − ε) n` layers of one direction.
+  [`Transversal`](TopComb/ProductTverberg/Transversal.lean): Montejano's theorem on three red and
+  three blue convex sets in dimension 3. [Audit](Audit/ProductTverberg.lean).
+* Bárány, Kalai and Meshulam,
+  [*A Tverberg type theorem for matroids*](https://arxiv.org/abs/1607.01599). If a matroid of rank
+  `d + 1` has `q²` disjoint bases for a prime power `q`, every continuous map from its complex of
+  independent sets to `ℝᵈ` has `q` disjoint independent sets whose images have a common point; hence
+  `√b / 2` disjoint independent sets for `b` disjoint bases
+  ([`MatroidTverberg`](TopComb/Tverberg/MatroidTverberg.lean)).
+  [`MatroidDeletedJoin`](TopComb/CohenMacaulay/MatroidDeletedJoin.lean): the connectivity of the
+  deleted join of the complexes of finitely many matroids. [Audit](Audit/MatroidTverberg.lean).
 
 ## Sphere retracts of random clique complexes
 
@@ -17238,6 +17386,34 @@ The audit is in `Audit/Buildings.lean`, `Audit/CoxeterComplexes.lean`.
 
 The audit is in `Audit/CohenMacaulay.lean`, `Audit/GeometricLattices.lean`.
 
+### Selection structures
+
+`SelectionStructures/`: complexes with highly connected parallel expansions, and the theorems of
+Komiya, Carathéodory, Helly, Goodman–Pollack and Dolnikov for them (Soberón, arXiv:2606.16832).
+* `Basic`: `IsSelectionStructure d K L`. `Expansion`, `LinkCriterion`: parallel expansions, and a
+  criterion on the links of `K`. `ExpansionDecomposable`: parallel expansions of vertex decomposable
+  complexes.
+* Examples: `Matroid` (matroids and colorings), `Graph`, `Matching` and `MatchingUniform` (matchings
+  of uniform hypergraphs), `Stair`, `StairConnectivity` and `Chessboard` (parts of chessboards that
+  contain a stair; the skeleta of their complexes are highly connected).
+* `CarrierMap`, `Komiya`, `KomiyaMatroid`: covers of polytopes; McGinnis' theorem for matroids.
+* `Helly`, `HellyMatroid`, `Caratheodory`, `ChessboardCaratheodory`: `d`-Leray complexes, convex
+  sets and good covers; vectors with zero in their convex hull.
+* `Transversal`, `TransversalDolnikov`: affine subspaces of dimension `k` that meet compact convex
+  sets in `ℝ^d`; Dolnikov's theorem for all `k`.
+
+The audit is in `Audit/SelectionStructures.lean`.
+
+A sparse colorful polytopal KKM theorem (McGinnis and Zerbib, arXiv:2112.14421), in
+`TopComb.SparseKomiya`, audit `Audit/SparseKomiya.lean`:
+* `Cover`: `n ≥ k` colors on the faces of a polytope of dimension at most `k - 1`, such that any
+  `n - k + 1` of them together form a Komiya cover; there are `k` different colors whose sets have a
+  common point and whose labels have the given point in their convex hull.
+* `DIntervals`: colorful matchings in families of `d`-intervals and of separated `d`-intervals.
+  `MultipleCakes`: divisions of `d` cakes. Both use the covering theorem of `Slots` for products of
+  simplices (`ProductOfSimplices`) and the bounds of Füredi for matchings (`Matching`).
+* `Caratheodory`: the sparse colorful Carathéodory theorem of Holmsen and Soberón.
+
 ### Leray numbers and Helly theorems
 
 * `TopComb.Leray.Main`: entry module for Leray numbers and theorems of Helly type.
@@ -17256,6 +17432,42 @@ The audit is in `Audit/CohenMacaulay.lean`, `Audit/GeometricLattices.lean`.
 * `TopComb.Examples.LerayNumbers`: simplices, their boundaries and joins, open intervals.
 
 The audit is in `Audit/LerayNumbers.lean`.
+
+Relative Leray numbers (Kalai and Meshulam, arXiv:2002.06630), audit
+`Audit/RelativeLerayNumbers.lean`:
+* `TopComb.Leray.Relative`: `IsRelativeLeray R d V Y X`, `relativeLerayNumber R V Y X`: the homology
+  of `X[V ∖ σ]` for `σ ∈ Y`; the description by the links of the faces of `Y`.
+* `TopComb.Leray.RelativeFacewise`: a complex whose links of faces `σ` with dependent complement in
+  a matroid have no homology in high degrees does not contain all independent sets.
+* `TopComb.Leray.RelativeMatroid`: for a matroid `M` with `Y^∨ ⊆ M ⊆ X` some face `σ` of `X` has a
+  complement of rank at most the relative Leray number.
+* `TopComb.Leray.RelativeFlats`: a criterion for homology in families of complexes indexed by the
+  flats of a matroid.
+
+Extensions of the colorful Helly theorem (Kim and Lew, arXiv:2305.12360), audit
+`Audit/VeryColorfulHelly.lean`:
+* `TopComb.Leray.MatroidCollapsible`: a `d`-collapsible complex and a matroid on the same set; a
+  face of large rank with a complement of small rank, under a condition on sets with `d + m`
+  elements.
+* `TopComb.Leray.VeryColorfulHelly`: the consequences for colored families of convex sets, and the
+  dual theorem on convex hulls that contain the origin.
+* `TopComb.Leray.ToleranceMatroid`: the matroid of the sets `I` with `|I| ≤ ρ(I) + t`.
+  `TopComb.Leray.ToleranceLeray`: the theorem for `d`-Leray complexes.
+* `TopComb.Convex.TverbergCenter`: Tverberg partitions of a set with a subset `B` of
+  `(r - 1)(d + 1)` points such that the parts of `B ∪ {p}` have intersecting convex hulls for every
+  further point `p`, and Tverberg partitions with tolerance. `TverbergCenterSharp`: smaller sets `B`
+  are not sufficient in general.
+Collapsibility numbers and graphs with bounded independence number (Kim and Lew, arXiv:1912.12605),
+audit `Audit/BoundedIndependence.lean`:
+* `TopComb.Leray.CollapsibilityNumber`: the least `d` such that a complex is `d`-collapsible;
+  deletions, links and cones; `CollapsibilityNumberMissingFaces`: a bound from the size of the
+  missing faces, with the case of equality; `CollapsibilityNumberRainbow`: rainbow sets.
+* `TopComb.BoundedIndependence.Basic`: the complex `I_n(G)` of the sets of vertices without `n`
+  independent members, and the least number of independent `n`-sets that forces a rainbow one.
+* Collapsibility numbers of `I_n(G)`: `Chordal`, `BoundedDegree`, `ClawFree`; exact values for powers
+  of cycles (`CyclePowers`, `CyclePowersHomology`).
+* `DodecahedralHomology`, `DodecahedralRainbow`: the homology of `I_8(G)` for the dodecahedral graph;
+  `DisjointUnion`, `DisjointUnionRainbow`, `DodecahedralCopies`: disjoint unions of graphs.
 
 ### Oriented matroids
 
@@ -17281,6 +17493,11 @@ The audit is in `Audit/LerayNumbers.lean`.
   * `Pseudosphere`: the covectors that vanish at `e` form a sphere of codimension one, and the two
     closed sides are balls with this sphere as boundary.
   * `Acyclic`: acyclic oriented matroids, hulls, and the theorems of Carathéodory and Radon.
+  * `VectorConfigurations`, `Realizable`: the vectors, covectors, circuits and cocircuits of a finite
+    family of vectors; `ConformalDecomposition`: every element of a subspace of `ℝⁿ` is a sum of
+    elementary ones without cancellation.
+  * `FaceSets`: the faces of an acyclic oriented matroid as complements of nonnegative covectors;
+    `FiniteCheck`: finite checks for complete lists of circuits and cocircuits.
 * `Shelling/RelativeShelling`: shellings that extend a shelling of a subcomplex
   (`ShellingExtends`), cones, and complexes of chains in a subset of a poset (`chainComplex`).
 * `Shelling/ShellableBall`: a shellable proper subcomplex of full dimension of a combinatorial
@@ -17305,6 +17522,30 @@ The audit is in `Audit/OrientedMatroid.lean`, `Audit/OrientedMatroidAxioms.lean`
   (`TopComb.nonempty_homotopyEquiv_spanAvoidingComplex`).
 
 The audit is in `Audit/GraphComplexes.lean`.
+
+### Complexes of injective words
+
+W. Chachólski, R. Levi and R. Meshulam, *On the topology of complexes of injective words*,
+arXiv:1908.03394. An injective word is a word without repeated letters, and words are ordered by the
+subword relation.
+
+* `InjectiveWords/Realization`: a suspension of every finite complex is homotopy equivalent to the
+  complex of the subwords of finitely many permutations (`InjectiveWords.exists_permutationComplex`).
+  `InjectiveWords/ProjectivePlaneExample` gives the example of the projective plane.
+* `InjectiveWords/TwoPermutations`: for two permutations this complex is contractible or a wedge of
+  spheres, and all finite wedges of spheres of dimension at least one occur.
+* `InjectiveWords/Derangements`: the injective words on `n` letters form a wedge of spheres of
+  dimension `n - 1`, one for each derangement (Björner and Wachs).
+* `InjectiveWords/Decomposition`, `InjectiveWords/DecompositionHomology`: the complex `Γ(K)` of the
+  words whose letters form a face of `K` is a wedge of suspensions of links of `K`; homology with
+  arbitrary coefficients, Poincaré polynomial, connectivity for weakly Cohen–Macaulay complexes.
+* `Nerve/ContractibleUnions`: a union of `d` complexes with contractible proper intersections is the
+  `(d - 1)`-fold suspension of their intersection. `Nerve/JoinInvariance`: joins and suspensions of
+  homotopy equivalent complexes.
+* `InjectiveWords/ReducedCoefficients`: reduced simplicial homology with coefficients in a module,
+  in all integral degrees, and the universal coefficient theorem over a principal ideal domain.
+
+The audit is in `Audit/InjectiveWords.lean`.
 
 ### Face numbers and face rings
 
@@ -17432,6 +17673,391 @@ The audit is in `Audit/SubgroupComplexes.lean`.
 * The face lattice of a polytope is graded, thin and Eulerian, and its intervals and its dual are
   face lattices: [`FaceLattice`](TopComb/Polytopes/FaceLattice.lean),
   [`Eulerian`](TopComb/Polytopes/Eulerian.lean). [Audit](Audit/PolytopeFaceLattices.lean).
+* Facets and polarity. [`Facets`](TopComb/Polytopes/Facets.lean): the facets are the coatoms of the
+  face lattice, and each face is the intersection of the facets that contain it.
+  [`FacetInequalities`](TopComb/Polytopes/FacetInequalities.lean),
+  [`FacetRepresentation`](TopComb/Polytopes/FacetRepresentation.lean): the irredundant description
+  of a polyhedron by its facets, and a criterion for the facets of an example.
+  [`PolarDuality`](TopComb/Polytopes/PolarDuality.lean): if `0` is an interior point of `P`, then
+  `F ↦ F^◇` is an isomorphism of the face lattice with the opposite of that of the polar;
+  [`PolarPairing`](TopComb/Polytopes/PolarPairing.lean): the same for a perfect pairing;
+  [`CombinatorialPolarity`](TopComb/Polytopes/CombinatorialPolarity.lean).
+  [`InteriorPoints`](TopComb/Polytopes/InteriorPoints.lean),
+  [`VertexFacetIncidence`](TopComb/Polytopes/VertexFacetIncidence.lean),
+  [`SimplexProjections`](TopComb/Polytopes/SimplexProjections.lean).
+  [`FaceDictionary`](TopComb/Polytopes/FaceDictionary.lean) compares the notions of face that are
+  used in the library.
+* Vertex figures. [`AffineSections`](TopComb/Polytopes/AffineSections.lean): the faces of a section
+  by an affine subspace. [`VertexFigures`](TopComb/Polytopes/VertexFigures.lean),
+  [`FaceFigures`](TopComb/Polytopes/FaceFigures.lean): the face lattice of a figure of `F` is the
+  interval `[F, P]`; figures and polarity.
+* Simple and simplicial polytopes, several equivalent forms.
+  [`SimplexFaces`](TopComb/Polytopes/SimplexFaces.lean),
+  [`SimplicialForms`](TopComb/Polytopes/SimplicialForms.lean),
+  [`SimpleVertices`](TopComb/Polytopes/SimpleVertices.lean): any `k` neighbors of a simple vertex
+  span a face of dimension `k`. [`SimpleForms`](TopComb/Polytopes/SimpleForms.lean): polarity
+  exchanges simple and simplicial; a polytope with both properties is a simplex or has dimension at
+  most two.
+* Gale diagrams of point configurations up to positive factors.
+  [`GalePointConfigurations`](TopComb/Polytopes/GalePointConfigurations.lean): the oriented matroid
+  of a family of points and its faces. [`GaleDiagrams`](TopComb/Polytopes/GaleDiagrams.lean): a set
+  of points spans a face if and only if `0` is in the relative interior of the hull of the other
+  vectors of the diagram. [`GaleConvexPosition`](TopComb/Polytopes/GaleConvexPosition.lean): the
+  configurations that are Gale diagrams of polytopes.
+  [`GaleAffineDiagrams`](TopComb/Polytopes/GaleAffineDiagrams.lean),
+  [`GalePyramids`](TopComb/Polytopes/GalePyramids.lean),
+  [`GaleVertexFigures`](TopComb/Polytopes/GaleVertexFigures.lean),
+  [`GaleRadon`](TopComb/Polytopes/GaleRadon.lean),
+  [`GaleIntegerPoints`](TopComb/Polytopes/GaleIntegerPoints.lean).
+* Points beyond a face, and lines and functionals in general position.
+  [`BeyondFaces`](TopComb/Polytopes/BeyondFaces.lean): `IsBeyond P F y`, with existence near every
+  point in the relative interior of `F`.
+  [`GeneralPositionLines`](TopComb/Polytopes/GeneralPositionLines.lean).
+* Diameters of graphs of polytopes. [`GraphDiameter`](TopComb/Polytopes/GraphDiameter.lean):
+  `maxDiam d n`, the largest diameter for dimension `d` and at most `n` facets, and its reduction to
+  `n = 2d`. [`PolygonDiameters`](TopComb/Polytopes/PolygonDiameters.lean): `maxDiam 2 n = ⌊n/2⌋`.
+  [`IncreasingWalks`](TopComb/Polytopes/IncreasingWalks.lean),
+  [`AffineCubes`](TopComb/Polytopes/AffineCubes.lean),
+  [`ZeroOnePolytopes`](TopComb/Polytopes/ZeroOnePolytopes.lean): the diameter of a 0/1-polytope is at
+  most its dimension, with equality only for cubes.
+  [`Graph/DistanceSpheres`](TopComb/Graph/DistanceSpheres.lean): the diameter of a `k`-connected
+  graph.
+* Graphs of pointed polyhedra. [`PointedPolyhedra`](TopComb/Polytopes/PointedPolyhedra.lean),
+  [`PolyhedronDiameter`](TopComb/Polytopes/PolyhedronDiameter.lean),
+  [`PlanarPolyhedra`](TopComb/Polytopes/PlanarPolyhedra.lean): the largest diameters for dimension
+  `d` and at most `n` facets. [`KalaiKleitman`](TopComb/Polytopes/KalaiKleitman.lean): the bound
+  `n^(log₂ d + 1)` of G. Kalai and D. J. Kleitman for increasing edge paths, by a recursion over the
+  active facets ([`ActiveConstraints`](TopComb/Polytopes/ActiveConstraints.lean),
+  [`StepBoundEstimates`](TopComb/Polytopes/StepBoundEstimates.lean)).
+* [`SimpleFaceCriterion`](TopComb/Polytopes/SimpleFaceCriterion.lean): the faces of a simple
+  polytope in its graph. [`CompleteGraphs`](TopComb/Polytopes/CompleteGraphs.lean): polytopes with
+  complete graphs.
+* Combinatorial equivalence and homeomorphisms.
+  [`CellwiseHomeomorphisms`](TopComb/Polytopes/CellwiseHomeomorphisms.lean): isomorphic finite
+  polyhedral complexes are piecewise linearly homeomorphic, cell by cell
+  ([`SimplexwiseAffineMaps`](TopComb/Polytopes/SimplexwiseAffineMaps.lean)).
+  [`PiecewiseLinearEquivalence`](TopComb/Polytopes/PiecewiseLinearEquivalence.lean): the case of
+  polytopes. [`Convex/RelativeInteriorHomeomorph`](TopComb/Convex/RelativeInteriorHomeomorph.lean):
+  homeomorphisms of convex sets preserve the relative interior.
+* Realizations. [`VertexPerturbation`](TopComb/Polytopes/VertexPerturbation.lean): the combinatorial
+  type of a simplicial polytope is open.
+  [`RationalRealizations`](TopComb/Polytopes/RationalRealizations.lean): simple and simplicial
+  polytopes have realizations with integral vertices.
+* Polytopal complexes, for `TopComb.GeometricPolyhedralComplex`.
+  [`ComplexFacePosets`](TopComb/Polytopes/ComplexFacePosets.lean): face posets, dimension and
+  combinatorial equivalence.
+  [`ComplexConstructions`](TopComb/Polytopes/ComplexConstructions.lean): the boundary complex of a
+  polytope, complexes from lists of maximal cells, products.
+  [`CellwiseAffineMaps`](TopComb/Polytopes/CellwiseAffineMaps.lean): images of complexes.
+  [`PolytopeCoverings`](TopComb/Polytopes/PolytopeCoverings.lean): a criterion for polytopes to cover
+  a polytope.
+* Regular subdivisions as complexes.
+  [`SubdivisionComplexes`](TopComb/Polytopes/SubdivisionComplexes.lean): subdivisions of point
+  configurations and complexes. [`LowerFaces`](TopComb/Polytopes/LowerFaces.lean): the lower faces of
+  a polytope and their projections.
+  [`RegularComplexes`](TopComb/Polytopes/RegularComplexes.lean): regular subdivisions by heights and
+  by convex functions; products. [`PilesOfCubes`](TopComb/Polytopes/PilesOfCubes.lean),
+  [`NonregularSubdivision`](TopComb/Polytopes/NonregularSubdivision.lean): examples.
+* Schlegel diagrams and `d`-diagrams.
+  [`SchlegelDiagrams`](TopComb/Polytopes/SchlegelDiagrams.lean): the diagram of a polytope by the
+  projection from a point beyond a facet
+  ([`CentralProjections`](TopComb/Polytopes/CentralProjections.lean)).
+  [`SchlegelHeights`](TopComb/Polytopes/SchlegelHeights.lean),
+  [`SchlegelCriteria`](TopComb/Polytopes/SchlegelCriteria.lean): the description by convex functions.
+  [`DiagramRidges`](TopComb/Polytopes/DiagramRidges.lean),
+  [`DiagramLattices`](TopComb/Polytopes/DiagramLattices.lean),
+  [`DiagramRealizations`](TopComb/Polytopes/DiagramRealizations.lean): the face lattice of a diagram,
+  and which diagrams are combinatorially equivalent to Schlegel diagrams.
+  [`SimplicialDiagrams`](TopComb/Polytopes/SimplicialDiagrams.lean) with the criterion
+  [`BooleanCoatoms`](TopComb/Polytopes/BooleanCoatoms.lean): simplicial and simple diagrams.
+  [`RegularDiagrams`](TopComb/Polytopes/RegularDiagrams.lean),
+  [`CubeSchlegelDiagrams`](TopComb/Polytopes/CubeSchlegelDiagrams.lean): examples.
+  [`ShellableSubdivisions`](TopComb/Polytopes/ShellableSubdivisions.lean): Schlegel diagrams and
+  regular subdivisions are shellable.
+* Examples of 3-diagrams. [`IntegralPointSets`](TopComb/Polytopes/IntegralPointSets.lean),
+  [`IntegralDiagrams`](TopComb/Polytopes/IntegralDiagrams.lean),
+  [`IntegralPointFaces`](TopComb/Polytopes/IntegralPointFaces.lean): criteria with integral points
+  that are checked by the kernel. [`SchulzDiagram`](TopComb/Polytopes/SchulzDiagram.lean),
+  [`NonpolytopalDiagrams`](TopComb/Polytopes/NonpolytopalDiagrams.lean): a 3-diagram whose face
+  lattice is not the face lattice of a polytope.
+  [`SquarePyramidDiagrams`](TopComb/Polytopes/SquarePyramidDiagrams.lean),
+  [`SquarePyramidPrism`](TopComb/Polytopes/SquarePyramidPrism.lean),
+  [`PrismLines`](TopComb/Polytopes/PrismLines.lean),
+  [`SkewCubes`](TopComb/Polytopes/SkewCubes.lean): the prism over a square pyramid, whose cubical
+  facet cannot be prescribed. [`TwoDiskSpheres`](TopComb/Polytopes/TwoDiskSpheres.lean),
+  [`QuadranglesInTetrahedra`](TopComb/Polytopes/QuadranglesInTetrahedra.lean): a face poset without
+  a 3-diagram. [`NeighborlyDiagrams`](TopComb/Polytopes/NeighborlyDiagrams.lean): simple diagrams
+  with pairwise adjacent cells.
+  [`TriangleProductDiagrams`](TopComb/Polytopes/TriangleProductDiagrams.lean): products of two
+  triangles.
+* The hull of the lattice points of a box, lifted by strictly convex functions
+  ([`LiftedPiles`](TopComb/Polytopes/LiftedPiles.lean),
+  [`ConvexSequences`](TopComb/Polytopes/ConvexSequences.lean)): its faces, their numbers
+  ([`LiftedPileNumbers`](TopComb/Polytopes/LiftedPileNumbers.lean)) and its facets
+  ([`LiftedPileFacets`](TopComb/Polytopes/LiftedPileFacets.lean)).
+* Steinitz' theorem: a finite graph is the graph of a 3-polytope if and only if it is planar and
+  3-connected ([`SteinitzTheorem`](TopComb/Polytopes/SteinitzTheorem.lean)).
+  [`PlanarGraphs`](TopComb/Polytopes/PlanarGraphs.lean): graphs of 3-polytopes are planar.
+  [`FacetGraphs`](TopComb/Polytopes/FacetGraphs.lean): the graph of the facets, and its relation to
+  the polar polytope. [`TriangularFacets`](TopComb/Polytopes/TriangularFacets.lean): triangles that
+  do not separate the graph. [`HalfspaceCuts`](TopComb/Polytopes/HalfspaceCuts.lean),
+  [`VertexCuts`](TopComb/Polytopes/VertexCuts.lean): polytopes cut by a half-space.
+  [`DeltaToWyeCuts`](TopComb/Polytopes/DeltaToWyeCuts.lean),
+  [`WyeToDeltaCuts`](TopComb/Polytopes/WyeToDeltaCuts.lean): the ΔY transformations of graphs as
+  cuts. [`RationalPolars`](TopComb/Polytopes/RationalPolars.lean): polars with rational vertices.
+* The graph of a 3-polytope determines its combinatorial type
+  ([`GraphsDetermineTypes`](TopComb/Polytopes/GraphsDetermineTypes.lean)): the facets are the
+  induced cycles that do not separate the graph
+  ([`FacetCycles`](TopComb/Polytopes/FacetCycles.lean),
+  [`NonseparatingCycles`](TopComb/Polytopes/NonseparatingCycles.lean)). Every 3-polytope is
+  combinatorially equivalent to one with integral vertices.
+* Every 2-diagram is combinatorially equivalent to a Schlegel diagram
+  ([`PlaneDiagramTypes`](TopComb/Polytopes/PlaneDiagramTypes.lean),
+  [`PlaneDiagrams`](TopComb/Polytopes/PlaneDiagrams.lean),
+  [`ComplexGraphs`](TopComb/Polytopes/ComplexGraphs.lean)).
+* Drawings with straight edges: with convex regions for 3-connected planar graphs
+  ([`ConvexDrawings`](TopComb/Polytopes/ConvexDrawings.lean)), and for all finite planar graphs, the
+  theorem of Wagner, Fáry and Stein
+  ([`StraightLineRealizations`](TopComb/Polytopes/StraightLineRealizations.lean),
+  [`StraightLineDrawings`](TopComb/Planar/StraightLineDrawings.lean),
+  [`StraightLineGluing`](TopComb/Planar/StraightLineGluing.lean)). Minors of finite planar graphs are
+  planar.
+* Zonotopes. [`ZonotopeCells`](TopComb/Polytopes/ZonotopeCells.lean): the nonempty faces correspond
+  to the covectors of the configuration of vectors.
+  [`ZonotopeZones`](TopComb/Polytopes/ZonotopeZones.lean): zones.
+  [`ZonotopeVertices`](TopComb/Polytopes/ZonotopeVertices.lean): simple vertices.
+  [`SymmetricPolygons`](TopComb/Polytopes/SymmetricPolygons.lean),
+  [`SymmetricTwoFaces`](TopComb/Polytopes/SymmetricTwoFaces.lean): a polytope is a zonotope if and
+  only if its 2-faces are centrally symmetric.
+  [`TwentyFourCell`](TopComb/Polytopes/TwentyFourCell.lean): the 24-cell is not a zonotope.
+* Fans of polyhedral cones ([`PolyhedralFans`](TopComb/Convex/PolyhedralFans.lean),
+  [`ConeInnerPoints`](TopComb/Convex/ConeInnerPoints.lean),
+  [`SimplicialFans`](TopComb/Convex/SimplicialFans.lean)): direct sums, common refinements,
+  restrictions. [`ArrangementFans`](TopComb/Convex/ArrangementFans.lean): fans of central
+  arrangements. [`NormalFans`](TopComb/Polytopes/NormalFans.lean): normal fans of polytopes,
+  products, projections and Minkowski sums. [`FaceFans`](TopComb/Polytopes/FaceFans.lean): face fans
+  and polarity. [`ZonotopeFans`](TopComb/Polytopes/ZonotopeFans.lean): the normal fan of a zonotope
+  is the fan of its arrangement. [`CubeFans`](TopComb/Polytopes/CubeFans.lean): the cube.
+  [`NonpolytopalFan`](TopComb/Polytopes/NonpolytopalFan.lean): a complete simplicial fan that is not
+  the face fan of a polytope.
+* Simplicial regions of central arrangements, with the theorem of Shannon on their number
+  ([`ShannonTheorem`](TopComb/OrientedMatroid/ShannonTheorem.lean),
+  [`SimplicialRegions`](TopComb/OrientedMatroid/SimplicialRegions.lean),
+  [`SimplicialCones`](TopComb/OrientedMatroid/SimplicialCones.lean)).
+* Lawrence polytopes. [`LawrenceExtensions`](TopComb/OrientedMatroid/LawrenceExtensions.lean): the
+  extension of an oriented matroid by opposite pairs, which is determined by its nonnegative
+  cocircuits. [`LawrencePolytopes`](TopComb/Polytopes/LawrencePolytopes.lean): rigid polytopes, and
+  the Lawrence polytope of a configuration of vectors.
+  [`LawrenceRealizations`](TopComb/Polytopes/LawrenceRealizations.lean): all realizations of a
+  Lawrence polytope in terms of Gale diagrams.
+* A 5-polytope with a hexagonal face whose shape cannot be prescribed
+  ([`PrescribedHexagon`](TopComb/Polytopes/PrescribedHexagon.lean),
+  [`PascalPolytope`](TopComb/Polytopes/PascalPolytope.lean),
+  [`PascalRealizations`](TopComb/Polytopes/PascalRealizations.lean),
+  [`PascalPolar`](TopComb/Polytopes/PascalPolar.lean)).
+  [`PascalHexagons`](TopComb/Polytopes/PascalHexagons.lean): Pascal's theorem as an identity of
+  determinants, and its converse.
+* Polytopes of dimension `d` with `d + 2` vertices: their combinatorial types
+  ([`FewVertices`](TopComb/Polytopes/FewVertices.lean),
+  [`FewVerticesTypes`](TopComb/Polytopes/FewVerticesTypes.lean),
+  [`FewVerticesDimensionThree`](TopComb/Polytopes/FewVerticesDimensionThree.lean)).
+* The polytope of M. Perles, of dimension 8 with 12 vertices, which has no rational coordinates
+  ([`IrrationalPolytope`](TopComb/Polytopes/IrrationalPolytope.lean),
+  [`IrrationalConfigurations`](TopComb/Polytopes/IrrationalConfigurations.lean),
+  [`IrrationalDiagrams`](TopComb/Polytopes/IrrationalDiagrams.lean)).
+* A 4-polytope with a cube as a facet whose shape cannot be prescribed
+  ([`PrescribedCube`](TopComb/Polytopes/PrescribedCube.lean)), and vertex figures of its polar
+  ([`PrescribedVertexFigure`](TopComb/Polytopes/PrescribedVertexFigure.lean),
+  [`SkewOctahedra`](TopComb/Polytopes/SkewOctahedra.lean)).
+* A 24-polytope with 28 vertices whose realization space has two components
+  ([`NonisotopicPolytopes`](TopComb/Polytopes/NonisotopicPolytopes.lean),
+  [`RealizationSpaces`](TopComb/Polytopes/RealizationSpaces.lean)). It comes from fourteen points in
+  the plane ([`FourteenPoints`](TopComb/OrientedMatroid/FourteenPoints.lean),
+  [`FourteenPointRealizations`](TopComb/OrientedMatroid/FourteenPointRealizations.lean),
+  [`NonisotopicPlanarPoints`](TopComb/Polytopes/NonisotopicPlanarPoints.lean)).
+  [`DeterminantSigns`](TopComb/OrientedMatroid/DeterminantSigns.lean): oriented matroids and signs of
+  determinants.
+* Zonotopal tilings: the tiling given by a lift of an oriented matroid
+  ([`ZonotopalTilings`](TopComb/Polytopes/ZonotopalTilings.lean),
+  [`ElementLifts`](TopComb/OrientedMatroid/ElementLifts.lean)), regular tilings
+  ([`RegularZonotopalTilings`](TopComb/Polytopes/RegularZonotopalTilings.lean)) and their simple
+  vertices ([`TilingVertices`](TopComb/Polytopes/TilingVertices.lean)). A tiling with fewer simple
+  vertices ([`TilingFewSimpleVertices`](TopComb/Polytopes/TilingFewSimpleVertices.lean)) and an
+  oriented matroid that is not realizable by the theorem of Pappus
+  ([`NonPappus`](TopComb/OrientedMatroid/NonPappus.lean)), from lists of circuits and cocircuits
+  ([`DualLists`](TopComb/OrientedMatroid/DualLists.lean)).
+* Triangulations of 3-polytopes that are not shellable, with straight simplices
+  ([`RudinTriangulation`](TopComb/Polytopes/RudinTriangulation.lean)): Rudin's ball in a tetrahedron
+  and in convex position ([`RudinCoordinates`](TopComb/Polytopes/RudinCoordinates.lean),
+  [`ConvexRudinCoordinates`](TopComb/Polytopes/ConvexRudinCoordinates.lean)). Triangulations with
+  integral vertices ([`IntegralTriangulations`](TopComb/Polytopes/IntegralTriangulations.lean)) are
+  tested by lists of separating planes
+  ([`TriangulationCertificates`](TopComb/Polytopes/TriangulationCertificates.lean)).
+  [`FacetRemoval`](TopComb/Shelling/FacetRemoval.lean): balls from which no facet can be removed.
+* Connected sums of polytopes ([`ConnectedSums`](TopComb/Polytopes/ConnectedSums.lean)) from
+  polytopes with a common facet ([`FacetGluing`](TopComb/Polytopes/FacetGluing.lean)) and the
+  truncation of a vertex ([`VertexTruncations`](TopComb/Polytopes/VertexTruncations.lean)). Caps
+  over a facet ([`CappedPolytopes`](TopComb/Polytopes/CappedPolytopes.lean),
+  [`CappedPrisms`](TopComb/Polytopes/CappedPrisms.lean)). Polytopes whose f-vector is not unimodal
+  ([`CyclicFaceVectors`](TopComb/Polytopes/CyclicFaceVectors.lean),
+  [`CyclicPeaks`](TopComb/FaceNumbers/CyclicPeaks.lean)).
+* Extendable shellability ([`ExtendableShellings`](TopComb/Shelling/ExtendableShellings.lean)).
+  Positive results: disks of polygons ([`PolygonalDisks`](TopComb/Shelling/PolygonalDisks.lean),
+  [`PolygonBoundaries`](TopComb/Shelling/PolygonBoundaries.lean),
+  [`LinkedSets`](TopComb/Shelling/LinkedSets.lean),
+  [`ParityChains`](TopComb/Combinatorics/ParityChains.lean)), subdivisions of polygons
+  ([`PolygonSubdivisions`](TopComb/Polytopes/PolygonSubdivisions.lean)), boundaries of 3-polytopes
+  ([`ThreePolytopeShellings`](TopComb/Polytopes/ThreePolytopeShellings.lean)), of cubes and simplices
+  ([`ExtendableBoundaries`](TopComb/Polytopes/ExtendableBoundaries.lean)). Piles of cubes are
+  shellable ([`PileShellings`](TopComb/Polytopes/PileShellings.lean)), but not always extendably
+  ([`PileExtendability`](TopComb/Polytopes/PileExtendability.lean), with
+  [`PileCodes`](TopComb/Polytopes/PileCodes.lean),
+  [`CubeFamilies`](TopComb/Polytopes/CubeFamilies.lean),
+  [`PileObstructions`](TopComb/Polytopes/PileObstructions.lean)); a 4-polytope that is not extendably
+  shellable ([`LiftedPileExtendability`](TopComb/Polytopes/LiftedPileExtendability.lean), with
+  [`PileLabelCubes`](TopComb/Polytopes/PileLabelCubes.lean),
+  [`LiftedPileSideShellings`](TopComb/Polytopes/LiftedPileSideShellings.lean)).
+* Subdivisions that are induced by a projection of polytopes.
+  [`FiberPolytopes/InducedSubdivisions`](TopComb/FiberPolytopes/InducedSubdivisions.lean),
+  [`FiberPolytopes/InducedFamilies`](TopComb/FiberPolytopes/InducedFamilies.lean): induced and tight
+  subdivisions.
+  [`FiberPolytopes/CoherentSections`](TopComb/FiberPolytopes/CoherentSections.lean): the vertices of
+  the fiber polytope are the averages of the coherent sections.
+  [`FiberPolytopes/MonotonePathPolytopes`](TopComb/FiberPolytopes/MonotonePathPolytopes.lean),
+  [`FiberPolytopes/MonotonePathVertices`](TopComb/FiberPolytopes/MonotonePathVertices.lean):
+  monotone path polytopes.
+  [`FiberPolytopes/SpecialCases`](TopComb/FiberPolytopes/SpecialCases.lean),
+  [`FiberPolytopes/NoncoherentSubdivision`](TopComb/FiberPolytopes/NoncoherentSubdivision.lean),
+  [`FiberPolytopes/PentagonProjection`](TopComb/FiberPolytopes/PentagonProjection.lean): examples.
+* The associahedron as the secondary polytope of the points `(i, i²)`
+  ([`AssociahedronCoordinates`](TopComb/Polytopes/AssociahedronCoordinates.lean),
+  [`ParabolicAssociahedra`](TopComb/Polytopes/ParabolicAssociahedra.lean),
+  [`ParabolaTriangulations`](TopComb/Polytopes/ParabolaTriangulations.lean),
+  [`TriangulationVectors`](TopComb/Polytopes/TriangulationVectors.lean)): equations, inequalities,
+  facets, and a version with integral vertices on a sphere.
+  [`PolygonTriangles`](TopComb/Subdivisions/PolygonTriangles.lean): the triangles of a binary tree.
+  [`SecondaryImages`](TopComb/Subdivisions/SecondaryImages.lean): images of secondary polytopes.
+  [`TriangleAreas`](TopComb/Convex/TriangleAreas.lean): the area of a triangle as a determinant.
+* The permuto-associahedron ([`PermutoAssociahedron`](TopComb/Polytopes/PermutoAssociahedron.lean)):
+  a polytope whose face lattice consists of the ordered partitions with brackets
+  ([`BracketedPartitions`](TopComb/Polytopes/BracketedPartitions.lean),
+  [`RefiningPermutations`](TopComb/Polytopes/RefiningPermutations.lean),
+  [`BracketedPermutations`](TopComb/Polytopes/BracketedPermutations.lean)).
+  [`PermutoAssociahedronFaces`](TopComb/Polytopes/PermutoAssociahedronFaces.lean),
+  [`PermutoAssociahedronEdges`](TopComb/Polytopes/PermutoAssociahedronEdges.lean),
+  [`PermutoAssociahedronLattice`](TopComb/Polytopes/PermutoAssociahedronLattice.lean): faces, facets,
+  edges and rank. [`TriangulationSections`](TopComb/Polytopes/TriangulationSections.lean): vertices as
+  integrals. [`DiagonalExchange`](TopComb/Subdivisions/DiagonalExchange.lean): the exchange of a
+  diagonal in a triangulation of a polygon.
+* [`MappingPolytopes`](TopComb/Polytopes/MappingPolytopes.lean): the polytope of the affine maps
+  between two polytopes; [`StochasticMatrices`](TopComb/Polytopes/StochasticMatrices.lean): maps
+  between simplices.
+* The upper bound theorem with the cases of equality.
+  [`UpperBoundEquality`](TopComb/Polytopes/UpperBoundEquality.lean): equality for polytopes, and
+  neighborly polytopes ([`NeighborlyFaceNumbers`](TopComb/Polytopes/NeighborlyFaceNumbers.lean),
+  [`VertexStarShellings`](TopComb/Polytopes/VertexStarShellings.lean)).
+  [`SimplicialPerturbations`](TopComb/Polytopes/SimplicialPerturbations.lean): perturbations of the
+  vertices to a simplicial polytope with at least as many faces
+  ([`PerturbedFaces`](TopComb/Polytopes/PerturbedFaces.lean),
+  [`RepresentedFaces`](TopComb/Polytopes/RepresentedFaces.lean)).
+  [`FaceNumbers/CyclicFaceNumbers`](TopComb/FaceNumbers/CyclicFaceNumbers.lean): the face numbers of
+  cyclic polytopes and the bound of R. Seidel.
+* The equations of Dehn and Sommerville for f-vectors.
+  [`FaceNumbers/BinomialTransform`](TopComb/FaceNumbers/BinomialTransform.lean),
+  [`FaceNumbers/DehnSommervilleForms`](TopComb/FaceNumbers/DehnSommervilleForms.lean),
+  [`DehnSommervilleComplete`](TopComb/Polytopes/DehnSommervilleComplete.lean): they span all linear
+  relations between the face numbers of simplicial `d`-polytopes.
+  [`FaceNumbers/VertexLinks`](TopComb/FaceNumbers/VertexLinks.lean): the sum of the h-vectors of the
+  links of the vertices.
+* f-vectors and h-vectors of simplicial complexes.
+* The f-vectors of simplicial polytopes.
+  [`McMullenCorrespondence`](TopComb/Polytopes/McMullenCorrespondence.lean): the bijection between
+  M-sequences and f-vectors by the matrix `M_d`
+  ([`FaceNumbers/GVectorMatrix`](TopComb/FaceNumbers/GVectorMatrix.lean),
+  [`FaceNumbers/GVectorMatrixRows`](TopComb/FaceNumbers/GVectorMatrixRows.lean)), with the lower and
+  the upper bound. [`FaceVector`](TopComb/Polytopes/FaceVector.lean): the f-vector of a polytope.
+  [`UnimodalFaceVectors`](TopComb/Polytopes/UnimodalFaceVectors.lean),
+  [`FaceNumbers/Unimodality`](TopComb/FaceNumbers/Unimodality.lean),
+  [`FaceNumbers/MSequenceFamilies`](TopComb/FaceNumbers/MSequenceFamilies.lean): the theorem of
+  A. Björner on their shape, and unimodality in dimension at most 10.
+* f-vectors and h-vectors of simplicial complexes.
+  [`FaceNumbers/SpernerRatio`](TopComb/FaceNumbers/SpernerRatio.lean): the inequality of E. Sperner
+  for `f_k / f_(k-1)`, and the upper bound theorem for complexes with many vertices.
+  [`AlgebraicShifting/CompressedComplexes`](TopComb/AlgebraicShifting/CompressedComplexes.lean): the
+  theorem of J. B. Kruskal and G. O. H. Katona by compressed complexes.
+  [`FaceNumbers/MSequences`](TopComb/FaceNumbers/MSequences.lean): the h-vectors of Cohen–Macaulay and
+  of shellable complexes are M-sequences.
+* The theorem of F. S. Macaulay by shellable complexes.
+  [`Shelling/ColexShelling`](TopComb/Shelling/ColexShelling.lean): families of sets that are shelled
+  by the colexicographic order.
+  [`SimplicialPolytopes/MultisetSegments`](TopComb/SimplicialPolytopes/MultisetSegments.lean): the
+  order on multisets.
+  [`SimplicialPolytopes/MulticomplexShelling`](TopComb/SimplicialPolytopes/MulticomplexShelling.lean),
+  [`SimplicialPolytopes/MultisetMulticomplexes`](TopComb/SimplicialPolytopes/MultisetMulticomplexes.lean):
+  the shellable complex of a compressed multicomplex.
+* [`AffineIsomorphism`](TopComb/Polytopes/AffineIsomorphism.lean): affinely isomorphic polytopes and
+  their faces.
+* Constructions. [`Joins`](TopComb/Polytopes/Joins.lean): joins of skew polytopes and pyramids.
+  [`ProductFaces`](TopComb/Polytopes/ProductFaces.lean), [`PiFaces`](TopComb/Polytopes/PiFaces.lean):
+  faces, face numbers and facets of products. [`FreeSums`](TopComb/Polytopes/FreeSums.lean),
+  [`Bipyramids`](TopComb/Polytopes/Bipyramids.lean),
+  [`FreeSumPolarity`](TopComb/Polytopes/FreeSumPolarity.lean): the faces of free sums and their
+  polarity with products. [`Crosspolytopes`](TopComb/Polytopes/Crosspolytopes.lean),
+  [`GenericPolytopes`](TopComb/Polytopes/GenericPolytopes.lean),
+  [`ProductOfTriangles`](TopComb/Polytopes/ProductOfTriangles.lean),
+  [`OrderIsoExtension`](TopComb/Polytopes/OrderIsoExtension.lean).
+  [`PolygonTypes`](TopComb/Polytopes/PolygonTypes.lean): the graph of a polygon is a cycle, and the
+  number of vertices determines the combinatorial type.
+* Special polytopes. [`CyclicTypes`](TopComb/Polytopes/CyclicTypes.lean): the combinatorial type of
+  a cyclic polytope does not depend on the parameters.
+  [`NeighborlyPolytopes`](TopComb/Polytopes/NeighborlyPolytopes.lean): a `k`-neighborly polytope of
+  dimension less than `2k` is a simplex.
+  [`SimpleTightSystems`](TopComb/Polytopes/SimpleTightSystems.lean): permutohedra, nestohedra and
+  associahedra are simple. [`PermutohedronEdges`](TopComb/Polytopes/PermutohedronEdges.lean),
+  [`Hypersimplices`](TopComb/Polytopes/Hypersimplices.lean): vertices, dimension and facets.
+  [`BirkhoffFacets`](TopComb/Polytopes/BirkhoffFacets.lean): the polytope of doubly stochastic
+  matrices has dimension `(d - 1)²` and, for `d ≥ 3`, `d²` facets.
+  [`CentralSymmetry`](TopComb/Polytopes/CentralSymmetry.lean): affine images of simplices,
+  crosspolytopes and cubes.
+* Shellings of polytopes, for `TopComb.CellShelling.IsShelling`.
+  [`LineShellings`](TopComb/Polytopes/LineShellings.lean): the order of the facets along a line.
+  [`LineShellingExistence`](TopComb/Polytopes/LineShellingExistence.lean): shellings with prescribed
+  first and last facets, with the facets through a face first, or with the facets visible from a
+  point first. [`PartialShellings`](TopComb/Polytopes/PartialShellings.lean): Euler characteristics
+  of partial shellings. [`CubeShellings`](TopComb/Polytopes/CubeShellings.lean): all shellings of the
+  boundary of a cube. [`NormalizedFunctionals`](TopComb/Polytopes/NormalizedFunctionals.lean),
+  [`CubeFaceLattice`](TopComb/Polytopes/CubeFaceLattice.lean),
+  [`StarsAndLinks`](TopComb/Polytopes/StarsAndLinks.lean).
+* Shellings of cell complexes. [`Shelling/ThinReversal`](TopComb/Shelling/ThinReversal.lean): the
+  reverse of a shelling in thin posets.
+  [`Shelling/PartialShellings`](TopComb/Shelling/PartialShellings.lean),
+  [`Shelling/SimplicialCells`](TopComb/Shelling/SimplicialCells.lean): stars and links.
+  [`Shelling/GraphShellings`](TopComb/Shelling/GraphShellings.lean): the shellings of a connected
+  graph. [`Shelling/Partitionable`](TopComb/Shelling/Partitionable.lean): partitionable complexes and
+  their h-vectors. [`Shelling/DifferenceTable`](TopComb/Shelling/DifferenceTable.lean): the h-vector
+  by differences. [`Shelling/ShellingCertificates`](TopComb/Shelling/ShellingCertificates.lean):
+  finite checks.
+* Polyhedra in a vector space of finite dimension. [`VPolyhedron`](TopComb/Convex/VPolyhedron.lean):
+  the sums `conv V + cone Y` for finite sets are the intersections of finitely many half-spaces;
+  images, preimages, sums and intersections.
+  [`LinealitySpace`](TopComb/Convex/LinealitySpace.lean),
+  [`PolyhedronRecession`](TopComb/Convex/PolyhedronRecession.lean): lineality spaces, recession
+  cones and homogenizations. [`FourierMotzkin`](TopComb/Convex/FourierMotzkin.lean),
+  [`HyperplaneGenerators`](TopComb/Convex/HyperplaneGenerators.lean): elimination of a variable, and
+  generators of a section by a hyperplane.
+  [`ConicCaratheodory`](TopComb/Convex/ConicCaratheodory.lean): the theorem of Carathéodory with
+  the dimension of the cone or of the hull.
+  [`MatrixPolyhedron`](TopComb/Convex/MatrixPolyhedron.lean): the forms with matrices.
+* Projective transformations. [`ProjectiveMap`](TopComb/Convex/ProjectiveMap.lean): the partial map
+  `x ↦ (B x + z) / (a x + α)` of a linear map of `E × ℝ`, its domain, compositions and inverses.
+  [`ProjectiveTransformation`](TopComb/Convex/ProjectiveTransformation.lean): a hyperplane that does
+  not meet a convex set can be moved to infinity.
+  [`ProjectiveSubspace`](TopComb/Convex/ProjectiveSubspace.lean): images of affine subspaces.
+  [`ProjectiveEquivalence`](TopComb/Polytopes/ProjectiveEquivalence.lean): the image of a polytope is
+  a polytope with the same face lattice.
+  [`ConeFaceLattice`](TopComb/Polytopes/ConeFaceLattice.lean),
+  [`HomogenizationFaces`](TopComb/Polytopes/HomogenizationFaces.lean): the face lattice of a finitely
+  generated cone is that of a polytope; the faces of a polyhedron and of its homogenization.
 * Permutohedra, nestohedra and associahedra:
   [`Permutohedron`](TopComb/Polytopes/Permutohedron.lean),
   [`OrderedPartitions`](TopComb/Polytopes/OrderedPartitions.lean),
@@ -17600,6 +18226,8 @@ The audit is in `Audit/MonomialIdeals.lean`.
     stacked spheres, in dimension at least 3; with
     [`CliqueTrees`](TopComb/Rigidity/CliqueTrees.lean) and
     [`TightCycles`](TopComb/Rigidity/TightCycles.lean).
+  * [`Manifolds`](TopComb/Rigidity/Manifolds.lean): triangulated connected manifolds are normal
+    pseudomanifolds; Kalai's theorems on their graphs and face numbers.
 * Exterior algebraic shifting.
   [`AlgebraicShifting/Overview`](TopComb/AlgebraicShifting/Overview.lean) gives an overview with
   examples.
@@ -17714,6 +18342,14 @@ The audit is in `Audit/PointConfigurations.lean`, `Audit/FiberPolytopes.lean`.
   gives the spectral gap `2 - 1 / μ` of a connected complex, its iteration, and the vanishing of the
   homology of pure complexes with connected links if the links of codimension two have large
   spectral gaps (`Laplacian.hZero_of_codimTwo_gap`).
+* `TopComb.Laplacian.GarlandInterlacing`, `TopComb.Laplacian.GarlandInterlacingPure`: Garland's
+  method for all eigenvalues (Lew, arXiv:2508.17279): the `i`-th eigenvalue of the Laplacian of a
+  weighted complex is bounded below by the `i`-th eigenvalue of the direct sum of the Laplacians of
+  the links of all faces of a fixed dimension, and the Betti numbers are at most the numbers of
+  small eigenvalues of the links (`Laplacian.finrank_redHom_le_sum_eigenvalueCount`). `FaceLinks`:
+  localization at faces of any dimension. `Compression`, `DirectSumSpectrum`: interlacing for
+  compressions, Weyl's inequalities, spectra of direct sums. The audit is
+  `Audit/GarlandInterlacing.lean`.
 * `TopComb.Laplacian.ProjectivePlane`: the spectral gap of the incidence graph of a projective
   plane, and `H̃_1 = 0` for complexes in which every edge lies in a triangle and the vertex links
   are such graphs.
@@ -17721,6 +18357,15 @@ The audit is in `Audit/PointConfigurations.lean`, `Audit/FiberPolytopes.lean`.
   Berger, Meshulam and of Lew on the smallest eigenvalues in consecutive degrees; homology of flag
   complexes and of independence complexes, bounds by vector representations, and the Hall type
   theorem for independent transversals (`Laplacian.exists_colorful_independent`).
+* `TopComb.Laplacian.IndependenceSpectrum`, `TopComb.Laplacian.IndependenceSpectrumHomology`: lower
+  bounds for all Laplacian eigenvalues of the independence complex of a graph by sums of Laplacian
+  eigenvalues of the graph, and bounds for the Betti numbers and the homological connectivity (Lew,
+  arXiv:2307.14496). They use the additive compounds of a matrix, whose eigenvalues are the sums of
+  `k` eigenvalues (`TopComb.LinearAlgebra.AdditiveCompoundSpectrum`), also for Merris' bound for
+  sums of eigenvalues (`AdditiveCompoundEigenvalues`, `AdditiveCompoundGraph`).
+  `QuadraticPacking`, `VectorRepresentation`, `NeighborhoodPacking`: bounds by fractional quadratic
+  packings, vector representations and packings of neighborhoods. The audit is
+  `Audit/IndependenceSpectrum.lean`.
 * `TopComb.Laplacian.FractionalWidth`: disjoint representatives of hypergraphs whose unions have
   large fractional width (`Laplacian.exists_disjoint_representatives`).
 * `TopComb.Laplacian.CauchyBinet`: the Cauchy–Binet formula with a diagonal matrix of weights, and
@@ -18292,6 +18937,29 @@ The audit is in `Audit/MomentAngleTor.lean`.
 
 The audit is in `Audit/SubcomplexBounds.lean`.
 
+### Cup products, tensor rank and periodic triangulations
+
+Lower bounds for numbers of simplices from nonzero products of cohomology classes, after S. Avvakumov
+and R. Karasev, arXiv:2509.22333.
+* `TensorRank/Basic`: the rank of a multilinear form (`tensorRank`), and of the determinant
+  (`detRank K n`). `TensorRank/DeterminantBound`: `detRank K n ≥ n ^ (n - 1) / (n - 1)!` in
+  characteristic zero. `TensorRank/WedgeContraction`: exterior multiplication and contraction.
+* `OrderedCellComplexes/CochainValues`, `CupProducts`: singular cohomology classes of a trisp by
+  their values on its simplices, and products of `n` classes.
+* `OrderedCellComplexes/ModTwoBound`, `DeterminantBound`: at least `2 ^ n` cells for `n` classes
+  modulo two with nonzero product, and at least `detRank ℝ n` cells for real classes of the same odd
+  degree. `Examples`, `ProductSpaces`, `PowerClasses`, `ProjectiveSharpness`: tori, projective
+  spaces and products of spheres; the bound is attained for real projective spaces, by a complex
+  with the least possible number of vertices.
+* `PeriodicTriangulations/TorusBound`: a triangulation of `ℝⁿ` invariant under `ℤⁿ` has at least
+  `detRank ℝ n` orbits of simplices of dimension `n`.
+* `PeriodicTriangulations/Standard`, `StaircaseSimplices`, `IntegerSublattice`, `Quotients`,
+  `VertexCount`, `TorusTriangulations`: the standard triangulation of `ℝⁿ` on the integer points and
+  its quotients by sublattices; a crystallization of the torus with `n + 1` vertices and a
+  triangulation with `2 ^ (n + 1) - 1` vertices, the least number for such quotients.
+
+The audit is in `Audit/PeriodicTriangulations.lean`.
+
 ### Kühnel's bounds for triangulated manifolds
 
 * `TopComb.KuehnelBounds` (entry module `Overview`): **Kühnel's bounds**
@@ -18375,16 +19043,54 @@ The audit is in `Audit/EmbeddedComplexes.lean`.
 
 The audit is in `Audit/HomologyInference.lean`.
 
+### Convexity spaces
+
+`TopComb.AbstractConvexity`: families of sets that are closed under intersections, in the form
+`Convex.ClosureSpace X` of the vendored PaperLib. The first modules assume only that the Radon number
+is bounded (Holmsen and Lee, *Radon numbers and the fractional Helly theorem*, arXiv:1903.01068).
+Audit: `Audit/ConvexitySpaces.lean`.
+* `Basic`, `Euclidean`: induced convexities; the convex sets of a real vector space.
+* `PartitionNumber`: Jamison's bound for the partition numbers. `Helly`: Levi's inequality.
+  `ColorfulHelly`: a colorful Helly theorem.
+* `FractionalHelly`: the fractional Helly theorem, from the theorem on large cliques in uniform
+  hypergraphs without a complete tuple of missing edges (`Combinatorics/CompleteMissingTuples`).
+* `SelectionLemma`, `WeakNets`, `PQ`: a point in a positive fraction of the hulls, weak ε-nets, and
+  the (p, q)-theorem.
+* `Halfspace`, `WeakColorfulHelly`, `SeparableFractionalHelly`: halfspaces, separable spaces and the
+  dual VC dimension. If the Radon number is finite and the halfspaces of a separable space have dual
+  VC dimension at most `d`, the fractional Helly number is at most `d + 1` (Holmsen and Patáková,
+  arXiv:2412.01445). The combinatorial part is `Combinatorics/DenseBoxes`: a dense set of `k`-tuples
+  contains many boxes. `BoxConvexity`: the fractional Helly number of boxes in `ℝᵈ` is `d + 1`.
+  `PolynomialConvexity`: sets defined by quadratic inequalities realize all finite intersection
+  patterns. Audit: `Audit/SeparableConvexity.lean`.
+* `ConvexPosition`, `StrongHelly`, `Breadth`, `StrongColorful`: ten equivalent conditions on the
+  convex sets, among them bounds for the VC dimension and for the strong Helly, Carathéodory and
+  Radon numbers; relations with the breadth; strong colorful Carathéodory and colorful Tverberg
+  theorems (Cho, Holmsen, Jung and Liu, arXiv:2607.29403).
+* `SeparableTverberg`, `BoxTverberg`: a linear bound for the partition numbers of separable spaces,
+  from many disjoint ε-nets (`Piercing/ManyNets`). `TverbergCounterexample`,
+  `TverbergCounterexampleRadon`: finite spaces with Radon number `4` and `r_t ≥ 3t - 1`.
+  Audit: `Audit/StrongInvariants.lean`.
+
 ### Piercing convex sets; crossings and incidences
 
 * `Piercing/Duality`: the fractional transversal number of a finite family of sets is its fractional
   matching number; the minimax theorem for matrices.
 * `Piercing/WeakNets`: weak ε-nets for convex sets (Alon, Bárány, Füredi, Kleitman).
 * `Piercing/PQ`: the (p, q)-theorem of Alon and Kleitman, for finite families of convex sets and for
-  infinite families of compact convex sets.
+  infinite families of compact convex sets; families whose subfamilies are pierced by few points.
 * `Piercing/RandomFunctions`: moments and a Chebyshev bound for random functions of finite sets.
 * `Piercing/EpsilonNets`: ε-nets for set systems of bounded VC dimension (Haussler, Welzl).
 * `Piercing/Overview`: overview of the piercing theorems, with an example.
+* `Piercing/FractionalHellyProperty`, `Piercing/SelectionToNets`, `Piercing/PQFractionalHelly`: for
+  families of arbitrary sets, weak ε-nets from a selection lemma, and the (p, q)-theorem from a
+  fractional Helly property and a selection lemma.
+* `Piercing/RectangleTheorems`: a finite family of axis-parallel rectangles with at most `k` pairwise
+  disjoint members is pierced by at most `c k` points, `c < 1.6 · 10¹¹` (S. Zerbib,
+  arXiv:2612.25000). `Piercing/RectangleDepth`: a family of depth `D` has at most `1327104 D k`
+  members. The other modules `Piercing/Rectangle*`, `Piercing/DepthToPiercing`,
+  `Piercing/DisjointBoxes`, `Piercing/RandomBoxes` and `Piercing/SamplesMissingMatchings` contain
+  the steps of the proof. Audit: `Audit/RectanglePiercing.lean`.
 * `Incidences/Drawing`: drawings of multigraphs with crossings; `cr ≥ e - 3 v + 6`.
 * `Incidences/CrossingLemma`: the crossing lemma, also for multigraphs.
 * `Incidences/StraightLine`: drawings with straight edges; comparison with the crossing pairs of
@@ -19023,6 +19729,21 @@ The audit is in `Audit/FixedPointTheorems.lean`.
 
 * `ColoredTverberg/BaranyLarman` The conjecture of Bárány and Larman on `n` rainbow simplices with a
   common point, for `n` points of each color, in the cases `n = 2`, `n + 1` prime and `d = 1`.
+* `ColoredTverberg/BaranyLarmanPrime` The topological theorem of Bárány–Larman type for a prime
+  number `p` of points in each of `d + 1` colors (P. Soberón, *The topological Bárány–Larman
+  conjecture for prime numbers*, arXiv:2609.37876): `exists_rainbow_faces_of_prime` for continuous
+  maps, `exists_rainbow_simplices_of_prime` and further forms for convex hulls.
+* `ColoredTverberg/SkeletonTverberg` The passage from a complex to its `d`-skeleton in
+  Tverberg-type theorems for maps to `ℝ^d` (`exists_partition_skel`), and the optimal colored
+  Tverberg theorem on the `d`-skeleton (`optimal_colored_tverberg_skel`).
+* `ColoredTverberg/RainbowExtension` A map from the `d`-skeleton of the complex with one additional
+  vertex of a color to the rainbow complex (`exists_map_doubledColor_skel`).
+* `ColoredTverberg/FourParts/` For every `d ≥ 3`, `3d + 4` points in `ℝ^d` in `d + 1` colors with
+  three points and one color with one point, without a colored Tverberg partition into four parts
+  (`exists_points_forall_not_isTverbergTuple_four`; Section 3 of arXiv:2609.37876). So the
+  hypothesis that the number of parts is a prime cannot be omitted in `optimal_colored_tverberg`
+  (`not_optimal_colored_tverberg_four`). The example with 13 points in `ℝ³` is checked by the
+  kernel with 102 quadruples of affine functions with sum zero.
 * `Necklace/CutSets` The necklace theorem of Alon and West with a division as a set of places of the
   cuts and a map of the beads to the piles; the lower bound for beads that appear contiguously.
 * `OrientedMatroid/InvolutionCircuits` Oriented matroids by circuits on a set with an involution
@@ -19034,7 +19755,8 @@ The audit is in `Audit/FixedPointTheorems.lean`.
   Folkman and Lawrence: closed sides in the sphere `S^{r-1}` whose intersections are spheres and
   balls, and the circuits as minimal covers by hemispheres.
 
-The audit is in `Audit/BaranyLarmanPrimes.lean`, `Audit/NecklaceCutSets.lean`, `Audit/InvolutionOrientedMatroids.lean`.
+The audit is in `Audit/BaranyLarmanPrimes.lean`, `Audit/TopologicalBaranyLarman.lean`,
+`Audit/NecklaceCutSets.lean`, `Audit/InvolutionOrientedMatroids.lean`.
 
 ### Curvature of cones
 
@@ -19577,6 +20299,7 @@ The audit is in `Audit/AlexandrovLimits.lean`.
     covectors and cells. `BallPairs`, `SphereBalls`: balls with boundary, cones, gluing.
   * `Model`, `Representation`: polyhedral spheres as arrangements in the unit sphere.
   * `SignedIsomorphisms`: isomorphisms of oriented matroids, for covectors and for `(E, *, 𝒞)`.
+  * `LinearArrangements`: arrangements of great spheres and stretchable arrangements.
 
 The audit is in `Audit/PseudosphereArrangements.lean`.
 
@@ -19849,3 +20572,1019 @@ The audit is in `Audit/SimpleHomotopyTypes.lean`.
     finite families.
 
 The audit is in `Audit/LocalGluing.lean`.
+
+### Convex equipartitions
+
+* `ConvexEquipartitions/ModelMapExistence`: equivariant maps between the configuration space of `n`
+  points in `ℝ^d` and the order complex of its cells (`isSrMap_modelMap`, `isSrMap_cellPoint`), a
+  free complex of dimension at most `(d - 1)(n - 1)` (`card_le_of_mem_cellComplex`); for `n` not a
+  prime power, an `𝔖_n`-map from the configuration space to `S(W_n^{⊕(d-1)})`
+  (`exists_isSrMap_injective_SW`, `exists_isSrMap_conf_SW`; the existence half of Theorem 1.2 of
+  Blagojević and Ziegler, *Convex equipartitions via equivariant obstruction theory*).
+* `ConvexEquipartitions/ModelMapCounts`: the cells correspond to a permutation with an index less
+  than `d` for each gap (`gapCellEquiv`); there are `n!` vertices, `n!` facets and `(n - 1) n!`
+  ridges (`card_cellDim_eq_zero`, `card_cellDim_eq_top`, `card_cellDim_eq_ridge`).
+
+The audit is in `Audit/ConvexEquipartitionsModelMap.lean`.
+
+### Perimeter and surface area of convex bodies
+
+* `ConvexSurfaceArea/`: perimeter and surface area of convex sets in a Euclidean space of
+  dimension `d`. `surfaceArea C` is the `(d - 1)`-dimensional Hausdorff measure `μHE[d - 1]` of
+  the frontier, normalized so that a unit cube has measure one; in the plane it is the length of
+  the boundary curve (`surfaceArea_eq_eVariationOn`).
+* `surfaceArea_mono`: a convex set inside a bounded set has at most the same surface area.
+  `surfaceArea_ne_top`, `surfaceArea_pos`, `surfaceArea_homothety_image`, `surfaceArea_vadd`:
+  finiteness, positivity, scaling, translations.
+* `continuousOn_toReal_surfaceArea_convexBody`, `tendsto_toReal_surfaceArea`: continuity in the
+  Hausdorff distance at the convex bodies with an interior point, with explicit bounds in
+  `mul_surfaceArea_le_of_hausdorffDist_le` and `surfaceArea_le_mul_of_hausdorffDist_le`.
+* `surfaceArea_closedBall`, `toReal_surfaceArea_closedInterior`,
+  `toReal_surfaceArea_convexHull_triangle`: balls, simplices (sum of the volumes of the facets)
+  and triangles (sum of the three sides).
+
+The audit is in `Audit/ConvexSurfaceArea.lean`.
+
+### Necessity of the primary obstruction
+
+* `TopObstruction/Necessity.lean`: if an equivariant map `|K| → V ∖ 0` exists, the obstruction
+  cochain of every equivariant map without zeros on the faces with at most `dim V` vertices is the
+  coboundary of an equivariant alternating cochain (`exists_isEqv_cobdry_eq_obs_of_freeCx`);
+  `exists_isEqv_cobdry_eq_obs` is the form relative to an invariant subcomplex `L` for actions
+  that are free outside `L` (`RelFreeCx`). The cochain is given by the degrees of a straight
+  homotopy (`homotopyCochain`, `cobdry_homotopyCochain`).
+* `TopObstruction/NecessityCollar.lean`: the degree of a map on a simplex as an alternating sum of
+  the degrees of a straight homotopy on the facets (`brouwerDegree_eq_sum_cylDeg`).
+* `TopObstruction/NecessityGeneric.lean`: equivariant maps are close to differentiable ones
+  (`exists_differentiable_equivariant_approx`), and after a small equivariant perturbation the
+  segments between two maps avoid `0` on the faces with fewer than `dim V` vertices
+  (`exists_generic_homotopy`).
+* `TopObstruction/NecessityCriterion.lean`: for generic vertex values, an equivariant map to
+  `V ∖ 0` exists iff the orientation cochain is the coboundary of an equivariant alternating
+  cochain (`exists_equivariant_ne_zero_iff`).
+
+The audit is in `Audit/TopObstructionNecessity.lean`.
+
+### Power diagrams with cells of equal measure
+
+* **Power diagrams with prescribed measures of the cells** (`PowerDiagrams/`): for a finite
+  measure `μ` with a density on a Euclidean space, different sites and positive numbers with the sum
+  `μ E` there are weights such that the cells have these measures
+  (`PowerDiagrams.exists_measure_powerCell_eq`). The cells are unique up to null sets and depend
+  continuously on the sites, their measures and `μ`
+  (`PowerDiagrams.measure_symmDiff_powerCell_eq_zero`,
+  `PowerDiagrams.tendsto_measure_symmDiff_powerCell_of_etvDist`); for a convex support also the
+  weights with sum zero are unique and continuous (`PowerDiagrams.existsUnique_weights`,
+  `PowerDiagrams.exists_continuous_weights`).
+* **The space of convex partitions with parts of equal measure** (`EqualMeasurePartition μ ι`), with
+  the distance `∑ i, μ (P i ∆ Q i)`, and continuous equivariant maps from and to the configurations of
+  different points (`EqualMeasurePartition.continuous_ofSites`,
+  `EqualMeasurePartition.continuous_toSites`, `EqualMeasurePartition.exists_equivariant_iff`).
+* **Convex bodies: convergence in measure and in the Hausdorff distance agree** for bodies in the
+  support of `μ` with a limit with interior points (`ConvexConvergence.tendsto_convexBody_iff`). The
+  parts of equal measure of a convex body depend continuously on the body and the sites
+  (`FullBody.continuous_equalPart`).
+
+The audit is in `Audit/PowerDiagrams.lean`.
+
+### Equivariant maps on the cells of configuration spaces: a prime power number of points
+
+* `ConvexEquipartitions/TopChainFan`: conical stratifications of a real vector space over a finite
+  poset; every vector is a positive combination over exactly one chain of strata
+* `ConvexEquipartitions/{TopChainBoundary,TopChainStrata,BoundaryOrbits}`: the signed chain of the
+  maximal chains above a minimal cell of the configuration space, its boundary, and the binomial
+  coefficients (Lemma 4.2 of Blagojević–Ziegler)
+* `ConvexEquipartitions/{TopChainSuspension,TopChainValue}`: the suspension of the complex of cells,
+  the suspended chain, and its value ±1 on a simplexwise linear equivariant map
+* `ConvexEquipartitions/BoundaryZeros`: for a prime power `n`, an equivariant map from the suspension
+  to `W_n^{⊕c} × ℝ` with opposite signs at the two poles has a zero
+
+The audit is in `Audit/ConvexEquipartitionsTopChain.lean`.
+
+### Equivariant maps from configuration spaces: Theorem 1.2 of Blagojević and Ziegler
+
+* `ConvexEquipartitions/PrimePowerMaps`: Theorem 1.2 of Blagojević–Ziegler: an equivariant map from
+  `F(ℝ^d, n)` to the sphere of `W_n^{⊕(d-1)}` exists if and only if `n` is not a prime power
+* `ConvexEquipartitions/PrimePowerZeros`: the zero property of Akopyan–Avvakumov–Karasev for maps on
+  `F(ℝ^d, n) × [0, 1]`, for prime powers `n`
+
+The audit is in `Audit/ConvexEquipartitionsPrimePowers.lean`.
+
+### Convex fair partitions into any number of parts
+
+* `ConvexEquipartitions/FairPartitions`: Theorems 1.1 and 7.1 of A. Akopyan, S. Avvakumov and R.
+  Karasev, *Convex fair partitions into an arbitrary number of pieces* (arXiv:1804.03057): for `d ≥
+  2` and every `m ≥ 1` a convex body in dimension `d` is a union of `m` convex bodies with disjoint
+  interiors, equal values of `d - 1` measures with densities and of one continuous function
+  (`exists_convex_fair_partition`), for instance the surface area; equal area and perimeter in the
+  plane (`exists_convex_partition_area_perimeter`).
+* `ConvexEquipartitions/FairSeparation`: separating sets in `X × (-1, 1)`, which play the role of
+  multivalued functions, and the step from the parts to the whole (`IsSeparating.equalPartsSet`).
+* `ConvexEquipartitions/FairSignedDistance`: a closed set that separates two sets in a locally path
+  connected metric space is the zero set of a continuous function with opposite signs on them.
+* `ConvexEquipartitions/FairPrimeFactors`, `FairLimits`: `IsEqualPartition`, partitions of the
+  parts, limits of convex partitions, Blaschke's selection theorem for `ConvexBody`
+  (`isCompact_setOf_convexBody_subset`).
+
+The audit is in `Audit/ConvexFairPartitions.lean`.
+
+### Convex equipartitions: Theorems 1.3 and 1.4 of Blagojević and Ziegler
+
+* **Convex equipartitions** (`ConvexEquipartitions/PartitionTheorems`, `…/PartitionFunctions`):
+  Theorems 1.3 and 1.4 of Blagojević and Ziegler, arXiv:1202.5504. For `n` a prime power and `d ≥ 2`,
+  some partition of `ℝ^d` into `n` convex sets of equal measure equalizes `d - 1` given continuous
+  functions of convex bodies (`exists_partition_convexBody_forall_eq`). For `n ≥ 2` and `d ≥ 2`, any
+  `d - 1` continuous equivariant functions on the space of these partitions can be equalized if and
+  only if `n` is a prime power (`forall_exists_partition_iff_isPrimePow`).
+* **Equal area and equal perimeter** (`ConvexEquipartitions/PartitionTheorems`): for `n` a prime
+  power, every convex body in the plane with interior points has a partition into `n` convex bodies
+  of equal area and equal perimeter (`exists_convexBodies_equal_area_perimeter`, for polygons
+  `exists_convexBodies_equal_area_perimeter_polygon`).
+
+The audit is in `Audit/ConvexEquipartitionsFunctions.lean`, `Audit/ConvexEquipartitionsPartitions.lean`.
+
+### Configuration spaces: equivariant strong deformation retraction onto a finite complex
+
+* `ConvexEquipartitions/ModelRetractOverview`: the configuration space of `n ≥ 2` points in `ℝ^d`
+  has an equivariant strong deformation retraction onto a simplicial complex in `W_n^{⊕d}`, the
+  realization of the order complex of its poset of cells, of dimension `(d - 1)(n - 1)`, with `n!`
+  vertices, `n!` facets and `(n - 1) n!` ridges of the poset of cells
+  (`exists_equivariant_strongDeformationRetract`; Theorem 3.13 of Blagojević and Ziegler, *Convex
+  equipartitions via equivariant obstruction theory*, without the regular CW structure);
+  `exists_homotopyRel_cellModel_conf` is the form for `Conf n d`.
+* `ConvexEquipartitions/ModelRetractMap`: the same for every equivariant choice of one configuration
+  in each cell (`cellModel`, `modelDeformation`); each configuration moves on a segment within its
+  cell.
+
+The audit is in `Audit/ConvexEquipartitionsRetract.lean`.
+
+### Equivariant maps from configuration spaces for subgroups of the symmetric group
+
+* `ConvexEquipartitions/SubgroupMaps`: for a power `n` of a prime `p`, `d ≥ 2` and `H ≤ 𝔖_n` of index
+  prime to `p` there is no `H`-map from `F(ℝ^d, n)` to `S(W_n^{⊕(d-1)})`
+  (`not_exists_isSubgroupMap_conf_SW`); the cases of a Sylow subgroup (Corollary 4.6 of
+  Blagojević–Ziegler, arXiv:1202.5504) and of `ℤ/p ≤ 𝔖_p` (Theorem 8.3 of Blagojević–Lück–Ziegler,
+  arXiv:1207.2852); calculus of `IsSubgroupMap`
+* `ConvexEquipartitions/BlockSystemMaps`: an `H`-map from `F(ℝ^d, n)` to `S(W_n^{⊕(d-1)})` exists for
+  every `d ≥ 2` if `H` preserves an equivalence relation on the points with at least two classes and
+  every element of `H` of prime order moves some point within its class
+  (`exists_isSubgroupMap_conf_SW_of_setoid`)
+* `ConvexEquipartitions/CyclicMaps`: for `d, n ≥ 2` a `ℤ/n`-map from `F(ℝ^d, n)` to
+  `S(W_n^{⊕(d-1)})` exists if and only if `n` is not a prime
+  (`exists_isSubgroupMap_finRotate_conf_SW_iff`; Theorem 8.6 of Blagojević–Lück–Ziegler)
+
+The audit is in `Audit/ConvexEquipartitionsSubgroups.lean`.
+
+### The Lusternik–Schnirelmann category of configuration spaces
+
+* `ConfigurationCategory/Overview`: the Lusternik–Schnirelmann category of configuration spaces
+  (Sections 5 and 8.2 of Blagojević, Lück and Ziegler, *Equivariant topology of configuration
+  spaces*): `cat(F(ℝ^d, n)/𝔖_n) = (d - 1)(n - 1)` for a prime power `n` and `d ≥ 2`
+  (`normalizedLSCategory_unorderedConfiguration`), and the lower bound for `F(M, n)/𝔖_n` for a
+  Hausdorff space `M` with an injective continuous map `ℝ^d → M`.
+* `ConfigurationCategory/MissingMaps`: if there is no `G`-map `X → W ∖ 0`, then `cat(Y/G) ≥ dim W`
+  for every free Hausdorff `G`-space `Y` with a `G`-map `X → Y`, for a finite group `G`.
+* `ConfigurationCategory/CellularCategory`: the category of a connected CW complex is at most its
+  dimension; `cat(X/G) = dim W` for free `G`-CW complexes `X` of dimension at most `dim W` without a
+  `G`-map to `S(W)`.
+* `ConfigurationCategory/SimplicialCategory`: the same for finite simplicial complexes.
+* `ConfigurationCategory/OrbitCovering`: genus, sectional category and category for free actions of
+  finite groups, without conditions of normality.
+
+The audit is in `Audit/ConfigurationCategory.lean`.
+
+### Zeros of complex homogeneous polynomials on the unit sphere
+
+* `TopComb.PolynomialPlanks.ComplexMaxPrinciple`: the maximum principle for products of real powers
+  `∏ j, ‖f j z‖ ^ u j` of absolute values of holomorphic functions, `u j ≥ 0`, on bounded sets
+  (`prod_rpow_norm_le_of_forall_mem_frontier`).
+* `TopComb.PolynomialPlanks.ComplexSphere`: zeros of complex homogeneous polynomials and maxima on
+  the unit sphere (A. Glazyrin, R. Karasev, A. Polyanskii, arXiv:2112.05382, Theorems 1.2 and
+  1.10 and Lemma 3.1; method of O. Ortega-Moreno): `arcsin_le_angle_of_forall_prod_le`,
+  `arcsin_one_div_sqrt_le_angle_of_forall_norm_eval_le`, the form with Euclidean distances
+  `le_dist_of_forall_prod_le`, and K. Ball's complex plank theorem for finitely many planks
+  (`exists_forall_le_norm_inner`).
+
+The audit is in `Audit/PolynomialPlanksComplex.lean`.
+
+### Zeros of real polynomials on the sphere
+
+* `PolynomialPlanks/TrigZeros.lean`: real trigonometric polynomials of degree at most `n`
+  (`trigPolySpace`), at most `2n` zeros in a period, and the comparison `cos (n t) ≤ f t` on
+  `|t| ≤ π/n` if `|f| ≤ 1 = f 0`, with its equality case.
+* `PolynomialPlanks/Sphere.lean`: if `|P|`, for a real polynomial `P` of degree at most `n`, is
+  maximal on the unit sphere at `p` and `P(p) ≠ 0`, then every zero of `P` on the sphere has angle at
+  least `π/(2n)` with `p` (Glazyrin–Karasev–Polyanskii, arXiv:2112.05382, Theorem 1.1, after Zhao).
+* `PolynomialPlanks/SphereEquality.lean`: the equality case (Theorem 1.3 and Lemma 2.1 there): `2n`
+  zeros and `2n` maxima that alternate at distance `π/(2n)` on a great circle.
+
+The audit is in `Audit/PolynomialPlanksSphere.lean`.
+
+### Covering the sphere by spherical segments
+
+* `PolynomialPlanks/Segments.lean`: finitely or countably many spherical segments (closed angular
+  neighbourhoods of hyperplane sections) that cover the unit sphere of a Euclidean space of
+  dimension at least two have total width at least `π` (`pi_le_sum_width_of_sphere_subset`,
+  `pi_le_tsum_width_of_sphere_subset`; Corollary 1.15 of Glazyrin, Karasev and Polyanskii,
+  arXiv:2112.05382); parts between parallel hyperplanes
+  (`pi_le_sum_arccos_sub_arccos_of_sphere_subset`); the zone theorem conjectured by Fejes Tóth and
+  proved by Jiang and Polyanskii (`pi_le_sum_width_of_sphere_subset_zones`).
+* `PolynomialPlanks/WeakBall.lean`: if `(p, q)` maximizes `|P(x) P(y)|` on the unit sphere of
+  `ℝ^d × ℝ^d`, then `p` or `q` has distance at least `1 / (8n)` from all zeros of the polynomial `P`
+  of degree at most `n` (`one_div_le_dist_or_one_div_le_dist_of_forall_abs_eval_mul_eval_le`;
+  Theorem 1.4 of arXiv:2112.05382).
+
+The audit is in `Audit/PolynomialPlanksSegments.lean`.
+
+### Elementary abelian groups and induced cohomology: the generalized Dold theorem
+
+* `ElementaryAbelianIndex/{InducedModules,InducedCriterion}`: finite direct sums of representations
+  induced from proper subgroups, as decompositions into permuted summands without a fixed summand;
+  filtrations with such quotients, extensions; comparison with Mathlib's `Representation.ind`
+* `ElementaryAbelianIndex/{EquivariantValues,NilpotentClasses}`: a class of `H^*(BG; k)` that
+  vanishes on `EG ×_G G/H` for all proper subgroups `H` operates nilpotently on `H^*(BG; M)` for a
+  representation `M` with such a filtration
+* `ElementaryAbelianIndex/RestrictionClasses`: for `G = (ℤ/p)^k` a product of classes of nontrivial
+  characters with trivial restriction to all proper subgroups; multiplication by it is injective
+* `ElementaryAbelianIndex/RowZero`: the maps `H^s(BG; k) → E_r^{s,0}(X)` to the pages of the
+  Leray–Serre spectral sequence of the Borel construction, for every topological group `G`
+* `ElementaryAbelianIndex/{Differentials,Dold}`: the differentials into the row zero vanish up to
+  `E_{n+1}` if `H^q(X; 𝔽_p)`, `1 ≤ q ≤ n`, have such filtrations; injectivity of
+  `H^j(BG; 𝔽_p) → H^j(X_G; 𝔽_p)` for `j ≤ n + 1`; the generalized Dold theorem (Section 4 of
+  Blagojević–Lück–Ziegler, *Equivariant topology of configuration spaces*)
+* `ElementaryAbelianIndex/PartialIndex`: the partial Fadell–Husseini index, monotonicity
+* `ElementaryAbelianIndex/Overview`: the main results with worked examples
+
+The audit is in `Audit/ElementaryAbelianIndex.lean`.
+
+### Cohomology of configuration spaces as a sum over partitions
+
+* `ConfigurationCohomology/{SphereProduct,SectionComplement}`: the cohomology of `S^{e+1} × Y` and
+  of the complement of finitely many disjoint sections of `B × V → B`, for every space and every
+  ring
+* `ConfigurationCohomology/BlockConfiguration`: the space `F_π` of the families that are injective
+  on the blocks of a partition `π`, as a product over the blocks; the action of permutations
+* `ConfigurationCohomology/{ForestBasis,ForestPartition}`: the products of the classes of the
+  edges of forests are a basis of `H^*(F_π; R)`; the partition into the components of a forest
+* `ConfigurationCohomology/Decomposition`: `H^{(d-1)(n-j)}(F(ℝ^d, n); R)` is the direct sum of the
+  groups `H^{(d-1)(n-j)}(F_π; R)` over the partitions with `j` blocks; all other degrees vanish
+* `ConfigurationCohomology/{Equivariance,InducedCohomology}`: permutations permute the summands;
+  for a transitive `p`-group on `p^k` points the cohomology in the degrees between `0` and
+  `(d-1)(p^k - p^{k-1})` is a sum of representations induced from proper subgroups (Section 3 of
+  Blagojević–Lück–Ziegler, *Equivariant topology of configuration spaces*)
+* `ConfigurationCohomology/Overview`: the main results with worked examples
+
+The audit is in `Audit/ConfigurationCohomology.lean`.
+
+### Points of the ball far from the zeros of a polynomial; Bang's theorem for the ball
+
+* `TopComb.PolynomialPlanks.Ball`: for every nonzero real polynomial `P` of degree at most `n` some
+  point of the unit ball has distance at least `1/n` from all zeros of `P`. Some maximum of
+  `|P(x) G_n(|x|)|` on the ball is such a point, for an even analytic function `G_n` that does not
+  depend on `P` or on the dimension (A. Glazyrin, R. Karasev, A. Polyanskii, arXiv:2112.05382,
+  Theorem 1.5 and Corollary 1.7).
+* `TopComb.PolynomialPlanks.Bang`: Bang's plank theorem for the ball. Planks that cover a ball in a
+  finite-dimensional real inner product space have total width at least the diameter, for finite and
+  for countable families.
+* `TopComb.PolynomialPlanks.ChebyshevLimit`: the polynomials `(-1)^m T_{2m}(t/2m)` and
+  `(-1)^m T_{2m+1}(t/(2m+1))` converge to `cos t` and `sin t`, locally uniformly.
+
+The audit is in `Audit/PolynomialPlanksBall.lean`.
+
+### Powers of the product of linear forms over the field with two elements
+
+* `MassAssignments/Iota.lean`, `MassAssignments/IotaNumbers.lean`: the numbers `ι_k(m₁, …, m_k)` of
+  P. V. M. Blagojević and M. C. Crabb (arXiv:2303.01085), the largest `j` for which the `j`-th
+  power of the product `e_k` of the nonzero linear forms over `𝔽₂` is not in
+  `(x₁^{m₁}, …, x_k^{m_k})`: `EulerPowNotMem`, `iota`, `eulerPowNotMem_iff_le_iota`; Propositions
+  2.13 and 2.14 (`iota_two_pow_mul_add_one`, `le_iota_append`, `le_iota_two_iff`,
+  `two_pow_add_le_iota`, …), the degree bound `mul_iota_add_le_sum` and symmetry `iota_comp_perm`.
+* `MassAssignments/IotaRelations.lean`: normal forms in `R[x₁, …, x_k]` modulo monic relations
+  `p₁(x₁), …, p_k(x_k)` over any commutative ring (`reduce_eq_zero_iff`, `existsUnique_normalForm`,
+  `ker_eq_relIdeal`) and powers of `e_k` outside of this ideal (`EulerPowNotMemRel`,
+  `EulerPowNotMem.rel_of_map`).
+
+The audit is in `Audit/MassAssignmentsNumbers.lean`.
+
+### The Fadell–Husseini index of configuration spaces
+
+* `ConfigurationIndex/TupleAction`: a group `G` that acts on `ι` acts on the space `F(V, ι)` of the
+  injective families by `(g x)(i) = x(g⁻¹ i)`; for a transitive `p`-group on `p^k` points the
+  representation on `H^i(F(V, ι))`, `0 < i < (d-1)(p^k - p^{k-1})`, is filtered induced
+* `ConfigurationIndex/IndexIdeal`: the Fadell–Husseini index and the partial indices as ideals of
+  the cohomology ring of `BG`; the ideals `H^{≥ N}`
+* `ConfigurationIndex/Estimate`: for `(ℤ/p)^k` on `p^k` points of a vector space of dimension
+  `d ≥ 2` the index is contained in `H^{≥ (d-1)(p^k - p^{k-1}) + 1}`, and the partial indices are zero
+  up to the page `(d-1)(p^k - p^{k-1}) + 1` (Section 6 of Blagojević–Lück–Ziegler, *Equivariant
+  topology of configuration spaces*)
+* `ConfigurationIndex/{FreeOrbitVanishing,UpperBound}`: the Borel cohomology of a free action of a
+  finite group on an ENR vanishes above the dimension; for a faithful action of a finite group on `n`
+  points the index of `F(V, ι)` contains `H^{≥ (d-1)(n-1) + 1}`
+* `ConfigurationIndex/PrimeOrder`: the index of `F(ℝ^d, p)` for `ℤ/p` is `H^{≥ (d-1)(p-1) + 1}`; it is
+  `⟨t^d⟩` for `p = 2` and `⟨e t^m, t^{m+1}⟩`, `m = (d-1)(p-1)/2`, for odd `p`
+* `ConfigurationIndex/{ChangeOfGroup,Automorphisms}`: the index and all partial indices under maps
+  with `f(g x) = φ(g) f(x)`; those of `F(V, (ℤ/p)^k)` are invariant under `GL_k(ℤ/p)`
+* `ConfigurationIndex/Overview`: the smallest dimension of a free `ℤ/p`-ENR that receives a
+  `ℤ/p`-map from `F(ℝ^d, p)` is `(d-1)(p-1)`; worked examples
+
+The audit is in `Audit/ConfigurationIndex.lean`.
+
+### Coincidences of maps from spaces with an action of an elementary abelian group
+
+* `ConfigurationCoincidences/HighRows`: if `H^q(X; k) = 0` for `q > n`, the partial Fadell–Husseini
+  index `Index^r(X)`, `r ≥ n + 2`, is the kernel of `H^*(BG; k) → H^*(X_G; k)`
+* `ConfigurationCoincidences/{CosetConfigurations,CosetIndex}`: the `G`-space of the families
+  `G → ℝᵈ` that are injective on the left cosets of a subgroup `H`: its cohomology vanishes above the
+  degree `(d-1)(|G| - |G/H|)`, its Fourier coefficients, and its index for `G = (ℤ/p)^k`, `H ≠ 1`
+* `ConfigurationCoincidences/Coincidence`: the first coincidence theorem in Section 8.4 of
+  Blagojević–Lück–Ziegler, *Equivariant topology of configuration spaces*: `f x = f (g x)` for some
+  `x` and `g ≠ 1`, for maps `f : X → ℝᵈ` and `(ℤ/p)^k`-spaces `X` whose cohomology is filtered
+  induced up to the degree `(d-1)(p^k - p^{k-1})`; the element `g` can be found in any given
+  subgroup `H ≠ 1`
+* `ConfigurationCoincidences/ConfigurationSpaces`: the partial index of `F(ℝᵈ, p^k)` is zero up to
+  the page `(d-1)(p^k - p^{k-1}) + 1` and not zero on the next page; coincidences for maps
+  `F(ℝᵈ, p^k) → ℝᵉ`, which exist for all maps if and only if `e < d`
+* `ConfigurationCoincidences/Overview`: the main results with worked examples
+
+The audit is in `Audit/ConfigurationCoincidences.lean`.
+
+### Integrals over the spheres of a vector bundle and equal parts
+
+* `MassAssignments/IntegralContinuity.lean`: continuity of `t ↦ ∫ F t dμ` for a parameter in an
+  arbitrary topological space, if `(t, x) ↦ F t x` is continuous at almost every `(t₀, x)` and
+  locally dominated (`continuousAt_integral_of_ae_continuousAt`).
+* `MassAssignments/Orthants.lean`: the `2 ^ k` integrals over the sets of signs of `k` functions and
+  their components for the characters of `(ℤ/2)^k` (`signIntegral`, `two_pow_mul_setIntegral_orthant`,
+  `setIntegral_orthant_eq`).
+* `MassAssignments/UniformSphere.lean`: the surface measure of the unit sphere as the distribution of
+  `x / ‖x‖` for a standard Gaussian vector (`integral_sphere_eq_smul_integral_stdGaussian`), its
+  invariance under isometries, null sets of great spheres.
+* `MassAssignments/Integrals.lean`, `MassAssignments/SphereContinuity.lean`: integrals over the
+  spheres of a vector bundle and over their parts cut out by hyperplanes or by other functions
+  (`sphereIntegral`, `orthantIntegral`, `regionIntegral`), and their continuity over any base.
+* `MassAssignments/CharacterClasses.lean`: odd functions on a pullback of double covers: a function
+  without zeros that transforms by a character makes the class of the character vanish
+  (`sum_pull_w₁_eq_zero`); common zeros from a nonzero product (`exists_forall_eq_zero`).
+* `MassAssignments/Scheme.lean`, `MassAssignments/SphereScheme.lean`: the scheme of
+  P. V. M. Blagojević and M. C. Crabb, *Many partitions of mass assignments* (Doc. Math. 30, 2025,
+  arXiv:2303.01085): if the `j`-th power of the product of the nonzero linear forms in the classes
+  of `k` line bundles is not zero, then `j` functions on a sphere bundle have equal integrals over
+  the `2 ^ k` parts of one sphere cut out by `k` hyperplanes with normals in given subbundles
+  (`exists_orthantIntegral_eq`); the same for zero sets of other odd families of functions, for
+  instance homogeneous polynomials (`exists_regionIntegral_eq`), and for any finite measure space
+  (`exists_setIntegral_orthant_eq`).
+
+The audit is in `Audit/MassAssignmentsScheme.lean`.
+
+### Partitions of mass assignments by hyperplanes
+
+* `TopComb.MassAssignments.Overview`: partitions of mass assignments on vector bundles, after
+  P. V. M. Blagojević and M. C. Crabb, *Many partitions of mass assignments* (Doc. Math. 30, 2025).
+  Bundles are families of projections over any topological space.
+* `MassAssignments.Tower`: the fibre product `FibProj E` of the projective bundles of
+  `E(1), …, E(k)` as the quotient of a fibre product of sphere bundles by `{±1}^k`; the kernel of
+  `H*(X; 𝔽₂)[x₁, …, x_k] → H*(FibProj E; 𝔽₂)` is generated by the polynomials
+  `∑_s w_{n_r - s}(E(r)) x_r^s` (`FibProj.eval₂_eq_zero_iff`).
+* `MassAssignments.BundleIota`: the number `ι_k(E(1), …, E(k))`, its existence, monotonicity for
+  subbundles, and `ι_k(n₁, …, n_k) ≤ ι_k(E(1), …, E(k))`.
+* `MassAssignments.OneHyperplane`: `x^j = 0` on `P(E)` iff the dual Stiefel–Whitney classes `w̄_i(E)`,
+  `i > j - n`, vanish; `ι₁` of a bundle; `ι₁ = d - 1` for tautological bundles over Grassmannians.
+* `MassAssignments.Hyperplanes`: `j` functions on a sphere bundle are equiparted by `k` hyperplanes of
+  one fibre, with normals in prescribed subbundles, if `e_k^j` is not in the ideal of the relations;
+  one hyperplane; the spherical form of the theorem of Axelrod-Freed and Soberón.
+
+The audit is in `Audit/MassAssignmentsMain.lean`.
+
+### Mass assignments on the subspaces of a Euclidean space
+
+* `MassAssignments/TautologicalNonvanishing.lean`: for the tautological bundle `E` over the
+  Grassmannian of the `r`-dimensional subspaces of a space of dimension `n` the power
+  `w̄_{n-r}(E)^r` of the top dual Stiefel–Whitney class is not zero
+  (`Grassmannian.cls_dualSW_pow_ne_zero`); the step over a projective bundle is
+  `HasRank.sw_tautCompl_pow_ne_zero`.
+* `MassAssignments/TautologicalIdeal.lean`: polynomials over a field in the ideal generated by
+  polynomials `p_r(x_r)` over an algebra, if `p_r q_r = T^{N_r}` and `∏ q_r(0) ≠ 0`
+  (`map_mem_span_iff_of_mul_eq_X_pow`); the dual factor of the polynomial of the Stiefel–Whitney
+  classes (`HasRank.swPoly_mul_dual`).
+* `MassAssignments/Tautological.lean`, `TautologicalNumbers.lean`: the numbers `ι_k` of several
+  bundles from the numbers `ι₁` of the single bundles (`bundleIota_eq_iota`), and
+  `ι_k(E, …, E) = ι_k(d, …, d)` for tautological bundles (`bundleIota_tautological`), after
+  P. V. M. Blagojević, M. C. Crabb, *Many partitions of mass assignments*, Doc. Math. 30 (2025).
+* `MassAssignments/TautologicalPartitions.lean`: for `k ≤ ℓ ≤ d`, `j ≤ 2^t + r`, `0 ≤ r < 2^t` and
+  `d ≥ 2^{t+k-1} + r + 1`, `j` continuous functions on the spheres of the `ℓ`-dimensional subspaces
+  of a `d`-dimensional space have a common equipartition by `k` hyperplanes in one of the subspaces
+  (`exists_subspace_hyperplanes`); the bound is sharp for `k = 1`
+  (`exists_functions_forall_hyperplane_ne`).
+
+The audit is in `Audit/MassAssignmentsTautological.lean`.
+
+### Mass assignments on flag manifolds
+
+* `MassAssignments/FlagLines.lean`: line bundles have sections of their projective bundles
+  (`HasRank.exists_section`); sums of orthogonal line bundles and their Stiefel–Whitney classes
+  (`orthSum`, `exists_swPoly_orthSum`, `compl_orthSum`); a bundle of rank `m` splits over a space
+  `T` into orthogonal lines with classes `y_i` such that `∏ y_i^i ≠ 0` (`HasRank.exists_lines`).
+* `MassAssignments/FlagManifold.lean`: Grassmannians and partial flag manifolds as spaces of
+  subspaces of a Euclidean space (`Plane V l`, `FlagManifold V n`), with their tautological
+  bundles and the spaces of pairs of a flag and a unit vector.
+* `MassAssignments/FlagNumbers.lean`, `MassAssignments/FlagPartitions.lean`: Corollaries 2.10 and
+  2.11 of P. V. M. Blagojević and M. C. Crabb (arXiv:2303.01085): `ι_k(W 0, …, W (k-1)) = ι_k(d,
+  …, d)` over flag manifolds (`bundleIota_flag`), and equipartitions of `2^t + s` mass assignments
+  by `k` hyperplanes with normals in the members of a flag, for `d ≥ 2^{t+k-1} + s + 1`
+  (`exists_flag_hyperplanes`).
+* `MassAssignments/FlagFairyBread.lean`: the Fairy Bread Sandwich theorem in its spherical form
+  (`fairy_bread_sandwich`).
+
+The audit is in `Audit/MassAssignmentsFlags.lean`.
+
+### Closed subsets of manifolds and the dimension of the set of coincidences
+
+* `ClosedComplements/{OrientedManifolds,Manifolds,Cohomology}`: for a closed set `A` of covering
+  dimension at most `e` in a Hausdorff `n`-manifold `M`, orientable or not, compact or not:
+  `H_q(M, M ∖ A) = 0` for `q + e + 1 ≤ n`, and `H^q(M) → H^q(M ∖ A)` is bijective for
+  `q + e + 2 ≤ n`, with coefficients in every module; `M ∖ A` is dense if `e < n`, and path
+  connected if `M` is path connected and `e + 2 ≤ n`
+* `ClosedComplements/Separation`: a closed set that separates an `n`-manifold has dimension at
+  least `n - 1`, a closed set with an interior point dimension at least `n`
+* `ConfigurationCoincidences/Dimension`: the set of the points `x` of an `m`-manifold with
+  `f(x) = f(gx)` for some `g ≠ 1` in `(ℤ/p)^k` has covering dimension at least
+  `m - (d-1)(p^k - p^{k-1}) - 1`, for maps `f` to `ℝ^d` (second coincidence theorem of
+  Blagojević–Lück–Ziegler, *Equivariant topology of configuration spaces*, Section 8.4)
+* `ConfigurationCoincidences/DimensionSpheres`: the case of spheres; `{x | f(x) = f(Tx)}` has
+  dimension at least `m - d` for involutions `T` of `S^m`
+
+The audit is in `Audit/ClosedComplements.lean`, `Audit/ConfigurationCoincidencesDimension.lean`.
+
+### Partitions by pairwise orthogonal hyperplanes
+
+* `MassAssignments.OrthogonalIdeal`: the polynomials
+  `f_i = ∑ w_{n-i+1-(r₁+⋯+r_i)} x₁^{r₁} ⋯ x_i^{r_i}` over any commutative ring and the ideal
+  `(f₁, …, f_k)`; the same ideal is generated by the versions in all `k` variables; comparison with
+  the ideal for hyperplanes without condition.
+* `MassAssignments.OrthogonalNumbers`: the numbers `ω_k(n)`, the largest `j` such that `e_k^j` is
+  not in the ideal of the complete sums of monomials of degrees `n, …, n-k+1`;
+  `ω_k(n) ≥ ι_k(n+1, …, n+1) - 1`, `ω_k(n) ≥ 2^t + r - 1` for `n ≥ 2^{t+k-1} + r`, `r < 2^t`, and
+  `ω_k(2^{t+k-1}) = 2^t - 1`.
+* `MassAssignments.OrthogonalLines`: the space of `k` pairwise orthogonal lines in the fibres of a
+  bundle `E` of rank `n` over any space `X`, as a tower of projective bundles; its cohomology ring
+  is `H*(X; 𝔽₂)[x₁, …, x_k] / (f₁, …, f_k)` (`OrthLines.quotientEquiv`).
+* `MassAssignments.OrthogonalPartitions`: `j` functions on a sphere bundle are equiparted by `k`
+  pairwise orthogonal hyperplanes of one fibre if `e_k^j` is not in this ideal; the cases of all
+  bundles of rank `n`, of the sphere of one Euclidean space, and of tautological bundles.
+
+The audit is in `Audit/MassAssignmentsOrthogonal.lean`.
+
+### Partitions by polynomials
+
+* `MassAssignments/Measures.lean`: partitions of finite measures by the zero sets of functions from
+  vector bundles, with parts of measure at most `2^(-k)` of the total (P. V. M. Blagojević,
+  M. C. Crabb, arXiv:2303.01085, Theorem 9.3): `IsContinuousFamily`, `exists_measure_orthant_le`,
+  `exists_measure_region_le_of_notMem`, `measure_orthant_eq_of_le`; a nonzero class in `H*(Y; 𝔽₂)`
+  is nonzero on a compact subset (`exists_isCompact_pullRing_ne_zero`).
+* `MassAssignments/PolynomialFunctions.lean`, `MassAssignments/PolynomialBundle.lean`: homogeneous
+  polynomial functions on a vector space (`homPoly`, `homPolyEquiv`, `finrank_homPoly`), their zero
+  sets are null sets (`toSphere_homPoly_eq_zero`), and the bundle `P^d(F)` (`polyBundle`,
+  `polyBundleFiberEquiv`, `hasRank_polyBundle`).
+* `MassAssignments/PolynomialPartitions.lean`: equipartitions of functions, and partitions of
+  measures, on sphere bundles by homogeneous polynomials (Theorems 9.1 and 9.3):
+  `exists_polynomial_regionIntegral_eq_of_notMem`, `exists_polynomial_measure_le_of_notMem`,
+  `exists_mvPolynomial_integral_eq`, `exists_mvPolynomial_measure_le`.
+* `MassAssignments/PolynomialComponents.lean`: polynomial partitioning for several measures
+  (Corollary 9.4), with the constant `componentConst n`: `exists_mvPolynomial_component_lt` on the
+  unit sphere of `ℝ^n`, `exists_mvPolynomial_component_lt_affine` on `ℝ^m`.
+
+The audit is in `Audit/MassAssignmentsPolynomials.lean`.
+
+### Partitions by spherical wedges and by parallel hyperplanes
+
+* `MassAssignments/AffineScheme.lean`: equal integrals over the `2^k` orthants of families of odd
+  functions, for integrable functions on any space with a finite measure
+  (`exists_setIntegral_orthant_eq_of_integrable`, `exists_setIntegral_orthant_eq_of_notMem`).
+* `MassAssignments/WedgeFunctions.lean`, `MassAssignments/WedgeBundles.lean`: caps and spherical
+  wedges (`wedgeFun`, `wedgeFun_nonneg_iff`) and equipartitions of mass assignments on sphere
+  bundles by them (`exists_wedges_of_notMem`, `exists_caps_of_notMem`), after P. V. M. Blagojević
+  and M. C. Crabb (arXiv:2303.01085).
+* `MassAssignments/WedgeSubspaces.lean`: equipartitions of functions and finite measures on a sphere
+  by `k` caps or wedges, with prescribed subspaces (`exists_wedges`, `exists_wedges_of_finrank`,
+  `exists_caps`, `exists_wedges_measure_le`, `exists_wedge`).
+* `MassAssignments/AffineSlabFunctions.lean`, `MassAssignments/AffineSlabs.lean`: pairs of parallel
+  hyperplanes in `ℝ^d`: `d + 1` integrable functions or measures are halved by the region between
+  two parallel hyperplanes (`exists_parallel_hyperplanes`, `exists_slab_measure_eq`, the theorem of
+  Soberón and Takahashi; `exists_slab_measure_le` for arbitrary finite measures), and `k` pairs
+  (`exists_slabs_setIntegral_eq`, `exists_slabs_two_pow_add`, `exists_slabs_measure_le`).
+
+The audit is in `Audit/MassAssignmentsAffine.lean`.
+
+### Configuration spaces and the homology of partition lattices
+
+* `PartitionLatticeRepresentation/{WordProducts,ArnoldRelation}`: products along words in an
+  algebra with the relations of the cohomology ring of a configuration space
+* `PartitionLatticeRepresentation/{PartitionHomology,Comparison}`: the reduced homology of the
+  partition lattice as a representation, with the basis of the words with a given first letter
+* `PartitionLatticeRepresentation/{ForestSpan,ForestCount,TopCohomology}`: for every commutative
+  ring `R`, `H^{(d-1)(n-1)}(F(ℝ^d, n); R)` is `sign^d ⊗ H̃_{n-3}(Π̄_n; R)`
+* `PartitionLatticeRepresentation/{BlockSigns,BlockTensor,BlockProduct,BlockCohomology}`: the
+  summand of a partition `π` in the cohomology is the tensor product of the groups
+  `H̃_{|B|-3}(Π̄_B; R)` over the blocks, with the action of the stabilizer; the rank `∏ (|B| - 1)!`
+* `PartitionLatticeRepresentation/InducedDecomposition`: the cohomology of the configuration space
+  as a sum of representations induced from the stabilizers of partitions (Section 3 of
+  Blagojević–Lück–Ziegler, *Equivariant topology of configuration spaces*)
+* `PartitionLatticeRepresentation/{CyclicModules,DimensionShift,CyclicRepresentation}`: modules
+  over the group ring of `ℤ/p` in characteristic `p` with one block of size `p - 1`
+* `PartitionLatticeRepresentation/CyclicPrime`: for `p` odd `H̃_{p-3}(Π̄_p; 𝔽_p)` is the sum of a
+  free module and the kernel of the augmentation (Section 6)
+* `PartitionLatticeRepresentation/Overview`: the main results with worked examples
+
+The audit is in `Audit/PartitionLatticeRepresentation.lean`.
+
+### Second statement of Section 7 on the first partial index
+
+* `ConfigurationCoincidences/SecondStatement`: the partial index `Index^{N+2}(F(V, G); 𝔽_p)`,
+  `N = (d-1)(p^k - p^{k-1})`, `G = (ℤ/p)^k`, in its lowest degree `N + 1`: it is all of
+  `H^{N+1}(BG)` and not zero for `k = 1`, and zero for `p = 2`, `k ≥ 2`, `d ≥ 2`; for `p = 2` it is
+  not zero if and only if `k = 1`; the example `p = k = d = 2` (the form of the second statement of
+  the first theorem in Section 7 of Blagojević–Lück–Ziegler, *Equivariant topology of configuration
+  spaces*, that depends on `k`; the case `p` odd, `k ≥ 2` is not treated)
+* `ConfigurationCoincidences/FibreTransgression`: transgression of classes of the fibre of the Borel
+  construction, restriction to subgroups, and an injectivity criterion where only a
+  subrepresentation of the last row is filtered induced
+* `ConfigurationCoincidences/DoubleCoverTopClass`: a double cover with one-dimensional top
+  cohomology over `𝔽_2` and nilpotent characteristic class induces zero in the top degree
+* `ConfigurationCoincidences/ClusterMaps`: the maps `F_π(V) → F(V, ι)` that move the blocks of a
+  partition apart, and their effect on the summands of the partitions
+* `ConfigurationCoincidences/NonInvariantPartitions`: the summands of the partitions that are not
+  invariant form a properly induced representation; partitions into pairs
+
+The audit is in `Audit/ConfigurationCoincidencesDegree.lean`.
+
+### Equivariant Goresky–MacPherson formula
+
+* `EquivariantGoreskyMacPherson/{PairMaps,ChainPushing,Components,LowestComponent}`: the homology of
+  the complement of a system of linear subspaces as a product of parts, compatibly with linear
+  automorphisms that permute the subspaces
+* `EquivariantGoreskyMacPherson/{DualityEquivariance,CellularNaturality,LinkComparison,ConeSuspension}`:
+  the sign of the determinant in Alexander duality for linear automorphisms, and natural
+  comparisons for the cohomology of order complexes
+* `EquivariantGoreskyMacPherson/{HomologyDecomposition,NormalSpace}`: for every arrangement
+  `H_q(M; F)` is the product of the groups `H̃^{codim K - q - 2}(Δ(K, V); F)`, with the action
+  multiplied by the sign of the determinant on `V ⧸ K`
+* `EquivariantGoreskyMacPherson/{GeneralArrangements,EquivariantSplitting,SplittingFormula}`: the
+  filtration by the codimension with its graded pieces; if the order of the finite group `G` acts
+  bijectively on `F`, then `H_q(M; F)`, `q ≥ 1`, is a sum of induced representations
+* `EquivariantGoreskyMacPherson/{HomEvaluation,TopDegree,IntervalHomology}`: evaluation of cohomology
+  classes, and duality for the intervals in the intersection lattice of a `c`-arrangement
+* `EquivariantGoreskyMacPherson/{ConstantCodimension,ComplementCohomology,SummandAction}`: for
+  `c`-arrangements, `c ≥ 2`, the cohomology is an internal direct sum over the intersections
+* `EquivariantGoreskyMacPherson/{InducedFormula,FullFormula,SubspaceArrangements}`: the equivariant
+  formula of Goresky and MacPherson for `c`-arrangements over every commutative ring (Section 2 of
+  Blagojević–Lück–Ziegler, *Equivariant topology of configuration spaces*)
+* `EquivariantGoreskyMacPherson/Overview`: the main results, and the action of a linear group on the
+  cohomology of a punctured vector space
+
+The audit is in `Audit/EquivariantGoreskyMacPherson.lean`.
+
+### Convex partitions in which every part meets many measures
+
+* `ManyMeasures/ConvexPartition`: partitions of a normed space into closed convex sets with interior
+  points (`IsConvexPartition`)
+* `ManyMeasures/CommonEquipartition`: any `d` finite measures on `ℝ^d` with densities have a common
+  equipartition into `n` convex parts, for every `n ≥ 1`
+  (`exists_isConvexPartition_forall_measure_eq`)
+* `ManyMeasures/{Pigeonhole,PositiveParts,Fractions}`: Theorems 1.4–1.7, 1.9 and 1.10 of Blagojević,
+  Palić, Soberón and Ziegler, *Cutting a part from many measures*, arXiv:1710.05118. For
+  `n (c - d) + d` measures there are partitions into `n` convex parts that equipart `d - 1` of the
+  measures and in which every part has positive measure, or a prescribed fraction, of at least `c`
+  measures. The statements on one equiparted measure, or on the sum, hold for every `n`.
+* `ManyMeasures/{FanDensity,FanSector,FanMeasure,FanEquipartition,FanTheorem}`: Theorem 1.3 of that
+  paper. The partition can be chosen as a convex fan, and any `d - 1` of the measures can be
+  prescribed to be positive on all parts. `ae_forall_convex_measure_pos` is the statement that
+  almost every point has the property that a convex set with interior points and with this point in
+  its closure has positive measure.
+* `ManyMeasures/Optimality`: Theorem 1.8 of that paper, on the optimal number of measures
+
+The audit is in `Audit/ManyMeasures.lean`.
+
+### Envy-free divisions of a segment and mapping degree
+
+S. Avvakumov, R. Karasev, *Envy-free division using mapping degree*, arXiv:1907.11183. A segment is
+divided into `n` parts for `n` persons, who may prefer empty parts.
+
+* `SegmentDivision/Basic`: pseudo-equivariant maps of the simplex, preferences, envy-free divisions
+* `SegmentDivision/{ChessboardMap,PrimePower}`: for a prime power `n` every continuous
+  pseudo-equivariant self-map of the simplex takes the barycenter as a value (Theorem 4.1)
+* `SegmentDivision/{PreferenceFunctions,EnvyFree}`: for a prime power `n` an envy-free division
+  exists; the theorems of Knaster–Kuratowski–Mazurkiewicz and Gale with preferences that are
+  equivariant on the boundary (Theorem 3.3)
+* `SegmentDivision/DroppedParts`: a division in which some parts may be dropped, for every `n`
+  (Corollary 3.1)
+* `SegmentDivision/{PushMap,PushMapDegree,PushMapSphere}`: self-maps of a Euclidean space and of its
+  unit sphere, equivariant under a group of isometries, with a prescribed change of the degree along
+  finitely many rays
+* `SegmentDivision/{CenteredSpace,EquivariantDegreeZero,PseudoDegreeZero}`: self-maps of the
+  boundary of the simplex that are null-homotopic: pseudo-equivariant for every `n ≥ 2` that is
+  not a prime power (Theorem 4.3), and equivariant for all permutations if in addition `n` is odd
+  (Theorem 4.2)
+* `SegmentDivision/{NoDivision,Characterization}`: preferences without an envy-free division; for
+  `n ≥ 2` an envy-free division exists for all preferences if and only if `n` is a prime power
+* `Index/FreeActionJoin`, `SegmentDivision/{FreeActionMaps,FreeActionOdd}`: a null-homotopic
+  equivariant self-map of a `G`-space `Y` gives equivariant maps to `Y` from all compact Hausdorff
+  spaces with a free action of the finite group `G` (Lemma 5.2); for odd `n` that is not a prime
+  power every compact Hausdorff space with a free action of the symmetric group has an equivariant
+  map to `ℝ^n` without values on the diagonal (Theorem 5.1)
+
+The audit is in `Audit/SegmentDivision.lean`.
+
+### Finite sets of points, lines and hyperplanes
+
+After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form of the book are in
+[`books/lectures-on-discrete-geometry`](../books/lectures-on-discrete-geometry).
+
+* Flats and their lifts to linear subspaces ([`LiftedFlats`](TopComb/LinAlg/LiftedFlats.lean)).
+  Almost all configurations of points are in general position
+  ([`GenericConfigurations`](TopComb/Convex/GenericConfigurations.lean)); hyperplanes in general
+  position ([`MomentHyperplanes`](TopComb/Convex/MomentHyperplanes.lean)).
+* Weak separation of convex sets ([`WeakSeparation`](TopComb/Convex/WeakSeparation.lean)),
+  lexicographically smallest points ([`LexMinimum`](TopComb/Convex/LexMinimum.lean)), Helly numbers
+  of a property ([`HereditaryHelly`](TopComb/AbstractConvexity/HereditaryHelly.lean)), and the best
+  constant in the fractional Helly theorem
+  ([`FractionalHellySharp`](TopComb/Convex/FractionalHellySharp.lean)).
+* Centerpoints and center transversals of finite sets
+  ([`FiniteCenterpoints`](TopComb/Convex/FiniteCenterpoints.lean)), bisection of sets of odd size
+  ([`OddBisection`](TopComb/Convex/OddBisection.lean)), divisible points and the cone version of
+  Tverberg's theorem ([`DivisiblePoints`](TopComb/Convex/DivisiblePoints.lean)).
+* Bases of lattices ([`LatticeBases`](TopComb/LinAlg/LatticeBases.lean)), and lattice points near a
+  ray ([`LatticePointsNearRays`](TopComb/NumberTheory/LatticePointsNearRays.lean)).
+* Crossing numbers of graphs and multigraphs for drawings with arbitrary arcs
+  ([`CrossingNumbers`](TopComb/Incidences/CrossingNumbers.lean)). The crossing lemma, also for
+  curves that pass through vertices and for bounded edge multiplicity
+  ([`WeakDrawing`](TopComb/Incidences/WeakDrawing.lean),
+  [`WeakCrossingLemma`](TopComb/Incidences/WeakCrossingLemma.lean)), from two facts: two of ten
+  curves that join five points meet ([`FivePointCurves`](TopComb/Planar/FivePointCurves.lean)), and a
+  graph without a complete minor on five vertices has at most `3v - 6` edges
+  ([`CompleteMinorFree`](TopComb/Planar/CompleteMinorFree.lean)).
+  [`ArcDrawings`](TopComb/Incidences/ArcDrawings.lean),
+  [`StraightLineCrossings`](TopComb/Incidences/StraightLineCrossings.lean),
+  [`CliqueBlocks`](TopComb/Incidences/CliqueBlocks.lean): upper bounds by drawings with segments and
+  arcs, the complete graph on five vertices, and tightness.
+* Random subsets of a finite set as finite sums
+  ([`BernoulliSamples`](TopComb/Probability/BernoulliSamples.lean),
+  [`SampleSizeMoments`](TopComb/Probability/SampleSizeMoments.lean),
+  [`LongRuns`](TopComb/Probability/LongRuns.lean)). Clarkson's sampling theorem for families of
+  regions with defining sets and conflict lists
+  ([`RegionScheme`](TopComb/Cuttings/RegionScheme.lean), with the example
+  [`IntervalScheme`](TopComb/Cuttings/IntervalScheme.lean)), and cuttings in two steps
+  ([`TwoLevelSamples`](TopComb/Cuttings/TwoLevelSamples.lean),
+  [`SimplexRefinement`](TopComb/Cuttings/SimplexRefinement.lean),
+  [`SimplexCuttings`](TopComb/Cuttings/SimplexCuttings.lean)).
+* Numbers of faces of arrangements of hyperplanes, by dimension
+  ([`SimpleArrangements`](TopComb/Arrangement/FaceCounts/SimpleArrangements.lean),
+  [`IndependentForms`](TopComb/Arrangement/FaceCounts/IndependentForms.lean)); simple arrangements
+  have the most faces ([`Perturbation`](TopComb/Arrangement/FaceCounts/Perturbation.lean)).
+  [`DeletionRestriction`](TopComb/Arrangement/FaceCounts/DeletionRestriction.lean),
+  [`CentralArrangements`](TopComb/Arrangement/FaceCounts/CentralArrangements.lean),
+  [`LowestVertices`](TopComb/Arrangement/FaceCounts/LowestVertices.lean),
+  [`LowSections`](TopComb/Arrangement/FaceCounts/LowSections.lean): deletion of a hyperplane,
+  homogenization, and the lowest vertices of the regions. Arrangements of arbitrary sets
+  ([`SetArrangements`](TopComb/Arrangement/FaceCounts/SetArrangements.lean),
+  [`FaceComponents`](TopComb/Arrangement/FaceCounts/FaceComponents.lean)).
+* Numbers of sign patterns, of components and of zero patterns of real polynomials
+  ([`SignPatterns`](TopComb/RealAlg/SignPatterns.lean),
+  [`ArrangementComponents`](TopComb/RealAlg/ArrangementComponents.lean),
+  [`ZeroPatterns`](TopComb/RealAlg/ZeroPatterns.lean),
+  [`UnivariateSigns`](TopComb/RealAlg/UnivariateSigns.lean)).
+* Duality of points and hyperplanes: hyperplanes that miss the origin
+  ([`OriginDuality`](TopComb/Convex/OriginDuality.lean),
+  [`DualPoints`](TopComb/Polytopes/DualPoints.lean)), and hyperplanes that are graphs, with "above"
+  and "below" ([`VerticalDuality`](TopComb/Convex/VerticalDuality.lean),
+  [`CoordinateDuality`](TopComb/Convex/CoordinateDuality.lean)). Dual families have the same
+  incidences ([`DualIncidences`](TopComb/Convex/DualIncidences.lean)), and general position is
+  preserved ([`DualArrangements`](TopComb/Convex/DualArrangements.lean)).
+* The number of faces of a `d`-polytope with `n` vertices is at most a constant times `n^⌊d/2⌋`
+  ([`AsymptoticUpperBound`](TopComb/Polytopes/AsymptoticUpperBound.lean)); the number of facets of a
+  cyclic polytope ([`CyclicFacetFormula`](TopComb/FaceNumbers/CyclicFacetFormula.lean)); hyperplanes
+  that meet the moment curve
+  ([`MomentCurveCrossings`](TopComb/Polytope/MomentCurveCrossings.lean)); the h-vector of a simple
+  polytope by the edges that go up ([`EdgeDirections`](TopComb/Polytopes/EdgeDirections.lean)).
+* The theorem of Kővári, Sós and Turán
+  ([`KovariSosTuran`](TopComb/Combinatorics/KovariSosTuran.lean)) and finite projective planes
+  ([`ProjectivePlaneIncidences`](TopComb/Combinatorics/ProjectivePlaneIncidences.lean)), which have
+  no representation by points and lines of the plane
+  ([`ProjectivePlanes`](TopComb/OrdinaryPoints/ProjectivePlanes.lean)). The largest numbers of
+  incidences and of unit distances and the smallest number of distances as functions
+  ([`MaximumIncidences`](TopComb/Incidences/MaximumIncidences.lean),
+  [`MaximumUnitDistances`](TopComb/Incidences/MaximumUnitDistances.lean)); incidences with lines that
+  contain many points ([`RichLineIncidences`](TopComb/Incidences/RichLineIncidences.lean)).
+* The duality theorem of linear programming over ordered fields
+  ([`LinearProgrammingDuality`](TopComb/Convex/LinearProgrammingDuality.lean)); rational optimal
+  fractional transversals ([`RationalDuality`](TopComb/Piercing/RationalDuality.lean)), infinite
+  families ([`InfiniteFamilies`](TopComb/Piercing/InfiniteFamilies.lean)), and bounds for the
+  fractional numbers of convex sets
+  ([`FractionalNumberBounds`](TopComb/Piercing/FractionalNumberBounds.lean)).
+* The Vapnik–Chervonenkis dimension ([`Basic`](TopComb/VCDimension/Basic.lean)) of half-spaces, balls
+  and polynomial inequalities ([`Inequalities`](TopComb/VCDimension/Inequalities.lean)), of Boolean
+  combinations ([`SetExpressions`](TopComb/VCDimension/SetExpressions.lean)) and of the convex sets of
+  the plane ([`ConvexSets`](TopComb/VCDimension/ConvexSets.lean)). The epsilon net theorem for
+  countable systems, for closed sets in compact spaces and for weights
+  ([`MeasureEpsilonNets`](TopComb/VCDimension/MeasureEpsilonNets.lean)), a system without countable
+  nets ([`CountableCocountable`](TopComb/VCDimension/CountableCocountable.lean)), and transversals
+  ([`Transversals`](TopComb/VCDimension/Transversals.lean)). A bound for the lower tail of sums of
+  independent variables ([`BinomialLowerTail`](TopComb/Probability/BinomialLowerTail.lean)).
+* Levels in arrangements of nonvertical hyperplanes ([`Basic`](TopComb/Arrangement/Levels/Basic.lean),
+  [`LastCoordinate`](TopComb/Arrangement/Levels/LastCoordinate.lean)): numbers of vertices and of
+  faces of level at most `k` ([`VertexCounts`](TopComb/Arrangement/Levels/VertexCounts.lean),
+  [`FaceCounts`](TopComb/Arrangement/Levels/FaceCounts.lean),
+  [`CellVertices`](TopComb/Arrangement/Levels/CellVertices.lean)), with a count of configurations
+  by random samples ([`ConfigurationCounts`](TopComb/Probability/ConfigurationCounts.lean)); the
+  change to a simple arrangement ([`Perturbation`](TopComb/Arrangement/Levels/Perturbation.lean));
+  a level as a surface ([`LevelSurface`](TopComb/Arrangement/Levels/LevelSurface.lean)).
+* Székely's bound for the number of distinct distances of `n` points in the plane, at least
+  `n^(4/5)/256` ([`DistinctDistances`](TopComb/Incidences/DistinctDistances.lean)), by the crossing
+  lemma for multigraphs whose edges are arcs of circles
+  ([`CircleArcs`](TopComb/Incidences/CircleArcs.lean)).
+* The cutting lemma: for `n` hyperplanes in `ℝ^d` and `r ≥ 1` the space has a cover by at most
+  `C r^d` generalized simplices with disjoint interiors, each of which is met by at most `n/r` of the
+  hyperplanes ([`HyperplaneCuttings`](TopComb/Cuttings/HyperplaneCuttings.lean),
+  [`CuttingLemma`](TopComb/Cuttings/CuttingLemma.lean)); lower bounds
+  ([`CuttingLowerBounds`](TopComb/Cuttings/CuttingLowerBounds.lean)). The proof uses the
+  bottom-vertex triangulation of polytopes
+  ([`BottomVertexTriangulations`](TopComb/Polytopes/BottomVertexTriangulations.lean),
+  [`BottomVertexComplexes`](TopComb/Polytopes/BottomVertexComplexes.lean)) and of the cells of an
+  arrangement ([`FlagSimplices`](TopComb/Cuttings/FlagSimplices.lean),
+  [`CellTriangulations`](TopComb/Cuttings/CellTriangulations.lean),
+  [`BottomVertexScheme`](TopComb/Cuttings/BottomVertexScheme.lean)), refinements
+  ([`DisjointRefinement`](TopComb/Cuttings/DisjointRefinement.lean)) and a limit of cuttings in
+  general position ([`GenericCuttings`](TopComb/Cuttings/GenericCuttings.lean)).
+* Lower bounds for the numbers of incidences, by points of a grid with lines or graphs of polynomials
+  ([`GridIncidences`](TopComb/Incidences/GridIncidences.lean)), and of unit distances, at least
+  `n^(1 + c/log log n)` ([`ManyUnitDistances`](TopComb/Incidences/ManyUnitDistances.lean)). They use
+  numbers with many representations as sums of two squares
+  ([`SumsOfTwoSquares`](TopComb/NumberTheory/SumsOfTwoSquares.lean)) and the prime number theorem
+  for arithmetic progressions
+  ([`PrimesInProgressions`](TopComb/NumberTheory/PrimesInProgressions.lean)), from TauCeti.
+* The zone theorem ([`ZoneTheorem`](TopComb/Arrangement/Zones/ZoneTheorem.lean)): in an arrangement
+  of `n` hyperplanes in `ℝ^d` the zone of a hyperplane has at most `24^d (d-1)! n^(d-1)` faces; in
+  the plane the cells that meet a line have at most `5n` edges
+  ([`PlaneEdges`](TopComb/Arrangement/Zones/PlaneEdges.lean)). Parts of the proof:
+  [`Basic`](TopComb/Arrangement/Zones/Basic.lean),
+  [`DeletionStep`](TopComb/Arrangement/Zones/DeletionStep.lean),
+  [`SimpleZones`](TopComb/Arrangement/Zones/SimpleZones.lean), the change to a simple arrangement
+  ([`Perturbation`](TopComb/Arrangement/Zones/Perturbation.lean)) and the recurrence for counts by
+  random deletion ([`DeletionRecurrence`](TopComb/Combinatorics/DeletionRecurrence.lean)).
+* The second selection lemma: a point in many simplices of a given family
+  ([`SecondSelection`](TopComb/Convex/SecondSelection.lean)). It uses the theorem of Erdős and
+  Simonovits on the number of complete multipartite subhypergraphs
+  ([`MultipartiteCopies`](TopComb/Combinatorics/MultipartiteCopies.lean),
+  [`InjectiveBoxes`](TopComb/Combinatorics/InjectiveBoxes.lean)). The numbers of spanned hyperplanes
+  and of boundaries that contain a point
+  ([`SpannedHyperplanes`](TopComb/Convex/SpannedHyperplanes.lean)); systems of triples of density
+  `5/9` without four points all of whose triples belong to the system
+  ([`CyclicTriples`](TopComb/Combinatorics/CyclicTriples.lean)).
+* `k`-sets, `k`-facets and halving facets of finite sets of points in `ℝ^d`
+  ([`Basic`](TopComb/KSets/Basic.lean), [`Counting`](TopComb/KSets/Counting.lean),
+  [`OrientationForms`](TopComb/KSets/OrientationForms.lean)), with the case of the plane
+  ([`Planar`](TopComb/KSets/Planar.lean)), the facets of the convex hull
+  ([`HullFacets`](TopComb/KSets/HullFacets.lean)) and the largest numbers
+  ([`Maxima`](TopComb/KSets/Maxima.lean),
+  [`GenericExtensions`](TopComb/KSets/GenericExtensions.lean)). Upper bounds by the duality with
+  levels of arrangements ([`Duality`](TopComb/KSets/Duality.lean),
+  [`LevelBounds`](TopComb/KSets/LevelBounds.lean),
+  [`RegionsAndVertices`](TopComb/Arrangement/Levels/RegionsAndVertices.lean)); the average number of
+  vertices of a level ([`AverageLevel`](TopComb/Arrangement/Levels/AverageLevel.lean)).
+* Order types of finite families of points in `ℝ^d`
+  ([`Orientation`](TopComb/OrderTypes/Orientation.lean),
+  [`DeterminantForms`](TopComb/OrderTypes/DeterminantForms.lean)); they determine membership in
+  convex hulls and convex position ([`ConvexPosition`](TopComb/OrderTypes/ConvexPosition.lean)). The
+  same-type lemma ([`SameTypeLemma`](TopComb/OrderTypes/SameTypeLemma.lean),
+  [`SeparatedSets`](TopComb/OrderTypes/SeparatedSets.lean)) and the Erdős–Szekeres theorem for
+  positive fractions
+  ([`PositiveFractionErdosSzekeres`](TopComb/OrderTypes/PositiveFractionErdosSzekeres.lean)).
+* Halving facets in `ℝ^d`: the interleaving lemma
+  ([`Interleaving`](TopComb/KSets/Interleaving.lean)) and Lovász's bound for the number of halving
+  facets that a line meets ([`LovaszLemma`](TopComb/KSets/LovaszLemma.lean),
+  [`RayCrossings`](TopComb/KSets/RayCrossings.lean)). The graph of the halving edges of a set in the
+  plane ([`HalvingGraph`](TopComb/KSets/HalvingGraph.lean)), which depends only on the order type,
+  and points in convex position
+  ([`ConvexPositionHalving`](TopComb/KSets/ConvexPositionHalving.lean)).
+* The largest total number of edges or of vertices of `m` cells in an arrangement of `n` lines
+  ([`Maximum`](TopComb/Arrangement/ManyCells/Maximum.lean),
+  [`Basic`](TopComb/Arrangement/ManyCells/Basic.lean),
+  [`VertexCounts`](TopComb/Arrangement/ManyCells/VertexCounts.lean),
+  [`LineSets`](TopComb/Arrangement/ManyCells/LineSets.lean)): it is at most of the order
+  `m^(2/3) n^(2/3) + m + n` ([`CuttingBound`](TopComb/Arrangement/ManyCells/CuttingBound.lean)). The
+  comparison with the number of incidences
+  ([`IncidenceComparison`](TopComb/Arrangement/ManyCells/IncidenceComparison.lean),
+  [`DoubledLines`](TopComb/Arrangement/ManyCells/DoubledLines.lean)).
+* Points of the plane in convex position ([`SignedAreas`](TopComb/ConvexPosition/SignedAreas.lean),
+  [`ConvexPolygons`](TopComb/ConvexPosition/ConvexPolygons.lean)): the bound of Tóth and Valtr in the
+  Erdős–Szekeres theorem ([`RelativeCups`](TopComb/ConvexPosition/RelativeCups.lean)); holes
+  ([`Holes`](TopComb/ConvexPosition/Holes.lean)), with a hole of five points among any 37 points in
+  general position ([`FiveHoles`](TopComb/ConvexPosition/FiveHoles.lean)), and Horton sets
+  ([`HortonSets`](TopComb/ConvexPosition/HortonSets.lean)), which have no holes of seven or more
+  points ([`HortonHoles`](TopComb/ConvexPosition/HortonHoles.lean)); the ratio of the largest and the
+  smallest distance ([`DistanceRatios`](TopComb/ConvexPosition/DistanceRatios.lean)).
+* Points of the plane with at least `(n log₂ n)/8` halving edges
+  ([`ManyHalvingEdges`](TopComb/KSets/ManyHalvingEdges.lean)), by lines that are doubled
+  ([`DoubledLines`](TopComb/KSets/DoubledLines.lean)). Halving facets as vertices of the middle level
+  of an arrangement ([`MiddleLevel`](TopComb/KSets/MiddleLevel.lean),
+  [`PlanarLines`](TopComb/KSets/PlanarLines.lean)); the largest number of halving facets is monotone
+  ([`MonotoneMaxima`](TopComb/KSets/MonotoneMaxima.lean)).
+* Davenport–Schinzel sequences ([`Basic`](TopComb/DavenportSchinzel/Basic.lean),
+  [`MaximalLengths`](TopComb/DavenportSchinzel/MaximalLengths.lean)): the bound
+  `λ₃(n) ≤ 2 n ln n + 3 n` ([`DeletionBound`](TopComb/DavenportSchinzel/DeletionBound.lean)),
+  sequences that are decomposed into blocks ([`Blocks`](TopComb/DavenportSchinzel/Blocks.lean),
+  [`Recurrence`](TopComb/DavenportSchinzel/Recurrence.lean)), and `λ_s(n) = O(n log^(s-2) n)`
+  ([`LogarithmicBounds`](TopComb/DavenportSchinzel/LogarithmicBounds.lean)).
+* Lower envelopes of functions and of segments ([`Basic`](TopComb/LowerEnvelopes/Basic.lean),
+  [`Vertices`](TopComb/LowerEnvelopes/Vertices.lean),
+  [`Segments`](TopComb/LowerEnvelopes/Segments.lean),
+  [`SegmentVertices`](TopComb/LowerEnvelopes/SegmentVertices.lean)); algebraic surface patches
+  ([`SurfacePatches`](TopComb/LowerEnvelopes/SurfacePatches.lean)) and minimization diagrams
+  ([`MinimizationDiagrams`](TopComb/LowerEnvelopes/MinimizationDiagrams.lean)).
+* The Ackermann hierarchy and the inverse `α` of the Ackermann function
+  ([`InverseAckermann`](TopComb/Combinatorics/InverseAckermann.lean)), and the bound
+  `λ₃(n) ≤ 70 n α(n)` for Davenport–Schinzel sequences of order 3
+  ([`InverseAckermannBound`](TopComb/DavenportSchinzel/InverseAckermannBound.lean)).
+* The lower bound `λ₃(n) ≥ n α(n)/2 - 2 n`
+  ([`SuperlinearLength`](TopComb/DavenportSchinzel/SuperlinearLength.lean)),
+  by words that describe fans of segments ([`FanWords`](TopComb/DavenportSchinzel/FanWords.lean),
+  [`FanWordOperations`](TopComb/DavenportSchinzel/FanWordOperations.lean)).
+* The same lower bound for the lower envelope of segments
+  ([`SuperlinearSegments`](TopComb/LowerEnvelopes/SuperlinearSegments.lean)), by fans of segments
+  ([`FanSegments`](TopComb/LowerEnvelopes/FanSegments.lean),
+  [`FanSegmentSeparation`](TopComb/LowerEnvelopes/FanSegmentSeparation.lean),
+  [`FanSegmentComposition`](TopComb/LowerEnvelopes/FanSegmentComposition.lean)).
+* Lower envelopes of triangles in space
+  ([`TriangleEnvelopes`](TopComb/LowerEnvelopes/TriangleEnvelopes.lean)): vertices, edges and
+  polygons of planar diagrams ([`PlanarDiagrams`](TopComb/LowerEnvelopes/PlanarDiagrams.lean),
+  [`PolygonDiagrams`](TopComb/LowerEnvelopes/PolygonDiagrams.lean),
+  [`VertexStars`](TopComb/LowerEnvelopes/VertexStars.lean),
+  [`DiagramFaceCounts`](TopComb/LowerEnvelopes/DiagramFaceCounts.lean)), levels of vertices
+  ([`VertexLevels`](TopComb/LowerEnvelopes/VertexLevels.lean),
+  [`SegmentLevels`](TopComb/LowerEnvelopes/SegmentLevels.lean),
+  [`BoundaryVertices`](TopComb/LowerEnvelopes/BoundaryVertices.lean)), and the charging argument for
+  families of polygons ([`PolygonFamilies`](TopComb/LowerEnvelopes/PolygonFamilies.lean),
+  [`PlaneSections`](TopComb/LowerEnvelopes/PlaneSections.lean),
+  [`VertexCharging`](TopComb/LowerEnvelopes/VertexCharging.lean)).
+* The weak regularity lemma for hypergraphs with several classes of vertices
+  ([`WeakHypergraphRegularity`](TopComb/Combinatorics/WeakHypergraphRegularity.lean)), and the
+  positive-fraction selection lemma of Pach
+  ([`PositiveFractionSelection`](TopComb/Convex/PositiveFractionSelection.lean)).
+* Transversals by hyperplanes
+  ([`HyperplaneTransversals`](TopComb/LineTransversals/HyperplaneTransversals.lean)): the
+  fractional Helly theorem for lines and convex sets in the plane
+  ([`FractionalHelly`](TopComb/LineTransversals/FractionalHelly.lean)), nets of hyperplanes for
+  connected sets ([`HyperplaneNets`](TopComb/LineTransversals/HyperplaneNets.lean)), and the
+  `(p, q)`-theorem for lines ([`PQTheorem`](TopComb/LineTransversals/PQTheorem.lean)); disjoint
+  segments that show that there is no Helly theorem for lines
+  ([`DisjointSegments`](TopComb/LineTransversals/DisjointSegments.lean)).
+* The number of guards of an art gallery, a compact set in the plane with connected complement
+  ([`GuardNumber`](TopComb/ArtGallery/GuardNumber.lean)), by a bound for the VC-dimension of the
+  regions that are visible from its points ([`Visibility`](TopComb/ArtGallery/Visibility.lean),
+  [`FivePairs`](TopComb/ArtGallery/FivePairs.lean),
+  [`MonochromaticShattering`](TopComb/VCDimension/MonochromaticShattering.lean)).
+* Voronoi diagrams as projections of polyhedra
+  ([`ParaboloidLifting`](TopComb/VoronoiDiagrams/ParaboloidLifting.lean),
+  [`UpperEnvelopes`](TopComb/VoronoiDiagrams/UpperEnvelopes.lean)), with bounds for the numbers of
+  faces ([`PolyhedronFaceNumbers`](TopComb/Polytopes/PolyhedronFaceNumbers.lean),
+  [`ManyVertices`](TopComb/VoronoiDiagrams/ManyVertices.lean)); farthest-point diagrams
+  ([`FarthestPoints`](TopComb/VoronoiDiagrams/FarthestPoints.lean)), diagrams of higher order
+  ([`HigherOrder`](TopComb/VoronoiDiagrams/HigherOrder.lean)) and power diagrams
+  ([`PowerDiagramSections`](TopComb/VoronoiDiagrams/PowerDiagramSections.lean)).
+* Optimal properties of Delaunay triangulations
+  ([`DelaunayOptimality`](TopComb/VoronoiDiagrams/DelaunayOptimality.lean),
+  [`QuadrilateralAngles`](TopComb/VoronoiDiagrams/QuadrilateralAngles.lean)) and minimum spanning
+  trees ([`SpanningTrees`](TopComb/VoronoiDiagrams/SpanningTrees.lean)).
+* Concentration of measure ([`Basic`](TopComb/MeasureConcentration/Basic.lean)): on the sphere, with
+  medians and means of Lipschitz functions ([`Sphere`](TopComb/MeasureConcentration/Sphere.lean),
+  [`SphereFromGauss`](TopComb/MeasureConcentration/SphereFromGauss.lean)), for Gaussian measures
+  ([`Gaussian`](TopComb/MeasureConcentration/Gaussian.lean)), on the Hamming cube
+  ([`HammingDistance`](TopComb/MeasureConcentration/HammingDistance.lean)), for permutations
+  ([`Permutations`](TopComb/MeasureConcentration/Permutations.lean)) and for products of metric
+  spaces ([`ProductMetric`](TopComb/MeasureConcentration/ProductMetric.lean)); the measure of
+  spherical caps ([`SphericalCaps`](TopComb/MeasureConcentration/SphericalCaps.lean)) and the volume
+  of neighbourhoods
+  ([`EuclideanNeighbourhoods`](TopComb/MeasureConcentration/EuclideanNeighbourhoods.lean)).
+* Arrangements of pseudolines as graphs of continuous functions
+  ([`Basic`](TopComb/Pseudolines/Basic.lean)): numbers of vertices, edges and cells
+  ([`Faces`](TopComb/Pseudolines/Faces.lean), [`FaceCounts`](TopComb/Pseudolines/FaceCounts.lean)),
+  wiring diagrams ([`WiringDiagrams`](TopComb/Pseudolines/WiringDiagrams.lean),
+  [`WiringExchanges`](TopComb/Pseudolines/WiringExchanges.lean)), isomorphism and homeomorphisms of
+  the plane ([`Homeomorphisms`](TopComb/Pseudolines/Homeomorphisms.lean),
+  [`VerticalHomeomorphisms`](TopComb/Pseudolines/VerticalHomeomorphisms.lean)), and the number of
+  simple arrangements ([`ManyArrangements`](TopComb/Pseudolines/ManyArrangements.lean)), compared
+  with the number of arrangements of lines
+  ([`LineArrangements`](TopComb/Pseudolines/LineArrangements.lean)).
+* Ellipsoids ([`Ellipsoids`](TopComb/Convex/Ellipsoids.lean)): John's lemma for all convex bodies,
+  with the maximal inscribed ellipsoid and its contact points
+  ([`InscribedEllipsoids`](TopComb/Convex/InscribedEllipsoids.lean),
+  [`EllipsoidContactPoints`](TopComb/Convex/EllipsoidContactPoints.lean)), the minimal enclosing
+  ellipsoid ([`EnclosingEllipsoids`](TopComb/Convex/EnclosingEllipsoids.lean)), and the simplex and
+  the cube as extremal cases ([`EllipsoidRatios`](TopComb/Convex/EllipsoidRatios.lean)); sections
+  that are balls ([`EllipsoidSections`](TopComb/Convex/EllipsoidSections.lean)).
+* Symmetric convex bodies and their norms
+  ([`SymmetricBodies`](TopComb/Convex/SymmetricBodies.lean)); parallelotopes around a convex body
+  ([`SupportingParallelotope`](TopComb/Convex/SupportingParallelotope.lean),
+  [`SpanningSegments`](TopComb/Convex/SpanningSegments.lean)).
+* Embeddings of finite metric spaces and their distortion
+  ([`Distortion`](TopComb/MetricEmbeddings/Distortion.lean),
+  [`DistanceSums`](TopComb/MetricEmbeddings/DistanceSums.lean)): finite subsets of `ℓ_p`
+  ([`FiniteSubsetsOfLp`](TopComb/MetricEmbeddings/FiniteSubsetsOfLp.lean)), point sets in Euclidean
+  spaces ([`EuclideanPointSets`](TopComb/MetricEmbeddings/EuclideanPointSets.lean)), and the Hamming
+  cube ([`HammingCube`](TopComb/MetricEmbeddings/HammingCube.lean)).
+* The Johnson–Lindenstrauss lemma
+  ([`JohnsonLindenstrauss`](TopComb/MetricEmbeddings/JohnsonLindenstrauss.lean)) by random matrices
+  with independent rows ([`RandomRows`](TopComb/MetricEmbeddings/RandomRows.lean),
+  [`SquaredSubGaussianTails`](TopComb/Probability/SquaredSubGaussianTails.lean)) and by random
+  subspaces ([`ProjectionLengths`](TopComb/MetricEmbeddings/ProjectionLengths.lean),
+  [`RandomSubspaces`](TopComb/MetricEmbeddings/RandomSubspaces.lean),
+  [`SphereMarginals`](TopComb/Probability/SphereMarginals.lean)).
+* Bourgain's theorem on embeddings of finite metric spaces
+  ([`BourgainEmbedding`](TopComb/MetricEmbeddings/BourgainEmbedding.lean)) and embeddings into `ℓ_∞`
+  spaces of small dimension ([`LInftyEmbeddings`](TopComb/MetricEmbeddings/LInftyEmbeddings.lean)),
+  by distances to random sets
+  ([`RandomDistanceSets`](TopComb/MetricEmbeddings/RandomDistanceSets.lean)); sparsest cuts and
+  pseudometrics ([`SparsestCut`](TopComb/MetricEmbeddings/SparsestCut.lean),
+  [`CutPseudometrics`](TopComb/MetricEmbeddings/CutPseudometrics.lean)).
+* Graphs without short cycles: the Moore bounds ([`MooreBound`](TopComb/Girth/MooreBound.lean)), the
+  largest number of edges for given girth ([`ExtremalNumber`](TopComb/Girth/ExtremalNumber.lean)),
+  its order for cycles of length up to 7 by incidence graphs over finite fields
+  ([`IncidenceGraphs`](TopComb/Girth/IncidenceGraphs.lean)), and random graphs
+  ([`RandomGraphs`](TopComb/Girth/RandomGraphs.lean)); lower bounds for the dimension and the
+  distortion of embeddings by counting
+  ([`CountingLowerBounds`](TopComb/MetricEmbeddings/CountingLowerBounds.lean)).
+* Expanders: edge expansion and the second eigenvalue of the Laplace matrix
+  ([`EdgeExpansion`](TopComb/Expanders/EdgeExpansion.lean),
+  [`SecondEigenvalue`](TopComb/Expanders/SecondEigenvalue.lean)), and families of regular expanders
+  from relative property (T) ([`KazhdanPairs`](TopComb/Expanders/KazhdanPairs.lean),
+  [`RegularGraphs`](TopComb/Expanders/RegularGraphs.lean)); their distances need distortion of the
+  order `log n` in Euclidean spaces and in `ℓ₁`
+  ([`ExpanderDistortion`](TopComb/MetricEmbeddings/ExpanderDistortion.lean),
+  [`LogarithmicDistortion`](TopComb/MetricEmbeddings/LogarithmicDistortion.lean)). The cone of
+  squared Euclidean metrics with the semidefinite criterion for the least distortion
+  ([`SquaredEuclideanMetrics`](TopComb/MetricEmbeddings/SquaredEuclideanMetrics.lean),
+  [`OptimalWeights`](TopComb/MetricEmbeddings/OptimalWeights.lean)) and the metric cone
+  ([`MetricCone`](TopComb/MetricEmbeddings/MetricCone.lean)).
+* Sorting with partial information: linear extensions of a finite partial ordering
+  ([`LinearExtensions`](TopComb/PosetSorting/LinearExtensions.lean),
+  [`Heights`](TopComb/PosetSorting/Heights.lean)), the order polytope with its vertices, volume and
+  centre of gravity ([`OrderPolytopes`](TopComb/PosetSorting/OrderPolytopes.lean),
+  [`OrderPolytopeVolume`](TopComb/PosetSorting/OrderPolytopeVolume.lean)), a pair of elements whose
+  comparison leaves at most a fixed fraction of the linear extensions
+  ([`EfficientComparison`](TopComb/PosetSorting/EfficientComparison.lean)), and comparison trees
+  ([`ComparisonTrees`](TopComb/PosetSorting/ComparisonTrees.lean)); the part of a convex body on one
+  side of a hyperplane near its centre of gravity
+  ([`CentroidHalfspaces`](TopComb/Convex/CentroidHalfspaces.lean)).
+* Perfect graphs ([`Basic`](TopComb/PerfectGraphs/Basic.lean),
+  [`WeightedColorings`](TopComb/PerfectGraphs/WeightedColorings.lean)): the weak perfect graph
+  theorem with the characterization by the polytope of the clique inequalities
+  ([`CliquePolytope`](TopComb/PerfectGraphs/CliquePolytope.lean),
+  [`WeakPerfectGraphTheorem`](TopComb/PerfectGraphs/WeakPerfectGraphTheorem.lean)); the matching
+  polytope of a bipartite graph ([`MatchingPolytope`](TopComb/PerfectGraphs/MatchingPolytope.lean))
+  and matrices with row and column sums at most 1
+  ([`SubstochasticMatrices`](TopComb/Polytopes/SubstochasticMatrices.lean)).
+* The volume of a polytope with `N` vertices in a ball
+  ([`HullVolumes`](TopComb/ConvexVolume/HullVolumes.lean)), by averages of few vertices
+  ([`EmpiricalAverages`](TopComb/ConvexVolume/EmpiricalAverages.lean)), and its consequence for
+  algorithms that use an oracle ([`VolumeQueries`](TopComb/ConvexVolume/VolumeQueries.lean));
+  polytopes with `N` vertices in a ball that contain a large ball
+  ([`LargePolytopes`](TopComb/ConvexVolume/LargePolytopes.lean),
+  [`LargeInradius`](TopComb/ConvexVolume/LargeInradius.lean)); the volume of the ball in high
+  dimension ([`BallAsymptotics`](TopComb/ConvexVolume/BallAsymptotics.lean)).
+* The largest simplex in a ball and the smallest simplex about a ball, with uniqueness
+  ([`ExtremalSimplices`](TopComb/ConvexVolume/ExtremalSimplices.lean),
+  [`SimplexDeterminant`](TopComb/ConvexVolume/SimplexDeterminant.lean)); the circumradius of an
+  `n`-dimensional simplex is at least `n` times its inradius
+  ([`SimplexGradients`](TopComb/ConvexVolume/SimplexGradients.lean)); points of a simplex near its
+  faces of a given dimension ([`NearbyFaces`](TopComb/ConvexVolume/NearbyFaces.lean),
+  [`OrthogonalNeighborhoods`](TopComb/ConvexVolume/OrthogonalNeighborhoods.lean)).
+* Almost spherical and almost ellipsoidal convex bodies
+  ([`Basic`](TopComb/AlmostSphericalSections/Basic.lean),
+  [`Nets`](TopComb/AlmostSphericalSections/Nets.lean)): polytopes with this property have
+  exponentially many facets, and `ln f₀ · ln f_(n-1) ≥ n/16` for symmetric polytopes
+  ([`FewFacets`](TopComb/AlmostSphericalSections/FewFacets.lean)); almost spherical sections of the
+  cube ([`CubeSections`](TopComb/AlmostSphericalSections/CubeSections.lean)).
+* Dvoretzky's theorem with an explicit dimension
+  ([`Dvoretzky`](TopComb/AlmostSphericalSections/Dvoretzky.lean),
+  [`DvoretzkyRogers`](TopComb/AlmostSphericalSections/DvoretzkyRogers.lean),
+  [`GaussianMaps`](TopComb/AlmostSphericalSections/GaussianMaps.lean)); almost spherical sections by
+  random subspaces ([`SphereSections`](TopComb/AlmostSphericalSections/SphereSections.lean),
+  [`RandomRotations`](TopComb/AlmostSphericalSections/RandomRotations.lean),
+  [`RandomFrames`](TopComb/AlmostSphericalSections/RandomFrames.lean)); the Banach–Mazur distance of
+  symmetric bodies ([`BanachMazurBodies`](TopComb/AlmostSphericalSections/BanachMazurBodies.lean)).
+* Bounds for the numbers of `k`-facets in every dimension: from a bound for halving facets to a
+  bound that depends on `k` ([`SensitiveBounds`](TopComb/KSets/SensitiveBounds.lean)), by samples
+  ([`LevelSampling`](TopComb/KSets/LevelSampling.lean)) and a decomposition of the cell below all
+  hyperplanes ([`LowestCellScheme`](TopComb/KSets/LowestCellScheme.lean),
+  [`GenericWalls`](TopComb/KSets/GenericWalls.lean)); a bound for halving facets by the second
+  selection lemma ([`SelectionBound`](TopComb/KSets/SelectionBound.lean)).
+* The construction of Tóth: for every even `n` there are `n` points in the plane with at least
+  `n e^(√(log n)/5)/8` halving edges ([`TothConstruction`](TopComb/KSets/TothConstruction.lean),
+  [`TothStep`](TopComb/KSets/TothStep.lean)), by bundles of lines
+  ([`ParallelCopies`](TopComb/KSets/ParallelCopies.lean),
+  [`BundledLines`](TopComb/KSets/BundledLines.lean)) and a perturbation into general position
+  ([`LinePerturbation`](TopComb/KSets/LinePerturbation.lean)).
+* The exact identity for the degrees and the crossings of halving edges
+  ([`HalvingIdentity`](TopComb/KSets/HalvingIdentity.lean)), by the effect of a mutation of the
+  order type ([`Mutations`](TopComb/KSets/Mutations.lean),
+  [`MutationCrossings`](TopComb/KSets/MutationCrossings.lean),
+  [`MutationPaths`](TopComb/KSets/MutationPaths.lean)).
