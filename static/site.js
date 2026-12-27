@@ -64,11 +64,17 @@ if (filter) {
   const words = item => Array.from(item.childNodes).filter(n => !(n.classList?.contains("users")))
     .map(n => n.textContent).join(" ");
   const text = items.map(item => normalize(words(item) + " " + (item.dataset.terms || "")));
+  // The list of papers: all, those of the author of the collection, or those by others (?by=others).
+  const authorship = Array.from(document.querySelectorAll("[data-by]"));
+  let by = new URLSearchParams(location.search).get("by") || "";
+  if (!authorship.some(b => b.dataset.by === by)) by = "";
+  if (authorship.length) authorship[0].parentElement.hidden = false;
   const update = () => {
+    for (const b of authorship) b.setAttribute("aria-pressed", String(b.dataset.by === by));
     const terms = normalize(filter.value).split(" ");
     let count = 0;
     items.forEach((item, i) => {
-      item.hidden = !terms.every(t => hasTerm(text[i], t));
+      item.hidden = by && item.dataset.authors !== by || !terms.every(t => hasTerm(text[i], t));
       if (!item.hidden) count++;
     });
     for (const group of document.querySelectorAll("[data-group]")) {
@@ -77,7 +83,16 @@ if (filter) {
     document.querySelector(".empty").hidden = count !== 0;
   };
   filter.addEventListener("input", update);
+  for (const b of authorship) b.addEventListener("click", () => {
+    by = b.dataset.by;
+    history.replaceState(history.state, "", location.pathname + (by && "?by=" + by));
+    update();
+  });
   window.addEventListener("pageshow", update);
+  if (by && location.hash) {
+    update();
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
   window.addEventListener("hashchange", () => {
     filter.value = "";
     update();
