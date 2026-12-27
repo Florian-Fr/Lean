@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski of the formalization of Lectures on discrete geometry. Chapter 12: The Brunn–Minkowski inequality. J. Matoušek, *Lectures on Discrete Geometry*, Section 12.2, pp. 296–301.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski of the formalization of Lectures on discrete geometry. Chapter 12: The Brunn–Minkowski inequality. J. Matoušek, *Lectures on Discrete Geometry*, Section 12.2, pp. 296–301.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski of the formalization of Lectures on discrete geometry. Chapter 12: The Brunn–Minkowski inequality. J. Matoušek, *Lectures on Discrete Geometry*, Section 12.2, pp. 296–301.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BrunnMinkowski</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 12: The Brunn–Minkowski inequality</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Section 12.2, pp. 296–301.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter12.BrunnMinkowski</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-4f4aabb2ecaa87f8">
+<h3><a href="#d-4f4aabb2ecaa87f8">LecturesOnDiscreteGeometry.slice</a></h3>
+<p>The slice of <code>C</code> by the hyperplane <code>{x₁ = t}</code> (p. 296), as a subset of <code>ℝ^n</code>.</p><pre class="source" tabindex="0"><code>def slice (C : Set (EuclideanSpace ℝ (Fin (n + 1)))) (t : ℝ) : Set (EuclideanSpace ℝ (Fin n)) :=
+  {y | WithLp.toLp 2 (Fin.cons t y : Fin (n + 1) → ℝ) ∈ C}</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-4f4aabb2ecaa87f8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4e1e17989f9e896a">
+<h3><a href="#d-4e1e17989f9e896a">LecturesOnDiscreteGeometry.equivalentRadius</a></h3>
+<p>The equivalent radius of <code>C</code> at <code>t</code> (p. 297): <code>r(t) = R_n v(t)^(1/n)</code>, where <code>v(t)</code> is the volume of the slice and <code>R_n</code> is the radius of a ball of volume <code>1</code> in <code>ℝ^n</code>.</p><pre class="source" tabindex="0"><code>noncomputable def equivalentRadius (C : Set (EuclideanSpace ℝ (Fin (n + 1)))) (t : ℝ) : ℝ :=
+  volume.real (Metric.ball (0 : EuclideanSpace ℝ (Fin n)) 1) ^ (-(n : ℝ)⁻¹) *
+    volume.real (slice C t) ^ (n : ℝ)⁻¹</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-4e1e17989f9e896a/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ccb272277dfe6c28">
+<h3><a href="#d-ccb272277dfe6c28">LecturesOnDiscreteGeometry.page_297_equivalent_radius</a></h3>
+<p>The equivalent radius (pp. 296–297): for <code>n ≥ 1</code> the ball of radius <code>r(t)</code> in <code>ℝ^n</code> has the same volume as the slice of <code>C</code> at <code>t</code>.</p><pre class="source" tabindex="0"><code>theorem page_297_equivalent_radius (hn : 1 ≤ n) (C : Set (EuclideanSpace ℝ (Fin (n + 1)))) (t : ℝ) :
+    volume.real (Metric.closedBall (0 : EuclideanSpace ℝ (Fin n)) (equivalentRadius C t)) =
+      volume.real (slice C t)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-ccb272277dfe6c28/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d504d9195f57d323">
+<h3><a href="#d-d504d9195f57d323">LecturesOnDiscreteGeometry.theorem_12_2_2</a></h3>
+<p>Theorem 12.2.2 (p. 297), the Brunn–Minkowski inequality: <code>vol(A + B)^(1/n) ≥ vol(A)^(1/n) + vol(B)^(1/n)</code> for nonempty compact sets <code>A</code> and <code>B</code> in <code>ℝ^n</code>, <code>n ≥ 1</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_12_2_2 (hn : 1 ≤ n) {A B : Set (EuclideanSpace ℝ (Fin n))} (hA : A.Nonempty)
+    (hB : B.Nonempty) (hAc : IsCompact A) (hBc : IsCompact B) :
+    volume.real A ^ (1 / n : ℝ) + volume.real B ^ (1 / n : ℝ) ≤
+      volume.real (A + B) ^ (1 / n : ℝ)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-d504d9195f57d323/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L80">Source · L80 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f615b130f28fdf4c">
+<h3><a href="#d-f615b130f28fdf4c">LecturesOnDiscreteGeometry.theorem_12_2_1</a></h3>
+<p>Theorem 12.2.1 (p. 297), Brunn's inequality for slice volumes. Let <code>C</code> be a compact convex set in <code>ℝ^(n+1)</code>, <code>n ≥ 1</code>, and let <code>v(t)</code> be the volume of the slice of <code>C</code> at <code>t</code>. The function <code>v(t)^(1/n)</code>, and so the equivalent radius <code>r(t)</code>, is concave on the projection of <code>C</code> on the first axis. It follows that <code>v(t) ≥ min (v(t₁)) (v(t₂))</code> for <code>t₁ &lt; t &lt; t₂</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_12_2_1 (hn : 1 ≤ n) {C : Set (EuclideanSpace ℝ (Fin (n + 1)))} (hC : Convex ℝ C)
+    (hCc : IsCompact C) :
+    ConcaveOn ℝ ((fun x =&gt; x 0) &#39;&#39; C) (fun t =&gt; volume.real (slice C t) ^ (1 / n : ℝ)) ∧
+      ConcaveOn ℝ ((fun x =&gt; x 0) &#39;&#39; C) (equivalentRadius C) ∧
+      ∀ t₁ t t₂, t₁ &lt; t → t &lt; t₂ →
+        min (volume.real (slice C t₁)) (volume.real (slice C t₂)) ≤ volume.real (slice C t)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-f615b130f28fdf4c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aefde87c06fbc1cc">
+<h3><a href="#d-aefde87c06fbc1cc">LecturesOnDiscreteGeometry.page_297_slices</a></h3>
+<p>From the Brunn–Minkowski inequality to slices (pp. 297–298). If the nonempty convex sets <code>A</code> and <code>B</code> of <code>ℝ^n</code> are placed in the hyperplanes <code>{x₁ = 0}</code> and <code>{x₁ = 1}</code> of <code>ℝ^(n+1)</code>, then the slice of the convex hull of the union at <code>t ∈ [0, 1]</code> is <code>(1 - t) A + t B</code>.</p><pre class="source" tabindex="0"><code>theorem page_297_slices {A B : Set (EuclideanSpace ℝ (Fin n))} (hA : Convex ℝ A) (hB : Convex ℝ B)
+    (hA0 : A.Nonempty) (hB0 : B.Nonempty) {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+    slice (convexHull ℝ
+      ((fun y : EuclideanSpace ℝ (Fin n) =&gt; WithLp.toLp 2 (Fin.cons 0 y : Fin (n + 1) → ℝ)) &#39;&#39; A ∪
+        (fun y : EuclideanSpace ℝ (Fin n) =&gt;
+          WithLp.toLp 2 (Fin.cons 1 y : Fin (n + 1) → ℝ)) &#39;&#39; B)) t = (1 - t) • A + t • B</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-aefde87c06fbc1cc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L131">Source · L131 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5436a2bf82d02a7c">
+<h3><a href="#d-5436a2bf82d02a7c">LecturesOnDiscreteGeometry.page_300_prekopa_leindler</a></h3>
+<p>The Prékopa–Leindler inequality (p. 300). Let <code>0 &lt; t &lt; 1</code>, and let <code>f</code>, <code>g</code>, <code>h</code> be nonnegative measurable functions on <code>ℝ^n</code> with <code>h((1 - t) x + t y) ≥ f(x)^(1 - t) g(y)^t</code> for all <code>x</code>, <code>y</code>. Then <code>∫ h ≥ (∫ f)^(1 - t) (∫ g)^t</code>. Only <code>h</code> has to be measurable; for the other functions the lower integral is taken. The values and the integrals may be infinite.</p><pre class="source" tabindex="0"><code>theorem page_300_prekopa_leindler {t : ℝ} (ht0 : 0 &lt; t) (ht1 : t &lt; 1)
+    {f g h : EuclideanSpace ℝ (Fin n) → ℝ≥0∞} (hh : Measurable h)
+    (hfg : ∀ x y, f x ^ (1 - t) * g y ^ t ≤ h ((1 - t) • x + t • y)) :
+    (∫⁻ x, f x) ^ (1 - t) * (∫⁻ x, g x) ^ t ≤ ∫⁻ x, h x</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-5436a2bf82d02a7c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L174">Source · L174 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e9cd27add2f84de2">
+<h3><a href="#d-e9cd27add2f84de2">LecturesOnDiscreteGeometry.page_300_dimension_free</a></h3>
+<p>The dimension-free form of the Brunn–Minkowski inequality (p. 300): <code>vol((1 - t) A + t B) ≥ vol(A)^(1 - t) vol(B)^t</code> for measurable sets <code>A</code>, <code>B</code> in <code>ℝ^n</code> and <code>0 &lt; t &lt; 1</code>.</p><pre class="source" tabindex="0"><code>theorem page_300_dimension_free {t : ℝ} (ht0 : 0 &lt; t) (ht1 : t &lt; 1)
+    {A B : Set (EuclideanSpace ℝ (Fin n))} (hB : MeasurableSet B) :
+    volume A ^ (1 - t) * volume B ^ t ≤ volume ((1 - t) • A + t • B)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-e9cd27add2f84de2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter12/BrunnMinkowski.lean#L184">Source · L184 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter12BrunnMinkowski.lean#L69">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Convex.Join</span><span class="ref muted">TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic</span><span class="ref muted">TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Basic</span><span class="ref muted">TauCeti.MeasureTheory.Measure.Lebesgue.BrunnMinkowski.Section</span><span class="ref muted">TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

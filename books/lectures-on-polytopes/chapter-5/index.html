@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schlegel diagrams for 4-polytopes · Lectures on polytopes, Lecture 5 · TopComb</title>
+<meta name="description" content="Lecture 5 of “Lectures on Polytopes” (Günter M. Ziegler): the statements formalized in Lean and their differences from the book.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/books/lectures-on-polytopes/chapter-5/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Schlegel diagrams for 4-polytopes · Lectures on polytopes, Lecture 5">
+<meta property="og:description" content="Lecture 5 of “Lectures on Polytopes” (Günter M. Ziegler): the statements formalized in Lean and their differences from the book.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/books/lectures-on-polytopes/chapter-5/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Schlegel diagrams for 4-polytopes · Lectures on polytopes, Lecture 5">
+<meta name="twitter:description" content="Lecture 5 of “Lectures on Polytopes” (Günter M. Ziegler): the statements formalized in Lean and their differences from the book.">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/" aria-current="page">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../books/">Books</a><span aria-hidden="true">/</span><a href="../../../books/lectures-on-polytopes/">Lectures on polytopes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Lecture 5</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Lectures on polytopes &nbsp; · &nbsp; Lecture 5</span>
+<h1>Schlegel diagrams for 4-polytopes</h1>
+<p class="authors">Günter M. Ziegler, <i>Lectures on Polytopes</i></p>
+<div class="status-line"><b>33 formalized statements</b></div>
+<p>Regular subdivisions and diagrams, with diagrams that are not Schlegel diagrams.</p><details class="fold" id="omissions-chapter-5"><summary>Not formalized</summary><p>complexes with unbounded polyhedra in 5.1; the example of a complex with its face poset on p. 128; the figures on pp. 134–137; diagrams with few vertices, and the diagrams without inverse or polar diagrams that are quoted on p. 139; that simple <code>d</code>-diagrams with <code>d ≥ 3</code> are Schlegel diagrams, and the simplicial examples that are quoted on p. 143; the cell decompositions of spheres by diagrams (p. 142), and the topological diagram of 5.12 as a cell complex.</p></details><details class="fold differences" id="notes"><summary>Notes on several statements (3)</summary>
+<p class="caption">Conventions and readings that concern more than one statement of the lecture.</p>
+<ol class="difference-list"><li id="difference-42"><div class="dhead"><h3>5.1–5.3 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The complexes of the library do not contain the empty set; it is added in the statements. They are finite where the book needs it, and all cells are bounded. <code>ℝ^(d + 1)</code> is <code>ℝ^d × ℝ</code>. Lower faces are not empty, and the polytope can be a lower face of itself if its dimension is less than <code>d + 1</code>. "Linear" on the cells means affine. The vertices of a polygon are given in counterclockwise order.</p></li><li id="difference-45"><div class="dhead"><h3>5.5–5.9 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The polytope can have any dimension, and the point of projection lies in its affine hull. A complex in <code>ℝ^d</code> is a Schlegel diagram if its copy in <code>ℝ^d × {0}</code> is the Schlegel diagram of a polytope in <code>ℝ^d × ℝ</code>. The statements on simple diagrams are for polytopes of dimension at least 2. For the last statement of 5.9 a 2-diagram of a square with two vertices in the interior is used; the diagram that is printed in Exercise 5.7 has four. Exercise 5.2 is stated with convex functions in place of a linear program.</p></li><li id="difference-47"><div class="dhead"><h3>5.10–5.12 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>Integral coordinates are chosen for the pictures. The statements are about all diagrams and polytopes of the given combinatorial type. The topological diagram of 5.12 is given by its face poset. On p. 144 the diagram of the polar of <code>C_4(n)</code> has <code>n - 1</code> cells of dimension 3, since one facet is the base.</p></li></ol></details><label class="filter">Find a statement<input type="search" data-filter placeholder="Number or Lean name"></label>
+<section class="entry" data-item id="row-188">
+<h2>5.1 Definition, polytopal complexes, p. 127</h2>
+<div class="st"><p>Polytopal complexes (Definition 5.1, p. 127). A finite set <span class="m">C</span> of bounded polyhedra satisfies the conditions (i) <span class="m">∅ ∈ C</span>, (ii) the faces of the members of <span class="m">C</span> belong to <span class="m">C</span>, (iii) the intersection of two members of <span class="m">C</span> is a face of both, if and only if it consists of the empty set and the cells of a finite geometric polyhedral complex.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-cd23175769afa7de/">definition_5_1 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-7ce574ad12b4c8b6/">definition_5_1_dim →</a>
+<p class="doc">The dimension (Definition 5.1, p. 127) of a complex with at least one nonempty cell is the largest dimension of a cell.</p></details></section>
+<section class="entry" data-item id="row-189">
+<h2>The face poset, p. 128</h2>
+<div class="st"><p>The face poset is a finite meet-semilattice (p. 128): the empty polytope is the least element, and the meet of two cells is their intersection.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-18e33e3b2714d0c6/">page_128_meet →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-8521c4a335e2c2dc/">page_128_lattice →</a>
+<p class="doc">The face poset with an additional maximal element is a lattice (p. 128); all joins and meets exist.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-3685e54d261f4f28/">page_128_rank →</a>
+<p class="doc">The rank function determines the dimension (p. 128): <code>dim G = r(G) - 1</code> for a nonempty cell.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-e849476e9c2c1488/">page_128_greatest →</a>
+<p class="doc">The face poset has a greatest element only for the complex of all faces of one polytope (p. 128).</p></details></section>
+<section class="entry" data-item id="row-190">
+<h2>Combinatorial and affine equivalence, p. 128</h2>
+<div class="st"><p>Combinatorial equivalence (p. 128) of two complexes is the existence of an isomorphism of the face posets. It is equivalent to an isomorphism of the posets of the nonempty cells, and it preserves dimensions.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-e3cccb9082d4d3e2/">page_128_combinatorially_equivalent →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-6b2f1f2cacbac4ef/">page_128_affine_isomorphism →</a>
+<p class="doc">The two descriptions of affine isomorphisms (p. 128).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-16c1c40e3b72738d/">page_128_affinely_isomorphic →</a>
+<p class="doc">Affinely isomorphic complexes are combinatorially equivalent (p. 128).</p></details></section>
+<section class="entry" data-item id="row-191">
+<h2>Subcomplexes, p. 129</h2>
+<div class="st"><p>Subcomplexes (p. 129): a set of cells is a complex if and only if it contains the nonempty faces of its members.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-ca85d774b92f9514/">page_129_subcomplex →</a></p>
+</section>
+<section class="entry" data-item id="row-192">
+<h2>5.2 Example (i) and (ii), the complexes of a polytope, p. 129</h2>
+<div class="st"><p>The complex of a polytope (Example 5.2(i), p. 129): the cells are the nonempty faces, the underlying set is <span class="m">P</span>, and the face poset is the face lattice.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-04bbe3f2e75cc99b/">example_5_2_i →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-8761d844ce39ddf5/">example_5_2_ii →</a>
+<p class="doc">The boundary complex (Example 5.2(ii), p. 129): the subcomplex of the proper faces.</p></details></section>
+<section class="entry" data-item id="row-193">
+<h2>5.2 Example (iii), subdivisions, p. 129</h2>
+<div class="st"><p>Subdivisions of a polytope and subdivisions of point configurations (Example 5.2(iii), p. 129). The finite complexes with the underlying set <span class="m">P = conv (a i)</span> whose vertices are among the points <span class="m">a i</span> are the complexes of the subdivisions of the configuration <span class="m">a</span>, given by sets of labels.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-064928a2ad0d5b8b/">example_5_2_iii →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-ce911c1756bffe1f/">example_5_2_iii_triangulation →</a>
+<p class="doc">Triangulations (Example 5.2(iii), p. 129).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-6929c26891255f1b/">example_5_2_iii_vertices →</a>
+<p class="doc">Subdivisions without additional vertices (Example 5.2(iii), p. 129): the vertices of <code>P</code> are vertices of every subdivision of <code>P</code>; hence there are no further vertices if …</p></details></section>
+<section class="entry" data-item id="row-194">
+<h2>5.3 Definition, the printed form, pp. 129–130</h2>
+<div class="st"><p>Regular subdivisions (Definition 5.3, p. 129). A complex <span class="m">Γ</span> is a regular subdivision of <span class="m">Q</span> if and only if there is a polytope <span class="m">P</span> in <span class="m">E × ℝ</span> with the projection <span class="m">Q</span> such that the cells of <span class="m">Γ</span> are the projections of the nonempty faces <span class="m">F</span> of <span class="m">P</span> with <span class="m">x - t e<sub>d + 1</sub> ∉ P</span> for all <span class="m">x ∈ F</span> and all <span class="m">t &gt; 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3835ee2f6b817aad/">definition_5_3_regular →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-11c4ad51f8e82533/">definition_5_3_subdivision →</a>
+<p class="doc">The projections of the lower faces form a subdivision (Definition 5.3, p. 130): for every polytope <code>P</code> in <code>E × ℝ</code> they are the cells of a finite complex with the …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-da01969cf4f28747/">definition_5_3_lower_faces →</a>
+<p class="doc">The two descriptions of the lower faces (Definition 5.3(ii), p. 130).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-e7d72b6fca76d080/">definition_5_3_labels →</a>
+<p class="doc">Subdivisions given by sets of labels (Definition 5.3, p. 129).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-43"><div class="dhead"><h3>5.3, by labels (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>In <a class="lean" href="../../../results/lectures-on-polytopes/d-9134f94edb8db716/"><code>definition_5_3</code></a> the subdivisions are those of a finite family of points <code>a_i</code>. A cell is a nonempty set of labels, and its polytope is the convex hull of the points with these labels.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-195">
+<h2>5.3 Definition, by labels, p. 129</h2>
+<div class="st"><p>Lower faces (Definition 5.3, p. 129). A subdivision is regular if and only if there are heights such that its cells are the nonempty sets of points at which some affine function below the heights agrees with the heights.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-9134f94edb8db716/">definition_5_3 →</a></p>
+<p class="caption"><a href="#difference-43">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-196">
+<h2>Subdivisions of a segment, p. 130</h2>
+<div class="st"><p>Subdivisions of a segment are regular (p. 130). The vertices of a subdivision of a segment are among finitely many points <span class="m">a 0 &lt; a 1 &lt; ⋯ &lt; a (m + 1)</span> of the line.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-254a572bf60bb140/">page_130_segment →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-bff9dd88ee175d5a/">page_130_segment_complex →</a>
+<p class="doc">Every subdivision of a segment is regular (p. 130), for polytopal complexes: a finite complex on the line with a convex underlying set is regular.</p></details></section>
+<section class="entry" data-item id="row-197">
+<h2>Subdivisions of a polygon, p. 130</h2>
+<div class="st"><p>Subdivisions of a convex polygon without additional vertices are regular (p. 130). The points <span class="m">a 0, …, a (m + 1)</span>, with <span class="m">m ≥ 1</span>, are the vertices of the polygon in counterclockwise order.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-9f350041c0849edb/">page_130_polygon →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-e682e6038779b739/">page_130_polygon_complex →</a>
+<p class="doc">Every subdivision of a convex polygon without additional vertices is regular (p. 130), for polytopal complexes.</p></details></section>
+<section class="entry" data-item id="row-198">
+<h2>Regular subdivisions and convex functions, p. 130</h2>
+<div class="st"><p>The function <span class="m">f x = min {y | (x, y) ∈ P}</span> (p. 130). The minimum is attained over <span class="m">π(P)</span>, the function is convex, it is piecewise linear, since it is affine on each of the finitely many cells of the regular subdivision, and the cells are the nonempty sets on which it agrees with an affine function below it.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b4807bf24153d755/">page_130_minimum →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-ee1f23997f8c937f/">page_130_convex_function →</a>
+<p class="doc">Piecewise linear convex functions determine regular subdivisions (p. 130).</p></details></section>
+<section class="entry" data-item id="row-199">
+<h2>5.4 Example, piles of cubes, pp. 131–132</h2>
+<div class="st"><p>The pile of cubes (Example 5.4, p. 131) is the complex of the cubes <span class="m">C(k) = {x | kᵢ ≤ xᵢ ≤ kᵢ + 1}</span> with <span class="m">0 ≤ kᵢ &lt; zᵢ</span> and of all their nonempty faces. It subdivides the box <span class="m">B(z) = {x | 0 ≤ xᵢ ≤ zᵢ}</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-301b4f50a3109d01/">example_5_4 →</a></p>
+<details><summary>5 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-6a005fb98421bde0/">example_5_4_vertices →</a>
+<p class="doc">The vertices of the pile of cubes (Example 5.4, p. 131) are the integer points of the box; their number is <code>∏ (zᵢ + 1)</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-3665142ee4f81aaa/">example_5_4_cubes →</a>
+<p class="doc">The number of cubes (Example 5.4, p. 131): the pile is pure of dimension <code>d</code> and consists of <code>∏ zᵢ</code> cubes.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-679dfecb887abdcb/">example_5_4_regular →</a>
+<p class="doc">The pile of cubes is a regular subdivision (Example 5.4, pp. 131–132): it consists of the projections of the lower faces of <code>conv {(v, f v)}</code>, where <code>v</code> runs through the …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-6ead942844b73dd5/">example_5_4_strictConvexOn →</a>
+<p class="doc">The pile of cubes is a regular subdivision (Example 5.4, pp. 131–132), with a sum <code>f x = f₁(x₁) + ⋯ + f_d(x_d)</code> of strictly convex functions on <code>ℝ</code> as heights.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-8c922d894bdd919e/">example_5_4_squares →</a>
+<p class="doc">The canonical choice <code>f x = x₁² + ⋯ + x_d²</code> (Example 5.4, p. 132).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-44"><div class="dhead"><h3>5.4 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The index runs over <code>1 ≤ i ≤ d</code>. "Convex" means strictly convex at the integers, that is, <code>2 f(k + 1) &lt; f(k) + f(k + 2)</code>. This is needed only for <code>k ≥ 0</code>, and <a class="lean" href="../../../results/lectures-on-polytopes/d-6ead942844b73dd5/"><code>example_5_4_strictConvexOn</code></a> is for strictly convex functions on <code>ℝ</code>. For the example on p. 132, which the book gives as a figure, coordinates are chosen. The inner and the outer triangle are homothetic, as in the figure; the argument uses this.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-200">
+<h2>A subdivision that is not regular, p. 132</h2>
+<div class="st"><p>A triangulation of a triangle that is not regular (p. 132): a finite complex of simplices in the plane whose underlying set is the triangle <span class="m">v₁v₂v₃</span> and whose vertices are <span class="m">v₁, …, v₆</span>. Its cells are the nonempty faces of the seven triangles of the figure, <span class="m">twistedCell 0, …, twistedCell 6</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-d8934fe8916c0586/">page_132 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-89824711496c6c6f/">page_132_cycle →</a>
+<p class="doc">The cyclic inequalities (p. 132).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-923c9253a86bc539/">page_132_labels →</a>
+<p class="doc">A triangulation of a point configuration that is not regular (p. 132), in terms of sets of labels.</p></details></section>
+<section class="entry" data-item id="row-201">
+<h2>5.5 Definition, Schlegel diagrams, p. 132</h2>
+<div class="st"><p>Schlegel diagrams (Definition 5.5, p. 132). Let the facet <span class="m">F</span> of <span class="m">P</span> be given by the valid inequality <span class="m">a x ≤ z</span>, and let <span class="m">y</span> be beyond <span class="m">F</span>. The cells of the Schlegel diagram based at <span class="m">F</span> are the images of the nonempty faces <span class="m">G ≠ P, F</span> under the map <span class="m">p x = y + ((z - a y) / (a x - a y)) (x - y)</span>. All of them lie in the hyperplane <span class="m">a x = z</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-2dd4113be38425b8/">definition_5_5 →</a></p>
+</section>
+<section class="entry" data-item id="row-202">
+<h2>5.6 Proposition, p. 133</h2>
+<div class="st"><p>The Schlegel diagram is a subdivision of the facet (Proposition 5.6, p. 133): it is a finite complex of polytopes with the underlying set <span class="m">F</span>, and it is combinatorially equivalent to the complex of the proper faces <span class="m">G ≠ F</span> of <span class="m">P</span>. An isomorphism is given by <span class="m">G ↦ p(G)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-af4091082856867e/">proposition_5_6 →</a></p>
+</section>
+<section class="entry" data-item id="row-203">
+<h2>Exercise 5.8, pp. 133 and 146</h2>
+<div class="st"><p>The central projection is a projective transformation (p. 134 and Exercise 5.8): the map <span class="m">p</span> is the restriction of a projective map that is defined at all points of <span class="m">P</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-ada3ebf4e17ff391/">page_134_projective →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-7b8f0545cf2f699a/">exercise_5_8 →</a>
+<p class="doc">"Combinatorially equivalent" cannot be replaced by "affinely isomorphic" in Proposition 5.6 (p. 133 and Exercise 5.8).</p></details></section>
+<section class="entry" data-item id="row-204">
+<h2>The boundary and the face lattice, p. 134</h2>
+<div class="st"><p>The cells of a Schlegel diagram meet the boundary of <span class="m">F</span> in faces (p. 134): <span class="m">G ∩ ∂F</span> is a face of <span class="m">F</span> for every cell <span class="m">G</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-562e6aaa04eb17e8/">page_134_boundary →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-628cf03f4c09f44a/">page_134_reconstruction →</a>
+<p class="doc">Reconstruction of the face lattice (p. 134).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-0cd61021e6153d79/">page_134_order →</a>
+<p class="doc">The order of the reconstructed lattice (p. 134): it is inclusion on the face poset, the element <code>1̂</code> is the greatest one, and an element <code>G</code> of the face poset is below …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-53bced87f8b9fd36/">page_134_type →</a>
+<p class="doc">The Schlegel diagram determines the combinatorial type of the polytope (p. 134): if Schlegel diagrams of the polytopes <code>P</code> and <code>Q</code> are combinatorially equivalent, then …</p></details></section>
+<section class="entry" data-item id="row-205">
+<h2>The product of two triangles, p. 137</h2>
+<div class="st"><p>The Schlegel diagram of a product of two triangles (p. 137): it decomposes a triangular prism into five polytopes of dimension three, each of which is combinatorially a triangular prism. This holds for every facet <span class="m">K</span> on which the diagram is based, and for every point <span class="m">y</span> beyond it.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-60e6325cc514eb29/">page_137_triangles →</a></p>
+</section>
+<section class="entry" data-item id="row-206">
+<h2>The lifted pile of cubes, p. 137</h2>
+<div class="st"><p>The lifted pile of cubes (Example 5.4, pp. 131–132, and p. 137) is the convex hull of the lifted vertices of the pile. Its vertices are the lifted integer points of the box, and it has dimension <span class="m">d + 1</span> if at least one <span class="m">zᵢ</span> is not <span class="m">1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8720831e9924a5f7/">page_137_liftedPile →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-acb28680f90d0f87/">page_137_type →</a>
+<p class="doc">The combinatorial type of the lifted pile (p. 137) does not depend on the convex functions <code>fᵢ</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-832582f45c579389/">page_137_ones →</a>
+<p class="doc">All numbers are equal to <code>1</code> (p. 137): the lifted pile is affinely isomorphic to the cube <code>[0, 1]ᵈ</code>, so that it does not have dimension <code>d + 1</code>.</p></details></section>
+<section class="entry" data-item id="row-207">
+<h2>Facets of the lifted pile, corrected, p. 137</h2>
+<div class="st"><p>The facets of the lifted pile (p. 137), for every <span class="m">d</span>. Let <span class="m">zᵢ ≥ 2</span> for at least two indices. The facets are: for each cube <span class="m">C(k)</span> of the pile one facet that projects bijectively onto <span class="m">C(k)</span>; one facet that projects bijectively onto the box; and for each <span class="m">i</span> two facets that are affinely isomorphic to the lifted pile for the numbers <span class="m">z<sub>j</sub></span> with <span class="m">j ≠ i</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-1a6400178864cc76/">page_137_facets →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-34c3f6fec4e66cfe/">page_137_four →</a>
+<p class="doc">The number of the facets of <code>P̃₄(z₁, z₂, z₃)</code> (p. 137) is <code>z₁ z₂ z₃ + 7</code>, if at least two of the numbers <code>z₁, z₂, z₃</code> are not equal to <code>1</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-93868108d2575fac/">page_137_two_ones →</a>
+<p class="doc">Two of the numbers are equal to <code>1</code> (p. 137): the lifted pile <code>P̃₄(k, 1, 1)</code> with <code>k ≥ 2</code> has <code>k + 5</code> facets, two fewer than <code>z₁ z₂ z₃ + 7</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-ce5b2728e435f23b/">page_137_faces →</a>
+<p class="doc">The numbers of faces of <code>P̃₄(z₁, z₂, z₃)</code> (p. 137 and Exercise 5.5, p. 146) for <code>zᵢ ≥ 2</code>: they are the numbers of vertices, edges, squares and cubes of the pile, …</p></details></section>
+<section class="entry" data-item id="row-208">
+<h2>The Schlegel diagram of the lifted pile, p. 137</h2>
+<div class="st"><p>The Schlegel diagram of the lifted pile (p. 137), for every <span class="m">d</span>: if <span class="m">zᵢ ≥ 2</span> for at least two indices, then the lifted pile has a Schlegel diagram in <span class="m">ℝᵈ</span> based on the facet that projects onto the box. It has <span class="m">z₁ ⋯ z<sub>d</sub> + 2 d</span> cells of dimension <span class="m">d</span>, and it contains a subcomplex that is isomorphic to the pile of cubes: there is an order embedding <span class="m">ψ</span> of the cells of the pile whose image is closed under faces, and the cell <span class="m">ψ C</span> corresponds to the lower face that projects onto <span class="m">C</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-e50d7ea77b908850/">page_137_schlegel →</a></p>
+</section>
+<section class="entry" data-item id="row-209">
+<h2>5.7 Definition, d-diagrams, p. 138</h2>
+<div class="st"><p>Diagrams (Definition 5.7, p. 138): a <span class="m">d</span>-diagram is a finite nonempty complex whose underlying set <span class="m">P = |D|</span> is a polytope of dimension <span class="m">d</span>, such that <span class="m">G ∩ ∂P</span> is a face of <span class="m">P</span> for every cell <span class="m">G</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f4d24f960de8c791/">definition_5_7 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-01ebc0f4ae67315e/">definition_5_7_simplicial →</a>
+<p class="doc">Simplicial diagrams (Definition 5.7, p. 138): the underlying set and all cells are simplices.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-d50b60b3302337a3/">definition_5_7_simple →</a>
+<p class="doc">Simple diagrams (Definition 5.7, p. 138): every vertex of <code>|D|</code> lies in exactly <code>d</code> cells of dimension <code>d</code>, and every other vertex of <code>D</code> lies in exactly <code>d + 1</code> cells …</p></details></section>
+<section class="entry" data-item id="row-210">
+<h2>Schlegel diagrams are diagrams, p. 138</h2>
+<div class="st"><p>Every Schlegel diagram of a <span class="m">(d + 1)</span>-polytope is a <span class="m">d</span>-diagram (p. 138).</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-00bc3420e9ace94d/">page_138_schlegel →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-2e9f32eed37498f3/">page_138_isSchlegel →</a>
+<p class="doc">The property "Schlegel" of a complex (pp. 134 and 138).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-c295bd3737aac87a/">page_138_not_diagram →</a>
+<p class="doc">Subdivisions that are not diagrams (p. 138): the complex of all faces of a polytope of positive dimension is a regular subdivision of the polytope, but not a diagram.</p></details></section>
+<section class="entry" data-item id="row-211">
+<h2>Simple and simplicial diagrams, p. 138</h2>
+<div class="st"><p>A Schlegel diagram of <span class="m">P</span> is simplicial if and only if <span class="m">P</span> is simplicial (p. 138).</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-ced3e4e2dbab0192/">page_138_simplicial →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-cc2d53227fc1074a/">page_138_simple →</a>
+<p class="doc">A Schlegel diagram of <code>P</code> is simple if and only if <code>P</code> is simple (p. 138), for polytopes of dimension <code>d + 1 ≥ 2</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-58a43db5fe50ab9d/">page_138_simplicial_lattice →</a>
+<p class="doc">Simplicial diagrams in terms of the face lattice (p. 138): a <code>d</code>-diagram, <code>d ≥ 1</code>, is simplicial if and only if all lower intervals <code>[∅, G]</code> with <code>G ≠ 1̂</code> of its face …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-73706bd29c90b7d3/">page_138_simple_lattice →</a>
+<p class="doc">Simple diagrams in terms of the face lattice (p. 138): a <code>d</code>-diagram, <code>d ≥ 1</code>, is simple if and only if all upper intervals <code>[G, 1̂]</code> with <code>G ≠ ∅</code> of its face lattice are boolean.</p></details></section>
+<section class="entry" data-item id="row-212">
+<h2>5.8 Theorem, p. 138</h2>
+<div class="st"><p>Every 2-diagram is combinatorially equivalent to a Schlegel diagram.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-cc66ddc74f9a1561/">theorem_5_8 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-15cdf03778c0e9a0/">page_139_graph →</a>
+<p class="doc">The graph of a 2-diagram (p. 139) is finite, planar and 3-connected.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-ec8d436488c6ce8b/">page_139_lattice →</a>
+<p class="doc">The polytope of a 2-diagram (p. 139).</p></details></section>
+<section class="entry" data-item id="row-213">
+<h2>5.9 Proposition, p. 139</h2>
+<div class="st"><p>Schlegel diagrams are regular (Proposition 5.9, p. 139).</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-68e03fe7526b4dd2/">proposition_5_9 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-a5cb7e382118325e/">proposition_5_9_simplex →</a>
+<p class="doc">Regular diagrams in a simplex are Schlegel diagrams (Proposition 5.9, p. 139): the converse is true if the underlying set is a simplex.</p></details></section>
+<section class="entry" data-item id="row-214">
+<h2>Regular diagrams that are not Schlegel diagrams, 5.9, p. 139</h2>
+<div class="st"><p>A regular diagram that is not a Schlegel diagram (Proposition 5.9, p. 139): the converse is not true in general. The example is a subdivision of a square into two quadrilaterals and two triangles, with two vertices in the interior. Compare Exercise 5.7, where another diagram of a square is printed.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-6ac2bb775a4472a1/">proposition_5_9_converse →</a></p>
+</section>
+<section class="entry" data-item id="row-215">
+<h2>Diagrams and polytopes, p. 139</h2>
+<div class="st"><p>Diagrams that are combinatorially equivalent to Schlegel diagrams (pp. 138–139): a <span class="m">d</span>-diagram <span class="m">D</span> in <span class="m">E</span> has this property if and only if its reconstructed face lattice is the face lattice of a <span class="m">(d + 1)</span>-polytope in <span class="m">E × ℝ</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-d64f998e63fce95d/">page_139_realizable →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-ae41fe893bc9f720/">page_139_pair →</a>
+<p class="doc">The combinatorial information in a diagram (p. 139): two <code>d</code>-diagrams are combinatorially equivalent if and only if there is an isomorphism of their reconstructed face …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-cea509981ba900fc/">page_139_invertible →</a>
+<p class="doc">Every Schlegel diagram is invertible (p. 139): for every coatom <code>c</code> of the reconstructed face lattice <code>L</code> there is a diagram that corresponds to the pair <code>(L, c)</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-1104b761413734c1/">page_139_polar →</a>
+<p class="doc">Every Schlegel diagram has a polar diagram (p. 139): for every atom <code>a</code> of the reconstructed face lattice <code>L</code>, that is, for every vertex, there is a diagram that …</p></details></section>
+<section class="entry" data-item id="row-216">
+<h2>5.10 Example of Schulz, p. 139</h2>
+<div class="st"><p>Schulz' diagram (Example 5.10, pp. 139–140): the points <span class="m">v₀, …, v₇</span> with the coordinates <span class="m">(0,0,1)</span>, <span class="m">(1,0,3)</span>, <span class="m">(0,1,4)</span>, <span class="m">(0,0,0)</span>, <span class="m">(3,0,0)</span>, <span class="m">(0,4,0)</span>, <span class="m">(1,1,1)</span>, <span class="m">(-2,-1,11)</span> are the vertices of a <span class="m">3</span>-diagram with ten cells of dimension three. The underlying polytope is the tetrahedron <span class="m">v₃v₄v₅v₇</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8525344b8170ffc7/">example_5_10 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-234ff80fc7fea062/">example_5_10_not_schlegel →</a>
+<p class="doc">Schulz' diagram is not polytopal (Example 5.10, pp. 139–140): it is not combinatorially equivalent to a Schlegel diagram.</p></details></section>
+<section class="entry" data-item id="row-217">
+<h2>5.11 Example of Barnette, p. 141</h2>
+<div class="st"><p>Barnette's first diagram (Example 5.11, p. 141): the prism over a square pyramid has a Schlegel diagram in <span class="m">ℝ³</span> that is based on the cubical facet <span class="m">[-1, 1] × square</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-86bb84e6e5d34ee9/">example_5_11 →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-f88b37942d3c5028/">example_5_11_pencil →</a>
+<p class="doc">The lines of five edges form a pencil (Example 5.11, p. 141).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-54bbdc281fd3e728/">example_5_11_cube →</a>
+<p class="doc">The skew cube is combinatorially a cube (Example 5.11, pp. 141–142): the polytope with the vertices <code>(0,0,0)</code>, <code>(12,0,0)</code>, <code>(0,12,0)</code>, <code>(8,12,0)</code>, <code>(0,0,12)</code>, <code>(12,0,8)</code> …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-65c6073b2bddabe2/">example_5_11_diagram →</a>
+<p class="doc">The base of a diagram cannot be prescribed (Example 5.11, pp. 141–142): no <code>3</code>-diagram with the face lattice of the prism over a square pyramid has a skew cube as its …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-c30f0a24fb823c1e/">example_5_11_facet →</a>
+<p class="doc">The shape of a facet of a polytope of dimension four cannot be prescribed (Example 5.11, pp. 141–142): no facet of a polytope that is combinatorially equivalent to the …</p></details></section>
+<section class="entry" data-item id="row-218">
+<h2>5.12 Example of Barnette, p. 142</h2>
+<div class="st"><p>Two quadrangles in a tetrahedron (Example 5.12, pp. 142–143). Let <span class="m">p</span> and <span class="m">q</span> be interior points of the tetrahedron <span class="m">abcd</span>. If <span class="m">b, c, p, q</span> lie in a plane and <span class="m">a, d, p, q</span> lie in a plane, then <span class="m">b, c, p, q</span> are not in convex position: <span class="m">q</span> lies in the triangle <span class="m">bcp</span> or <span class="m">p</span> lies in the triangle <span class="m">bcq</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-1a2658fda2734b8d/">example_5_12_quadrangles →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-9b17efad49fa4be9/">example_5_12 →</a>
+<p class="doc">Barnette's topological diagram cannot be straightened (Example 5.12, pp. 142–143).</p></details></section>
+<section class="entry" data-item id="row-219">
+<h2>Diagrams with many adjacent cells, p. 144</h2>
+<div class="st"><p>The Schlegel diagrams of the polars of <span class="m">C₄(n)</span> (p. 144): let <span class="m">P</span> be combinatorially polar to the cyclic polytope <span class="m">C₄(n)</span> with <span class="m">n = N + 1 ≥ 5</span> vertices. Every Schlegel diagram of <span class="m">P</span> is a simple <span class="m">3</span>-diagram with <span class="m">n - 1 = N</span> polytopes of dimension three, any two of which meet in a common facet.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-9d7b48b35aed5420/">page_144_polar →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-24c5925008ebeee3/">page_144_colors →</a>
+<p class="doc">There is no four color theorem for diagrams in space (p. 144): for every <code>k</code> there is a simple <code>3</code>-diagram, the Schlegel diagram of a polytope, such that for every …</p></details></section>
+<section class="entry" data-item id="row-220">
+<h2>Exercise 5.2, p. 145</h2>
+<div class="st"><p>Schlegel diagrams in terms of functions (Exercise 5.2, p. 145, in a form without linear inequalities). A complex is a Schlegel diagram if and only if it is finite and nonempty with a convex underlying set <span class="m">Q</span>, and there is a function <span class="m">f</span> that is zero on the relative boundary of <span class="m">Q</span> and negative in the relative interior, such that every cell is the set on which <span class="m">f</span> agrees with an affine function below it.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-18978d524a7a8c68/">exercise_5_2_schlegel →</a></p>
+</section>
+<section class="entry" data-item id="row-221">
+<h2>Exercise 5.4, products of subdivisions, p. 146</h2>
+<div class="st"><p>Products of subdivisions (Exercise 5.4, p. 146). The products of the cells form a complex, whose underlying set is the product of the underlying sets; for finite complexes with nonempty convex underlying sets the product is regular if and only if every factor is regular.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-a4060ffefc1a3c53/">exercise_5_4 →</a></p>
+</section>
+<p class="empty" hidden>No matching statement in this lecture.</p>
+<details class="legend"><summary>What the labels mean</summary><dl><dt><span class="kind kind-correction">Correction</span></dt><dd>The printed statement does not hold as stated; the formalization proves a corrected one.</dd><dt><span class="kind kind-typo">Misprint</span></dt><dd>The printed text has a misprint; the formalization states what is intended.</dd><dt><span class="kind kind-convention">Convention</span></dt><dd>A convention the book leaves implicit, or chooses differently, is fixed in Lean.</dd><dt><span class="kind kind-reading">Reading</span></dt><dd>The formal statement settles how an informal or ambiguous statement is read.</dd><dt><span class="kind kind-version">Version</span></dt><dd>A stronger, weaker or restricted form of the printed statement.</dd><dt><span class="kind kind-encoding">Encoding</span></dt><dd>The objects of the book are represented by Lean definitions in a specific way.</dd><dt><span class="kind kind-proof">Different proof</span></dt><dd>The proof follows a different argument than the book.</dd></dl></details>
+<div class="actions"><a href="../../../books/lectures-on-polytopes/chapter-4/">← Lecture 4, Steinitz&#39; theorem for 3-polytopes</a><a href="../../../books/lectures-on-polytopes/">Overview of the book</a>
+<a href="../../../books/lectures-on-polytopes/chapter-6/">Lecture 6, Duality, Gale diagrams, and applications →</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+lectures-on-polytopes%2C+Lecture+5&amp;body=Revision+538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe%0AReference%3A+lectures-on-polytopes%2C+Lecture+5%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

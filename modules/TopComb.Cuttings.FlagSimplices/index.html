@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cuttings.FlagSimplices · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cuttings.FlagSimplices of TopComb. Simplices of flags in a simple arrangement. Let f k, k ∈ κ, be affine forms in general position on a space of dimension d, and let ℓ be a linear form, the height, that is not constant on any …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cuttings.FlagSimplices/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cuttings.FlagSimplices">
+<meta property="og:description" content="Lean module TopComb.Cuttings.FlagSimplices of TopComb. Simplices of flags in a simple arrangement. Let f k, k ∈ κ, be affine forms in general position on a space of dimension d, and let ℓ be a linear form, the height, that is not constant on any …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cuttings.FlagSimplices/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cuttings.FlagSimplices">
+<meta name="twitter:description" content="Lean module TopComb.Cuttings.FlagSimplices of TopComb. Simplices of flags in a simple arrangement. Let f k, k ∈ κ, be affine forms in general position on a space of dimension d, and let ℓ be a linear form, the height, that is not constant on any …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FlagSimplices</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Simplices of flags in a simple arrangement</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>f k</code>, <code>k ∈ κ</code>, be affine forms in general position on a space of dimension <code>d</code>, and let <code>ℓ</code> be a linear form, the height, that is not constant on any line of the arrangement. For a subset <code>T</code> of the hyperplanes consider points <code>v 0, …, v n</code> in a closed cell of the arrangement of <code>T</code>, such that for every <code>i</code> some hyperplane of <code>T</code> contains <code>v 0, …, v i</code>, but not <code>v (i + 1)</code>, and <code>v i</code> is the lowest point of the smallest closed face that contains <code>v 0, …, v i</code>. For <code>n = d</code> these are the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cuttings.FlagSimplices</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 9 of the 9 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-560babd8d5c45ffd">
+<h3><a href="#d-560babd8d5c45ffd">TopComb.Cuttings.IsFlagSimplex</a></h3>
+<p>The points <code>v 0, …, v n</code> lie in a closed cell of the arrangement of the hyperplanes <code>f k = 0</code>, <code>k ∈ T</code>, for every <code>i</code> some hyperplane contains <code>v 0, …, v i</code>, but not <code>v (i + 1)</code>, and <code>v i</code> is the only lowest point of the smallest closed face that contains <code>v 0, …, v i</code>.</p><pre class="source" tabindex="0"><code>structure IsFlagSimplex (f : κ → E →ᵃ[ℝ] ℝ) (T : Finset κ) (ℓ : E →ₗ[ℝ] ℝ) {n : ℕ}
+    (v : Fin (n + 1) → E) : Prop where
+   
+  sameSide : ∀ k ∈ T, ∀ i j, 0 ≤ f k (v i) * f k (v j)
+   
+  drop : ∀ i : Fin n, ∃ k ∈ T, (∀ j ≤ i.castSucc, f k (v j) = 0) ∧ f k (v i.succ) ≠ 0
+   
+  lowest : ∀ i x, (∀ k ∈ T, ∀ j, 0 ≤ f k (v j) * f k x) →
+    (∀ k ∈ T, (∀ j ≤ i, f k (v j) = 0) → f k x = 0) → x ≠ v i → ℓ (v i) &lt; ℓ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c82467d2e82e312">
+<h3><a href="#d-5c82467d2e82e312">TopComb.Cuttings.IsFlagSimplex.of_forall_mem</a></h3>
+<p>Locality.</p><pre class="source" tabindex="0"><code>theorem of_forall_mem (h : IsFlagSimplex f T&#39; ℓ v) (hT : ∀ k ∈ T&#39;, ∀ i, f k (v i) = 0 → k ∈ T)
+    (hs : ∀ k ∈ T, ∀ i j, 0 ≤ f k (v i) * f k (v j)) : IsFlagSimplex f T ℓ v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L69">Source · L69 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e06c438c254ef9e1">
+<h3><a href="#d-e06c438c254ef9e1">TopComb.Cuttings.IsFlagSimplex.finrank_le_card</a></h3>
+<p>At least <code>d</code> hyperplanes of <code>T</code> contain the point <code>v i</code>.</p><pre class="source" tabindex="0"><code>theorem finrank_le_card (hl : IsGenericHeight f ℓ) (h : IsFlagSimplex f T ℓ v) (i : Fin (n + 1)) :
+    finrank ℝ E ≤ (T.filter fun k =&gt; f k (v i) = 0).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L109">Source · L109 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-238c72d780ca6ef4">
+<h3><a href="#d-238c72d780ca6ef4">TopComb.Cuttings.IsFlagSimplex.card_zeroIndices</a></h3>
+<p>The points <code>v i</code> are vertices: exactly <code>d</code> hyperplanes contain <code>v i</code>.</p><pre class="source" tabindex="0"><code>theorem card_zeroIndices (hf : IsGeneralPosition f) (hl : IsGenericHeight f ℓ)
+    (h : IsFlagSimplex f T ℓ v) (i : Fin (n + 1)) :
+    (zeroIndices f (v i)).card = finrank ℝ E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L152">Source · L152 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-5af3f808ba732557">
+<h3><a href="#d-5af3f808ba732557">TopComb.Cuttings.IsFlagSimplex.mem_of_eq_zero</a></h3>
+<p>The hyperplanes through a point <code>v i</code> belong to <code>T</code>.</p><pre class="source" tabindex="0"><code>theorem mem_of_eq_zero (hf : IsGeneralPosition f) (hl : IsGenericHeight f ℓ)
+    (h : IsFlagSimplex f T ℓ v) {i : Fin (n + 1)} {k : κ} (hk : f k (v i) = 0) : k ∈ T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L159">Source · L159 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-063058fbe58c50a1">
+<h3><a href="#d-063058fbe58c50a1">TopComb.Cuttings.IsFlagSimplex.injective_of_drop</a></h3>
+<p>The hyperplanes that contain <code>v 0, …, v i</code>, but not <code>v (i + 1)</code>, are different for different <code>i</code>.</p><pre class="source" tabindex="0"><code>theorem injective_of_drop {K : Fin n → κ} (h1 : ∀ i, ∀ j ≤ i.castSucc, f (K i) (v j) = 0)
+    (h2 : ∀ i : Fin n, f (K i) (v i.succ) ≠ 0) : Function.Injective K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L170">Source · L170 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8d7e7897123b568e">
+<h3><a href="#d-8d7e7897123b568e">TopComb.Cuttings.IsFlagSimplex.exists_eq_of_eq_zero</a></h3>
+<p>The hyperplanes through <code>v 0</code> are those that contain <code>v 0, …, v i</code>, but not <code>v (i + 1)</code>, for some <code>i</code>, if <code>n = d</code>.</p><pre class="source" tabindex="0"><code>theorem exists_eq_of_eq_zero (hf : IsGeneralPosition f) (hn : finrank ℝ E = n)
+    {K : Fin n → κ} (h1 : ∀ i, ∀ j ≤ i.castSucc, f (K i) (v j) = 0)
+    (h2 : ∀ i : Fin n, f (K i) (v i.succ) ≠ 0) {k : κ} (hk : f k (v 0) = 0) : ∃ i, k = K i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L180">Source · L180 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-769ef445d848fb33">
+<h3><a href="#d-769ef445d848fb33">TopComb.Cuttings.IsFlagSimplex.card_filter_exists_le</a></h3>
+<p>The number of hyperplanes through the vertices of a simplex is at most <code>d (d + 3) / 2</code>.</p><pre class="source" tabindex="0"><code>theorem card_filter_exists_le (hf : IsGeneralPosition f) (hl : IsGenericHeight f ℓ)
+    (hn : finrank ℝ E = n) (h : IsFlagSimplex f T ℓ v) :
+    (Finset.univ.filter fun k =&gt; ∃ i, f k (v i) = 0).card ≤ n * (n + 3) / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L196">Source · L196 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f286769f99448a0d">
+<h3><a href="#d-f286769f99448a0d">TopComb.Cuttings.IsFlagSimplex.eq_of_forall</a></h3>
+<p>A simplex is determined by a flag of faces, that is, by hyperplanes <code>K i</code> that contain <code>v 0, …, v i</code>, but not <code>v (i + 1)</code>, together with the sides of the points <code>v (i + 1)</code>.</p><pre class="source" tabindex="0"><code>theorem eq_of_forall [FiniteDimensional ℝ E] (hf : IsGeneralPosition f) (hl : IsGenericHeight f ℓ)
+    (hn : finrank ℝ E = n) (hv : IsFlagSimplex f T ℓ v) (hw : IsFlagSimplex f T ℓ w)
+    {K : Fin n → κ} (h1 : ∀ i, ∀ j ≤ i.castSucc, f (K i) (v j) = 0)
+    (h1&#39; : ∀ i, ∀ j ≤ i.castSucc, f (K i) (w j) = 0)
+    (h2 : ∀ i : Fin n, 0 &lt; f (K i) (v i.succ) * f (K i) (w i.succ)) : v = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L253">Source · L253 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-14bca807a046570b">
+<h3><a href="#d-14bca807a046570b">TopComb.Cuttings.IsFlagSimplex.affineIndependent</a></h3>
+<p>The points are affinely independent.</p><pre class="source" tabindex="0"><code>theorem affineIndependent (h : IsFlagSimplex f T ℓ v) : AffineIndependent ℝ v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Cuttings/FlagSimplices.lean#L295">Source · L295 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Arrangement.FaceCounts.LowestVertices/">TopComb.Arrangement.FaceCounts.LowestVertices</a><a class="ref" href="../../modules/TopComb.Polytopes.BottomVertexTriangulations/">TopComb.Polytopes.BottomVertexTriangulations</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cuttings.CellTriangulations/">TopComb.Cuttings.CellTriangulations</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

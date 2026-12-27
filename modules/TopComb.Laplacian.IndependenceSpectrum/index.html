@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Laplacian.IndependenceSpectrum · TopComb</title>
+<meta name="description" content="Lean module TopComb.Laplacian.IndependenceSpectrum of TopComb. Laplacian eigenvalues of clique complexes and independence complexes. Let G be a finite graph with vertex weights w ≥ 0.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Laplacian.IndependenceSpectrum/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Laplacian.IndependenceSpectrum">
+<meta property="og:description" content="Lean module TopComb.Laplacian.IndependenceSpectrum of TopComb. Laplacian eigenvalues of clique complexes and independence complexes. Let G be a finite graph with vertex weights w ≥ 0.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Laplacian.IndependenceSpectrum/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Laplacian.IndependenceSpectrum">
+<meta name="twitter:description" content="Lean module TopComb.Laplacian.IndependenceSpectrum of TopComb. Laplacian eigenvalues of clique complexes and independence complexes. Let G be a finite graph with vertex weights w ≥ 0.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">IndependenceSpectrum</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Laplacian eigenvalues of clique complexes and independence complexes</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>G</code> be a finite graph with vertex weights <code>w ≥ 0</code>. The weighted Laplacian matrix <code>weightedLapMatrix G w</code> has the diagonal entries <code>∑_{x ~ u} w x</code> and the entries <code>- w v</code> for adjacent <code>u</code>, <code>v</code>. The following lower bounds hold for all eigenvalues of the vertex weighted Laplacian of the clique complex <code>cliqueFaces G univ</code> and of the independence complex <code>cliqueFaces Gᶜ univ</code> in degree <code>k</code>, that is, on the faces with <code>k + 1</code> vertices:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Laplacian.IndependenceSpectrum</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1e127d29c4e7690b">
+<h3><a href="#d-1e127d29c4e7690b">TopComb.Laplacian.weightedLapMatrix</a></h3>
+<p>The vertex weighted Laplacian matrix of a graph: the entry at <code>(u, u)</code> is the sum of the weights of the neighbors of <code>u</code>, the entry at <code>(u, v)</code> is <code>- w v</code> for adjacent <code>u</code> and <code>v</code>, and the other entries are zero.</p><pre class="source" tabindex="0"><code>def weightedLapMatrix (G : SimpleGraph V) (w : V → ℝ) : Matrix V V ℝ :=
+  Matrix.of fun u v =&gt; if u = v then ∑ x with G.Adj u x, w x else if G.Adj u v then -w v else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32d775a578112cb5">
+<h3><a href="#d-32d775a578112cb5">TopComb.Laplacian.symWeightedLapMatrix</a></h3>
+<p>The symmetric form of the vertex weighted Laplacian matrix, with the entries <code>-√(w u w v)</code> for adjacent <code>u</code> and <code>v</code>.</p><pre class="source" tabindex="0"><code>def symWeightedLapMatrix (G : SimpleGraph V) (w : V → ℝ) : Matrix V V ℝ :=
+  Matrix.of fun u v =&gt;
+    if u = v then ∑ x with G.Adj u x, w x else if G.Adj u v then -√(w u * w v) else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ad9b8ee61923c41">
+<h3><a href="#d-3ad9b8ee61923c41">TopComb.Laplacian.isHermitian_symWeightedLapMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHermitian_symWeightedLapMatrix (G : SimpleGraph V) (w : V → ℝ) :
+    (symWeightedLapMatrix G w).IsHermitian</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7291c2ef952e350f">
+<h3><a href="#d-7291c2ef952e350f">TopComb.Laplacian.charpoly_weightedLapMatrix</a></h3>
+<p>For <code>w ≥ 0</code> the weighted Laplacian matrix and its symmetric form have the same characteristic polynomial, hence the same eigenvalues.</p><pre class="source" tabindex="0"><code>theorem charpoly_weightedLapMatrix (G : SimpleGraph V) {w : V → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    (weightedLapMatrix G w).charpoly = (symWeightedLapMatrix G w).charpoly</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28532fbe4e8a5402">
+<h3><a href="#d-28532fbe4e8a5402">TopComb.Laplacian.weightedLapMatrix_one</a></h3>
+<p>For the weight <code>1</code> the weighted Laplacian matrix is the Laplacian matrix of the graph.</p><pre class="source" tabindex="0"><code>theorem weightedLapMatrix_one (G : SimpleGraph V) [DecidableRel G.Adj] :
+    weightedLapMatrix G (fun _ =&gt; 1) = G.lapMatrix ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45a1e0c8fb612a05">
+<h3><a href="#d-45a1e0c8fb612a05">TopComb.Laplacian.splits_charpoly_weightedLapMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem splits_charpoly_weightedLapMatrix (G : SimpleGraph V) {w : V → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    (weightedLapMatrix G w).charpoly.Splits</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1987d8cf2fbb2572">
+<h3><a href="#d-1987d8cf2fbb2572">TopComb.Laplacian.cliqueVertexMatrix</a></h3>
+<p>The Laplacian of the clique complex of <code>G</code> in degree <code>0</code>, on the vertices: the diagonal entries are <code>w u + ∑_{x ~ u} w x</code>, and the entry at <code>(u, v)</code> is <code>c u v</code> if <code>u ≠ v</code> are not adjacent.</p><pre class="source" tabindex="0"><code>def cliqueVertexMatrix (G : SimpleGraph V) (w : V → ℝ) (c : V → V → ℝ) : Matrix V V ℝ :=
+  Matrix.of fun u v =&gt;
+    if u = v then w u + ∑ x with G.Adj u x, w x else if G.Adj u v then 0 else c u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c73736c655e1ea26">
+<h3><a href="#d-c73736c655e1ea26">TopComb.Laplacian.isHermitian_cliqueVertexMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHermitian_cliqueVertexMatrix (G : SimpleGraph V) (w : V → ℝ) {c : V → V → ℝ}
+    (hc : ∀ u v, c u v = c v u) : (cliqueVertexMatrix G w c).IsHermitian</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-250c16daaefd61d8">
+<h3><a href="#d-250c16daaefd61d8">TopComb.Laplacian.cliqueVertexMatrix_compl</a></h3>
+<p>The Laplacian of the independence complex in degree <code>0</code> is <code>∑_v w v</code> minus the weighted Laplacian matrix of the graph.</p><pre class="source" tabindex="0"><code>theorem cliqueVertexMatrix_compl (G : SimpleGraph V) (w : V → ℝ) :
+    cliqueVertexMatrix Gᶜ w (fun u v =&gt; √(w u * w v)) =
+      Matrix.scalar V (∑ v, w v) - symWeightedLapMatrix G w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bccf62f4f2bbd9e">
+<h3><a href="#d-4bccf62f4f2bbd9e">TopComb.Laplacian.isClique_insert_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isClique_insert_iff [DecidableEq V] {ρ : Finset V} {u : V} (hu : u ∉ ρ) :
+    G.IsClique (insert u ρ : Finset V) ↔ G.IsClique (ρ : Set V) ∧ ∀ v ∈ ρ, G.Adj u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24a6f1dec3673367">
+<h3><a href="#d-24a6f1dec3673367">TopComb.Laplacian.insert_mem_cliqueFaces_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem insert_mem_cliqueFaces_iff [DecidableEq V] {ρ : Finset V} {u : V} (hu : u ∉ ρ)
+    (hρ : ρ ∈ cliqueFaces G univ) :
+    insert u ρ ∈ cliqueFaces G univ ↔ ∀ v ∈ ρ, G.Adj u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c47e7fe895659ed9">
+<h3><a href="#d-c47e7fe895659ed9">TopComb.Laplacian.sum_sum_adj_sub_le</a></h3>
+<p>The sums of weighted degrees in a clique complex: if <code>σ</code> is a clique with <code>k + 1</code> vertices, then <code>∑_{v ∈ σ} ∑_{x ~ v} w x - ∑_x w x ≤ k ∑_v w v</code>, where the second sum is over the common neighbors of the vertices of <code>σ</code>. Lemma 3.1 of arXiv:2307.14496.</p><pre class="source" tabindex="0"><code>theorem sum_sum_adj_sub_le (hw : ∀ v, 0 ≤ w v) {σ : Finset V} (hσ : σ ∈ cliqueFaces G univ)
+    (hk : #σ = k + 1) :
+    ∑ v ∈ σ, ∑ x with G.Adj v x, w x - ∑ u ∈ σᶜ with insert u σ ∈ cliqueFaces G univ, w u ≤
+      k * ∑ v, w v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbad2e27e2b508f6">
+<h3><a href="#d-dbad2e27e2b508f6">TopComb.Laplacian.faceMatrix_cliqueFaces</a></h3>
+<p>The Laplacian of a clique complex on the faces with <code>n</code> vertices is the sum of a principal submatrix of the <code>n</code>-th additive compound of the Laplacian in degree <code>0</code> and a diagonal matrix.</p><pre class="source" tabindex="0"><code>theorem faceMatrix_cliqueFaces (w : V → ℝ) (c : V → V → ℝ) (n : ℕ) :
+    faceMatrix (cliqueFaces G univ) w c n =
+      (additiveCompound n (cliqueVertexMatrix G w c)).submatrix
+          (faceToPowersetCard (cliqueFaces G univ) n) (faceToPowersetCard (cliqueFaces G univ) n) +
+        Matrix.diagonal fun σ =&gt; ∑ u ∈ σ.1ᶜ with insert u σ.1 ∈ cliqueFaces G univ, w u -
+          ∑ v ∈ σ.1, ∑ x with G.Adj v x, w x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L228">Source · L228 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc8c8ccfc35489ae">
+<h3><a href="#d-cc8c8ccfc35489ae">TopComb.Laplacian.vertexEquivFace</a></h3>
+<p>The vertices of a graph as the faces with one vertex of its clique complex.</p><pre class="source" tabindex="0"><code>def vertexEquivFace : V ≃ facesFin (cliqueFaces G univ) 1 :=
+  Equiv.ofBijective (fun v =&gt; ⟨{v}, mem_facesFin.2 ⟨singleton_mem_cliqueFaces.2 (Finset.mem_univ v),
+    Finset.card_singleton v⟩⟩) ⟨fun _ _ h =&gt; Finset.singleton_injective (congrArg Subtype.val h),
+      fun σ =&gt; by
+        obtain ⟨v, hv⟩ := Finset.card_eq_one.1 (mem_facesFin.1 σ.2).2
+        exact ⟨v, Subtype.ext hv.symm⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L273">Source · L273 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecf046a39ff317fb">
+<h3><a href="#d-ecf046a39ff317fb">TopComb.Laplacian.vertexEquivFace_val</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem vertexEquivFace_val (v : V) : (vertexEquivFace G v).1 = {v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L281">Source · L281 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47e0c2ab0a3a902d">
+<h3><a href="#d-47e0c2ab0a3a902d">TopComb.Laplacian.charpoly_faceMatrix_one</a></h3>
+<p>The Laplacian of a clique complex in degree <code>0</code> in terms of the vertices.</p><pre class="source" tabindex="0"><code>theorem charpoly_faceMatrix_one (w : V → ℝ) (c : V → V → ℝ) :
+    (faceMatrix (cliqueFaces G univ) w c 1).charpoly = (cliqueVertexMatrix G w c).charpoly</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02f46fb483d180c2">
+<h3><a href="#d-02f46fb483d180c2">TopComb.Laplacian.nthSmallest_roots_charpoly</a></h3>
+<pre class="source" tabindex="0"><code>theorem nthSmallest_roots_charpoly {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+    (hM : M.IsHermitian) (i : Fin (Fintype.card ι)) :
+    nthSmallest M.charpoly.roots i = hM.eigenvalues₀ i.rev</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e89d9187b4bc5da">
+<h3><a href="#d-3e89d9187b4bc5da">TopComb.Laplacian.le_eigenvalues₀_diagonal</a></h3>
+<p>If all diagonal entries of a diagonal matrix are at least <code>c</code>, then so are its eigenvalues.</p><pre class="source" tabindex="0"><code>theorem le_eigenvalues₀_diagonal {ι : Type*} [Fintype ι] [DecidableEq ι] {d : ι → ℝ} {c : ℝ}
+    (hd : (Matrix.diagonal d).IsHermitian) (h : ∀ i, c ≤ d i) (i : Fin (Fintype.card ι)) :
+    c ≤ hd.eigenvalues₀ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L330">Source · L330 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df96d556b177f360">
+<h3><a href="#d-df96d556b177f360">TopComb.Laplacian.nthSmallest_vertexLaplacian_cliqueFaces</a></h3>
+<p>Laplacian eigenvalues of clique complexes: let <code>w ≥ 0</code> be vertex weights. The <code>i</code>-th smallest eigenvalue of the Laplacian of the clique complex of <code>G</code> in degree <code>k</code> is at least the <code>i</code>-th smallest sum of <code>k + 1</code> eigenvalues of the Laplacian in degree <code>0</code>, minus <code>k ∑_v w v</code>. Theorem 3.2 of arXiv:2307.14496. The index <code>i</code> starts at <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem nthSmallest_vertexLaplacian_cliqueFaces (hw : ∀ v, 0 ≤ w v) (k : ℕ) {i : ℕ}
+    (hi : i &lt; #(facesFin (cliqueFaces G univ) (k + 1))) :
+    nthSmallest (eigenvalueSums (k + 1) (vertexLaplacian (cliqueFaces G univ) w 1)) i -
+        k * ∑ v, w v ≤
+      nthSmallest (vertexLaplacian (cliqueFaces G univ) w (k + 1)).charpoly.roots i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/IndependenceSpectrum.lean#L43">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6241fe19f57f4d51">
+<h3><a href="#d-6241fe19f57f4d51">TopComb.Laplacian.nthSmallest_vertexLaplacian_indep</a></h3>
+<p>Laplacian eigenvalues of independence complexes: let <code>w ≥ 0</code> be vertex weights of a graph <code>G</code>. The <code>i</code>-th smallest eigenvalue of the Laplacian of the independence complex of <code>G</code> in degree <code>k</code> is at least <code>∑_v w v</code> minus the <code>i</code>-th largest sum of <code>k + 1</code> eigenvalues of the weighted Laplacian matrix of <code>G</code>. Theorem 1.3 of arXiv:2307.14496. The index <code>i</code> starts at <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem nthSmallest_vertexLaplacian_indep (hw : ∀ v, 0 ≤ w v) (k : ℕ) {i : ℕ}
+    (hi : i &lt; #(facesFin (cliqueFaces Gᶜ univ) (k + 1))) :
+    ∑ v, w v - nthLargest (eigenvalueSums (k + 1) (weightedLapMatrix G w)) i ≤
+      nthSmallest (vertexLaplacian (cliqueFaces Gᶜ univ) w (k + 1)).charpoly.roots i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L397">Source · L397 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/IndependenceSpectrum.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7a91cefef2d014ba">
+<h3><a href="#d-7a91cefef2d014ba">TopComb.Laplacian.increasingEigenvalues_laplacian</a></h3>
+<p>The eigenvalues of the Laplace operator on the cochains in increasing order are those of the matrix <code>vertexLaplacian</code>, for products of positive vertex weights.</p><pre class="source" tabindex="0"><code>theorem increasingEigenvalues_laplacian {S : Set (Finset V)} {W : FaceWeight S} (hW : W.IsProduct w)
+    (n : ℕ) (i : Fin (finrank ℝ (Cochain W n))) :
+    increasingEigenvalues (isSymmetric_laplacian W n) i =
+      nthSmallest (vertexLaplacian S w n).charpoly.roots i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L417">Source · L417 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-701677e7732ef2b4">
+<h3><a href="#d-701677e7732ef2b4">TopComb.Laplacian.increasingEigenvalues_laplacian_indep</a></h3>
+<p>Laplacian eigenvalues of independence complexes, for the Laplace operator on the cochains of degree <code>k</code> with the products of positive vertex weights <code>w</code>: the <code>i</code>-th smallest eigenvalue is at least <code>∑_v w v</code> minus the <code>i</code>-th largest sum of <code>k + 1</code> eigenvalues of the weighted Laplacian matrix of the graph. Theorem 1.3 of arXiv:2307.14496.</p><pre class="source" tabindex="0"><code>theorem increasingEigenvalues_laplacian_indep {W : FaceWeight (cliqueFaces Gᶜ univ)}
+    (hW : W.IsProduct w) (k : ℕ) (i : Fin (finrank ℝ (Cochain W (k + 1)))) :
+    ∑ v, w v - nthLargest (eigenvalueSums (k + 1) (weightedLapMatrix G w)) i ≤
+      increasingEigenvalues (isSymmetric_laplacian W (k + 1)) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L430">Source · L430 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/IndependenceSpectrum.lean#L59">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-25731c547d281c24">
+<h3><a href="#d-25731c547d281c24">TopComb.Laplacian.nthLargest_eigenvalueSums_le</a></h3>
+<p>A sum of <code>k</code> eigenvalues is at most <code>k</code> times the largest eigenvalue.</p><pre class="source" tabindex="0"><code>theorem nthLargest_eigenvalueSums_le {ι : Type*} [Fintype ι] [DecidableEq ι] {M : Matrix ι ι ℝ}
+    {k i : ℕ} (hi : i &lt; (eigenvalueSums k M).card) :
+    nthLargest (eigenvalueSums k M) i ≤ k * nthLargest M.charpoly.roots 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30ceb89d94df0193">
+<h3><a href="#d-30ceb89d94df0193">TopComb.Laplacian.card_sub_le_nthSmallest_indep</a></h3>
+<p>Theorem of Aharoni, Berger and Meshulam: the smallest eigenvalue of the Laplacian of the independence complex of <code>G</code> in degree <code>k</code> is at least <code>|V| - (k + 1) λ</code>, where <code>λ</code> is the largest eigenvalue of the Laplacian matrix of <code>G</code>. Theorem 1.1 of arXiv:2307.14496; see arXiv:math/0312482.</p><pre class="source" tabindex="0"><code>theorem card_sub_le_nthSmallest_indep [DecidableRel G.Adj] (k : ℕ)
+    (hk : (facesFin (cliqueFaces Gᶜ univ) (k + 1)).Nonempty) :
+    Fintype.card V - (k + 1) * nthLargest (G.lapMatrix ℝ).charpoly.roots 0 ≤
+      nthSmallest (vertexLaplacian (cliqueFaces Gᶜ univ) (fun _ =&gt; 1)
+        (k + 1)).charpoly.roots 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrum.lean#L452">Source · L452 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/IndependenceSpectrum.lean#L83">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Laplacian.IndependenceSpectrumMatrix/">TopComb.Laplacian.IndependenceSpectrumMatrix</a><a class="ref" href="../../modules/TopComb.Laplacian.GarlandInterlacing/">TopComb.Laplacian.GarlandInterlacing</a><a class="ref" href="../../modules/TopComb.Laplacian.FlagComplex/">TopComb.Laplacian.FlagComplex</a><a class="ref" href="../../modules/TopComb.LinearAlgebra.AdditiveCompoundEigenvalues/">TopComb.LinearAlgebra.AdditiveCompoundEigenvalues</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.LapMatrix</span><span class="ref muted">TauCeti.Analysis.Matrix.Eigenvalues.Interlacing</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Laplacian.IndependenceSpectrumHomology/">TopComb.Laplacian.IndependenceSpectrumHomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

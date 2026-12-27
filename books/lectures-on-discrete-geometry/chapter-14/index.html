@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Measure concentration and almost spherical sections · Lectures on discrete geometry, Chapter 14 · TopComb</title>
+<meta name="description" content="Chapter 14 of “Lectures on Discrete Geometry” (Jiří Matoušek): the statements formalized in Lean and their differences from the book.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/books/lectures-on-discrete-geometry/chapter-14/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Measure concentration and almost spherical sections · Lectures on discrete geometry, Chapter 14">
+<meta property="og:description" content="Chapter 14 of “Lectures on Discrete Geometry” (Jiří Matoušek): the statements formalized in Lean and their differences from the book.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/books/lectures-on-discrete-geometry/chapter-14/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Measure concentration and almost spherical sections · Lectures on discrete geometry, Chapter 14">
+<meta name="twitter:description" content="Chapter 14 of “Lectures on Discrete Geometry” (Jiří Matoušek): the statements formalized in Lean and their differences from the book.">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/" aria-current="page">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../books/">Books</a><span aria-hidden="true">/</span><a href="../../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chapter 14</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Lectures on discrete geometry &nbsp; · &nbsp; Chapter 14</span>
+<h1>Measure concentration and almost spherical sections</h1>
+<p class="authors">Jiří Matoušek, <i>Lectures on Discrete Geometry</i></p>
+<div class="status-line"><b>55 formalized statements</b></div>
+<p>Includes Lévy's lemma (14.3.2) and Dvoretzky's theorem (14.6.1). Some constants differ from the book.</p><details class="fold" id="omissions-chapter-14"><summary>Not formalized</summary><p>the isoperimetric inequalities on the sphere, for the Gaussian measure and for the cube, and what follows from them: the exponent <code>t² n / 2</code> in 14.1.1 and 14.3.2, the bound <code>1 - e^(-t²/2)</code> in 14.2.2, and the printed constants in 14.3.4 (pp. 331–340); concentration for the torus and for groups of rotations (pp. 335–336); large almost spherical sections of the crosspolytope (pp. 346–347); the best dependence on <code>ε</code> in 14.6.1 and the theorem for bodies without symmetry (pp. 348–349); the other quoted results; the other exercises.</p></details><details class="fold differences" id="notes"><summary>Notes on several statements (4)</summary>
+<p class="caption">Conventions and readings that concern more than one statement of the chapter.</p>
+<ol class="difference-list"><li id="difference-142"><div class="dhead"><h3>Section 14.2, p. 335 (difference)</h3><span class="stronger" title="The formal statement implies the printed one, so it needs no confirmation.">Stronger form</span></div><p>For permutations the printed bound <code>e^(-(t - 3 √n)² / (8n))</code> does not hold for <code>t = 0</code>. The bound <code>e^(-t² / (8n))</code> is proved for all <code>t ≥ 0</code>, and it is stronger than the printed one for <code>t ≥ 3 √n / 2</code>.</p></li><li id="difference-145"><div class="dhead"><h3>Section 14.3, p. 340 (correction by the author)</h3><span class="kind kind-correction" title="The printed statement does not hold as stated; the formalization proves a corrected one.">Correction</span></div><p>For spaces of diameter at most 1 the text first gives the bound of <code>E(λ)</code> with a negative exponent; the bound with the exponent <code>λ²/2</code> is meant, and the sharper <code>λ²/8</code> is proved.</p></li><li id="difference-149"><div class="dhead"><h3>Section 14.4, p. 343 (correction by the author)</h3><span class="kind kind-correction" title="The printed statement does not hold as stated; the formalization proves a corrected one.">Correction</span></div><p>The number of facets of a section of the cube <code>[-1, 1]^n</code> is at most <code>2n</code>. The printed number <code>2k</code> does not hold for a hexagonal section of <code>[-1, 1]^3</code>.</p></li><li id="difference-151"><div class="dhead"><h3>Section 14.4, p. 346 (difference)</h3></div><p>The Banach–Mazur distance of a symmetric convex body from the ball is at most <code>√n</code>, and the distance of two such bodies is at most <code>n</code>. The bound <code>√n</code> printed for all pairs does not hold in general: by a theorem of E. D. Gluskin (1981), which is quoted here, the largest distance is at least a constant times <code>n</code>.</p></li></ol></details><label class="filter">Find a statement<input type="search" data-filter placeholder="Number or Lean name"></label>
+<section class="entry" data-item id="row-588">
+<h2>Section 14.1, the surface measure of the sphere, pp. 330–332</h2>
+<div class="st"><p>The surface measure of the sphere (pp. 330–332). For <span class="m">n ≥ 1</span> the uniform measure <span class="m">P</span> on the unit sphere <span class="m">S<sup>n-1</sup></span> of <span class="m">ℝ<sup>n</sup></span> is a probability measure, it is invariant under all linear isometries, and for a measurable set <span class="m">A ⊆ S<sup>n-1</sup></span> the number <span class="m">P[A]</span> is the volume of the union of the segments from <span class="m">0</span> to the points of <span class="m">A</span>, divided by the volume of the unit ball.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-8d2143e6f8bc7e09/">page_332_surface_measure →</a></p>
+</section>
+<section class="entry" data-item id="row-589">
+<h2>Section 14.1, the band around the equator, p. 330</h2>
+<div class="st"><p>The band around the equator (p. 330). Let <span class="m">n ≥ 2</span> and let <span class="m">x<sub>i</sub></span> be a coordinate on the sphere <span class="m">S<sup>n-1</sup></span>. There is a number <span class="m">w</span> such that the band <span class="m">-w ≤ x<sub>i</sub> ≤ w</span> contains <span class="m">90</span> percent of the sphere, and every such <span class="m">w ≥ 0</span> is of the order <span class="m">n<sup>-1/2</sup></span>: it lies between <span class="m">7 / (10 √n)</span> and <span class="m">16 / (5 √n)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-166f33ccaef35bdb/">page_330_equator →</a></p>
+</section>
+<section class="entry" data-item id="row-590">
+<h2>Section 14.1, formula (14.1), p. 331</h2>
+<div class="st"><p><span class="m">vol((A + B) / 2) ≥ √(vol(A) vol(B))</span> for nonempty compact sets <span class="m">A</span> and <span class="m">B</span> in <span class="m">ℝ<sup>n</sup></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-79766fb223c2f996/">formula_14_1 →</a></p>
+</section>
+<section class="entry" data-item id="row-591">
+<h2>14.1.1 Theorem, measure concentration on the sphere, p. 331</h2>
+<div class="st"><p>Measure concentration on the sphere (p. 331), with the exponent of the proof on pp. 331–332. Let <span class="m">A ⊆ S<sup>n-1</sup></span> be a measurable set with <span class="m">P[A] ≥ 1/2</span>, and let <span class="m">A<sub>t</sub></span> be the set of the points of the sphere at distance at most <span class="m">t</span> from <span class="m">A</span>. Then <span class="m">1 - P[A<sub>t</sub>] ≤ 2 (1 - t² / 8)<sup>2n</sup></span> and <span class="m">1 - P[A<sub>t</sub>] ≤ 2 e<sup>-t² n / 4</sup></span>, for all <span class="m">n</span> and all <span class="m">t ≥ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-9becf208974a14a6/">theorem_14_1_1 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-86da57bb43c71b32/">theorem_14_1_1_dimension_one →</a>
+<p class="doc">The printed exponent in dimension one (p. 331).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-139"><div class="dhead"><h3>14.1.1 (exponent)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The proof with the Brunn–Minkowski inequality gives the exponent <code>t² n / 4</code>, and it holds for all <code>n</code>. The printed exponent <code>t² n / 2</code> does not hold for <code>n = 1</code>, for example for <code>t = 19/10</code>. For <code>n ≥ 2</code> it follows from the isoperimetric inequality on the sphere, which is not formalized, and from the bound for the hemisphere, <a class="lean" href="../../../results/lectures-on-discrete-geometry/d-605caa4c25236436/"><code>page_334_hemisphere</code></a>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-592">
+<h2>14.1.2 Lemma, p. 331</h2>
+<div class="st"><p>Let <span class="m">x</span> and <span class="m">y</span> be points of the unit sphere at distance at least <span class="m">t ≥ 0</span>, and let <span class="m">α, β ∈ [0, 1]</span>. Then the midpoint of <span class="m">α x</span> and <span class="m">β y</span> has norm at most <span class="m">1 - t² / 8</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-c070bb9349b29bd3/">lemma_14_1_2 →</a></p>
+</section>
+<section class="entry" data-item id="row-593">
+<h2>Section 14.1, two sets on the sphere, p. 332</h2>
+<div class="st"><p>Two sets on the sphere (p. 332). If the measurable sets <span class="m">A, B ⊆ S<sup>n-1</sup></span> have distance at least <span class="m">t ≥ 0</span>, then <span class="m">P[A] P[B] ≤ (1 - t² / 8)<sup>2n</sup></span>. In particular, if <span class="m">P[A] ≥ α &gt; 0</span>, then <span class="m">1 - P[A<sub>t</sub>] ≤ e<sup>-t² n / 4</sup> / α</span> for the <span class="m">t</span>-neighbourhood <span class="m">A<sub>t</sub></span> of <span class="m">A</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-5a6c32728deac23f/">page_332_two_sets →</a></p>
+</section>
+<section class="entry" data-item id="row-594">
+<h2>14.2.1 Proposition, p. 333</h2>
+<div class="st"><p>Let <span class="m">A ⊆ ℝ<sup>d</sup></span> be a nonempty compact set and let <span class="m">B</span> be a ball of the same volume. Then <span class="m">vol(A<sub>t</sub>) ≥ vol(B<sub>t</sub>)</span> for the closed <span class="m">t</span>-neighbourhoods, <span class="m">t ≥ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-bf174f6ac1717b6d/">proposition_14_2_1 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-140"><div class="dhead"><h3>14.2.1 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The set <code>A</code> is nonempty and the neighbourhoods are closed.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-595">
+<h2>Section 14.2, the Gaussian measure, p. 334</h2>
+<div class="st"><p>The Gaussian measure (p. 334). The measure <span class="m">γ</span> on <span class="m">ℝ<sup>n</sup></span> with the density <span class="m">(2 π)<sup>-n/2</sup> e<sup>-‖x‖²/2</sup></span> is a probability measure. It is the distribution of <span class="m">(Z<sub>1</sub>, …, Z<sub>n</sub>)</span> for independent variables <span class="m">Z<sub>i</sub></span> with the standard normal distribution, and it is invariant under all linear isometries.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-c47be1006c4a682c/">page_334_gaussian_measure →</a></p>
+</section>
+<section class="entry" data-item id="row-596">
+<h2>Section 14.2, the measure of a cap, p. 334</h2>
+<div class="st"><p>The measure of a cap (p. 334). For <span class="m">0 ≤ θ ≤ π / 2</span> the cap of the points <span class="m">x ∈ S<sup>n-1</sup></span> with <span class="m">x<sub>i</sub> ≥ sin θ</span> has measure at most <span class="m">(cos θ)<sup>n-1</sup> / 2</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-8ac5733852979861/">page_334_cap →</a></p>
+</section>
+<section class="entry" data-item id="row-597">
+<h2>Section 14.2, concentration for a hemisphere, p. 334</h2>
+<div class="st"><p>Concentration for a hemisphere (p. 334). For the hemisphere <span class="m">C = {x ∈ S<sup>n-1</sup> : x<sub>i</sub> ≤ 0}</span>, <span class="m">n ≥ 2</span>, and all <span class="m">t ≥ 0</span> the bound of Theorem 14.1.1 holds with the printed exponent: <span class="m">1 - P[C<sub>t</sub>] ≤ 2 e<sup>-t² n / 2</sup></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-605caa4c25236436/">page_334_hemisphere →</a></p>
+</section>
+<section class="entry" data-item id="row-598">
+<h2>14.2.2 Theorem, concentration of the Gaussian measure, p. 334</h2>
+<div class="st"><p>Concentration of the Gaussian measure (p. 334), with the exponent that the inequality of Prékopa and Leindler gives. If <span class="m">A ⊆ ℝ<sup>n</sup></span> is measurable and <span class="m">γ(A) ≥ 1/2</span>, then <span class="m">γ(A<sub>t</sub>) ≥ 1 - 2 e<sup>-t² / 4</sup></span> for all <span class="m">t ≥ 0</span>. More generally <span class="m">γ(A<sub>t</sub>) ≥ 1 - 2^(θ / (1 - θ)) e<sup>-θ t² / 2</sup></span> for <span class="m">0 &lt; θ &lt; 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-33414170a617a208/">theorem_14_2_2 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-141"><div class="dhead"><h3>14.2.2 (exponent)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The proof with the Prékopa–Leindler inequality gives the exponent <code>t² / 4</code>, and with other weights each exponent <code>θ t² / 2</code> with <code>θ &lt; 1</code>. The printed bound follows from the isoperimetric inequality for the Gaussian measure, which is not formalized. For functions with the Lipschitz constant 1 the deviation from the mean has the exponent <code>t² / 2</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-599">
+<h2>Section 14.2, Lipschitz functions for the Gaussian measure, p. 335</h2>
+<div class="st"><p>Lipschitz functions for the Gaussian measure (p. 335). If <span class="m">f : ℝ<sup>n</sup> → ℝ</span> has the Lipschitz constant <span class="m">1</span>, then <span class="m">γ[|f - E[f]| ≥ t] ≤ 2 e<sup>-t² / 2</sup></span> for all <span class="m">t ≥ 0</span>. The dimension does not appear in the bound.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-2843cdef33db2d29/">page_335_gaussian_lipschitz →</a></p>
+</section>
+<section class="entry" data-item id="row-600">
+<h2>Section 14.2, the sphere from the Gaussian measure, p. 335</h2>
+<div class="st"><p>Concentration on the sphere from the Gaussian measure (p. 335). A function <span class="m">f</span> on <span class="m">S<sup>n-1</sup></span>, <span class="m">n ≥ 1</span>, with the Lipschitz constant <span class="m">1</span> satisfies <span class="m">P[|f - E[f]| ≥ t] ≤ 2 e<sup>-t² n / 12</sup></span> for all <span class="m">t ≥ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-ebf16ddc844316e8/">page_335_sphere →</a></p>
+</section>
+<section class="entry" data-item id="row-601">
+<h2>14.2.3 Theorem, measure concentration for the cube, p. 335</h2>
+<div class="st"><p>Measure concentration for the cube (p. 335). Let <span class="m">A</span> contain at least half of the <span class="m">2<sup>n</sup></span> words of length <span class="m">n</span> with two letters, and let <span class="m">A<sub>t</sub></span> be the set of the words that differ from some word of <span class="m">A</span> in at most <span class="m">t</span> places. Then <span class="m">1 - P[A<sub>t</sub>] ≤ e^(-t² / (2n))</span> for all real <span class="m">t ≥ 0</span>, where <span class="m">P[A<sub>t</sub>] = |A<sub>t</sub>| / 2<sup>n</sup></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-794f2803d1179931/">theorem_14_2_3 →</a></p>
+</section>
+<section class="entry" data-item id="row-602">
+<h2>Section 14.2, concentration for permutations, p. 335</h2>
+<div class="st"><p>Concentration for permutations (p. 335). Let <span class="m">A</span> contain at least half of the permutations of <span class="m">n</span> elements, and let <span class="m">A<sub>t</sub></span> be the set of the permutations that differ from some member of <span class="m">A</span> in at most <span class="m">t</span> places. Then <span class="m">1 - P[A<sub>t</sub>] ≤ e^(-t² / (8n))</span> for all real <span class="m">t ≥ 0</span>. If <span class="m">t ≥ 3 √n / 2</span>, then this bound is at most the printed bound <span class="m">e^(-(t - 3 √n)² / (8n))</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-95738d3ddb7a3537/">page_335_permutations →</a></p>
+</section>
+<section class="entry" data-item id="row-603">
+<h2>Section 14.2, the Gaussian measure and the inequality of Prékopa and Leindler, p. 336</h2>
+<div class="st"><p>The inequality of Prékopa and Leindler and the Gaussian measure (p. 336). For every measurable set <span class="m">A ⊆ ℝ<sup>n</sup></span> the product of <span class="m">γ(A)</span> and the integral of <span class="m">e^(d(x, A)² / 4)</span> with respect to <span class="m">γ</span> is at most <span class="m">1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-4b9bfa37946b14f1/">page_336_gaussian_integral →</a></p>
+</section>
+<section class="entry" data-item id="row-604">
+<h2>14.3.1 Lemma, p. 337</h2>
+<div class="st"><p>The median of <span class="m">f</span> with respect to the probability measure <span class="m">P</span> (p. 337): the supremum of the numbers <span class="m">t</span> with <span class="m">P[f ≤ t] ≤ 1/2</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-42880df90dbef400/">med →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-d489359657bc4c2a/">lemma_14_3_1 →</a>
+<p class="doc">For a measurable function <code>f</code> on a space with a probability measure <code>P</code> one has <code>P[f &lt; med(f)] ≤ 1/2</code> and <code>P[f &gt; med(f)] ≤ 1/2</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-143"><div class="dhead"><h3>14.3.1 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The median is the largest one. The Laplace functional may be infinite, and only integrable functions are considered in it.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-605">
+<h2>14.3.2 Theorem, Lévy's lemma, p. 338</h2>
+<div class="st"><p>Lévy's lemma (p. 338), with the exponent that follows from the proof of 14.1.1. Let <span class="m">f</span> be a function on <span class="m">S<sup>n-1</sup></span>, <span class="m">n ≥ 1</span>, with the Lipschitz constant <span class="m">1</span>. Then <span class="m">P[f &gt; med(f) + t] ≤ 2 e<sup>-t² n / 4</sup></span> and <span class="m">P[f &lt; med(f) - t] ≤ 2 e<sup>-t² n / 4</sup></span> for all <span class="m">t ≥ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-8cacd629e9480197/">theorem_14_3_2 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-144"><div class="dhead"><h3>14.3.2 (exponent)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The exponent is that of 14.1.1. With it the number <code>3.5</code> in the example on p. 338 becomes <code>5</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-606">
+<h2>Section 14.3, the example after Lévy's lemma, p. 338</h2>
+<div class="st"><p>The example after Lévy's lemma (p. 338). On <span class="m">99</span> percent of the sphere <span class="m">S<sup>n-1</sup></span> a function with the Lipschitz constant <span class="m">1</span> differs from its median by at most <span class="m">5 / √n</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-0a08afb82eab0a75/">page_338_percent →</a></p>
+</section>
+<section class="entry" data-item id="row-607">
+<h2>14.3.3 Proposition, p. 338</h2>
+<div class="st"><p>A function <span class="m">f</span> on <span class="m">S<sup>n-1</sup></span>, <span class="m">n ≥ 1</span>, with the Lipschitz constant <span class="m">1</span> satisfies <span class="m">|med(f) - E[f]| ≤ 12 n<sup>-1/2</sup></span>. The left side is at most <span class="m">4 √(π / n)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-778f15040dda2181/">proposition_14_3_3 →</a></p>
+</section>
+<section class="entry" data-item id="row-608">
+<h2>Section 14.3, random rotations, p. 339</h2>
+<div class="st"><p>Random rotations (p. 339). Let <span class="m">u</span> be a fixed point of the sphere <span class="m">S<sup>n-1</sup></span>. If <span class="m">ρ</span> is a random element of <span class="m">SO(n)</span>, <span class="m">n ≥ 2</span>, or of <span class="m">O(n)</span>, then <span class="m">ρ u</span> is uniformly distributed on the sphere.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-ad4de574e5ffcaa3/">page_339_random_rotation →</a></p>
+</section>
+<section class="entry" data-item id="row-609">
+<h2>Section 14.3, a random rotation step by step, p. 339</h2>
+<div class="st"><p>The choice of a random rotation step by step (p. 339). For an orthogonal matrix <span class="m">g</span> let <span class="m">a₁, …, a<sub>n</sub></span> be its columns <span class="m">frameVector g i</span>. A probability measure on <span class="m">O(n)</span> is the Haar measure if and only if each vector <span class="m">a<sub>k+1</sub></span>, given <span class="m">a₁, …, a<sub>k</sub></span>, is uniformly distributed on the unit sphere of the orthogonal complement of <span class="m">a₁, …, a<sub>k</sub></span>. The second property is expressed by integrals of measurable functions <span class="m">F</span> of <span class="m">(a₁, …, a<sub>k</sub>)</span> and <span class="m">a<sub>k+1</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-c0d58fe1b16eac7f/">page_339_stepwise →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-6a9a313d1c161dae/">page_339_stepwise_special →</a>
+<p class="doc">The choice of a random element of <code>SO(n)</code> (p. 339).</p></details></section>
+<section class="entry" data-item id="row-610">
+<h2>14.3.4 Proposition, p. 339</h2>
+<div class="st"><p>Let <span class="m">f</span> be a function on <span class="m">S<sup>n-1</sup></span>, <span class="m">n ≥ 1</span>, with the Lipschitz constant <span class="m">1</span>, and let <span class="m">0 &lt; δ ≤ 1</span>. There is a linear subspace <span class="m">L</span> of dimension at least <span class="m">δ² n / (16 log (20 / δ)) - 1</span> such that <span class="m">|f - med(f)| ≤ δ</span> on <span class="m">S<sup>n-1</sup> ∩ L</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-e97fff17c27455ec/">proposition_14_3_4 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-146"><div class="dhead"><h3>14.3.4 (constants)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The constants <code>16</code> and <code>20</code> follow from the exponent in 14.3.2 and from the bound <code>(1 + 4/δ)^k</code> for a net on the sphere. The printed constants <code>8</code> and <code>8</code> belong to the exponent <code>t² n / 2</code>. The logarithm is the natural one. The errata of the author replace the summand <code>-1</code> by <code>-2</code>; with the constants given here <code>-1</code> is correct.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-611">
+<h2>Section 14.3, the Laplace functional and concentration, p. 340</h2>
+<div class="st"><p>The Laplace functional <span class="m">E(l)</span> (p. 340) of a space with a metric and a probability measure <span class="m">P</span>: the supremum of the expectations of <span class="m">e<sup>l f</sup></span> over the functions <span class="m">f</span> with Lipschitz constant <span class="m">1</span> and expectation <span class="m">0</span>. The value may be infinite.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-aee79870ddb2d088/">laplaceFunctional →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-4021dd64a4bd3a23/">page_340_laplace →</a>
+<p class="doc">A bound on the Laplace functional implies concentration (p. 340).</p></details></section>
+<section class="entry" data-item id="row-612">
+<h2>Section 14.3, spaces of diameter at most 1, p. 341</h2>
+<div class="st"><p>Spaces of diameter at most <span class="m">1</span> (p. 341): the Laplace functional satisfies <span class="m">E(l) ≤ e<sup>l² / 8</sup> ≤ e<sup>l² / 2</sup></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-aa5682bb2bb34a3b/">page_341_diameter →</a></p>
+</section>
+<section class="entry" data-item id="row-613">
+<h2>Section 14.3, products of n spaces, p. 341</h2>
+<div class="st"><p>Products of <span class="m">n</span> spaces (p. 341). Let <span class="m">P</span> be the product of the probability measures <span class="m">P<sub>i</sub></span> on <span class="m">n</span> spaces of diameter at most <span class="m">1</span>, and let <span class="m">f</span> be a measurable function on the product that has the Lipschitz constant <span class="m">1</span> for the sum of the metrics. Then <span class="m">P[f ≥ E f + t] ≤ e<sup>-2 t² / n</sup> ≤ e^(-t² / (2 n))</span> for all <span class="m">t ≥ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-aa2e9a9f3a79a5b5/">page_341_product →</a></p>
+</section>
+<section class="entry" data-item id="row-614">
+<h2>Section 14.3, the Laplace functional of a product, p. 341</h2>
+<div class="st"><p>The Laplace functional of a product (p. 341). Let <span class="m">P<sub>1</sub></span> and <span class="m">P<sub>2</sub></span> be probability measures on the metric spaces <span class="m">Ω<sub>1</sub></span> and <span class="m">Ω<sub>2</sub></span>, and let <span class="m">Ω<sub>1</sub> × Ω<sub>2</sub></span> have the product measure and the sum of the two metrics. Then <span class="m">E(l) ≤ E<sub>1</sub>(l) E<sub>2</sub>(l)</span> for the Laplace functionals of the three spaces and all <span class="m">l</span>. Infinite values are included.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-381f82d2a8ec80ca/">page_341_laplace_product →</a></p>
+</section>
+<section class="entry" data-item id="row-615">
+<h2>Section 14.4, almost spherical bodies, p. 341</h2>
+<div class="st"><p>Almost spherical bodies (p. 341). A set <span class="m">K</span> is <span class="m">t</span>-almost spherical if there are a point <span class="m">c</span> and a number <span class="m">r &gt; 0</span> such that <span class="m">K</span> contains the ball of radius <span class="m">r</span> around <span class="m">c</span> and is contained in the ball of radius <span class="m">t r</span> around <span class="m">c</span>. If <span class="m">K</span> is convex, compact and symmetric about the origin, then the point <span class="m">c</span> can be taken to be the origin.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-c125b77727fe4b93/">page_341_almost_spherical →</a></p>
+</section>
+<section class="entry" data-item id="row-616">
+<h2>Section 14.4, almost ellipsoidal bodies, pp. 341–342</h2>
+<div class="st"><p>Almost ellipsoidal bodies (pp. 341–342). A set <span class="m">K</span> is <span class="m">t</span>-almost ellipsoidal if there is an ellipsoid <span class="m">E = {c + T x | ‖x‖ ≤ 1}</span> in <span class="m">K</span> whose image under the homothety with the centre <span class="m">c</span> and the ratio <span class="m">t</span> contains <span class="m">K</span>. For <span class="m">t &gt; 0</span> this means that a linear isomorphism takes <span class="m">K</span> to a <span class="m">t</span>-almost spherical set.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-4b0727d801cd8c08/">page_341_almost_ellipsoidal →</a></p>
+</section>
+<section class="entry" data-item id="row-617">
+<h2>14.4.1 Lemma, spherical sections of ellipsoids, p. 342</h2>
+<div class="st"><p>Every ellipsoid <span class="m">E = {c + T x | ‖x‖ ≤ 1}</span> in <span class="m">ℝ<sup>n</sup></span> with <span class="m">n ≥ 2k - 1</span> has a <span class="m">k</span>-dimensional section through its centre that is a ball: there are a <span class="m">k</span>-flat <span class="m">L</span> that contains <span class="m">c</span> and a number <span class="m">r &gt; 0</span> such that <span class="m">E ∩ L</span> is the ball in <span class="m">L</span> with the centre <span class="m">c</span> and the radius <span class="m">r</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-540579db2662d921/">lemma_14_4_1 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-147"><div class="dhead"><h3>14.4.1 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The dimension of the ellipsoid is at least <code>2k - 1</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-618">
+<h2>Section 14.4, sections of the cube, p. 343</h2>
+<div class="st"><p>Sections of the cube (p. 343). The section of the cube <span class="m">[-1, 1]<sup>n</sup></span> by a linear subspace of <span class="m">ℝ<sup>n</sup></span> is a convex polytope with at most <span class="m">2 n</span> facets.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-03ab28e13e7124d9/">page_343_cube_sections →</a></p>
+</section>
+<section class="entry" data-item id="row-619">
+<h2>14.4.2 Lemma, p. 343</h2>
+<div class="st"><p>A <span class="m">2</span>-almost spherical convex polytope in <span class="m">ℝ<sup>k</sup></span>, <span class="m">k ≥ 1</span>, has at least <span class="m">e<sup>k/8</sup></span> facets. The same holds for <span class="m">2</span>-almost ellipsoidal polytopes.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-3034c29b7df75130/">lemma_14_4_2 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-148"><div class="dhead"><h3>14.4.2 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The dimension <code>k</code> is at least 1, because a point has no facets. The bound <code>e^(k/8)</code> holds without the factor <code>1/2</code>. The proof uses the bound for the number of vertices of a polytope between two balls instead of measure concentration.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-620">
+<h2>Section 14.4, the upper bound for the cube, p. 343</h2>
+<div class="st"><p>The dimension of almost spherical sections of the cube (p. 343). If the section of the cube <span class="m">[-1, 1]<sup>n</sup></span> by a <span class="m">k</span>-dimensional linear subspace is <span class="m">2</span>-almost spherical, then <span class="m">k ≤ 8 log (2 n)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-adf7830e1a98a1a1/">page_343_upper_bound →</a></p>
+</section>
+<section class="entry" data-item id="row-621">
+<h2>Section 14.4, almost spherical polytopes with few facets, p. 343</h2>
+<div class="st"><p>Almost spherical polytopes with few facets (p. 343). For every <span class="m">k</span> there is a polytope <span class="m">P</span> in <span class="m">ℝ<sup>k</sup></span> with <span class="m">B<sup>k</sup> ⊆ P ⊆ 2 B<sup>k</sup></span> that has at most <span class="m">4<sup>k</sup></span> facets.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-c6435e9a27d02e71/">page_343_few_facets →</a></p>
+</section>
+<section class="entry" data-item id="row-622">
+<h2>Section 14.4, symmetric polytopes as sections of cubes, pp. 343–344</h2>
+<div class="st"><p>Symmetric polytopes are sections of cubes (pp. 343–344). For a polytope <span class="m">P</span> in <span class="m">ℝ<sup>k</sup></span> that is symmetric about the origin, has interior points and has at most <span class="m">2 n</span> facets, there is an injective linear map <span class="m">f</span> from <span class="m">ℝ<sup>k</sup></span> to <span class="m">ℝ<sup>n</sup></span> that takes <span class="m">P</span> to the section of the cube <span class="m">[-1, 1]<sup>n</sup></span> by the image of <span class="m">f</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-ff6c4498b2baaedd/">page_343_symmetric_polytopes →</a></p>
+</section>
+<section class="entry" data-item id="row-623">
+<h2>Section 14.4, almost ellipsoidal sections of the cube, p. 344</h2>
+<div class="st"><p>Almost ellipsoidal sections of the cube (p. 344). For <span class="m">4<sup>k</sup> ≤ n</span> the section of the cube <span class="m">[-1, 1]<sup>n</sup></span> by a suitable <span class="m">k</span>-dimensional linear subspace is <span class="m">2</span>-almost ellipsoidal.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-acb76750197e2b8d/">page_344_ellipsoidal_sections →</a></p>
+</section>
+<section class="entry" data-item id="row-624">
+<h2>Section 14.4, almost spherical sections of the cube, p. 344</h2>
+<div class="st"><p>Almost spherical sections of the cube (p. 344). For every <span class="m">n ≥ 1</span> the cube <span class="m">[-1, 1]<sup>n</sup></span> has a <span class="m">2</span>-almost spherical section by a linear subspace of dimension at least <span class="m">log n / 5</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-ce9334c7bb610090/">page_344_spherical_sections →</a></p>
+</section>
+<section class="entry" data-item id="row-625">
+<h2>Section 14.4, almost spherical bodies and norms, p. 344</h2>
+<div class="st"><p>Almost spherical bodies and norms (p. 344). Let <span class="m">K</span> be a convex compact set that is symmetric about the origin and has interior points. For <span class="m">t &gt; 0</span> it is <span class="m">t</span>-almost spherical if and only if there is <span class="m">a &gt; 0</span> with <span class="m">a ≤ ‖x‖_K ≤ t a</span> for all unit vectors <span class="m">x</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-28529fbd48173e90/">page_344_almost_spherical →</a></p>
+</section>
+<section class="entry" data-item id="row-626">
+<h2>Section 14.4, bodies and norms, p. 344</h2>
+<div class="st"><p>Bodies and norms (p. 344). The gauge of a symmetric convex body <span class="m">K</span> in <span class="m">ℝⁿ</span> is a norm with the unit ball <span class="m">K</span>. Conversely the unit ball of a norm <span class="m">p</span> on <span class="m">ℝⁿ</span> is a symmetric convex body whose gauge is <span class="m">p</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-8087c363eb4243b0/">page_344_norm →</a></p>
+</section>
+<section class="entry" data-item id="row-627">
+<h2>14.4.3 Observation, p. 345</h2>
+<div class="st"><p>Let <span class="m">K</span> be a symmetric convex body in <span class="m">ℝⁿ</span> that contains the ball of radius <span class="m">R &gt; 0</span> around the origin. Then <span class="m">‖x‖_K ≤ ‖x‖ / R</span> for all <span class="m">x</span>, and the function <span class="m">x ↦ ‖x‖_K</span> has the Lipschitz constant <span class="m">1 / R</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-873881f68eaea167/">observation_14_4_3 →</a></p>
+</section>
+<section class="entry" data-item id="row-628">
+<h2>14.4.4 Proposition, p. 345</h2>
+<div class="st"><p>Let <span class="m">K</span> be a symmetric convex body in <span class="m">ℝⁿ</span>, <span class="m">n ≥ 1</span>, that contains the unit ball, and let <span class="m">m = med(f<sub>K</sub>)</span>. Then <span class="m">K</span> has a <span class="m">2</span>-almost spherical section of dimension at least <span class="m">n m² / (144 log (60 / m)) - 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-c8e5b16f45cecbea/">proposition_14_4_4 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-150"><div class="dhead"><h3>14.4.4 and 14.4.5 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>A convex body that defines a norm is a compact convex set with interior points that is symmetric about the origin. The constants are explicit.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-629">
+<h2>14.4.5 Theorem, p. 345</h2>
+<div class="st"><p>Let <span class="m">K</span> be a symmetric convex body in <span class="m">ℝⁿ</span>, <span class="m">n ≥ 1</span>, that contains the unit ball, and let <span class="m">m = med(f<sub>K</sub>)</span>. Then <span class="m">K</span> has a <span class="m">2</span>-almost spherical section of dimension at least <span class="m">β n m²</span>, where <span class="m">β = 1 / 7000</span>, and of dimension at least <span class="m">1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-08f0d3a35d87161b/">theorem_14_4_5 →</a></p>
+<p class="caption"><a href="#difference-150">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-630">
+<h2>Section 14.4, nets and norms, pp. 345–346</h2>
+<div class="st"><p>The claim in the proof of Theorem 14.4.5 (pp. 345–346). Let <span class="m">N</span> be a <span class="m">1/5</span>-net on the sphere <span class="m">S<sup>n-1</sup></span> and <span class="m">K</span> a symmetric convex body such that <span class="m">7/8 a ≤ ‖y‖_K ≤ a</span> for all <span class="m">y ∈ N</span>. Then <span class="m">5/8 a ≤ ‖x‖_K ≤ 5/4 a</span> for all <span class="m">x ∈ S<sup>n-1</sup></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-1e467cdb87270d82/">page_346_net →</a></p>
+</section>
+<section class="entry" data-item id="row-631">
+<h2>Section 14.4, the Banach–Mazur distance, p. 346</h2>
+<div class="st"><p>The Banach–Mazur distance (p. 346). For symmetric convex bodies in <span class="m">ℝⁿ</span>, <span class="m">n ≥ 1</span>, let <span class="m">d(K₁, K₂)</span> be the infimum of the numbers <span class="m">t &gt; 0</span> with <span class="m">T(K₁) ⊆ K₂ ⊆ t T(K₁)</span> for an invertible linear map <span class="m">T</span>. The infimum is attained.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-ae6dd2ba8e6b04ed/">page_346_banach_mazur →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-ae11d5404e090420/">page_346_metric →</a>
+<p class="doc">The logarithm of the Banach–Mazur distance is a metric (p. 346) on the classes of linearly equivalent symmetric convex bodies in <code>ℝⁿ</code>, <code>n ≥ 1</code>.</p><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-9da9b182951a61eb/">page_346_bounds →</a>
+<p class="doc">Bounds for the Banach–Mazur distance (p. 346).</p></details></section>
+<section class="entry" data-item id="row-632">
+<h2>Exercise 14.4.1, p. 347</h2>
+<div class="st"><p>A set <span class="m">K</span> is contained in the unit ball <span class="m">Bⁿ</span> if and only if its dual set <span class="m">K*</span> contains <span class="m">Bⁿ</span>. If <span class="m">Bⁿ ⊆ K ⊆ t Bⁿ</span> with <span class="m">t &gt; 0</span>, then <span class="m">t⁻¹ Bⁿ ⊆ K* ⊆ Bⁿ</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-05dc0ff72cf19d14/">exercise_14_4_1 →</a></p>
+</section>
+<section class="entry" data-item id="row-633">
+<h2>14.5.1 Theorem, p. 347</h2>
+<div class="st"><p>For an <span class="m">n</span>-dimensional convex polytope <span class="m">P</span> in <span class="m">ℝ<sup>n</sup></span> that is symmetric about the origin, the product of the logarithms of the number of vertices and of the number of facets is at least <span class="m">n / 16</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-35bec1bff213de29/">theorem_14_5_1 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-152"><div class="dhead"><h3>14.5.1 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The polytope is contained in <code>ℝ^n</code> and has interior points. The constant is <code>1/16</code>. The proof uses John's lemma and the bounds for the numbers of vertices and facets of a polytope between two balls, and no almost spherical sections.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-634">
+<h2>14.5.2 Lemma, p. 348</h2>
+<div class="st"><p>Let <span class="m">P</span> be an <span class="m">n</span>-dimensional convex polytope in <span class="m">ℝ<sup>n</sup></span>, <span class="m">n ≥ 1</span>, that is symmetric about the origin, let <span class="m">P*</span> be the dual polytope, and let <span class="m">f<sub>P</sub></span> and <span class="m">f<sub>P*</sub></span> be the restrictions of the norms of <span class="m">P</span> and of <span class="m">P*</span> to the sphere <span class="m">S<sup>n-1</sup></span>. Then <span class="m">med(f<sub>P</sub>) med(f<sub>P*</sub>) ≥ 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-0bb08a96ee5ea51a/">lemma_14_5_2 →</a></p>
+</section>
+<section class="entry" data-item id="row-635">
+<h2>Exercise 14.5.1, p. 348</h2>
+<div class="st"><p>There are constants <span class="m">c, C &gt; 0</span> such that for every <span class="m">n ≥ 1</span> there is an <span class="m">n</span>-dimensional convex polytope in <span class="m">ℝ<sup>n</sup></span>, symmetric about the origin, for which the logarithm of the number of vertices and the logarithm of the number of facets are between <span class="m">c √n</span> and <span class="m">C √n</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-cc0c713ba76198c2/">exercise_14_5_1 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-153"><div class="dhead"><h3>Exercise 14.5.1, p. 348 (difference)</h3></div><p>Both logarithms are of the order <code>√n</code>. A lower bound alone, as printed, would not show that 14.5.1 is optimal.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-636">
+<h2>Exercise 14.5.2, p. 348</h2>
+<div class="st"><p>Let <span class="m">K</span> be a convex compact set in <span class="m">ℝ<sup>n</sup></span> that is symmetric about the origin and has interior points. Then <span class="m">‖x‖_K ‖x‖_{K*} ≥ 1</span> for all unit vectors <span class="m">x</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-7670c7996f94c9cb/">exercise_14_5_2_a →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-98400e6330374b0e/">exercise_14_5_2_b →</a>
+<p class="doc">For nonnegative functions.</p><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-705286ba37e9c2a0/">exercise_14_5_2_b_negative →</a>
+<p class="doc">Negative functions (p. 348).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-154"><div class="dhead"><h3>Exercise 14.5.2(b), p. 348 (difference)</h3></div><p>The functions are nonnegative. For negative functions the inequality does not hold in general, as an example on <code>S^0</code> shows.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-637">
+<h2>14.6.1 Theorem, Dvoretzky's theorem, p. 348</h2>
+<div class="st"><p>Dvoretzky's theorem (p. 348). For every natural number <span class="m">k</span> and every <span class="m">ε &gt; 0</span> there is a number <span class="m">N</span> such that every symmetric convex body in <span class="m">ℝⁿ</span>, <span class="m">n ≥ N</span>, has a <span class="m">(1 + ε)</span>-almost spherical section by a <span class="m">k</span>-dimensional linear subspace.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-3fd44013a9b7b238/">theorem_14_6_1 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-71d778b61cbcc115/">theorem_14_6_1_explicit →</a>
+<p class="doc">With an explicit bound (p. 348).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-155"><div class="dhead"><h3>14.6.1 (proof)</h3><span class="kind kind-proof" title="The proof follows a different argument than the book.">Different proof</span></div><p>The proof is given for every <code>ε</code>. It uses 14.6.2, the mean of the norm for the Gaussian measure on <code>Z</code> and a random linear map with Gaussian entries, and then 14.4.1. The number <code>k</code> may be <code>0</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-638">
+<h2>14.6.2 Lemma, the lemma of Dvoretzky and Rogers, p. 349</h2>
+<div class="st"><p>The lemma of Dvoretzky and Rogers (p. 349). Let <span class="m">K</span> be a symmetric convex body in <span class="m">ℝⁿ</span>, <span class="m">n ≥ 2</span>, and <span class="m">m = ⌊n / log₂ n⌋</span>. There are an <span class="m">m</span>-dimensional linear subspace <span class="m">Z</span>, an orthonormal basis <span class="m">u₁, …, u<sub>m</sub></span> of <span class="m">Z</span> and an invertible linear map <span class="m">T</span> such that the norm of the body <span class="m">T(K) ∩ Z</span> in <span class="m">Z</span> is at most the Euclidean norm and at least <span class="m">1 / 2</span> at each <span class="m">u<sub>i</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-55959f3db1781f7a/">lemma_14_6_2 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-156"><div class="dhead"><h3>14.6.2 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The dimension <code>n</code> is at least <code>2</code>, because <code>log₂ 1 = 0</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-639">
+<h2>14.6.3 Lemma, p. 351</h2>
+<div class="st"><p>For vectors <span class="m">v<sub>1</sub>, …, v<sub>n</sub></span> in a normed space the average of <span class="m">‖σ<sub>1</sub> v<sub>1</sub> + ⋯ + σ<sub>n</sub> v<sub>n</sub>‖</span> over all sequences of signs <span class="m">σ<sub>i</sub> ∈ {-1, 1}</span> is at least <span class="m">max ‖v<sub>i</sub>‖</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-3c1ba1ec5d8b42cc/">lemma_14_6_3 →</a></p>
+</section>
+<section class="entry" data-item id="row-640">
+<h2>Section 14.6, the parallelotope is no worse than the cube, p. 351</h2>
+<div class="st"><p>The parallelotope is no worse than the cube (p. 351). Let <span class="m">u<sub>1</sub>, …, u<sub>n</sub></span> be an orthonormal basis of <span class="m">ℝ<sup>n</sup></span>, <span class="m">n ≥ 1</span>, and let <span class="m">p</span> be a seminorm with <span class="m">p(u<sub>i</sub>) ≥ 1/2</span> for all <span class="m">i</span>, such as the norm given by the parallelotope <span class="m">P</span>. The average of <span class="m">p</span> on the sphere is at least the average of <span class="m">f<sub>C</sub>(x) = 1/2 max |⟨u<sub>i</sub>, x⟩|</span>, the norm given by the cube of side <span class="m">4</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-d575efe711b4d669/">page_351_parallelotope →</a></p>
+</section>
+<section class="entry" data-item id="row-641">
+<h2>14.6.4 Lemma, pp. 351–352</h2>
+<div class="st"><p>For all <span class="m">n ≥ 1</span> the average of <span class="m">f<sub>C</sub>(x) = 1/2 max |x<sub>i</sub>|</span> on the unit sphere of <span class="m">ℝ<sup>n</sup></span> is at least <span class="m">c √(ln n / n)</span> with <span class="m">c = 1/64</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-519eae8711e2cae3/">lemma_14_6_4 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-157"><div class="dhead"><h3>14.6.4 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The constant is <code>c = 1/64</code>, for all <code>n ≥ 1</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-642">
+<h2>Section 14.6, almost ellipsoidal sections from the Gaussian mean, p. 353</h2>
+<div class="st"><p>The Gaussian form of Theorem 14.4.5 (pp. 334–335 and 353). Let <span class="m">K</span> be a symmetric convex body in <span class="m">ℝⁿ</span> with <span class="m">‖x‖_K ≤ b ‖x‖</span>, let <span class="m">M</span> be the mean of <span class="m">‖x‖_K</span> with respect to the standard Gaussian measure on <span class="m">ℝⁿ</span>, and let <span class="m">0 &lt; ε ≤ 1</span>. If <span class="m">k log (17 / ε) + log 2 &lt; ε² M² / (128 b²)</span>, then <span class="m">K</span> has a <span class="m">(1 + ε)</span>-almost ellipsoidal section of dimension <span class="m">k</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-discrete-geometry/d-e44002802a5dc8d7/">page_353_gaussian_sections →</a></p>
+</section>
+<p class="empty" hidden>No matching statement in this chapter.</p>
+<details class="legend"><summary>What the labels mean</summary><dl><dt><span class="kind kind-correction">Correction</span></dt><dd>The printed statement does not hold as stated; the formalization proves a corrected one.</dd><dt><span class="kind kind-typo">Misprint</span></dt><dd>The printed text has a misprint; the formalization states what is intended.</dd><dt><span class="kind kind-convention">Convention</span></dt><dd>A convention the book leaves implicit, or chooses differently, is fixed in Lean.</dd><dt><span class="kind kind-reading">Reading</span></dt><dd>The formal statement settles how an informal or ambiguous statement is read.</dd><dt><span class="kind kind-version">Version</span></dt><dd>A stronger, weaker or restricted form of the printed statement.</dd><dt><span class="kind kind-encoding">Encoding</span></dt><dd>The objects of the book are represented by Lean definitions in a specific way.</dd><dt><span class="kind kind-proof">Different proof</span></dt><dd>The proof follows a different argument than the book.</dd></dl></details>
+<div class="actions"><a href="../../../books/lectures-on-discrete-geometry/chapter-13/">← Chapter 13, Volumes in high dimension</a><a href="../../../books/lectures-on-discrete-geometry/">Overview of the book</a>
+<a href="../../../books/lectures-on-discrete-geometry/chapter-15/">Chapter 15, Embedding finite metric spaces into normed spaces →</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+lectures-on-discrete-geometry%2C+Chapter+14&amp;body=Revision+538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe%0AReference%3A+lectures-on-discrete-geometry%2C+Chapter+14%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

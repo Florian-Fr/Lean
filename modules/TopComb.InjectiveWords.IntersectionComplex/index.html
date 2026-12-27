@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.InjectiveWords.IntersectionComplex · TopComb</title>
+<meta name="description" content="Lean module TopComb.InjectiveWords.IntersectionComplex of TopComb. Increasing subsets of a linearly ordered set. Let R be a linearly ordered set, s a finite subset and φ an injective function from s to a linearly ordered set.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.InjectiveWords.IntersectionComplex/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.InjectiveWords.IntersectionComplex">
+<meta property="og:description" content="Lean module TopComb.InjectiveWords.IntersectionComplex of TopComb. Increasing subsets of a linearly ordered set. Let R be a linearly ordered set, s a finite subset and φ an injective function from s to a linearly ordered set.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.InjectiveWords.IntersectionComplex/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.InjectiveWords.IntersectionComplex">
+<meta name="twitter:description" content="Lean module TopComb.InjectiveWords.IntersectionComplex of TopComb. Increasing subsets of a linearly ordered set. Let R be a linearly ordered set, s a finite subset and φ an injective function from s to a linearly ordered set.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">IntersectionComplex</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Increasing subsets of a linearly ordered set</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>R</code> be a linearly ordered set, <code>s</code> a finite subset and <code>φ</code> an injective function from <code>s</code> to a linearly ordered set. The increasing subsets of <code>s</code>, i.e. the nonempty finite subsets on which <code>φ</code> is strictly increasing, are the faces of a simplicial complex <code>Y(s, φ)</code> (<code>TopComb.InjectiveWords.increasingComplex</code>). This is the order complex of the partial order in which <code>r</code> precedes <code>r'</code> if <code>r &lt; r'</code> and <code>φ r &lt; φ r'</code>, see <code>TopComb.InjectiveWords.orderComplex_commonOrder_eq_increasingComplex</code>. For…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.InjectiveWords.IntersectionComplex</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-464b29ef023f2334">
+<h3><a href="#d-464b29ef023f2334">TopComb.InjectiveWords.increasingComplex</a></h3>
+<p>The complex <code>Y(s, φ)</code> of the increasing subsets of <code>s</code>: the nonempty finite subsets on which <code>φ</code> is strictly increasing. Definition 3.1 of arXiv:1908.03394.</p><pre class="source" tabindex="0"><code>def increasingComplex (φ : R → S) (s : Set R) : PreAbstractSimplicialComplex R where
+  faces := {t | t.Nonempty ∧ (t : Set R) ⊆ s ∧ StrictMonoOn φ t}
+  isRelLowerSet_faces _ ht := ⟨ht.1, fun _ h hne =&gt;
+    ⟨hne, (Finset.coe_subset.2 h).trans ht.2.1, ht.2.2.mono (Finset.coe_subset.2 h)⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d950be7cf392c851">
+<h3><a href="#d-d950be7cf392c851">TopComb.InjectiveWords.mem_increasingComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_increasingComplex {t : Finset R} :
+    t ∈ increasingComplex φ s ↔ t.Nonempty ∧ (t : Set R) ⊆ s ∧ StrictMonoOn φ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d181cd1fd98068d7">
+<h3><a href="#d-d181cd1fd98068d7">TopComb.InjectiveWords.singleton_mem_increasingComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem singleton_mem_increasingComplex {r : R} : {r} ∈ increasingComplex φ s ↔ r ∈ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce0a3cc38bf1f296">
+<h3><a href="#d-ce0a3cc38bf1f296">TopComb.InjectiveWords.increasingComplex_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem increasingComplex_empty : increasingComplex φ ∅ = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81d3e8167e6be998">
+<h3><a href="#d-81d3e8167e6be998">TopComb.InjectiveWords.increasingComplex_inf</a></h3>
+<pre class="source" tabindex="0"><code>theorem increasingComplex_inf (a b : Set R) :
+    increasingComplex φ a ⊓ increasingComplex φ b = increasingComplex φ (a ∩ b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-586b915b829e04bc">
+<h3><a href="#d-586b915b829e04bc">TopComb.InjectiveWords.increasingComplex_sup</a></h3>
+<pre class="source" tabindex="0"><code>theorem increasingComplex_sup {a b : Set R} (ha : a ⊆ s) (hb : b ⊆ s)
+    (h : ∀ t ⊆ s, StrictMonoOn φ t → t ⊆ a ∨ t ⊆ b) :
+    increasingComplex φ a ⊔ increasingComplex φ b = increasingComplex φ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e3b54d3b583ff91">
+<h3><a href="#d-7e3b54d3b583ff91">TopComb.InjectiveWords.contractibleSpace_increasingComplex</a></h3>
+<p>If <code>r</code> is comparable to all other elements, then <code>Y(s, φ)</code> is a cone.</p><pre class="source" tabindex="0"><code>theorem contractibleSpace_increasingComplex {r : R} (hr : r ∈ s)
+    (h : ∀ t ∈ s, t = r ∨ t &lt; r ∧ φ t &lt; φ r ∨ r &lt; t ∧ φ r &lt; φ t) :
+    ContractibleSpace (Poly (increasingComplex φ s))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b6d14e52184af5e8">
+<h3><a href="#d-b6d14e52184af5e8">TopComb.InjectiveWords.HasAlternatingSequence</a></h3>
+<p>There is a <code>k</code>-alternating sequence in <code>s</code>: elements <code>r 0 &lt; r 1 &lt; ⋯ &lt; r (2 k - 1)</code> of <code>s</code> with <code>φ (r (2 i + 1)) &lt; φ (r (2 i))</code> for <code>i &lt; k</code> and <code>φ (r (2 i)) &lt; φ (r (2 i + 3))</code> for <code>i + 1 &lt; k</code>. The values <code>r i</code> for <code>i ≥ 2 k</code> play no role. Definition 3.3 of arXiv:1908.03394, where the indices start with <code>1</code>.</p><pre class="source" tabindex="0"><code>def HasAlternatingSequence (φ : R → S) (s : Set R) (k : ℕ) : Prop :=
+  ∃ r : ℕ → R, StrictMonoOn r (Set.Iio (2 * k)) ∧ (∀ i &lt; 2 * k, r i ∈ s) ∧
+    (∀ i &lt; k, φ (r (2 * i + 1)) &lt; φ (r (2 * i))) ∧
+      ∀ i, i + 1 &lt; k → φ (r (2 * i)) &lt; φ (r (2 * i + 3))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fbfb19f4f6ae2bd">
+<h3><a href="#d-7fbfb19f4f6ae2bd">TopComb.InjectiveWords.alternationNumber</a></h3>
+<p>The number <code>α(s, φ)</code>: the largest <code>k</code> such that <code>s</code> contains a <code>k</code>-alternating sequence.</p><pre class="source" tabindex="0"><code>def alternationNumber (φ : R → S) (s : Set R) : ℕ := sSup {k | HasAlternatingSequence φ s k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b82715c69238b429">
+<h3><a href="#d-b82715c69238b429">TopComb.InjectiveWords.HasAlternatingSequence.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasAlternatingSequence.mono {s&#39; : Set R} {k : ℕ} (h : HasAlternatingSequence φ s k)
+    (hs : s ⊆ s&#39;) : HasAlternatingSequence φ s&#39; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c2b0a3c5a95b6ca">
+<h3><a href="#d-0c2b0a3c5a95b6ca">TopComb.InjectiveWords.HasAlternatingSequence.two_mul_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasAlternatingSequence.two_mul_le {s : Finset R} {k : ℕ}
+    (h : HasAlternatingSequence φ s k) : 2 * k ≤ s.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bf9f62629d1bdc6">
+<h3><a href="#d-5bf9f62629d1bdc6">TopComb.InjectiveWords.HasAlternatingSequence.le_alternationNumber</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasAlternatingSequence.le_alternationNumber {s : Finset R} {k : ℕ}
+    (h : HasAlternatingSequence φ s k) : k ≤ alternationNumber φ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38bc9ad9a4f797fb">
+<h3><a href="#d-38bc9ad9a4f797fb">TopComb.InjectiveWords.hasAlternatingSequence_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasAlternatingSequence_one {a b : R} (ha : a ∈ s) (hb : b ∈ s) (hab : a &lt; b)
+    (hφ : φ b &lt; φ a) : HasAlternatingSequence φ s 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35138f310f030c33">
+<h3><a href="#d-35138f310f030c33">TopComb.InjectiveWords.HasAlternatingSequence.cons</a></h3>
+<p>Two elements before an alternating sequence.</p><pre class="source" tabindex="0"><code>theorem HasAlternatingSequence.cons {s&#39; : Set R} {k : ℕ} (h : HasAlternatingSequence φ s&#39; k)
+    {a b : R} (ha : a ∈ s) (hb : b ∈ s) (hs : s&#39; ⊆ s) (hab : a &lt; b) (hφ : φ b &lt; φ a)
+    (hs&#39; : ∀ t ∈ s&#39;, b &lt; t ∧ φ a &lt; φ t) : HasAlternatingSequence φ s (k + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-902c6b9cad54efce">
+<h3><a href="#d-902c6b9cad54efce">TopComb.InjectiveWords.isFacetWedge_suspension_bot</a></h3>
+<p>The suspension of the void complex consists of two points.</p><pre class="source" tabindex="0"><code>theorem isFacetWedge_suspension_bot {α : Type*} : IsFacetWedge
+    (suspension (⊥ : PreAbstractSimplicialComplex α)) fun _ : Unit =&gt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d06d3232a07c3de2">
+<h3><a href="#d-d06d3232a07c3de2">TopComb.InjectiveWords.exists_isFacetWedge_suspension_increasingComplex</a></h3>
+<p>The suspension of <code>Y(s, φ)</code> is a wedge of spheres. Let <code>φ</code> be injective on the finite set <code>s</code>. The suspension of <code>Y(s, φ)</code> is homotopy equivalent to a complex that is contractible after the removal of facets of the dimensions <code>d j</code>. If <code>s</code> is not empty, then all <code>d j</code> are at least <code>1</code>, and <code>s</code> contains a <code>d j</code>-alternating sequence for every <code>j</code> with <code>d j ≠ 0</code>. Theorem 3.4 (a) and (c) of arXiv:1908.03394 after one suspension. The proof is by induction on the number of elements of <code>s</code>. Let <code>r₁</code> and <code>r₂</code> be the elements with the smallest values of <code>φ</code>. If <code>r₁ &lt; r₂</code>, then <code>r₂</code> can be removed. If <code>r₂ &lt; r₁</code>, then <code>Y(s, φ)</code> is the union of <code>Y(s ∖ {r₁}, φ)</code> and the suspension of <code>Y(s'', φ)</code> with the two vertices <code>r₁</code> and <code>r₂</code>, where <code>s''</code> consists of the elements larger than <code>r₁</code>, and the intersection is a cone.</p><pre class="source" tabindex="0"><code>theorem exists_isFacetWedge_suspension_increasingComplex (φ : R → S) (s : Finset R)
+    (hφ : Set.InjOn φ s) :
+    ∃ (J : Type) (_ : Finite J) (d : J → ℕ) (β : Type u) (K : PreAbstractSimplicialComplex β),
+      IsFacetWedge K d ∧ Nonempty (Poly (suspension (increasingComplex φ s)) ≃ₕ Poly K) ∧
+        (s.Nonempty → ∀ j, 1 ≤ d j) ∧ ∀ j, d j = 0 ∨ HasAlternatingSequence φ s (d j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L222">Source · L222 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/InjectiveWords.lean#L131">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-61707c6833cb06cd">
+<h3><a href="#d-61707c6833cb06cd">TopComb.InjectiveWords.succ_le_alternationNumber</a></h3>
+<p>Alternating sequences and homology. Let <code>φ</code> be injective on the finite set <code>s</code>, and suppose that the reduced homology <code>H̃_k(Y(s, φ); A)</code> is not zero for some commutative ring <code>A</code>. Then <code>k + 1 ≤ α(s, φ)</code>. For <code>A = ℤ</code> this is the inequality <code>α(s, φ) ≥ hd(Y(s, φ)) + 1</code> for the homological dimension. Theorem 3.4 (c) of arXiv:1908.03394.</p><pre class="source" tabindex="0"><code>theorem succ_le_alternationNumber {R A : Type} {S : Type v} [LinearOrder R] [LinearOrder S]
+    [CommRing A] {φ : R → S} {s : Finset R} (hφ : Set.InjOn φ s) {k : ℕ}
+    (hk : Nontrivial (simplicialRedHom A (increasingComplex φ s) k)) :
+    k + 1 ≤ alternationNumber φ s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/InjectiveWords/IntersectionComplex.lean#L385">Source · L385 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/InjectiveWords.lean#L99">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Nerve.FacetWedgeOperations/">TopComb.Nerve.FacetWedgeOperations</a><a class="ref" href="../../modules/TopComb.PosetProducts.ProductHomology/">TopComb.PosetProducts.ProductHomology</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.InjectiveWords.TwoPermutations/">TopComb.InjectiveWords.TwoPermutations</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

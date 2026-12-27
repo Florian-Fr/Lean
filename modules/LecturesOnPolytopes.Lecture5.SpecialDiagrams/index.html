@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnPolytopes.Lecture5.SpecialDiagrams · TopComb</title>
+<meta name="description" content="Lean module LecturesOnPolytopes.Lecture5.SpecialDiagrams of the formalization of Lectures on polytopes. Lecture 5: special 3-diagrams. G. M. Ziegler, *Lectures on Polytopes*, Sections 5.2 and 5.4 and the Notes, pp. 137–144: the Schlegel diagram of a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnPolytopes.Lecture5.SpecialDiagrams/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnPolytopes.Lecture5.SpecialDiagrams">
+<meta property="og:description" content="Lean module LecturesOnPolytopes.Lecture5.SpecialDiagrams of the formalization of Lectures on polytopes. Lecture 5: special 3-diagrams. G. M. Ziegler, *Lectures on Polytopes*, Sections 5.2 and 5.4 and the Notes, pp. 137–144: the Schlegel diagram of a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnPolytopes.Lecture5.SpecialDiagrams/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnPolytopes.Lecture5.SpecialDiagrams">
+<meta name="twitter:description" content="Lean module LecturesOnPolytopes.Lecture5.SpecialDiagrams of the formalization of Lectures on polytopes. Lecture 5: special 3-diagrams. G. M. Ziegler, *Lectures on Polytopes*, Sections 5.2 and 5.4 and the Notes, pp. 137–144: the Schlegel diagram of a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnPolytopes/">LecturesOnPolytopes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SpecialDiagrams</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on polytopes &nbsp; / &nbsp; Module</span>
+<h1>Lecture 5: special 3-diagrams</h1>
+
+<p>G. M. Ziegler, *Lectures on Polytopes*, Sections 5.2 and 5.4 and the Notes, pp. 137–144: the Schlegel diagram of a product of two triangles, Examples 5.10, 5.11 and 5.12, and the polars of the cyclic polytopes of dimension four.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnPolytopes.Lecture5.SpecialDiagrams</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-60e6325cc514eb29">
+<h3><a href="#d-60e6325cc514eb29">LecturesOnPolytopes.page_137_triangles</a></h3>
+<p>The Schlegel diagram of a product of two triangles (p. 137): it decomposes a triangular prism into five polytopes of dimension three, each of which is combinatorially a triangular prism. This holds for every facet <code>K</code> on which the diagram is based, and for every point <code>y</code> beyond it.</p><pre class="source" tabindex="0"><code>theorem page_137_triangles {E E&#39; W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [NormedAddCommGroup E&#39;] [NormedSpace ℝ E&#39;] [FiniteDimensional ℝ E&#39;]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] {P : Set E} {Q : Set E&#39;}
+    {T : Set W} (hP : IsSimplex P) (hd : affineDim P = 2) (hQ : IsSimplex Q) (hd&#39; : affineDim Q = 2)
+    (hT : IsSimplex T) (hdT : affineDim T = 2) (hPQ : IsPolytope (P ×ˢ Q)) {K : Set (E × E&#39;)}
+    (hK : IsFacet (P ×ˢ Q) K) {y : E × E&#39;} (hy : IsBeyond (P ×ˢ Q) K y) :
+    (schlegelDiagram hPQ hK hy).IsDiagram 3 ∧ ⋃₀ (schlegelDiagram hPQ hK hy).cells = K ∧
+      AffinelyIsomorphic K (Icc (0 : ℝ) 1 ×ˢ T) ∧
+      {C ∈ (schlegelDiagram hPQ hK hy).cells | affineDim C = 3}.ncard = 5 ∧
+      ∀ C ∈ (schlegelDiagram hPQ hK hy).cells, affineDim C = 3 →
+        Nonempty (FaceLattice C ≃o FaceLattice (Icc (0 : ℝ) 1 ×ˢ T))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-60e6325cc514eb29/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8525344b8170ffc7">
+<h3><a href="#d-8525344b8170ffc7">LecturesOnPolytopes.example_5_10</a></h3>
+<p>Schulz' diagram (Example 5.10, pp. 139–140): the points <code>v₀, …, v₇</code> with the coordinates <code>(0,0,1)</code>, <code>(1,0,3)</code>, <code>(0,1,4)</code>, <code>(0,0,0)</code>, <code>(3,0,0)</code>, <code>(0,4,0)</code>, <code>(1,1,1)</code>, <code>(-2,-1,11)</code> are the vertices of a <code>3</code>-diagram with ten cells of dimension three. The underlying polytope is the tetrahedron <code>v₃v₄v₅v₇</code>.</p><pre class="source" tabindex="0"><code>theorem example_5_10 : schulzDiagram.IsDiagram 3 ∧
+    schulzDiagram.vertices = range (latticePoint schulzCoords) ∧
+    schulzDiagram.vertices.ncard = 8 ∧
+    ⋃₀ schulzDiagram.cells = latticeHull schulzCoords {3, 4, 5, 7} ∧
+    IsSimplex (⋃₀ schulzDiagram.cells) ∧
+    {C ∈ schulzDiagram.cells | affineDim C = 3} = (range fun s =&gt; latticeHull schulzCoords
+      ((![{1, 2, 4, 5, 6}, {0, 1, 2, 6}, {3, 4, 5, 6}, {0, 1, 3, 4, 6}, {0, 2, 3, 5, 6},
+        {0, 1, 2, 7}, {1, 2, 4, 7}, {2, 4, 5, 7}, {0, 1, 3, 4, 7}, {0, 2, 3, 5, 7}] :
+          Fin 10 → Finset (Fin 8)) s)) ∧
+    {C ∈ schulzDiagram.cells | affineDim C = 3}.ncard = 10</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-8525344b8170ffc7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-234ff80fc7fea062">
+<h3><a href="#d-234ff80fc7fea062">LecturesOnPolytopes.example_5_10_not_schlegel</a></h3>
+<p>Schulz' diagram is not polytopal (Example 5.10, pp. 139–140): it is not combinatorially equivalent to a Schlegel diagram. Moreover, its face lattice, with the underlying tetrahedron as an additional facet, is not the face lattice of a polytope in any space.</p><pre class="source" tabindex="0"><code>theorem example_5_10_not_schlegel : ¬ schulzDiagram.IsCombinatoriallySchlegel ∧
+    ∀ (n : ℕ) (P : Set (EuclideanSpace ℝ (Fin n))), IsPolytope P →
+      ¬ Nonempty (DiagramLattice schulzDiagram ≃o FaceLattice P)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-234ff80fc7fea062/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-86bb84e6e5d34ee9">
+<h3><a href="#d-86bb84e6e5d34ee9">LecturesOnPolytopes.example_5_11</a></h3>
+<p>Barnette's first diagram (Example 5.11, p. 141): the prism over a square pyramid has a Schlegel diagram in <code>ℝ³</code> that is based on the cubical facet <code>[-1, 1] × square</code>.</p><pre class="source" tabindex="0"><code>theorem example_5_11 : ∃ D : GeometricPolyhedralComplex (EuclideanSpace ℝ (Fin 3)), D.IsSchlegel ∧
+    D.IsDiagram 3 ∧ ∃ φ : DiagramLattice D ≃o FaceLattice (Icc (-1 : ℝ) 1 ×ˢ squarePyramid),
+      (φ base).1 = Icc (-1 : ℝ) 1 ×ˢ pyramidSquare</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-86bb84e6e5d34ee9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f88b37942d3c5028">
+<h3><a href="#d-f88b37942d3c5028">LecturesOnPolytopes.example_5_11_pencil</a></h3>
+<p>The lines of five edges form a pencil (Example 5.11, p. 141). Let <code>D</code> be a <code>3</code>-diagram with the face lattice of the prism <code>[-1, 1] × Pyr</code> over a square pyramid. The edges of <code>D</code> that correspond to <code>[-1, 1] × v</code>, where <code>v</code> is the apex or a vertex of the square, span lines that are all parallel or have a common point.</p><pre class="source" tabindex="0"><code>theorem example_5_11_pencil {D : GeometricPolyhedralComplex E} (h : D.IsDiagram 3)
+    (φ : DiagramLattice D ≃o FaceLattice (Icc (-1 : ℝ) 1 ×ˢ squarePyramid))
+    {L : Option (Fin 4) → Set E} (hL : ∀ i, L i ∈ D.cells)
+    (hφ : ∀ i, (φ (cellElement (hL i))).1 = Icc (-1 : ℝ) 1 ×ˢ {pyramidVertex i}) :
+    (∃ p, ∀ i, p ∈ affineSpan ℝ (L i)) ∨
+      ∀ i j, (affineSpan ℝ (L i)).Parallel (affineSpan ℝ (L j))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-f88b37942d3c5028/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-54bbdc281fd3e728">
+<h3><a href="#d-54bbdc281fd3e728">LecturesOnPolytopes.example_5_11_cube</a></h3>
+<p>The skew cube is combinatorially a cube (Example 5.11, pp. 141–142): the polytope with the vertices <code>(0,0,0)</code>, <code>(12,0,0)</code>, <code>(0,12,0)</code>, <code>(8,12,0)</code>, <code>(0,0,12)</code>, <code>(12,0,8)</code>, <code>(0,8,12)</code>, <code>(9,9,9)</code> has the face lattice of the cubical facet of the prism over a square pyramid.</p><pre class="source" tabindex="0"><code>theorem example_5_11_cube :
+    skewCube = convexHull ℝ {!₂[0, 0, 0], !₂[12, 0, 0], !₂[0, 12, 0], !₂[8, 12, 0], !₂[0, 0, 12],
+      !₂[12, 0, 8], !₂[0, 8, 12], !₂[9, 9, 9]} ∧
+    Nonempty (FaceLattice (Icc (-1 : ℝ) 1 ×ˢ pyramidSquare) ≃o FaceLattice skewCube)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-54bbdc281fd3e728/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-65c6073b2bddabe2">
+<h3><a href="#d-65c6073b2bddabe2">LecturesOnPolytopes.example_5_11_diagram</a></h3>
+<p>The base of a diagram cannot be prescribed (Example 5.11, pp. 141–142): no <code>3</code>-diagram with the face lattice of the prism over a square pyramid has a skew cube as its underlying polytope.</p><pre class="source" tabindex="0"><code>theorem example_5_11_diagram {D : GeometricPolyhedralComplex E} (h : D.IsDiagram 3)
+    (φ : DiagramLattice D ≃o FaceLattice (Icc (-1 : ℝ) 1 ×ˢ squarePyramid)) :
+    ¬ AffinelyIsomorphic skewCube (⋃₀ D.cells)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-65c6073b2bddabe2/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c30f0a24fb823c1e">
+<h3><a href="#d-c30f0a24fb823c1e">LecturesOnPolytopes.example_5_11_facet</a></h3>
+<p>The shape of a facet of a polytope of dimension four cannot be prescribed (Example 5.11, pp. 141–142): no facet of a polytope that is combinatorially equivalent to the prism over a square pyramid is affinely isomorphic to the skew cube.</p><pre class="source" tabindex="0"><code>theorem example_5_11_facet {P F : Set V} (hP : IsPolytope P)
+    (e : FaceLattice P ≃o FaceLattice (Icc (-1 : ℝ) 1 ×ˢ squarePyramid)) (hF : IsFacet P F) :
+    ¬ AffinelyIsomorphic skewCube F</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-c30f0a24fb823c1e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1a2658fda2734b8d">
+<h3><a href="#d-1a2658fda2734b8d">LecturesOnPolytopes.example_5_12_quadrangles</a></h3>
+<p>Two quadrangles in a tetrahedron (Example 5.12, pp. 142–143). Let <code>p</code> and <code>q</code> be interior points of the tetrahedron <code>abcd</code>. If <code>b, c, p, q</code> lie in a plane and <code>a, d, p, q</code> lie in a plane, then <code>b, c, p, q</code> are not in convex position: <code>q</code> lies in the triangle <code>bcp</code> or <code>p</code> lies in the triangle <code>bcq</code>.</p><pre class="source" tabindex="0"><code>theorem example_5_12_quadrangles {a b c d p q : EuclideanSpace ℝ (Fin 3)}
+    (h : AffineIndependent ℝ ![b, c, a, d]) (hp : p ∈ interior (convexHull ℝ {b, c, a, d}))
+    (hq : q ∈ interior (convexHull ℝ {b, c, a, d})) (h₁ : Coplanar ℝ {b, c, p, q})
+    (h₂ : Coplanar ℝ {a, d, p, q}) :
+    q ∈ convexHull ℝ {b, c, p} ∨ p ∈ convexHull ℝ {b, c, q}</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-1a2658fda2734b8d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L169">Source · L169 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9b17efad49fa4be9">
+<h3><a href="#d-9b17efad49fa4be9">LecturesOnPolytopes.example_5_12</a></h3>
+<p>Barnette's topological diagram cannot be straightened (Example 5.12, pp. 142–143). The vertices <code>0, 1, 2, 3</code> are those of the tetrahedron, <code>4, 5</code> are the vertices in the interior of the subdivided quadrangle, and the two balls are divided into cones with the apex <code>6</code> and <code>7</code>. The twelve cells of dimension three have the vertex sets that are listed here; <code>twoDiskFaces</code> is the poset of the vertex sets of all cells, with the empty set. No <code>3</code>-diagram in any space has this face poset.</p><pre class="source" tabindex="0"><code>theorem example_5_12 {D : GeometricPolyhedralComplex E} (h : D.IsDiagram 3) :
+    twoDiskCells = {{0, 1, 4, 6}, {2, 3, 5, 6}, {1, 2, 4, 5, 6}, {0, 3, 4, 5, 6}, {0, 1, 2, 6},
+      {0, 2, 3, 6}, {0, 1, 4, 7}, {2, 3, 5, 7}, {1, 2, 4, 5, 7}, {0, 3, 4, 5, 7}, {0, 1, 3, 7},
+      {1, 2, 3, 7}} ∧
+    ¬ Nonempty (D.FacePoset ≃o {S // S ∈ twoDiskFaces})</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-9b17efad49fa4be9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L205">Source · L205 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9d7b48b35aed5420">
+<h3><a href="#d-9d7b48b35aed5420">LecturesOnPolytopes.page_144_polar</a></h3>
+<p>The Schlegel diagrams of the polars of <code>C₄(n)</code> (p. 144): let <code>P</code> be combinatorially polar to the cyclic polytope <code>C₄(n)</code> with <code>n = N + 1 ≥ 5</code> vertices. Every Schlegel diagram of <code>P</code> is a simple <code>3</code>-diagram with <code>n - 1 = N</code> polytopes of dimension three, any two of which meet in a common facet.</p><pre class="source" tabindex="0"><code>theorem page_144_polar {N : ℕ} (hN : 4 ≤ N) {t : Fin (N + 1) → ℝ} (ht : StrictMono t) {P F : Set V}
+    {y : V} (hP : IsPolytope P) (h : IsCombinatoriallyPolar (cyclicPolytope 4 t) P)
+    (hF : IsFacet P F) (hy : IsBeyond P F y) :
+    (schlegelDiagram hP hF hy).IsDiagram 3 ∧ (schlegelDiagram hP hF hy).IsSimpleDiagram 3 ∧
+      {C ∈ (schlegelDiagram hP hF hy).cells | affineDim C = 3}.ncard = N ∧
+      ∀ C ∈ (schlegelDiagram hP hF hy).cells, ∀ D ∈ (schlegelDiagram hP hF hy).cells,
+        affineDim C = 3 → affineDim D = 3 → C ≠ D → IsFacet C (C ∩ D) ∧ IsFacet D (C ∩ D)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-9d7b48b35aed5420/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L218">Source · L218 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-24c5925008ebeee3">
+<h3><a href="#d-24c5925008ebeee3">LecturesOnPolytopes.page_144_colors</a></h3>
+<p>There is no four color theorem for diagrams in space (p. 144): for every <code>k</code> there is a simple <code>3</code>-diagram, the Schlegel diagram of a polytope, such that for every coloring of its polytopes of dimension three with <code>k</code> colors two of them with a common facet have the same color.</p><pre class="source" tabindex="0"><code>theorem page_144_colors (k : ℕ) :
+    ∃ D : GeometricPolyhedralComplex (EuclideanSpace ℝ (Fin 3)), D.IsSchlegel ∧ D.IsDiagram 3 ∧
+      D.IsSimpleDiagram 3 ∧ ∀ color : Set (EuclideanSpace ℝ (Fin 3)) → Fin k,
+        ∃ C ∈ D.cells, ∃ C&#39; ∈ D.cells, affineDim C = 3 ∧ affineDim C&#39; = 3 ∧ C ≠ C&#39; ∧
+          IsFacet C (C ∩ C&#39;) ∧ IsFacet C&#39; (C ∩ C&#39;) ∧ color C = color C&#39;</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-24c5925008ebeee3/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture5/SpecialDiagrams.lean#L239">Source · L239 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture5SpecialDiagrams.lean#L101">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.SchulzDiagram/">TopComb.Polytopes.SchulzDiagram</a><a class="ref" href="../../modules/TopComb.Polytopes.SquarePyramidDiagrams/">TopComb.Polytopes.SquarePyramidDiagrams</a><a class="ref" href="../../modules/TopComb.Polytopes.TwoDiskSpheres/">TopComb.Polytopes.TwoDiskSpheres</a><a class="ref" href="../../modules/TopComb.Polytopes.NeighborlyDiagrams/">TopComb.Polytopes.NeighborlyDiagrams</a><a class="ref" href="../../modules/TopComb.Polytopes.TriangleProductDiagrams/">TopComb.Polytopes.TriangleProductDiagrams</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SegmentDivision.Basic · TopComb</title>
+<meta name="description" content="Lean module TopComb.SegmentDivision.Basic of TopComb. Divisions of a segment and pseudo-equivariant maps of a simplex. A point (x_1, …, x_n) of the standard simplex describes the division of a segment into n consecutive parts of lengths x_1, …, x_n.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SegmentDivision.Basic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SegmentDivision.Basic">
+<meta property="og:description" content="Lean module TopComb.SegmentDivision.Basic of TopComb. Divisions of a segment and pseudo-equivariant maps of a simplex. A point (x_1, …, x_n) of the standard simplex describes the division of a segment into n consecutive parts of lengths x_1, …, x_n.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SegmentDivision.Basic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SegmentDivision.Basic">
+<meta name="twitter:description" content="Lean module TopComb.SegmentDivision.Basic of TopComb. Divisions of a segment and pseudo-equivariant maps of a simplex. A point (x_1, …, x_n) of the standard simplex describes the division of a segment into n consecutive parts of lengths x_1, …, x_n.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Basic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Divisions of a segment and pseudo-equivariant maps of a simplex</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A point <code>(x_1, …, x_n)</code> of the standard simplex describes the division of a segment into <code>n</code> consecutive parts of lengths <code>x_1, …, x_n</code>. The division does not change if coordinates that are zero are moved to other positions and the order of the positive coordinates is kept. A permutation <code>π</code> of the positions that is strictly increasing on the support of <code>x</code> has this effect on <code>x</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SegmentDivision.Basic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-be7515855c8d66c5">
+<h3><a href="#d-be7515855c8d66c5">TopComb.SegmentDivision.simplexBoundary</a></h3>
+<p>The boundary of the standard simplex: some coordinate is zero.</p><pre class="source" tabindex="0"><code>def simplexBoundary (n : ℕ) : Set (Fin n → ℝ) := {x | x ∈ simplex (Fin n) ∧ ∃ i, x i = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2e8308e5050ad86">
+<h3><a href="#d-d2e8308e5050ad86">TopComb.SegmentDivision.IsPseudoEquivariantOn</a></h3>
+<p>A map <code>f</code> of <code>ℝ^n</code> is *pseudo-equivariant* on <code>S</code> if <code>f (π x) = π (f x)</code> for every <code>x</code> in <code>S</code> and every permutation <code>π</code> of the coordinates that keeps the order of the coordinates of <code>x</code> that are not zero (arXiv:1907.11183, Section 4). Here <code>(π x) i = x (π⁻¹ i)</code>.</p><pre class="source" tabindex="0"><code>def IsPseudoEquivariantOn (f : (Fin n → ℝ) → Fin n → ℝ) (S : Set (Fin n → ℝ)) : Prop :=
+  ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ S, StrictMonoOn π {i | x i ≠ 0} →
+    f (x ∘ π.symm) = f x ∘ π.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1240e6bdaee6de72">
+<h3><a href="#d-1240e6bdaee6de72">TopComb.SegmentDivision.IsBoundaryEquivariantOn</a></h3>
+<p>A map <code>f</code> of <code>ℝ^n</code> is *equivariant on the boundary* on <code>S</code> if <code>f (π x) = π (f x)</code> for every permutation <code>π</code> of the coordinates and every <code>x</code> in <code>S</code> with a coordinate that is zero.</p><pre class="source" tabindex="0"><code>def IsBoundaryEquivariantOn (f : (Fin n → ℝ) → Fin n → ℝ) (S : Set (Fin n → ℝ)) : Prop :=
+  ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ S, (∃ i, x i = 0) → f (x ∘ π.symm) = f x ∘ π.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1d20d19b0ed5a96">
+<h3><a href="#d-d1d20d19b0ed5a96">TopComb.SegmentDivision.perm_eq_one_of_strictMono</a></h3>
+<p>A strictly increasing permutation of <code>Fin n</code> is the identity.</p><pre class="source" tabindex="0"><code>theorem perm_eq_one_of_strictMono {π : Equiv.Perm (Fin n)} (hπ : StrictMono π) : π = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42a24d077e93078d">
+<h3><a href="#d-42a24d077e93078d">TopComb.SegmentDivision.IsBoundaryEquivariantOn.isPseudoEquivariantOn</a></h3>
+<p>A map that is equivariant on the boundary is pseudo-equivariant.</p><pre class="source" tabindex="0"><code>theorem IsBoundaryEquivariantOn.isPseudoEquivariantOn {f : (Fin n → ℝ) → Fin n → ℝ}
+    {S : Set (Fin n → ℝ)} (hf : IsBoundaryEquivariantOn f S) : IsPseudoEquivariantOn f S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5058fe4638c1aa4">
+<h3><a href="#d-e5058fe4638c1aa4">TopComb.SegmentDivision.isPseudoEquivariantOn_iff_forall_face</a></h3>
+<p>Comparison with the definition by pairs of faces. A face is given by a set <code>F</code> of coordinates; it consists of the points that are zero outside <code>F</code>. The relations are required for all sets <code>F</code>, <code>G</code> and all permutations <code>π</code> that map <code>F</code> onto <code>G</code> with the order preserved. The values of <code>π</code> outside <code>F</code> are an arbitrary bijection <code>Z</code> between the complements.</p><pre class="source" tabindex="0"><code>theorem isPseudoEquivariantOn_iff_forall_face {f : (Fin n → ℝ) → Fin n → ℝ}
+    {S : Set (Fin n → ℝ)} : IsPseudoEquivariantOn f S ↔
+      ∀ (F G : Set (Fin n)) (π : Equiv.Perm (Fin n)), π &#39;&#39; F = G → StrictMonoOn π F →
+        ∀ x ∈ S, (∀ i, i ∉ F → x i = 0) → f (x ∘ π.symm) = f x ∘ π.symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bca878834ccc8f4c">
+<h3><a href="#d-bca878834ccc8f4c">TopComb.SegmentDivision.IsSegmentPreference</a></h3>
+<p>The preferences of one person for the division of a segment into <code>n</code> parts, where empty parts may be preferred. For <code>i = 1, …, n</code> the set <code>A i</code> consists of the divisions for which the person is satisfied with part <code>i</code>. The sets are closed, for every division the person is satisfied with some part, and the preferences depend only on the division: if zeros are moved to other positions, then the preferences move with them (arXiv:1907.11183, Section 4).</p><pre class="source" tabindex="0"><code>structure IsSegmentPreference (A : Fin n → Set (Fin n → ℝ)) : Prop where
+  isClosed : ∀ i, IsClosed (A i)
+  exists_mem : ∀ x ∈ simplex (Fin n), ∃ i, x ∈ A i
+  mem_of_strictMonoOn : ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ simplex (Fin n),
+    StrictMonoOn π {i | x i ≠ 0} → ∀ i, x ∈ A i → x ∘ π.symm ∈ A (π i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-60f009f8de0838a8">
+<h3><a href="#d-60f009f8de0838a8">TopComb.SegmentDivision.IsBoundaryEquivariantPreference</a></h3>
+<p>Preferences of one person that are equivariant on the boundary: if a division has an empty part and its parts are permuted, then the preferences are permuted in the same way (arXiv:1907.11183, Section 3).</p><pre class="source" tabindex="0"><code>structure IsBoundaryEquivariantPreference (A : Fin n → Set (Fin n → ℝ)) : Prop where
+  isClosed : ∀ i, IsClosed (A i)
+  exists_mem : ∀ x ∈ simplex (Fin n), ∃ i, x ∈ A i
+  mem_of_exists_eq_zero : ∀ (π : Equiv.Perm (Fin n)), ∀ x ∈ simplex (Fin n),
+    (∃ i, x i = 0) → ∀ i, x ∈ A i → x ∘ π.symm ∈ A (π i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af20c5d29050e8a1">
+<h3><a href="#d-af20c5d29050e8a1">TopComb.SegmentDivision.IsBoundaryEquivariantPreference.isSegmentPreference</a></h3>
+<p>Preferences that are equivariant on the boundary are preferences for the division of a segment.</p><pre class="source" tabindex="0"><code>theorem IsBoundaryEquivariantPreference.isSegmentPreference {A : Fin n → Set (Fin n → ℝ)}
+    (hA : IsBoundaryEquivariantPreference A) : IsSegmentPreference A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4ddb4ebd5f1486bd">
+<h3><a href="#d-4ddb4ebd5f1486bd">TopComb.SegmentDivision.HasEnvyFreeDivision</a></h3>
+<p>Let <code>A j i</code> be the set of divisions for which person <code>j</code> is satisfied with part <code>i</code>. There is an *envy-free division* if for some division <code>x</code> the parts can be assigned to the persons such that everybody is satisfied.</p><pre class="source" tabindex="0"><code>def HasEnvyFreeDivision (A : Fin n → Fin n → Set (Fin n → ℝ)) : Prop :=
+  ∃ x ∈ simplex (Fin n), ∃ σ : Equiv.Perm (Fin n), ∀ j, x ∈ A j (σ j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/SegmentDivision/Basic.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FairDivision.Basic/">TopComb.FairDivision.Basic</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SegmentDivision.CenteredSpace/">TopComb.SegmentDivision.CenteredSpace</a><a class="ref" href="../../modules/TopComb.SegmentDivision.ChessboardMap/">TopComb.SegmentDivision.ChessboardMap</a><a class="ref" href="../../modules/TopComb.SegmentDivision.FreeActionMaps/">TopComb.SegmentDivision.FreeActionMaps</a><a class="ref" href="../../modules/TopComb.SegmentDivision.PreferenceFunctions/">TopComb.SegmentDivision.PreferenceFunctions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

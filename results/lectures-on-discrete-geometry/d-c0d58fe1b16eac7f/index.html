@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 14.3, a random rotation step by step, p. 339 · Lectures on discrete geometry · TopComb</title>
+<meta name="description" content="The choice of a random rotation step by step (p. 339). For an orthogonal matrix g let a₁, …, a_n be its columns frameVector g i. A probability measure on O(n) is the Haar measure if and …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/lectures-on-discrete-geometry/d-c0d58fe1b16eac7f/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Section 14.3, a random rotation step by step, p. 339 · Lectures on discrete geometry">
+<meta property="og:description" content="The choice of a random rotation step by step (p. 339). For an orthogonal matrix g let a₁, …, a_n be its columns frameVector g i. A probability measure on O(n) is the Haar measure if and …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/lectures-on-discrete-geometry/d-c0d58fe1b16eac7f/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Section 14.3, a random rotation step by step, p. 339 · Lectures on discrete geometry">
+<meta name="twitter:description" content="The choice of a random rotation step by step (p. 339). For an orthogonal matrix g let a₁, …, a_n be its columns frameVector g i. A probability measure on O(n) is the Haar measure if and …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section 14.3, a random rotation step by step, p. 339</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Section 14.3, a random rotation step by step, p. 339</h1>
+<p class="subtitle"><a href="../../../books/lectures-on-discrete-geometry/chapter-14/#row-609">Chapter 14 · Lectures on Discrete Geometry · ISBN 978-0-387-95374-8</a></p><p class="lean-name"><code>LecturesOnDiscreteGeometry.page_339_stepwise</code></p>
+<div class="chips"><a href="../../../topics/convex-geometry/" class="area">Convex and discrete geometry</a></div>
+<p class="intro">The choice of a random rotation step by step (p. 339). For an orthogonal matrix <code>g</code> let <code>a₁, …, a_n</code> be its columns <code>frameVector g i</code>. A probability measure on <code>O(n)</code> is the Haar measure if and only if each vector <code>a_{k+1}</code>, given <code>a₁, …, a_k</code>, is uniformly distributed on the unit sphere of the orthogonal complement of <code>a₁, …, a_k</code>. The second property is expressed by integrals of measurable functions <code>F</code> of <code>(a₁, …, a_k)</code> and <code>a_{k+1}</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter14.RandomRotations
+
+#check LecturesOnDiscreteGeometry.page_339_stepwise</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/lectures-on-discrete-geometry/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem page_339_stepwise (μ : Measure (Matrix.orthogonalGroup (Fin n) ℝ))
+    [IsProbabilityMeasure μ] :
+    (∀ (g : Matrix.orthogonalGroup (Fin n) ℝ) (i : Fin n),
+      frameVector g i = WithLp.toLp 2 ((g : Matrix (Fin n) (Fin n) ℝ).col i)) ∧
+    (μ = haarProb (Matrix.orthogonalGroup (Fin n) ℝ) ↔
+      ∀ (k : ℕ) (hk : k &lt; n)
+        (F : (Fin k → EuclideanSpace ℝ (Fin n)) × EuclideanSpace ℝ (Fin n) → ℝ≥0∞), Measurable F →
+        ∫⁻ g, F (fun i =&gt; frameVector g (i.castLE hk.le), frameVector g ⟨k, hk⟩) ∂μ =
+          ∫⁻ g, ∫⁻ v : sphere (0 : (Submodule.span ℝ (Set.range fun i : Fin k =&gt;
+              frameVector g (i.castLE hk.le)))ᗮ) 1,
+            F (fun i =&gt; frameVector g (i.castLE hk.le), (v : EuclideanSpace ℝ (Fin n)))
+              ∂uniformSphereMeasure _ ∂μ)</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/RandomRotations.lean#L45">Lean source ↗</a>
+<a href="../../../modules/LecturesOnDiscreteGeometry.Chapter14.RandomRotations/#d-c0d58fe1b16eac7f">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter14RandomRotations.lean#L21">Axiom audit ↗</a></div>
+<h2>Other formalizations of this statement</h2>
+<p class="caption">Declarations that the result table lists for the same printed statement.</p>
+<a class="ref" href="../../../results/lectures-on-discrete-geometry/d-6a9a313d1c161dae/">LecturesOnDiscreteGeometry.page_339_stepwise_special</a><h2>In the literature</h2>
+<a class="row" href="../../../books/lectures-on-discrete-geometry/chapter-14/#row-609"><small>Chapter 14 · Section 14.3, a random rotation step by step, p. 339 · ISBN 978-0-387-95374-8</small><h3>Lectures on Discrete Geometry →</h3><p>Jiří Matoušek</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/RandomRotations.lean#L45">LecturesOnDiscreteGeometry.page_339_stepwise ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+LecturesOnDiscreteGeometry.page_339_stepwise+lectures-on-discrete-geometry&amp;body=Revision+538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe%0AReference%3A+LecturesOnDiscreteGeometry.page_339_stepwise+lectures-on-discrete-geometry%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

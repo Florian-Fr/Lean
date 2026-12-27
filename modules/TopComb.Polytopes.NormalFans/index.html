@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.NormalFans · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.NormalFans of TopComb. Normal fans of polytopes. For a polytope P and a nonempty face F of P, the *normal cone* normalCone P F consists of the linear functionals c that are largest on P at all points of F.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.NormalFans/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.NormalFans">
+<meta property="og:description" content="Lean module TopComb.Polytopes.NormalFans of TopComb. Normal fans of polytopes. For a polytope P and a nonempty face F of P, the *normal cone* normalCone P F consists of the linear functionals c that are largest on P at all points of F.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.NormalFans/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.NormalFans">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.NormalFans of TopComb. Normal fans of polytopes. For a polytope P and a nonempty face F of P, the *normal cone* normalCone P F consists of the linear functionals c that are largest on P at all points of F.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">NormalFans</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Normal fans of polytopes</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>For a polytope <code>P</code> and a nonempty face <code>F</code> of <code>P</code>, the *normal cone* <code>normalCone P F</code> consists of the linear functionals <code>c</code> that are largest on <code>P</code> at all points of <code>F</code>. The normal cones of the nonempty faces form the *normal fan* of <code>P</code>, a fan in the dual space.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.NormalFans</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 31 of the 36 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-649d735abe9e7465">
+<h3><a href="#d-649d735abe9e7465">TopComb.Polytopes.normalCone</a></h3>
+<p>The normal cone of a subset <code>F</code> of <code>P</code>: the functionals that are largest on <code>P</code> at all points of <code>F</code> (G. M. Ziegler, *Lectures on Polytopes*, Example 7.3).</p><pre class="source" tabindex="0"><code>def normalCone (P F : Set E) : PointedCone ℝ (StrongDual ℝ E) where
+  carrier := {c | ∀ x ∈ F, ∀ y ∈ P, c y ≤ c x}
+  zero_mem&#39; := fun _ _ _ _ =&gt; le_rfl
+  add_mem&#39; := fun ha hb x hx y hy =&gt; add_le_add (ha x hx y hy) (hb x hx y hy)
+  smul_mem&#39; := fun r _ hc x hx y hy =&gt; mul_le_mul_of_nonneg_left (hc x hx y hy) r.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4bedbd22bf3ec74">
+<h3><a href="#d-c4bedbd22bf3ec74">TopComb.Polytopes.mem_normalCone</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_normalCone : c ∈ normalCone P F ↔ ∀ x ∈ F, ∀ y ∈ P, c y ≤ c x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L56">Source · L56 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-b54c3687e8083f8b">
+<h3><a href="#d-b54c3687e8083f8b">TopComb.Polytopes.mem_toExposed</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_toExposed {x : E} :
+    x ∈ c.toExposed P ↔ x ∈ P ∧ ∀ y ∈ P, c y ≤ c x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddb4fbd69a2f1462">
+<h3><a href="#d-ddb4fbd69a2f1462">TopComb.Polytopes.isFace_toExposed</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFace_toExposed (P : Set E) (c : StrongDual ℝ E) : IsFace P (c.toExposed P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L61">Source · L61 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-ed4b70b2385f0f81">
+<h3><a href="#d-ed4b70b2385f0f81">TopComb.Polytopes.mem_normalCone_iff_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_normalCone_iff_subset (hF : F ⊆ P) : c ∈ normalCone P F ↔ F ⊆ c.toExposed P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L64">Source · L64 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-125ff16b7ba796b5">
+<h3><a href="#d-125ff16b7ba796b5">TopComb.Polytopes.self_mem_normalCone</a></h3>
+<pre class="source" tabindex="0"><code>theorem self_mem_normalCone (P : Set E) (c : StrongDual ℝ E) :
+    c ∈ normalCone P (c.toExposed P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L67">Source · L67 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-93569d610d98f5f2">
+<h3><a href="#d-93569d610d98f5f2">TopComb.Polytopes.normalCone_antitone</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalCone_antitone (h : F ⊆ G) : normalCone P G ≤ normalCone P F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L70">Source · L70 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-900f03aba7f397ad">
+<h3><a href="#d-900f03aba7f397ad">TopComb.Polytopes.exists_toExposed_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_toExposed_eq (hF : IsFace P F) (hne : F.Nonempty) :
+    ∃ c : StrongDual ℝ E, c.toExposed P = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L73">Source · L73 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-d88c6df583b38ff5">
+<h3><a href="#d-d88c6df583b38ff5">TopComb.Polytopes.toExposed_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem toExposed_nonempty (hP : IsPolytope P) (hne : P.Nonempty) (c : StrongDual ℝ E) :
+    (c.toExposed P).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L78">Source · L78 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-9b46e6ad38d9c6d3">
+<h3><a href="#d-9b46e6ad38d9c6d3">TopComb.Polytopes.normalCone_le_normalCone_iff</a></h3>
+<p>The order on normal cones is opposite to the order on the faces.</p><pre class="source" tabindex="0"><code>theorem normalCone_le_normalCone_iff (hF : F ⊆ P) (hG : IsFace P G) (hne : G.Nonempty) :
+    normalCone P G ≤ normalCone P F ↔ F ⊆ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L84">Source · L84 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3eec51b69c289406">
+<h3><a href="#d-3eec51b69c289406">TopComb.Polytopes.normalCone_inf_isFaceOf</a></h3>
+<p>Two normal cones meet in a common face.</p><pre class="source" tabindex="0"><code>theorem normalCone_inf_isFaceOf (hF : F.Nonempty) (hFP : F ⊆ P) (hG : G ⊆ P) :
+    (normalCone P F ⊓ normalCone P G).IsFaceOf (normalCone P F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L91">Source · L91 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-efcef9e40fa98e45">
+<h3><a href="#d-efcef9e40fa98e45">TopComb.Polytopes.mem_normalCone_convexHull</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_normalCone_convexHull {S T : Set E} :
+    c ∈ normalCone (convexHull ℝ S) (convexHull ℝ T) ↔ ∀ x ∈ T, ∀ y ∈ S, c y ≤ c x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L98">Source · L98 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-adad9efc3e0d619c">
+<h3><a href="#d-adad9efc3e0d619c">TopComb.Polytopes.fg_normalCone</a></h3>
+<p>Normal cones of polytopes are finitely generated.</p><pre class="source" tabindex="0"><code>theorem fg_normalCone (hP : IsPolytope P) (hF : IsPolytope F) : (normalCone P F).FG</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L110">Source · L110 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-9380ef2c3da533b7">
+<h3><a href="#d-9380ef2c3da533b7">TopComb.Polytopes.isInnerPoint_normalCone_toExposed</a></h3>
+<p>A functional <code>c</code> is an inner point of the normal cone of the face where <code>c</code> is largest.</p><pre class="source" tabindex="0"><code>theorem isInnerPoint_normalCone_toExposed (hP : IsPolytope P) (c : StrongDual ℝ E) :
+    IsInnerPoint (normalCone P (c.toExposed P)) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L120">Source · L120 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-78f0a93f95427dd2">
+<h3><a href="#d-78f0a93f95427dd2">TopComb.Polytopes.isInnerPoint_normalCone_iff</a></h3>
+<p>The linear programming problem of a polytope: the functional <code>c</code> lies in the relative interior of the normal cone of the face <code>F</code> if and only if <code>F</code> is the set of the points of <code>P</code> where <code>c</code> is largest (G. M. Ziegler, *Lectures on Polytopes*, p. 193).</p><pre class="source" tabindex="0"><code>theorem isInnerPoint_normalCone_iff (hP : IsPolytope P) (hF : IsFace P F) (hne : F.Nonempty) :
+    IsInnerPoint (normalCone P F) c ↔ c.toExposed P = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L147">Source · L147 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-e06aacf45fa58fa4">
+<h3><a href="#d-e06aacf45fa58fa4">TopComb.Polytopes.normalFan</a></h3>
+<p>The normal fan of a polytope <code>P</code>: the set of the normal cones of the nonempty faces of <code>P</code>, a fan in the dual space (G. M. Ziegler, *Lectures on Polytopes*, Example 7.3).</p><pre class="source" tabindex="0"><code>def normalFan (hP : IsPolytope P) : PolyhedralFan (StrongDual ℝ E) :=
+  .ofInnerPoints {N | ∃ F, IsFace P F ∧ F.Nonempty ∧ normalCone P F = N}
+    ((hP.finite_faces.image (normalCone P)).subset (by
+      rintro _ ⟨F, hF, -, rfl⟩
+      exact ⟨F, hF, rfl⟩))
+    (by rintro _ ⟨F, hF, -, rfl⟩; exact fg_normalCone hP (hP.of_isFace hF))
+    (by
+      rintro _ ⟨F, hF, hne, rfl⟩ _ ⟨G, hG, -, rfl⟩
+      exact normalCone_inf_isFaceOf hne hF.subset hG.subset)
+    (by
+      rintro _ ⟨F, hF, hne, rfl⟩ c hc
+      exact ⟨_, ⟨c.toExposed P, isFace_toExposed P c,
+        hne.mono ((mem_normalCone_iff_subset hF.subset).1 hc), rfl⟩,
+        isInnerPoint_normalCone_toExposed hP c⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7cacc6e36436760e">
+<h3><a href="#d-7cacc6e36436760e">TopComb.Polytopes.mem_cones_normalFan</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cones_normalFan {hP : IsPolytope P} {N : PointedCone ℝ (StrongDual ℝ E)} :
+    N ∈ (normalFan hP).cones ↔ ∃ F, IsFace P F ∧ F.Nonempty ∧ normalCone P F = N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c2981a4fd8934b2a">
+<h3><a href="#d-c2981a4fd8934b2a">TopComb.Polytopes.normalCone_toExposed_mem_cones</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalCone_toExposed_mem_cones (hP : IsPolytope P) (hne : P.Nonempty)
+    (c : StrongDual ℝ E) : normalCone P (c.toExposed P) ∈ (normalFan hP).cones</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L176">Source · L176 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-84dc974da74b52e5">
+<h3><a href="#d-84dc974da74b52e5">TopComb.Polytopes.isComplete_normalFan</a></h3>
+<p>The normal fan of a nonempty polytope is complete.</p><pre class="source" tabindex="0"><code>theorem isComplete_normalFan (hP : IsPolytope P) (hne : P.Nonempty) :
+    (normalFan hP).IsComplete</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L181">Source · L181 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-51b8dde189aa023e">
+<h3><a href="#d-51b8dde189aa023e">TopComb.Polytopes.nonempty_of_mem_support_normalFan</a></h3>
+<pre class="source" tabindex="0"><code>theorem nonempty_of_mem_support_normalFan {hP : IsPolytope P} (h : c ∈ (normalFan hP).support) :
+    P.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L186">Source · L186 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-1eef91ea577b08f7">
+<h3><a href="#d-1eef91ea577b08f7">TopComb.Polytopes.normalFan_eq</a></h3>
+<p>Recognition of normal fans. The normal fan of <code>P</code> is the fan <code>Φ</code> if <code>Φ</code> contains the normal cones of the faces where a functional is largest, and <code>Φ</code> is empty for empty <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem normalFan_eq {hP : IsPolytope P} {Φ : PolyhedralFan (StrongDual ℝ E)}
+    (h : ∀ c : StrongDual ℝ E, P.Nonempty → normalCone P (c.toExposed P) ∈ Φ.cones)
+    (h&#39; : Φ.support.Nonempty → P.Nonempty) : normalFan hP = Φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L193">Source · L193 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-0655cb75d5b37c2c">
+<h3><a href="#d-0655cb75d5b37c2c">TopComb.Polytopes.normalFan_congr</a></h3>
+<p>The normal fan depends only on the polytope.</p><pre class="source" tabindex="0"><code>theorem normalFan_congr {P Q : Set E} (h : P = Q) (hP : IsPolytope P) (hQ : IsPolytope Q) :
+    normalFan hP = normalFan hQ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L202">Source · L202 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3e723949d6582b7d">
+<h3><a href="#d-3e723949d6582b7d">TopComb.Polytopes.normalFanOrderIso</a></h3>
+<p>The cones of the normal fan correspond to the nonempty faces, with the opposite order.</p><pre class="source" tabindex="0"><code>noncomputable def normalFanOrderIso (hP : IsPolytope P) :
+    {F : FaceLattice P // F ≠ ⊥} ≃o ((normalFan hP).cones)ᵒᵈ :=
+  RelIso.ofSurjective
+    (OrderEmbedding.ofMapLEIff (β := ((normalFan hP).cones)ᵒᵈ)
+      (fun F =&gt; OrderDual.toDual
+        ⟨normalCone P F.1.1, F.1.1, F.1.2, FaceLattice.ne_bot_iff.1 F.2, rfl⟩)
+      fun F G =&gt; normalCone_le_normalCone_iff F.1.2.subset G.1.2 (FaceLattice.ne_bot_iff.1 G.2))
+    (by
+      rintro ⟨_, F, hF, hne, rfl⟩
+      exact ⟨⟨⟨F, hF⟩, FaceLattice.ne_bot_iff.2 hne⟩, rfl⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a3fbc98d402e20fa">
+<h3><a href="#d-a3fbc98d402e20fa">TopComb.Polytopes.coe_normalFanOrderIso</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coe_normalFanOrderIso (hP : IsPolytope P) (F : {F : FaceLattice P // F ≠ ⊥}) :
+    ((OrderDual.ofDual (normalFanOrderIso hP F)).1 : PointedCone ℝ (StrongDual ℝ E)) =
+      normalCone P F.1.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de5522ef0572dc83">
+<h3><a href="#d-de5522ef0572dc83">TopComb.Polytopes.mem_normalCone_self</a></h3>
+<p>The normal cone of <code>P</code> itself consists of the functionals that are constant on <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem mem_normalCone_self : c ∈ normalCone P P ↔ ∀ x ∈ P, ∀ y ∈ P, c x = c y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L225">Source · L225 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-fb1df4a05e5e39d8">
+<h3><a href="#d-fb1df4a05e5e39d8">TopComb.Polytopes.ofSubmodule_lineal_eq</a></h3>
+<p>The normal cone of <code>P</code> is the lineality space of every cone of the normal fan.</p><pre class="source" tabindex="0"><code>theorem ofSubmodule_lineal_eq (hP : IsPolytope P) {N : PointedCone ℝ (StrongDual ℝ E)}
+    (hN : N ∈ (normalFan hP).cones) : PointedCone.ofSubmodule N.lineal = normalCone P P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L229">Source · L229 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-722367bfc9a0a1d7">
+<h3><a href="#d-722367bfc9a0a1d7">TopComb.Polytopes.isPointed_normalFan_iff</a></h3>
+<p>The normal fan of a nonempty polytope is pointed if and only if the polytope has the dimension of the space.</p><pre class="source" tabindex="0"><code>theorem isPointed_normalFan_iff (hP : IsPolytope P) (hne : P.Nonempty) :
+    (normalFan hP).IsPointed ↔ vectorSpan ℝ P = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L242">Source · L242 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-21441d2dd187b418">
+<h3><a href="#d-21441d2dd187b418">TopComb.Polytopes.dualPullback</a></h3>
+<p>The dual map <code>c ↦ c ∘ f</code> of a linear map <code>f</code> of finite-dimensional spaces, on the continuous dual spaces.</p><pre class="source" tabindex="0"><code>noncomputable def dualPullback [FiniteDimensional ℝ E] (f : E →ₗ[ℝ] E&#39;) :
+    StrongDual ℝ E&#39; →ₗ[ℝ] StrongDual ℝ E :=
+  LinearMap.toContinuousLinearMap.toLinearMap ∘ₗ LinearMap.dualMap f ∘ₗ
+    ContinuousLinearMap.coeLM ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e989b5a8b05464f8">
+<h3><a href="#d-e989b5a8b05464f8">TopComb.Polytopes.dualPullback_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem dualPullback_apply [FiniteDimensional ℝ E] (f : E →ₗ[ℝ] E&#39;)
+    (c : StrongDual ℝ E&#39;) (x : E) : dualPullback f c x = c (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L290">Source · L290 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-0c753dac0f0f7c91">
+<h3><a href="#d-0c753dac0f0f7c91">TopComb.Polytopes.injective_dualPullback</a></h3>
+<p>The dual map of a surjective map is injective.</p><pre class="source" tabindex="0"><code>theorem injective_dualPullback [FiniteDimensional ℝ E] {f : E →ₗ[ℝ] E&#39;}
+    (hf : Function.Surjective f) : Function.Injective (dualPullback f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L294">Source · L294 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-54d354e9bf722ecc">
+<h3><a href="#d-54d354e9bf722ecc">TopComb.Polytopes.apply_affineMap_le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem apply_affineMap_le_iff [FiniteDimensional ℝ E] (π : E →ᵃ[ℝ] E&#39;) (c : StrongDual ℝ E&#39;)
+    (x y : E) :
+    c (π y) ≤ c (π x) ↔ dualPullback π.linear c y ≤ dualPullback π.linear c x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L301">Source · L301 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-674a5a8aa2e599ac">
+<h3><a href="#d-674a5a8aa2e599ac">TopComb.Polytopes.toExposed_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem toExposed_image [FiniteDimensional ℝ E] (π : E →ᵃ[ℝ] E&#39;) (P : Set E)
+    (c : StrongDual ℝ E&#39;) :
+    c.toExposed (π &#39;&#39; P) = π &#39;&#39; (dualPullback π.linear c).toExposed P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L309">Source · L309 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-2ba7b3208113acb2">
+<h3><a href="#d-2ba7b3208113acb2">TopComb.Polytopes.normalCone_image</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalCone_image [FiniteDimensional ℝ E] (π : E →ᵃ[ℝ] E&#39;) (P F : Set E) :
+    normalCone (π &#39;&#39; P) (π &#39;&#39; F) = (normalCone P F).comap (dualPullback π.linear)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L322">Source · L322 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-a1508fa0c8b6d828">
+<h3><a href="#d-a1508fa0c8b6d828">TopComb.Polytopes.normalFan_image</a></h3>
+<p>The normal fan of a projection is the preimage of the normal fan under the dual map (G. M. Ziegler, *Lectures on Polytopes*, Lemma 7.11).</p><pre class="source" tabindex="0"><code>theorem normalFan_image (hP : IsPolytope P) (π : E →ᵃ[ℝ] E&#39;) (hπ : IsPolytope (π &#39;&#39; P)) :
+    normalFan hπ = .comap (dualPullback π.linear) (normalFan hP)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L331">Source · L331 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-c808a1c5b480d55e">
+<h3><a href="#d-c808a1c5b480d55e">TopComb.Polytopes.toExposed_prod</a></h3>
+<pre class="source" tabindex="0"><code>theorem toExposed_prod (hP : P.Nonempty) (hQ : Q.Nonempty) (c : StrongDual ℝ E)
+    (d : StrongDual ℝ E&#39;) :
+    (c.coprod d).toExposed (P ×ˢ Q) = c.toExposed P ×ˢ d.toExposed Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L340">Source · L340 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df9210c7fa12093a">
+<h3><a href="#d-df9210c7fa12093a">TopComb.Polytopes.coprod_mem_normalCone_iff</a></h3>
+<p>The normal cone of a product of faces is the product of the normal cones.</p><pre class="source" tabindex="0"><code>theorem coprod_mem_normalCone_iff {F : Set E} {G : Set E&#39;} (hF : F.Nonempty) (hFP : F ⊆ P)
+    (hG : G.Nonempty) (hGQ : G ⊆ Q) {c : StrongDual ℝ E} {d : StrongDual ℝ E&#39;} :
+    c.coprod d ∈ normalCone (P ×ˢ Q) (F ×ˢ G) ↔ c ∈ normalCone P F ∧ d ∈ normalCone Q G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L356">Source · L356 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-245085d4aea5aa00">
+<h3><a href="#d-245085d4aea5aa00">TopComb.Polytopes.normalFan_prod</a></h3>
+<p>The normal fan of a product is the direct sum of the normal fans (G. M. Ziegler, *Lectures on Polytopes*, Lemma 7.7). The pair <code>(c, d)</code> is identified with the functional <code>(x, y) ↦ c x + d y</code>.</p><pre class="source" tabindex="0"><code>theorem normalFan_prod (hP : IsPolytope P) (hQ : IsPolytope Q) (hPQ : IsPolytope (P ×ˢ Q)) :
+    .comap (ContinuousLinearMap.coprodEquiv (R := ℝ) (S := ℝ) (M := ℝ)).toLinearMap
+      (normalFan hPQ) = (normalFan hP).prod (normalFan hQ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L372">Source · L372 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-aa30abadf935c2ec">
+<h3><a href="#d-aa30abadf935c2ec">TopComb.Polytopes.normalFan_add</a></h3>
+<p>The normal fan of a Minkowski sum is the common refinement of the normal fans (G. M. Ziegler, *Lectures on Polytopes*, Proposition 7.12).</p><pre class="source" tabindex="0"><code>theorem normalFan_add {P Q : Set E} (hP : IsPolytope P) (hQ : IsPolytope Q)
+    (hPQ : IsPolytope (P + Q)) : normalFan hPQ = normalFan hP ⊓ normalFan hQ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L392">Source · L392 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-dc52b1a98d0c2dd9">
+<h3><a href="#d-dc52b1a98d0c2dd9">TopComb.Polytopes.normalFan_singleton</a></h3>
+<p>A polytope with one point has the coarsest fan as normal fan.</p><pre class="source" tabindex="0"><code>theorem normalFan_singleton (x : E) (hx : IsPolytope ({x} : Set E)) : normalFan hx = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L427">Source · L427 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-db25ff9756713843">
+<h3><a href="#d-db25ff9756713843">TopComb.Polytopes.normalFan_sum</a></h3>
+<p>The normal fan of a sum of finitely many polytopes is the common refinement of their normal fans.</p><pre class="source" tabindex="0"><code>theorem normalFan_sum {ι : Type*} (s : Finset ι) {P : ι → Set E} (hP : ∀ i, IsPolytope (P i))
+    (h : IsPolytope (∑ i ∈ s, P i)) : normalFan h = s.inf fun i =&gt; normalFan (hP i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/NormalFans.lean#L435">Source · L435 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Convex.PolyhedralFans/">TopComb.Convex.PolyhedralFans</a><a class="ref" href="../../modules/TopComb.Polytopes.FaceLattice/">TopComb.Polytopes.FaceLattice</a><a class="ref" href="../../modules/TopComb.Polytopes.ProductFaces/">TopComb.Polytopes.ProductFaces</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.FaceFans/">TopComb.Polytopes.FaceFans</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PowerDiagrams.ConvexBodyParts · TopComb</title>
+<meta name="description" content="Lean module TopComb.PowerDiagrams.ConvexBodyParts of TopComb. Partitions of convex bodies into convex bodies of equal measure. Let μ be a measure with a density on a finite-dimensional Euclidean space E.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PowerDiagrams.ConvexBodyParts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PowerDiagrams.ConvexBodyParts">
+<meta property="og:description" content="Lean module TopComb.PowerDiagrams.ConvexBodyParts of TopComb. Partitions of convex bodies into convex bodies of equal measure. Let μ be a measure with a density on a finite-dimensional Euclidean space E.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PowerDiagrams.ConvexBodyParts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PowerDiagrams.ConvexBodyParts">
+<meta name="twitter:description" content="Lean module TopComb.PowerDiagrams.ConvexBodyParts of TopComb. Partitions of convex bodies into convex bodies of equal measure. Let μ be a measure with a density on a finite-dimensional Euclidean space E.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ConvexBodyParts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Partitions of convex bodies into convex bodies of equal measure</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>μ</code> be a measure with a density on a finite-dimensional Euclidean space <code>E</code>. The parts of a convex body <code>C</code> in a partition into convex pieces of equal measure are convex bodies, and they depend continuously on the partition in the Hausdorff distance. The assumption on the measure is that <code>C</code> is contained in the support of <code>μ</code>: the density may vanish at some points, but not on an open set.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PowerDiagrams.ConvexBodyParts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4918d2c6148e4400">
+<h3><a href="#d-4918d2c6148e4400">TopComb.EqualMeasurePartition.measure_inter_cell</a></h3>
+<pre class="source" tabindex="0"><code>theorem measure_inter_cell {K : Set E} (hK : μ Kᶜ = 0) (P : EqualMeasurePartition μ ι) (i : ι) :
+    μ (K ∩ P.cell i) = μ univ / Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4fed40aefa37d92">
+<h3><a href="#d-c4fed40aefa37d92">TopComb.EqualMeasurePartition.interBody</a></h3>
+<p>The parts of a convex body <code>K</code> given by a partition <code>P</code> of the space with parts of equal measure: the convex bodies <code>K ∩ P i</code>. Here <code>μ</code> is zero outside of <code>K</code>.</p><pre class="source" tabindex="0"><code>def interBody (K : ConvexBody E) (hK : μ (K : Set E)ᶜ = 0) (hμ₀ : μ ≠ 0)
+    (P : EqualMeasurePartition μ ι) (i : ι) : ConvexBody E where
+  carrier := K ∩ P.cell i
+  convex&#39; := K.convex.inter (P.convex_cell i)
+  isCompact&#39; := K.isCompact.inter_right (P.isClosed_cell i)
+  nonempty&#39; := nonempty_of_measure_ne_zero (μ := μ) (by
+    rw [P.measure_inter_cell hK, ← P.measure_cell i]
+    exact P.measure_cell_ne_zero hμ₀ i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a9e6b1e7d9b0c6b">
+<h3><a href="#d-5a9e6b1e7d9b0c6b">TopComb.EqualMeasurePartition.coe_interBody</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_interBody (K : ConvexBody E) (hK : μ (K : Set E)ᶜ = 0) (hμ₀ : μ ≠ 0)
+    (P : EqualMeasurePartition μ ι) (i : ι) :
+    (P.interBody K hK hμ₀ i : Set E) = (K : Set E) ∩ P.cell i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ca8ab3ee0c66e5be">
+<h3><a href="#d-ca8ab3ee0c66e5be">TopComb.EqualMeasurePartition.interBody_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem interBody_smul (K : ConvexBody E) (hK : μ (K : Set E)ᶜ = 0) (hμ₀ : μ ≠ 0)
+    (σ : Equiv.Perm ι) (P : EqualMeasurePartition μ ι) (i : ι) :
+    (σ • P).interBody K hK hμ₀ i = P.interBody K hK hμ₀ (σ⁻¹ i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf9c4018a714a920">
+<h3><a href="#d-bf9c4018a714a920">TopComb.EqualMeasurePartition.interior_interBody_nonempty</a></h3>
+<p>The parts have interior points.</p><pre class="source" tabindex="0"><code>theorem interior_interBody_nonempty (hμ : μ ≪ volume) (K : ConvexBody E)
+    (hK : μ (K : Set E)ᶜ = 0) (hμ₀ : μ ≠ 0) (P : EqualMeasurePartition μ ι) (i : ι) :
+    (interior (P.interBody K hK hμ₀ i : Set E)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L76">Source · L76 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L252">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ccd2663ede125747">
+<h3><a href="#d-ccd2663ede125747">TopComb.EqualMeasurePartition.continuous_interBody</a></h3>
+<p>The parts <code>K ∩ P i</code> of a convex body <code>K</code> depend continuously on the partition in the Hausdorff distance, for a finite measure with a density whose support is <code>K</code>. So a continuous function of convex bodies gives a continuous function of the partitions, as in Theorem 1.3 of P. V. M. Blagojević and G. M. Ziegler, *Convex equipartitions via equivariant obstruction theory*, Israel J. Math. 200 (2014).</p><pre class="source" tabindex="0"><code>theorem continuous_interBody [IsFiniteMeasure μ] (hμ : μ ≪ volume) (K : ConvexBody E)
+    (hK : μ (K : Set E)ᶜ = 0) (hKμ : (K : Set E) ⊆ μ.support) (hμ₀ : μ ≠ 0) (i : ι) :
+    Continuous fun P : EqualMeasurePartition μ ι =&gt; P.interBody K hK hμ₀ i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L260">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-07c8d1e7c1fafdd9">
+<h3><a href="#d-07c8d1e7c1fafdd9">TopComb.FullBody</a></h3>
+<p>The convex bodies with interior points in the support of <code>μ</code>, with the Hausdorff distance. If <code>μ</code> is the Lebesgue measure, then these are all convex bodies with interior points.</p><pre class="source" tabindex="0"><code>abbrev FullBody (μ : Measure E) : Type _ :=
+  {C : ConvexBody E // (interior (C : Set E)).Nonempty ∧ (C : Set E) ⊆ μ.support}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1b179e793cdde60">
+<h3><a href="#d-d1b179e793cdde60">TopComb.FullBody.measure_ne_zero</a></h3>
+<p>The measure of a full body is not zero.</p><pre class="source" tabindex="0"><code>theorem measure_ne_zero (C : FullBody μ) : μ (C.1 : Set E) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4670bc99e72147bc">
+<h3><a href="#d-4670bc99e72147bc">TopComb.FullBody.measure_inter_powerCell</a></h3>
+<pre class="source" tabindex="0"><code>theorem measure_inter_powerCell (hμ : μ ≪ volume) (C : ConvexBody E)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) :
+    μ ((C : Set E) ∩ powerCell x.1 (equalWeights (μ.restrict C) x.1) i) =
+      μ (C : Set E) / Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32b1b4e94eb13945">
+<h3><a href="#d-32b1b4e94eb13945">TopComb.FullBody.measure_inter_powerCell_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem measure_inter_powerCell_ne_zero (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) :
+    μ ((C.1 : Set E) ∩ powerCell x.1 (equalWeights (μ.restrict C.1) x.1) i) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0033db652fb45352">
+<h3><a href="#d-0033db652fb45352">TopComb.FullBody.equalPart</a></h3>
+<p>The <code>i</code>-th part of a convex body <code>C</code> for the sites <code>x</code>: the intersection of <code>C</code> with the <code>i</code>-th cell of the power diagram whose cells divide <code>C</code> into parts of equal measure. It is again a convex body with interior points in the support of <code>μ</code>.</p><pre class="source" tabindex="0"><code>noncomputable def equalPart (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) : FullBody μ :=
+  ⟨{ carrier := (C.1 : Set E) ∩ powerCell x.1 (equalWeights (μ.restrict C.1) x.1) i
+     convex&#39; := C.1.convex.inter (convex_powerCell i)
+     isCompact&#39; := C.1.isCompact.inter_right (isClosed_powerCell i)
+     nonempty&#39; := nonempty_of_measure_ne_zero (C.measure_inter_powerCell_ne_zero hμ x i) },
+    ConvexConvergence.interior_nonempty_of_measure_ne_zero hμ
+      (C.1.convex.inter (convex_powerCell i)) (C.measure_inter_powerCell_ne_zero hμ x i),
+    inter_subset_left.trans C.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8cacccc62df5f867">
+<h3><a href="#d-8cacccc62df5f867">TopComb.FullBody.coe_equalPart</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_equalPart (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) :
+    ((C.equalPart hμ x i).1 : Set E) =
+      (C.1 : Set E) ∩ powerCell x.1 (equalWeights (μ.restrict C.1) x.1) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9cb6de8784e59c6">
+<h3><a href="#d-c9cb6de8784e59c6">TopComb.FullBody.equalPart_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem equalPart_subset (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) :
+    ((C.equalPart hμ x i).1 : Set E) ⊆ C.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f37de1157d2c8e8">
+<h3><a href="#d-6f37de1157d2c8e8">TopComb.FullBody.measure_equalPart</a></h3>
+<p>All parts have the same measure.</p><pre class="source" tabindex="0"><code>theorem measure_equalPart (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) :
+    μ ((C.equalPart hμ x i).1 : Set E) = μ (C.1 : Set E) / Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L316">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-37a6a524bfa74049">
+<h3><a href="#d-37a6a524bfa74049">TopComb.FullBody.iUnion_equalPart</a></h3>
+<p>The parts cover the body.</p><pre class="source" tabindex="0"><code>theorem iUnion_equalPart [Nonempty ι] (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) :
+    ⋃ i, ((C.equalPart hμ x i).1 : Set E) = C.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L166">Source · L166 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L324">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-343e7da082ad7f90">
+<h3><a href="#d-343e7da082ad7f90">TopComb.FullBody.disjoint_interior_equalPart</a></h3>
+<p>The interiors of different parts are disjoint.</p><pre class="source" tabindex="0"><code>theorem disjoint_interior_equalPart (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) {i j : ι} (hij : i ≠ j) :
+    Disjoint (interior ((C.equalPart hμ x i).1 : Set E))
+      (interior ((C.equalPart hμ x j).1 : Set E))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L172">Source · L172 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L332">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f483ede8bb00fefa">
+<h3><a href="#d-f483ede8bb00fefa">TopComb.FullBody.equalPart_permuteSites</a></h3>
+<p>The parts are equivariant: permuting the sites permutes the parts.</p><pre class="source" tabindex="0"><code>theorem equalPart_permuteSites (hμ : μ ≪ volume) (C : FullBody μ) (σ : Equiv.Perm ι)
+    (x : {x : ι → E // Function.Injective x}) (i : ι) :
+    C.equalPart hμ (permuteSites σ x) i = C.equalPart hμ x (σ⁻¹ i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L340">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f17489de4bb553f4">
+<h3><a href="#d-f17489de4bb553f4">TopComb.FullBody.continuous_equalPart</a></h3>
+<p>The parts depend continuously on the body and the sites, in the Hausdorff distance: if <code>C k</code> converges to <code>C</code> and the sites <code>x k</code> to different sites <code>x</code>, then every part of <code>C k</code> converges to the corresponding part of <code>C</code>. This is the continuity claim in Section 5 of A. Akopyan, S. Avvakumov and R. Karasev, *Convex fair partitions into an arbitrary number of pieces* (arXiv:1804.03057), here for every dimension and every measure with a density.</p><pre class="source" tabindex="0"><code>theorem continuous_equalPart (hμ : μ ≪ volume) (i : ι) :
+    Continuous fun p : FullBody μ × {x : ι → E // Function.Injective x} =&gt;
+      p.1.equalPart hμ p.2 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L192">Source · L192 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L348">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bf130a9d47bd8b81">
+<h3><a href="#d-bf130a9d47bd8b81">TopComb.FullBody.eq_equalPart</a></h3>
+<p>The parts do not depend on the weights: for all weights that divide <code>C</code> into parts of equal measure the parts are the bodies <code>C.equalPart hμ x i</code>.</p><pre class="source" tabindex="0"><code>theorem eq_equalPart (hμ : μ ≪ volume) (C : FullBody μ)
+    (x : {x : ι → E // Function.Injective x}) {w : ι → ℝ}
+    (hw : ∀ i, μ ((C.1 : Set E) ∩ powerCell x.1 w i) = μ (C.1 : Set E) / Fintype.card ι) (i : ι) :
+    (C.1 : Set E) ∩ powerCell x.1 w i = (C.equalPart hμ x i).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PowerDiagrams/ConvexBodyParts.lean#L224">Source · L224 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PowerDiagrams.lean#L356">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PowerDiagrams.ConvexConvergence/">TopComb.PowerDiagrams.ConvexConvergence</a><a class="ref" href="../../modules/TopComb.PowerDiagrams.EqualMeasurePartition/">TopComb.PowerDiagrams.EqualMeasurePartition</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConvexEquipartitions.FairPrimeFactors/">TopComb.ConvexEquipartitions.FairPrimeFactors</a><a class="ref" href="../../modules/TopComb.ConvexEquipartitions.PartitionTheorems/">TopComb.ConvexEquipartitions.PartitionTheorems</a><a class="ref" href="../../modules/TopComb.PowerDiagrams.Overview/">TopComb.PowerDiagrams.Overview</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

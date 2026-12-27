@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional of the formalization of Lectures on discrete geometry. Chapter 14: The Laplace functional and product spaces. J. Matoušek, *Lectures on Discrete Geometry*, Section 14.3, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional of the formalization of Lectures on discrete geometry. Chapter 14: The Laplace functional and product spaces. J. Matoušek, *Lectures on Discrete Geometry*, Section 14.3, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional of the formalization of Lectures on discrete geometry. Chapter 14: The Laplace functional and product spaces. J. Matoušek, *Lectures on Discrete Geometry*, Section 14.3, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LaplaceFunctional</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 14: The Laplace functional and product spaces</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Section 14.3, bibliography, pp. 340–341.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter14.LaplaceFunctional</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/LaplaceFunctional.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-aee79870ddb2d088">
+<h3><a href="#d-aee79870ddb2d088">LecturesOnDiscreteGeometry.laplaceFunctional</a></h3>
+<p>The Laplace functional <code>E(l)</code> (p. 340) of a space with a metric and a probability measure <code>P</code>: the supremum of the expectations of <code>e^(l f)</code> over the functions <code>f</code> with Lipschitz constant <code>1</code> and expectation <code>0</code>. The value may be infinite.</p><pre class="source" tabindex="0"><code>noncomputable def laplaceFunctional (P : Measure Ω) (l : ℝ) : ℝ≥0∞ :=
+  ⨆ (f : Ω → ℝ) (_ : LipschitzWith 1 f ∧ Integrable f P ∧ ∫ x, f x ∂P = 0),
+    ∫⁻ x, ENNReal.ofReal (Real.exp (l * f x)) ∂P</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-aee79870ddb2d088/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/LaplaceFunctional.lean#L25">Source · L25 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter14LaplaceFunctional.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4021dd64a4bd3a23">
+<h3><a href="#d-4021dd64a4bd3a23">LecturesOnDiscreteGeometry.page_340_laplace</a></h3>
+<p>A bound on the Laplace functional implies concentration (p. 340). Suppose that <code>E(l) ≤ e^(a l² / 2)</code> for all <code>l &gt; 0</code>, where <code>a &gt; 0</code>. Then <code>P[f ≥ E f + t] ≤ e^(-t² / (2 a))</code> for every integrable function <code>f</code> with Lipschitz constant <code>1</code> and every <code>t ≥ 0</code>.</p><pre class="source" tabindex="0"><code>theorem page_340_laplace (P : Measure Ω) [IsProbabilityMeasure P] {a : ℝ} (ha : 0 &lt; a)
+    (h : ∀ l &gt; 0, laplaceFunctional P l ≤ ENNReal.ofReal (Real.exp (a * l ^ 2 / 2)))
+    {f : Ω → ℝ} (hf : LipschitzWith 1 f) (hint : Integrable f P) {t : ℝ} (ht : 0 ≤ t) :
+    P.real {x | ∫ y, f y ∂P + t ≤ f x} ≤ Real.exp (-t ^ 2 / (2 * a))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-4021dd64a4bd3a23/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/LaplaceFunctional.lean#L34">Source · L34 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter14LaplaceFunctional.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa5682bb2bb34a3b">
+<h3><a href="#d-aa5682bb2bb34a3b">LecturesOnDiscreteGeometry.page_341_diameter</a></h3>
+<p>Spaces of diameter at most <code>1</code> (p. 341): the Laplace functional satisfies <code>E(l) ≤ e^(l² / 8) ≤ e^(l² / 2)</code>.</p><pre class="source" tabindex="0"><code>theorem page_341_diameter (P : Measure Ω) [IsProbabilityMeasure P] (hd : ∀ x y : Ω, dist x y ≤ 1)
+    (l : ℝ) :
+    laplaceFunctional P l ≤ ENNReal.ofReal (Real.exp (l ^ 2 / 8)) ∧
+      ENNReal.ofReal (Real.exp (l ^ 2 / 8)) ≤ ENNReal.ofReal (Real.exp (l ^ 2 / 2))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-aa5682bb2bb34a3b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/LaplaceFunctional.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter14LaplaceFunctional.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-aa2e9a9f3a79a5b5">
+<h3><a href="#d-aa2e9a9f3a79a5b5">LecturesOnDiscreteGeometry.page_341_product</a></h3>
+<p>Products of <code>n</code> spaces (p. 341). Let <code>P</code> be the product of the probability measures <code>P_i</code> on <code>n</code> spaces of diameter at most <code>1</code>, and let <code>f</code> be a measurable function on the product that has the Lipschitz constant <code>1</code> for the sum of the metrics. Then <code>P[f ≥ E f + t] ≤ e^(-2 t² / n) ≤ e^(-t² / (2 n))</code> for all <code>t ≥ 0</code>.</p><pre class="source" tabindex="0"><code>theorem page_341_product {n : ℕ} {Ω : Fin n → Type*} [∀ i, PseudoMetricSpace (Ω i)]
+    [∀ i, MeasurableSpace (Ω i)] (P : ∀ i, Measure (Ω i)) [∀ i, IsProbabilityMeasure (P i)]
+    (hd : ∀ i, ∀ x y : Ω i, dist x y ≤ 1) {f : (∀ i, Ω i) → ℝ} (hf : Measurable f)
+    (hL : ∀ x y, |f x - f y| ≤ ∑ i, dist (x i) (y i)) {t : ℝ} (ht : 0 ≤ t) :
+    (Measure.pi P).real {x | ∫ y, f y ∂Measure.pi P + t ≤ f x} ≤ Real.exp (-2 * t ^ 2 / n) ∧
+      Real.exp (-2 * t ^ 2 / n) ≤ Real.exp (-t ^ 2 / (2 * n))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-aa2e9a9f3a79a5b5/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter14/LaplaceFunctional.lean#L102">Source · L102 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter14LaplaceFunctional.lean#L37">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.Probability.McDiarmid.Independent</span><span class="ref muted">TauCeti.Probability.Moments.Azuma</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/LecturesOnDiscreteGeometry.Chapter14.LaplaceProducts/">LecturesOnDiscreteGeometry.Chapter14.LaplaceProducts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

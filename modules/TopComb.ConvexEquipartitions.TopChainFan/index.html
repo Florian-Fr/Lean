@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ConvexEquipartitions.TopChainFan · TopComb</title>
+<meta name="description" content="Lean module TopComb.ConvexEquipartitions.TopChainFan of TopComb. Conical stratifications and the subdivision by chains. A real vector space V is divided into convex cones, the fibres of a map cell : V → P to a finite poset P, such that the smaller …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ConvexEquipartitions.TopChainFan/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ConvexEquipartitions.TopChainFan">
+<meta property="og:description" content="Lean module TopComb.ConvexEquipartitions.TopChainFan of TopComb. Conical stratifications and the subdivision by chains. A real vector space V is divided into convex cones, the fibres of a map cell : V → P to a finite poset P, such that the smaller …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ConvexEquipartitions.TopChainFan/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ConvexEquipartitions.TopChainFan">
+<meta name="twitter:description" content="Lean module TopComb.ConvexEquipartitions.TopChainFan of TopComb. Conical stratifications and the subdivision by chains. A real vector space V is divided into convex cones, the fibres of a map cell : V → P to a finite poset P, such that the smaller …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TopChainFan</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Conical stratifications and the subdivision by chains</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A real vector space <code>V</code> is divided into convex cones, the fibres of a map <code>cell : V → P</code> to a finite poset <code>P</code>, such that the smaller elements belong to the smaller strata: the closure of the stratum of <code>u</code> consists of strata <code>≤ u</code>. With a point <code>y u</code> in every stratum, the cones over the chains of <code>P</code> above the stratum <code>τ</code> of <code>0</code> form a simplicial fan:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ConvexEquipartitions.TopChainFan</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cbd6c4374a1a586d">
+<h3><a href="#d-cbd6c4374a1a586d">TopComb.ConvexEquipartitions.IsConeFan</a></h3>
+<p>A conical stratification with a point in every stratum. The stratum of <code>u</code> is the set of the <code>v</code> with <code>cell v = u</code>, <code>τ</code> is the stratum <code>{0}</code>, and <code>y u</code> is a point of the stratum of <code>u</code>.</p><pre class="source" tabindex="0"><code>structure IsConeFan {P V : Type*} [PartialOrder P] [AddCommGroup V] [Module ℝ V] (τ : P)
+    (cell : V → P) (y : P → V) : Prop where
+  base_le : ∀ v, τ ≤ cell v
+  cell_zero : cell 0 = τ
+  eq_zero : ∀ v, cell v = τ → v = 0
+  value_base : y τ = 0
+  cell_value : ∀ u, τ ≤ u → cell (y u) = u
+  cell_add : ∀ p q, cell q ≤ cell p → cell (p + q) = cell p
+  cell_smul : ∀ (t : ℝ) p, 0 &lt; t → cell (t • p) = cell p
+  exit : ∀ p q, cell p = cell q → cell p ≠ τ → ∃ t : ℝ, 0 &lt; t ∧ cell (q - t • p) &lt; cell p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9dbbcfae359d236">
+<h3><a href="#d-b9dbbcfae359d236">TopComb.ConvexEquipartitions.ChainCombination</a></h3>
+<p>A nonnegative function whose support is a chain of elements above <code>τ</code>.</p><pre class="source" tabindex="0"><code>structure ChainCombination {P : Type*} [PartialOrder P] (τ : P) (a : P → ℝ) : Prop where
+  nonneg : ∀ u, 0 ≤ a u
+  above : ∀ u, a u ≠ 0 → τ &lt; u
+  chain : ∀ u v, a u ≠ 0 → a v ≠ 0 → u ≤ v ∨ v ≤ u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cc22df80ced082f">
+<h3><a href="#d-2cc22df80ced082f">TopComb.ConvexEquipartitions.pushFun</a></h3>
+<p>The function on <code>P</code> with the value <code>c i</code> at <code>f i</code>, for an injective family <code>f</code>.</p><pre class="source" tabindex="0"><code>def pushFun {ι : Type*} [Fintype ι] (f : ι → P) (c : ι → ℝ) (u : P) : ℝ :=
+  ∑ i, if f i = u then c i else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1e07cbb6149695c">
+<h3><a href="#d-c1e07cbb6149695c">TopComb.ConvexEquipartitions.sum_pushFun_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_pushFun_smul {ι : Type*} [Fintype ι] (f : ι → P) (c : ι → ℝ) (y : P → V) :
+    ∑ u, pushFun f c u • y u = ∑ i, c i • y (f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc2b33145a040dcb">
+<h3><a href="#d-dc2b33145a040dcb">TopComb.ConvexEquipartitions.pushFun_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem pushFun_apply {ι : Type*} [Fintype ι] {f : ι → P} (hf : Function.Injective f)
+    (c : ι → ℝ) (i : ι) : pushFun f c (f i) = c i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5164c836ecb080a8">
+<h3><a href="#d-5164c836ecb080a8">TopComb.ConvexEquipartitions.pushFun_of_forall_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem pushFun_of_forall_ne {ι : Type*} [Fintype ι] {f : ι → P} (c : ι → ℝ) {u : P}
+    (hu : ∀ i, f i ≠ u) : pushFun f c u = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac16b0d7bd51ea27">
+<h3><a href="#d-ac16b0d7bd51ea27">TopComb.ConvexEquipartitions.exists_of_pushFun_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_of_pushFun_ne_zero {ι : Type*} [Fintype ι] {f : ι → P} {c : ι → ℝ} {u : P}
+    (hu : pushFun f c u ≠ 0) : ∃ i, f i = u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec32c1641dfa6b0a">
+<h3><a href="#d-ec32c1641dfa6b0a">TopComb.ConvexEquipartitions.chainCombination_pushFun</a></h3>
+<pre class="source" tabindex="0"><code>theorem chainCombination_pushFun [PartialOrder P] {τ : P} {ι : Type*} [Fintype ι] {f : ι → P}
+    {c : ι → ℝ} (hc : ∀ i, 0 ≤ c i) (hτ : ∀ i, τ &lt; f i) (hch : ∀ i j, f i ≤ f j ∨ f j ≤ f i) :
+    ChainCombination τ (pushFun f c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3b7016ac2c82588">
+<h3><a href="#d-b3b7016ac2c82588">TopComb.ConvexEquipartitions.IsConeFan.cell_sum</a></h3>
+<p>The stratum of a combination over a chain is its largest element.</p><pre class="source" tabindex="0"><code>theorem cell_sum (h : IsConeFan τ cell y) {a : P → ℝ} (s : Finset P) (hτ : ∀ u ∈ s, τ &lt; u)
+    (hs : ∀ u ∈ s, ∀ v ∈ s, u ≤ v ∨ v ≤ u) (ha : ∀ u ∈ s, 0 &lt; a u) (hne : s.Nonempty) :
+    ∃ u ∈ s, (∀ v ∈ s, v ≤ u) ∧ cell (∑ v ∈ s, a v • y v) = u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7af86453abad3cbe">
+<h3><a href="#d-7af86453abad3cbe">TopComb.ConvexEquipartitions.IsConeFan.cell_combination</a></h3>
+<p>The stratum of a combination is the largest element of the support.</p><pre class="source" tabindex="0"><code>theorem cell_combination (h : IsConeFan τ cell y) {a : P → ℝ} (ha : ChainCombination τ a) :
+    (∀ u, a u ≠ 0 → u ≤ cell (∑ u, a u • y u)) ∧
+      ((∃ u, a u ≠ 0) → a (cell (∑ u, a u • y u)) ≠ 0) ∧
+      ((∀ u, a u = 0) → cell (∑ u, a u • y u) = τ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e79d2544d53848c">
+<h3><a href="#d-7e79d2544d53848c">TopComb.ConvexEquipartitions.IsConeFan.combination_unique</a></h3>
+<p>The coefficients of a combination over a chain are determined by the vector.</p><pre class="source" tabindex="0"><code>theorem combination_unique (h : IsConeFan τ cell y) {a a&#39; : P → ℝ} (ha : ChainCombination τ a)
+    (ha&#39; : ChainCombination τ a&#39;) (heq : ∑ u, a u • y u = ∑ u, a&#39; u • y u) : a = a&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConvexEquipartitionsTopChain.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d2a372a851affe34">
+<h3><a href="#d-d2a372a851affe34">TopComb.ConvexEquipartitions.IsConeFan.exists_combination</a></h3>
+<p>Every vector is a combination over a chain above <code>τ</code>, with elements in the closure of its stratum.</p><pre class="source" tabindex="0"><code>theorem exists_combination (h : IsConeFan τ cell y) (v : V) :
+    ∃ a : P → ℝ, ChainCombination τ a ∧ (∀ u, a u ≠ 0 → u ≤ cell v) ∧ ∑ u, a u • y u = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L284">Source · L284 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConvexEquipartitionsTopChain.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f01b2238920efbdd">
+<h3><a href="#d-f01b2238920efbdd">TopComb.ConvexEquipartitions.IsConeFan.eq_zero_of_sum_eq_zero</a></h3>
+<p>A linear relation between the points of a chain above <code>τ</code> is trivial.</p><pre class="source" tabindex="0"><code>theorem eq_zero_of_sum_eq_zero (h : IsConeFan τ cell y) {d : P → ℝ} (hτ : ∀ u, d u ≠ 0 → τ &lt; u)
+    (hd : ∀ u v, d u ≠ 0 → d v ≠ 0 → u ≤ v ∨ v ≤ u) (h0 : ∑ u, d u • y u = 0) : d = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L326">Source · L326 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e17bf2c519ab03d5">
+<h3><a href="#d-e17bf2c519ab03d5">TopComb.ConvexEquipartitions.IsConeFan.linearIndependent</a></h3>
+<p>The points of a chain above <code>τ</code> are linearly independent.</p><pre class="source" tabindex="0"><code>theorem linearIndependent (h : IsConeFan τ cell y) {ι : Type*} [Fintype ι] {f : ι → P}
+    (hf : Function.Injective f) (hτ : ∀ i, τ &lt; f i) (hch : ∀ i j, f i ≤ f j ∨ f j ≤ f i) :
+    LinearIndependent ℝ fun i =&gt; y (f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L350">Source · L350 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dee567392fc21334">
+<h3><a href="#d-dee567392fc21334">TopComb.ConvexEquipartitions.IsConeFan.exists_extension</a></h3>
+<p>Enlarging a chain in the direction of a vector. For a chain <code>f</code> above <code>τ</code> and a vector <code>v</code> there is a combination <code>b</code> of a chain containing <code>f</code> that equals <code>v</code>, with positive coefficients at the elements that do not belong to <code>f</code>.</p><pre class="source" tabindex="0"><code>theorem exists_extension (h : IsConeFan τ cell y) {ι : Type*} [Fintype ι] {f : ι → P}
+    (hf : Function.Injective f) (hτ : ∀ i, τ &lt; f i) (hch : ∀ i j, f i ≤ f j ∨ f j ≤ f i) (v : V) :
+    ∃ b : P → ℝ, ∑ u, b u • y u = v ∧ (∀ u, (∀ i, f i ≠ u) → 0 ≤ b u) ∧
+      (∀ u, (∀ i, f i ≠ u) → b u ≠ 0 → τ &lt; u ∧ ∀ i, f i ≤ u ∨ u ≤ f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e85aa76d2f73c99e">
+<h3><a href="#d-e85aa76d2f73c99e">TopComb.ConvexEquipartitions.exists_strictMono_insertNth</a></h3>
+<p>An element that is comparable with all elements of a strictly increasing family can be inserted.</p><pre class="source" tabindex="0"><code>theorem exists_strictMono_insertNth {P : Type*} [PartialOrder P] {k : ℕ} {f : Fin k → P}
+    (hf : StrictMono f) {u : P} (hu : ∀ i, f i ≠ u) (hc : ∀ i, f i ≤ u ∨ u ≤ f i) :
+    ∃ j : Fin (k + 1), StrictMono (j.insertNth u f : Fin (k + 1) → P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L472">Source · L472 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cca9535d83ab0fd4">
+<h3><a href="#d-cca9535d83ab0fd4">TopComb.ConvexEquipartitions.insertNth_position_unique</a></h3>
+<p>An element can be inserted at one position only.</p><pre class="source" tabindex="0"><code>theorem insertNth_position_unique {P : Type*} [PartialOrder P] {k : ℕ} {f : Fin k → P} {u : P}
+    {j j&#39; : Fin (k + 1)} (h : StrictMono (j.insertNth u f : Fin (k + 1) → P))
+    (h&#39; : StrictMono (j&#39;.insertNth u f : Fin (k + 1) → P)) : j = j&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L495">Source · L495 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e6a90e2d1a9e26d">
+<h3><a href="#d-7e6a90e2d1a9e26d">TopComb.ConvexEquipartitions.IsConeFan.card_le_finrank</a></h3>
+<p>A chain above <code>τ</code> has at most <code>dim V</code> elements.</p><pre class="source" tabindex="0"><code>theorem card_le_finrank (h : IsConeFan τ cell y) [FiniteDimensional ℝ V] {ι : Type*} [Fintype ι]
+    {f : ι → P} (hf : Function.Injective f) (hτ : ∀ i, τ &lt; f i)
+    (hch : ∀ i j, f i ≤ f j ∨ f j ≤ f i) : Fintype.card ι ≤ Module.finrank ℝ V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L512">Source · L512 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bdaac4f700d35e9">
+<h3><a href="#d-7bdaac4f700d35e9">TopComb.ConvexEquipartitions.IsConeFan.exists_fullChain</a></h3>
+<p>There are chains above <code>τ</code> with <code>dim V</code> elements.</p><pre class="source" tabindex="0"><code>theorem exists_fullChain (h : IsConeFan τ cell y) {k : ℕ}
+    (hk : k ≤ Module.finrank ℝ V) : ∃ f : Fin k → P, StrictMono f ∧ ∀ i, τ &lt; f i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConvexEquipartitions/TopChainFan.lean#L518">Source · L518 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConvexEquipartitionsTopChain.lean#L37">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (9)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.LinearAlgebra.LinearIndependent.Lemmas</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Finite</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span><span class="ref muted">Mathlib.Order.WellFounded</span><span class="ref muted">Mathlib.Order.Preorder.Chain</span><span class="ref muted">Mathlib.Data.Fintype.EquivFin</span><span class="ref muted">Mathlib.Algebra.Order.Archimedean.Real.Basic</span><span class="ref muted">Mathlib.Order.Fin.Tuple</span><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Group.Finset</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConvexEquipartitions.TopChainBoundary/">TopComb.ConvexEquipartitions.TopChainBoundary</a><a class="ref" href="../../modules/TopComb.ConvexEquipartitions.TopChainStrata/">TopComb.ConvexEquipartitions.TopChainStrata</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

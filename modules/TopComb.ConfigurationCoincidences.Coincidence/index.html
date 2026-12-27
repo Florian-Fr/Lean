@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ConfigurationCoincidences.Coincidence · TopComb</title>
+<meta name="description" content="Lean module TopComb.ConfigurationCoincidences.Coincidence of TopComb. Coincidences on the orbits of an elementary abelian group. Let G be a finite elementary abelian p-group with p ^ k elements, k ≥ 1, and let X be a path connected G-space such that …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ConfigurationCoincidences.Coincidence/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ConfigurationCoincidences.Coincidence">
+<meta property="og:description" content="Lean module TopComb.ConfigurationCoincidences.Coincidence of TopComb. Coincidences on the orbits of an elementary abelian group. Let G be a finite elementary abelian p-group with p ^ k elements, k ≥ 1, and let X be a path connected G-space such that …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ConfigurationCoincidences.Coincidence/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ConfigurationCoincidences.Coincidence">
+<meta name="twitter:description" content="Lean module TopComb.ConfigurationCoincidences.Coincidence of TopComb. Coincidences on the orbits of an elementary abelian group. Let G be a finite elementary abelian p-group with p ^ k elements, k ≥ 1, and let X be a path connected G-space such that …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Coincidence</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Coincidences on the orbits of an elementary abelian group</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>G</code> be a finite elementary abelian <code>p</code>-group with <code>p ^ k</code> elements, <code>k ≥ 1</code>, and let <code>X</code> be a path connected <code>G</code>-space such that the representations of <code>G</code> on <code>H^i(X; 𝔽_p)</code> are filtered induced for <code>1 ≤ i ≤ (d - 1) (p ^ k - p ^ (k - 1))</code>; for example <code>H^i(X; 𝔽_p) = 0</code> in these degrees. Then for every continuous map <code>f : X → ℝᵈ</code> there are a point <code>x</code> and an element <code>g ≠ 1</code> of <code>G</code> with <code>f x = f (g x)</code> (<code>exists_coincidence</code>). This is the first coincidence theorem in Section 8.4 of P. V. M.…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ConfigurationCoincidences.Coincidence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConfigurationCoincidences/Coincidence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-6bb26f54f0e783ef">
+<h3><a href="#d-6bb26f54f0e783ef">TopComb.ConfigurationCoincidences.orbitMap</a></h3>
+<p>The <code>G</code>-map <code>x ↦ (a ↦ f (a⁻¹ x))</code> from <code>X</code> to the space of the families <code>G → V</code> that are injective on the left cosets of <code>H</code>, for a map <code>f : X → V</code> with <code>f (h x) ≠ f x</code> for all <code>x</code> and all elements <code>h ≠ 1</code> of <code>H</code>.</p><pre class="source" tabindex="0"><code>def orbitMap [Group G] [MulAction G X] [ContinuousConstSMul G X] [TopologicalSpace V]
+    (H : Subgroup G) (f : C(X, V)) (hf : ∀ x, ∀ h ∈ H, f x = f (h • x) → h = 1) :
+    EquivariantMap G X (cosetConfiguration V H) where
+  toFun x := ⟨fun a ↦ f (a⁻¹ • x), mem_cosetConfiguration.2 fun a h hh he ↦ by
+    refine hf ((a * h)⁻¹ • x) h hh (he.trans (congrArg f ?_))
+    rw [mul_inv_rev, ← mul_smul, mul_inv_cancel_left]⟩
+  continuous_toFun :=
+    (continuous_pi fun a ↦ f.continuous.comp (continuous_const_smul a⁻¹)).subtype_mk _
+  map_smul&#39; g x := Subtype.ext (funext fun a ↦ congrArg f (by
+    rw [mul_inv_rev, inv_inv, mul_smul]))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConfigurationCoincidences/Coincidence.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConfigurationCoincidences.lean#L144">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fac71cbabdcbaf8d">
+<h3><a href="#d-fac71cbabdcbaf8d">TopComb.ConfigurationCoincidences.exists_eq_smul_of_real</a></h3>
+<p>A continuous real function on a connected <code>G</code>-space takes the same value at <code>x</code> and <code>h x</code> for some <code>x</code>, if <code>h</code> has finite order.</p><pre class="source" tabindex="0"><code>theorem exists_eq_smul_of_real [Group G] [MulAction G X] [ContinuousConstSMul G X]
+    [PreconnectedSpace X] [Nonempty X] {h : G} (hh : IsOfFinOrder h) {f : X → ℝ}
+    (hf : Continuous f) : ∃ x, f x = f (h • x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConfigurationCoincidences/Coincidence.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConfigurationCoincidences.lean#L152">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f7ab380c7bbe224c">
+<h3><a href="#d-f7ab380c7bbe224c">TopComb.ConfigurationCoincidences.exists_coincidence_mem</a></h3>
+<p>Coincidences on the orbits of a subgroup. Let <code>G</code> be a finite elementary abelian <code>p</code>-group, <code>H ≠ 1</code> a subgroup and <code>V</code> a real vector space of dimension <code>d</code>. Let <code>X</code> be a path connected <code>G</code>-space such that the representations of <code>G</code> on <code>H^i(X; 𝔽_p)</code> are filtered induced for <code>1 ≤ i ≤ (d - 1) (|G| - |G/H|)</code>. Then for every continuous map <code>f : X → V</code> there are <code>x ∈ X</code> and <code>g ∈ H</code>, <code>g ≠ 1</code>, with <code>f x = f (g x)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_coincidence_mem (hexp : ∀ g : G, g ^ p = 1) {H : Subgroup G} (hH : H ≠ ⊥)
+    (hV : Module.finrank ℝ V = d)
+    (hX : ∀ i, 1 ≤ i → i ≤ (d - 1) * (Nat.card G - H.index) →
+      IsFilteredInduced (cohomologyRepresentation G (ZMod p) X i))
+    {f : X → V} (hf : Continuous f) : ∃ x : X, ∃ g ∈ H, g ≠ 1 ∧ f x = f (g • x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConfigurationCoincidences/Coincidence.lean#L88">Source · L88 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConfigurationCoincidences.lean#L160">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-430167686d37440e">
+<h3><a href="#d-430167686d37440e">TopComb.ConfigurationCoincidences.exists_coincidence</a></h3>
+<p>The first coincidence theorem (P. V. M. Blagojević, W. Lück, G. M. Ziegler, *Equivariant topology of configuration spaces*, J. Topology 8 (2015), Section 8.4). Let <code>G</code> be an elementary abelian group with <code>p ^ k</code> elements, <code>k ≥ 1</code>, and let <code>V</code> be a real vector space of dimension <code>d</code>. Let <code>X</code> be a path connected <code>G</code>-space such that the representations of <code>G</code> on <code>H^i(X; 𝔽_p)</code> are filtered induced for <code>1 ≤ i ≤ (d - 1) (p ^ k - p ^ (k - 1))</code>. Then for every continuous map <code>f : X → V</code> there are <code>x ∈ X</code> and <code>g ∈ G</code>, <code>g ≠ 1</code>, with <code>f x = f (g x)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_coincidence (hexp : ∀ g : G, g ^ p = 1) (hG : Nat.card G = p ^ k) (hk : 0 &lt; k)
+    (hV : Module.finrank ℝ V = d)
+    (hX : ∀ i, 1 ≤ i → i ≤ (d - 1) * (p ^ k - p ^ (k - 1)) →
+      IsFilteredInduced (cohomologyRepresentation G (ZMod p) X i))
+    {f : X → V} (hf : Continuous f) : ∃ x : X, ∃ g : G, g ≠ 1 ∧ f x = f (g • x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConfigurationCoincidences/Coincidence.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConfigurationCoincidences.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-bd0239906686416f">
+<h3><a href="#d-bd0239906686416f">TopComb.ConfigurationCoincidences.exists_coincidence_of_subsingleton</a></h3>
+<p>Coincidences for acyclic spaces. Let <code>X</code> be a path connected <code>G</code>-space with <code>H^i(X; 𝔽_p) = 0</code> for <code>1 ≤ i ≤ (d - 1) (p ^ k - p ^ (k - 1))</code>, for an elementary abelian group <code>G</code> with <code>p ^ k</code> elements, <code>k ≥ 1</code>. Then for every continuous map <code>f</code> from <code>X</code> to a real vector space of dimension <code>d</code> there are <code>x ∈ X</code> and <code>g ∈ G</code>, <code>g ≠ 1</code>, with <code>f x = f (g x)</code>.</p><pre class="source" tabindex="0"><code>theorem exists_coincidence_of_subsingleton (hexp : ∀ g : G, g ^ p = 1) (hG : Nat.card G = p ^ k)
+    (hk : 0 &lt; k) (hV : Module.finrank ℝ V = d)
+    (hX : ∀ i, 1 ≤ i → i ≤ (d - 1) * (p ^ k - p ^ (k - 1)) →
+      Subsingleton (CohomologyGroup (ZMod p) (TopCat.of X) i))
+    {f : X → V} (hf : Continuous f) : ∃ x : X, ∃ g : G, g ≠ 1 ∧ f x = f (g • x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/ConfigurationCoincidences/Coincidence.lean#L126">Source · L126 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConfigurationCoincidences.lean#L176">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ConfigurationCoincidences.CosetIndex/">TopComb.ConfigurationCoincidences.CosetIndex</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConfigurationCoincidences.ConfigurationSpaces/">TopComb.ConfigurationCoincidences.ConfigurationSpaces</a><a class="ref" href="../../modules/TopComb.ConfigurationCoincidences.Dimension/">TopComb.ConfigurationCoincidences.Dimension</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

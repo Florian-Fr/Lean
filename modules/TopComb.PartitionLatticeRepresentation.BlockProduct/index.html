@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PartitionLatticeRepresentation.BlockProduct · TopComb</title>
+<meta name="description" content="Lean module TopComb.PartitionLatticeRepresentation.BlockProduct of TopComb. Products over the blocks of a partition. Let α i j be elements of an algebra with the relations IsArnoldSystem for a partition π and the sign (-1)^m.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PartitionLatticeRepresentation.BlockProduct/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PartitionLatticeRepresentation.BlockProduct">
+<meta property="og:description" content="Lean module TopComb.PartitionLatticeRepresentation.BlockProduct of TopComb. Products over the blocks of a partition. Let α i j be elements of an algebra with the relations IsArnoldSystem for a partition π and the sign (-1)^m.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PartitionLatticeRepresentation.BlockProduct/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PartitionLatticeRepresentation.BlockProduct">
+<meta name="twitter:description" content="Lean module TopComb.PartitionLatticeRepresentation.BlockProduct of TopComb. Products over the blocks of a partition. Let α i j be elements of an algebra with the relations IsArnoldSystem for a partition π and the sign (-1)^m.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BlockProduct</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Products over the blocks of a partition</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>α i j</code> be elements of an algebra with the relations <code>IsArnoldSystem</code> for a partition <code>π</code> and the sign <code>(-1)^m</code>. Words <code>u q</code> in the blocks <code>q</code> of <code>π</code> give the product <code>∏ q, α (u q)₀ (u q)₁ * α (u q)₁ (u q)₂ * ⋯</code>, for an order of the blocks. This module defines the linear map from the tensor product of the homology groups of the partition lattices of the blocks to the algebra that has these products as values, and determines its behaviour under a permutation that preserves the partition.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PartitionLatticeRepresentation.BlockProduct</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0664c66c1068e717">
+<h3><a href="#d-0664c66c1068e717">TopComb.PartitionRep.blockWordProd</a></h3>
+<p>The product of the products along the words in the blocks, for an order <code>b</code> of the blocks.</p><pre class="source" tabindex="0"><code>def blockWordProd (α : ι → ι → A) (b : Fin j ≃ Quotient π) (u : BlockWords π) : A :=
+  ((List.ofFn b).map fun q =&gt; wordProd α ((List.ofFn (u q)).map Subtype.val)).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa52056a80a8ec78">
+<h3><a href="#d-fa52056a80a8ec78">TopComb.PartitionRep.blockToAlgebra</a></h3>
+<p>The linear map from the tensor product of the homology groups of the partition lattices of the blocks to an algebra, given by products along words. The words <code>w₀</code> are used for the signs.</p><pre class="source" tabindex="0"><code>def blockToAlgebra (α : ι → ι → A) (m : ℕ) (b : Fin j ≃ Quotient π) (w₀ : BlockWords π) :
+    (⨂[R] q, BlockHomology R π q) →ₗ[R] A :=
+  PiTensorProduct.lift ((MultilinearMap.mkPiAlgebraFin R j A).compLinearMap fun i =&gt;
+      latticeToAlgebra R (fun x y : Block π (b i) =&gt; α x.1 y.1) m (w₀ (b i))) ∘ₗ
+    (PiTensorProduct.reindex R (BlockHomology R π) b.symm).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-decb6438d487e2ac">
+<h3><a href="#d-decb6438d487e2ac">TopComb.PartitionRep.wordProd_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem wordProd_map {κ : Type*} (α : ι → ι → A) (f : κ → ι) (l : List κ) :
+    wordProd (fun x y =&gt; α (f x) (f y)) l = wordProd α (l.map f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f03d7237ce3264c1">
+<h3><a href="#d-f03d7237ce3264c1">TopComb.PartitionRep.list_prod_smul</a></h3>
+<pre class="source" tabindex="0"><code>theorem list_prod_smul {κ : Type*} (s : κ → ℤˣ) (x : κ → A) (l : List κ) :
+    (l.map fun i =&gt; s i • x i).prod = (l.map s).prod • (l.map x).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d127f8ab881a364">
+<h3><a href="#d-1d127f8ab881a364">TopComb.PartitionRep.blockToAlgebra_blockTensorClass</a></h3>
+<p>The values of the linear map at the classes of words.</p><pre class="source" tabindex="0"><code>theorem blockToAlgebra_blockTensorClass [Fintype (Quotient π)] {α : ι → ι → A} {m : ℕ}
+    (h : IsArnoldSystem ((-1) ^ m) π α) (b : Fin j ≃ Quotient π) (w₀ u : BlockWords π) :
+    blockToAlgebra R α m b w₀ (blockTensorClass R u) =
+      (∏ q, numberingSign (w₀ q) (u q)) ^ (m + 1) • blockWordProd α b u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-617fe1cff15fae66">
+<h3><a href="#d-617fe1cff15fae66">TopComb.PartitionRep.blockSign</a></h3>
+<p>The sign of a permutation <code>σ</code> that preserves a partition <code>π</code>, for the dimension <code>d</code>: the product of <code>sign(σ)^d</code>, of <code>sign(γ)^d</code> for the permutation <code>γ</code> of the blocks, and of the sign of the permutation of the blocks with an even number of elements. The factor <code>sign(σ)^d</code> is the determinant of <code>σ</code> on <code>(ℝ^d)^ι</code>, and <code>sign(γ)^d</code> is the determinant of <code>σ</code> on the subspace of the families that are constant on the blocks.</p><pre class="source" tabindex="0"><code>def blockSign [DecidableEq ι] [Fintype (Quotient π)] [DecidableEq (Quotient π)] (d : ℕ)
+    (σ : Equiv.Perm ι) (hσ : ∀ i j, π i j ↔ π (σ i) (σ j)) : ℤˣ :=
+  Equiv.Perm.sign σ ^ d * Equiv.Perm.sign (quotientPerm σ hσ) ^ d *
+    Equiv.Perm.sign ((quotientPerm σ hσ).subtypePerm (p := fun q =&gt; Odd (blockRank π q))
+      fun q =&gt; by rw [blockRank_quotientPerm])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PartitionLatticeRepresentation.lean#L155">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dd5e321f309646c2">
+<h3><a href="#d-dd5e321f309646c2">TopComb.PartitionRep.wordProd_comm_wordProd</a></h3>
+<pre class="source" tabindex="0"><code>theorem wordProd_comm_wordProd {α : ι → ι → A} {ε : ℤˣ} (h : IsArnoldSystem ε π α)
+    (l l&#39; : List ι) : wordProd α l * wordProd α l&#39; =
+      ε ^ ((l.length - 1) * (l&#39;.length - 1)) • (wordProd α l&#39; * wordProd α l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2330818931cf66fc">
+<h3><a href="#d-2330818931cf66fc">TopComb.PartitionRep.units_pow_eq_aux</a></h3>
+<pre class="source" tabindex="0"><code>theorem units_pow_eq_aux {a b c g s : ℤˣ} (h : g = c * b) (m : ℕ) :
+    s ^ (m + 1) * c ^ m = a ^ (m + 1) * g ^ (m + 1) * c * (a * b * s) ^ (m + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-589a6d130be19f45">
+<h3><a href="#d-589a6d130be19f45">TopComb.PartitionRep.apply_blockToAlgebra</a></h3>
+<p>The behaviour under permutations. Let <code>F</code> be a ring homomorphism that maps <code>α i j</code> to <code>α (σ i) (σ j)</code> for different elements <code>i</code>, <code>j</code> of one block, where <code>σ</code> preserves the partition <code>π</code>. Then <code>F</code> corresponds to the action of <code>σ</code> on the tensor product over the blocks, up to the sign <code>blockSign</code>.</p><pre class="source" tabindex="0"><code>theorem apply_blockToAlgebra [DecidableEq ι] [Fintype (Quotient π)] [DecidableEq (Quotient π)]
+    {α : ι → ι → A} {m : ℕ} (h : IsArnoldSystem ((-1) ^ m) π α) (F : A →ₐ[R] A)
+    (σ : Equiv.Perm ι) (hσ : ∀ i j, π i j ↔ π (σ i) (σ j))
+    (hF : ∀ i j, π i j → i ≠ j → F (α i j) = α (σ i) (σ j)) (b : Fin j ≃ Quotient π)
+    (w₀ : BlockWords π) (x : ⨂[R] q, BlockHomology R π q) :
+    F (blockToAlgebra R α m b w₀ x) =
+      blockSign (m + 1) σ hσ • blockToAlgebra R α m b w₀ (blockTensorMap R σ hσ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L145">Source · L145 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/PartitionLatticeRepresentation.lean#L134">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-661b3fe1f02cb649">
+<h3><a href="#d-661b3fe1f02cb649">TopComb.PartitionRep.exists_units_smul_prod_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_units_smul_prod_eq {κ : Type*} {x : κ → A}
+    (hx : ∀ a b, ∃ s : ℤˣ, x a * x b = s • (x b * x a)) {l l&#39; : List κ} (h : l.Perm l&#39;) :
+    ∃ s : ℤˣ, (l.map x).prod = s • (l&#39;.map x).prod</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0fdb4695986daa1">
+<h3><a href="#d-e0fdb4695986daa1">TopComb.PartitionRep.list_prod_mem_span</a></h3>
+<p>A product of combinations is a combination of products.</p><pre class="source" tabindex="0"><code>theorem list_prod_mem_span {Q : Type*} {W : Q → Type*} [∀ q, Nonempty (W q)] (Y : ∀ q, W q → A)
+    {x : Q → A} (hx : ∀ q, x q ∈ Submodule.span R (Set.range (Y q))) : ∀ l : List Q, l.Nodup →
+    (l.map x).prod ∈
+      Submodule.span R (Set.range fun y : ∀ q, W q =&gt; (l.map fun q =&gt; Y q (y q)).prod)
+  | [], _ =&gt; Submodule.subset_span ⟨fun _ =&gt; Classical.arbitrary _, rfl⟩
+  | a :: l, hl =&gt; by
+    classical
+    rw [List.nodup_cons] at hl
+    have h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76870e3075a3e4be">
+<h3><a href="#d-76870e3075a3e4be">TopComb.PartitionRep.exists_forestProd_mem_span</a></h3>
+<p>The product of a forest with the greatest number of edges in the blocks of <code>π</code> is a combination of the products over the blocks along words that begin with a given element of the block.</p><pre class="source" tabindex="0"><code>theorem exists_forestProd_mem_span {n : ℕ} {ε : ℤˣ} {α : ι → ι → A} (h : IsArnoldSystem ε π α)
+    (b : Fin j ≃ Quotient π) (f : Fin n ≃ ι) : ∃ v : ∀ q, Block π q,
+      ∀ g : Fin n → Fin n, (∀ i, TopEdge (π.comap f) i (g i)) →
+        ((List.finRange n).map (edgeFactor α f g)).prod ∈ Submodule.span R
+          (Set.range fun w : ∀ q, RootedWord (Block π q) (blockRank π q) (v q) =&gt;
+            blockWordProd α b fun q =&gt; (w q).1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/PartitionLatticeRepresentation/BlockProduct.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PartitionLatticeRepresentation.BlockSigns/">TopComb.PartitionLatticeRepresentation.BlockSigns</a><a class="ref" href="../../modules/TopComb.PartitionLatticeRepresentation.BlockTensor/">TopComb.PartitionLatticeRepresentation.BlockTensor</a><a class="ref" href="../../modules/TopComb.PartitionLatticeRepresentation.ForestCount/">TopComb.PartitionLatticeRepresentation.ForestCount</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PartitionLatticeRepresentation.BlockCohomology/">TopComb.PartitionLatticeRepresentation.BlockCohomology</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -63,7 +63,7 @@
 
   function rank(item, q, words, citation, raw) {
     if (kind && item.type !== kind) return 0;
-    if (!q) return item.type === "Topic" ? 8 : item.type === "Paper" ? 6 : item.type === "Literature" ? 4 : 2;
+    if (!q) return item.type === "Topic" ? 8 : item.type === "Paper" || item.type === "Book" ? 6 : item.type === "Literature" ? 4 : 2;
     if (item.keys.includes(q)) return 120;
     if (item.id && item.id === raw.toLowerCase()) return 121;
     // The result page of a printed statement comes before an entry on its changes.
@@ -75,9 +75,9 @@
     }
     if (item.name === q) return 106;
     if (!words.every(w => hasTerm(item.match, w))) return 0;
-    // Topics and papers first when the query names them, then lemma names.
+    // Topics, papers and books first when the query names them, then lemma names.
     if (item.type === "Topic" && words.every(w => item.name.includes(w))) return 97;
-    if (item.type === "Paper" && words.every(w => item.name.includes(w))) return 96;
+    if ((item.type === "Paper" || item.type === "Book") && words.every(w => item.name.includes(w))) return 96;
     if (item.type === "Literature" && words.every(w => item.name.includes(w))) return 95;
     if (item.authors && words.every(w => item.authors.includes(w))) return 94;
     // An entry of the catalogue whose title has all words of a query of several words, before the
@@ -174,7 +174,7 @@
     buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === kind)));
     // Citation mappings all live in the small index. Leave their links in place
     // while the user tabs through them, even on a slow connection.
-    if (!citation && !["Paper", "Topic", "Literature", "Catalogue", "Family"].includes(kind) && (q || kind)) loadMoreIndexes();
+    if (!citation && !["Paper", "Book", "Topic", "Literature", "Catalogue", "Family"].includes(kind) && (q || kind)) loadMoreIndexes();
     results = [];
     for (const item of index) {
       const score = rank(item, q, words, citation, raw);

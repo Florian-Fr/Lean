@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics of the formalization of Lectures on discrete geometry. Chapter 15: The cone of squared Euclidean metrics. J. Matoušek, *Lectures on Discrete Geometry*, Section 15.5, pp. 376–379.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics of the formalization of Lectures on discrete geometry. Chapter 15: The cone of squared Euclidean metrics. J. Matoušek, *Lectures on Discrete Geometry*, Section 15.5, pp. 376–379.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics of the formalization of Lectures on discrete geometry. Chapter 15: The cone of squared Euclidean metrics. J. Matoušek, *Lectures on Discrete Geometry*, Section 15.5, pp. 376–379.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SquaredEuclideanMetrics</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 15: The cone of squared Euclidean metrics</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Section 15.5, pp. 376–379. Functions on the pairs of points of a finite set <code>V</code> are points of a Euclidean space, with one coordinate for each pair of different points.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter15.SquaredEuclideanMetrics</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter15/SquaredEuclideanMetrics.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-fa264cd761d7d115">
+<h3><a href="#d-fa264cd761d7d115">LecturesOnDiscreteGeometry.proposition_15_5_2</a></h3>
+<p>15.5.2 Proposition, lower bounds by weights are tight (p. 376). Let <code>ρ</code> be a metric on a finite set <code>V</code> with at least two points. There is a least <code>D</code> for which <code>(V, ρ)</code> has a <code>D</code>-embedding into a Euclidean space. For this <code>D</code> there are symmetric weights <code>η, φ ≥ 0</code> on the pairs of points such that the ratio <code>R(σ) = √(∑ φ(u, v) σ(u, v)² / ∑ η(u, v) σ(u, v)²)</code> satisfies <code>R(ρ) ≥ D</code>, and <code>R(σ) ≤ 1</code> for the distances <code>σ</code> of the images under every map of <code>V</code> to a Euclidean space.</p><pre class="source" tabindex="0"><code>theorem proposition_15_5_2 [Fintype V] [Nontrivial V] {ρ : V → V → ℝ} (hρ : IsMetric ρ) :
+    ∃ D : ℝ, IsLeast
+        {D : ℝ | ∃ (k : ℕ) (f : V → EuclideanSpace ℝ (Fin k)), IsDEmbeddingOf D ρ f} D ∧
+      ∃ η φ : V → V → ℝ, (∀ u v, 0 ≤ η u v ∧ η u v = η v u) ∧
+        (∀ u v, 0 ≤ φ u v ∧ φ u v = φ v u) ∧
+          D ≤ √((∑ u, ∑ v, φ u v * ρ u v ^ 2) / ∑ u, ∑ v, η u v * ρ u v ^ 2) ∧
+            ∀ {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : V → E),
+              √((∑ u, ∑ v, φ u v * dist (f u) (f v) ^ 2) /
+                ∑ u, ∑ v, η u v * dist (f u) (f v) ^ 2) ≤ 1</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-fa264cd761d7d115/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter15/SquaredEuclideanMetrics.lean#L27">Source · L27 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter15SquaredEuclideanMetrics.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a3d4c6890ead56ad">
+<h3><a href="#d-a3d4c6890ead56ad">LecturesOnDiscreteGeometry.page_377_metric_cone</a></h3>
+<p>The metric cone (p. 377). The points <code>x</code> with a coordinate for each of the <code>N = C(|V|, 2)</code> pairs of different points of a finite set <code>V</code> that satisfy <code>x ≥ 0</code> and all triangle inequalities form a convex polyhedron with interior points. Its points with positive coordinates are exactly the metrics on <code>V</code>.</p><pre class="source" tabindex="0"><code>theorem page_377_metric_cone [Fintype V] [DecidableEq V] :
+    Fintype.card (OffDiag V) = (Fintype.card V).choose 2 ∧
+      TauCeti.IsConvexPolyhedron (metricCone V) ∧ (interior (metricCone V)).Nonempty ∧
+        ∀ x : OffDiag V → ℝ, (x ∈ metricCone V ∧ ∀ p, 0 &lt; x p) ↔ ∃ ρ : V → V → ℝ, IsMetric ρ ∧
+          ∀ u v (h : u ≠ v), x ⟨s(u, v), by simpa using h⟩ = ρ u v</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-a3d4c6890ead56ad/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter15/SquaredEuclideanMetrics.lean#L43">Source · L43 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter15SquaredEuclideanMetrics.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cc81d513b067c2d0">
+<h3><a href="#d-cc81d513b067c2d0">LecturesOnDiscreteGeometry.observation_15_5_3</a></h3>
+<p>15.5.3 Observation, the cone of squared Euclidean metrics (p. 377). The set <code>𝓛₂</code> of the functions <code>‖f(u) - f(v)‖²</code> for the maps <code>f</code> of a finite set <code>V</code> to Euclidean spaces is a convex cone: it contains <code>0</code>, and it is closed under sums and under products with numbers <code>t ≥ 0</code>. It is also a closed set.</p><pre class="source" tabindex="0"><code>theorem observation_15_5_3 [Finite V] {S : Set (V → V → ℝ)}
+    (hS : S = {x | ∃ (k : ℕ) (f : V → EuclideanSpace ℝ (Fin k)),
+      ∀ u v, x u v = dist (f u) (f v) ^ 2}) :
+    0 ∈ S ∧ (∀ x ∈ S, ∀ y ∈ S, x + y ∈ S) ∧ (∀ t : ℝ, 0 ≤ t → ∀ x ∈ S, t • x ∈ S) ∧
+      Convex ℝ S ∧ IsClosed S</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-cc81d513b067c2d0/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter15/SquaredEuclideanMetrics.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter15SquaredEuclideanMetrics.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-55c971c707c8818e">
+<h3><a href="#d-55c971c707c8818e">LecturesOnDiscreteGeometry.page_378_semidefinite_criterion</a></h3>
+<p>The semidefinite criterion (p. 378). A finite metric space <code>(V, ρ)</code> has a <code>D</code>-embedding into a Euclidean space, <code>D ≥ 1</code>, if and only if there is a positive semidefinite matrix <code>Q</code> with <code>ρ(u, v)² ≤ q_uu + q_vv - 2 q_uv ≤ D² ρ(u, v)²</code> for all <code>u, v</code>.</p><pre class="source" tabindex="0"><code>theorem page_378_semidefinite_criterion [Fintype V] {ρ : V → V → ℝ} (hρ : IsMetric ρ) {D : ℝ}
+    (hD : 1 ≤ D) :
+    (∃ (k : ℕ) (f : V → EuclideanSpace ℝ (Fin k)), IsDEmbeddingOf D ρ f) ↔
+      ∃ Q : Matrix V V ℝ, Q.PosSemidef ∧ ∀ u v,
+        ρ u v ^ 2 ≤ Q u u + Q v v - 2 * Q u v ∧
+          Q u u + Q v v - 2 * Q u v ≤ D ^ 2 * ρ u v ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-55c971c707c8818e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter15/SquaredEuclideanMetrics.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter15SquaredEuclideanMetrics.lean#L37">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MetricEmbeddings.MetricCone/">TopComb.MetricEmbeddings.MetricCone</a><a class="ref" href="../../modules/TopComb.MetricEmbeddings.OptimalWeights/">TopComb.MetricEmbeddings.OptimalWeights</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

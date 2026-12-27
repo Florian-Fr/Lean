@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter9.RegularityLemma · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter9.RegularityLemma of the formalization of Lectures on discrete geometry. Chapter 9: The regularity lemma for graphs. J. Matoušek, *Lectures on Discrete Geometry*, Section 9.4, bibliography, p. 226.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter9.RegularityLemma/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter9.RegularityLemma">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter9.RegularityLemma of the formalization of Lectures on discrete geometry. Chapter 9: The regularity lemma for graphs. J. Matoušek, *Lectures on Discrete Geometry*, Section 9.4, bibliography, p. 226.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter9.RegularityLemma/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter9.RegularityLemma">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter9.RegularityLemma of the formalization of Lectures on discrete geometry. Chapter 9: The regularity lemma for graphs. J. Matoušek, *Lectures on Discrete Geometry*, Section 9.4, bibliography, p. 226.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RegularityLemma</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 9: The regularity lemma for graphs</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Section 9.4, bibliography, p. 226.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter9.RegularityLemma</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter9/RegularityLemma.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-3b155475d4330c4b">
+<h3><a href="#d-3b155475d4330c4b">LecturesOnDiscreteGeometry.page_226_regularity</a></h3>
+<p>Szemerédi's regularity lemma (p. 226). For all <code>ε &gt; 0</code> and <code>k₀</code> there is a number <code>K</code> such that the vertex set of every graph with <code>n ≥ k₀</code> vertices has a partition into <code>k</code> classes, <code>k₀ ≤ k ≤ K</code>, whose sizes are <code>⌊n / k⌋</code> or <code>⌊n / k⌋ + 1</code>, such that at most <code>ε k²</code> ordered pairs <code>(V, W)</code> of different classes are not <code>ε</code>-regular. A pair is <code>ε</code>-regular if <code>|ρ(A, B) - ρ(V, W)| &lt; ε</code> for all <code>A ⊆ V</code>, <code>B ⊆ W</code> with <code>|A| ≥ ε |V|</code>, <code>|B| ≥ ε |W|</code>, where <code>ρ</code> is the density. An exceptional class is not needed, as the sizes of the classes may differ by one.</p><pre class="source" tabindex="0"><code>theorem page_226_regularity {ε : ℝ} (hε : 0 &lt; ε) (k₀ : ℕ) :
+    ∃ K : ℕ, ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj], k₀ ≤ n →
+      ∃ P : Finpartition (univ : Finset (Fin n)), k₀ ≤ #P.parts ∧ #P.parts ≤ K ∧
+        (∀ V ∈ P.parts, #V = n / #P.parts ∨ #V = n / #P.parts + 1) ∧
+        ({p | p ∈ P.parts ×ˢ P.parts ∧ p.1 ≠ p.2 ∧ ¬ ∀ A ⊆ p.1, ∀ B ⊆ p.2,
+          ε * #p.1 ≤ #A → ε * #p.2 ≤ #B →
+            |(G.edgeDensity A B : ℝ) - G.edgeDensity p.1 p.2| &lt; ε}.ncard : ℝ) ≤
+          ε * (#P.parts : ℝ) ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-3b155475d4330c4b/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter9/RegularityLemma.lean#L23">Source · L23 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter9RegularityLemma.lean#L13">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Regularity.Lemma</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

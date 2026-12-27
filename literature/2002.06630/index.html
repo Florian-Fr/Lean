@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relative Leray numbers via spectral sequences · TopComb</title>
+<meta name="description" content="The colorful theorem of Helly has a version for simplicial complexes and matroids. Results from “Relative Leray numbers via spectral sequences” (Gil Kalai, Roy Meshulam, 2020), formalized in Lean.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/literature/2002.06630/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Relative Leray numbers via spectral sequences">
+<meta property="og:description" content="The colorful theorem of Helly has a version for simplicial complexes and matroids. Results from “Relative Leray numbers via spectral sequences” (Gil Kalai, Roy Meshulam, 2020), formalized in Lean.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/literature/2002.06630/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Relative Leray numbers via spectral sequences">
+<meta name="twitter:description" content="The colorful theorem of Helly has a version for simplicial complexes and matroids. Results from “Relative Leray numbers via spectral sequences” (Gil Kalai, Roy Meshulam, 2020), formalized in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/" aria-current="page">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../literature/">Results from the literature</a><span aria-hidden="true">/</span><a href="../../literature/#convex-geometry">Convex and discrete geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Kalai 2020</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Result from the literature &nbsp; · &nbsp; arXiv:2002.06630 &nbsp; · &nbsp; 2020</span>
+<h1>Relative Leray numbers via spectral sequences</h1>
+<p class="authors">Gil Kalai and Roy Meshulam</p>
+<p class="citation caption">preprint (2020). Formalized in this collection; the authors of the paper were not involved.</p>
+<p class="lead">The colorful theorem of Helly has a version for simplicial complexes and matroids. What remains of it if the homology of only some of the induced subcomplexes is controlled?</p>
+<p class="lead">Kalai and Meshulam introduce the Leray number of a complex relative to a second complex. It bounds the rank that is left outside a suitable face, as in their earlier theorem.</p>
+<div class="actions"><a class="btn" href="https://arxiv.org/abs/2002.06630">Read paper ↗</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/literature/2002.06630/README.md">Page in the repository ↗</a></div>
+<div class="status-line" id="coverage"><b>2 of 4 main results are formalized, 1 in part</b>
+<a href="#further">4 further statements</a><a href="#differences">2 differences from the paper</a></div>
+<h2 id="main-results">Main results</h2>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem 1.6</h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="X"><mi>X</mi></math> and <math alttext="Y"><mi>Y</mi></math> be complexes on <math alttext="V"><mi>V</mi></math> and let <math alttext="M"><mi>M</mi></math> be a matroid with <span class="nb"><math alttext="Y^\vee\subseteq M\subseteq X"><mrow><msup><mi>Y</mi><mo form="prefix" stretchy="false">∨</mo></msup><mo>⊆</mo><mi>M</mi><mo>⊆</mo><mi>X</mi></mrow></math>.</span> Then there is a simplex <math alttext="\sigma\in X"><mrow><mi>σ</mi><mo>∈</mo><mi>X</mi></mrow></math> with <span class="nb"><math alttext="\rho_M(V\setminus\sigma)\le L_Y(X)"><mrow><msub><mi>ρ</mi><mi>M</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>V</mi><mo>∖</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><msub><mi>L</mi><mi>Y</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+<p class="how">The formal proof uses Alexander duality and a topological version of the theorem of Hall, in place of a spectral sequence.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_eRk_compl_le_relativeLerayNumber (K : Type*) [Field K] [Finite α] {V : Finset α}
+    {X Y : Set (Finset α)} (hX : IsLowerSet X) (hXV : ∀ s ∈ X, s ⊆ V) (hY : IsLowerSet Y)
+    (M : Matroid α) (hV : M.E = V) (hYM : ∀ s ∈ dualOn V Y, M.Indep s)
+    (hM : ∀ s : Finset α, M.Indep s → s ∈ X) :
+    ∃ σ ∈ X, M.eRk (M.E \ σ) ≤ relativeLerayNumber K V Y X</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Leray.RelativeMatroid/#d-51cd9d887bb26749">TopComb.Leray.exists_eRk_compl_le_relativeLerayNumber →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Proposition 2.1</h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">The number <math alttext="L_Y(X)"><mrow><msub><mi>L</mi><mi>Y</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the least <math alttext="d"><mi>d</mi></math> such that <math alttext="\tilde H_i(\operatorname{lk}(X,\sigma))=0"><mrow><msub><mover><mi>H</mi><mo stretchy="false" class="chr-sml wbk-sml" style="math-depth:0;">~</mo></mover><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>lk</mi><mo>⁡</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> for all <math alttext="i\ge d"><mrow><mi>i</mi><mo>≥</mo><mi>d</mi></mrow></math> and <span class="nb"><math alttext="\sigma\in Y"><mrow><mi>σ</mi><mo>∈</mo><mi>Y</mi></mrow></math>.</span></p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem relativeLerayNumber_eq_iInf_link (hX : IsLowerSet X) (hXV : ∀ s ∈ X, s ⊆ V)
+    (hY : IsLowerSet Y) : relativeLerayNumber R V Y X =
+      ⨅ (d : ℕ) (_ : ∀ σ ∈ Y, ∀ i, d ≤ i → HZero R (link X σ) i), (d : ℕ∞)</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Leray.Relative/#d-ebf0606e50b1fc48">TopComb.Leray.relativeLerayNumber_eq_iInf_link →</a></p></details></section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Proposition 3.1</h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">There is a spectral sequence for the homology of a union of complexes that are indexed by the flats of a matroid.</p>
+</section>
+<section class="thm part">
+<div class="thm-head"><h3>Corollary 3.3</h3><span class="badge part">Formalized in part</span></div>
+<p class="st">Let <math alttext="Z_K"><msub><mi>Z</mi><mi>K</mi></msub></math> be complexes indexed by the proper flats of <math alttext="M"><mi>M</mi></math> with <math alttext="Z_K\cup Z_{K^\prime}=Z_{K\cap K^\prime}"><mrow><msub><mi>Z</mi><mi>K</mi></msub><mo>∪</mo><msub><mi>Z</mi><msup><mi>K</mi><mo class="tml-prime tml-sml-pad">′</mo></msup></msub><mo>=</mo><msub><mi>Z</mi><mrow><mi>K</mi><mo>∩</mo><msup><mi>K</mi><mo class="tml-prime tml-sml-pad">′</mo></msup></mrow></msub></mrow></math> and <span class="nb"><math alttext="\bigcap_KZ_K=\{\emptyset\}"><mrow><msub><mo movablelimits="false">⋂</mo><mi>K</mi></msub><msub><mi>Z</mi><mi>K</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>∅</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math>.</span> Then <math alttext="\tilde H_{p-1}(Z_K)\ne0"><mrow><msub><mover><mi>H</mi><mo stretchy="false" class="chr-sml wbk-sml" style="math-depth:0;">~</mo></mover><mrow><mi>p</mi><mo>−</mo><mn>1</mn></mrow></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>Z</mi><mi>K</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≠</mo><mn>0</mn></mrow></math> for some <math alttext="p\ge0"><mrow><mi>p</mi><mo>≥</mo><mn>0</mn></mrow></math> and some flat <math alttext="K"><mi>K</mi></math> with <span class="nb"><math alttext="\rho_M(K)=\rho_M(V)-p-1"><mrow><msub><mi>ρ</mi><mi>M</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>K</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>ρ</mi><mi>M</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>V</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></p>
+<p class="how">The formal statement has <span class="nb"><math alttext="\rho_M(K)\le\rho_M(V)-p-1"><mrow><msub><mi>ρ</mi><mi>M</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>K</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><msub><mi>ρ</mi><mi>M</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>V</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>−</mo><mi>p</mi><mo>−</mo><mn>1</mn></mrow></math>.</span></p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_not_acyc_of_union_eq_inter [Finite α] [Finite β] [Nontrivial R] (M : Matroid α)
+    (hM : 0 &lt; M.eRank) {Z : Set α → Set (Finset β)}
+    (hlow : ∀ F, M.IsFlat F → F ≠ M.E → IsLowerSet (Z F))
+    (hZ : ∀ F G, M.IsFlat F → F ≠ M.E → M.IsFlat G → G ≠ M.E → Z F ∪ Z G = Z (F ∩ G))
+    (hinter : ∀ s, (∀ F, M.IsFlat F → F ≠ M.E → s ∈ Z F) ↔ s = ∅) :
+    ∃ F, M.IsFlat F ∧ F ≠ M.E ∧ ∃ p : ℕ, (p : ℕ∞) + 1 + M.eRk F ≤ M.eRank ∧
+      ¬ Acyc R (Z F) p</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Leray.RelativeFlats/#d-4b34d0f6574c2aad">TopComb.Leray.exists_not_acyc_of_union_eq_inter →</a></p></details></section>
+<details class="fold" id="terms"><summary>Terms used above</summary>
+<dl class="gloss"><dt>relative Leray number</dt><dd><math alttext="L_Y(X)"><mrow><msub><mi>L</mi><mi>Y</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the least <math alttext="d"><mi>d</mi></math> such that <math alttext="\tilde H_i(X[V\setminus\sigma])=0"><mrow><msub><mover><mi>H</mi><mo stretchy="false" class="chr-sml wbk-sml" style="math-depth:0;">~</mo></mover><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mrow><mo fence="true" form="prefix" stretchy="false">[</mo><mi>V</mi><mo>∖</mo><mi>σ</mi><mo fence="true" form="postfix" stretchy="false">]</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math> for all <math alttext="i\ge d"><mrow><mi>i</mi><mo>≥</mo><mi>d</mi></mrow></math> and all <span class="nb"><math alttext="\sigma\in Y"><mrow><mi>σ</mi><mo>∈</mo><mi>Y</mi></mrow></math>.</span></dd><dt>Alexander dual</dt><dd><math alttext="Y^\vee"><msup><mi>Y</mi><mo form="prefix" stretchy="false">∨</mo></msup></math> consists of the sets whose complements are not in <span class="nb"><math alttext="Y"><mi>Y</mi></math>.</span></dd></dl></details>
+
+<h2>More about the formalization</h2>
+<details class="fold differences" id="differences"><summary>Differences from the paper (2)</summary>
+<p class="caption unconfirmed">The differences listed here are the formalizers&#39; reading; they have not yet been confirmed by the maintainer.</p><ol class="difference-list">
+<li id="difference-1"><p>The proofs use Alexander duality and the matroid version of the topological Hall theorem, in place of a spectral sequence.</p></li>
+<li id="difference-2"><p>Propositions 2.1 and 2.3 hold over every commutative ring.</p></li>
+</ol></details><details class="fold" id="further"><summary>All formalized statements (8)</summary>
+<div class="mapping" role="table" aria-label="Printed statements and their Lean declarations">
+<div role="row" class="sr-only"><span role="columnheader">Printed statement</span><span role="columnheader">Lean declaration</span></div>
+<div class="pair" role="row" id="row-1">
+<div role="rowheader"><strong>Theorem 1.6</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.RelativeMatroid/#d-51cd9d887bb26749">TopComb.Leray.exists_eRk_compl_le_relativeLerayNumber →</a><p class="doc">If a matroid M contains the Alexander dual of Y and is contained in X, then some face of X has a complement of rank at most the Leray number of X relative to Y.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/RelativeMatroid.lean#L81">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L50">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-2">
+<div role="rowheader"><strong>Theorem 1.6 with a bound</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.RelativeMatroid/#d-9544ab5cea915a96">TopComb.Leray.IsRelativeLeray.exists_eRk_compl_le →</a><p class="doc">The same for a complex that is d-Leray relative to Y; the face lies in Y or consists of all vertices.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/RelativeMatroid.lean#L50">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L58">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-3">
+<div role="rowheader"><strong>Theorem 1.4</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.RelativeMatroid/#d-36844984dedea2cb">TopComb.Leray.exists_eRk_compl_le_lerayNumber →</a><p class="doc">The theorem for Leray complexes and matroids of an earlier paper of the authors, as a special case.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/RelativeMatroid.lean#L129">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L66">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-4">
+<div role="rowheader"><strong>Theorem 1.3</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.RelativeMatroid/#d-8e97bd9d3c8da1ed">TopComb.Leray.IsLeray.exists_colorClass_mem_of_injOn →</a><p class="doc">The topological colorful Helly theorem as a special case.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/RelativeMatroid.lean#L146">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L74">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-5">
+<div role="rowheader"><strong>Proposition 2.1</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.Relative/#d-ebf0606e50b1fc48">TopComb.Leray.relativeLerayNumber_eq_iInf_link →</a><p class="doc">Relative Leray numbers are determined by the homology of the links of the faces of Y.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/Relative.lean#L245">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L18">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-6">
+<div role="rowheader"><strong>Proposition 2.3</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.Relative/#d-03532a2b5fdb89b2">TopComb.Leray.linkDeletionVanishing_add_one_iff →</a><p class="doc">The two forms of the condition on links and deletions are equivalent.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/Relative.lean#L154">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L34">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-7">
+<div role="rowheader"><strong>Corollary 3.3, a weaker form</strong><small>weaker form proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.RelativeFlats/#d-4b34d0f6574c2aad">TopComb.Leray.exists_not_acyc_of_union_eq_inter →</a><p class="doc">A family of complexes indexed by the flats of a matroid has a member with nonzero homology in some degree p - 1 with p at most ρ(V) - ρ(K) - 1. The paper has equality.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/RelativeFlats.lean#L64">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L82">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-8">
+<div role="rowheader"><strong>Section 4, criterion for links</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Leray.RelativeFacewise/#d-d0e0c5f90425c016">TopComb.Leray.exists_indep_notMem_of_acyc_link →</a><p class="doc">A condition on the homology of links under which some independent set is not a face.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Leray/RelativeFacewise.lean#L49">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/RelativeLerayNumbers.lean#L42">Axiom audit ↗</a></p></div>
+</div>
+</div>
+<h3 class="subhead">Not included</h3><ul><li>Proposition 3.1, the spectral sequence.</li><li>Corollary 3.3 with equality of degrees.</li></ul></details>
+<details class="fold" id="checked"><summary>How this was checked</summary>
+<p>Every Lean statement above has a complete proof that Lean’s kernel has checked. The proofs use only Lean’s three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An audit file records this for each of them.</p>
+<p>Compared with the paper itself.</p>
+<h3 class="subhead" id="sources">Sources consulted</h3>
+<ul class="sources"><li>arXiv:2002.06630v2 (full text)</li></ul><p class="caption">Formalization: TopComb library.</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/literature/2002.06630/formalization.yaml">Metadata ↗</a></div></details>
+<div class="chips"><a href="../../topics/convex-geometry/" class="area">Convex and discrete geometry</a><a href="../../topics/combinatorics/" class="area">Posets, matroids and complexes</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+2002.06630&amp;body=Revision+538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe%0AReference%3A+2002.06630%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../literature/">All results from the literature →</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

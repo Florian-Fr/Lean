@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.VCDimension.CountableCocountable · TopComb</title>
+<meta name="description" content="Lean module TopComb.VCDimension.CountableCocountable of TopComb. A family of dimension 1 without countable ε-nets. The epsilon net theorem needs a condition on the family of sets besides the bound for its dimension.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.VCDimension.CountableCocountable/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.VCDimension.CountableCocountable">
+<meta property="og:description" content="Lean module TopComb.VCDimension.CountableCocountable of TopComb. A family of dimension 1 without countable ε-nets. The epsilon net theorem needs a condition on the family of sets besides the bound for its dimension.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.VCDimension.CountableCocountable/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.VCDimension.CountableCocountable">
+<meta name="twitter:description" content="Lean module TopComb.VCDimension.CountableCocountable of TopComb. A family of dimension 1 without countable ε-nets. The epsilon net theorem needs a condition on the family of sets besides the bound for its dimension.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CountableCocountable</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A family of dimension 1 without countable ε-nets</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>The epsilon net theorem needs a condition on the family of sets besides the bound for its dimension. Let <code>X</code> be an uncountable linearly ordered set with countable initial segments, such as the set of the countable ordinal numbers. The countable sets and their complements form a <code>σ</code>-algebra, and the measure that is <code>0</code> on the countable sets and <code>1</code> on their complements is a probability measure. The final segments <code>{x | a &lt; x}</code> have measure <code>1</code> and Vapnik–Chervonenkis dimension at most <code>1</code>, since…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.VCDimension.CountableCocountable</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 4 of the 4 measured in this module are used.</p><section class="declaration" data-item id="d-fa5a82bcc8f4f4e1">
+<h3><a href="#d-fa5a82bcc8f4f4e1">TopComb.VCDimension.countableCocountable</a></h3>
+<p>The <code>σ</code>-algebra of the countable sets and their complements.</p><pre class="source" tabindex="0"><code>def countableCocountable : MeasurableSpace X where
+  MeasurableSet&#39; S := S.Countable ∨ Sᶜ.Countable
+  measurableSet_empty := Or.inl Set.countable_empty
+  measurableSet_compl S h := by
+    rw [compl_compl]
+    exact h.symm
+  measurableSet_iUnion f h := by
+    by_cases hc : ∀ n, (f n).Countable
+    · exact Or.inl (Set.countable_iUnion hc)
+    · push Not at hc
+      obtain ⟨n, hn⟩ := hc
+      exact Or.inr (((h n).resolve_left hn).mono
+        (Set.compl_subset_compl.2 (Set.subset_iUnion f n)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-225e54feef8717ab">
+<h3><a href="#d-225e54feef8717ab">TopComb.VCDimension.cocountableMeasure</a></h3>
+<p>The measure that is <code>0</code> on the countable sets and, if <code>X</code> is uncountable, <code>1</code> on their complements.</p><pre class="source" tabindex="0"><code>noncomputable def cocountableMeasure : @Measure X (countableCocountable X) :=
+  letI := countableCocountable X
+  Measure.ofMeasurable (fun S _ =&gt; if S.Countable then 0 else 1) (by simp) (by
+    intro f hf hd
+    by_cases hc : ∀ n, (f n).Countable
+    · simp [hc, Set.countable_iUnion hc]
+    · push Not at hc
+      obtain ⟨n, hn⟩ := hc
+      have h1 (m : ℕ) (hm : m ≠ n) : (f m).Countable := by
+        have h3 : (f n)ᶜ.Countable := (hf n).resolve_left hn
+        exact h3.mono (Set.subset_compl_iff_disjoint_right.2 (hd hm))
+      have h2 : ¬ (⋃ i, f i).Countable := fun h =&gt; hn (h.mono (Set.subset_iUnion f n))
+      rw [ite_eq_right h2, tsum_eq_single n fun m hm =&gt; ite_eq_left (h1 m hm), ite_eq_right hn])</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52ded6c43c7ffc61">
+<h3><a href="#d-52ded6c43c7ffc61">TopComb.VCDimension.cocountableMeasure_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem cocountableMeasure_apply {S : Set X} (hS : S.Countable ∨ Sᶜ.Countable) :
+    letI</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean#L70">Source · L70 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7d3381cf8f3584f9">
+<h3><a href="#d-7d3381cf8f3584f9">TopComb.VCDimension.vcDimLE_one_of_isChain</a></h3>
+<p>A chain of sets has Vapnik–Chervonenkis dimension at most <code>1</code>.</p><pre class="source" tabindex="0"><code>theorem vcDimLE_one_of_isChain {𝓕 : Set (Set X)} (h : IsChain (· ⊆ ·) 𝓕) : VCDimLE 𝓕 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean#L77">Source · L77 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-8ea95d371451323a">
+<h3><a href="#d-8ea95d371451323a">TopComb.VCDimension.exists_forall_mem_lt_of_countable</a></h3>
+<p>In an uncountable linearly ordered set with countable initial segments no countable set meets all final segments.</p><pre class="source" tabindex="0"><code>theorem exists_forall_mem_lt_of_countable [LinearOrder X] [Uncountable X]
+    (hX : ∀ a : X, (Set.Iic a).Countable) {N : Set X} (hN : N.Countable) : ∃ a, ∀ x ∈ N, x &lt; a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean#L94">Source · L94 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d1ab2d73efdc1b96">
+<h3><a href="#d-d1ab2d73efdc1b96">TopComb.VCDimension.exists_vcDimLE_one_forall_countable_inter_eq_empty</a></h3>
+<p>The epsilon net theorem does not hold for all families of measurable sets. There are a probability measure on a set <code>X</code> and a family of measurable sets of dimension at most <code>1</code> and measure <code>1</code> such that no countable set meets all members of the family. The set <code>X</code> is the set of the countable ordinal numbers, and the family consists of the final segments.</p><pre class="source" tabindex="0"><code>theorem exists_vcDimLE_one_forall_countable_inter_eq_empty :
+    ∃ (X : Type) (_ : MeasurableSpace X) (μ : Measure X) (𝓕 : Set (Set X)),
+      IsProbabilityMeasure μ ∧ VCDimLE 𝓕 1 ∧ (∀ S ∈ 𝓕, MeasurableSet S ∧ μ S = 1) ∧
+      ∀ N : Set X, N.Countable → ∃ S ∈ 𝓕, N ∩ S = ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/VCDimension/CountableCocountable.lean#L105">Source · L105 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.MeasureTheory.Measure.Typeclasses.Probability</span><span class="ref muted">Mathlib.SetTheory.Cardinal.Aleph</span><a class="ref" href="../../modules/TopComb.VCDimension.Basic/">TopComb.VCDimension.Basic</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/LecturesOnDiscreteGeometry.Chapter10.EpsilonNetTheorem/">LecturesOnDiscreteGeometry.Chapter10.EpsilonNetTheorem</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

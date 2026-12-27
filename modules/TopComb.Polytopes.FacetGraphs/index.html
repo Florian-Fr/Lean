@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.FacetGraphs · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.FacetGraphs of TopComb. The facet graph of a polytope. The facet graph of a polytope P of dimension d has the facets of P as vertices; two facets are adjacent if they meet in a face of dimension d - 2.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.FacetGraphs/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.FacetGraphs">
+<meta property="og:description" content="Lean module TopComb.Polytopes.FacetGraphs of TopComb. The facet graph of a polytope. The facet graph of a polytope P of dimension d has the facets of P as vertices; two facets are adjacent if they meet in a face of dimension d - 2.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.FacetGraphs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.FacetGraphs">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.FacetGraphs of TopComb. The facet graph of a polytope. The facet graph of a polytope P of dimension d has the facets of P as vertices; two facets are adjacent if they meet in a face of dimension d - 2.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">FacetGraphs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The facet graph of a polytope</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>The facet graph of a polytope <code>P</code> of dimension <code>d</code> has the facets of <code>P</code> as vertices; two facets are adjacent if they meet in a face of dimension <code>d - 2</code>. For <code>d = 3</code> these are the pairs of facets with a common edge.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.FacetGraphs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 13 of the 15 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9802dcbd5ae15d95">
+<h3><a href="#d-9802dcbd5ae15d95">TopComb.Polytopes.facetGraph</a></h3>
+<p>The facet graph of a polytope <code>P</code>: its vertices are the facets of <code>P</code>, and two facets are adjacent if they meet in a face whose dimension is <code>dim P - 2</code> (in the empty face for <code>dim P = 1</code>).</p><pre class="source" tabindex="0"><code>def facetGraph {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] (P : Set E) :
+    SimpleGraph {F : Set E // IsFacet P F} where
+  Adj F G := F ≠ G ∧ faceRank (F.1 ∩ G.1) + 2 = faceRank P
+  symm := ⟨fun F G h =&gt; ⟨h.1.symm, by rw [inter_comm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e04da8444e53bbe6">
+<h3><a href="#d-e04da8444e53bbe6">TopComb.Polytopes.facetGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem facetGraph_adj {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] {P : Set E}
+    {F G : {F : Set E // IsFacet P F}} :
+    (facetGraph P).Adj F G ↔ F ≠ G ∧ faceRank (F.1 ∩ G.1) + 2 = faceRank P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L49">Source · L49 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-635df4672df9c5f3">
+<h3><a href="#d-635df4672df9c5f3">TopComb.Polytopes.facetGraph_adj_iff_affineDim_eq_one</a></h3>
+<p>For a polytope of dimension three, two different facets are adjacent if and only if they have an edge in common.</p><pre class="source" tabindex="0"><code>theorem facetGraph_adj_iff_affineDim_eq_one (hd : affineDim P = 3)
+    {F G : {F : Set E // IsFacet P F}} :
+    (facetGraph P).Adj F G ↔ F ≠ G ∧ affineDim (F.1 ∩ G.1) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L60">Source · L60 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-d7bd1e302492494d">
+<h3><a href="#d-d7bd1e302492494d">TopComb.Polytopes.facetGraph_adj_iff_isFacet</a></h3>
+<p>For a polytope of dimension at least two, two different facets are adjacent if and only if their intersection is a facet of one of them.</p><pre class="source" tabindex="0"><code>theorem facetGraph_adj_iff_isFacet (hd : 2 ≤ affineDim P) {F G : {F : Set E // IsFacet P F}} :
+    (facetGraph P).Adj F G ↔ IsFacet F.1 (F.1 ∩ G.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab6b5e54afc157d0">
+<h3><a href="#d-ab6b5e54afc157d0">TopComb.Polytopes.graph_adj_iff_faceRank</a></h3>
+<p>Two different vertices are adjacent if and only if the smallest face that contains both has dimension one.</p><pre class="source" tabindex="0"><code>theorem graph_adj_iff_faceRank [Fact (IsPolytope P)] (hP : IsPolytope P)
+    {u v : P.extremePoints ℝ} : (graph P).Adj u v ↔
+      u ≠ v ∧ faceRank (vertexFace hP u.2 ⊔ vertexFace hP v.2 : FaceLattice P).1 = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L97">Source · L97 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-159d1a152c3baae9">
+<h3><a href="#d-159d1a152c3baae9">TopComb.Polytopes.polarFacet</a></h3>
+<p>The facet of <code>Q</code> that corresponds to a vertex of a combinatorially polar polytope <code>P</code>.</p><pre class="source" tabindex="0"><code>def polarFacet (hP : IsPolytope P) (hQ : IsPolytope Q) (hd : 1 ≤ affineDim Q)
+    (e : FaceLattice P ≃o (FaceLattice Q)ᵒᵈ) (v : P.extremePoints ℝ) :
+    {F : Set E&#39; // IsFacet Q F} :=
+  ⟨(ofDual (e (vertexFace hP v.2))).1, (isFacet_orderIso_dual_iff hP hQ hd e _).2 ⟨v, v.2, rfl⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f33f2319b8167bd1">
+<h3><a href="#d-f33f2319b8167bd1">TopComb.Polytopes.graphIsoFacetGraph</a></h3>
+<p>The graph of a polytope is the facet graph of a combinatorially polar polytope (G. M. Ziegler, *Lectures on Polytopes*, Section 4.1).</p><pre class="source" tabindex="0"><code>noncomputable def graphIsoFacetGraph (hP : IsPolytope P) (hQ : IsPolytope Q)
+    (hd : 1 ≤ affineDim Q) (e : FaceLattice P ≃o (FaceLattice Q)ᵒᵈ) :
+    graph P ≃g facetGraph Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a5454fc871fbfa00">
+<h3><a href="#d-a5454fc871fbfa00">TopComb.Polytopes.coe_graphIsoFacetGraph</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_graphIsoFacetGraph (hP : IsPolytope P) (hQ : IsPolytope Q)
+    (hd : 1 ≤ affineDim Q) (e : FaceLattice P ≃o (FaceLattice Q)ᵒᵈ) (v : P.extremePoints ℝ) :
+    (graphIsoFacetGraph hP hQ hd e v).1 = (ofDual (e (vertexFace hP v.2))).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L183">Source · L183 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83c60fc871c8ad37">
+<h3><a href="#d-83c60fc871c8ad37">TopComb.Polytopes.IsCombinatoriallyPolar.nonempty_graph_iso_facetGraph</a></h3>
+<p>Combinatorially polar polytopes: the graph of one is isomorphic to the facet graph of the other.</p><pre class="source" tabindex="0"><code>theorem IsCombinatoriallyPolar.nonempty_graph_iso_facetGraph (hP : IsPolytope P)
+    (hQ : IsPolytope Q) (hd : 1 ≤ affineDim Q) (h : IsCombinatoriallyPolar P Q) :
+    Nonempty (graph P ≃g facetGraph Q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L190">Source · L190 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-03b211fb70922399">
+<h3><a href="#d-03b211fb70922399">TopComb.Polytopes.facet_eq_or_eq_of_ridge</a></h3>
+<p>At most two facets contain a given ridge: if the different facets <code>F</code> and <code>G</code> contain the face <code>K</code> of dimension <code>dim P - 2</code>, then every facet that contains <code>K</code> is <code>F</code> or <code>G</code>.</p><pre class="source" tabindex="0"><code>theorem facet_eq_or_eq_of_ridge (hP : IsPolytope P) (hK : IsFace P K)
+    (hd : faceRank K + 2 = faceRank P) (hF : IsFacet P F) (hG : IsFacet P G) (hH : IsFacet P H)
+    (hFG : F ≠ G) (hKF : K ⊆ F) (hKG : K ⊆ G) (hKH : K ⊆ H) : H = F ∨ H = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L199">Source · L199 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-a83663d0cf758143">
+<h3><a href="#d-a83663d0cf758143">TopComb.Polytopes.isFacet_level</a></h3>
+<p>The section of <code>P</code> by the hyperplane <code>f = c</code> is a facet of the part of <code>P</code> where <code>f ≥ c</code>, if the hyperplane properly separates two points of <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem isFacet_level (hP : IsPolytope P) {x y : E} (hx : x ∈ P) (hxc : f x &lt; c) (hy : y ∈ P)
+    (hyc : c &lt; f y) : IsFacet (upperPart P f c) {z ∈ P | f z = c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L234">Source · L234 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-ed2a6963c365d1c2">
+<h3><a href="#d-ed2a6963c365d1c2">TopComb.Polytopes.isFacet_inter_upperPart</a></h3>
+<p>The part <code>f ≥ c</code> of a facet of <code>P</code> with a point where <code>f &gt; c</code> is a facet of the part of <code>P</code> where <code>f ≥ c</code>.</p><pre class="source" tabindex="0"><code>theorem isFacet_inter_upperPart (hP : IsPolytope P) (hF : IsFacet P F) (hx : x ∈ F)
+    (hxc : c &lt; f x) : IsFacet (upperPart P f c) (F ∩ {x | c ≤ f x})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L253">Source · L253 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-6e57760b291f78ab">
+<h3><a href="#d-6e57760b291f78ab">TopComb.Polytopes.eq_of_inter_halfspace_eq</a></h3>
+<p>Different facets with points where <code>f &gt; c</code> have different parts where <code>f ≥ c</code>.</p><pre class="source" tabindex="0"><code>theorem eq_of_inter_halfspace_eq (hP : IsPolytope P) (hF : IsFace P F) (hG : IsFace P G)
+    {x y : E} (hx : x ∈ F) (hxc : c &lt; f x) (hy : y ∈ G) (hyc : c &lt; f y)
+    (h : F ∩ {x | c ≤ f x} = G ∩ {x | c ≤ f x}) : F = G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L265">Source · L265 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-bd3f6fa34a0a3b8c">
+<h3><a href="#d-bd3f6fa34a0a3b8c">TopComb.Polytopes.cutFacet</a></h3>
+<p>The facets of the part of <code>P</code> where <code>f ≥ c</code>: the section by the hyperplane <code>f = c</code> is the image of <code>none</code>, and the part of the facet <code>F</code> of <code>P</code> is the image of <code>some F</code>.</p><pre class="source" tabindex="0"><code>def cutFacet (hP : IsPolytope P) (hx : ∃ x ∈ P, f x &lt; c) (hy : ∃ y ∈ P, c &lt; f y)
+    (hF : ∀ F, IsFacet P F → ∃ x ∈ F, c &lt; f x) :
+    Option {F : Set E // IsFacet P F} → {F : Set E // IsFacet (upperPart P f c) F}
+  | none =&gt; ⟨{z ∈ P | f z = c}, hx.elim fun _ hx =&gt; hy.elim fun _ hy =&gt;
+      isFacet_level hP hx.1 hx.2 hy.1 hy.2⟩
+  | some F =&gt; ⟨F.1 ∩ {x | c ≤ f x}, (hF F.1 F.2).elim fun _ h =&gt;
+      isFacet_inter_upperPart hP F.2 h.1 h.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-731223aaa5f20610">
+<h3><a href="#d-731223aaa5f20610">TopComb.Polytopes.cutFacet_some_ne_none</a></h3>
+<pre class="source" tabindex="0"><code>theorem cutFacet_some_ne_none (F : {F : Set E // IsFacet P F}) :
+    cutFacet hP hx hy hF (some F) ≠ cutFacet hP hx hy hF none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L286">Source · L286 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-e948f5652b36ff31">
+<h3><a href="#d-e948f5652b36ff31">TopComb.Polytopes.bijective_cutFacet</a></h3>
+<p>The facets of a polytope that is cut by a half-space.</p><pre class="source" tabindex="0"><code>theorem bijective_cutFacet : Function.Bijective (cutFacet hP hx hy hF)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L296">Source · L296 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-94449f57c08e9f8e">
+<h3><a href="#d-94449f57c08e9f8e">TopComb.Polytopes.faceRank_upperPart</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceRank_upperPart {y : E} (hP : Convex ℝ P) (hy : y ∈ P) (hyc : c &lt; f y) :
+    faceRank (upperPart P f c) = faceRank P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L326">Source · L326 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-63748c31192d4db0">
+<h3><a href="#d-63748c31192d4db0">TopComb.Polytopes.facetGraph_cut_adj_iff</a></h3>
+<p>Adjacent facets of a polytope that is cut by a half-space. The parts of two facets <code>F</code> and <code>G</code> of <code>P</code> are adjacent if and only if <code>F</code> and <code>G</code> are adjacent and have a common point with <code>f &gt; c</code>.</p><pre class="source" tabindex="0"><code>theorem facetGraph_cut_adj_iff (F G : {F : Set E // IsFacet P F}) :
+    (facetGraph (upperPart P f c)).Adj (cutFacet hP hx hy hF (some F))
+      (cutFacet hP hx hy hF (some G)) ↔ (facetGraph P).Adj F G ∧ ∃ x ∈ F.1 ∩ G.1, c &lt; f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L335">Source · L335 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3e55e93b84158df1">
+<h3><a href="#d-3e55e93b84158df1">TopComb.Polytopes.facetGraph_cut_adj_level_iff</a></h3>
+<p>The facets that are adjacent to the section. The section of <code>P</code> by the hyperplane <code>f = c</code> is adjacent to the parts of those facets of <code>P</code> that have a point with <code>f &lt; c</code>.</p><pre class="source" tabindex="0"><code>theorem facetGraph_cut_adj_level_iff (F : {F : Set E // IsFacet P F}) :
+    (facetGraph (upperPart P f c)).Adj (cutFacet hP hx hy hF none)
+      (cutFacet hP hx hy hF (some F)) ↔ ∃ x ∈ F.1, f x &lt; c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/FacetGraphs.lean#L366">Source · L366 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.HalfspaceCuts/">TopComb.Polytopes.HalfspaceCuts</a><a class="ref" href="../../modules/TopComb.Polytopes.CombinatorialPolarity/">TopComb.Polytopes.CombinatorialPolarity</a><a class="ref" href="../../modules/TopComb.Polytopes.Bipyramids/">TopComb.Polytopes.Bipyramids</a><a class="ref" href="../../modules/TopComb.Polytopes.FaceFigures/">TopComb.Polytopes.FaceFigures</a></details>
+<details><summary>Directly imported by (6)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.FacetCycles/">TopComb.Polytopes.FacetCycles</a><a class="ref" href="../../modules/TopComb.Polytopes.PileExtendability/">TopComb.Polytopes.PileExtendability</a><a class="ref" href="../../modules/TopComb.Polytopes.RationalPolars/">TopComb.Polytopes.RationalPolars</a><a class="ref" href="../../modules/TopComb.Polytopes.VertexCuts/">TopComb.Polytopes.VertexCuts</a><a class="ref" href="../../modules/TopComb.Polytopes.VertexTruncations/">TopComb.Polytopes.VertexTruncations</a><a class="ref" href="../../modules/LecturesOnDiscreteGeometry.Chapter5.DualPolytopes/">LecturesOnDiscreteGeometry.Chapter5.DualPolytopes</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

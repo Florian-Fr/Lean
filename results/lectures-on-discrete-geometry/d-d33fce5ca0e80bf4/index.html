@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Section 6.4, deletion of a random hyperplane, pp. 148–149 · Lectures on discrete geometry · TopComb</title>
+<meta name="description" content="Deletion of a random hyperplane (pp. 148–149). Let n hyperplanes in ℝ^(d+1) and the hyperplane g = 0 be in general position, and let the hyperplane h of f i be the image of ℝ^d under the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/results/lectures-on-discrete-geometry/d-d33fce5ca0e80bf4/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Section 6.4, deletion of a random hyperplane, pp. 148–149 · Lectures on discrete geometry">
+<meta property="og:description" content="Deletion of a random hyperplane (pp. 148–149). Let n hyperplanes in ℝ^(d+1) and the hyperplane g = 0 be in general position, and let the hyperplane h of f i be the image of ℝ^d under the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/results/lectures-on-discrete-geometry/d-d33fce5ca0e80bf4/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Section 6.4, deletion of a random hyperplane, pp. 148–149 · Lectures on discrete geometry">
+<meta name="twitter:description" content="Deletion of a random hyperplane (pp. 148–149). Let n hyperplanes in ℝ^(d+1) and the hyperplane g = 0 be in general position, and let the hyperplane h of f i be the image of ℝ^d under the …">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Section 6.4, deletion of a random hyperplane, pp. 148–149</span></nav>
+<div class="columns">
+<article>
+<span class="eyebrow">Theorem</span>
+<h1>Section 6.4, deletion of a random hyperplane, pp. 148–149</h1>
+<p class="subtitle"><a href="../../../books/lectures-on-discrete-geometry/chapter-6/#row-289">Chapter 6 · Lectures on Discrete Geometry · ISBN 978-0-387-95374-8</a></p><p class="lean-name"><code>LecturesOnDiscreteGeometry.page_149_deletion</code></p>
+<div class="chips"><a href="../../../topics/convex-geometry/" class="area">Convex and discrete geometry</a></div>
+<p class="intro">Deletion of a random hyperplane (pp. 148–149). Let <code>n</code> hyperplanes in <code>ℝ^(d+1)</code> and the hyperplane <code>g = 0</code> be in general position, and let the hyperplane <code>h</code> of <code>f i</code> be the image of <code>ℝ^d</code> under the injective affine map <code>ψ</code>. The number of the <code>(k + 1)</code>-faces of the zone of <code>g = 0</code> that do not lie in <code>h</code> is at most the number of the <code>(k + 1)</code>-faces of the zone after the deletion of <code>h</code>, plus the number of the <code>k</code>-faces of the zone of <code>g = 0</code> in the arrangement induced in <code>h</code>. If the zone has <code>N</code> faces of dimension <code>k + 1</code>, then the sum over all <code>h</code> of the numbers of those that do not lie in <code>h</code> is <code>(n - (d - k)) N</code>.</p><h2>Use in Lean</h2>
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter6.ZoneTheorem
+
+#check LecturesOnDiscreteGeometry.page_149_deletion</code></pre></div>
+<div class="subline">Suggested import · Lean 4.36.0 &nbsp; · &nbsp;
+<a href="../../../get-started/">Setup guide →</a></div>
+<p>This declaration belongs to the book package. Run the example from <code>books/lectures-on-discrete-geometry/</code> after building that package.</p><h2>Source declaration</h2>
+<pre class="source" tabindex="0"><code>theorem page_149_deletion (f : Fin n → EuclideanSpace ℝ (Fin (d + 1)) →ᵃ[ℝ] ℝ)
+    {g : EuclideanSpace ℝ (Fin (d + 1)) →ᵃ[ℝ] ℝ}
+    (hF : IsGeneralPosition fun o : Option (Fin n) =&gt; o.elim g f) (k : ℕ) :
+    (∀ (i : Fin n) (ψ : EuclideanSpace ℝ (Fin d) →ᵃ[ℝ] EuclideanSpace ℝ (Fin (d + 1))),
+      Function.Injective ψ → Set.range ψ = {x | f i x = 0} →
+      {σ ∈ zone f {x | g x = 0} | faceDim f σ = k + 1 ∧ σ i ≠ 0}.ncard ≤
+        {τ ∈ zone (fun j : {j // j ≠ i} =&gt; f j) {x | g x = 0} |
+          faceDim (fun j : {j // j ≠ i} =&gt; f j) τ = k + 1}.ncard +
+        {τ ∈ zone (fun j : {j // j ≠ i} =&gt; (f j).comp ψ) {x | g (ψ x) = 0} |
+          faceDim (fun j : {j // j ≠ i} =&gt; (f j).comp ψ) τ = k}.ncard) ∧
+    (k ≤ d → ∑ i, {σ ∈ zone f {x | g x = 0} | faceDim f σ = k + 1 ∧ σ i ≠ 0}.ncard +
+      (d - k) * {σ ∈ zone f {x | g x = 0} | faceDim f σ = k + 1}.ncard =
+        n * {σ ∈ zone f {x | g x = 0} | faceDim f σ = k + 1}.ncard)</code></pre>
+<p class="caption">Source excerpt. Use <code>#check</code> for inferred parameters and surrounding section variables.</p><div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter6/ZoneTheorem.lean#L129">Lean source ↗</a>
+<a href="../../../modules/LecturesOnDiscreteGeometry.Chapter6.ZoneTheorem/#d-d33fce5ca0e80bf4">Module entry →</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter6ZoneTheorem.lean#L45">Axiom audit ↗</a></div>
+<h2>In the literature</h2>
+<a class="row" href="../../../books/lectures-on-discrete-geometry/chapter-6/#row-289"><small>Chapter 6 · Section 6.4, deletion of a random hyperplane, pp. 148–149 · ISBN 978-0-387-95374-8</small><h3>Lectures on Discrete Geometry →</h3><p>Jiří Matoušek</p></a>
+</article>
+<aside>
+
+<h2>Declaration</h2>
+<a class="ref" href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter6/ZoneTheorem.lean#L129">LecturesOnDiscreteGeometry.page_149_deletion ↗</a>
+<h2>Evidence</h2>
+<p>The repository includes an axiom guard for this declaration.</p>
+<p>The book package is proved without <code>sorry</code>, using only the axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p><a href="../../../about/#review">What was checked →</a>
+<a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+LecturesOnDiscreteGeometry.page_149_deletion+lectures-on-discrete-geometry&amp;body=Revision+538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe%0AReference%3A+LecturesOnDiscreteGeometry.page_149_deletion+lectures-on-discrete-geometry%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a>
+</aside>
+</div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

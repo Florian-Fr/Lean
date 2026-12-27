@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Kneser.ThreeStableTriplesSearch · TopComb</title>
+<meta name="description" content="Lean module TopComb.Kneser.ThreeStableTriplesSearch of TopComb. A search for the weight of intersecting families of 3-stable triples. For small n the intersecting families of 3-stable 3-subsets of [n] without a common point are bounded by a finite …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Kneser.ThreeStableTriplesSearch/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Kneser.ThreeStableTriplesSearch">
+<meta property="og:description" content="Lean module TopComb.Kneser.ThreeStableTriplesSearch of TopComb. A search for the weight of intersecting families of 3-stable triples. For small n the intersecting families of 3-stable 3-subsets of [n] without a common point are bounded by a finite …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Kneser.ThreeStableTriplesSearch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Kneser.ThreeStableTriplesSearch">
+<meta name="twitter:description" content="Lean module TopComb.Kneser.ThreeStableTriplesSearch of TopComb. A search for the weight of intersecting families of 3-stable triples. For small n the intersecting families of 3-stable 3-subsets of [n] without a common point are bounded by a finite …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ThreeStableTriplesSearch</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A search for the weight of intersecting families of <code>3</code>-stable triples</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For small <code>n</code> the intersecting families of <code>3</code>-stable <code>3</code>-subsets of <code>[n]</code> without a common point are bounded by a finite search that the kernel of Lean evaluates. This module defines the search and proves that a positive answer gives the bound; the values are in <code>TopComb.Kneser.ThreeStableTriplesCertificates</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Kneser.ThreeStableTriplesSearch</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-687eaa2156ec3361">
+<h3><a href="#d-687eaa2156ec3361">TopComb.StableKneser.listWeight</a></h3>
+<p>The total weight of a list of bit masks with weights.</p><pre class="source" tabindex="0"><code>def listWeight (c : List (ℕ × ℕ)) : ℕ := c.foldr (fun e s =&gt; e.2 + s) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96d6433500481ba3">
+<h3><a href="#d-96d6433500481ba3">TopComb.StableKneser.tripleSearch</a></h3>
+<p>The search for intersecting families without a common point and with weight more than <code>W</code>. The arguments are a bound for the depth, the bound <code>W</code>, the weight of the sets chosen so far, the bit mask of their common points, and the list of the other candidates with their weights. The value is <code>true</code> if no such family exists.</p><pre class="source" tabindex="0"><code>def tripleSearch : ℕ → ℕ → ℕ → ℕ → List (ℕ × ℕ) → Bool
+  | 0, _, _, _, _ =&gt; false
+  | f + 1, W, w, I, c =&gt;
+    Nat.ble (w + listWeight c) W ||
+      match c.find? fun e =&gt; I == 0 || !e.1.testBit I.log2 with
+      | none =&gt; I.testBit I.log2
+      | some t =&gt;
+        tripleSearch f W (w + t.2) (I &amp;&amp;&amp; t.1) (c.filter fun e =&gt; e != t &amp;&amp; (e.1 &amp;&amp;&amp; t.1) != 0) &amp;&amp;
+          tripleSearch f W w I (c.filter fun e =&gt; e != t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e931ceeebda6a427">
+<h3><a href="#d-e931ceeebda6a427">TopComb.StableKneser.sum_le_listWeight</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_le_listWeight {c : List (ℕ × ℕ)} {R : Finset (ℕ × ℕ)} (h : ∀ e ∈ R, e ∈ c) :
+    ∑ e ∈ R, e.2 ≤ listWeight c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L52">Source · L52 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ca407cac7b121d0">
+<h3><a href="#d-5ca407cac7b121d0">TopComb.StableKneser.sum_le_of_tripleSearch</a></h3>
+<p>Soundness of the search: if the answer is positive, every intersecting family <code>R</code> of members of the list that has no common point in <code>I</code> has weight at most <code>W - w</code>.</p><pre class="source" tabindex="0"><code>theorem sum_le_of_tripleSearch {f W w I : ℕ} {c : List (ℕ × ℕ)}
+    (hs : tripleSearch f W w I c = true) {R : Finset (ℕ × ℕ)} (hR : ∀ e ∈ R, e ∈ c)
+    (hint : ∀ e ∈ R, ∀ e&#39; ∈ R, e.1 &amp;&amp;&amp; e&#39;.1 ≠ 0)
+    (hstar : ∀ x, I.testBit x = true → ∃ e ∈ R, e.1.testBit x = false) :
+    w + ∑ e ∈ R, e.2 ≤ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1fe238641291b887">
+<h3><a href="#d-1fe238641291b887">TopComb.StableKneser.setMask</a></h3>
+<p>The bit mask <code>∑_{i ∈ σ} 2 ^ i</code> of a subset <code>σ</code> of <code>Fin n</code>.</p><pre class="source" tabindex="0"><code>def setMask {n : ℕ} (σ : Finset (Fin n)) : ℕ := Nat.ofBits fun i =&gt; decide (i ∈ σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7591a906d71d72da">
+<h3><a href="#d-7591a906d71d72da">TopComb.StableKneser.testBit_setMask</a></h3>
+<pre class="source" tabindex="0"><code>theorem testBit_setMask {n : ℕ} {σ : Finset (Fin n)} {x : ℕ} :
+    (setMask σ).testBit x = true ↔ ∃ h : x &lt; n, (⟨x, h⟩ : Fin n) ∈ σ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96ef8f3aebea783e">
+<h3><a href="#d-96ef8f3aebea783e">TopComb.StableKneser.setMask_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem setMask_injective {n : ℕ} : Function.Injective (setMask (n := n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14cb3c6c7a4f48a1">
+<h3><a href="#d-14cb3c6c7a4f48a1">TopComb.StableKneser.setMask_and_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem setMask_and_ne_zero {n : ℕ} {σ τ : Finset (Fin n)} (h : ¬ Disjoint σ τ) :
+    setMask σ &amp;&amp;&amp; setMask τ ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3211789db97b2960">
+<h3><a href="#d-3211789db97b2960">TopComb.StableKneser.tripleList</a></h3>
+<p>The bit masks of the <code>3</code>-stable <code>3</code>-subsets of <code>[n]</code>, each with the weight given by <code>g</code>.</p><pre class="source" tabindex="0"><code>def tripleList (n : ℕ) (g : ℕ → ℕ) : List (ℕ × ℕ) :=
+  ((List.range n).flatMap fun i =&gt; (List.range n).flatMap fun j =&gt; (List.range n).filterMap fun k =&gt;
+    if i + 3 ≤ j ∧ j + 3 ≤ k ∧ k + 3 ≤ n + i then some (2 ^ i ||| 2 ^ j ||| 2 ^ k)
+      else none).map fun m =&gt; (m, g m)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc7f72ed6f8e2857">
+<h3><a href="#d-fc7f72ed6f8e2857">TopComb.StableKneser.exists_of_mem_stableSets_three</a></h3>
+<p>A <code>3</code>-stable <code>3</code>-subset of <code>[n]</code> consists of three elements with gaps at least three.</p><pre class="source" tabindex="0"><code>theorem exists_of_mem_stableSets_three {n : ℕ} {σ : Finset (Fin n)} (h : σ ∈ stableSets 3 n 3) :
+    ∃ a b c : Fin n, σ = {a, b, c} ∧ a.val + 3 ≤ b.val ∧ b.val + 3 ≤ c.val ∧
+      c.val + 3 ≤ n + a.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L137">Source · L137 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb75fdb6203d5c62">
+<h3><a href="#d-cb75fdb6203d5c62">TopComb.StableKneser.setMask_mem_tripleList</a></h3>
+<pre class="source" tabindex="0"><code>theorem setMask_mem_tripleList {n : ℕ} (g : ℕ → ℕ) {σ : Finset (Fin n)}
+    (h : σ ∈ stableSets 3 n 3) : (setMask σ, g (setMask σ)) ∈ tripleList n g</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98a5f5b4ac1d539e">
+<h3><a href="#d-98a5f5b4ac1d539e">TopComb.StableKneser.sum_le_of_tripleSearch_tripleList</a></h3>
+<p>The bound from the search: if the search for the <code>3</code>-stable <code>3</code>-subsets of <code>[n]</code> with the weights <code>g</code> and the bound <code>W</code> has a positive answer, then every intersecting family of <code>3</code>-stable <code>3</code>-subsets of <code>[n]</code> without a common point has weight at most <code>W</code>.</p><pre class="source" tabindex="0"><code>theorem sum_le_of_tripleSearch_tripleList {n f W : ℕ} {g : ℕ → ℕ}
+    (hs : tripleSearch f W 0 (2 ^ n - 1) (tripleList n g) = true) {C : Finset (Finset (Fin n))}
+    (hC : C ⊆ stableSets 3 n 3) (hint : (C : Set (Finset (Fin n))).Intersecting)
+    (hstar : ∀ x, ∃ σ ∈ C, x ∉ σ) : ∑ σ ∈ C, g (setMask σ) ≤ W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Kneser/ThreeStableTriplesSearch.lean#L182">Source · L182 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Kneser.StableReduction/">TopComb.Kneser.StableReduction</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Kneser.ThreeStableTriplesBound/">TopComb.Kneser.ThreeStableTriplesBound</a><a class="ref" href="../../modules/TopComb.Kneser.ThreeStableTriplesCertificates/">TopComb.Kneser.ThreeStableTriplesCertificates</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

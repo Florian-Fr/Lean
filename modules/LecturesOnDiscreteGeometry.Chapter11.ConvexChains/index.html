@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter11.ConvexChains · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter11.ConvexChains of the formalization of Lectures on discrete geometry. Chapter 11: Convex chains of halving edges. J. Matoušek, *Lectures on Discrete Geometry*, Section 11.4, pp. 287–288.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter11.ConvexChains/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter11.ConvexChains">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter11.ConvexChains of the formalization of Lectures on discrete geometry. Chapter 11: Convex chains of halving edges. J. Matoušek, *Lectures on Discrete Geometry*, Section 11.4, pp. 287–288.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter11.ConvexChains/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter11.ConvexChains">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter11.ConvexChains of the formalization of Lectures on discrete geometry. Chapter 11: Convex chains of halving edges. J. Matoušek, *Lectures on Discrete Geometry*, Section 11.4, pp. 287–288.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ConvexChains</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 11: Convex chains of halving edges</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Section 11.4, pp. 287–288.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter11.ConvexChains</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/ConvexChains.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5ade5f0910c208d8">
+<h3><a href="#d-5ade5f0910c208d8">LecturesOnDiscreteGeometry.page_288_chains</a></h3>
+<p>Convex and concave chains (pp. 287–288). Let <code>n = 2 m</code> points in general position be given, <code>m ≥ 1</code>. The halving edges can be divided into at most <code>m = n / 2</code> classes such that each class lies on the graph of a convex function: the edges of a class are over disjoint open intervals, and the line of each of them is not above the others. Similarly, they can be divided into at most <code>n / 2</code> classes that lie on the graphs of concave functions. It follows that at most <code>n² / 2</code> ordered pairs of halving edges cross.</p><pre class="source" tabindex="0"><code>theorem page_288_chains {V : Type*} [Fintype V] {x y : V → ℝ} (h : InGeneralPosition x y) {m : ℕ}
+    (hm : 1 ≤ m) (hV : Fintype.card V = 2 * m) :
+    (∃ (c : KEdge x y (m - 1) → V) (A : Finset V), #A ≤ m ∧ (∀ e, c e ∈ A) ∧
+      ∀ e e&#39;, c e = c e&#39; → ∀ t ∈ Set.Ioo (x e&#39;.1.1) (x e&#39;.1.2),
+        e.line t ≤ e&#39;.line t ∧ (t ∈ Set.Ioo (x e.1.1) (x e.1.2) → e = e&#39;)) ∧
+    (∃ (c : KEdge x y (m - 1) → V) (A : Finset V), #A ≤ m ∧ (∀ e, c e ∈ A) ∧
+      ∀ e e&#39;, c e = c e&#39; → ∀ t ∈ Set.Ioo (x e&#39;.1.1) (x e&#39;.1.2),
+        e&#39;.line t ≤ e.line t ∧ (t ∈ Set.Ioo (x e.1.1) (x e.1.2) → e = e&#39;)) ∧
+    {p : KEdge x y (m - 1) × KEdge x y (m - 1) | p.1.Cross p.2}.ncard ≤ 2 * m ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-5ade5f0910c208d8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/ConvexChains.lean#L27">Source · L27 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11ConvexChains.lean#L13">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Set.Card</span><a class="ref" href="../../modules/TopComb.Incidences.KEdgeChains/">TopComb.Incidences.KEdgeChains</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

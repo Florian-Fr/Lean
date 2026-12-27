@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TverbergNumbers.RankLowDegree · TopComb</title>
+<meta name="description" content="Lean module TopComb.TverbergNumbers.RankLowDegree of TopComb. Functions of low degree in every variable. * lowDegree p a n: the functions of n variables in ZMod p of degree less than a in every variable; * lowDegreeShift p a n: the simultaneous …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TverbergNumbers.RankLowDegree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TverbergNumbers.RankLowDegree">
+<meta property="og:description" content="Lean module TopComb.TverbergNumbers.RankLowDegree of TopComb. Functions of low degree in every variable. * lowDegree p a n: the functions of n variables in ZMod p of degree less than a in every variable; * lowDegreeShift p a n: the simultaneous …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TverbergNumbers.RankLowDegree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TverbergNumbers.RankLowDegree">
+<meta name="twitter:description" content="Lean module TopComb.TverbergNumbers.RankLowDegree of TopComb. Functions of low degree in every variable. * lowDegree p a n: the functions of n variables in ZMod p of degree less than a in every variable; * lowDegreeShift p a n: the simultaneous …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RankLowDegree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Functions of low degree in every variable</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>lowDegree p a n</code>: the functions of <code>n</code> variables in <code>ZMod p</code> of degree less than <code>a</code> in every variable; * <code>lowDegreeShift p a n</code>: the simultaneous translation of all variables; * <code>weightedRank_lowDegreeShift</code>: the weight of this translation is <code>sineWeight p a ^ n</code>; * <code>rank_lowDegree_ge</code>: for <code>p = 2 a + 1</code> and <code>T = lowDegreeShift p a n - 1</code> the number <code>dim (lowDegree p a n) - rank (T ^ a) - rank (T ^ (a + 1))</code> is at least <code>(p / π) ^ n</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TverbergNumbers.RankLowDegree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 11 of the 12 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-3b63dc811e8b8ce1">
+<h3><a href="#d-3b63dc811e8b8ce1">TopComb.TverbergNumbers.lowDegree</a></h3>
+<p>The functions of <code>n</code> variables in <code>ZMod p</code> that have degree less than <code>a</code> in every variable.</p><pre class="source" tabindex="0"><code>def lowDegree (p a n : ℕ) : Submodule (ZMod p) ((Fin n → ZMod p) → ZMod p) where
+  carrier := {P | ∀ c i, (diff ^ a) (fun x =&gt; P (Function.update c i x)) = 0}
+  add_mem&#39; {P R} hP hR c i := by
+    have h := map_add (diff ^ a) (fun x =&gt; P (Function.update c i x))
+      (fun x =&gt; R (Function.update c i x))
+    rw [hP c i, hR c i, add_zero] at h
+    exact h
+  zero_mem&#39; _ _ := map_zero _
+  smul_mem&#39; r P hP c i := by
+    have h := map_smul (diff ^ a) r (fun x =&gt; P (Function.update c i x))
+    rw [hP c i, smul_zero] at h
+    exact h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62ca989f5363d77e">
+<h3><a href="#d-62ca989f5363d77e">TopComb.TverbergNumbers.mem_lowDegree</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_lowDegree {a n : ℕ} {P : (Fin n → ZMod p) → ZMod p} : P ∈ lowDegree p a n ↔
+    ∀ c i, (diff ^ a) (fun x =&gt; P (Function.update c i x)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e18560ec666d04f">
+<h3><a href="#d-6e18560ec666d04f">TopComb.TverbergNumbers.lowDegree_translate</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowDegree_translate {a n : ℕ} {P : (Fin n → ZMod p) → ZMod p} (hP : P ∈ lowDegree p a n) :
+    (fun c =&gt; P fun i =&gt; c i + 1) ∈ lowDegree p a n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L47">Source · L47 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-de68dc6197330b02">
+<h3><a href="#d-de68dc6197330b02">TopComb.TverbergNumbers.LowDegree</a></h3>
+<p>The functions in <code>lowDegree p a n</code>, as a type.</p><pre class="source" tabindex="0"><code>def LowDegree (p a n : ℕ) : Type := lowDegree p a n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6d3207ea2550ddd">
+<h3><a href="#d-c6d3207ea2550ddd">TopComb.TverbergNumbers.LowDegree.ext</a></h3>
+<pre class="source" tabindex="0"><code>@[ext] theorem LowDegree.ext {a n : ℕ} {P R : LowDegree p a n} (h : ∀ c, P.1 c = R.1 c) : P = R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L70">Source · L70 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-5d2d21d4a3e95464">
+<h3><a href="#d-5d2d21d4a3e95464">TopComb.TverbergNumbers.lowDegreeShift</a></h3>
+<p>The simultaneous translation of all variables on <code>LowDegree p a n</code>.</p><pre class="source" tabindex="0"><code>def lowDegreeShift (p a n : ℕ) : End (ZMod p) (LowDegree p a n) where
+  toFun P := ⟨fun c =&gt; P.1 fun i =&gt; c i + 1, lowDegree_translate P.2⟩
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c94dff94b143c84">
+<h3><a href="#d-5c94dff94b143c84">TopComb.TverbergNumbers.lowDegreeShift_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem lowDegreeShift_apply {a n : ℕ} (P : LowDegree p a n) (c : Fin n → ZMod p) :
+    (lowDegreeShift p a n P).1 c = P.1 fun i =&gt; c i + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2645527a70481cb7">
+<h3><a href="#d-2645527a70481cb7">TopComb.TverbergNumbers.lowDegreeShift_pow_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowDegreeShift_pow_apply {a n : ℕ} (k : ℕ) (P : LowDegree p a n) (c : Fin n → ZMod p) :
+    ((lowDegreeShift p a n ^ k) P).1 c = P.1 fun i =&gt; c i + k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L82">Source · L82 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d7733557788f09dc">
+<h3><a href="#d-d7733557788f09dc">TopComb.TverbergNumbers.lowDegreeShift_pow_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowDegreeShift_pow_self (a n : ℕ) : lowDegreeShift p a n ^ p = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L91">Source · L91 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a21d3fa0481fe462">
+<h3><a href="#d-a21d3fa0481fe462">TopComb.TverbergNumbers.cons_mem_lowDegree</a></h3>
+<pre class="source" tabindex="0"><code>theorem cons_mem_lowDegree {a n : ℕ} {P : (Fin (n + 1) → ZMod p) → ZMod p}
+    (hP : P ∈ lowDegree p a (n + 1)) (x : ZMod p) :
+    (fun c =&gt; P (Fin.cons x c)) ∈ lowDegree p a n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L95">Source · L95 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6325aaf8eea180b3">
+<h3><a href="#d-6325aaf8eea180b3">TopComb.TverbergNumbers.evalLowDegree</a></h3>
+<p>The evaluation at a point, as a linear form on <code>LowDegree p a n</code>.</p><pre class="source" tabindex="0"><code>def evalLowDegree {a n : ℕ} (c : Fin n → ZMod p) : LowDegree p a n →ₗ[ZMod p] ZMod p where
+  toFun P := P.1 c
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-abdc4a1141b3dfe4">
+<h3><a href="#d-abdc4a1141b3dfe4">TopComb.TverbergNumbers.lowDegreeEquiv</a></h3>
+<p>A function of <code>n + 1</code> variables as a function of the first variable with values in functions of the other variables.</p><pre class="source" tabindex="0"><code>def lowDegreeEquiv (p a n : ℕ) :
+    LowDegree p a (n + 1) ≃ₗ[ZMod p] degreeLT p (LowDegree p a n) a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e761371c1428ac44">
+<h3><a href="#d-e761371c1428ac44">TopComb.TverbergNumbers.lowDegreeEquiv_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowDegreeEquiv_apply {a n : ℕ} (P : LowDegree p a (n + 1)) (x : ZMod p)
+    (c : Fin n → ZMod p) : ((lowDegreeEquiv p a n P).1 x).1 c = P.1 (Fin.cons x c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L139">Source · L139 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-69a2f0dc95aad559">
+<h3><a href="#d-69a2f0dc95aad559">TopComb.TverbergNumbers.lowDegreeEquiv_shift</a></h3>
+<pre class="source" tabindex="0"><code>theorem lowDegreeEquiv_shift {a n : ℕ} (P : LowDegree p a (n + 1)) :
+    lowDegreeEquiv p a n (lowDegreeShift p a (n + 1) P) =
+      shiftLT (lowDegreeShift p a n) a (lowDegreeEquiv p a n P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L142">Source · L142 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7ecaf4a6d3c05032">
+<h3><a href="#d-7ecaf4a6d3c05032">TopComb.TverbergNumbers.rankSeq_lowDegreeShift_succ</a></h3>
+<pre class="source" tabindex="0"><code>theorem rankSeq_lowDegreeShift_succ (a n k : ℕ) : rankSeq (lowDegreeShift p a (n + 1)) k =
+    rankSeq (shiftLT (lowDegreeShift p a n) a) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L151">Source · L151 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d2af5c702f575cc9">
+<h3><a href="#d-d2af5c702f575cc9">TopComb.TverbergNumbers.weightedRank_lowDegreeShift</a></h3>
+<p>The weight of the simultaneous translation on the functions of <code>n</code> variables of degree less than <code>a</code> in every variable.</p><pre class="source" tabindex="0"><code>theorem weightedRank_lowDegreeShift {a : ℕ} (ha : a ≤ p) (n : ℕ) :
+    weightedRank p (fun k =&gt; rankSeq (lowDegreeShift p a n) k) = sineWeight p a ^ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L163">Source · L163 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-436c4e2693c67ffc">
+<h3><a href="#d-436c4e2693c67ffc">TopComb.TverbergNumbers.rank_lowDegree_ge</a></h3>
+<p>For <code>p = 2 a + 1</code> and <code>T = lowDegreeShift p a n - 1</code>, the number <code>dim (LowDegree p a n) - rank (T ^ a) - rank (T ^ (a + 1))</code> is at least <code>(p / π) ^ n</code>. This is the estimate of the restricted rank in arXiv:2612.22686, with <code>π</code> in place of <code>4</code>.</p><pre class="source" tabindex="0"><code>theorem rank_lowDegree_ge {a : ℕ} (ha : 1 ≤ a) (hp : p = 2 * a + 1) (n : ℕ) :
+    ((p : ℝ) / Real.pi) ^ n + rankSeq (lowDegreeShift p a n) a +
+        rankSeq (lowDegreeShift p a n) (a + 1)
+      ≤ finrank (ZMod p) (LowDegree p a n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/TverbergNumbers/RankLowDegree.lean#L192">Source · L192 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TverbergNumbers.RankBlockProducts/">TopComb.TverbergNumbers.RankBlockProducts</a><span class="ref muted">Mathlib.Data.Fin.Tuple.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TverbergNumbers.RankForm/">TopComb.TverbergNumbers.RankForm</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

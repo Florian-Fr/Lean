@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams of the formalization of Lectures on discrete geometry. Chapter 5: Farthest-point diagrams, power diagrams, diagrams of higher order. J. Matoušek, *Lectures on Discrete …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams of the formalization of Lectures on discrete geometry. Chapter 5: Farthest-point diagrams, power diagrams, diagrams of higher order. J. Matoušek, *Lectures on Discrete …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams of the formalization of Lectures on discrete geometry. Chapter 5: Farthest-point diagrams, power diagrams, diagrams of higher order. J. Matoušek, *Lectures on Discrete …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GeneralizedVoronoiDiagrams</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 5: Farthest-point diagrams, power diagrams, diagrams of higher order</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Section 5.7, pp. 120–122.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter5.GeneralizedVoronoiDiagrams</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter5/GeneralizedVoronoiDiagrams.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d1f0c864bec1e24e">
+<h3><a href="#d-d1f0c864bec1e24e">LecturesOnDiscreteGeometry.page_120_farthest_point</a></h3>
+<p>The farthest-point Voronoi diagram (p. 120). The region of <code>p_i</code> consists of the points for which <code>p_i</code> is a farthest point. Let <code>Q</code> be the polyhedron of the points on or below all hyperplanes <code>e(p_i)</code>. The projection to <code>ℝ^d</code> is an isomorphism from the poset of the nonempty proper faces of <code>Q</code> onto the poset of the faces of the diagram. For <code>d ≥ 1</code> every nonempty region is unbounded, and the region of <code>p_i</code> is nonempty if and only if <code>p_i</code> is a vertex of the convex hull.</p><pre class="source" tabindex="0"><code>theorem page_120_farthest_point [Finite ι] (p : ι → EuclideanSpace ℝ (Fin d)) :
+    (∀ i, farthestRegion p i = {x | ∀ j, dist x (p j) ≤ dist x (p i)}) ∧
+    (∃ Φ : {F : Set (EuclideanSpace ℝ (Fin d) × ℝ) // IsFace
+        {z | ∀ i, z ∈ liftedHyperplane (p i) 0 ∨ IsBelow z (liftedHyperplane (p i) 0)} F ∧
+          F.Nonempty ∧ F ≠ {z | ∀ i, z ∈ liftedHyperplane (p i) 0 ∨
+            IsBelow z (liftedHyperplane (p i) 0)}} ≃o diagramFaces (farthestRegion p),
+      ∀ F, (Φ F : Set (EuclideanSpace ℝ (Fin d))) = Prod.fst &#39;&#39; F.1) ∧
+    (1 ≤ d → ∀ i, (farthestRegion p i).Nonempty →
+      ¬ Bornology.IsBounded (farthestRegion p i)) ∧
+    ∀ i, (farthestRegion p i).Nonempty ↔ p i ∈ (convexHull ℝ (range p)).extremePoints ℝ</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-d1f0c864bec1e24e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter5/GeneralizedVoronoiDiagrams.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter5GeneralizedVoronoiDiagrams.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e5e7685aeeb5073">
+<h3><a href="#d-8e5e7685aeeb5073">LecturesOnDiscreteGeometry.page_121_power_diagrams</a></h3>
+<p>Power diagrams (p. 121). For weights <code>w_i</code> the cell of <code>p_i</code> consists of the points <code>x</code> with <code>dist x p_i ^ 2 - w_i ≤ dist x p_j ^ 2 - w_j</code> for all <code>j</code>. (1) Let <code>Q</code> be the intersection of the closed upper half-spaces of finitely many nonvertical hyperplanes <code>h_i</code> of <code>ℝ^(d+1)</code>. There are points and weights such that the projection to <code>ℝ^d</code> is an isomorphism from the poset of the nonempty proper faces of <code>Q</code> onto the poset of the faces of the power diagram; the cell of <code>i</code> is the projection of the part of <code>h_i</code> in <code>Q</code>. (2) Let <code>φ</code> be an isometric affine map from <code>ℝ^m</code> to <code>ℝ^d</code>; the images of these maps are the affine subspaces of dimension <code>m</code>, for instance the hyperplanes. The cells of a power diagram in <code>ℝ^d</code> meet the subspace in the cells of a power diagram.</p><pre class="source" tabindex="0"><code>theorem page_121_power_diagrams :
+    (∀ {ι : Type*} (p : ι → EuclideanSpace ℝ (Fin d)) (w : ι → ℝ) (i : ι),
+      powerCell p w i = {x | ∀ j, dist x (p i) ^ 2 - w i ≤ dist x (p j) ^ 2 - w j}) ∧
+    (∀ {ι : Type*} [Finite ι] (h : ι → AffineSubspace ℝ (EuclideanSpace ℝ (Fin d) × ℝ)),
+      (∀ i, IsNonvertical (h i)) → ∃ (p : ι → EuclideanSpace ℝ (Fin d)) (w : ι → ℝ),
+        (∀ i, powerCell p w i = {x | ∃ t, (x, t) ∈ h i ∧
+          ∀ j, (x, t) ∈ h j ∨ IsAbove (x, t) (h j)}) ∧
+        ∃ Φ : {F : Set (EuclideanSpace ℝ (Fin d) × ℝ) //
+            IsFace {z | ∀ i, z ∈ h i ∨ IsAbove z (h i)} F ∧ F.Nonempty ∧
+              F ≠ {z | ∀ i, z ∈ h i ∨ IsAbove z (h i)}} ≃o diagramFaces (powerCell p w),
+          ∀ F, (Φ F : Set (EuclideanSpace ℝ (Fin d))) = Prod.fst &#39;&#39; F.1) ∧
+    ∀ {ι : Type*} {m : ℕ} (φ : EuclideanSpace ℝ (Fin m) →ᵃⁱ[ℝ] EuclideanSpace ℝ (Fin d))
+      (p : ι → EuclideanSpace ℝ (Fin d)) (w : ι → ℝ),
+      ∃ (q : ι → EuclideanSpace ℝ (Fin m)) (v : ι → ℝ),
+        ∀ i, φ ⁻¹&#39; powerCell p w i = powerCell q v i</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-8e5e7685aeeb5073/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter5/GeneralizedVoronoiDiagrams.lean#L57">Source · L57 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter5GeneralizedVoronoiDiagrams.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9a6b08062db780dc">
+<h3><a href="#d-9a6b08062db780dc">LecturesOnDiscreteGeometry.page_122_higher_order</a></h3>
+<p>Voronoi diagrams of higher order (p. 122). For a set <code>T</code> of <code>k</code> of the <code>n</code> points let <code>reg(T)</code> be the set of the points <code>x</code> for which the points of <code>T</code> are <code>k</code> nearest points. For <code>k = 1</code> this is the Voronoi diagram, and for <code>k = n - 1</code> the farthest-point diagram. In the arrangement of the hyperplanes <code>e(p_i)</code> the level of a point is the number of the hyperplanes below it. (1) For <code>1 ≤ k ≤ n</code> the surface of level <code>n - k</code> is the union of the sets of the points on the hyperplanes <code>e(p_i)</code>, <code>i ∈ T</code>, that lie on or below the hyperplanes of the other points of <code>T</code> and on or above the hyperplanes of the points outside of <code>T</code>, for all sets <code>T</code> of <code>k</code> points. Such a set is a closed facet of level <code>n - k</code> if one of its points satisfies all these conditions strictly. (2) The region of <code>T</code> is the union of the projections of these sets. (3) For different points the interior of the region of <code>T</code> is the projection of one cell of level <code>n - k</code>: the cell below the hyperplanes of <code>T</code> and above all others.</p><pre class="source" tabindex="0"><code>theorem page_122_higher_order [Fintype ι] [DecidableEq ι] (p : ι → EuclideanSpace ℝ (Fin d)) :
+    (∀ T, nearestSetRegion p T = {x | ∀ i ∈ T, ∀ j ∉ T, dist x (p i) ≤ dist x (p j)}) ∧
+    (∀ i, nearestSetRegion p {i} = voronoiRegion p i) ∧
+    (∀ i, nearestSetRegion p (Finset.univ.erase i) = farthestRegion p i) ∧
+    (∀ i, {z | siteForm (p i) z = 0} = liftedHyperplane (p i) 0) ∧
+    (∀ k, 1 ≤ k → k ≤ Fintype.card ι →
+      levelSurface (fun i =&gt; siteForm (p i)) (0, 1) (Fintype.card ι - k) =
+        ⋃ T ∈ {T : Finset ι | T.card = k}, ⋃ i ∈ T,
+          closedFace (fun i =&gt; siteForm (p i)) (facetSign T i)) ∧
+    (∀ T : Finset ι, ∀ i ∈ T, faceLevel (fun i =&gt; siteForm (p i)) (0, 1) (facetSign T i) =
+      Fintype.card ι - T.card) ∧
+    (∀ T : Finset ι, T.Nonempty → nearestSetRegion p T =
+      ⋃ i ∈ T, Prod.fst &#39;&#39; closedFace (fun i =&gt; siteForm (p i)) (facetSign T i)) ∧
+    (∀ T : Finset ι, faceLevel (fun i =&gt; siteForm (p i)) (0, 1) (cellSign T) =
+      Fintype.card ι - T.card) ∧
+    (Function.Injective p → ∀ T, interior (nearestSetRegion p T) =
+      Prod.fst &#39;&#39; faceSet (fun i =&gt; siteForm (p i)) (cellSign T))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-9a6b08062db780dc/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter5/GeneralizedVoronoiDiagrams.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter5GeneralizedVoronoiDiagrams.lean#L29">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.VoronoiDiagrams.HigherOrder/">TopComb.VoronoiDiagrams.HigherOrder</a><a class="ref" href="../../modules/TopComb.VoronoiDiagrams.PowerDiagramSections/">TopComb.VoronoiDiagrams.PowerDiagramSections</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

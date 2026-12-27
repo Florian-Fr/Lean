@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnPolytopes.Lecture7.Fans · TopComb</title>
+<meta name="description" content="Lean module LecturesOnPolytopes.Lecture7.Fans of the formalization of Lectures on polytopes. Lecture 7: fans. G. M. Ziegler, *Lectures on Polytopes*, Section 7.1, pp. 191–195: fans, face fans and normal fans of polytopes, the fans of hyperplane …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnPolytopes.Lecture7.Fans/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnPolytopes.Lecture7.Fans">
+<meta property="og:description" content="Lean module LecturesOnPolytopes.Lecture7.Fans of the formalization of Lectures on polytopes. Lecture 7: fans. G. M. Ziegler, *Lectures on Polytopes*, Section 7.1, pp. 191–195: fans, face fans and normal fans of polytopes, the fans of hyperplane …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnPolytopes.Lecture7.Fans/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnPolytopes.Lecture7.Fans">
+<meta name="twitter:description" content="Lean module LecturesOnPolytopes.Lecture7.Fans of the formalization of Lectures on polytopes. Lecture 7: fans. G. M. Ziegler, *Lectures on Polytopes*, Section 7.1, pp. 191–195: fans, face fans and normal fans of polytopes, the fans of hyperplane …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnPolytopes/">LecturesOnPolytopes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Fans</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on polytopes &nbsp; / &nbsp; Module</span>
+<h1>Lecture 7: fans</h1>
+
+<p>G. M. Ziegler, *Lectures on Polytopes*, Section 7.1, pp. 191–195: fans, face fans and normal fans of polytopes, the fans of hyperplane arrangements, a fan that is not a face fan, and three operations on fans.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnPolytopes.Lecture7.Fans</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c3396a1fa3bf6ae8">
+<h3><a href="#d-c3396a1fa3bf6ae8">LecturesOnPolytopes.IsFanOfSets</a></h3>
+<p>A family of sets is a fan: finitely many polyhedral cones, closed under nonempty faces, such that any two cones meet in a common face.</p><pre class="source" tabindex="0"><code>structure IsFanOfSets (𝓕 : Set (Set E)) : Prop where
+   
+  finite : 𝓕.Finite
+   
+  cone : ∀ S ∈ 𝓕, ∃ C : PointedCone ℝ E, C.FG ∧ (C : Set E) = S
+   
+  face : ∀ S ∈ 𝓕, ∀ G : Set E, G.Nonempty → IsFace S G → G ∈ 𝓕
+   
+  inter : ∀ S ∈ 𝓕, ∀ T ∈ 𝓕, IsFace S (S ∩ T) ∧ IsFace T (S ∩ T)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33ad0e4cd4d67060">
+<h3><a href="#d-33ad0e4cd4d67060">LecturesOnPolytopes.definition_7_1</a></h3>
+<p>Definition 7.1 (p. 191), fans. The families of nonempty polyhedral cones with the two properties of the definition are the sets of the cones of the terms of <code>PolyhedralFan E</code>, and the fan is complete if the union of the cones is the whole space.</p><pre class="source" tabindex="0"><code>theorem definition_7_1 :
+    (∀ 𝓕 : Set (Set E), IsFanOfSets 𝓕 ↔
+      ∃ Φ : PolyhedralFan E, 𝓕 = (fun C : PointedCone ℝ E =&gt; (C : Set E)) &#39;&#39; Φ.cones) ∧
+    ∀ Φ : PolyhedralFan E, Φ.IsComplete ↔ ⋃ C ∈ Φ.cones, (C : Set E) = univ</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-33ad0e4cd4d67060/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ce5ff208e840c79">
+<h3><a href="#d-3ce5ff208e840c79">LecturesOnPolytopes.page_192_pointed</a></h3>
+<p>Pointed fans (p. 192): if <code>{0}</code> is a cone of the fan, then it is a face of every cone, and no cone contains a line.</p><pre class="source" tabindex="0"><code>theorem page_192_pointed {Φ : PolyhedralFan E} (h : Φ.IsPointed) {C : PointedCone ℝ E}
+    (hC : C ∈ Φ.cones) : (⊥ : PointedCone ℝ E).IsFaceOf C ∧ C.lineal = ⊥</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-3ce5ff208e840c79/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L89">Source · L89 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1bf6ef0789115922">
+<h3><a href="#d-1bf6ef0789115922">LecturesOnPolytopes.page_192_simplicial</a></h3>
+<p>Simplicial fans (p. 192): simplicial cones contain no line, and a simplicial fan with a cone is pointed. In the plane every pointed fan is simplicial.</p><pre class="source" tabindex="0"><code>theorem page_192_simplicial :
+    (∀ C : PointedCone ℝ E, C.IsSimplicial → (C : ConvexCone ℝ E).Salient) ∧
+    (∀ Φ : PolyhedralFan E, Φ.IsSimplicial → Φ.cones.Nonempty → Φ.IsPointed) ∧
+    (finrank ℝ E = 2 → ∀ Φ : PolyhedralFan E, Φ.IsPointed → Φ.IsSimplicial)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-1bf6ef0789115922/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e2223337a8d67bf8">
+<h3><a href="#d-e2223337a8d67bf8">LecturesOnPolytopes.page_192_partition</a></h3>
+<p>The relative interiors of the cones of a complete fan form a partition of the space (p. 192).</p><pre class="source" tabindex="0"><code>theorem page_192_partition {Φ : PolyhedralFan E} (h : Φ.IsComplete) :
+    (∀ C ∈ Φ.cones, (intrinsicInterior ℝ (C : Set E)).Nonempty) ∧
+      ∀ x : E, ∃! C, C ∈ Φ.cones ∧ x ∈ intrinsicInterior ℝ (C : Set E)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-e2223337a8d67bf8/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a87031937099b075">
+<h3><a href="#d-a87031937099b075">LecturesOnPolytopes.example_7_2</a></h3>
+<p>Example 7.2 (p. 192), the face fan. Let <code>P</code> be a polytope with <code>0</code> in its relative interior. The cones over the proper faces of <code>P</code> form a pointed fan, its union is the linear hull of <code>P</code>, and it is complete if and only if <code>0</code> is an interior point of <code>P</code>. The cones are ordered like the faces.</p><pre class="source" tabindex="0"><code>theorem example_7_2 {P : Set E} (hP : IsPolytope P) (h0 : 0 ∈ intrinsicInterior ℝ P) :
+    (faceFan hP h0).cones = {C | ∃ F, IsFace P F ∧ F ≠ P ∧ PointedCone.hull ℝ F = C} ∧
+    (faceFan hP h0).IsPointed ∧ (faceFan hP h0).support = Submodule.span ℝ P ∧
+    ((faceFan hP h0).IsComplete ↔ 0 ∈ interior P) ∧
+    Nonempty ({F : FaceLattice P // F ≠ ⊤} ≃o (faceFan hP h0).cones)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-a87031937099b075/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L114">Source · L114 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-55236dfdfe383e94">
+<h3><a href="#d-55236dfdfe383e94">LecturesOnPolytopes.example_7_3</a></h3>
+<p>Example 7.3 (p. 193), the normal fan. The normal cone of a face <code>F</code> of a nonempty polytope <code>P</code> consists of the functionals that take their maximum over <code>P</code> at all points of <code>F</code>. The normal cones of the nonempty faces form a complete fan in the dual space. Larger faces have smaller cones. The fan is pointed if and only if <code>P</code> has the dimension of the space.</p><pre class="source" tabindex="0"><code>theorem example_7_3 {P : Set E} (hP : IsPolytope P) (hne : P.Nonempty) :
+    (∀ F ⊆ P, ∀ c : StrongDual ℝ E,
+      c ∈ normalCone P F ↔ F ⊆ {x ∈ P | ∀ y ∈ P, c y ≤ c x}) ∧
+    (normalFan hP).cones = {C | ∃ F, IsFace P F ∧ F.Nonempty ∧ normalCone P F = C} ∧
+    (normalFan hP).IsComplete ∧
+    (∀ F G, IsFace P F → IsFace P G → G.Nonempty →
+      (normalCone P G ≤ normalCone P F ↔ F ⊆ G)) ∧
+    ((normalFan hP).IsPointed ↔ vectorSpan ℝ P = ⊤) ∧
+    (vectorSpan ℝ P = ⊤ → normalCone P P = ⊥)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-55236dfdfe383e94/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L125">Source · L125 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L53">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cb691d70e7e0788d">
+<h3><a href="#d-cb691d70e7e0788d">LecturesOnPolytopes.page_193_linear_programming</a></h3>
+<p>The normal fan and linear programming (p. 193): a functional <code>c</code> is an inner point of the cone of the face <code>F</code> if and only if <code>F</code> is the set of the optimal solutions of the problem to maximize <code>c x</code> over <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem page_193_linear_programming {P : Set E} (hP : IsPolytope P) {F : Set E} (hF : IsFace P F)
+    (hne : F.Nonempty) (c : StrongDual ℝ E) :
+    c ∈ intrinsicInterior ℝ (normalCone P F : Set (StrongDual ℝ E)) ↔
+      {x ∈ P | ∀ y ∈ P, c y ≤ c x} = F</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-cb691d70e7e0788d/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L144">Source · L144 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L61">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c931b652645602b9">
+<h3><a href="#d-c931b652645602b9">LecturesOnPolytopes.page_193_separation</a></h3>
+<p>The face fan and separation (p. 193): for each cone of the face fan there is one linear functional <code>φ</code> with <code>φ x ≤ 1</code> on <code>P</code> that decides, for every point <code>v</code> of the cone and every <code>α ≥ 0</code>, whether <code>α • v</code> lies in <code>P</code>.</p><pre class="source" tabindex="0"><code>theorem page_193_separation {P : Set E} (hP : IsPolytope P) (h0 : 0 ∈ intrinsicInterior ℝ P)
+    {C : PointedCone ℝ E} (hC : C ∈ (faceFan hP h0).cones) :
+    ∃ φ : StrongDual ℝ E, (∀ x ∈ P, φ x ≤ 1) ∧
+      ∀ v ∈ C, ∀ α : ℝ, 0 ≤ α → (α • v ∈ P ↔ φ (α • v) ≤ 1)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-c931b652645602b9/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L154">Source · L154 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-dccdef6e77c531bd">
+<h3><a href="#d-dccdef6e77c531bd">LecturesOnPolytopes.example_7_4</a></h3>
+<p>Example 7.4 (pp. 193–194), the fan of a hyperplane arrangement. For finitely many linear forms <code>c i</code> the closed faces of the arrangement of the hyperplanes <code>c i x = 0</code> form a complete fan. The cones correspond to the sign vectors <code>(sign (c i x))ᵢ</code> of the points, that is, to the covectors of the configuration <code>c</code>, with the componentwise order.</p><pre class="source" tabindex="0"><code>theorem example_7_4 {ι : Type*} [Finite ι] (c : ι → Dual ℝ E) :
+    (fan c).IsComplete ∧
+    (∀ C, C ∈ (fan c).cones ↔ ∃ σ ∈ (OrientedMatroid.ofVectors ℝ c).covectors, signCone c σ = C) ∧
+    (∀ σ x, x ∈ signCone c σ ↔ ∀ i, 0 ≤ (σ i : ℝ) * c i x ∧ (σ i = 0 → c i x = 0)) ∧
+    (∀ σ ∈ (OrientedMatroid.ofVectors ℝ c).covectors, ∀ τ,
+      (signCone c σ ≤ signCone c τ ↔ σ ≤ₛ τ)) ∧
+    Nonempty ((OrientedMatroid.ofVectors ℝ c).Covector ≃o (fan c).cones)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-dccdef6e77c531bd/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L77">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d65592538e7ba82e">
+<h3><a href="#d-d65592538e7ba82e">LecturesOnPolytopes.example_7_5</a></h3>
+<p>Example 7.5 (p. 194): there is a complete simplicial fan in <code>ℝ³</code> that is not the face fan of a polytope. The fan <code>TopComb.Polytopes.twistedFan</code> has seven rays.</p><pre class="source" tabindex="0"><code>theorem example_7_5 : ∃ Φ : PolyhedralFan (Fin 3 → ℝ), Φ.IsComplete ∧ Φ.IsSimplicial ∧
+    ∀ (P : Set (Fin 3 → ℝ)) (hP : IsPolytope P) (h0 : 0 ∈ intrinsicInterior ℝ P),
+      Φ ≠ faceFan hP h0</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-d65592538e7ba82e/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L181">Source · L181 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L85">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5d8c674268018495">
+<h3><a href="#d-5d8c674268018495">LecturesOnPolytopes.definition_7_6</a></h3>
+<p>Definition 7.6 (pp. 194–195). The products of the cones of two fans form a fan, the direct sum; the intersections of the cones of two fans in the same space form a fan, the common refinement; and the intersections of the cones of a fan with a linear subspace <code>V</code> form a fan, the restriction, which is the common refinement with the fan whose only cone is <code>V</code>. Direct sums and common refinements of complete fans are complete.</p><pre class="source" tabindex="0"><code>theorem definition_7_6 (Φ Ψ : PolyhedralFan E) (Θ : PolyhedralFan F) (V : Submodule ℝ E) :
+    (Φ.prod Θ).cones = {K | ∃ C ∈ Φ.cones, ∃ D ∈ Θ.cones, C.prod D = K} ∧
+    (Φ ⊓ Ψ).cones = {K | ∃ C ∈ Φ.cones, ∃ D ∈ Ψ.cones, C ⊓ D = K} ∧
+    (PolyhedralFan.ofSubmodule V).cones = {PointedCone.ofSubmodule V} ∧
+    (Φ ⊓ .ofSubmodule V).cones = {K | ∃ C ∈ Φ.cones, C ⊓ PointedCone.ofSubmodule V = K} ∧
+    (Φ.IsComplete → Θ.IsComplete → (Φ.prod Θ).IsComplete) ∧
+    (Φ.IsComplete → Ψ.IsComplete → (Φ ⊓ Ψ).IsComplete)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-5d8c674268018495/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L193">Source · L193 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L93">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-14d164c22d704ae7">
+<h3><a href="#d-14d164c22d704ae7">LecturesOnPolytopes.page_195_refinement</a></h3>
+<p>The common refinement (p. 195) of two fans is their greatest common refinement, where a fan refines another one if each of its cones lies in a cone of the other one.</p><pre class="source" tabindex="0"><code>theorem page_195_refinement (Φ Ψ Θ : PolyhedralFan E) :
+    Θ ≤ Φ ⊓ Ψ ↔ (∀ C ∈ Θ.cones, ∃ D ∈ Φ.cones, C ≤ D) ∧ ∀ C ∈ Θ.cones, ∃ D ∈ Ψ.cones, C ≤ D</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-polytopes/d-14d164c22d704ae7/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/LecturesOnPolytopes/Lecture7/Fans.lean#L207">Source · L207 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-polytopes/AuditLecture7Fans.lean#L101">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">TauCeti.Geometry.Convex.Cone.Face.Exposed</span><a class="ref" href="../../modules/TopComb.Convex.ArrangementFans/">TopComb.Convex.ArrangementFans</a><a class="ref" href="../../modules/TopComb.Convex.SimplicialFans/">TopComb.Convex.SimplicialFans</a><a class="ref" href="../../modules/TopComb.Polytopes.NonpolytopalFan/">TopComb.Polytopes.NonpolytopalFan</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/LecturesOnPolytopes.Lecture7.NormalFans/">LecturesOnPolytopes.Lecture7.NormalFans</a><a class="ref" href="../../modules/LecturesOnPolytopes.Lecture7.ZonotopeFans/">LecturesOnPolytopes.Lecture7.ZonotopeFans</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

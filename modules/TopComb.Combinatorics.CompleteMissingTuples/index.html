@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.CompleteMissingTuples · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.CompleteMissingTuples of TopComb. Large cliques in uniform hypergraphs without a complete tuple of missing edges. Let E be the edge set of a k-uniform hypergraph on n vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.CompleteMissingTuples/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.CompleteMissingTuples">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.CompleteMissingTuples of TopComb. Large cliques in uniform hypergraphs without a complete tuple of missing edges. Let E be the edge set of a k-uniform hypergraph on n vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.CompleteMissingTuples/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.CompleteMissingTuples">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.CompleteMissingTuples of TopComb. Large cliques in uniform hypergraphs without a complete tuple of missing edges. Let E be the edge set of a k-uniform hypergraph on n vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CompleteMissingTuples</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Large cliques in uniform hypergraphs without a complete tuple of missing edges</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>E</code> be the edge set of a <code>k</code>-uniform hypergraph on <code>n</code> vertices. A complete <code>m</code>-tuple of missing edges consists of <code>m</code> pairwise disjoint <code>k</code>-sets outside <code>E</code> all of whose transversals are cliques (<code>IsCompleteMissingTuple</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.CompleteMissingTuples</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-684369c7b03fafd4">
+<h3><a href="#d-684369c7b03fafd4">TopComb.partialMissingTuples</a></h3>
+<p>The arrays <code>w</code> of vertices with rows <code>w i</code>, <code>i : ι</code>, of length <code>k</code>, such that the rows in <code>J</code> are missing edges, and every choice of one entry in each row, namely the entry in the column <code>z</code> for the rows outside <code>J</code>, consists of distinct vertices that form a clique.</p><pre class="source" tabindex="0"><code>def partialMissingTuples [Fintype ι] (E : Set (Finset V)) (J : Finset ι) (z : Fin k) :
+    Finset (ι → Fin k → V) := by
+  classical
+  exact univ.filter fun w =&gt;
+    (∀ i ∈ J, Function.Injective (w i) ∧ univ.image (w i) ∉ E) ∧
+    ∀ a : ι → Fin k, (∀ i ∉ J, a i = z) → Function.Injective (fun i =&gt; w i (a i)) ∧
+      IsUniformClique E k (Set.range fun i =&gt; w i (a i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db9d211fb2f056a5">
+<h3><a href="#d-db9d211fb2f056a5">TopComb.mem_partialMissingTuples</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_partialMissingTuples {J : Finset ι} {z : Fin k} {w : ι → Fin k → V} :
+    w ∈ partialMissingTuples E J z ↔
+      (∀ i ∈ J, Function.Injective (w i) ∧ univ.image (w i) ∉ E) ∧
+      ∀ a : ι → Fin k, (∀ i ∉ J, a i = z) → Function.Injective (fun i =&gt; w i (a i)) ∧
+        IsUniformClique E k (Set.range fun i =&gt; w i (a i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d04848595fda865a">
+<h3><a href="#d-d04848595fda865a">TopComb.isCompleteMissingTuple_of_mem_partialMissingTuples</a></h3>
+<p>For <code>J = univ</code> the rows form a complete tuple of missing edges.</p><pre class="source" tabindex="0"><code>theorem isCompleteMissingTuple_of_mem_partialMissingTuples {z : Fin k} {w : ι → Fin k → V}
+    (hw : w ∈ partialMissingTuples E univ z) :
+    IsCompleteMissingTuple E k fun i =&gt; univ.image (w i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1326e10bd03c0f7d">
+<h3><a href="#d-1326e10bd03c0f7d">TopComb.possibleVertices</a></h3>
+<p>The vertices that are possible in the row <code>i</code>, if the other rows of <code>w</code> are fixed.</p><pre class="source" tabindex="0"><code>def possibleVertices (E : Set (Finset V)) (J : Finset ι) (z : Fin k) (w : ι → Fin k → V) (i : ι) :
+    Finset V :=
+  univ.filter fun v =&gt; Function.update w i (fun _ =&gt; v) ∈ partialMissingTuples E J z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e75e9678f31e5460">
+<h3><a href="#d-e75e9678f31e5460">TopComb.update_mem_partialMissingTuples_iff</a></h3>
+<p>For <code>i ∉ J</code> only the entry in the column <code>z</code> of the row <code>i</code> matters.</p><pre class="source" tabindex="0"><code>theorem update_mem_partialMissingTuples_iff {J : Finset ι} {z : Fin k} {w : ι → Fin k → V} {i : ι}
+    (hi : i ∉ J) {x : Fin k → V} :
+    Function.update w i x ∈ partialMissingTuples E J z ↔ x z ∈ possibleVertices E J z w i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7547823ef27beb45">
+<h3><a href="#d-7547823ef27beb45">TopComb.update_mem_partialMissingTuples_insert</a></h3>
+<p>A missing edge among the possible vertices is a possible row for <code>insert i J</code>.</p><pre class="source" tabindex="0"><code>theorem update_mem_partialMissingTuples_insert {J : Finset ι} {z : Fin k} {w : ι → Fin k → V}
+    {i : ι} (hi : i ∉ J) {x : Fin k → V}
+    (hx : x ∈ missingEdgeTuples E k (possibleVertices E J z w i)) :
+    Function.update w i x ∈ partialMissingTuples E (insert i J) z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-605428139d257ab2">
+<h3><a href="#d-605428139d257ab2">TopComb.card_partialMissingTuples_insert_ge</a></h3>
+<p>One replacement step: a positive proportion of arrays for <code>J</code> gives a positive proportion of arrays for <code>insert i J</code>.</p><pre class="source" tabindex="0"><code>theorem card_partialMissingTuples_insert_ge {J : Finset ι} {z : Fin k} {i : ι} (hi : i ∉ J)
+    [Nonempty V] {α γ : ℝ} (hα0 : 0 ≤ α) (hγ : 0 ≤ γ)
+    (hS : ∀ S : Finset V, α / 2 * Fintype.card V ≤ S.card →
+      γ * (Fintype.card V : ℝ) ^ k ≤ (missingEdgeTuples E k S).card)
+    (hα : α * ((Fintype.card V : ℝ) ^ k) ^ Fintype.card ι ≤ (partialMissingTuples E J z).card) :
+    γ * (α / 2) * ((Fintype.card V : ℝ) ^ k) ^ Fintype.card ι
+      ≤ (partialMissingTuples E (insert i J) z).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3d6c999614d0cdc">
+<h3><a href="#d-f3d6c999614d0cdc">TopComb.card_partialMissingTuples_empty</a></h3>
+<p>The arrays for <code>J = ∅</code> correspond to the ordered cliques with <code>m</code> vertices.</p><pre class="source" tabindex="0"><code>theorem card_partialMissingTuples_empty (z : Fin k) (A : Finset (ι → V))
+    (hA : ∀ t ∈ A, Function.Injective t ∧ IsUniformClique E k (Set.range t)) :
+    A.card * (Fintype.card V ^ (k - 1)) ^ Fintype.card ι
+      ≤ (partialMissingTuples E (∅ : Finset ι) z).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e26845ef190a2265">
+<h3><a href="#d-e26845ef190a2265">TopComb.exists_isUniformClique_card_ge_of_partialMissingTuples</a></h3>
+<p>The induction over the set <code>J</code> of rows that are missing edges.</p><pre class="source" tabindex="0"><code>theorem exists_isUniformClique_card_ge_of_partialMissingTuples {k : ℕ} (m : ℕ) (z : Fin k)
+    (J : Finset (Fin m)) {α : ℝ} (hα : 0 &lt; α) :
+    ∃ β : ℝ, 0 &lt; β ∧ ∀ {V : Type*} [Fintype V] [DecidableEq V] [Nonempty V] (E : Set (Finset V)),
+      (¬ ∃ τ : Fin m → Finset V, IsCompleteMissingTuple E k τ) →
+      α * ((Fintype.card V : ℝ) ^ k) ^ m ≤ (partialMissingTuples E J z).card →
+      ∃ K : Finset V, IsUniformClique E k (K : Set V) ∧ β * Fintype.card V ≤ K.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f4f9ba3c8de3ad2">
+<h3><a href="#d-5f4f9ba3c8de3ad2">TopComb.exists_isUniformClique_card_ge_of_card_tuples</a></h3>
+<p>Large cliques in hypergraphs without a complete tuple of missing edges, for ordered cliques: if at least <code>α n ^ m</code> of the <code>m</code>-tuples of vertices of a <code>k</code>-uniform hypergraph on <code>n</code> vertices consist of distinct vertices that form a clique, and there is no complete <code>m</code>-tuple of missing edges, then there is a clique with at least <code>β n</code> vertices. The constant <code>β &gt; 0</code> depends only on <code>k</code>, <code>m</code> and <code>α</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isUniformClique_card_ge_of_card_tuples {k : ℕ} (hk : 0 &lt; k) (m : ℕ) {α : ℝ}
+    (hα : 0 &lt; α) :
+    ∃ β : ℝ, 0 &lt; β ∧ ∀ {V : Type*} [Fintype V] (E : Set (Finset V)),
+      (¬ ∃ τ : Fin m → Finset V, IsCompleteMissingTuple E k τ) →
+      ∀ A : Finset (Fin m → V),
+      (∀ t ∈ A, Function.Injective t ∧ IsUniformClique E k (Set.range t)) →
+      α * (Fintype.card V : ℝ) ^ m ≤ A.card →
+      ∃ K : Finset V, IsUniformClique E k (K : Set V) ∧ β * Fintype.card V ≤ K.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L304">Source · L304 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2e2a9e33f088a0b">
+<h3><a href="#d-a2e2a9e33f088a0b">TopComb.exists_isUniformClique_card_ge</a></h3>
+<p>Large cliques in hypergraphs without a complete tuple of missing edges. For all <code>k</code>, <code>m</code> and <code>α &gt; 0</code> there is <code>β &gt; 0</code> such that every <code>k</code>-uniform hypergraph on <code>n ≥ m</code> vertices with at least <code>α C(n, m)</code> cliques with <code>m</code> vertices and without a complete <code>m</code>-tuple of missing edges has a clique with at least <code>β n</code> vertices. This is Lemma 3.1 of arXiv:1903.01068 and Theorem 1.2 of A. F. Holmsen, *Large cliques in hypergraphs with forbidden substructures*, arXiv:1903.00245.</p><pre class="source" tabindex="0"><code>theorem exists_isUniformClique_card_ge (k m : ℕ) {α : ℝ} (hα : 0 &lt; α) :
+    ∃ β : ℝ, 0 &lt; β ∧ ∀ {V : Type*} [Fintype V] (E : Set (Finset V)), m ≤ Fintype.card V →
+      (¬ ∃ τ : Fin m → Finset V, IsCompleteMissingTuple E k τ) →
+      ∀ A : Finset (Finset V),
+      (∀ S ∈ A, S.card = m ∧ IsUniformClique E k (S : Set V)) →
+      α * (Fintype.card V).choose m ≤ A.card →
+      ∃ K : Finset V, IsUniformClique E k (K : Set V) ∧ β * Fintype.card V ≤ K.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L335">Source · L335 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b844020dc2475a20">
+<h3><a href="#d-b844020dc2475a20">TopComb.exists_isUniformClique_card_ge_of_one_lt</a></h3>
+<p>For <code>k ≥ 2</code> the condition <code>n ≥ m</code> of <code>exists_isUniformClique_card_ge</code> is not needed: if <code>n &lt; m</code>, a single vertex is a clique with at least <code>n / m</code> vertices. This is the form in which Lemma 3.1 of arXiv:1903.01068 is stated.</p><pre class="source" tabindex="0"><code>theorem exists_isUniformClique_card_ge_of_one_lt {k : ℕ} (hk : 1 &lt; k) (m : ℕ) {α : ℝ}
+    (hα : 0 &lt; α) :
+    ∃ β : ℝ, 0 &lt; β ∧ ∀ {V : Type*} [Fintype V] (E : Set (Finset V)),
+      (¬ ∃ τ : Fin m → Finset V, IsCompleteMissingTuple E k τ) →
+      ∀ A : Finset (Finset V),
+      (∀ S ∈ A, S.card = m ∧ IsUniformClique E k (S : Set V)) →
+      α * (Fintype.card V).choose m ≤ A.card →
+      ∃ K : Finset V, IsUniformClique E k (K : Set V) ∧ β * Fintype.card V ≤ K.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Combinatorics/CompleteMissingTuples.lean#L381">Source · L381 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/ConvexitySpaces.lean#L44">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.CompleteMissingTuplesCounting/">TopComb.Combinatorics.CompleteMissingTuplesCounting</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AbstractConvexity.FractionalHelly/">TopComb.AbstractConvexity.FractionalHelly</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

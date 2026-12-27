@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shellability and the upper bound theorem · Lectures on polytopes, Lecture 8 · TopComb</title>
+<meta name="description" content="Lecture 8 of “Lectures on Polytopes” (Günter M. Ziegler): the statements formalized in Lean and their differences from the book.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/books/lectures-on-polytopes/chapter-8/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Shellability and the upper bound theorem · Lectures on polytopes, Lecture 8">
+<meta property="og:description" content="Lecture 8 of “Lectures on Polytopes” (Günter M. Ziegler): the statements formalized in Lean and their differences from the book.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/books/lectures-on-polytopes/chapter-8/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Shellability and the upper bound theorem · Lectures on polytopes, Lecture 8">
+<meta name="twitter:description" content="Lecture 8 of “Lectures on Polytopes” (Günter M. Ziegler): the statements formalized in Lean and their differences from the book.">
+<link rel="icon" href="../../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../static/site.css">
+<script defer src="../../../static/site.js"></script>
+<link rel="stylesheet" href="../../../static/temml.css">
+</head>
+<body data-base="../../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../../" class="brand"><img src="../../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../../search/">Search</a>
+<a href="../../../topics/">Topics</a>
+<a href="../../../papers/">Papers</a>
+<a href="../../../books/" aria-current="page">Books</a>
+<a href="../../../literature/">Literature</a>
+<a href="../../../catalogue/">Catalogue</a>
+<a href="../../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../../">TopComb</a><span aria-hidden="true">/</span><a href="../../../books/">Books</a><span aria-hidden="true">/</span><a href="../../../books/lectures-on-polytopes/">Lectures on polytopes</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Lecture 8</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Lectures on polytopes &nbsp; · &nbsp; Lecture 8</span>
+<h1>Shellability and the upper bound theorem</h1>
+<p class="authors">Günter M. Ziegler, <i>Lectures on Polytopes</i></p>
+<div class="status-line"><b>78 formalized statements</b></div>
+<p>Includes the theorem of Bruggesser and Mani (8.11), the upper bound theorem (8.23), the theorems of Kruskal and Katona (8.32) and of Macaulay (8.34) and the <span class="nb"><math alttext="g"><mi>g</mi></math>-</span>theorem (8.35).</p><details class="fold" id="omissions-chapter-8"><summary>Not formalized</summary><p>the remark 8.3(iii) on the weaker condition of Bruggesser and Mani; the triangulation of the cube in 8.9; the pile <code>P_4(7,5,5)</code> in 8.15(3), and the results quoted on p. 244; the remark on p. 260 that 8.30 needs many vertices; the unique expansion with multiset coefficients (p. 265); the closed formula for <code>∂^k(n)</code> (p. 266); the unimodality of f-vectors for <code>d ≤ 15</code> and for <code>d ≤ 19</code>, which the book quotes on p. 272 (it is proved here for <code>d ≤ 10</code>).</p></details><details class="fold differences" id="notes"><summary>Notes on several statements (3)</summary>
+<p class="caption">Conventions and readings that concern more than one statement of the lecture.</p>
+<ol class="difference-list"><li id="difference-55"><div class="dhead"><h3>8.16–8.26 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The library writes the h-polynomial with the coefficients in the opposite order; the form of the book is written out in <a class="lean" href="../../../results/lectures-on-polytopes/d-d6da753d51161740/"><code>page_249_polynomials</code></a>. "Neighborly" without a number means <code>⌊d/2⌋</code>-neighborly. The binomial coefficients in (8.25) and 8.28 are written so that they vanish where the book intends it. In 8.24 and 8.28 the empty face, <code>k = 0</code>, is left out. Theorem 8.23 is for <code>d ≥ 2</code>; Theorem 8.21, Lemma 8.26, Theorem 8.35 and the entries of the h-vector on p. 250 are for <code>d ≥ 1</code>.</p></li><li id="difference-59"><div class="dhead"><h3>8.29–8.31 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>Equality in 8.29 and 8.30 means that all sets of <code>k + 1</code>, respectively <code>k</code>, vertices are faces. The binomial coefficient in 8.30 is <code>binom(n - d + k - 1, k)</code> in natural numbers. In 8.31 there is the condition <code>n &gt; d ≥ 2</code>, for which <code>C_d(n)</code> is defined; <code>n &gt; d</code> follows from the other conditions for a complex of dimension <code>d - 1</code>.</p></li><li id="difference-63"><div class="dhead"><h3>8.36–8.40 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The form of 8.36 with the number of vertices is for <code>d ≥ 2</code>, and so is 8.38. The matrix <code>M_7</code> has 4 rows and 8 columns. For <code>d = 9</code> the inequalities of 8.39 do not determine the steps between <code>f_4</code>, <code>f_5</code> and <code>f_6</code>; they follow from the matrix <code>M_9</code>. The existence of the polytopes in 8.40 uses that every M-sequence is a g-vector.</p></li></ol></details><label class="filter">Find a statement<input type="search" data-filter placeholder="Number or Lean name"></label>
+<section class="entry" data-item id="row-314">
+<h2>8.1 Definition, shellings, p. 233</h2>
+<div class="st"><p>A list <span class="m">l</span> is a shelling of a complex <span class="m">K</span> if it lists the maximal cells of <span class="m">K</span> without repetition, and if every cell <span class="m">a</span> of the list has a shelling <span class="m">next a</span> of its boundary such that the intersection of the boundary of <span class="m">a</span> with the union of the preceding cells is the union of the cells in an initial part of <span class="m">next a</span>. The intersection contains the empty cell, so the initial part is not empty if <span class="m">a</span> is not the first cell of the list.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b93fe8b266678eca/">definition_8_1 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-50"><div class="dhead"><h3>8.1 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The definition is for complexes that need not be pure, given as partially ordered sets of cells with an empty cell.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-315">
+<h2>8.2 Example (i), points and graphs, p. 234</h2>
+<div class="st"><p>Complexes of dimension zero. If the maximal cells are points, then every order of them is a shelling.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-7552156e79d99d07/">example_8_2_i_points →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-c9812b01d111a14d/">example_8_2_i_graphs →</a>
+<p class="doc">Graphs.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-6d2c769c5419fe93/">example_8_2_i_orders →</a>
+<p class="doc">The shelling orders of a graph without isolated vertices.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-51"><div class="dhead"><h3>8.2, 8.20 and 8.22 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The planar complexes and the octahedron are given by the vertex sets of their faces. In (i) there is at least one edge, in the criterion for orders there are no isolated vertices, and purity is stated separately, since the shellings of the library are not restricted to pure complexes.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-316">
+<h2>8.2 Example (ii), planar complexes, p. 234</h2>
+<div class="st"><p>The first complex. The first two triangles are a shelling of the complex that they generate, but the whole complex is not shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-0ca330460068902f/">example_8_2_ii_first →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-f3885ee1f2f85ef0/">example_8_2_ii_second →</a>
+<p class="doc">The second complex.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-01eeebf9e23fd043/">example_8_2_ii_third →</a>
+<p class="doc">The third complex.</p></details><p class="caption"><a href="#difference-51">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-317">
+<h2>8.2 Example (iii), simplices, p. 234</h2>
+<div class="st"><p>Every order of the facets of a simplex is a shelling of its boundary complex.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-62d3da71d5da3514/">example_8_2_iii →</a></p>
+<p class="caption"><a href="#difference-51">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-318">
+<h2>8.2 Example (iv), cubes, p. 234</h2>
+<div class="st"><p>Every order of the facets of the cube <span class="m">[-1, 1]ⁿ</span> in which the first facet <span class="m">F</span> and the last facet <span class="m">F&#x27;</span> satisfy <span class="m">F&#x27; = -F</span> is a shelling of the boundary complex.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-33473970666e7031/">example_8_2_iv →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-5119bb9caedcaed8/">example_8_2_iv_facets →</a>
+<p class="doc">The facets of the cube are the <code>2 n</code> sets given by <code>x j = ±1</code>.</p></details><p class="caption"><a href="#difference-51">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-319">
+<h2>8.3 Remark, part (i), p. 234</h2>
+<div class="st"><p>The boundary complex of every face of a polytope is shellable, so the condition on the boundary of the first facet in Definition 8.1 holds automatically.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-08f3bff0c70068ce/">remark_8_3_i →</a></p>
+</section>
+<section class="entry" data-item id="row-320">
+<h2>8.2 (v) Example, piles of cubes, p. 234</h2>
+<div class="st"><p>The pile of cubes in the box <span class="m">∏ [0, z i]</span>, <span class="m">z i ≥ 1</span>, is shellable, and the lexicographic order of the little cubes is a shelling. Here <span class="m">l</span> is the list of all <span class="m">k</span> with <span class="m">k i &lt; z i</span> in lexicographic order, and <span class="m">pileCell</span> is the unit cube with the smallest vertex <span class="m">k</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-9824fcb31683a0d9/">example_8_2_v →</a></p>
+<p class="caption"><a href="#difference-51">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-321">
+<h2>8.3 Remark, part (ii), simplicial complexes, p. 235</h2>
+<div class="st"><p>Condition 8.1(ii′) (p. 235). Let <span class="m">K</span> be a finite simplicial complex that is pure of dimension <span class="m">k</span>, and let <span class="m">F 1, …, F t</span> be its facets without repetition. The list is a shelling in the sense of Definition 8.1 if and only if for all <span class="m">i &lt; j</span> there is <span class="m">l &lt; j</span> such that <span class="m">F i ∩ F j ⊆ F l ∩ F j</span> and <span class="m">F l ∩ F j</span> has <span class="m">k</span> elements, that is, is a facet of <span class="m">F j</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-cf6e7c97879ef6b4/">remark_8_3_ii →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-f3ba1ed72a2958e6/">remark_8_3_ii_pure →</a>
+<p class="doc">Condition 8.1(ii′), first form (p. 235).</p></details></section>
+<section class="entry" data-item id="row-322">
+<h2>8.4 (i) Example, polygons, p. 235</h2>
+<div class="st"><p>And the remark after Definition 8.5. Every polytopal subdivision of a polytope of dimension two is extendably shellable. In particular it is shellable; its maximal cells have dimension two.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-106f19182a26088a/">example_8_4_i →</a></p>
+</section>
+<section class="entry" data-item id="row-323">
+<h2>8.4 (ii) Example, 3-polytopes, p. 235</h2>
+<div class="st"><p>And the remark after Definition 8.5. The boundary of every polytope of dimension three is extendably shellable, and in particular shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b39f5c12e8f10592/">example_8_4_ii →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-c567478ce504d4ec/">example_8_4_ii_last →</a>
+<p class="doc">With a prescribed last facet.</p></details></section>
+<section class="entry" data-item id="row-324">
+<h2>8.5 Definition, p. 235</h2>
+<div class="st"><p>With partial shellings. The complex <span class="m">K</span> is extendably shellable if every list of maximal cells of <span class="m">K</span> that is a shelling of the subcomplex generated by them is the beginning of a shelling of <span class="m">K</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f35a3fb68f21457c/">definition_8_5 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-b4cc1b367308e404/">definition_8_5_subcomplex →</a>
+<p class="doc">With subcomplexes.</p></details></section>
+<section class="entry" data-item id="row-325">
+<h2>Cubes and simplices, p. 235</h2>
+<div class="st"><p>Cubes are extendably shellable (p. 235, Exercise 8.1(i)): the boundary of every polytope of the combinatorial type of the cube <span class="m">[-1, 1]ⁿ</span> is extendably shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3e141b250f0ff6c4/">page_235_cubes →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-4dce8c7da9ea791a/">page_235_simplices →</a>
+<p class="doc">Simplices are extendably shellable (Example 8.2(iii), p. 234, with Definition 8.5, p. 235).</p></details></section>
+<section class="entry" data-item id="row-326">
+<h2>8.6 Lemma, p. 236</h2>
+<div class="st"><p>The pile of cubes <span class="m">P₃(9, 9, 4)</span> is not extendably shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-64fd2c572ff479b0/">lemma_8_6 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-38"><div class="dhead"><h3>8.6 and 8.15 (proof)</h3><span class="kind kind-proof" title="The proof follows a different argument than the book.">Different proof</span></div><p>The book gives the partial shelling of 8.6 by a figure. Here the 324 cubes and the order of 226 of them are given by a list. In the proof of 8.15 for <code>(7,7,3)</code> the partial shelling starts with the upper facet, which the book adds at the end: the other five facets with which the book begins do not form a partial shelling in any order, because each side facet meets the others in polygons without a common edge. The set of facets and the conclusion are those of the book.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-327">
+<h2>Stars and links, p. 237</h2>
+<div class="st"><p>Stars and links (p. 237). The star of the vertex <span class="m">v</span> consists of the cells that contain <span class="m">v</span>, and their faces; the link consists of the cells of the star that do not contain <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-6919ef95d9122d4f/">page_237_star_link →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-44eab57914cd00e6/">page_237_pure →</a>
+<p class="doc">Stars and links in pure complexes (p. 237).</p></details></section>
+<section class="entry" data-item id="row-328">
+<h2>8.7 Lemma, p. 237</h2>
+<div class="st"><p>Stars. Let <span class="m">l</span> be a shelling of the simplicial complex <span class="m">K</span>. The facets that contain the vertex <span class="m">v</span>, in the order of <span class="m">l</span>, are a shelling of the star of <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b30e0f90f4fd4012/">lemma_8_7_star →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-a01aea13dfbe056c/">lemma_8_7_link →</a>
+<p class="doc">Links.</p></details></section>
+<section class="entry" data-item id="row-329">
+<h2>8.8 Theorem, nonshellable triangulations, p. 237</h2>
+<div class="st"><p>A tetrahedron has a triangulation that is not shellable (Theorem 8.8, p. 237). This holds for every three-dimensional simplex <span class="m">P</span>: there is a finite complex of simplices with the support <span class="m">P</span> that is not shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-7fb9a04b95c3ab34/">theorem_8_8 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-40"><div class="dhead"><h3>8.8 (proof)</h3><span class="kind kind-proof" title="The proof follows a different argument than the book.">Different proof</span></div><p>The book proves 8.8 by Example 8.9, a triangulation of the cube. Here the ball of Rudin is realized with integral coordinates, in a tetrahedron and in convex position. That no tetrahedron can be removed is an addition to the printed text; it is stated for combinatorial balls.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-330">
+<h2>8.8 Theorem, the ball of Rudin, p. 237</h2>
+<div class="st"><p>Rudin's triangulation (p. 237, after Theorem 8.8): a triangulation of a tetrahedron with <span class="m">14</span> vertices and <span class="m">41</span> tetrahedra, all vertices on the boundary of the large tetrahedron, that is not shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-1228f7f115defaf6/">theorem_8_8_rudin →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-3c77b0d8351ba3d6/">theorem_8_8_removal →</a>
+<p class="doc">A stronger property (an addition to Theorem 8.8, p. 237): the abstract complex of Rudin's triangulation is a combinatorial ball, and the complex of any <code>40</code> of the <code>41</code> …</p></details><p class="caption"><a href="#difference-40">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-331">
+<h2>The complex of a polytope and its boundary, p. 239</h2>
+<div class="st"><p>The complex of a polytope and its boundary complex (p. 239). The complex of all faces of a polytope is shellable if and only if the complex of the proper faces is shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-6d1eccdc1f6a89b9/">page_239_boundary →</a></p>
+</section>
+<section class="entry" data-item id="row-332">
+<h2>8.10 Lemma, reversal, p. 240</h2>
+<div class="st"><p>The reverse of a shelling of the boundary complex of a polytope is a shelling.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-0508614801ece6fa/">lemma_8_10 →</a></p>
+</section>
+<section class="entry" data-item id="row-333">
+<h2>8.11 Theorem of Bruggesser and Mani, p. 240</h2>
+<div class="st"><p>The theorem of Bruggesser and Mani. The boundary complex of a polytope is shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-c659d729ae91f6ad/">theorem_8_11 →</a></p>
+</section>
+<section class="entry" data-item id="row-334">
+<h2>8.12 Theorem, p. 240</h2>
+<div class="st"><p>Let <span class="m">x</span> be a point outside a polytope <span class="m">P</span> of the same dimension as the space. The boundary complex of <span class="m">P</span> has a shelling that begins with the facets visible from <span class="m">x</span>. It is not necessary that <span class="m">x</span> is in general position.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-78652d66f74cb296/">theorem_8_12 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-52"><div class="dhead"><h3>8.12 (more general)</h3><span class="kind kind-version" title="A stronger, weaker or restricted form of the printed statement.">Version</span></div><p>The point need not be in general position.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-335">
+<h2>Visible facets, p. 241</h2>
+<div class="st"><p>Visible faces (p. 241). Let <span class="m">x</span> be a point outside the polytope <span class="m">P</span>. A nonempty face <span class="m">F</span> of <span class="m">P</span> is visible from <span class="m">x</span> if and only if some affine function is not positive on <span class="m">P</span>, zero on <span class="m">F</span> and positive at <span class="m">x</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-687dbb9b8e2c3394/">page_241_visible →</a></p>
+</section>
+<section class="entry" data-item id="row-336">
+<h2>Line shellings, p. 242</h2>
+<div class="st"><p>Line shellings (p. 242), by the parameters of the points where the line meets the affine hulls of the facets. Let <span class="m">l</span> be a list of all facets of <span class="m">P</span>, and let the line through the relative interior point <span class="m">x₀</span> in the direction <span class="m">c</span> meet the affine hull of every facet <span class="m">F</span> in the point with the parameter <span class="m">t F</span>. If the facets with <span class="m">t F &gt; 0</span> come first and the parameters increase in both parts of the list, then <span class="m">l</span> is a shelling of the boundary complex.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-2962f0414e13802b/">page_242_line_shelling →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-a60d896d7f7fc832/">page_242_line_shelling_general →</a>
+<p class="doc">Line shellings (p. 242), including lines that are parallel to a facet: the facets are ordered by decreasing inverse parameters, that is, by the values at <code>c</code> of their …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-bf1fc09e8da5fc1b/">page_242_visible_first →</a>
+<p class="doc">The visible facets in a line shelling (pp. 240–242).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-9426a8caa74acf8e/">page_242_reversed →</a>
+<p class="doc">Reversed lines (pp. 242–243).</p></details></section>
+<section class="entry" data-item id="row-337">
+<h2>8.13 Corollary, p. 243</h2>
+<div class="st"><p>The first part. For two different facets <span class="m">F</span> and <span class="m">F&#x27;</span> of a polytope there is a line shelling of the boundary complex in which <span class="m">F</span> is the first and <span class="m">F&#x27;</span> the last facet.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-544ae5785f1753ee/">corollary_8_13_facets →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-fa1e7c4b6df76fe9/">corollary_8_13_line →</a>
+<p class="doc">The lines of the first part.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-ca2d53f9830add09/">corollary_8_13_vertex →</a>
+<p class="doc">The second part.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-53"><div class="dhead"><h3>8.13 (difference)</h3></div><p>The two facets are different. The direction of the line is as close as wanted to that of the line through given points of their relative interiors.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-338">
+<h2>8.14 Corollary, p. 243</h2>
+<div class="st"><p>Every Schlegel diagram is shellable (Corollary 8.14, p. 243).</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-351d6c1d1754fe74/">corollary_8_14 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-679935f46fbc1f02/">corollary_8_14_regular →</a>
+<p class="doc">Every regular subdivision of a polytope is shellable (Corollary 8.14, p. 243).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-8b1e27a805631741/">corollary_8_14_order →</a>
+<p class="doc">The shelling of a Schlegel diagram (Corollary 8.14, p. 243, proof).</p></details></section>
+<section class="entry" data-item id="row-339">
+<h2>8.8 Theorem with 8.14, p. 243</h2>
+<div class="st"><p>A triangulation of a tetrahedron that is not a regular subdivision (Theorem 8.8, p. 237, with Corollary 8.14, p. 243): regular subdivisions are shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8e11ef83e09fcbea/">theorem_8_8_not_regular →</a></p>
+<p class="caption"><a href="#difference-40">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-340">
+<h2>8.15 Theorem, p. 243</h2>
+<div class="st"><p>Not all polytopes of dimension four are extendably shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-a906ce6ed6cf74c0/">theorem_8_15 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-29a195174e24a8e8/">theorem_8_15_seven →</a>
+<p class="doc">With part (2) of the proof (p. 244).</p></details><p class="caption"><a href="#difference-38">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-341">
+<h2>8.15 Theorem, large piles, p. 244</h2>
+<div class="st"><p>Part (1) of the proof (p. 244). Let <span class="m">P</span> be a polytope of dimension four whose boundary contains an isomorphic copy of the pile <span class="m">P₃(9, 9, 4)</span>: there is an isomorphism <span class="m">φ</span> of the face poset of the pile with a subcomplex of the boundary. Then the boundary of <span class="m">P</span> is not extendably shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8484903f49775a96/">theorem_8_15_pile →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-1e47381b967e49ff/">theorem_8_15_large →</a>
+<p class="doc">Part (1) of the proof (p. 244).</p></details><p class="caption"><a href="#difference-38">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-342">
+<h2>8.16 Definition, the f-vector, p. 245</h2>
+<div class="st"><p>The entries of the f-vector of a simplicial complex: <span class="m">f<sub>-1</sub> = 1</span>, and <span class="m">f<sub>i</sub></span> is the number of the faces with <span class="m">i + 1</span> vertices.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-fbafb66234048725/">definition_8_16 →</a></p>
+</section>
+<section class="entry" data-item id="row-343">
+<h2>8.17 Corollary, the formula of Euler and Poincaré, p. 246</h2>
+<div class="st"><p>The Euler–Poincaré formula. The numbers <span class="m">f<sub>i</sub></span> of the faces of a nonempty polytope of dimension <span class="m">d</span> satisfy <span class="m">f<sub>0</sub> - f<sub>1</sub> + ⋯ + (-1)<sup>d-1</sup> f<sub>d-1</sub> = 1 - (-1)<sup>d</sup></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-7cb3eb4daf999e6c/">corollary_8_17 →</a></p>
+</section>
+<section class="entry" data-item id="row-344">
+<h2>Euler characteristics (proof of 8.17), p. 246</h2>
+<div class="st"><p>The Euler characteristic is additive (p. 246).</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b015343ed4acb533/">page_246_additive →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-d1a56e53f80900c0/">page_246_polytope →</a>
+<p class="doc">The complex of all faces of a polytope (p. 246) has reduced Euler characteristic zero.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-1c07dbd3cd6710b7/">page_246_boundary →</a>
+<p class="doc">The boundary complex of a polytope of dimension <code>d</code> (p. 246) has reduced Euler characteristic <code>(-1)^(d-1) = -(-1)^d</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-8dc8dabea5210d4b/">page_246_partial_shelling →</a>
+<p class="doc">Partial shellings (p. 246).</p></details></section>
+<section class="entry" data-item id="row-345">
+<h2>Restriction sets, p. 247</h2>
+<div class="st"><p>Restriction sets (p. 247). Let <span class="m">F 1, …, F s</span> be a shelling of a pure simplicial complex, and let <span class="m">R j</span> be the set of the vertices <span class="m">v</span> of <span class="m">F j</span> such that <span class="m">F j \ {v}</span> lies in a preceding facet. The faces, with the empty face, are partitioned into the intervals from <span class="m">R j</span> to <span class="m">F j</span>, and the faces in the <span class="m">j</span>-th interval are those that do not lie in a preceding facet.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-864fec54152bfae8/">page_247_restriction →</a></p>
+</section>
+<section class="entry" data-item id="row-346">
+<h2>Partitionable complexes, p. 247</h2>
+<div class="st"><p>Partitionable complexes (p. 247). A complex is partitionable if there are intervals from <span class="m">R j</span> to <span class="m">F j</span>, whose upper ends are faces with <span class="m">d</span> elements, such that every face and the empty face lies in exactly one of them.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-bee3f6da98fac795/">page_247_partitionable →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-d71df0532ab2f726/">page_247_one_part_for_each_facet →</a>
+<p class="doc">Partitionable complexes (p. 247): the partition has exactly one interval for each facet.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-18da85dfd0806914/">page_247_shellable →</a>
+<p class="doc">Shellable complexes are partitionable (p. 247).</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-54"><div class="dhead"><h3>Partitionable complexes (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The empty face is included, as in the book; a complex without faces is excluded in <a class="lean" href="../../../results/lectures-on-polytopes/d-18da85dfd0806914/"><code>page_247_shellable</code></a>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-347">
+<h2>The f-vector and the h-vector of a partition, p. 248</h2>
+<div class="st"><p>The f-vector of a partitionable complex (p. 248): <span class="m">f<sub>k-1</sub></span> is the sum of the binomial coefficients of <span class="m">d - |R j|</span> over <span class="m">k - |R j|</span>, for the parts with <span class="m">|R j| ≤ k</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-2394e827013d7c40/">page_248_f_vector →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-fe55ae4ffd9c59fa/">page_248_h_vector →</a>
+<p class="doc">The h-vector of a partitionable complex (p. 248): <code>h_i</code> is the number of the parts with <code>|R j| = i</code>.</p></details></section>
+<section class="entry" data-item id="row-348">
+<h2>A shellable example, p. 248</h2>
+<div class="st"><p>The example on p. 248: the edges in the given order are a shelling, and the restriction sets are the least elements of the parts.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8619683a9f6996ae/">page_248_example_shelling →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-ca12ef1d0e3e78f3/">page_248_example_partition →</a>
+<p class="doc">The example on p. 248: the seven parts are a partition of the faces of the graph.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-78d5cdcd90d9749f/">page_248_example_vectors →</a>
+<p class="doc">The example on p. 248: the graph has the f-vector <code>(1, 6, 7)</code> and the h-vector <code>(1, 4, 2)</code>.</p></details></section>
+<section class="entry" data-item id="row-349">
+<h2>The f-polynomial and the h-polynomial, p. 249</h2>
+<div class="st"><p>The f-polynomial and the h-polynomial (p. 249). With <span class="m">f(x) = ∑ i, f<sub>i-1</sub> x<sup>d-i</sup></span> and <span class="m">h(x) = ∑ i, h<sub>i</sub> x<sup>d-i</sup></span> one has <span class="m">f(x) = h(x + 1)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-d6da753d51161740/">page_249_polynomials →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-08d47edcc2d46e88/">page_249_f_of_h →</a>
+<p class="doc">The f-vector in terms of the h-vector (p. 249): <code>f_(k-1) = ∑ i ≤ k, binom (d-i) (k-i) h_i</code> for <code>k ≤ d</code>.</p></details></section>
+<section class="entry" data-item id="row-350">
+<h2>An example that is not shellable, p. 249</h2>
+<div class="st"><p>The example on p. 249: the four parts are a partition of the faces of the graph.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-e60aaf2629af78ea/">page_249_example_partition →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-474438b94f33e914/">page_249_example →</a>
+<p class="doc">The example on p. 249: a triangle and a disjoint edge form a partitionable graph that is not shellable, with the f-vector <code>(1, 5, 4)</code> and the h-vector <code>(1, 3, 0)</code>.</p></details></section>
+<section class="entry" data-item id="row-351">
+<h2>8.18 Definition, the h-vector, p. 250</h2>
+<div class="st"><p>The entries of the h-vector of a simplicial complex of dimension <span class="m">d - 1</span> are <span class="m">h<sub>k</sub> = ∑ i ≤ k, (-1)<sup>k-i</sup> binom (d-i) (d-k) f<sub>i-1</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-4eb3ec2189e959fe/">definition_8_18 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-bf6130394106c07b/">page_250_entries →</a>
+<p class="doc">Entries of the h-vector (p. 250): <code>h_0 = 1</code>, <code>h_1 = f_0 - d</code>, and <code>h_d</code> is the alternating sum of the entries of the f-vector; the sum of all entries is <code>f_(d-1)</code>.</p></details></section>
+<section class="entry" data-item id="row-352">
+<h2>8.19 Theorem, p. 250</h2>
+<div class="st"><p>The first part. The h-vector of a partitionable complex is nonnegative.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3e2f7936ac551e17/">theorem_8_19_partitionable →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-57194cfdee8b73a2/">theorem_8_19_shellable →</a>
+<p class="doc">The second part.</p></details></section>
+<section class="entry" data-item id="row-353">
+<h2>Stanley's difference table, p. 250</h2>
+<div class="st"><p>Stanley's trick (p. 250). The difference table for the numbers <span class="m">f<sub>-1</sub>, f<sub>0</sub>, …</span> of the faces of a simplicial complex contains the h-vector in its row <span class="m">d + 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-190f2be4448b7c8e/">page_250_difference_table →</a></p>
+</section>
+<section class="entry" data-item id="row-354">
+<h2>8.20 Examples, p. 251</h2>
+<div class="st"><p>The table for the f-vector <span class="m">(1, 6, 7)</span> of the graph on p. 248: its rows are <span class="m">1</span>, then <span class="m">1, 6</span>, then <span class="m">1, 5, 7</span>, and the h-vector <span class="m">(1, 4, 2)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-c19d91ffc41610ce/">example_8_20_i →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-766b3711e3693e15/">example_8_20_ii →</a>
+<p class="doc">Examples 8.20(ii) and 8.22 (pp. 251–253).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-cd8cdcc72e8b2144/">example_8_20_iii →</a>
+<p class="doc">A simplex of dimension five with six further isolated vertices has the f-vector <code>(1, 12, 15, 20, 15, 6, 1)</code> and the h-vector <code>(1, 6, -30, 60, -60, 30, -6)</code>.</p></details><p class="caption"><a href="#difference-51">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-355">
+<h2>8.21 Theorem, the equations of Dehn and Sommerville, p. 252</h2>
+<div class="st"><p>The Dehn–Sommerville equations. The h-vector of the boundary complex of a simplicial polytope of dimension <span class="m">d ≥ 1</span> satisfies <span class="m">h<sub>k</sub> = h<sub>d-k</sub></span> for <span class="m">0 ≤ k ≤ d</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-cc780cd733b12936/">theorem_8_21 →</a></p>
+</section>
+<section class="entry" data-item id="row-356">
+<h2>8.22 Example, the octahedron, p. 252</h2>
+<div class="st"><p>The order <span class="m">123, 126, 135, 156, 234, 246, 345, 456</span> of the facets of the octahedron is a shelling, with the restriction sets <span class="m">∅, 6, 5, 56, 4, 46, 45, 456</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-97d96513429a19cf/">example_8_22_shelling →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-2b8f863618029879/">example_8_22_reversed →</a>
+<p class="doc">The reversed order.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-a351d19e142d8e9d/">example_8_22_complements →</a>
+<p class="doc">The restriction sets in the reversed shelling are the complements in the facets of the restriction sets in the shelling.</p></details><p class="caption"><a href="#difference-51">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-357">
+<h2>Ridges and facets, p. 252</h2>
+<div class="st"><p>The first Dehn–Sommerville equation (p. 252): <span class="m">2 f<sub>d-2</sub> = d f<sub>d-1</sub></span> for the simplicial polytopes of dimension <span class="m">d ≥ 2</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f6e85de8accc4667/">page_252_ridges_and_facets →</a></p>
+</section>
+<section class="entry" data-item id="row-358">
+<h2>The equations of Dehn and Sommerville for the f-vector, p. 253</h2>
+<div class="st"><p>The equations <span class="m">h<sub>k</sub> = h<sub>d-k</sub></span> written out (p. 253), the first form: both sides are expanded in terms of the numbers of faces.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3d26aecb9acaccd9/">page_253_expanded_form →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-8883d479c97bfeff/">page_253_elegant_form →</a>
+<p class="doc">The second form of the equations (p. 253): <code>f_(k-1) = ∑_{i = k}^d (-1)^(d-i) binom i k f_(i-1)</code> for <code>0 ≤ k ≤ d</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-d408059a9681f6b8/">page_253_forms_equivalent →</a>
+<p class="doc">For every simplicial complex, the equations <code>h_k = h_(d-k)</code> for all <code>k ≤ d</code> are equivalent to the equations of the second form for all <code>k ≤ d</code> (p. 253).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-0b21094de08cf839/">page_253_euler_poincare →</a>
+<p class="doc">The equation for <code>k = 0</code> is the formula of Euler and Poincaré (p. 253): <code>∑_{i = 1}^d (-1)^(i-1) f_(i-1) = 1 - (-1)^d</code>.</p></details></section>
+<section class="entry" data-item id="row-359">
+<h2>Independence and completeness, p. 253</h2>
+<div class="st"><p>Independence (p. 253). The Dehn–Sommerville equations for <span class="m">0 ≤ k &lt; d / 2</span>, whose number is <span class="m">⌊(d+1)/2⌋</span>, are linearly independent as conditions on <span class="m">(f<sub>-1</sub>, …, f<sub>d-1</sub>)</span>. The row <span class="m">dehnSommervilleRow ℚ d k</span> contains the coefficients of <span class="m">h<sub>k</sub> - h<sub>d-k</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b987ebc3bd3def2f/">page_253_linearIndependent →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-04e828fee9939f9f/">page_253_row →</a>
+<p class="doc">The meaning of <code>dehnSommervilleRow</code>: its product with the f-vector is <code>h_k - h_(d-k)</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-412d39a770ef71d6/">page_253_complete →</a>
+<p class="doc">Completeness (p. 253, quoted there from Grünbaum's book).</p></details></section>
+<section class="entry" data-item id="row-360">
+<h2>8.23 Theorem, the upper bound theorem, inequality, p. 254</h2>
+<div class="st"><p>The inequality (p. 254), the upper bound theorem of McMullen. A polytope of dimension <span class="m">d ≥ 2</span> with <span class="m">n = N + 1</span> vertices has for every <span class="m">k ≤ d - 1</span> at most as many faces of dimension <span class="m">k</span> as the cyclic polytope of dimension <span class="m">d</span> with <span class="m">n</span> vertices.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f89c2644f4a6063e/">theorem_8_23_inequality →</a></p>
+</section>
+<section class="entry" data-item id="row-361">
+<h2>8.23 Theorem, equality, p. 254</h2>
+<div class="st"><p>The case of equality (p. 254). Let <span class="m">P</span> be a polytope of dimension <span class="m">d ≥ 2</span> with <span class="m">n = N + 1</span> vertices. If <span class="m">P</span> has for one <span class="m">k</span> with <span class="m">⌊d/2⌋ ≤ k ≤ d</span> as many faces of dimension <span class="m">k - 1</span> as the cyclic polytope, then <span class="m">P</span> is neighborly.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f40bd9876af12276/">theorem_8_23_equality →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-9983ec2110fbd1ee/">page_255_equality_simplicial →</a>
+<p class="doc">A supplement to Theorem 8.23: if equality holds for one <code>k</code> with <code>⌊d/2⌋ &lt; k ≤ d</code>, then <code>P</code> is also simplicial (p. 255: the neighborly polytopes that are not simplicial …</p></details></section>
+<section class="entry" data-item id="row-362">
+<h2>The face numbers of cyclic polytopes, p. 254</h2>
+<div class="st"><p>The number of the faces of dimension <span class="m">k</span> of the cyclic polytope.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-d74bdd4db55e3015/">page_254_cyclic_faces →</a></p>
+</section>
+<section class="entry" data-item id="row-363">
+<h2>Neighborly polytopes, p. 254</h2>
+<div class="st"><p>The simple upper bound (p. 254): <span class="m">f<sub>k-1</sub> ≤ binom n k</span> for every polytope with <span class="m">n</span> vertices.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f5709dc85da90733/">page_254_bound →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-de6931aaa32f995f/">page_254_bound_equality →</a>
+<p class="doc">The simple upper bound, the case of equality (p. 254): for <code>1 ≤ k ≤ n</code> equality holds if and only if the polytope is <code>k</code>-neighborly.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-8cbb010a968e5f1b/">page_255_neighborly_fvector →</a>
+<p class="doc">The f-vector of the neighborly simplicial polytopes (p. 255): it is that of the cyclic polytope of the same dimension with the same number of vertices.</p></details></section>
+<section class="entry" data-item id="row-364">
+<h2>8.24 Lemma, perturbation, p. 254</h2>
+<div class="st"><p>The vertices <span class="m">v</span> of a polytope <span class="m">P</span> of dimension <span class="m">d</span> can be moved to points <span class="m">g v</span> at distance less than any <span class="m">ε &gt; 0</span> from <span class="m">v</span> such that the points <span class="m">g v</span> are the vertices of a simplicial polytope <span class="m">P&#x27;</span> with the same affine hull and <span class="m">f<sub>k-1</sub>(P) ≤ f<sub>k-1</sub>(P&#x27;)</span> for all <span class="m">1 ≤ k ≤ d</span>. For a <span class="m">P</span> that is not simplicial the perturbation can be chosen such that all these inequalities with <span class="m">k &gt; ⌊d/2⌋</span> are strict.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-09e65616693d6b97/">lemma_8_24 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-56"><div class="dhead"><h3>8.24 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The lemma states that there are suitable perturbations; not every small perturbation has the property.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-365">
+<h2>8.26 Lemma, inequality, p. 255</h2>
+<div class="st"><p>The inequality (p. 255). The h-vector of the boundary complex of a simplicial polytope of dimension <span class="m">d ≥ 1</span> with <span class="m">n</span> vertices satisfies <span class="m">h<sub>k</sub> ≤ binom (n - d - 1 + k) k</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b1ce5adcaf273f8f/">lemma_8_26_inequality →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-57"><div class="dhead"><h3>8.26 (difference)</h3></div><p>The case of equality is for polytopes with at least <code>d + 2</code> vertices. For a simplex equality holds for all <code>k ≤ d</code>, by <a class="lean" href="../../../results/lectures-on-polytopes/d-9753dd985788361b/"><code>lemma_8_26_simplex</code></a>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-366">
+<h2>(8.25), p. 255</h2>
+<div class="st"><p><span class="m">f<sub>k-1</sub></span> is the sum over <span class="m">0 ≤ i ≤ d / 2</span> of <span class="m">(binom (d-i) (k-i) + binom i (k-d+i)) h<sub>i</sub></span>, where one half of the term for <span class="m">i = d / 2</span> is taken if <span class="m">d</span> is even. <span class="m">halfSum d</span> denotes this sum. The binomial coefficients are written with the lower entry <span class="m">d - k</span>, so that they vanish for <span class="m">i &gt; k</span> and for <span class="m">i &lt; d - k</span>; the formula holds for all <span class="m">k ≤ d</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3fa5e66cb23ad185/">formula_8_25 →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-9985a11d88eb0c71/">page_255_half_determines →</a>
+<p class="doc">The first half of the f-vector determines the f-vector (p. 255): if two simplicial polytopes of dimension <code>d</code> have the same numbers <code>f_(i-1)</code> for <code>i ≤ d / 2</code>, then they …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-f86719a9e06026c8/">page_255_halfSum_odd →</a>
+<p class="doc">The sum with one half of the last term (p. 255), for odd <code>d</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-c323c2944d53b346/">page_255_halfSum_even →</a>
+<p class="doc">The sum with one half of the last term (p. 255), for even <code>d</code>.</p></details></section>
+<section class="entry" data-item id="row-367">
+<h2>8.26 Lemma, equality, p. 255</h2>
+<div class="st"><p>The case of equality (p. 255). Let <span class="m">P</span> be a simplicial polytope of dimension <span class="m">d ≥ 1</span> with <span class="m">n ≥ d + 2</span> vertices. The equation <span class="m">h<sub>k</sub> = binom (n - d - 1 + k) k</span> holds for all <span class="m">k ≤ l</span> if and only if <span class="m">l ≤ ⌊d/2⌋</span> and <span class="m">P</span> is <span class="m">l</span>-neighborly. For a simplex see <code>lemma_8_26_simplex</code>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f118e81c2b4ce892/">lemma_8_26_equality →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-9753dd985788361b/">lemma_8_26_simplex →</a>
+<p class="doc">For a simplex, <code>n = d + 1</code>, the equation of Lemma 8.26 holds for all <code>k ≤ d</code> (p. 255); so the equivalence of <code>lemma_8_26_equality</code> needs at least <code>d + 2</code> vertices.</p></details><p class="caption"><a href="#difference-57">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-368">
+<h2>(8.27), p. 256</h2>
+<div class="st"><p>A) (p. 256), for every finite simplicial complex <span class="m">K</span> and all <span class="m">d</span> and <span class="m">k</span>: <span class="m">∑<sub>v</sub> h<sub>k</sub>(link v) = (k + 1) h<sub>k+1</sub>(K) + (d + 1 - k) h<sub>k</sub>(K)</span>, where the h-vector of <span class="m">K</span> is taken for the dimension <span class="m">d</span> and those of the links for the dimension <span class="m">d - 1</span>. The proof does not use a shelling.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-a36fa6952dc3e099/">formula_8_27a_complex →</a></p>
+<details><summary>5 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-a59e24dda1500319/">formula_8_27a →</a>
+<p class="doc">A) (p. 256) for the boundary complex of a polytope of dimension <code>d + 1</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-208fe45501732d72/">inequality_8_27b →</a>
+<p class="doc">B) (p. 257): <code>∑_v h_k(link v) ≤ n h_k(∂P)</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-d584039b599a694e/">equality_8_27b →</a>
+<p class="doc">The case of equality in (8.27b) (p. 257): equality holds for all <code>k ≤ l</code> if and only if <code>P</code> is <code>(l + 1)</code>-neighborly, <code>l &lt; dim P</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-058c7a7a81a4c3ca/">inequality_8_27 →</a>
+<p class="doc"><code>(k + 1) h_(k+1) ≤ (n - d + k) h_k</code> for a simplicial polytope of dimension <code>d ≥ 1</code> with <code>n</code> vertices.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-ba534a71b79a087c/">equality_8_27 →</a>
+<p class="doc">The case of equality in (8.27) (p. 257): for <code>l &lt; d</code> equality holds for all <code>k ≤ l</code> if and only if <code>P</code> is <code>(l + 1)</code>-neighborly.</p></details></section>
+<section class="entry" data-item id="row-369">
+<h2>The h-vectors of links, p. 257</h2>
+<div class="st"><p>The inequality <span class="m">h<sub>k</sub>(link v) ≤ h<sub>k</sub>(∂P)</span> for each vertex <span class="m">v</span> (p. 257), proved with a shelling that begins with the star of <span class="m">v</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-26b2b56abb47c63b/">page_257_link_le →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-37712b1b99abc2f9/">page_257_link_equality →</a>
+<p class="doc">The case of equality for the links (p. 257): <code>h_k(link v) = h_k(∂P)</code> holds for all vertices <code>v</code> and all <code>k ≤ l</code> if and only if <code>P</code> is <code>(l + 1)</code>-neighborly, <code>l &lt; dim P</code>.</p></details></section>
+<section class="entry" data-item id="row-370">
+<h2>8.28 Corollary, p. 257</h2>
+<div class="st"><p>For a neighborly simplicial polytope of dimension <span class="m">d</span> with <span class="m">n</span> vertices and <span class="m">1 ≤ k ≤ d</span>, the number <span class="m">f<sub>k-1</sub></span> is the sum over <span class="m">0 ≤ i ≤ d / 2</span> of <span class="m">(binom (d-i) (k-i) + binom i (k-d+i)) binom (n-d-1+i) i</span>, with one half of the term for <span class="m">i = d / 2</span> if <span class="m">d</span> is even. The binomial coefficients are written as in <code>formula_8_25</code>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-0905bf706ec351b9/">corollary_8_28 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-20edb8add696ecff/">corollary_8_28_maximal →</a>
+<p class="doc">The maximum (p. 257): the sum in <code>corollary_8_28</code> is for every <code>k</code> an upper bound for <code>f_(k-1)</code> for all polytopes of dimension <code>d</code> with <code>n</code> vertices.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-339140fa608dea80/">corollary_8_28_facets →</a>
+<p class="doc">For <code>k = d</code> (p. 257): the number of facets of a cyclic polytope is the sum of <code>2 binom (n-d-1+i) i</code> over <code>0 ≤ i ≤ d / 2</code>, with one half of the term for <code>i = d / 2</code> if <code>d</code> is even.</p></details></section>
+<section class="entry" data-item id="row-371">
+<h2>Seidel's bound and the growth of the number of facets, p. 258</h2>
+<div class="st"><p>Seidel's bound (p. 258), the first form: a simplicial polytope of dimension <span class="m">d ≥ 1</span> has at most twice as many facets as proper faces with at most <span class="m">⌊d/2⌋</span> vertices, the empty face included.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-5721481a94277a7b/">page_258_seidel_faces →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-d65d20f882646deb/">page_258_seidel →</a>
+<p class="doc">Seidel's bound (p. 258): a polytope of dimension <code>d ≥ 1</code> with <code>n</code> vertices has at most <code>2 ∑_{i ≤ d/2} binom n i</code> facets.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-194c29995f51de98/">page_258_growth →</a>
+<p class="doc">The growth of the number of facets (p. 258): for fixed <code>d ≥ 1</code> the number of facets of the cyclic polytope of dimension <code>d</code> with <code>n</code> vertices has the order of growth <code>n ^ ⌊d/2⌋</code>.</p></details></section>
+<section class="entry" data-item id="row-372">
+<h2>8.29 Lemma (Sperner), p. 259</h2>
+<div class="st"><p>Sperner's lemma. Let <span class="m">K</span> be a finite complex of dimension <span class="m">d</span> with <span class="m">f<sub>0</sub> ≤ n</span> vertices. For <span class="m">0 ≤ k ≤ d</span> one has <span class="m">f<sub>k</sub> / f<sub>k-1</sub> ≤ (n - k) / (k + 1)</span>, and the number on the right is <span class="m">binom n (k + 1) / binom n k</span>. The following conditions are equivalent: equality holds; one has <span class="m">f<sub>k</sub> = binom n (k + 1)</span> and <span class="m">f<sub>k-1</sub> = binom n k</span>; the complex has <span class="m">n</span> vertices and is <span class="m">(k + 1)</span>-neighborly, that is, all sets of <span class="m">k + 1</span> vertices are faces.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-5cc63bd902fe0f5c/">lemma_8_29 →</a></p>
+</section>
+<section class="entry" data-item id="row-373">
+<h2>8.30 Lemma, p. 259</h2>
+<div class="st"><p>Let <span class="m">K</span> be a finite complex of dimension <span class="m">d - 1</span> with <span class="m">n = f<sub>0</sub></span> vertices, and let <span class="m">k ≤ d</span>. If <span class="m">n ≥ d k - (k - 1) ^ 2</span>, then <span class="m">h<sub>k</sub> ≤ binom (n - d - 1 + k) k</span>, and the following conditions are equivalent: equality holds; one has <span class="m">f<sub>k-1</sub> = binom n k</span>; the complex is <span class="m">k</span>-neighborly, that is, all sets of <span class="m">k</span> vertices are faces. The upper number of the binomial coefficient is written <span class="m">n - d + k - 1</span>, since <span class="m">n = d</span> is possible for <span class="m">k ≤ 1</span>. The dimension is used only for the equality.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-7176d6a166bf2193/">lemma_8_30 →</a></p>
+</section>
+<section class="entry" data-item id="row-374">
+<h2>8.31 Corollary, p. 260</h2>
+<div class="st"><p>The upper bound theorem for complexes with many vertices. Let <span class="m">K</span> be a finite complex with <span class="m">n = N + 1</span> vertices whose h-vector, formed for the dimension <span class="m">d - 1</span>, satisfies the Dehn–Sommerville equations <span class="m">h<sub>i</sub> = h<sub>d-i</sub></span>. If <span class="m">n ≥ d ⌊d/2⌋ - (⌊d/2⌋ - 1) ^ 2</span>, then for <span class="m">0 ≤ k &lt; d</span> the complex has at most as many faces of dimension <span class="m">k</span> as the cyclic polytope of dimension <span class="m">d</span> with <span class="m">n</span> vertices. This polytope is defined for <span class="m">n &gt; d ≥ 2</span>. A complex of dimension <span class="m">d - 1</span> with these equations has <span class="m">n &gt; d</span>, since a simplex with <span class="m">d</span> vertices has <span class="m">h<sub>d</sub> = 0 ≠ h<sub>0</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-dd71631db193f539/">corollary_8_31 →</a></p>
+</section>
+<section class="entry" data-item id="row-375">
+<h2>The reverse lexicographic order, p. 261</h2>
+<div class="st"><p>The reverse lexicographic order (p. 261). For finite sets <span class="m">G</span> and <span class="m">H</span> of natural numbers one has <span class="m">G &lt; H</span> in this order if and only if the largest element of the symmetric difference exists and belongs to <span class="m">H</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3152d4d7c623b96a/">page_261_order →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-129aeee65c5db4ec/">page_261_segment →</a>
+<p class="doc">The enumeration of the <code>k</code>-sets (p. 261).</p></details></section>
+<section class="entry" data-item id="row-376">
+<h2>Binomial expansions and shadows, p. 262</h2>
+<div class="st"><p>The binomial expansion (p. 262). For <span class="m">k ≥ 1</span> every natural number <span class="m">n</span> has a unique representation <span class="m">n = binom (a<sub>k</sub>) k + ⋯ + binom (a<sub>1</sub>) 1</span> with <span class="m">a<sub>k</sub> &gt; ⋯ &gt; a<sub>1</sub> ≥ 0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-2e5e211b3c69f280/">page_262_expansion →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-5ea6ea173adb9bc4/">page_262_shadow →</a>
+<p class="doc">The number of the shadows (p. 262).</p></details></section>
+<section class="entry" data-item id="row-377">
+<h2>8.32 Theorem of Kruskal and Katona, p. 263</h2>
+<div class="st"><p>The theorem of Kruskal and Katona. For a sequence <span class="m">(f<sub>-1</sub>, …, f<sub>d-1</sub>)</span> of natural numbers the following conditions are equivalent. * It is the f-vector of a finite simplicial complex of dimension at most <span class="m">d - 1</span>. * The first <span class="m">f<sub>k-1</sub></span> sets with <span class="m">k</span> elements in the reverse lexicographic order, for <span class="m">0 ≤ k ≤ d</span>, form a simplicial complex: with every set they contain all its subsets. As there is only one set with <span class="m">0</span> elements, <span class="m">f<sub>-1</sub> = 1</span> is part of the condition. * One has <span class="m">f<sub>-1</sub> = 1</span> and <span class="m">f<sub>k-1</sub> ≥ ∂_(k+1)(f<sub>k</sub>)</span> for <span class="m">0 ≤ k ≤ d - 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f49aa781a5429931/">theorem_8_32 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-215175881215b885/">page_263_necessity →</a>
+<p class="doc">The necessity in Theorem 8.32 for complexes with vertices in an arbitrary set (p. 263): a finite simplicial complex satisfies <code>f_(k-1) ≥ ∂_(k+1)(f_k)</code> for all <code>k ≥ 0</code>.</p></details><details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-60"><div class="dhead"><h3>8.32 and 8.34 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The conditions <code>f_(-1) = 1</code> and <code>h_0 = 1</code> are part of the statements, and only the values for <code>k ≤ d</code> occur. In 8.34 the dimension <code>d</code> is at least 1.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-378">
+<h2>Multisets, p. 264</h2>
+<div class="st"><p>The number of multisets (pp. 264–265). There are <span class="m">binom (n + k - 1) k</span> multisets of size <span class="m">k</span> with elements in a set of <span class="m">n</span> elements.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-87e46ccabecf5ec4/">page_264_card →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-572e731dbc95c941/">page_264_monomials →</a>
+<p class="doc">Multisets, integer vectors, and monomials (p. 264).</p></details></section>
+<section class="entry" data-item id="row-379">
+<h2>(8.33), p. 264</h2>
+<div class="st"><p>The bijection (8.33) (pp. 264–265) between the multisets of size <span class="m">k</span> with elements in <span class="m">{0, …, n - 1}</span> and the sets of <span class="m">k</span> elements in <span class="m">{0, …, n + k - 2}</span>. It takes the multiset with the elements <span class="m">b<sub>0</sub> ≤ b<sub>1</sub> ≤ ⋯ ≤ b<sub>k-1</sub></span> to the set <span class="m">{b<sub>0</sub>, b<sub>1</sub> + 1, …, b<sub>k-1</sub> + k - 1}</span>, and it respects the reverse lexicographic orders.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-6e60e4c45e5cd216/">display_8_33 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-03a08a37c4d5e982/">page_265_order →</a>
+<p class="doc">The reverse lexicographic order on multisets (p. 265).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-82d0cea33f304be2/">page_265_segment →</a>
+<p class="doc">The enumeration of the multisets of size <code>k ≥ 1</code> (p. 265).</p></details></section>
+<section class="entry" data-item id="row-380">
+<h2>The numbers ∂^k(n), p. 266</h2>
+<div class="st"><p>The number of the divisors (p. 266). Let <span class="m">n = binom (a<sub>k</sub>) k + ⋯ + binom (a<sub>j</sub>) j</span> with <span class="m">a<sub>k</sub> &gt; ⋯ &gt; a<sub>j</sub> ≥ j ≥ 1</span>, and let <span class="m">A</span> be the set of the first <span class="m">n</span> multisets of size <span class="m">k ≥ 1</span> with elements in <span class="m">Fin r</span>, in the reverse lexicographic order. The number of the multisets of size <span class="m">k - 1</span> that are contained in elements of <span class="m">A</span> is <span class="m">∂^k(n) = binom (a<sub>k</sub> - 1) (k - 1) + ⋯ + binom (a<sub>j</sub> - 1) (j - 1)</span>, which is <span class="m">divisorBound k n</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-705d1e8cc9c935b2/">page_266_divisors →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-a73004b4029bd811/">page_266_formula →</a>
+<p class="doc">The numbers <code>∂^k(n)</code> in terms of the binomial expansion (p. 266).</p></details></section>
+<section class="entry" data-item id="row-381">
+<h2>The facets of a multiset, p. 266</h2>
+<div class="st"><p>The map <span class="m">Φ<sub>d</sub></span> (p. 266). For <span class="m">k ≤ d</span> it takes the multiset with the elements <span class="m">b<sub>0</sub> ≤ ⋯ ≤ b<sub>k-1</sub></span> to the set <span class="m">{0, …, d - k - 1} ∪ {b<sub>i</sub> + i + d - k + 1 | 0 ≤ i &lt; k}</span> of <span class="m">d</span> elements, which arises from the multiset by addition of <span class="m">1</span> to all elements, adjunction of <span class="m">d - k</span> zeros, and the map (8.33). It is injective on the multisets of size at most <span class="m">d</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-032dce51198fae6f/">page_266_facets →</a></p>
+</section>
+<section class="entry" data-item id="row-382">
+<h2>8.34 Theorem of Macaulay, parts (i)–(iii), p. 267</h2>
+<div class="st"><p>Parts (i)–(iii) (p. 267), the theorem of Macaulay. For a sequence <span class="m">h<sub>0</sub>, …, h<sub>d</sub></span> of natural numbers, continued by <span class="m">0</span>, the following conditions are equivalent: it counts the multisets of each size in a multicomplex; it counts the multisets of each size in a compressed multicomplex; one has <span class="m">h<sub>0</sub> = 1</span> and <span class="m">∂^k(h<sub>k</sub>) ≤ h<sub>k-1</sub></span> for <span class="m">k ≥ 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-4ad44de32ba2f080/">theorem_8_34_i_iii →</a></p>
+<details class="differences"><summary>Differs from the book (2 notes)</summary>
+<ol class="difference-list"><li id="difference-58"><div class="dhead"><h3>Pages 261–267 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The reverse lexicographic order is the colexicographic order of Mathlib. The first sets are counted from 1: <code>colexSegment k m</code> has <code>m</code> elements, and the numbers <code>∂_k(n + 1)</code> belong to the sets number <code>0, …, n</code>. The binomial expansion has <code>k ≥ 1</code> terms, of which some can be zero; for <code>k = 0</code> only <code>n = 0</code> has one. Multisets are functions of multiplicities in <a class="lean" href="../../../results/lectures-on-polytopes/d-4ad44de32ba2f080/"><code>theorem_8_34_i_iii</code></a>, and multisets of natural numbers, starting with 0, in the statements on pp. 264–267 and in <a class="lean" href="../../../results/lectures-on-polytopes/d-9e28d4ff984255b7/"><code>theorem_8_34</code></a>.</p></li><li id="difference-61"><div class="dhead"><h3>8.34(v) (difference)</h3></div><p>Elements and vertices are numbered from 0; then the composition described on p. 266 is as printed. The set displayed there is that for elements from 0 and vertices from 1. With numbers from 1 the set is <code>{1, …, d - k} ∪ {b_i + d - k + i}</code>.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-383">
+<h2>A bound for M-sequences and shellable complexes, p. 267</h2>
+<div class="st"><p>The upper bound for M-sequences (p. 267). If a sequence satisfies the conditions of Theorem 8.34, then <span class="m">h<sub>k</sub> ≤ binom (h<sub>1</sub> + k - 1) k</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-367f6abec0a52cd3/">page_267_bound →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-e1f3a87f5ba6a79f/">page_267_shellable →</a>
+<p class="doc">The upper bound for shellable complexes (p. 267).</p></details></section>
+<section class="entry" data-item id="row-384">
+<h2>8.34 Theorem of Macaulay, p. 267</h2>
+<div class="st"><p>The theorem of Macaulay, with the additions by Stanley and by Björner, Frankl and Stanley. For a sequence <span class="m">h = (h<sub>0</sub>, …, h<sub>d</sub>)</span> of natural numbers, <span class="m">d ≥ 1</span>, the following conditions are equivalent. * The sequence is the f-vector of a multicomplex, which consists of multisets of size at most <span class="m">d</span>. * The first <span class="m">h<sub>k</sub></span> multisets of size <span class="m">k</span> in the reverse lexicographic order, for <span class="m">0 ≤ k ≤ d</span>, form a multicomplex. As there is only one multiset of size <span class="m">0</span>, <span class="m">h<sub>0</sub> = 1</span> is part of the condition. * One has <span class="m">h<sub>0</sub> = 1</span> and <span class="m">h<sub>k-1</sub> ≥ ∂^k(h<sub>k</sub>)</span> for <span class="m">1 ≤ k ≤ d</span>. * The sequence is the h-vector of a shellable simplicial complex of dimension <span class="m">d - 1</span>. * The sets <span class="m">Φ<sub>d</sub>(M)</span>, for the first <span class="m">h<sub>k</sub></span> multisets <span class="m">M</span> of size …</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-9e28d4ff984255b7/">theorem_8_34 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-e2476b71ebd2476d/">page_267_shelling →</a>
+<p class="doc">The shelling in the proof of Theorem 8.34 (p. 267).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-7a0921f67d03f84f/">theorem_8_34_iv_i →</a>
+<p class="doc">The implication (iv) ⇒ (i) (p. 267), for complexes with vertices in an arbitrary set: the h-vector of a shellable complex is an M-sequence.</p></details><p class="caption"><a href="#difference-58">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-385">
+<h2>M-sequences, p. 268</h2>
+<div class="st"><p>M-sequences (p. 268). The sequence <span class="m">h<sub>0</sub>, …, h<sub>d</sub></span>, continued by <span class="m">0</span>, is an M-sequence if and only if <span class="m">h<sub>0</sub> = 1</span> and <span class="m">h<sub>k-1</sub> ≥ ∂^k(h<sub>k</sub>)</span> for <span class="m">1 ≤ k ≤ d</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8f14270c4d71646d/">page_268_mSequence →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-26ae0eaf6095d10c/">page_268_example →</a>
+<p class="doc">Example (p. 268).</p></details></section>
+<section class="entry" data-item id="row-386">
+<h2>8.35 Theorem, the g-theorem, p. 269</h2>
+<div class="st"><p>The g-theorem of Billera, Lee and Stanley. Let <span class="m">d ≥ 1</span>. A sequence <span class="m">g<sub>0</sub>, …, g_⌊d/2⌋</span> of natural numbers, continued by <span class="m">0</span>, is the g-vector of a simplicial polytope of dimension <span class="m">d</span>, that is, <span class="m">g<sub>0</sub> = h<sub>0</sub></span> and <span class="m">g<sub>k</sub> = h<sub>k</sub> - h<sub>k-1</sub></span> for <span class="m">1 ≤ k ≤ d / 2</span>, if and only if it is an M-sequence.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-250cfbe95711e164/">theorem_8_35 →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-62"><div class="dhead"><h3>8.35 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The g-vector is continued by 0 to a sequence.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-387">
+<h2>The f-vector and the g-vector, p. 269</h2>
+<div class="st"><p>The Dehn–Sommerville equations for the g-vector (p. 269): with <span class="m">h<sub>d+1</sub> = 0</span> and <span class="m">g<sub>k</sub> = h<sub>k</sub> - h<sub>k-1</sub></span> for <span class="m">1 ≤ k ≤ d + 1</span> one has <span class="m">g<sub>d+1-k</sub> = -g<sub>k</sub></span>. In particular <span class="m">g<sub>k</sub> = 0</span> for <span class="m">2 * k = d + 1</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-8722ca37759b9319/">page_269_dehnSommerville →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-88454c27c8aad0ff/">page_269_f_of_g →</a>
+<p class="doc">The f-vector in terms of the g-vector (p. 269): for a simplicial polytope of dimension <code>d ≥ 1</code> and <code>k ≤ d</code> one has …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-96d0e27ba0ed2263/">page_269_matrix →</a>
+<p class="doc">The entries of the matrix <code>M_d</code> (p. 269).</p></details></section>
+<section class="entry" data-item id="row-388">
+<h2>8.36 Theorem, p. 270</h2>
+<div class="st"><p>The McMullen correspondence. For <span class="m">d ≥ 2</span> the map <span class="m">g ↦ g * M<sub>d</sub></span> is a bijection between the M-sequences <span class="m">g = (g<sub>0</sub>, …, g_⌊d/2⌋)</span> of natural numbers with <span class="m">g<sub>1</sub> = n - d - 1</span> and the f-vectors <span class="m">(f<sub>-1</sub>, f<sub>0</sub>, …, f<sub>d-1</sub>)</span> of the simplicial polytopes of dimension <span class="m">d</span> with <span class="m">n</span> vertices. The sequence <span class="m">extendVector g</span> is <span class="m">g</span>, continued by <span class="m">0</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-40b4c7ad399e527b/">theorem_8_36 →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-8693bb79355ae5a8/">theorem_8_36_all →</a>
+<p class="doc">Without the number of the vertices: for <code>d ≥ 1</code> the map <code>g ↦ g * M_d</code> is a bijection between the M-sequences <code>(g_0, …, g_⌊d/2⌋)</code> and the f-vectors of all simplicial …</p></details></section>
+<section class="entry" data-item id="row-389">
+<h2>The matrices for small dimensions, p. 270</h2>
+<div class="st"><p>The matrices <span class="m">M<sub>1</sub></span>, <span class="m">M<sub>2</sub></span>, <span class="m">M<sub>3</sub></span>, <span class="m">M<sub>4</sub></span> (p. 270).</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3498c9b458cc0e90/">page_270_matrices →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-09b8b2d58ac7ba54/">page_271_matrix_seven →</a>
+<p class="doc">The matrix <code>M_7</code> (pp. 270–271), with 4 rows and 8 columns.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-c9f8b6536594c4c8/">page_270_dim_three →</a>
+<p class="doc">The f-vectors of the simplicial polytopes of dimension 3 (p. 270) are the vectors <code>(1, 4, 6, 4) + g_1 (0, 1, 3, 2)</code> with <code>g_1 ≥ 0</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-d7793e70b7da6a4b/">page_270_dim_four →</a>
+<p class="doc">The f-vectors of the simplicial polytopes of dimension 4 (p. 270) are the vectors <code>(1, 5, 10, 10, 5) + g_1 (0, 1, 4, 6, 3) + g_2 (0, 0, 1, 2, 1)</code> with <code>g_1, g_2 ≥ 0</code> and …</p><a class="ref" href="../../../results/lectures-on-polytopes/d-c947c2d37916d9a6/">page_271_dim_seven →</a>
+<p class="doc">The f-vectors of the simplicial polytopes of dimension 7 (p. 271) are the products of the M-sequences <code>(g_0, g_1, g_2, g_3)</code> with the matrix <code>M_7</code>.</p></details></section>
+<section class="entry" data-item id="row-390">
+<h2>8.37 Lemma, p. 270</h2>
+<div class="st"><p>The entries of <span class="m">M<sub>d</sub></span> are nonnegative integers, they are <span class="m">0</span> below the diagonal and <span class="m">1</span> on the diagonal, and above the diagonal they are greater than <span class="m">1</span>, except for the entry <span class="m">m<sub>d/2,d</sub> = 1</span> for even <span class="m">d</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-0bdefc1c2cab712f/">lemma_8_37 →</a></p>
+</section>
+<section class="entry" data-item id="row-391">
+<h2>8.38 Corollary, p. 271</h2>
+<div class="st"><p>The bounds (p. 271). Let <span class="m">P</span> be a simplicial polytope of dimension <span class="m">d ≥ 2</span> with <span class="m">n</span> vertices. Its f-vector lies between <span class="m">g M<sub>d</sub></span> for <span class="m">g = (1, n - d - 1, 0, …, 0)</span> and <span class="m">g M<sub>d</sub></span> for <span class="m">g<sub>j</sub> = binom (n - d - 2 + j) j</span>, and the second vector is the f-vector of the cyclic polytopes.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-f3d71c06c70cd6bf/">corollary_8_38_bounds →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-2f212535608821fb/">corollary_8_38_attained →</a>
+<p class="doc">The bounds are attained (p. 271).</p></details></section>
+<section class="entry" data-item id="row-392">
+<h2>8.38 Corollary, equality, p. 271</h2>
+<div class="st"><p>(UBT) (p. 271). The f-vector of a simplicial polytope of dimension <span class="m">d ≥ 2</span> with <span class="m">n</span> vertices is the componentwise maximum if and only if <span class="m">g<sub>j</sub> = binom (n - d - 2 + j) j</span> for all <span class="m">j ≤ d / 2</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-ddb0737a80a9b0f4/">corollary_8_38_upper →</a></p>
+<details><summary>3 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-9ec3bec1683b5ca5/">corollary_8_38_upper_entry →</a>
+<p class="doc">(UBT), one entry (p. 271).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-995a623c142c0d87/">corollary_8_38_lower →</a>
+<p class="doc">(LBT) (p. 271).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-01938ec8f88add65/">corollary_8_38_lower_entry →</a>
+<p class="doc">(LBT), one entry (p. 271).</p></details></section>
+<section class="entry" data-item id="row-393">
+<h2>8.39 Theorem of Björner, p. 271</h2>
+<div class="st"><p>Björner's inequalities. The f-vector of a simplicial polytope of dimension <span class="m">d ≥ 3</span> satisfies <span class="m">f<sub>-1</sub> &lt; f<sub>0</sub> &lt; ⋯ &lt; f<sub>⌊d/2⌋-1</sub> ≤ f_⌊d/2⌋</span> and <span class="m">f_⌊3(d-1)/4⌋ &gt; ⋯ &gt; f<sub>d-1</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b1cc8acfbec95573/">theorem_8_39 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-3b4391d03a7a9931/">page_271_unimodal →</a>
+<p class="doc">Unimodality of an f-vector (p. 271).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-6e4b427d1e115a88/">page_271_rows →</a>
+<p class="doc">The rows of <code>M_d</code> are unimodal (p. 271).</p></details></section>
+<section class="entry" data-item id="row-394">
+<h2>8.39, sharpness, p. 272</h2>
+<div class="st"><p>The bounds are best possible (p. 272). For <span class="m">d ≥ 3</span> and every <span class="m">p</span> with <span class="m">d / 2 ≤ p ≤ 3 * (d - 1) / 4</span> there is a simplicial polytope of dimension <span class="m">d</span> with <span class="m">f<sub>-1</sub> &lt; f<sub>0</sub> &lt; ⋯ &lt; f<sub>p-1</sub> &lt; f<sub>p</sub> &gt; f<sub>p+1</sub> &gt; ⋯ &gt; f<sub>d-1</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-4f7ad5d10d149beb/">theorem_8_39_best_possible →</a></p>
+</section>
+<section class="entry" data-item id="row-395">
+<h2>Unimodality in small dimensions, p. 272</h2>
+<div class="st"><p>Unimodality up to dimension 10 (p. 272). The f-vector <span class="m">f<sub>-1</sub>, f<sub>0</sub>, …, f<sub>d-1</sub>, f<sub>d</sub></span> of a simplicial polytope of dimension <span class="m">1 ≤ d ≤ 10</span> is unimodal. For <span class="m">d ≥ 3</span>, <span class="m">d ≠ 9</span>, the inequalities of Theorem 8.39 suffice. For <span class="m">d = 9</span> they leave the two steps between <span class="m">f<sub>4</sub></span>, <span class="m">f<sub>5</sub></span> and <span class="m">f<sub>6</sub></span> open; the matrix <span class="m">M<sub>9</sub></span> shows that <span class="m">f<sub>4</sub> ≥ f<sub>5</sub></span> implies <span class="m">f<sub>5</sub> ≥ f<sub>6</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-aad65413a9da72e2/">page_272_unimodal →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-33ed11470e114546/">page_272_top_heavy →</a>
+<p class="doc">Face lattices are top heavy (p. 272 and Exercise 8.34).</p></details></section>
+<section class="entry" data-item id="row-396">
+<h2>8.40 Example, p. 272</h2>
+<div class="st"><p>The g-vectors <span class="m">C<sub>d</sub>(n)⟨r⟩</span> (p. 273). For <span class="m">n ≥ d + 1</span>, <span class="m">d ≥ 2</span> and <span class="m">r ≥ 0</span> the numbers <span class="m">g<sub>0</sub> = 1</span>, <span class="m">g<sub>1</sub> = n - d - 1 + r</span> and <span class="m">g<sub>k</sub> = binom (n - d - 2 + k) k</span> for <span class="m">k ≥ 2</span> form an M-sequence, and there is a simplicial polytope of dimension <span class="m">d</span> with <span class="m">n + r</span> vertices with this g-vector. Its f-vector is the sum of the f-vector of the cyclic polytope <span class="m">C<sub>d</sub>(n)</span> and of <span class="m">r</span> times the row <span class="m">1</span> of the matrix <span class="m">M<sub>d</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-0db29e79b5809d85/">page_273_family →</a></p>
+<details><summary>4 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-3932418255ac3e1a/">example_8_40_dim_20 →</a>
+<p class="doc">Dimension 20 (pp. 272–273): a simplicial polytope of dimension 20 with <code>f_0 = 4203045807626</code> vertices and <code>f_11 &gt; f_12 &lt; f_13</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-a0f08256bf90d912/">example_8_40_dim_30 →</a>
+<p class="doc">Dimension 30 (p. 273): a simplicial polytope of dimension 30 with <code>f_0 = 65602</code> vertices whose f-vector is not unimodal, since <code>f_17 &gt; f_18 &lt; f_19</code>.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-1e12c7a01569d72b/">page_274_mSequence →</a>
+<p class="doc">Eckhoff's g-vector is an M-sequence (p. 274).</p><a class="ref" href="../../../results/lectures-on-polytopes/d-f796072c6795eda9/">example_8_40_eckhoff →</a>
+<p class="doc">The example of Eckhoff (pp. 273–274): a simplicial polytope of dimension 30 with <code>f_0 = 1320</code> vertices and <code>f_17 &gt; f_18 &lt; f_19</code>.</p></details></section>
+<section class="entry" data-item id="row-397">
+<h2>8.41 Example, gluing along a facet, p. 274</h2>
+<div class="st"><p>The gluing (p. 274), for facets that are projectively equivalent. Let <span class="m">F</span> and <span class="m">G</span> be facets of the polytopes <span class="m">P</span> and <span class="m">P&#x27;</span>, and let the projective map of <span class="m">T</span> be a bijection of <span class="m">G</span> onto <span class="m">F</span>. Then some projective map, defined and injective on <span class="m">P&#x27;</span> and equal to the given one on <span class="m">G</span>, sends <span class="m">P&#x27;</span> to a polytope <span class="m">R</span> such that <span class="m">P ∩ R = F</span> and <span class="m">P ∪ R</span> is a polytope of the dimension of <span class="m">P</span>. The proper faces of <span class="m">P ∪ R</span> are the proper faces of <span class="m">P</span> and those of <span class="m">R</span> without <span class="m">F</span>, and <span class="m">f<sub>i</sub> (P ∪ R) = f<sub>i</sub> (P) + f<sub>i</sub> (P&#x27;) - f<sub>i</sub> (F)</span>, with <span class="m">- 2</span> in place of <span class="m">- f<sub>i</sub> (F)</span> for the facets.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-36391842e1eceeb6/">example_8_41_gluing →</a></p>
+<details class="differences"><summary>Differs from the book (1 note)</summary>
+<ol class="difference-list"><li id="difference-39"><div class="dhead"><h3>8.41 (reading)</h3><span class="kind kind-reading" title="The formal statement settles how an informal or ambiguous statement is read.">Reading</span></div><p>The formula for the f-vector is for <code>d ≥ 2</code>; for <code>d = 1</code> vertices and facets coincide. The connected sums are taken at any facet and any vertex. "Large enough" means every <code>d ≥ 8</code> and all <code>n</code> from a bound on that depends on <code>d</code>. The number of vertices below 1500 in the last remark on p. 275 belongs to the example of dimension 9.</p></li></ol></details>
+</section>
+<section class="entry" data-item id="row-398">
+<h2>8.41 Example, two simplices, p. 274</h2>
+<div class="st"><p>The sum of two simplices (p. 274): a connected sum of two simplices of dimension <span class="m">d</span> is combinatorially equivalent to a capped prism, the convex hull of the prism <span class="m">[0, 1] × D</span> over a simplex <span class="m">D</span> of dimension <span class="m">d - 1</span> and a point beyond the base <span class="m">{0} × D</span>. The case of the page is <span class="m">d = 3</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-3f4c3c25beb5ae90/">example_8_41_capped_prism →</a></p>
+<p class="caption"><a href="#difference-39">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-399">
+<h2>8.41 Example, connected sums, pp. 274–275</h2>
+<div class="st"><p>Let <span class="m">P</span> be a simplicial and <span class="m">P&#x27;</span> a simple polytope of the same dimension <span class="m">d ≥ 2</span>. For every facet <span class="m">F</span> of <span class="m">P</span> and every vertex <span class="m">v</span> of <span class="m">P&#x27;</span> there is a connected sum. Every connected sum <span class="m">S</span> is a polytope of dimension <span class="m">d</span> with the f-vector <span class="m">(1, f<sub>0</sub> + f<sub>0</sub>&#x27; - 1, f<sub>1</sub> + f<sub>1</sub>&#x27;, …, f<sub>d-2</sub> + f<sub>d-2</sub>&#x27;, f<sub>d-1</sub> + f<sub>d-1</sub>&#x27; - 1)</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-b2729ac7c7fd78d5/">example_8_41 →</a></p>
+<p class="caption"><a href="#difference-39">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-400">
+<h2>The ball of Rudin in convex position (Notes), p. 275</h2>
+<div class="st"><p>Convex position (notes to Lecture 8, p. 275): a complex with the same face poset as Rudin's triangulation is a triangulation of a three-dimensional polytope whose vertices are exactly the <span class="m">14</span> vertices of the triangulation. It is not shellable.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-ddc2c9fcf61afc89/">page_275_convex_position →</a></p>
+</section>
+<section class="entry" data-item id="row-401">
+<h2>8.41 Example, the maximum of the f-vector, p. 275</h2>
+<div class="st"><p>The peak of the f-vector of a cyclic polytope with many vertices (p. 275): for <span class="m">d ≥ 3</span> and all sufficiently large <span class="m">n</span> the f-vector of <span class="m">C<sub>d</sub>(n)</span> increases strictly up to dimension <span class="m">⌊3 (d - 1) / 4⌋</span> and decreases strictly from there.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-9bade05c710d92f4/">page_275_peak →</a></p>
+<details><summary>1 further Lean statement</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-60ebef39d4ac7936/">page_275_polar_peak →</a>
+<p class="doc">The peak of the f-vector of the polar (p. 275): for <code>d ≥ 3</code> and all sufficiently large <code>n</code> the f-vector of a polytope that is polar to <code>C_d(n)</code> increases strictly up to …</p></details><p class="caption"><a href="#difference-39">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-402">
+<h2>8.41 Example, f-vectors that are not unimodal, p. 275</h2>
+<div class="st"><p>The f-vectors are not unimodal for <span class="m">d ≥ 8</span> and large <span class="m">n</span> (p. 275): every connected sum of <span class="m">C<sub>d</sub>(n)</span> and a polar polytope has <span class="m">f<sub>2</sub> &gt; f<sub>m</sub> &lt; f<sub>d-3</sub></span> for <span class="m">m = ⌊(d - 1) / 2⌋</span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-edd90e2863297097/">page_275_nonunimodal →</a></p>
+<p class="caption"><a href="#difference-39">See the notes on the differences from the book ↑</a></p></section>
+<section class="entry" data-item id="row-403">
+<h2>8.41 Example, dimensions 8 and 9, p. 275</h2>
+<div class="st"><p>Dimension 8 (p. 275): the connected sums of the cyclic polytope <span class="m">C<sub>8</sub>(25)</span> and a polar polytope, at any facet and any vertex. They have <span class="m">7149</span> vertices, and <span class="m">f<sub>2</sub> &gt; f<sub>3</sub> = f<sub>4</sub> &lt; f<sub>5</sub></span>.</p></div><p class="names"><a class="ref" href="../../../results/lectures-on-polytopes/d-d13c829e7ffb8ad6/">example_8_41_dim_8 →</a></p>
+<details><summary>2 further Lean statements</summary>
+<a class="ref" href="../../../results/lectures-on-polytopes/d-58a3b64862b895a6/">example_8_41_dim_9 →</a>
+<p class="doc">Dimension 9 (p. 275): the connected sums of the cyclic polytope <code>C_9(18)</code> and a polar polytope, at any facet and any vertex.</p><a class="ref" href="../../../results/lectures-on-polytopes/d-b915445c3e8953c9/">example_8_41_exists →</a>
+<p class="doc">The two polytopes (p. 275): there are polytopes of dimension <code>8</code> with <code>7149</code> vertices and of dimension <code>9</code> with <code>1447</code> vertices that have the two f-vectors of the page.</p></details><p class="caption"><a href="#difference-39">See the notes on the differences from the book ↑</a></p></section>
+<p class="empty" hidden>No matching statement in this lecture.</p>
+<details class="legend"><summary>What the labels mean</summary><dl><dt><span class="kind kind-correction">Correction</span></dt><dd>The printed statement does not hold as stated; the formalization proves a corrected one.</dd><dt><span class="kind kind-typo">Misprint</span></dt><dd>The printed text has a misprint; the formalization states what is intended.</dd><dt><span class="kind kind-convention">Convention</span></dt><dd>A convention the book leaves implicit, or chooses differently, is fixed in Lean.</dd><dt><span class="kind kind-reading">Reading</span></dt><dd>The formal statement settles how an informal or ambiguous statement is read.</dd><dt><span class="kind kind-version">Version</span></dt><dd>A stronger, weaker or restricted form of the printed statement.</dd><dt><span class="kind kind-encoding">Encoding</span></dt><dd>The objects of the book are represented by Lean definitions in a specific way.</dd><dt><span class="kind kind-proof">Different proof</span></dt><dd>The proof follows a different argument than the book.</dd></dl></details>
+<div class="actions"><a href="../../../books/lectures-on-polytopes/chapter-7/">← Lecture 7, Fans, arrangements, zonotopes, and tilings</a><a href="../../../books/lectures-on-polytopes/">Overview of the book</a>
+<a href="../../../books/lectures-on-polytopes/chapter-9/">Lecture 9, Fiber polytopes, and beyond →</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+lectures-on-polytopes%2C+Lecture+8&amp;body=Revision+538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe%0AReference%3A+lectures-on-polytopes%2C+Lecture+8%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../../" class="brand"><img src="../../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../../modules/">Modules</a><a href="../../../about/">About &amp; contribute</a>
+<a href="../../../about/#cite">Cite</a><a href="../../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

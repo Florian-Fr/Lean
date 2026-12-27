@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.SchlegelDiagrams · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.SchlegelDiagrams of TopComb. Schlegel diagrams and diagrams. * TopComb.Polytopes.schlegelDiagram hP hF hy: the Schlegel diagram of a polytope P based at a facet F: the images of the faces different from P and F under the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.SchlegelDiagrams/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.SchlegelDiagrams">
+<meta property="og:description" content="Lean module TopComb.Polytopes.SchlegelDiagrams of TopComb. Schlegel diagrams and diagrams. * TopComb.Polytopes.schlegelDiagram hP hF hy: the Schlegel diagram of a polytope P based at a facet F: the images of the faces different from P and F under the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.SchlegelDiagrams/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.SchlegelDiagrams">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.SchlegelDiagrams of TopComb. Schlegel diagrams and diagrams. * TopComb.Polytopes.schlegelDiagram hP hF hy: the Schlegel diagram of a polytope P based at a facet F: the images of the faces different from P and F under the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SchlegelDiagrams</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Schlegel diagrams and diagrams</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>* <code>TopComb.Polytopes.schlegelDiagram hP hF hy</code>: the Schlegel diagram of a polytope <code>P</code> based at a facet <code>F</code>: the images of the faces different from <code>P</code> and <code>F</code> under the central projection to the hyperplane of <code>F</code> from a point <code>y</code> beyond <code>F</code>. The cells are described by <code>TopComb.Polytopes.mem_cells_schlegelDiagram_iff</code>. * <code>TopComb.Polytopes.sUnion_cells_schlegelDiagram</code>: it subdivides the facet <code>F</code>, and <code>TopComb.Polytopes.schlegelOrderIso</code>: its cells are isomorphic to the nonempty faces of <code>P</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.SchlegelDiagrams</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 21 of the 23 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-840af3f7063feff0">
+<h3><a href="#d-840af3f7063feff0">TopComb.GeometricPolyhedralComplex.IsDiagram</a></h3>
+<p>A <code>d</code>-diagram (G. M. Ziegler, *Lectures on Polytopes*, Definition 5.7): a finite polyhedral complex whose underlying set <code>Q</code> is a <code>d</code>-dimensional polytope, such that every cell meets the relative boundary <code>Q \ relint Q</code> in a face of <code>Q</code>.</p><pre class="source" tabindex="0"><code>structure IsDiagram (Γ : GeometricPolyhedralComplex E) (d : ℕ) : Prop where
+  finite : Γ.cells.Finite
+  nonempty : Γ.cells.Nonempty
+  isPolytope : IsPolytope (⋃₀ Γ.cells)
+  affineDim_eq : affineDim (⋃₀ Γ.cells) = d
+  isFace_inter : ∀ C ∈ Γ.cells,
+    IsFace (⋃₀ Γ.cells) (C ∩ (⋃₀ Γ.cells \ intrinsicInterior ℝ (⋃₀ Γ.cells)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c3f906f1a544c57">
+<h3><a href="#d-9c3f906f1a544c57">TopComb.GeometricPolyhedralComplex.sUnion_cells_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem sUnion_cells_nonempty (h : Γ.cells.Nonempty) : (⋃₀ Γ.cells).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L55">Source · L55 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-c9a8fce80c66fd77">
+<h3><a href="#d-c9a8fce80c66fd77">TopComb.Polytopes.ne_of_subset_diff_intrinsicInterior</a></h3>
+<p>A face of a polytope <code>Q</code> that does not meet the relative interior is a proper face.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.Polytopes.ne_of_subset_diff_intrinsicInterior [FiniteDimensional ℝ E]
+    {Q : Set E} (hQ : Convex ℝ Q) (hne : Q.Nonempty) (h : G ⊆ Q \ intrinsicInterior ℝ Q) :
+    G ≠ Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L60">Source · L60 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-2b931fcd4aac40a4">
+<h3><a href="#d-2b931fcd4aac40a4">TopComb.Polytopes.subset_diff_intrinsicInterior</a></h3>
+<p>A proper face of a polytope <code>Q</code> does not meet the relative interior.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.Polytopes.subset_diff_intrinsicInterior [FiniteDimensional ℝ E] {Q : Set E}
+    (hQ : IsPolytope Q) (hG : IsFace Q G) (hGQ : G ≠ Q) : G ⊆ Q \ intrinsicInterior ℝ Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L68">Source · L68 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-11aa2bbad2ae269c">
+<h3><a href="#d-11aa2bbad2ae269c">TopComb.GeometricPolyhedralComplex.IsDiagram.sUnion_notMem</a></h3>
+<p>The underlying polytope of a diagram of positive dimension is not a cell.</p><pre class="source" tabindex="0"><code>theorem sUnion_notMem (h : Γ.IsDiagram d) (hd : 1 ≤ d) : ⋃₀ Γ.cells ∉ Γ.cells</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L78">Source · L78 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-48e3fb68016bb126">
+<h3><a href="#d-48e3fb68016bb126">TopComb.GeometricPolyhedralComplex.IsDiagram.mem_cells_and_subset_iff</a></h3>
+<p>The cells in the boundary of a diagram are the nonempty proper faces of its underlying polytope.</p><pre class="source" tabindex="0"><code>theorem mem_cells_and_subset_iff (h : Γ.IsDiagram d) :
+    G ∈ Γ.cells ∧ G ⊆ ⋃₀ Γ.cells \ intrinsicInterior ℝ (⋃₀ Γ.cells) ↔
+      IsFace (⋃₀ Γ.cells) G ∧ G.Nonempty ∧ G ≠ ⋃₀ Γ.cells</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L100">Source · L100 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-2125f0f53cb95587">
+<h3><a href="#d-2125f0f53cb95587">TopComb.GeometricPolyhedralComplex.IsDiagram.mem_extremePoints_iff</a></h3>
+<p>A vertex of the underlying polytope of a diagram is a vertex of the diagram; more precisely, the vertices of the underlying polytope are the vertices of the diagram in the relative boundary if the dimension is positive.</p><pre class="source" tabindex="0"><code>theorem mem_extremePoints_iff (h : Γ.IsDiagram d) (hd : 1 ≤ d) {v : E} :
+    v ∈ (⋃₀ Γ.cells).extremePoints ℝ ↔
+      v ∈ Γ.vertices ∧ v ∉ intrinsicInterior ℝ (⋃₀ Γ.cells)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L129">Source · L129 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-15ce116bb223f311">
+<h3><a href="#d-15ce116bb223f311">TopComb.GeometricPolyhedralComplex.isDiagram_of_forall_exists</a></h3>
+<p>A criterion for diagrams: it is enough to check the condition for a family of cells such that every cell lies in one of them.</p><pre class="source" tabindex="0"><code>theorem isDiagram_of_forall_exists [FiniteDimensional ℝ E] (hfin : Γ.cells.Finite)
+    (hne : Γ.cells.Nonempty) (hconv : Convex ℝ (⋃₀ Γ.cells)) (hd : affineDim (⋃₀ Γ.cells) = d)
+    (h : ∀ C ∈ Γ.cells, ∃ D ∈ Γ.cells, C ⊆ D ∧
+      IsFace (⋃₀ Γ.cells) (D ∩ (⋃₀ Γ.cells \ intrinsicInterior ℝ (⋃₀ Γ.cells)))) :
+    Γ.IsDiagram d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L150">Source · L150 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3a34c3a83dbee5f7">
+<h3><a href="#d-3a34c3a83dbee5f7">TopComb.GeometricPolyhedralComplex.IsSchlegelFunction</a></h3>
+<p>A Schlegel function of a complex <code>Γ</code> with the underlying set <code>Q</code>: it is zero on the relative boundary of <code>Q</code>, negative on the relative interior, and every cell is the set of the points at which the function agrees with an affine function below it.</p><pre class="source" tabindex="0"><code>structure IsSchlegelFunction (Γ : GeometricPolyhedralComplex E) (f : E → ℝ) : Prop where
+  nonpos : ∀ x ∈ ⋃₀ Γ.cells, f x ≤ 0
+  eq_zero_iff : ∀ x ∈ ⋃₀ Γ.cells, f x = 0 ↔ x ∉ intrinsicInterior ℝ (⋃₀ Γ.cells)
+  exists_affineMap : ∀ C ∈ Γ.cells, ∃ ℓ : E →ᵃ[ℝ] ℝ, ∀ x ∈ ⋃₀ Γ.cells,
+    ℓ x ≤ f x ∧ (ℓ x = f x ↔ x ∈ C)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cd2e934080b74d1">
+<h3><a href="#d-5cd2e934080b74d1">TopComb.GeometricPolyhedralComplex.IsSchlegelFunction.isDiagram</a></h3>
+<p>A finite complex with a Schlegel function and a convex underlying set is a diagram.</p><pre class="source" tabindex="0"><code>theorem isDiagram (h : Γ.IsSchlegelFunction f) (hfin : Γ.cells.Finite) (hne : Γ.cells.Nonempty)
+    (hconv : Convex ℝ (⋃₀ Γ.cells)) : Γ.IsDiagram (affineDim (⋃₀ Γ.cells))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L180">Source · L180 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3a8ad9285c09ddeb">
+<h3><a href="#d-3a8ad9285c09ddeb">TopComb.GeometricPolyhedralComplex.IsSchlegelFunction.isRegular</a></h3>
+<p>A finite complex with a Schlegel function and a convex underlying set is regular.</p><pre class="source" tabindex="0"><code>theorem isRegular (h : Γ.IsSchlegelFunction f) (hfin : Γ.cells.Finite)
+    (hconv : Convex ℝ (⋃₀ Γ.cells)) : Γ.IsRegular</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L194">Source · L194 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-7e789dff381f25b9">
+<h3><a href="#d-7e789dff381f25b9">TopComb.Polytopes.deletedFaceComplex</a></h3>
+<p>The nonempty faces of <code>P</code> different from <code>P</code> and <code>F</code> form a subcomplex of the boundary complex.</p><pre class="source" tabindex="0"><code>def deletedFaceComplex (hP : IsPolytope P) (hF : IsFacet P F) : GeometricPolyhedralComplex E :=
+  (properFaceComplex hP).restrict {G | IsFace P G ∧ G.Nonempty ∧ G ≠ P ∧ G ≠ F}
+    (fun _ h =&gt; ⟨h.1, h.2.1, h.2.2.1⟩) fun G hG K hK hne =&gt; by
+      have h1 := (properFaceComplex hP).mem_of_isFace ⟨hG.1, hG.2.1, hG.2.2.1⟩ hK hne
+      exact ⟨h1.1, hne, h1.2.2, fun h =&gt;
+        hG.2.2.2 (hF.eq_of_subset hP hG.1 hG.2.2.1 (h ▸ hK.subset)).symm⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L211">Source · L211 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f5a92e943eac2f4">
+<h3><a href="#d-3f5a92e943eac2f4">TopComb.Polytopes.mem_cells_deletedFaceComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cells_deletedFaceComplex (hP : IsPolytope P) (hF : IsFacet P F) :
+    G ∈ (deletedFaceComplex hP hF).cells ↔ IsFace P G ∧ G.Nonempty ∧ G ≠ P ∧ G ≠ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-673b2dcf6c303cc7">
+<h3><a href="#d-673b2dcf6c303cc7">TopComb.Polytopes.preservesFaces_centralProjection</a></h3>
+<p>The central projection preserves the faces of the faces different from <code>P</code> and <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem preservesFaces_centralProjection (hP : IsPolytope P) (hl : ∀ x ∈ P, l x ≤ c)
+    (hF : IsFacet P F) (hFl : F = {x ∈ P | l x = c}) (hy : IsBeyond P F y) :
+    (deletedFaceComplex hP hF).PreservesFaces (centralProjection l c y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L222">Source · L222 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-1a177b639eefa4d0">
+<h3><a href="#d-1a177b639eefa4d0">TopComb.Polytopes.centralProjection_congr</a></h3>
+<p>On the half-space of <code>P</code> the central projection does not depend on the choice of the inequality for the facet.</p><pre class="source" tabindex="0"><code>theorem centralProjection_congr (hl : ∀ x ∈ P, l x ≤ c) (hF : IsFacet P F)
+    (hFl : F = {x ∈ P | l x = c}) (hy : IsBeyond P F y) {l&#39; : StrongDual ℝ E} {c&#39; : ℝ}
+    (hl&#39; : ∀ x ∈ P, l&#39; x ≤ c&#39;) (hFl&#39; : F = {x ∈ P | l&#39; x = c&#39;}) (hx : x ∈ P) :
+    centralProjection l c y x = centralProjection l&#39; c&#39; y x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L248">Source · L248 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-74cd2f0fbb510821">
+<h3><a href="#d-74cd2f0fbb510821">TopComb.Polytopes.schlegelDiagram</a></h3>
+<p>The Schlegel diagram of the polytope <code>P</code> based at the facet <code>F</code>, for a point <code>y</code> beyond <code>F</code> (G. M. Ziegler, *Lectures on Polytopes*, Definition 5.5): the images of the nonempty faces different from <code>P</code> and <code>F</code> under the central projection from <code>y</code> to the hyperplane of <code>F</code>. The projection is taken for a chosen inequality of the facet; by <code>mem_cells_schlegelDiagram_iff</code> every other valid inequality gives the same cells.</p><pre class="source" tabindex="0"><code>noncomputable def schlegelDiagram (hP : IsPolytope P) (hF : IsFacet P F) (hy : IsBeyond P F y) :
+    GeometricPolyhedralComplex E :=
+  (deletedFaceComplex hP hF).map
+    (centralProjection (exists_functional_of_isFacet hF).choose
+      (exists_functional_of_isFacet hF).choose_spec.choose y)
+    (preservesFaces_centralProjection hP (exists_functional_of_isFacet hF).choose_spec.choose_spec.1
+      hF (exists_functional_of_isFacet hF).choose_spec.choose_spec.2 hy)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27247d8ca16af7a9">
+<h3><a href="#d-27247d8ca16af7a9">TopComb.Polytopes.mem_cells_schlegelDiagram_iff</a></h3>
+<p>The cells of the Schlegel diagram for an arbitrary inequality <code>l x ≤ c</code> of the facet.</p><pre class="source" tabindex="0"><code>theorem mem_cells_schlegelDiagram_iff (hl : ∀ x ∈ P, l x ≤ c) (hFl : F = {x ∈ P | l x = c}) :
+    C ∈ (schlegelDiagram hP hF hy).cells ↔
+      ∃ G, (IsFace P G ∧ G.Nonempty ∧ G ≠ P ∧ G ≠ F) ∧ centralProjection l c y &#39;&#39; G = C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L281">Source · L281 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-8f116d821f3bbc00">
+<h3><a href="#d-8f116d821f3bbc00">TopComb.Polytopes.schlegelDiagram_eq_map</a></h3>
+<p>The Schlegel diagram as an image, for an arbitrary inequality of the facet.</p><pre class="source" tabindex="0"><code>theorem schlegelDiagram_eq_map (hl : ∀ x ∈ P, l x ≤ c) (hFl : F = {x ∈ P | l x = c}) :
+    schlegelDiagram hP hF hy = (deletedFaceComplex hP hF).map (centralProjection l c y)
+      (preservesFaces_centralProjection hP hl hF hFl hy)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L290">Source · L290 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-25e5e7fab53c7dea">
+<h3><a href="#d-25e5e7fab53c7dea">TopComb.Polytopes.sUnion_cells_schlegelDiagram</a></h3>
+<p>The Schlegel diagram subdivides the facet at which it is based (G. M. Ziegler, *Lectures on Polytopes*, Proposition 5.6).</p><pre class="source" tabindex="0"><code>theorem sUnion_cells_schlegelDiagram : ⋃₀ (schlegelDiagram hP hF hy).cells = F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L297">Source · L297 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-b5f87d479de661c3">
+<h3><a href="#d-b5f87d479de661c3">TopComb.Polytopes.finite_cells_schlegelDiagram</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_cells_schlegelDiagram : (schlegelDiagram hP hF hy).cells.Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L302">Source · L302 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-9158e9da06372fec">
+<h3><a href="#d-9158e9da06372fec">TopComb.Polytopes.cells_schlegelDiagram_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem cells_schlegelDiagram_nonempty : (schlegelDiagram hP hF hy).cells.Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L306">Source · L306 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-e7b2e1aa65c468cb">
+<h3><a href="#d-e7b2e1aa65c468cb">TopComb.Polytopes.schlegelOrderIso</a></h3>
+<p>The cells of the Schlegel diagram are isomorphic to the nonempty faces of <code>P</code> different from <code>P</code> and <code>F</code> (G. M. Ziegler, *Lectures on Polytopes*, Proposition 5.6).</p><pre class="source" tabindex="0"><code>noncomputable def schlegelOrderIso :
+    (deletedFaceComplex hP hF).cells ≃o (schlegelDiagram hP hF hy).cells :=
+  GeometricPolyhedralComplex.mapOrderIso _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L313">Source · L313 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7338dc56daf3bcc">
+<h3><a href="#d-f7338dc56daf3bcc">TopComb.Polytopes.coe_schlegelOrderIso</a></h3>
+<pre class="source" tabindex="0"><code>theorem coe_schlegelOrderIso (hl : ∀ x ∈ P, l x ≤ c) (hFl : F = {x ∈ P | l x = c})
+    (G : (deletedFaceComplex hP hF).cells) :
+    (schlegelOrderIso hP hF hy G).1 = centralProjection l c y &#39;&#39; G.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L317">Source · L317 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-fe89781da94132b8">
+<h3><a href="#d-fe89781da94132b8">TopComb.Polytopes.combinatoriallyEquivalent_schlegelDiagram</a></h3>
+<p>The Schlegel diagram is combinatorially equivalent to the complex of the faces different from <code>P</code> and <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem combinatoriallyEquivalent_schlegelDiagram :
+    (deletedFaceComplex hP hF).CombinatoriallyEquivalent (schlegelDiagram hP hF hy)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L326">Source · L326 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-9d673a9c8651842f">
+<h3><a href="#d-9d673a9c8651842f">TopComb.Polytopes.coe_schlegelOrderIso_of_subset</a></h3>
+<p>A face of <code>P</code> in the facet <code>F</code> is mapped to itself, and it lies in the relative boundary of <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem coe_schlegelOrderIso_of_subset (G : (deletedFaceComplex hP hF).cells) (hG : G.1 ⊆ F) :
+    (schlegelOrderIso hP hF hy G).1 = G.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L332">Source · L332 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-2ee7ca1faa35fd1f">
+<h3><a href="#d-2ee7ca1faa35fd1f">TopComb.Polytopes.exists_isSchlegelFunction</a></h3>
+<p>A Schlegel diagram has a Schlegel function: the ratio of the projection minus one, taken at the preimage in the faces different from <code>P</code> and <code>F</code>. A cell lies in the relative boundary of <code>F</code> if and only if it is the image of a face contained in <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isSchlegelFunction :
+    (∃ f, (schlegelDiagram hP hF hy).IsSchlegelFunction f) ∧
+      ∀ G : (deletedFaceComplex hP hF).cells,
+        (schlegelOrderIso hP hF hy G).1 ⊆ F \ intrinsicInterior ℝ F ↔ G.1 ⊆ F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L342">Source · L342 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-a9c342aa7f2f8df1">
+<h3><a href="#d-a9c342aa7f2f8df1">TopComb.Polytopes.isDiagram_schlegelDiagram</a></h3>
+<p>The Schlegel diagram of a <code>(d + 1)</code>-polytope is a <code>d</code>-diagram (G. M. Ziegler, *Lectures on Polytopes*, Section 5.3).</p><pre class="source" tabindex="0"><code>theorem isDiagram_schlegelDiagram {d : ℕ} (hd : affineDim P = d + 1) :
+    (schlegelDiagram hP hF hy).IsDiagram d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L412">Source · L412 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-994b0395a9e56202">
+<h3><a href="#d-994b0395a9e56202">TopComb.Polytopes.isRegular_schlegelDiagram</a></h3>
+<p>A Schlegel diagram is a regular subdivision of the facet (G. M. Ziegler, *Lectures on Polytopes*, Proposition 5.9).</p><pre class="source" tabindex="0"><code>theorem isRegular_schlegelDiagram : (schlegelDiagram hP hF hy).IsRegular</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/SchlegelDiagrams.lean#L426">Source · L426 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.CentralProjections/">TopComb.Polytopes.CentralProjections</a><a class="ref" href="../../modules/TopComb.Polytopes.RegularComplexes/">TopComb.Polytopes.RegularComplexes</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.CubeSchlegelDiagrams/">TopComb.Polytopes.CubeSchlegelDiagrams</a><a class="ref" href="../../modules/TopComb.Polytopes.DiagramRidges/">TopComb.Polytopes.DiagramRidges</a><a class="ref" href="../../modules/TopComb.Polytopes.IntegralPointSets/">TopComb.Polytopes.IntegralPointSets</a><a class="ref" href="../../modules/TopComb.Polytopes.SchlegelHeights/">TopComb.Polytopes.SchlegelHeights</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

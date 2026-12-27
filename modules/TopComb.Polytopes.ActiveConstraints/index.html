@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.ActiveConstraints · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.ActiveConstraints of TopComb. Increasing edge paths and active constraints. Let P be the set of the solutions of finitely many inequalities g i x ≤ 0 in an affine subspace, and let c be a linear functional.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.ActiveConstraints/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.ActiveConstraints">
+<meta property="og:description" content="Lean module TopComb.Polytopes.ActiveConstraints of TopComb. Increasing edge paths and active constraints. Let P be the set of the solutions of finitely many inequalities g i x ≤ 0 in an affine subspace, and let c be a linear functional.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.ActiveConstraints/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.ActiveConstraints">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.ActiveConstraints of TopComb. Increasing edge paths and active constraints. Let P be the set of the solutions of finitely many inequalities g i x ≤ 0 in an affine subspace, and let c be a linear functional.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ActiveConstraints</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Increasing edge paths and active constraints</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 2 books ↓</a></p><p>Let <code>P</code> be the set of the solutions of finitely many inequalities <code>g i x ≤ 0</code> in an affine subspace, and let <code>c</code> be a linear functional. The inequality <code>i</code> is *active* for a vertex <code>v</code> if <code>g i x = 0</code> at some point <code>x</code> of <code>P</code> with <code>c v &lt; c x</code>. The number of steps of an increasing edge path that leads from <code>v</code> to the top of <code>P</code> is bounded in <code>TopComb.Polytopes.KalaiKleitman</code> in terms of the dimension and the number of active inequalities. This file contains the tools. The top is a point at which…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.ActiveConstraints</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 15 of the 16 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-6c28feef2a22cb94">
+<h3><a href="#d-6c28feef2a22cb94">TopComb.Polytopes.IncreasingPath</a></h3>
+<p>There is an increasing path of edges with at most <code>k</code> steps from <code>u</code> to <code>v</code>: in every step <code>c</code> increases strictly, and the segment is an extreme subset of <code>P</code>.</p><pre class="source" tabindex="0"><code>inductive IncreasingPath (P : Set E) (c : E →ₗ[ℝ] ℝ) : ℕ → E → E → Prop
+   
+  | refl (k : ℕ) (u : E) : IncreasingPath P c k u u
+   
+  | step {k : ℕ} {u v w : E} (hc : c u &lt; c v) (he : IsExtreme ℝ P (segment ℝ u v))
+      (h : IncreasingPath P c k v w) : IncreasingPath P c (k + 1) u w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0fc030df56250ea">
+<h3><a href="#d-b0fc030df56250ea">TopComb.Polytopes.ReachesTop</a></h3>
+<p>There is an increasing path of edges with at most <code>k</code> steps from <code>u</code> to the top of <code>P</code>: it ends in a point at which <code>c</code> is maximal on <code>P</code>, or its last step is an unbounded edge on which <code>c</code> increases.</p><pre class="source" tabindex="0"><code>inductive ReachesTop (P : Set E) (c : E →ₗ[ℝ] ℝ) : ℕ → E → Prop
+   
+  | top (k : ℕ) {u : E} (h : ∀ x ∈ P, c x ≤ c u) : ReachesTop P c k u
+   
+  | ray (k : ℕ) {u w : E} (hc : 0 &lt; c w)
+      (he : IsExtreme ℝ P ((fun t : ℝ =&gt; u + t • w) &#39;&#39; Ici 0)) : ReachesTop P c (k + 1) u
+   
+  | step {k : ℕ} {u v : E} (hc : c u &lt; c v) (he : IsExtreme ℝ P (segment ℝ u v))
+      (h : ReachesTop P c k v) : ReachesTop P c (k + 1) u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a823ce74346a9f1b">
+<h3><a href="#d-a823ce74346a9f1b">TopComb.Polytopes.IncreasingPath.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncreasingPath.mono (h : IncreasingPath P c k u v) (hkl : k ≤ l) :
+    IncreasingPath P c l u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L75">Source · L75 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-f588cbbc63f5dee2">
+<h3><a href="#d-f588cbbc63f5dee2">TopComb.Polytopes.ReachesTop.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem ReachesTop.mono (h : ReachesTop P c k u) (hkl : k ≤ l) : ReachesTop P c l u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L83">Source · L83 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-6c75e0ced7218597">
+<h3><a href="#d-6c75e0ced7218597">TopComb.Polytopes.IncreasingPath.le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncreasingPath.le (h : IncreasingPath P c k u v) : c u ≤ c v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L93">Source · L93 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-9b0b72107dabbe6a">
+<h3><a href="#d-9b0b72107dabbe6a">TopComb.Polytopes.IncreasingPath.trans</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncreasingPath.trans (h : IncreasingPath P c k u v) (h&#39; : IncreasingPath P c l v w) :
+    IncreasingPath P c (k + l) u w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L98">Source · L98 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-48f302b5ab3bb825">
+<h3><a href="#d-48f302b5ab3bb825">TopComb.Polytopes.IncreasingPath.reachesTop</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncreasingPath.reachesTop (h : IncreasingPath P c k u v) (h&#39; : ReachesTop P c l v) :
+    ReachesTop P c (k + l) u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L106">Source · L106 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-30b1f4ce0ce9c903">
+<h3><a href="#d-30b1f4ce0ce9c903">TopComb.Polytopes.IncreasingPath.of_isExtreme</a></h3>
+<p>Increasing paths in an extreme subset are increasing paths in the whole set.</p><pre class="source" tabindex="0"><code>theorem IncreasingPath.of_isExtreme (hF : IsExtreme ℝ P F) (h : IncreasingPath F c k u v) :
+    IncreasingPath P c k u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5de60b7f93e46760">
+<h3><a href="#d-5de60b7f93e46760">TopComb.Polytopes.ReachesTop.of_isExtreme</a></h3>
+<p>A path to the top of an extreme subset ends in an unbounded edge, or at a point of the subset at which the functional is maximal on the subset.</p><pre class="source" tabindex="0"><code>theorem ReachesTop.of_isExtreme (hF : IsExtreme ℝ P F) (hu : u ∈ F) (h : ReachesTop F c k u) :
+    ReachesTop P c k u ∨ ∃ w ∈ F, IncreasingPath P c k u w ∧ ∀ x ∈ F, c x ≤ c w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L123">Source · L123 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-56d37a299ab13efe">
+<h3><a href="#d-56d37a299ab13efe">TopComb.Polytopes.mem_extremePoints_of_isExtreme_segment</a></h3>
+<p>An end point of an edge is a vertex.</p><pre class="source" tabindex="0"><code>theorem mem_extremePoints_of_isExtreme_segment (he : IsExtreme ℝ P (segment ℝ u v)) :
+    v ∈ P.extremePoints ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L134">Source · L134 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-54db00013cdc5d2f">
+<h3><a href="#d-54db00013cdc5d2f">TopComb.Polytopes.IncreasingPath.mem_extremePoints</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncreasingPath.mem_extremePoints (h : IncreasingPath P c k u v)
+    (hu : u ∈ P.extremePoints ℝ) : v ∈ P.extremePoints ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L152">Source · L152 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-02d79663157eb1d4">
+<h3><a href="#d-02d79663157eb1d4">TopComb.Polytopes.rowPolyhedron</a></h3>
+<p>The set of the points of <code>A</code> that satisfy the inequalities <code>g i x ≤ 0</code> for <code>i ∈ I</code>.</p><pre class="source" tabindex="0"><code>def rowPolyhedron (A : AffineSubspace ℝ E) (g : ι → (E →ᵃ[ℝ] ℝ)) (I : Finset ι) : Set E :=
+  {x | x ∈ A ∧ ∀ i ∈ I, g i x ≤ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebedc943a0f11452">
+<h3><a href="#d-ebedc943a0f11452">TopComb.Polytopes.IsActive</a></h3>
+<p>The inequality <code>i</code> is active for <code>v</code>: at some point <code>x</code> of <code>P</code> with <code>c v &lt; c x</code> it is an equation.</p><pre class="source" tabindex="0"><code>def IsActive (P : Set E) (g : ι → (E →ᵃ[ℝ] ℝ)) (c : E →ₗ[ℝ] ℝ) (v : E) (i : ι) : Prop :=
+  ∃ x ∈ P, c v &lt; c x ∧ g i x = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7413b43f44a02153">
+<h3><a href="#d-7413b43f44a02153">TopComb.Polytopes.rowPolyhedron_anti</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowPolyhedron_anti (h : J ⊆ I) : rowPolyhedron A g I ⊆ rowPolyhedron A g J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L171">Source · L171 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-96b9443ac85796bc">
+<h3><a href="#d-96b9443ac85796bc">TopComb.Polytopes.convex_rowPolyhedron</a></h3>
+<pre class="source" tabindex="0"><code>theorem convex_rowPolyhedron : Convex ℝ (rowPolyhedron A g I)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L174">Source · L174 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-b30243a6fb7d5fe5">
+<h3><a href="#d-b30243a6fb7d5fe5">TopComb.Polytopes.affineMap_add_smul_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem affineMap_add_smul_sub (f : E →ᵃ[ℝ] ℝ) (x y : E) (t : ℝ) :
+    f (x + t • (y - x)) = f x + t * (f y - f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L181">Source · L181 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3ad82a9179ec504d">
+<h3><a href="#d-3ad82a9179ec504d">TopComb.Polytopes.exists_first_row</a></h3>
+<p>The first inequality on a segment: if <code>x</code> satisfies the inequalities and <code>y ∈ A</code> does not, then the segment from <code>x</code> to <code>y</code> leaves the polyhedron at a point <code>z</code> at which one of the inequalities that <code>y</code> violates is an equation.</p><pre class="source" tabindex="0"><code>theorem exists_first_row (hx : x ∈ rowPolyhedron A g I) (hyA : y ∈ A)
+    (hy : y ∉ rowPolyhedron A g I) :
+    ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ x + t • (y - x) ∈ rowPolyhedron A g I ∧
+      ∃ i ∈ I, 0 &lt; g i y ∧ g i (x + t • (y - x)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L192">Source · L192 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-3e7bb01e83770e43">
+<h3><a href="#d-3e7bb01e83770e43">TopComb.Polytopes.exists_segment</a></h3>
+<p>The part of a polyhedron on a ray that starts at <code>x</code> and leaves the polyhedron is a segment, if the inequalities that are violated on the ray are strict at <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem exists_segment (hx : x ∈ rowPolyhedron A g I) (hyA : y ∈ A)
+    (hy : y ∉ rowPolyhedron A g I) (hs : ∀ i ∈ I, 0 &lt; g i y → g i x &lt; 0) :
+    ∃ t : ℝ, 0 &lt; t ∧ x + t • (y - x) ∈ rowPolyhedron A g I ∧
+      (∃ i ∈ I, 0 &lt; g i y ∧ g i (x + t • (y - x)) = 0) ∧
+      ∀ s : ℝ, 0 ≤ s → x + s • (y - x) ∈ rowPolyhedron A g I →
+        x + s • (y - x) ∈ segment ℝ x (x + t • (y - x))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L225">Source · L225 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-9c042149523b3cdb">
+<h3><a href="#d-9c042149523b3cdb">TopComb.Polytopes.exists_cut</a></h3>
+<p>Cutting an edge: let <code>e</code> be an extreme subset of a polyhedron that is contained in a ray from <code>x</code> to <code>y</code>. If more inequalities are imposed that are strict at <code>x</code>, and if <code>y</code> violates one of them, then the part of <code>e</code> in the smaller polyhedron is an edge that ends at a point at which one of the added inequalities is an equation.</p><pre class="source" tabindex="0"><code>theorem exists_cut (hJ : J ⊆ I) (hx : x ∈ rowPolyhedron A g I)
+    (hs : ∀ i ∈ I, i ∉ J → g i x &lt; 0) {e : Set E} (he : IsExtreme ℝ (rowPolyhedron A g J) e)
+    (hsub : segment ℝ x y ⊆ e) (hray : ∀ q ∈ e, ∃ s : ℝ, 0 ≤ s ∧ q = x + s • (y - x))
+    (hy : y ∉ rowPolyhedron A g I) (hc : c x &lt; c y)
+    (hseg : ∀ t : ℝ, 0 ≤ t → x + t • (y - x) ∈ rowPolyhedron A g I →
+      x + t • (y - x) ∈ e) :
+    ∃ z ∈ rowPolyhedron A g I, c x &lt; c z ∧ IsExtreme ℝ (rowPolyhedron A g I) (segment ℝ x z) ∧
+      ∃ i ∈ I, i ∉ J ∧ g i z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L252">Source · L252 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<section class="declaration" data-item id="d-0b2ecf246c777ea6">
+<h3><a href="#d-0b2ecf246c777ea6">TopComb.Polytopes.ReachesTop.of_subset</a></h3>
+<p>Omitting inequalities: a path to the top of the polyhedron without the inequalities in <code>I \ J</code> gives a path in the polyhedron itself to the top, or to a point at which one of the omitted inequalities is an equation. The set <code>K</code> contains the omitted inequalities that can occur.</p><pre class="source" tabindex="0"><code>theorem ReachesTop.of_subset (hJ : J ⊆ I) {K : Set ι} (hu : u ∈ rowPolyhedron A g I)
+    (hK : ∀ i ∈ I, i ∉ J → IsActive (rowPolyhedron A g I) g c u i → i ∈ K)
+    (hKu : ∀ i ∈ I, i ∉ J → g i u = 0 → i ∈ K) (h : ReachesTop (rowPolyhedron A g J) c k u) :
+    ReachesTop (rowPolyhedron A g I) c k u ∨
+      ∃ i ∈ K, ∃ z ∈ rowPolyhedron A g I, IncreasingPath (rowPolyhedron A g I) c k u z ∧
+        g i z = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Polytopes/ActiveConstraints.lean#L286">Source · L286 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 2 books</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a> · <a href="../../books/lectures-on-polytopes/">Lectures on polytopes</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (2)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><a href="../../books/lectures-on-polytopes/">Lectures on Polytopes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.Convex.Extreme</span><span class="ref muted">Mathlib.Analysis.Convex.Segment</span><span class="ref muted">Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic</span><span class="ref muted">Mathlib.LinearAlgebra.AffineSpace.AffineMap</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span><span class="ref muted">Mathlib.LinearAlgebra.Dual.Lemmas</span><span class="ref muted">Mathlib.Basic.Real.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.KalaiKleitman/">TopComb.Polytopes.KalaiKleitman</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

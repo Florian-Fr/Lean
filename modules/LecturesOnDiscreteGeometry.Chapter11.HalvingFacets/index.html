@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LecturesOnDiscreteGeometry.Chapter11.HalvingFacets · TopComb</title>
+<meta name="description" content="Lean module LecturesOnDiscreteGeometry.Chapter11.HalvingFacets of the formalization of Lectures on discrete geometry. Chapter 11: Halving facets and the Lovász lemma. J. Matoušek, *Lectures on Discrete Geometry*, Sections 11.3 and 11.4, pp. 277–279 and 284.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter11.HalvingFacets/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LecturesOnDiscreteGeometry.Chapter11.HalvingFacets">
+<meta property="og:description" content="Lean module LecturesOnDiscreteGeometry.Chapter11.HalvingFacets of the formalization of Lectures on discrete geometry. Chapter 11: Halving facets and the Lovász lemma. J. Matoušek, *Lectures on Discrete Geometry*, Sections 11.3 and 11.4, pp. 277–279 and 284.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/LecturesOnDiscreteGeometry.Chapter11.HalvingFacets/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="LecturesOnDiscreteGeometry.Chapter11.HalvingFacets">
+<meta name="twitter:description" content="Lean module LecturesOnDiscreteGeometry.Chapter11.HalvingFacets of the formalization of Lectures on discrete geometry. Chapter 11: Halving facets and the Lovász lemma. J. Matoušek, *Lectures on Discrete Geometry*, Sections 11.3 and 11.4, pp. 277–279 and 284.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/LecturesOnDiscreteGeometry/">LecturesOnDiscreteGeometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">HalvingFacets</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Book · Lectures on discrete geometry &nbsp; / &nbsp; Module</span>
+<h1>Chapter 11: Halving facets and the Lovász lemma</h1>
+
+<p>J. Matoušek, *Lectures on Discrete Geometry*, Sections 11.3 and 11.4, pp. 277–279 and 284.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import LecturesOnDiscreteGeometry.Chapter11.HalvingFacets</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-292aa067762f682c">
+<h3><a href="#d-292aa067762f682c">LecturesOnDiscreteGeometry.lemma_11_3_1</a></h3>
+<p>Lemma 11.3.1 (p. 277), the interleaving lemma for halving facets. Let <code>n</code> points of <code>ℝ^d</code> be in general position, <code>n - d</code> even. Let <code>T</code> consist of <code>d - 1</code> of them, and let the hyperplane <code>f = 0</code> contain the points of <code>T</code> and no other point. The two sides contain different numbers of points. If the side <code>f &gt; 0</code> contains more points and <code>r</code> points on the side <code>f &lt; 0</code> complete <code>T</code> to a halving facet, then <code>r + 1</code> points on the side <code>f &gt; 0</code> complete <code>T</code> to a halving facet.</p><pre class="source" tabindex="0"><code>theorem lemma_11_3_1 [Finite ι] [DecidableEq ι] {p : ι → EuclideanSpace ℝ (Fin d)}
+    (hp : InGeneralPosition p) (hn : Even (Nat.card ι + d)) {T : Finset ι} (hT : #T + 1 = d)
+    {f : EuclideanSpace ℝ (Fin d) →ᵃ[ℝ] ℝ} (hf : ∀ i, f (p i) = 0 ↔ i ∈ T) :
+    {i | f (p i) &lt; 0}.ncard ≠ {i | 0 &lt; f (p i)}.ncard ∧
+      ({i | f (p i) &lt; 0}.ncard &lt; {i | 0 &lt; f (p i)}.ncard →
+        {i | insert i T ∈ halvingFacets p ∧ 0 &lt; f (p i)}.ncard =
+          {i | insert i T ∈ halvingFacets p ∧ f (p i) &lt; 0}.ncard + 1)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-292aa067762f682c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean#L35">Source · L35 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11HalvingFacets.lean#L13">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-be95c5cbfaf8edf1">
+<h3><a href="#d-be95c5cbfaf8edf1">LecturesOnDiscreteGeometry.corollary_11_3_2</a></h3>
+<p>Corollary 11.3.2 (p. 278), the Lovász lemma. Let <code>n</code> points of <code>ℝ^d</code> be in general position, and let the line <code>ℓ</code> not be parallel to any halving facet. Then <code>ℓ</code> meets the relative interiors of at most <code>C(n, d - 1) ≤ n^(d - 1)</code> halving facets, and of at most half of this number if <code>d ≥ 2</code>.</p><pre class="source" tabindex="0"><code>theorem corollary_11_3_2 [Finite ι] {p : ι → EuclideanSpace ℝ (Fin d)} (hp : InGeneralPosition p)
+    {ℓ : AffineSubspace ℝ (EuclideanSpace ℝ (Fin d))} (hℓ : finrank ℝ ℓ.direction = 1)
+    (hpar : ∀ T ∈ halvingFacets p, ¬ ℓ.direction ≤ vectorSpan ℝ (p &#39;&#39; T)) :
+    {T ∈ halvingFacets p |
+        ((ℓ : Set _) ∩ intrinsicInterior ℝ (convexHull ℝ (p &#39;&#39; T))).Nonempty}.ncard ≤
+          (Nat.card ι).choose (d - 1) ∧
+      (Nat.card ι).choose (d - 1) ≤ Nat.card ι ^ (d - 1) ∧
+      (2 ≤ d → 2 * {T ∈ halvingFacets p |
+        ((ℓ : Set _) ∩ intrinsicInterior ℝ (convexHull ℝ (p &#39;&#39; T))).Nonempty}.ncard ≤
+          (Nat.card ι).choose (d - 1))</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-be95c5cbfaf8edf1/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11HalvingFacets.lean#L21">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b1006d3e9b1bfb60">
+<h3><a href="#d-b1006d3e9b1bfb60">LecturesOnDiscreteGeometry.page_283_halving_graph</a></h3>
+<p>The graph of halving edges (p. 283). For a finite set <code>X</code> in the plane two points are adjacent in <code>halvingGraph</code> if and only if they are the ends of a halving edge.</p><pre class="source" tabindex="0"><code>theorem page_283_halving_graph [DecidableEq (EuclideanSpace ℝ (Fin 2))]
+    {X : Finset (EuclideanSpace ℝ (Fin 2))} (x y : X) :
+    (halvingGraph ((↑) : X → EuclideanSpace ℝ (Fin 2))).Adj x y ↔ x ≠ y ∧
+      s((x : EuclideanSpace ℝ (Fin 2)), (y : EuclideanSpace ℝ (Fin 2))) ∈ halvingEdges X</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-b1006d3e9b1bfb60/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean#L95">Source · L95 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11HalvingFacets.lean#L29">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7db54b24dae59b29">
+<h3><a href="#d-7db54b24dae59b29">LecturesOnDiscreteGeometry.page_284_odd_degrees</a></h3>
+<p>The degrees are odd (p. 284): for an even number of points in general position in the plane every point lies on an odd number of halving edges.</p><pre class="source" tabindex="0"><code>theorem page_284_odd_degrees [Finite ι] (hp : InGeneralPosition p) (hn : Even (Nat.card ι))
+    (i : ι) : Odd ((halvingGraph p).neighborSet i).ncard</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-7db54b24dae59b29/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean#L108">Source · L108 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11HalvingFacets.lean#L37">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c152ce937b5f0169">
+<h3><a href="#d-c152ce937b5f0169">LecturesOnDiscreteGeometry.page_284_order_type</a></h3>
+<p>The order type determines the graph of halving edges and its crossings (p. 284). Let two families of points in general position in the plane have the same order type. Then the halving edges are the same, and two different edges cross for one family if and only if they cross for the other one.</p><pre class="source" tabindex="0"><code>theorem page_284_order_type (hp : InGeneralPosition p) (hq : InGeneralPosition q)
+    (h : orderType p = orderType q) :
+    halvingGraph p = halvingGraph q ∧
+      ∀ i j k l, (halvingGraph p).Adj i j → (halvingGraph p).Adj k l → s(i, j) ≠ s(k, l) →
+        ((openSegment ℝ (p i) (p j) ∩ openSegment ℝ (p k) (p l)).Nonempty ↔
+          (openSegment ℝ (q i) (q j) ∩ openSegment ℝ (q k) (q l)).Nonempty)</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-c152ce937b5f0169/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean#L116">Source · L116 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11HalvingFacets.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-876719e01ed5a792">
+<h3><a href="#d-876719e01ed5a792">LecturesOnDiscreteGeometry.page_284_convex_position</a></h3>
+<p>Points in convex position (p. 284). For an even number <code>n</code> of points in general position and in convex position in the plane there are <code>n / 2</code> halving edges, each point lies on one of them, and any two of them cross.</p><pre class="source" tabindex="0"><code>theorem page_284_convex_position [Finite ι] (hp : InGeneralPosition p) (hc : ConvexIndependent ℝ p)
+    (hn : Even (Nat.card ι)) :
+    (halvingGraph p).edgeSet.ncard = Nat.card ι / 2 ∧
+      (∀ i, ((halvingGraph p).neighborSet i).ncard = 1) ∧
+      ∀ i j k l, (halvingGraph p).Adj i j → (halvingGraph p).Adj k l → s(i, j) ≠ s(k, l) →
+        (openSegment ℝ (p i) (p j) ∩ openSegment ℝ (p k) (p l)).Nonempty</code></pre>
+<div class="actions">
+<a href="../../results/lectures-on-discrete-geometry/d-876719e01ed5a792/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/LecturesOnDiscreteGeometry/Chapter11/HalvingFacets.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/books/lectures-on-discrete-geometry/AuditChapter11HalvingFacets.lean#L53">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/LecturesOnDiscreteGeometry.Chapter11.PlanarKSets/">LecturesOnDiscreteGeometry.Chapter11.PlanarKSets</a><a class="ref" href="../../modules/TopComb.KSets.ConvexPositionHalving/">TopComb.KSets.ConvexPositionHalving</a><a class="ref" href="../../modules/TopComb.KSets.LovaszLemma/">TopComb.KSets.LovaszLemma</a><a class="ref" href="../../modules/LecturesOnDiscreteGeometry.Chapter11.KSetsAndKFacets/">LecturesOnDiscreteGeometry.Chapter11.KSetsAndKFacets</a><a class="ref" href="../../modules/TopComb.KSets.Interleaving/">TopComb.KSets.Interleaving</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

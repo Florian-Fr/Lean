@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Tverberg.MatroidTverberg · TopComb</title>
+<meta name="description" content="Lean module TopComb.Tverberg.MatroidTverberg of TopComb. A Tverberg type theorem for matroids. Let M be a matroid of rank d + 1 on a finite set α, and let |M| be the space of the complex of its independent sets, that is, the set of all points of the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Tverberg.MatroidTverberg/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Tverberg.MatroidTverberg">
+<meta property="og:description" content="Lean module TopComb.Tverberg.MatroidTverberg of TopComb. A Tverberg type theorem for matroids. Let M be a matroid of rank d + 1 on a finite set α, and let |M| be the space of the complex of its independent sets, that is, the set of all points of the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Tverberg.MatroidTverberg/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Tverberg.MatroidTverberg">
+<meta name="twitter:description" content="Lean module TopComb.Tverberg.MatroidTverberg of TopComb. A Tverberg type theorem for matroids. Let M be a matroid of rank d + 1 on a finite set α, and let |M| be the space of the complex of its independent sets, that is, the set of all points of the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MatroidTverberg</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A Tverberg type theorem for matroids</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>M</code> be a matroid of rank <code>d + 1</code> on a finite set <code>α</code>, and let <code>|M|</code> be the space of the complex of its independent sets, that is, the set of all points of the simplex on <code>α</code> with independent support. If <code>M</code> has many disjoint bases, every continuous map <code>|M| → ℝ^d</code> maps some points of pairwise disjoint independent sets to the same point. This is a theorem of I. Bárány, G. Kalai and R. Meshulam, *A Tverberg type theorem for matroids*, arXiv:1607.01599.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Tverberg.MatroidTverberg</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9b9355c5efeff4c9">
+<h3><a href="#d-9b9355c5efeff4c9">TopComb.exists_disjoint_indep_images_meet</a></h3>
+<p>A Tverberg type theorem for matroids (I. Bárány, G. Kalai and R. Meshulam, a form of Theorem 1 of arXiv:1607.01599). Let <code>q</code> be a prime power, for example a prime, and let <code>M</code> be a matroid of rank <code>d + 1</code> with <code>q ^ 2</code> pairwise disjoint bases. For every continuous map <code>f</code> from the space of the complex of <code>M</code> to <code>ℝ^d</code> there are <code>q</code> pairwise disjoint nonempty independent sets <code>σ i</code> whose images have a common point: <code>y = f (x i)</code> for points <code>x i</code> with support in <code>σ i</code>.</p><pre class="source" tabindex="0"><code>theorem exists_disjoint_indep_images_meet {q : ℕ} (hq : IsPrimePow q) (M : Matroid α)
+    (hr : M.eRank = d + 1) {B : Fin (q ^ 2) → Set α} (hB : ∀ j, M.IsBase (B j))
+    (hdisj : Pairwise fun i j =&gt; Disjoint (B i) (B j)) {f : (α → ℝ) → Fin d → ℝ}
+    (hf : ContinuousOn f (Realization (matroidComplex M).faces)) :
+    ∃ σ : Fin q → Finset α, (∀ i, σ i ∈ matroidComplex M) ∧
+      (Pairwise fun i j =&gt; Disjoint (σ i) (σ j)) ∧
+      ∃ y, ∀ i, ∃ x ∈ Realization (matroidComplex M).faces, supp x ⊆ σ i ∧ f x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L127">Source · L127 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L41">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d7d09a2adc90b949">
+<h3><a href="#d-d7d09a2adc90b949">TopComb.HasTopologicalTverbergProperty</a></h3>
+<p>Every continuous map from the space of the complex <code>K</code> on a finite set to <code>ℝ^d</code> has <code>t</code> pairwise disjoint faces whose images have a common point.</p><pre class="source" tabindex="0"><code>def HasTopologicalTverbergProperty (K : PreAbstractSimplicialComplex α) (d t : ℕ) : Prop :=
+  ∀ f : (α → ℝ) → Fin d → ℝ, ContinuousOn f (Realization K.faces) →
+    ∃ σ : Fin t → Finset α, (∀ i, σ i ∈ K) ∧ (Pairwise fun i j =&gt; Disjoint (σ i) (σ j)) ∧
+      ∃ y, ∀ i, ∃ x ∈ Realization K.faces, supp x ⊆ σ i ∧ f x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbb244c42b0bf959">
+<h3><a href="#d-bbb244c42b0bf959">TopComb.topologicalTverbergNumber</a></h3>
+<p>The topological Tverberg number <code>TT(K, d)</code> of a complex <code>K</code> on a finite set, as in arXiv:1607.01599: the largest <code>t</code> such that every continuous map from the space of <code>K</code> to <code>ℝ^d</code> has <code>t</code> pairwise disjoint faces whose images have a common point.</p><pre class="source" tabindex="0"><code>def topologicalTverbergNumber (K : PreAbstractSimplicialComplex α) (d : ℕ) : ℕ :=
+  sSup {t | HasTopologicalTverbergProperty K d t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36bfed77b31c4e4c">
+<h3><a href="#d-36bfed77b31c4e4c">TopComb.bddAbove_hasTopologicalTverbergProperty</a></h3>
+<pre class="source" tabindex="0"><code>theorem bddAbove_hasTopologicalTverbergProperty (K : PreAbstractSimplicialComplex α) (d : ℕ) :
+    BddAbove {t | HasTopologicalTverbergProperty K d t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a6c5be02c3a03ae">
+<h3><a href="#d-5a6c5be02c3a03ae">TopComb.hasTopologicalTverbergProperty_topologicalTverbergNumber</a></h3>
+<p>The maximum in the definition of the topological Tverberg number is attained.</p><pre class="source" tabindex="0"><code>theorem hasTopologicalTverbergProperty_topologicalTverbergNumber
+    (K : PreAbstractSimplicialComplex α) (d : ℕ) :
+    HasTopologicalTverbergProperty K d (topologicalTverbergNumber K d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a13c077a54421449">
+<h3><a href="#d-a13c077a54421449">TopComb.HasTopologicalTverbergProperty.le_topologicalTverbergNumber</a></h3>
+<pre class="source" tabindex="0"><code>theorem HasTopologicalTverbergProperty.le_topologicalTverbergNumber
+    {K : PreAbstractSimplicialComplex α} {t : ℕ} (h : HasTopologicalTverbergProperty K d t) :
+    t ≤ topologicalTverbergNumber K d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80894a74eb586e38">
+<h3><a href="#d-80894a74eb586e38">TopComb.disjointBaseNumber</a></h3>
+<p>The largest number <code>b(M)</code> of pairwise disjoint bases of a matroid <code>M</code> of positive rank on a finite set. (For a matroid of rank <code>0</code> the empty set is a base and may be repeated; the value of the definition is then <code>0</code>.)</p><pre class="source" tabindex="0"><code>def disjointBaseNumber {α : Type*} (M : Matroid α) : ℕ :=
+  sSup {b | ∃ B : Fin b → Set α, (∀ j, M.IsBase (B j)) ∧ Pairwise fun i j =&gt; Disjoint (B i) (B j)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3370468c77431e0">
+<h3><a href="#d-d3370468c77431e0">TopComb.exists_disjoint_isBase_disjointBaseNumber</a></h3>
+<p>The maximum in the definition of <code>disjointBaseNumber</code> is attained.</p><pre class="source" tabindex="0"><code>theorem exists_disjoint_isBase_disjointBaseNumber (M : Matroid α) (hr : M.eRank = d + 1) :
+    ∃ B : Fin (disjointBaseNumber M) → Set α, (∀ j, M.IsBase (B j)) ∧
+      Pairwise fun i j =&gt; Disjoint (B i) (B j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13fe742311028959">
+<h3><a href="#d-13fe742311028959">TopComb.exists_sqrt_div_two_le_and_hasTopologicalTverbergProperty</a></h3>
+<p>A Tverberg type theorem for matroids, for a family of disjoint bases: if <code>M</code> has rank <code>d + 1</code> and <code>b</code> pairwise disjoint bases, there is <code>t ≥ √b / 2</code> such that every continuous map from the space of the complex of <code>M</code> to <code>ℝ^d</code> has <code>t</code> pairwise disjoint independent sets whose images have a common point. Theorem 1 of arXiv:1607.01599 states this for <code>t ≥ √b / 4</code>.</p><pre class="source" tabindex="0"><code>theorem exists_sqrt_div_two_le_and_hasTopologicalTverbergProperty (M : Matroid α)
+    (hr : M.eRank = d + 1) {b : ℕ} {B : Fin b → Set α} (hB : ∀ j, M.IsBase (B j))
+    (hdisj : Pairwise fun i j =&gt; Disjoint (B i) (B j)) :
+    ∃ t : ℕ, √(b : ℝ) / 2 ≤ t ∧ HasTopologicalTverbergProperty (matroidComplex M) d t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L270">Source · L270 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L49">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cf422c2a86075952">
+<h3><a href="#d-cf422c2a86075952">TopComb.sqrt_disjointBaseNumber_div_two_le</a></h3>
+<p>A Tverberg type theorem for matroids with the constant <code>1 / 2</code>: for a matroid <code>M</code> of rank <code>d + 1</code>, the topological Tverberg number of the complex of <code>M</code> for maps to <code>ℝ^d</code> is at least <code>√b(M) / 2</code>. Theorem 1 of arXiv:1607.01599 has the constant <code>1 / 4</code>.</p><pre class="source" tabindex="0"><code>theorem sqrt_disjointBaseNumber_div_two_le (M : Matroid α) (hr : M.eRank = d + 1) :
+    √(disjointBaseNumber M : ℝ) / 2 ≤ topologicalTverbergNumber (matroidComplex M) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L289">Source · L289 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ae74d6b44a06575c">
+<h3><a href="#d-ae74d6b44a06575c">TopComb.sqrt_disjointBaseNumber_div_four_le</a></h3>
+<p>Theorem 1 of arXiv:1607.01599 (I. Bárány, G. Kalai and R. Meshulam): for a matroid <code>M</code> of rank <code>d + 1</code>, the topological Tverberg number of the complex of <code>M</code> for maps to <code>ℝ^d</code> is at least <code>√b(M) / 4</code>, where <code>b(M)</code> is the largest number of pairwise disjoint bases.</p><pre class="source" tabindex="0"><code>theorem sqrt_disjointBaseNumber_div_four_le (M : Matroid α) (hr : M.eRank = d + 1) :
+    √(disjointBaseNumber M : ℝ) / 4 ≤ topologicalTverbergNumber (matroidComplex M) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Tverberg/MatroidTverberg.lean#L298">Source · L298 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L65">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.NumberTheory.Bertrand</span><a class="ref" href="../../modules/TopComb.CohenMacaulay.MatroidDeletedJoin/">TopComb.CohenMacaulay.MatroidDeletedJoin</a><a class="ref" href="../../modules/TopComb.Index.SarkariaInequality/">TopComb.Index.SarkariaInequality</a><a class="ref" href="../../modules/TopComb.Tverberg.JoinTestMapPrimePower/">TopComb.Tverberg.JoinTestMapPrimePower</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

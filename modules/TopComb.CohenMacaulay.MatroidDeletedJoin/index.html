@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.CohenMacaulay.MatroidDeletedJoin · TopComb</title>
+<meta name="description" content="Lean module TopComb.CohenMacaulay.MatroidDeletedJoin of TopComb. Connectivity of deleted joins of matroids. Let M i, for i in a finite set ι, be matroids on the same set α.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.CohenMacaulay.MatroidDeletedJoin/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.CohenMacaulay.MatroidDeletedJoin">
+<meta property="og:description" content="Lean module TopComb.CohenMacaulay.MatroidDeletedJoin of TopComb. Connectivity of deleted joins of matroids. Let M i, for i in a finite set ι, be matroids on the same set α.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.CohenMacaulay.MatroidDeletedJoin/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.CohenMacaulay.MatroidDeletedJoin">
+<meta name="twitter:description" content="Lean module TopComb.CohenMacaulay.MatroidDeletedJoin of TopComb. Connectivity of deleted joins of matroids. Let M i, for i in a finite set ι, be matroids on the same set α.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MatroidDeletedJoin</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Connectivity of deleted joins of matroids</h1>
+<div class="chips"><a href="../../topics/posets-matroids/" class="method">Posets, matroids and groups</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>M i</code>, for <code>i</code> in a finite set <code>ι</code>, be matroids on the same set <code>α</code>. The simplices of the deleted join of the complexes of independent sets are the disjoint unions <code>⋃ i, σ i × {i}</code> of pairwise disjoint sets <code>σ i</code>, where <code>σ i</code> is independent in <code>M i</code>. The lower bound for its connectivity is due to I. Bárány, G. Kalai and R. Meshulam, *A Tverberg type theorem for matroids*, arXiv:1607.01599.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.CohenMacaulay.MatroidDeletedJoin</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9b7ac2f5dd29e536">
+<h3><a href="#d-9b7ac2f5dd29e536">TopComb.matroidDeletedJoin</a></h3>
+<p>The deleted join of matroids <code>M i</code> on the same set <code>α</code>: a face is a nonempty finite set <code>σ</code> of pairs <code>⟨v, i⟩</code> such that no <code>v</code> occurs in two pairs of <code>σ</code> and, for every <code>i</code>, the set of all <code>v</code> with <code>⟨v, i⟩ ∈ σ</code> is independent in <code>M i</code>.</p><pre class="source" tabindex="0"><code>def matroidDeletedJoin (M : ι → Matroid α) : PreAbstractSimplicialComplex (Σ _ : α, ι) where
+  faces := {σ | σ.Nonempty ∧ Set.InjOn Sigma.fst (σ : Set (Σ _ : α, ι)) ∧
+    ∀ i, (M i).Indep {v | ⟨v, i⟩ ∈ σ}}
+  isRelLowerSet_faces := fun _ hσ =&gt; ⟨hσ.1, fun _ hτσ hτ =&gt; ⟨hτ, hσ.2.1.mono (coe_subset.2 hτσ),
+    fun i =&gt; (hσ.2.2 i).subset fun _ hv =&gt; hτσ hv⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c40095fb6991559d">
+<h3><a href="#d-c40095fb6991559d">TopComb.mem_matroidDeletedJoin</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_matroidDeletedJoin {σ : Finset (Σ _ : α, ι)} :
+    σ ∈ matroidDeletedJoin M ↔ σ.Nonempty ∧ Set.InjOn Sigma.fst (σ : Set (Σ _ : α, ι)) ∧
+      ∀ i, (M i).Indep {v | ⟨v, i⟩ ∈ σ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1994366f994be1b">
+<h3><a href="#d-b1994366f994be1b">TopComb.singleton_mem_matroidDeletedJoin</a></h3>
+<p>The vertices of the deleted join are the pairs <code>⟨v, i⟩</code> such that <code>v</code> is not a loop of <code>M i</code>.</p><pre class="source" tabindex="0"><code>theorem singleton_mem_matroidDeletedJoin {v : α} {i : ι} :
+    ({⟨v, i⟩} : Finset (Σ _ : α, ι)) ∈ matroidDeletedJoin M ↔ (M i).IsNonloop v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49e59a7a24f70784">
+<h3><a href="#d-49e59a7a24f70784">TopComb.deletion_matroidDeletedJoin</a></h3>
+<p>The deletion of the vertex <code>⟨v, i₀⟩</code> is the deleted join with <code>M i₀ ＼ {v}</code> in place of <code>M i₀</code>.</p><pre class="source" tabindex="0"><code>theorem deletion_matroidDeletedJoin (M : ι → Matroid α) (v : α) (i₀ : ι) :
+    deletion (matroidDeletedJoin M) {⟨v, i₀⟩} =
+      matroidDeletedJoin fun i =&gt; if i = i₀ then M i ＼ {v} else M i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2822b2f16ccc559a">
+<h3><a href="#d-2822b2f16ccc559a">TopComb.link_matroidDeletedJoin</a></h3>
+<p>The link of the vertex <code>⟨v, i₀⟩</code> is the deleted join of the contraction <code>M i₀ ／ {v}</code> and the deletions <code>M i ＼ {v}</code> for <code>i ≠ i₀</code>.</p><pre class="source" tabindex="0"><code>theorem link_matroidDeletedJoin [DecidableEq α] {v : α} {i₀ : ι} (hv : (M i₀).IsNonloop v) :
+    link (matroidDeletedJoin M) {⟨v, i₀⟩} =
+      matroidDeletedJoin fun i =&gt; if i = i₀ then M i ／ {v} else M i ＼ {v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0bf3d6ee3eb13c41">
+<h3><a href="#d-0bf3d6ee3eb13c41">TopComb.matroidCopySum</a></h3>
+<p>The direct sum of the matroids <code>M i</code> as a matroid on the pairs <code>⟨v, i⟩</code>.</p><pre class="source" tabindex="0"><code>def matroidCopySum (M : ι → Matroid α) : Matroid (Σ _ : α, ι) :=
+  (Matroid.sum&#39; M).mapEquiv ((Equiv.prodComm ι α).trans (Equiv.sigmaEquivProd α ι).symm)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b021a20625b49f8">
+<h3><a href="#d-5b021a20625b49f8">TopComb.indep_matroidCopySum</a></h3>
+<pre class="source" tabindex="0"><code>theorem indep_matroidCopySum {I : Set (Σ _ : α, ι)} :
+    (matroidCopySum M).Indep I ↔ ∀ i, (M i).Indep {v | ⟨v, i⟩ ∈ I}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7896cb64c0524638">
+<h3><a href="#d-7896cb64c0524638">TopComb.isConnBelow_matroidDeletedJoin</a></h3>
+<p>Connectivity of deleted joins of matroids, Claim 2 of arXiv:1607.01599, without rounding. Let <code>A i</code> be pairwise disjoint finite sets such that <code>A i</code> is covered by <code>m</code> independent sets of <code>M i</code>. If <code>(m + 1) * c &lt; ∑ i, #(A i)</code>, the deleted join of the matroids <code>M i</code> is <code>(c - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_matroidDeletedJoin (M : ι → Matroid α) [∀ i, (M i).Finite] {A : ι → Finset α}
+    (hA : Pairwise fun i j =&gt; Disjoint (A i) (A j)) {m c : ℕ}
+    (hC : ∀ i, ∃ C : Fin m → Set α, (∀ j, (M i).Indep (C j)) ∧ (A i : Set α) ⊆ ⋃ j, C j)
+    (hc : (m + 1) * c &lt; ∑ i, #(A i)) :
+    IsConnBelow c (Nerve.Poly (matroidDeletedJoin M))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-58989689561fc6ed">
+<h3><a href="#d-58989689561fc6ed">TopComb.connGE_matroidDeletedJoin</a></h3>
+<p>Connectivity of deleted joins of matroids, Claim 2 of arXiv:1607.01599. Let <code>M i</code> be matroids on the same set, and let <code>A i</code> be pairwise disjoint finite sets such that <code>A i</code> is covered by <code>m</code> independent sets of <code>M i</code>. Then the deleted join of the matroids <code>M i</code> is <code>(⌈(∑ i, #(A i)) / (m + 1)⌉ - 2)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem connGE_matroidDeletedJoin (M : ι → Matroid α) [∀ i, (M i).Finite] {A : ι → Finset α}
+    (hA : Pairwise fun i j =&gt; Disjoint (A i) (A j)) {m : ℕ}
+    (hC : ∀ i, ∃ C : Fin m → Set α, (∀ j, (M i).Indep (C j)) ∧ (A i : Set α) ⊆ ⋃ j, C j) :
+    ConnGE (Nerve.Poly (matroidDeletedJoin M)) (⌈((∑ i, #(A i) : ℕ) : ℚ) / (m + 1)⌉ - 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L371">Source · L371 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6ceef00c84ca8dab">
+<h3><a href="#d-6ceef00c84ca8dab">TopComb.isConnBelow_matroidDeletedJoin_of_disjoint_isBase</a></h3>
+<p>The <code>k</code>-fold deleted join of a matroid of rank <code>r</code> with <code>b</code> pairwise disjoint bases, where <code>b ≤ k * m</code>: if <code>(m + 1) * c &lt; b * r</code>, it is <code>(c - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_matroidDeletedJoin_of_disjoint_isBase (M : Matroid α) [M.Finite] {r : ℕ}
+    (hr : M.eRank = r) {b k m c : ℕ} {B : Fin b → Set α} (hB : ∀ j, M.IsBase (B j))
+    (hdisj : Pairwise fun i j =&gt; Disjoint (B i) (B j)) (hb : b ≤ k * m)
+    (hc : (m + 1) * c &lt; b * r) :
+    IsConnBelow c (Nerve.Poly (matroidDeletedJoin fun _ : Fin k =&gt; M))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7939106ed3dccc30">
+<h3><a href="#d-7939106ed3dccc30">TopComb.connGE_matroidDeletedJoin_of_disjoint_isBase</a></h3>
+<p>Corollary 3 of arXiv:1607.01599. Let <code>M</code> be a matroid of rank <code>r</code> with <code>b</code> pairwise disjoint bases, and let <code>k ≥ 1</code>. The connectivity of the <code>k</code>-fold deleted join of <code>M</code> is at least <code>b * r / (⌈b / k⌉ + 1) - 2</code>.</p><pre class="source" tabindex="0"><code>theorem connGE_matroidDeletedJoin_of_disjoint_isBase (M : Matroid α) [M.Finite] {r : ℕ}
+    (hr : M.eRank = r) {b k : ℕ} (hk : 0 &lt; k) {B : Fin b → Set α} (hB : ∀ j, M.IsBase (B j))
+    (hdisj : Pairwise fun i j =&gt; Disjoint (B i) (B j)) :
+    ConnGE (Nerve.Poly (matroidDeletedJoin fun _ : Fin k =&gt; M))
+      (⌈(b * r : ℚ) / (⌈(b : ℚ) / k⌉₊ + 1)⌉ - 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/CohenMacaulay/MatroidDeletedJoin.lean#L433">Source · L433 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/Audit/MatroidTverberg.lean#L33">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.Matroid.Sum</span><span class="ref muted">Mathlib.Data.Rat.Floor</span><span class="ref muted">TauCeti.AlgebraicTopology.SimplicialComplex.LinkStar</span><a class="ref" href="../../modules/TopComb.CohenMacaulay.Shellable/">TopComb.CohenMacaulay.Shellable</a><a class="ref" href="../../modules/TopComb.ConnectedMaps.Gluing/">TopComb.ConnectedMaps.Gluing</a><a class="ref" href="../../modules/TopComb.Connectivity.NerveConn/">TopComb.Connectivity.NerveConn</a><a class="ref" href="../../modules/TopComb.Index.Conn/">TopComb.Index.Conn</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Tverberg.MatroidTverberg/">TopComb.Tverberg.MatroidTverberg</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

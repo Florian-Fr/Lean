@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Laplacian.IndependenceSpectrumMatrix · TopComb</title>
+<meta name="description" content="Lean module TopComb.Laplacian.IndependenceSpectrumMatrix of TopComb. The matrix of the vertex weighted Laplacian of a complex. Let S be a finite complex on a linearly ordered vertex set and let w ≥ 0 be weights of the vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Laplacian.IndependenceSpectrumMatrix/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Laplacian.IndependenceSpectrumMatrix">
+<meta property="og:description" content="Lean module TopComb.Laplacian.IndependenceSpectrumMatrix of TopComb. The matrix of the vertex weighted Laplacian of a complex. Let S be a finite complex on a linearly ordered vertex set and let w ≥ 0 be weights of the vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Laplacian.IndependenceSpectrumMatrix/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Laplacian.IndependenceSpectrumMatrix">
+<meta name="twitter:description" content="Lean module TopComb.Laplacian.IndependenceSpectrumMatrix of TopComb. The matrix of the vertex weighted Laplacian of a complex. Let S be a finite complex on a linearly ordered vertex set and let w ≥ 0 be weights of the vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../literature/">Literature</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">IndependenceSpectrumMatrix</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The matrix of the vertex weighted Laplacian of a complex</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>S</code> be a finite complex on a linearly ordered vertex set and let <code>w ≥ 0</code> be weights of the vertices. The matrix <code>vertexLaplacian S w n</code> is indexed by the faces of <code>S</code> with <code>n</code> vertices, that is, of dimension <code>n - 1</code>. Its entries are</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Laplacian.IndependenceSpectrumMatrix</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f1b997eb07a2acb4">
+<h3><a href="#d-f1b997eb07a2acb4">TopComb.Laplacian.faceMatrix</a></h3>
+<p>The matrix indexed by the faces of <code>S</code> with <code>n</code> vertices whose diagonal entry at <code>σ</code> is the sum of the weights of the vertices of <code>σ</code> and of the vertices <code>u ∉ σ</code> with <code>σ ∪ {u} ∈ S</code>, whose entry at <code>(σ, τ)</code> is <code>(-1)^ε c u v</code> for <code>σ ∖ τ = {u}</code>, <code>τ ∖ σ = {v}</code> and <code>σ ∪ τ ∉ S</code>, where <code>ε</code> is the number of elements of <code>σ ∩ τ</code> between <code>u</code> and <code>v</code>, and whose other entries are zero.</p><pre class="source" tabindex="0"><code>def faceMatrix (S : Set (Finset α)) (w : α → ℝ) (c : α → α → ℝ) (n : ℕ) :
+    Matrix (facesFin S n) (facesFin S n) ℝ :=
+  Matrix.of fun σ τ =&gt;
+    if σ.1 = τ.1 then ∑ v ∈ σ.1, w v + ∑ u ∈ σ.1ᶜ with insert u σ.1 ∈ S, w u
+    else if #(σ.1 \ τ.1) = 1 ∧ σ.1 ∪ τ.1 ∉ S then
+      (-1) ^ betweenCard σ.1 τ.1 * ∑ u ∈ σ.1 \ τ.1, ∑ v ∈ τ.1 \ σ.1, c u v
+    else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40d07855511cd1c4">
+<h3><a href="#d-40d07855511cd1c4">TopComb.Laplacian.vertexLaplacian</a></h3>
+<p>The matrix of the vertex weighted Laplacian of the complex <code>S</code> on the faces with <code>n</code> vertices, for weights <code>w ≥ 0</code> of the vertices. Lemma 2.8 of arXiv:2307.14496.</p><pre class="source" tabindex="0"><code>def vertexLaplacian (S : Set (Finset α)) (w : α → ℝ) (n : ℕ) :
+    Matrix (facesFin S n) (facesFin S n) ℝ := faceMatrix S w (fun _ v =&gt; w v) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d5eddf402b00a440">
+<h3><a href="#d-d5eddf402b00a440">TopComb.Laplacian.symVertexLaplacian</a></h3>
+<p>The symmetric form of the vertex weighted Laplacian, with the entries <code>± √(w u w v)</code> outside the diagonal.</p><pre class="source" tabindex="0"><code>def symVertexLaplacian (S : Set (Finset α)) (w : α → ℝ) (n : ℕ) :
+    Matrix (facesFin S n) (facesFin S n) ℝ := faceMatrix S w (fun u v =&gt; √(w u * w v)) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49a13d6468a78ca0">
+<h3><a href="#d-49a13d6468a78ca0">TopComb.Laplacian.faceToPowersetCard</a></h3>
+<p>A face with <code>n</code> vertices as a set with <code>n</code> elements.</p><pre class="source" tabindex="0"><code>def faceToPowersetCard (S : Set (Finset α)) (n : ℕ) : facesFin S n ↪ Set.powersetCard α n where
+  toFun σ := ⟨σ.1, (mem_facesFin.1 σ.2).2⟩
+  inj&#39; _ _ h := Subtype.ext (congrArg (fun s : Set.powersetCard α n =&gt; s.1) h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72c2a3a502cb2c85">
+<h3><a href="#d-72c2a3a502cb2c85">TopComb.Laplacian.faceToPowersetCard_val</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem faceToPowersetCard_val (σ : facesFin S n) :
+    (faceToPowersetCard S n σ).1 = σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68e334ba3671c354">
+<h3><a href="#d-68e334ba3671c354">TopComb.Laplacian.faceMatrix_apply_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceMatrix_apply_self (σ : facesFin S n) : faceMatrix S w c n σ σ =
+    ∑ v ∈ σ.1, w v + ∑ u ∈ σ.1ᶜ with insert u σ.1 ∈ S, w u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aae7e2c10938185d">
+<h3><a href="#d-aae7e2c10938185d">TopComb.Laplacian.faceMatrix_apply_of_sdiff</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceMatrix_apply_of_sdiff {σ τ : facesFin S n} {ρ : Finset α} {u v : α} (hu : u ∉ ρ)
+    (hv : v ∉ ρ) (huv : u ≠ v) (hσ : σ.1 = insert u ρ) (hτ : τ.1 = insert v ρ) :
+    faceMatrix S w c n σ τ = if σ.1 ∪ τ.1 ∈ S then 0 else
+      sgn ℝ σ.1 u * sgn ℝ τ.1 v * c u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6198de5e5e82941">
+<h3><a href="#d-c6198de5e5e82941">TopComb.Laplacian.faceMatrix_apply_of_card_sdiff_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceMatrix_apply_of_card_sdiff_ne {σ τ : facesFin S n} (h : σ ≠ τ)
+    (h1 : #(σ.1 \ τ.1) ≠ 1) : faceMatrix S w c n σ τ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02eb032c0d4357e4">
+<h3><a href="#d-02eb032c0d4357e4">TopComb.Laplacian.face_trichotomy</a></h3>
+<p>Two faces with <code>n</code> vertices are equal, or differ in one vertex, or in more than one.</p><pre class="source" tabindex="0"><code>theorem face_trichotomy (σ τ : facesFin S n) :
+    σ = τ ∨ (∃ (ρ : Finset α) (u v : α), u ∉ ρ ∧ v ∉ ρ ∧ u ≠ v ∧ σ.1 = insert u ρ ∧
+      τ.1 = insert v ρ) ∨ (σ ≠ τ ∧ #(σ.1 \ τ.1) ≠ 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58c9fcb9b40114ab">
+<h3><a href="#d-58c9fcb9b40114ab">TopComb.Laplacian.isHermitian_faceMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHermitian_faceMatrix (hc : ∀ u v, c u v = c v u) : (faceMatrix S w c n).IsHermitian</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c51bd166040fee09">
+<h3><a href="#d-c51bd166040fee09">TopComb.Laplacian.isHermitian_symVertexLaplacian</a></h3>
+<pre class="source" tabindex="0"><code>theorem isHermitian_symVertexLaplacian (S : Set (Finset α)) (w : α → ℝ) (n : ℕ) :
+    (symVertexLaplacian S w n).IsHermitian</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-21fb295961953c61">
+<h3><a href="#d-21fb295961953c61">TopComb.Laplacian.mem_cochainSubmodule_extend</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cochainSubmodule_extend [Fintype α] (f : facesFin S n → ℝ) :
+    (fun s =&gt; if h : s ∈ facesFin S n then f ⟨s, h⟩ else 0) ∈ cochainSubmodule S n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f746e4cb403441c">
+<h3><a href="#d-7f746e4cb403441c">TopComb.Laplacian.faceBasis</a></h3>
+<p>The basis of the space of cochains given by the characteristic functions of the faces.</p><pre class="source" tabindex="0"><code>def faceBasis (W : FaceWeight S) (n : ℕ) : Basis (facesFin S n) ℝ (Cochain W n) :=
+  Basis.ofEquivFun
+    { toFun := fun φ σ =&gt; φ σ.1
+      map_add&#39; := fun _ _ =&gt; rfl
+      map_smul&#39; := fun _ _ =&gt; rfl
+      invFun := fun f =&gt; Cochain.mk _ (mem_cochainSubmodule_extend f)
+      left_inv := fun _ =&gt; Cochain.ext fun _ h1 h2 =&gt; dite_eq_left (mem_facesFin.2 ⟨h1, h2⟩)
+      right_inv := fun _ =&gt; funext fun σ =&gt; dite_eq_left σ.2 }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3501a422f5b240f5">
+<h3><a href="#d-3501a422f5b240f5">TopComb.Laplacian.faceBasis_repr</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem faceBasis_repr (φ : Cochain W n) (σ : facesFin S n) :
+    (faceBasis W n).repr φ σ = φ σ.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0754b4acc17d898c">
+<h3><a href="#d-0754b4acc17d898c">TopComb.Laplacian.faceBasis_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceBasis_apply (τ : facesFin S n) (s : Finset α) :
+    faceBasis W n τ s = if s = τ.1 then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-898bd8f1fff3d282">
+<h3><a href="#d-898bd8f1fff3d282">TopComb.Laplacian.laplacian_apply_of_isProduct</a></h3>
+<p>The Laplacian on a complex differs from the multiplication by <code>∑_v w v</code> by the contribution of the sets <code>s ∪ {v}</code> that are not faces.</p><pre class="source" tabindex="0"><code>theorem laplacian_apply_of_isProduct (hW : W.IsProduct w) (φ : Cochain W n) {s : Finset α}
+    (hs : s ∈ S) : laplacian W n φ s = (∑ v, w v) * φ s -
+      ∑ v ∈ sᶜ with insert v s ∉ S, sgn ℝ (insert v s) v * (w v * cobd φ (insert v s))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3c77ed46f281ecd">
+<h3><a href="#d-d3c77ed46f281ecd">TopComb.Laplacian.toMatrix_laplacian</a></h3>
+<p>The matrix of the Laplacian for products of positive vertex weights, in the basis of the characteristic functions of the faces. Lemma 2.8 of arXiv:2307.14496.</p><pre class="source" tabindex="0"><code>theorem toMatrix_laplacian (hW : W.IsProduct w) :
+    LinearMap.toMatrix (faceBasis W n) (faceBasis W n) (laplacian W n) =
+      vertexLaplacian S w n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b5a276bb40d24af">
+<h3><a href="#d-5b5a276bb40d24af">TopComb.Laplacian.charpoly_eq_of_diagonal_conj</a></h3>
+<p>If <code>t</code> has no zeros and <code>t i A i j = B i j t j</code>, then <code>A</code> and <code>B</code> have the same characteristic polynomial.</p><pre class="source" tabindex="0"><code>theorem charpoly_eq_of_diagonal_conj {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : Matrix ι ι ℝ}
+    (t : ι → ℝ) (ht : ∀ i, t i ≠ 0) (h : ∀ i j, t i * A i j = B i j * t j) :
+    A.charpoly = B.charpoly</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a64e59cf359db0d">
+<h3><a href="#d-5a64e59cf359db0d">TopComb.Laplacian.charpoly_eq_of_pos</a></h3>
+<p>An identity between the characteristic polynomials of two matrices that depend continuously on vertex weights holds for nonnegative weights if it holds for positive weights.</p><pre class="source" tabindex="0"><code>theorem charpoly_eq_of_pos {ι : Type*} [Fintype ι] [DecidableEq ι] {A B : (α → ℝ) → Matrix ι ι ℝ}
+    (hA : Continuous A) (hB : Continuous B)
+    (h : ∀ w, (∀ v, 0 &lt; w v) → (A w).charpoly = (B w).charpoly) {w : α → ℝ} (hw : ∀ v, 0 ≤ w v) :
+    (A w).charpoly = (B w).charpoly</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0008f275edcf2f16">
+<h3><a href="#d-0008f275edcf2f16">TopComb.Laplacian.continuous_faceMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_faceMatrix (c : (α → ℝ) → α → α → ℝ) (hc : ∀ u v, Continuous fun w =&gt; c w u v) :
+    Continuous fun w =&gt; faceMatrix S w (c w) n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L344">Source · L344 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9945a335ac2aeeed">
+<h3><a href="#d-9945a335ac2aeeed">TopComb.Laplacian.continuous_symVertexLaplacian</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_symVertexLaplacian :
+    Continuous fun w : α → ℝ =&gt; symVertexLaplacian S w n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L353">Source · L353 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4130efa57abf2db">
+<h3><a href="#d-e4130efa57abf2db">TopComb.Laplacian.charpoly_vertexLaplacian</a></h3>
+<p>Symmetrization: for <code>w ≥ 0</code> the vertex weighted Laplacian has the same characteristic polynomial as the symmetric matrix with the entries <code>± √(w u w v)</code>.</p><pre class="source" tabindex="0"><code>theorem charpoly_vertexLaplacian (hw : ∀ v, 0 ≤ w v) :
+    (vertexLaplacian S w n).charpoly = (symVertexLaplacian S w n).charpoly</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/lib/TopComb/Laplacian/IndependenceSpectrumMatrix.lean#L359">Source · L359 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Laplacian.MissingFaces/">TopComb.Laplacian.MissingFaces</a><a class="ref" href="../../modules/TopComb.LinearAlgebra.AdditiveCompound/">TopComb.LinearAlgebra.AdditiveCompound</a><span class="ref muted">Mathlib.LinearAlgebra.Matrix.Charpoly.Basic</span><span class="ref muted">Mathlib.Topology.Instances.Matrix</span><span class="ref muted">Mathlib.Analysis.Real.Sqrt</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Laplacian.IndependenceSpectrum/">TopComb.Laplacian.IndependenceSpectrum</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe">538a8fc</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/538a8fc2ecaa548f3cb5b8cc857ed74483b0fdbe/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
