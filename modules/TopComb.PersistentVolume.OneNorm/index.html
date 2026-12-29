@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PersistentVolume.OneNorm · TopComb</title>
+<meta name="description" content="Lean module TopComb.PersistentVolume.OneNorm of TopComb. Minimizing the sum of absolute values subject to linear equations. For D z = r, write z as the difference of two nonnegative vectors and use both signs of each equation to form a linear program.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PersistentVolume.OneNorm/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PersistentVolume.OneNorm">
+<meta property="og:description" content="Lean module TopComb.PersistentVolume.OneNorm of TopComb. Minimizing the sum of absolute values subject to linear equations. For D z = r, write z as the difference of two nonnegative vectors and use both signs of each equation to form a linear program.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PersistentVolume.OneNorm/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PersistentVolume.OneNorm">
+<meta name="twitter:description" content="Lean module TopComb.PersistentVolume.OneNorm of TopComb. Minimizing the sum of absolute values subject to linear equations. For D z = r, write z as the difference of two nonnegative vectors and use both signs of each equation to form a linear program.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OneNorm</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Minimizing the sum of absolute values subject to linear equations</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For <code>D z = r</code>, write <code>z</code> as the difference of two nonnegative vectors and use both signs of each equation to form a linear program. Duality supplies a certificate for the minimum over any linearly ordered field. This applies to the optimization of Section 4.1 of arXiv:1712.05103.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PersistentVolume.OneNorm</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-bbcf12f1c18e3760">
+<h3><a href="#d-bbcf12f1c18e3760">TopComb.PersistentVolume.OneNorm.cost</a></h3>
+<p>Sum of absolute values of the chain coefficients.</p><pre class="source" tabindex="0"><code>def cost (z : I →₀ F) : F := ∑ i, |z i|</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d0f6ed78fb641e8">
+<h3><a href="#d-7d0f6ed78fb641e8">TopComb.PersistentVolume.OneNorm.split</a></h3>
+<p>Write each coefficient as a difference of nonnegative variables.</p><pre class="source" tabindex="0"><code>def split (z : I →₀ F) : I ⊕ I → F := Sum.elim (fun i ↦ (z i)⁺) (fun i ↦ (z i)⁻)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf2b098eb61b83cc">
+<h3><a href="#d-bf2b098eb61b83cc">TopComb.PersistentVolume.OneNorm.decode</a></h3>
+<p>Chain represented by a pair of vectors.</p><pre class="source" tabindex="0"><code>def decode : ((I ⊕ I) → F) →ₗ[F] (I →₀ F) :=
+  (linearEquivFunOnFinite F F I).symm.toLinearMap.comp
+    ((LinearMap.funLeft F F Sum.inl) - (LinearMap.funLeft F F Sum.inr))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-031b94f19c8de968">
+<h3><a href="#d-031b94f19c8de968">TopComb.PersistentVolume.OneNorm.bothSigns</a></h3>
+<p>Rows of the two inequalities defining each equation.</p><pre class="source" tabindex="0"><code>def bothSigns : (J → F) →ₗ[F] (J ⊕ J → F) where
+  toFun v := Sum.elim v (-v)
+  map_add&#39; x y := by ext j; cases j &lt;;&gt; simp [add_comm]
+  map_smul&#39; a x := by ext j; cases j &lt;;&gt; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0dfd3657e20d3f70">
+<h3><a href="#d-0dfd3657e20d3f70">TopComb.PersistentVolume.OneNorm.matrix</a></h3>
+<p>Coefficient matrix of the linear program in the nonnegative variables.</p><pre class="source" tabindex="0"><code>def matrix (D : (I →₀ F) →ₗ[F] (J → F)) : Matrix (J ⊕ J) (I ⊕ I) F :=
+  LinearMap.toMatrix&#39; (bothSigns.comp (D.comp decode))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c67e1ece1d73391">
+<h3><a href="#d-3c67e1ece1d73391">TopComb.PersistentVolume.OneNorm.decode_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem decode_apply (x : I ⊕ I → F) (i : I) :
+    decode x i = x (.inl i) - x (.inr i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa3a64299350a0e3">
+<h3><a href="#d-aa3a64299350a0e3">TopComb.PersistentVolume.OneNorm.decode_split</a></h3>
+<pre class="source" tabindex="0"><code>theorem decode_split (z : I →₀ F) : decode (split z) = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9983fcc1e7e9f0a">
+<h3><a href="#d-f9983fcc1e7e9f0a">TopComb.PersistentVolume.OneNorm.bothSigns_le_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem bothSigns_le_iff {u v : J → F} : bothSigns u ≤ bothSigns v ↔ v = u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d90c7257f5583f07">
+<h3><a href="#d-d90c7257f5583f07">TopComb.PersistentVolume.OneNorm.mem_primal_iff</a></h3>
+<p>The linear program imposes exactly the equations on the represented chain.</p><pre class="source" tabindex="0"><code>theorem mem_primal_iff {x : I ⊕ I → F} :
+    x ∈ primal (matrix D) (bothSigns r) ↔ 0 ≤ x ∧ D (decode x) = r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PersistentVolume.lean#L169">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ae9a24d23cb1375">
+<h3><a href="#d-4ae9a24d23cb1375">TopComb.PersistentVolume.OneNorm.split_mem_primal</a></h3>
+<pre class="source" tabindex="0"><code>theorem split_mem_primal {z : I →₀ F} (h : D z = r) :
+    split z ∈ primal (matrix D) (bothSigns r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81b8649937e4b32e">
+<h3><a href="#d-81b8649937e4b32e">TopComb.PersistentVolume.OneNorm.dotProduct_split</a></h3>
+<pre class="source" tabindex="0"><code>theorem dotProduct_split (z : I →₀ F) : (1 : I ⊕ I → F) ⬝ᵥ split z = cost z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa9a0a62c8f82699">
+<h3><a href="#d-fa9a0a62c8f82699">TopComb.PersistentVolume.OneNorm.cost_decode_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem cost_decode_le {x : I ⊕ I → F} (hx : 0 ≤ x) :
+    cost (decode x) ≤ (1 : I ⊕ I → F) ⬝ᵥ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d10e16c321152e2">
+<h3><a href="#d-1d10e16c321152e2">TopComb.PersistentVolume.OneNorm.Certifies</a></h3>
+<p>A dual feasible point whose value equals the cost of the given feasible chain.</p><pre class="source" tabindex="0"><code>def Certifies (D : (I →₀ F) →ₗ[F] (J → F)) (r : J → F) (z : I →₀ F) (y : J ⊕ J → F) :
+    Prop := D z = r ∧ y ∈ dual (matrix D) 1 ∧ cost z = y ⬝ᵥ bothSigns r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-060637480dcc05db">
+<h3><a href="#d-060637480dcc05db">TopComb.PersistentVolume.OneNorm.Certifies.minimal</a></h3>
+<pre class="source" tabindex="0"><code>theorem Certifies.minimal {z w : I →₀ F} {y : J ⊕ J → F}
+    (h : Certifies D r z y) (hw : D w = r) : cost z ≤ cost w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1df38b948a658e42">
+<h3><a href="#d-1df38b948a658e42">TopComb.PersistentVolume.OneNorm.exists_certificate</a></h3>
+<p>Attainment and a dual certificate for minimizing the sum of absolute values under linear equations, including the linear program of Section 4.1 of arXiv:1712.05103.</p><pre class="source" tabindex="0"><code>theorem exists_certificate (h : ∃ z, D z = r) : ∃ z y, Certifies D r z y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/PersistentVolume/OneNorm.lean#L110">Source · L110 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PersistentVolume.lean#L177">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Convex.LinearProgrammingDuality/">TopComb.Convex.LinearProgrammingDuality</a><span class="ref muted">Mathlib.Algebra.Order.Group.PosPart</span><span class="ref muted">Mathlib.LinearAlgebra.Matrix.ToLin</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PersistentVolume.LinearProgram/">TopComb.PersistentVolume.LinearProgram</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

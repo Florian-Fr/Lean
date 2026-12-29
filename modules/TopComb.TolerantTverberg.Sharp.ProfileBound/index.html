@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TolerantTverberg.Sharp.ProfileBound · TopComb</title>
+<meta name="description" content="Lean module TopComb.TolerantTverberg.Sharp.ProfileBound of TopComb. The expected number of clean profiles. Let g x, x ∈ G, be words, T x sets of marked vertices off which g x is clean, μ a probability distribution on G and b a reference word.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TolerantTverberg.Sharp.ProfileBound/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TolerantTverberg.Sharp.ProfileBound">
+<meta property="og:description" content="Lean module TopComb.TolerantTverberg.Sharp.ProfileBound of TopComb. The expected number of clean profiles. Let g x, x ∈ G, be words, T x sets of marked vertices off which g x is clean, μ a probability distribution on G and b a reference word.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TolerantTverberg.Sharp.ProfileBound/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TolerantTverberg.Sharp.ProfileBound">
+<meta name="twitter:description" content="Lean module TopComb.TolerantTverberg.Sharp.ProfileBound of TopComb. The expected number of clean profiles. Let g x, x ∈ G, be words, T x sets of marked vertices off which g x is clean, μ a probability distribution on G and b a reference word.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ProfileBound</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The expected number of clean profiles</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>g x</code>, <code>x ∈ G</code>, be words, <code>T x</code> sets of marked vertices off which <code>g x</code> is clean, <code>μ</code> a probability distribution on <code>G</code> and <code>b</code> a reference word. The profile of a vertex with respect to <code>l</code> independent words is the tuple of its labels.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TolerantTverberg.Sharp.ProfileBound</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TolerantTverberg/Sharp/ProfileBound.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-aa9d46a6c100180d">
+<h3><a href="#d-aa9d46a6c100180d">TopComb.TolerantTverberg.pow_sum_deviating_le</a></h3>
+<p>Few tuples of words differ from the reference label at a common vertex (Section 5.1 of arXiv:2612.30206). Let every vertex in <code>A</code> be marked by a random word, or have a label different from <code>a</code>, with total probability at most <code>ξ</code>. Let <code>π</code> be the probability that <code>d</code> independent words have labels different from <code>a</code> at a common vertex in <code>A</code> that none of them marks. Then <code>π ^ (N ^ d) ≤ d N ^ (d + 1) ξ</code> for <code>N = 2 q - 1</code>.</p><pre class="source" tabindex="0"><code>theorem pow_sum_deviating_le {q : ℕ} (hq : IsPrimePow q) (hrq : r ≤ q) (hd : 1 ≤ d)
+    {f : (V → ℝ) → Fin d → ℝ} (hf : ContinuousOn f (simplex V)) (g : G → V → Fin r)
+    (T : G → Finset V) (hT : ∀ x, ∀ W, Disjoint W (T x) → IsClean f (Kq d q) (g x) W)
+    (hμ : ∀ x, 0 ≤ μ x) (hμ1 : ∑ x, μ x = 1) (hξ : 0 ≤ ξ) (a : Fin r) (A : Finset V)
+    (hA : ∀ v ∈ A, ∑ x with v ∈ T x, μ x + ∑ x with g x v ≠ a, μ x ≤ ξ) :
+    (∑ h : Fin d → G, (∏ i, μ (h i)) *
+      (if ∃ v ∈ A, ∀ i, v ∉ T (h i) ∧ g (h i) v ≠ a then 1 else 0)) ^ (2 * q - 1) ^ d ≤
+        d * (2 * q - 1 : ℕ) ^ (d + 1) * ξ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TolerantTverberg/Sharp/ProfileBound.lean#L103">Source · L103 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TolerantTverbergSharp.lean#L259">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-341e006f56115d0f">
+<h3><a href="#d-341e006f56115d0f">TopComb.TolerantTverberg.exists_sum_card_profiles_le</a></h3>
+<p>The expected number of clean profiles, the bound (5.1) of arXiv:2612.30206. Let the words <code>g i</code> be clean off the sets <code>T i</code>, let <code>μ</code> be a probability distribution on the words, <code>b</code> a reference word and <code>ξ ≥ 0</code>. For <code>l</code> independent words count the profiles of the vertices that no sampled word marks, and at which a random word has a mark or a label different from that of <code>b</code> with total probability at most <code>ξ</code>. The expected number is at most <code>C (l ^ (d - 1) + l ^ d ξ ^ lam)</code>, where <code>C</code> and <code>lam</code> depend only on <code>r</code>, <code>d</code> and <code>s</code>.</p><pre class="source" tabindex="0"><code>theorem exists_sum_card_profiles_le {s : ℕ} (hs : r ≤ 2 ^ s) (hr : 2 ≤ r) (hd : 1 ≤ d) :
+    ∃ C lam : ℝ, 0 &lt; C ∧ 0 &lt; lam ∧ lam &lt; 1 ∧ (2 ≤ d → lam ≤ 1 / (d - 1)) ∧
+    ∀ (V G : Type) [Fintype V] [DecidableEq V] [Fintype G] (f : (V → ℝ) → Fin d → ℝ),
+    ContinuousOn f (simplex V) → ∀ (g : G → V → Fin r) (T : G → Finset V),
+    (∀ i, ∀ W, Disjoint W (T i) → IsClean f (Kq d (2 ^ s)) (g i) W) →
+    ∀ (μ : G → ℝ), (∀ i, 0 ≤ μ i) → ∑ i, μ i = 1 → ∀ (b : V → Fin r) (ξ : ℝ), 0 ≤ ξ →
+    ∀ l : ℕ, 1 ≤ l → ∑ ω : Fin l → G, (∏ j, μ (ω j)) *
+      #(({v | ∑ i with v ∈ T i, μ i + ∑ i with g i v ≠ b v, μ i ≤ ξ ∧ ∀ j, v ∉ T (ω j)} :
+        Finset V).image fun v j =&gt; g (ω j) v) ≤ C * (l ^ (d - 1) + l ^ d * ξ ^ lam)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TolerantTverberg/Sharp/ProfileBound.lean#L285">Source · L285 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TolerantTverbergSharp.lean#L267">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Pow.Real</span><a class="ref" href="../../modules/TopComb.TolerantTverberg.Sharp.Grid/">TopComb.TolerantTverberg.Sharp.Grid</a><a class="ref" href="../../modules/TopComb.TolerantTverberg.Sharp.Profiles/">TopComb.TolerantTverberg.Sharp.Profiles</a><a class="ref" href="../../modules/TopComb.TolerantTverberg.Sharp.Replication/">TopComb.TolerantTverberg.Sharp.Replication</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TolerantTverberg.Sharp.FullPacking/">TopComb.TolerantTverberg.Sharp.FullPacking</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

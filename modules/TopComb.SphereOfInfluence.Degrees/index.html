@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SphereOfInfluence.Degrees · TopComb</title>
+<meta name="description" content="Lean module TopComb.SphereOfInfluence.Degrees of TopComb. Degrees in sphere-of-influence graphs. Source.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SphereOfInfluence.Degrees/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SphereOfInfluence.Degrees">
+<meta property="og:description" content="Lean module TopComb.SphereOfInfluence.Degrees of TopComb. Degrees in sphere-of-influence graphs. Source.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SphereOfInfluence.Degrees/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SphereOfInfluence.Degrees">
+<meta name="twitter:description" content="Lean module TopComb.SphereOfInfluence.Degrees of TopComb. Degrees in sphere-of-influence graphs. Source.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Degrees</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Degrees in sphere-of-influence graphs</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Source: M. Naszódi, J. Pach, K. Swanepoel, *Sphere-of-influence graphs in normed spaces*, arXiv:1605.01872.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SphereOfInfluence.Degrees</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-50866adf886a0813">
+<h3><a href="#d-50866adf886a0813">TopComb.SphereOfInfluence.kthRadius</a></h3>
+<p>The <code>k</code>-th radius of the point <code>c i</code> in the family <code>c</code>: the smallest <code>r</code> such that at least <code>k</code> indices <code>j ≠ i</code> satisfy <code>dist (c i) (c j) ≤ r</code>. See <code>isLeast_kthRadius</code>.</p><pre class="source" tabindex="0"><code>def kthRadius (c : ι → X) (k : ℕ) (i : ι) : ℝ :=
+  sInf {r | k ≤ {j | j ≠ i ∧ dist (c i) (c j) ≤ r}.ncard}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-beac9192efb2e334">
+<h3><a href="#d-beac9192efb2e334">TopComb.SphereOfInfluence.sphereOfInfluenceGraph</a></h3>
+<p>The <code>k</code>-th closed sphere-of-influence graph of a family <code>c</code> of points, Definition 1 of arXiv:1605.01872: <code>i</code> and <code>j</code> are adjacent if the closed balls around <code>c i</code> and <code>c j</code> whose radii are the <code>k</code>-th radii have a common point.</p><pre class="source" tabindex="0"><code>def sphereOfInfluenceGraph (c : ι → X) (k : ℕ) : SimpleGraph ι where
+  Adj i j := i ≠ j ∧
+    (closedBall (c i) (kthRadius c k i) ∩ closedBall (c j) (kthRadius c k j)).Nonempty
+  symm := ⟨fun _ _ h =&gt; ⟨h.1.symm, inter_comm _ _ ▸ h.2⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28976d8c087b6f02">
+<h3><a href="#d-28976d8c087b6f02">TopComb.SphereOfInfluence.sphereOfInfluenceGraph_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem sphereOfInfluenceGraph_adj {c : ι → X} {k : ℕ} {i j : ι} :
+    (sphereOfInfluenceGraph c k).Adj i j ↔ i ≠ j ∧
+      (closedBall (c i) (kthRadius c k i) ∩ closedBall (c j) (kthRadius c k j)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f13cd7c457dc075">
+<h3><a href="#d-8f13cd7c457dc075">TopComb.SphereOfInfluence.isLeast_kthRadius</a></h3>
+<p>For <code>k ≥ 1</code> and a family of more than <code>k</code> points, the <code>k</code>-th radius is the smallest number <code>r</code> such that at least <code>k</code> other points have distance at most <code>r</code>.</p><pre class="source" tabindex="0"><code>theorem isLeast_kthRadius (c : ι → X) (hk : 1 ≤ k) (hn : k &lt; Nat.card ι) (i : ι) :
+    IsLeast {r | k ≤ {j | j ≠ i ∧ dist (c i) (c j) ≤ r}.ncard} (kthRadius c k i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8e4e8e0e426fb101">
+<h3><a href="#d-8e4e8e0e426fb101">TopComb.SphereOfInfluence.kthRadius_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem kthRadius_nonneg (c : ι → X) (hk : 1 ≤ k) (i : ι) : 0 ≤ kthRadius c k i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7d4ad17f459597d2">
+<h3><a href="#d-7d4ad17f459597d2">TopComb.SphereOfInfluence.ncard_dist_lt_kthRadius_lt</a></h3>
+<p>Fewer than <code>k</code> other points lie in the interior of the ball with the <code>k</code>-th radius.</p><pre class="source" tabindex="0"><code>theorem ncard_dist_lt_kthRadius_lt (c : ι → X) (hk : 1 ≤ k) (i : ι) :
+    {j | j ≠ i ∧ dist (c i) (c j) &lt; kthRadius c k i}.ncard &lt; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-654ef715f381396a">
+<h3><a href="#d-654ef715f381396a">TopComb.SphereOfInfluence.kthRadius_pos</a></h3>
+<p>The <code>k</code>-th radius of a point is positive if there are more than <code>k</code> points and at most <code>k</code> indices, including <code>i</code>, belong to points at distance <code>0</code> of <code>c i</code>.</p><pre class="source" tabindex="0"><code>theorem kthRadius_pos (c : ι → X) (hk : 1 ≤ k) (hn : k &lt; Nat.card ι) (i : ι)
+    (hi : {j | dist (c i) (c j) = 0}.ncard ≤ k) : 0 &lt; kthRadius c k i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-244be45b4756e4bc">
+<h3><a href="#d-244be45b4756e4bc">TopComb.SphereOfInfluence.sphereOfInfluenceGraph_const</a></h3>
+<p>For a constant family every two vertices of the closed sphere-of-influence graph are adjacent. All degrees are then one less than the number of points.</p><pre class="source" tabindex="0"><code>theorem sphereOfInfluenceGraph_const (x : X) (hk : 1 ≤ k) :
+    sphereOfInfluenceGraph (fun _ : ι =&gt; x) k = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L146">Source · L146 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L97">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4d274f6d1d231f7c">
+<h3><a href="#d-4d274f6d1d231f7c">TopComb.SphereOfInfluence.centerInBallGraph</a></h3>
+<p>The auxiliary graph <code>H</code> of arXiv:1605.01872: <code>i</code> and <code>j</code> are adjacent if one of the points lies in the interior of the ball around the other one.</p><pre class="source" tabindex="0"><code>def centerInBallGraph (c : ι → X) (k : ℕ) : SimpleGraph ι where
+  Adj i j := i ≠ j ∧ dist (c i) (c j) &lt; max (kthRadius c k i) (kthRadius c k j)
+  symm := ⟨fun i j h =&gt; ⟨h.1.symm, by rw [dist_comm, max_comm]; exact h.2⟩⟩
+  loopless := ⟨fun _ h =&gt; h.1 rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ff03cce78990792">
+<h3><a href="#d-7ff03cce78990792">TopComb.SphereOfInfluence.colorable_centerInBallGraph</a></h3>
+<p>Lemma 5 of arXiv:1605.01872: the auxiliary graph has a proper coloring with <code>k</code> colors.</p><pre class="source" tabindex="0"><code>theorem colorable_centerInBallGraph (c : ι → X) (hk : 1 ≤ k) :
+    (centerInBallGraph c k).Colorable k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-321ffb9a11fe0e1d">
+<h3><a href="#d-321ffb9a11fe0e1d">TopComb.SphereOfInfluence.chromaticNumber_centerInBallGraph_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem chromaticNumber_centerInBallGraph_le (c : ι → X) (hk : 1 ≤ k) :
+    (centerInBallGraph c k).chromaticNumber ≤ k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L175">Source · L175 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L105">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8355f613f591025f">
+<h3><a href="#d-8355f613f591025f">TopComb.SphereOfInfluence.sphereOfInfluenceGraph_adj_iff_norm</a></h3>
+<p>In a normed space two points are adjacent in the closed sphere-of-influence graph if and only if their distance is at most the sum of the radii.</p><pre class="source" tabindex="0"><code>theorem sphereOfInfluenceGraph_adj_iff_norm [Finite ι] {c : ι → E} {k : ℕ} (hk : 1 ≤ k) {i j : ι} :
+    (sphereOfInfluenceGraph c k).Adj i j ↔
+      i ≠ j ∧ ‖c i - c j‖ ≤ kthRadius c k i + kthRadius c k j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L187">Source · L187 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4036c119bcb4ee9f">
+<h3><a href="#d-4036c119bcb4ee9f">TopComb.SphereOfInfluence.card_lt_centeredPackingNumber</a></h3>
+<p>The packing estimate: let <code>s</code> be a set of neighbors of <code>i</code> such that all points of <code>s</code> have distance at least <code>r = kthRadius c k i &gt; 0</code> from <code>c i</code>, and such that any two of them have distance at least the maximum of the radii, and this maximum is at least <code>r</code>. Then <code>s</code> has fewer than <code>ϑ(E)</code> elements.</p><pre class="source" tabindex="0"><code>theorem card_lt_centeredPackingNumber {c : ι → E} {k : ℕ} {i : ι}
+    (hr : 0 &lt; kthRadius c k i) {s : Finset ι}
+    (hadj : ∀ j ∈ s, (sphereOfInfluenceGraph c k).Adj i j)
+    (hdist : ∀ j ∈ s, kthRadius c k i ≤ dist (c i) (c j))
+    (hmax : ∀ j ∈ s, ∀ l ∈ s, j ≠ l → kthRadius c k i ≤ max (kthRadius c k j) (kthRadius c k l))
+    (hsep : ∀ j ∈ s, ∀ l ∈ s, j ≠ l →
+      max (kthRadius c k j) (kthRadius c k l) ≤ dist (c j) (c l)) :
+    s.card &lt; centeredPackingNumber E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38e1d51f2c7ef29f">
+<h3><a href="#d-38e1d51f2c7ef29f">TopComb.SphereOfInfluence.card_neighbors_lt</a></h3>
+<p>The estimate behind the theorems on degrees and on edges. Let every point of the family <code>c</code> occur at most <code>k</code> times. A set <code>s</code> of neighbors of <code>i</code>, at most one of which has a smaller radius than <code>i</code>, has fewer than <code>ϑ(E) k</code> elements.</p><pre class="source" tabindex="0"><code>theorem card_neighbors_lt [Finite ι] {c : ι → E} {k : ℕ} (hk : 1 ≤ k)
+    (hc : ∀ i, {j | c j = c i}.ncard ≤ k) {i : ι} {s : Finset ι}
+    (hadj : ∀ j ∈ s, (sphereOfInfluenceGraph c k).Adj i j)
+    (hmax : ∀ j ∈ s, ∀ l ∈ s, j ≠ l → kthRadius c k i ≤ max (kthRadius c k j) (kthRadius c k l)) :
+    s.card &lt; centeredPackingNumber E * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L268">Source · L268 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ea148bf42ed67a1">
+<h3><a href="#d-9ea148bf42ed67a1">TopComb.SphereOfInfluence.centeredPackingNumber_mul_le</a></h3>
+<p>The second inequality in Theorem 3 of arXiv:1605.01872: <code>ϑ(E) k ≤ 5 ^ d k</code>.</p><pre class="source" tabindex="0"><code>theorem centeredPackingNumber_mul_le (k : ℕ) :
+    centeredPackingNumber E * k ≤ 5 ^ finrank ℝ E * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a4071208b730172">
+<h3><a href="#d-0a4071208b730172">TopComb.SphereOfInfluence.exists_two_degree_lt_of_multiplicity_le</a></h3>
+<p>Theorem 3 of arXiv:1605.01872 for families with repetitions: if every point occurs at most <code>k</code> times in a family of at least two points, then the <code>k</code>-th closed sphere-of-influence graph has two vertices of degree smaller than <code>ϑ(E) k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_two_degree_lt_of_multiplicity_le [Nontrivial ι] (hk : 1 ≤ k)
+    (hc : ∀ i, {j | c j = c i}.ncard ≤ k) :
+    ∃ i j, i ≠ j ∧ (sphereOfInfluenceGraph c k).degree i &lt; centeredPackingNumber E * k ∧
+      (sphereOfInfluenceGraph c k).degree j &lt; centeredPackingNumber E * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L342">Source · L342 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d1f67a3eedb15739">
+<h3><a href="#d-d1f67a3eedb15739">TopComb.SphereOfInfluence.exists_two_degree_lt</a></h3>
+<p>Theorem 3 of arXiv:1605.01872 (Naszódi, Pach and Swanepoel): the <code>k</code>-th closed sphere-of-influence graph of at least two distinct points in a normed space <code>E</code> of dimension <code>d</code> has two vertices of degree smaller than <code>ϑ(E) k</code>, and <code>ϑ(E) k ≤ 5 ^ d k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_two_degree_lt [Nontrivial ι] (hk : 1 ≤ k) (hc : Function.Injective c) :
+    (∃ i j, i ≠ j ∧ (sphereOfInfluenceGraph c k).degree i &lt; centeredPackingNumber E * k ∧
+      (sphereOfInfluenceGraph c k).degree j &lt; centeredPackingNumber E * k) ∧
+      centeredPackingNumber E * k ≤ 5 ^ finrank ℝ E * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L362">Source · L362 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L49">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-018b92f16e074eaf">
+<h3><a href="#d-018b92f16e074eaf">TopComb.SphereOfInfluence.exists_degree_lt</a></h3>
+<p>The <code>k</code>-th closed sphere-of-influence graph of a nonempty finite set of points in a normed space <code>E</code> has a vertex of degree smaller than <code>ϑ(E) k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_degree_lt [Nonempty ι] (hk : 1 ≤ k) (hc : Function.Injective c) :
+    ∃ i, (sphereOfInfluenceGraph c k).degree i &lt; centeredPackingNumber E * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L371">Source · L371 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b9584e741ccda04">
+<h3><a href="#d-3b9584e741ccda04">TopComb.SphereOfInfluence.exists_degree_lt_five_pow_mul</a></h3>
+<p>The main result of arXiv:1605.01872 as stated in the abstract: the <code>k</code>-th closed sphere-of-influence graph of a nonempty finite set of points in a normed space of dimension <code>d</code> has a vertex of degree smaller than <code>5 ^ d k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_degree_lt_five_pow_mul [Nonempty ι] (hk : 1 ≤ k) (hc : Function.Injective c) :
+    ∃ i, (sphereOfInfluenceGraph c k).degree i &lt; 5 ^ finrank ℝ E * k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L380">Source · L380 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d52b8dc7f7103d67">
+<h3><a href="#d-d52b8dc7f7103d67">TopComb.SphereOfInfluence.exists_degree_lt_centeredPackingNumber</a></h3>
+<p>The theorem of Füredi and Loeb, the case <code>k = 1</code>: the closed sphere-of-influence graph of a nonempty finite set of points in a normed space <code>E</code> of dimension <code>d</code> has a vertex of degree smaller than <code>ϑ(E)</code>, and <code>ϑ(E) ≤ 5 ^ d</code>.</p><pre class="source" tabindex="0"><code>theorem exists_degree_lt_centeredPackingNumber [Nonempty ι]
+    [DecidableRel (sphereOfInfluenceGraph c 1).Adj] (hc : Function.Injective c) :
+    (∃ i, (sphereOfInfluenceGraph c 1).degree i &lt; centeredPackingNumber E) ∧
+      centeredPackingNumber E ≤ 5 ^ finrank ℝ E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L388">Source · L388 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-50a6d6bb5948a708">
+<h3><a href="#d-50a6d6bb5948a708">TopComb.SphereOfInfluence.card_edgeFinset_le_of_multiplicity_le</a></h3>
+<p>Corollary 4 of arXiv:1605.01872 for families with repetitions: if every point occurs at most <code>k</code> times in a family of <code>n</code> points, then the <code>k</code>-th closed sphere-of-influence graph has at most <code>(ϑ(E) k - 1) n</code> edges. Every edge is counted at an end point with the smaller radius.</p><pre class="source" tabindex="0"><code>theorem card_edgeFinset_le_of_multiplicity_le (hk : 1 ≤ k)
+    (hc : ∀ i, {j | c j = c i}.ncard ≤ k) :
+    (sphereOfInfluenceGraph c k).edgeFinset.card ≤
+      (centeredPackingNumber E * k - 1) * Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L400">Source · L400 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L89">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e38bb2d804592d38">
+<h3><a href="#d-e38bb2d804592d38">TopComb.SphereOfInfluence.card_edgeFinset_le</a></h3>
+<p>Corollary 4 of arXiv:1605.01872: the <code>k</code>-th closed sphere-of-influence graph of <code>n</code> distinct points in a normed space <code>E</code> of dimension <code>d</code> has at most <code>(ϑ(E) k - 1) n</code> edges, and <code>(ϑ(E) k - 1) n ≤ (5 ^ d k - 1) n</code>.</p><pre class="source" tabindex="0"><code>theorem card_edgeFinset_le (hk : 1 ≤ k) (hc : Function.Injective c) :
+    (sphereOfInfluenceGraph c k).edgeFinset.card ≤
+        (centeredPackingNumber E * k - 1) * Fintype.card ι ∧
+      (centeredPackingNumber E * k - 1) * Fintype.card ι ≤
+        (5 ^ finrank ℝ E * k - 1) * Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SphereOfInfluence/Degrees.lean#L432">Source · L432 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SphereOfInfluence.lean#L81">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.SphereOfInfluence.RadialProjection/">TopComb.SphereOfInfluence.RadialProjection</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Finite</span><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex</span><a class="ref" href="../../modules/TopComb.TriangulatedSurfaces.Coloring/">TopComb.TriangulatedSurfaces.Coloring</a><span class="ref muted">Mathlib.Analysis.Normed.Module.Ball.Pointwise</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

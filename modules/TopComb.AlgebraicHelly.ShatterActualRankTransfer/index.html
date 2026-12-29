@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.AlgebraicHelly.ShatterActualRankTransfer · TopComb</title>
+<meta name="description" content="Lean module TopComb.AlgebraicHelly.ShatterActualRankTransfer of TopComb. Persistent transfer of Koszul first-page maps. The source-to-stage diagram consists of restriction cochain maps, not a sequence of hypothesized rank inequalities.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.AlgebraicHelly.ShatterActualRankTransfer/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.AlgebraicHelly.ShatterActualRankTransfer">
+<meta property="og:description" content="Lean module TopComb.AlgebraicHelly.ShatterActualRankTransfer of TopComb. Persistent transfer of Koszul first-page maps. The source-to-stage diagram consists of restriction cochain maps, not a sequence of hypothesized rank inequalities.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.AlgebraicHelly.ShatterActualRankTransfer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.AlgebraicHelly.ShatterActualRankTransfer">
+<meta name="twitter:description" content="Lean module TopComb.AlgebraicHelly.ShatterActualRankTransfer of TopComb. Persistent transfer of Koszul first-page maps. The source-to-stage diagram consists of restriction cochain maps, not a sequence of hypothesized rank inequalities.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ShatterActualRankTransfer</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Persistent transfer of Koszul first-page maps</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The source-to-stage diagram consists of restriction cochain maps, not a sequence of hypothesized rank inequalities. The natural bottom filtration starts at E₁; its last restriction is the zero subspace. The rank of the whole source-to-final map is bounded by the sum of incoming first-page support ranks.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.AlgebraicHelly.ShatterActualRankTransfer</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/AlgebraicHelly/ShatterActualRankTransfer.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 3 of the 3 measured in this module are used.</p><section class="declaration" data-item id="d-fcd61ff53cb42b6b">
+<h3><a href="#d-fcd61ff53cb42b6b">TopComb.AlgebraicHelly.shatter_first_page_rank_le</a></h3>
+<p>The rank bound along a sequence of morphisms of spectral sequences, for the maps on the first pages themselves: the rank of the composite from the source is at most the sum of the ranks of the incoming page maps, if the later page of the source vanishes at the given index.</p><pre class="source" tabindex="0"><code>theorem shatter_first_page_rank_le {F : Type u} [Field F] {κ : Type*} {c : ℤ → ComplexShape κ} {r₀ : ℤ}
+    (E : ℕ → SpectralSequence (ModuleCat.{v} F) c r₀) (i : κ)
+    (hz : ∀ j, ShatterNoOutgoing (E j) i) (φ : ∀ j, E (j+1) ⟶ E j) (n : ℕ)
+    (hfinite : ∀ k s (hs : r₀ ≤ s) j, Module.Finite F (((E k).page s hs).X j))
+    (source : SpectralSequence (ModuleCat.{v} F) c r₀)
+    (hsrc : ShatterNoOutgoing source i) (ψ : source ⟶ E n)
+    (hzero : Subsingleton ((source.page (shatterPageNumber r₀ n) (shatterPageNumber_ge _ _)).X i)) :
+    finrank F (LinearMap.range ((shatterPersistentComposite
+        (V := fun j =&gt; ↥(((E j).page r₀ le_rfl).X i))
+        (fun j =&gt; (((φ j).hom r₀ le_rfl).f i).hom) LinearMap.id n).comp
+        ((ψ.hom r₀ le_rfl).f i).hom)) ≤
+      ∑ j ∈ Finset.range n, finrank F (LinearMap.range (((φ j).hom r₀ le_rfl).f
+          ((c (shatterPageNumber r₀ j)).prev i)).hom)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/AlgebraicHelly/ShatterActualRankTransfer.lean#L26">Source · L26 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/homological-fractional-helly/">Fractional Helly from intersection homology</a></p></details></section>
+<section class="declaration" data-item id="d-7cf8db1d1bd73426">
+<h3><a href="#d-7cf8db1d1bd73426">TopComb.AlgebraicHelly.ShatterRestrictionCochains.firstPageStage</a></h3>
+<p>The maps on the final-column E₁ entries along the chain of cochain-diagram morphisms.</p><pre class="source" tabindex="0"><code>def firstPageStage (j : ℕ) :
+    (((C (j+1)).koszulSpectralOne b N).page 1).X (0,0) →ₗ[F]
+      (((C j).koszulSpectralOne b N).page 1).X (0,0) :=
+  (((f j).koszulSpectralOneMap b N).hom 1 le_rfl).f (0,0) |&gt;.hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/AlgebraicHelly/ShatterActualRankTransfer.lean#L63">Source · L63 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ShatterActualSpectral.lean#L713">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1d588ac8d629ca20">
+<h3><a href="#d-1d588ac8d629ca20">TopComb.AlgebraicHelly.ShatterRestrictionCochains.firstPageComposite</a></h3>
+<p>The source-to-last composite on final-column first-page entries.</p><pre class="source" tabindex="0"><code>def firstPageComposite :
+    ((source.koszulSpectralOne b N).page 1).X (0,0) →ₗ[F]
+      (((C 0).koszulSpectralOne b N).page 1).X (0,0) :=
+  (shatterPersistentComposite (V := fun j =&gt; ↥((((C j).koszulSpectralOne b N).page 1).X (0,0)))
+    (firstPageStage C f b N) LinearMap.id d).comp
+    (((pre.koszulSpectralOneMap b N).hom 1 le_rfl).f (0,0)).hom</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/AlgebraicHelly/ShatterActualRankTransfer.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ShatterActualSpectral.lean#L718">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0933bc78d2448638">
+<h3><a href="#d-0933bc78d2448638">TopComb.AlgebraicHelly.ShatterRestrictionCochains.firstPageComposite_rank_le</a></h3>
+<p>The exact rank-transfer bound on the source and stage Koszul bicomplexes. Only the source later page at (0,0) must vanish. The entire proof starts at E₁ and includes the r=1 image term.</p><pre class="source" tabindex="0"><code>theorem firstPageComposite_rank_le
+    (hfinite : ∀ a S q, Module.Finite F (((C a).supportComplex S).homology q))
+    (hzero : Subsingleton (((source.koszulSpectralOne b N).page (shatterPageNumber 1 d)
+      (shatterPageNumber_ge _ _)).X (0,0))) :
+    finrank F (LinearMap.range (firstPageComposite C f source b N d pre)) ≤
+      ∑ j ∈ Finset.range d,
+        finrank F (LinearMap.range ((((f j).koszulSpectralOneMap b N).hom 1 le_rfl).f
+          ((ComplexShape.up&#39; (⟨shatterPageNumber 1 j,1-shatterPageNumber 1 j⟩ : ℤ × ℤ)).prev (0,0))).hom)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/AlgebraicHelly/ShatterActualRankTransfer.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ShatterActualSpectral.lean#L723">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/homological-fractional-helly/">Fractional Helly from intersection homology</a></p></details></section>
+<section class="declaration" data-item id="d-4e1c0dab86c3df59">
+<h3><a href="#d-4e1c0dab86c3df59">TopComb.AlgebraicHelly.ShatterRestrictionCochains.firstPageComposite_rank_count_le</a></h3>
+<p>The rank bound using only low-order support-map ranks. The polynomial degree of the incoming column e=j+1 is d-j, so the relevant supports obey |S|+j ≤ d.</p><pre class="source" tabindex="0"><code>theorem firstPageComposite_rank_count_le
+    (C : ℕ → ShatterRestrictionCochains.{w,v,w} ι F)
+    (f : ∀ j, Hom (C (j+1)) (C j)) (source : ShatterRestrictionCochains.{w,v,w} ι F)
+    (b : J → ι → F) (d : ℕ) (pre : Hom source (C d))
+    (hfinite : ∀ a S q, Module.Finite F (((C a).supportComplex S).homology q))
+    (hzero : Subsingleton (((source.koszulSpectralOne b (d+1)).page (shatterPageNumber 1 d)
+      (shatterPageNumber_ge _ _)).X (0,0)))
+    (B : ℕ) (hB : ∀ j &lt; d, ∀ S : Finset ι, S.card+j ≤ d →
+      finrank F (LinearMap.range (homologyMap ((f j).supportMap S) (j : ℤ)).hom) ≤ B) :
+    finrank F (LinearMap.range (firstPageComposite C f source b (d+1) d pre)) ≤
+      ∑ j ∈ Finset.range d, (Fintype.card J).choose (j+1) * B * (Fintype.card ι)^(d-j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/AlgebraicHelly/ShatterActualRankTransfer.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ShatterActualSpectral.lean#L728">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/homological-fractional-helly/">Fractional Helly from intersection homology</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/homological-fractional-helly/">Fractional Helly from low-order intersection homology</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.AlgebraicHelly.ShatterKoszulE1Transfer/">TopComb.AlgebraicHelly.ShatterKoszulE1Transfer</a><a class="ref" href="../../modules/TopComb.AlgebraicHelly.ShatterKoszulCount/">TopComb.AlgebraicHelly.ShatterKoszulCount</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.AlgebraicHelly.ShatterActualWitnessRank/">TopComb.AlgebraicHelly.ShatterActualWitnessRank</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

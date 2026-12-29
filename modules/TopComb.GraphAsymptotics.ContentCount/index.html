@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphAsymptotics.ContentCount · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphAsymptotics.ContentCount of TopComb. The number of tuples of words and multisets for all contents. This file counts the tuples of n words and m multisets of labels whose content is a given multiset c.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphAsymptotics.ContentCount/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphAsymptotics.ContentCount">
+<meta property="og:description" content="Lean module TopComb.GraphAsymptotics.ContentCount of TopComb. The number of tuples of words and multisets for all contents. This file counts the tuples of n words and m multisets of labels whose content is a given multiset c.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphAsymptotics.ContentCount/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphAsymptotics.ContentCount">
+<meta name="twitter:description" content="Lean module TopComb.GraphAsymptotics.ContentCount of TopComb. The number of tuples of words and multisets for all contents. This file counts the tuples of n words and m multisets of labels whose content is a given multiset c.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ContentCount</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The number of tuples of words and multisets for all contents</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>This file counts the tuples of <code>n</code> words and <code>m</code> multisets of labels whose content is a given multiset <code>c</code>. In contrast to the case of a set of labels, the content can have repeated labels. For the contents <code>paddedContent k α</code> with a fixed <code>α</code> the number is a polynomial in <code>k</code> up to finitely many <code>k</code>; the file gives its leading term.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphAsymptotics.ContentCount</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-52e92d8b8482a8b0">
+<h3><a href="#d-52e92d8b8482a8b0">TopComb.GraphAsymptotics.partCount</a></h3>
+<p>The number of tuples of <code>m</code> multisets and <code>n</code> words of labels with the content <code>c</code>.</p><pre class="source" tabindex="0"><code>def partCount (m n : ℕ) (c : Multiset I) : ℕ := Nat.card (Part (Fin n) (Fin m) c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa138a8d70ffc527">
+<h3><a href="#d-fa138a8d70ffc527">TopComb.GraphAsymptotics.partCongr</a></h3>
+<p>Tuples of words and multisets for other index sets.</p><pre class="source" tabindex="0"><code>def partCongr (e : W ≃ W&#39;) (f : M ≃ M&#39;) (c : Multiset I) : Part W M c ≃ Part W&#39; M&#39; c :=
+  Equiv.subtypeEquiv
+    { toFun p := ⟨p.word ∘ e.symm, p.set ∘ f.symm⟩
+      invFun p := ⟨p.word ∘ e, p.set ∘ f⟩
+      left_inv p := by simp [Function.comp_assoc]
+      right_inv p := by simp [Function.comp_assoc] } fun p =&gt; by
+    simp only [content, Equiv.coe_fn_mk, Function.comp_apply]
+    rw [finsum_comp_equiv e.symm (f := fun w =&gt; (p.word w : Multiset I)),
+      finsum_comp_equiv f.symm (f := p.set)]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57e1611b7ba24b03">
+<h3><a href="#d-57e1611b7ba24b03">TopComb.GraphAsymptotics.card_part_eq_partCount</a></h3>
+<p>The number of tuples depends only on the numbers of words and multisets.</p><pre class="source" tabindex="0"><code>theorem card_part_eq_partCount (W M : Type*) [Finite W] [Finite M] (c : Multiset I) :
+    Nat.card (Part W M c) = partCount (Nat.card M) (Nat.card W) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ded726276d603be2">
+<h3><a href="#d-ded726276d603be2">TopComb.GraphAsymptotics.partCount_val</a></h3>
+<p>For a set of labels, the number of tuples is <code>mapWordCount m n k</code>.</p><pre class="source" tabindex="0"><code>theorem partCount_val (m n : ℕ) (c : Finset I) : partCount m n c.val = mapWordCount m n c.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42161fd7df8081a9">
+<h3><a href="#d-42161fd7df8081a9">TopComb.GraphAsymptotics.shiftPartEquivErase</a></h3>
+<p>A letter and a tuple with total content <code>c</code> are an element <code>l</code> of <code>c</code> and a tuple with the content that arises from <code>c</code> by the removal of <code>l</code>.</p><pre class="source" tabindex="0"><code>def shiftPartEquivErase [DecidableEq I] (W M : Type*) (c : Multiset I) :
+    ShiftPart W M c ≃ Σ l : c.toFinset, Part W M (c.erase l) where
+  toFun z := ⟨⟨z.1, mem_toFinset.2 (mem_of_le z.2.2.le (mem_cons_self _ _))⟩, z.2.1,
+    (erase_cons_head z.1 _).symm.trans (congrArg (erase · z.1) z.2.2)⟩
+  invFun z := ⟨z.1, z.2.1, by rw [z.2.2, cons_erase (mem_toFinset.1 z.1.2)]⟩
+  left_inv _ := rfl
+  right_inv _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d962b298136ebad1">
+<h3><a href="#d-d962b298136ebad1">TopComb.GraphAsymptotics.partCount_succ</a></h3>
+<p>The recursion for one more word: the last word is empty, or a letter can be removed from its beginning.</p><pre class="source" tabindex="0"><code>theorem partCount_succ [DecidableEq I] (m n : ℕ) (c : Multiset I) : partCount m (n + 1) c =
+    partCount m n c + ∑ l ∈ c.toFinset, partCount m (n + 1) (c.erase l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c53f85807e0851c">
+<h3><a href="#d-8c53f85807e0851c">TopComb.GraphAsymptotics.partCount_zero_right</a></h3>
+<p>The number of tuples of multisets with content <code>c</code> is a product over the different labels in <code>c</code>.</p><pre class="source" tabindex="0"><code>theorem partCount_zero_right [DecidableEq I] (m : ℕ) (c : Multiset I) :
+    partCount m 0 c = ∏ l ∈ c.toFinset, m.multichoose (count l c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6bfc2fbcb1d58f8e">
+<h3><a href="#d-6bfc2fbcb1d58f8e">TopComb.GraphAsymptotics.partCount_zero_right_padZeros</a></h3>
+<p>The number of tuples of multisets for a content with <code>j</code> zeros.</p><pre class="source" tabindex="0"><code>theorem partCount_zero_right_padZeros (m j : ℕ) (α : Multiset ℕ) : partCount m 0 (padZeros j α) =
+    m.multichoose j * ∏ l ∈ α.toFinset, m.multichoose (count l α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-405858ec8253d55b">
+<h3><a href="#d-405858ec8253d55b">TopComb.GraphAsymptotics.isPaddedBounded_partCount</a></h3>
+<p>The numbers of tuples are padded bounded with the exponent <code>m + n</code>: for a fixed <code>α</code>, the number of tuples with content <code>paddedContent k α</code> lies in <code>O(k ^ (card α + m + n - 1))</code>.</p><pre class="source" tabindex="0"><code>theorem isPaddedBounded_partCount (m n : ℕ) : IsPaddedBounded (m + n) (partCount m n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f36fa953bcb1aa1">
+<h3><a href="#d-5f36fa953bcb1aa1">TopComb.GraphAsymptotics.sum_countPerms_erase</a></h3>
+<p>The number of permutations of a multiset is a sum over the first label.</p><pre class="source" tabindex="0"><code>theorem sum_countPerms_erase [DecidableEq I] {α : Multiset I} (h : α ≠ 0) :
+    ∑ l ∈ α.toFinset, (α.erase l).countPerms = α.countPerms</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8665b690bbd461b4">
+<h3><a href="#d-8665b690bbd461b4">TopComb.GraphAsymptotics.exists_abs_partCount_sub_le</a></h3>
+<p>The number of tuples up to lower order: for a fixed <code>α</code>, the number of tuples of <code>m</code> multisets and <code>n</code> words with content <code>padZeros j α</code> agrees with the product of the number of permutations of <code>α</code>, of <code>binom (n + |α| - 1) |α|</code>, and of a binomial coefficient of degree <code>|α| + m + n - 1</code> in <code>j</code>, up to a multiple of a binomial coefficient of smaller degree.</p><pre class="source" tabindex="0"><code>theorem exists_abs_partCount_sub_le (h : 1 ≤ m + n) (α : Multiset ℕ) : ∃ C : ℕ, ∀ j,
+    |(partCount m n (padZeros j α) : ℤ) -
+      (α.countPerms * n.multichoose (card α) * (card α + m + n).multichoose j : ℕ)| ≤
+        (C * (card α + (m + n - 1)).multichoose j : ℕ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L318">Source · L318 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb303d6cfbc91af9">
+<h3><a href="#d-bb303d6cfbc91af9">TopComb.GraphAsymptotics.isLittleO_partCount_sub</a></h3>
+<p>The leading term of the number of tuples of <code>m</code> multisets and <code>n</code> words with the content <code>paddedContent k α</code>, for <code>m + n ≥ 1</code>. The first factor is the number <code>|α|! / ∏ α_j!</code> of permutations of <code>α</code>, and the second factor is <code>binom (n + |α| - 1) |α|</code>. For <code>n = 0</code>, only <code>α = 0</code> gives a term that is different from zero. This is the statement on dimensions that corresponds to Theorem 5.1 of arXiv:2510.00201 for the invariants under the stabilizers of labellings.</p><pre class="source" tabindex="0"><code>theorem isLittleO_partCount_sub (h : 1 ≤ m + n) (α : Multiset ℕ) :
+    (fun k =&gt; (partCount m n (paddedContent k α) : ℝ) - α.countPerms * n.multichoose (card α) /
+      ((card α + (m + n - 1)).factorial : ℝ) * (k : ℝ) ^ (card α + (m + n - 1))) =o[atTop]
+        fun k : ℕ =&gt; (k : ℝ) ^ (card α + (m + n - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/ContentCount.lean#L331">Source · L331 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L578">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Nat.Choose.Multinomial</span><span class="ref muted">Mathlib.Data.Sym.Card</span><a class="ref" href="../../modules/TopComb.GraphAsymptotics.GrowthScale/">TopComb.GraphAsymptotics.GrowthScale</a><a class="ref" href="../../modules/TopComb.GraphAsymptotics.WordsAndSets/">TopComb.GraphAsymptotics.WordsAndSets</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GraphAsymptotics.ConeTorCount/">TopComb.GraphAsymptotics.ConeTorCount</a><a class="ref" href="../../modules/TopComb.GraphAsymptotics.MultisetShift/">TopComb.GraphAsymptotics.MultisetShift</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

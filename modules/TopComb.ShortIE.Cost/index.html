@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ShortIE.Cost · TopComb</title>
+<meta name="description" content="Lean module TopComb.ShortIE.Cost of TopComb. Cost of the deterministic algorithm of arXiv:1207.2591. A standardized input is the table of the nonempty membership patterns.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ShortIE.Cost/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ShortIE.Cost">
+<meta property="og:description" content="Lean module TopComb.ShortIE.Cost of TopComb. Cost of the deterministic algorithm of arXiv:1207.2591. A standardized input is the table of the nonempty membership patterns.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ShortIE.Cost/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ShortIE.Cost">
+<meta name="twitter:description" content="Lean module TopComb.ShortIE.Cost of TopComb. Cost of the deterministic algorithm of arXiv:1207.2591. A standardized input is the table of the nonempty membership patterns.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Cost</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Cost of the deterministic algorithm of arXiv:1207.2591</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A standardized input is the table of the nonempty membership patterns. The cost model counts arithmetic and comparisons at unit cost and uses bit vectors for subsets of the index set. A scan charges <code>64(n+1)(s+1)</code> operations on <code>s</code> active rows. This includes the intersections, the powers in one potential (by repeated multiplication), a sum and a test. All powers have exponents at most <code>n</code> in trials <code>1,…,n</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ShortIE.Cost</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-17670157aefa9377">
+<h3><a href="#d-17670157aefa9377">TopComb.ShortIE.scan</a></h3>
+<p>An allowance for a pass over the active rows.</p><pre class="source" tabindex="0"><code>def scan (V : Diagram n) := 64*(n+1)*(#V+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0313238bbff421dc">
+<h3><a href="#d-0313238bbff421dc">TopComb.ShortIE.trial</a></h3>
+<p>Run one trial, recording the charged scans at each stage.</p><pre class="source" tabindex="0"><code>def trial (m b : ℕ) : ℕ → Diagram n → List (Finset (Fin n)) × ℕ
+  | 0, W =&gt; ([],scan W)
+  | j+1, W =&gt;
+    if W.sup card ≤ b then ([],scan W) else
+      let H := block W m b (rate b (W.sup card))
+      let q := trial m b j (rest W H)
+      (H :: q.1, (2*n+4)*scan W + q.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a5a9186b0db8fb3">
+<h3><a href="#d-5a5a9186b0db8fb3">TopComb.ShortIE.trial_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem trial_spec (m b j : ℕ) (V : Diagram n) :
+    (trial m b j V).1 = run m b j V ∧
+      (trial m b j V).2 ≤ (j*(2*n+4)+1)*scan V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-32083ada921b22ef">
+<h3><a href="#d-32083ada921b22ef">TopComb.ShortIE.sweep</a></h3>
+<p>Sweep over candidate block sizes. Scores are compared on return.</p><pre class="source" tabindex="0"><code>def sweep (V : Diagram n) : ℕ → List (Finset (Fin n)) × ℕ
+  | 0 =&gt; ([],scan V)
+  | b+1 =&gt;
+    let a := sweep V b
+    let q := trial #V (b+1) (2*n+2) V
+    (if score V a.1 ≤ score V q.1 then a.1 else q.1,a.2+q.2+2*(2*n+3)*scan V+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd4722aac6a97c2b">
+<h3><a href="#d-dd4722aac6a97c2b">TopComb.ShortIE.sweep_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem sweep_spec (V : Diagram n) (b : ℕ) :
+    (sweep V b).1 = best V b ∧
+    (sweep V b).2 ≤ scan V + b * (((2*n+2)*(2*n+4)+1)*scan V+2*(2*n+3)*scan V+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df769111ca7c4cf7">
+<h3><a href="#d-df769111ca7c4cf7">TopComb.ShortIE.listing</a></h3>
+<p>List the terms with a conservative charge for repeated words, including pairwise duplicate removal.</p><pre class="source" tabindex="0"><code>def listing (V : Diagram n) (L : List (Finset (Fin n))) : Diagram n × ℕ :=
+  let k := score V L
+  let W := Fintype.card (Fin k → Fin n)
+  ((candidates n k).filter fun T =&gt; T ≠ ∅ ∧ keep V L T,
+    (W+1) * (W+L.length+2) * scan V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3d24f4e4f704e356">
+<h3><a href="#d-3d24f4e4f704e356">TopComb.ShortIE.compute</a></h3>
+<p>The deterministic computation on a standardized input and its operation budget.</p><pre class="source" tabindex="0"><code>def compute (V : Diagram n) : Diagram n × ℕ :=
+  let a := sweep V n
+  let q := listing V a.1
+  (q.1,a.2+q.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be4fe6be935c4520">
+<h3><a href="#d-be4fe6be935c4520">TopComb.ShortIE.compute_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem compute_eq (V : Diagram n) : (compute V).1 = output V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ShortIE.lean#L43">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cc44f54b166cefc5">
+<h3><a href="#d-cc44f54b166cefc5">TopComb.ShortIE.cost_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem cost_le (V : Diagram n) :
+    (compute V).2 ≤ 4096*(#V+1)*(n+1)^4*(n^score V (best V n)+1)^2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ShortIE/Cost.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ShortIE.Growth/">TopComb.ShortIE.Growth</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ShortIE.Upper/">TopComb.ShortIE.Upper</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

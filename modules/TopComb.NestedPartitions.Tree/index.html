@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.NestedPartitions.Tree · TopComb</title>
+<meta name="description" content="Lean module TopComb.NestedPartitions.Tree of TopComb. Nested convex partitions. Theorem 1.5 of McCourt, McGinnis and Zerbib, arXiv:2612.18899.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.NestedPartitions.Tree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.NestedPartitions.Tree">
+<meta property="og:description" content="Lean module TopComb.NestedPartitions.Tree of TopComb. Nested convex partitions. Theorem 1.5 of McCourt, McGinnis and Zerbib, arXiv:2612.18899.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.NestedPartitions.Tree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.NestedPartitions.Tree">
+<meta name="twitter:description" content="Lean module TopComb.NestedPartitions.Tree of TopComb. Nested convex partitions. Theorem 1.5 of McCourt, McGinnis and Zerbib, arXiv:2612.18899.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Tree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Nested convex partitions</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Theorem 1.5 of McCourt, McGinnis and Zerbib, arXiv:2612.18899. The sum type of the child leaf sets indexes the leaves of each subtree. A node carries its own family of convex partitions.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.NestedPartitions.Tree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b28d3aee58ae6e66">
+<h3><a href="#d-b28d3aee58ae6e66">TopComb.NestedPartitions.cells</a></h3>
+<p>Intersect each region with all regions of its chosen refinement.</p><pre class="source" tabindex="0"><code>def cells (C : ι → Set Plane) (D : ∀ i, β i → Set Plane) (p : Σ i, β i) :=
+  C p.1 ∩ D p.1 p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9642ce6301fbad0">
+<h3><a href="#d-b9642ce6301fbad0">TopComb.NestedPartitions.partition_cells</a></h3>
+<pre class="source" tabindex="0"><code>theorem partition_cells {C : ι → Set Plane} {D : ∀ i, β i → Set Plane}
+    (hc : IsConvexPartition C) (hd : ∀ i, IsConvexPartition (D i))
+    {μ : Measure Plane} (hμ : μ ≪ volume) (hp : ∀ p, 0 &lt; μ.real (cells C D p)) :
+    IsConvexPartition (cells C D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bfe45f86ff31278">
+<h3><a href="#d-5bfe45f86ff31278">TopComb.NestedPartitions.refineFamily</a></h3>
+<p>All partitions obtained by first cutting with <code>F</code>, then using a partition from <code>G i</code> inside piece <code>i</code>.</p><pre class="source" tabindex="0"><code>def refineFamily (F : Family ι) (G : ∀ i, Family (β i)) : Family (Σ i, β i) :=
+  {P | ∃ C ∈ F, IsConvexPartition C ∧ ∃ D : ∀ i, β i → Set Plane,
+    (∀ i, D i ∈ G i ∧ IsConvexPartition (D i)) ∧ P = cells C D}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec68dfcab920dda2">
+<h3><a href="#d-ec68dfcab920dda2">TopComb.NestedPartitions.Full.refine</a></h3>
+<p>Closure under simultaneous refinement with arbitrary finite label sets. The mass at each parent is the sum over its leaf labels.</p><pre class="source" tabindex="0"><code>theorem Full.refine [Fintype ι] [∀ i, Fintype (β i)] [∀ i, Nonempty (β i)]
+    {F : Family ι} {G : ∀ i, Family (β i)} (hf : Full F) (hg : ∀ i, Full (G i)) :
+    Full (refineFamily F G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L56">Source · L56 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NestedPartitions.lean#L23">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a4ae02e89ede5bb">
+<h3><a href="#d-4a4ae02e89ede5bb">TopComb.NestedPartitions.trivialFamily</a></h3>
+<p>A single leaf requires no cuts.</p><pre class="source" tabindex="0"><code>def trivialFamily : Family Unit := {fun _ =&gt; univ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5aeb645ec82d660b">
+<h3><a href="#d-5aeb645ec82d660b">TopComb.NestedPartitions.full_trivial</a></h3>
+<pre class="source" tabindex="0"><code>theorem full_trivial : Full trivialFamily</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9b774357557276f">
+<h3><a href="#d-a9b774357557276f">TopComb.NestedPartitions.Tree</a></h3>
+<p>A finite rooted tree of families indexed by its leaves. At each internal vertex <code>ι</code> labels the children and <code>β i</code> labels the leaves below child <code>i</code>. Distinct children may carry unrelated families and arities.</p><pre class="source" tabindex="0"><code>inductive Tree : (ι : Type) → [Fintype ι] → Family ι → Prop where
+  | leaf : Tree Unit trivialFamily
+  | branch {ι : Type} [Fintype ι] [Nonempty ι] {β : ι → Type}
+      [∀ i, Fintype (β i)] [∀ i, Nonempty (β i)] {F : Family ι} {G : ∀ i, Family (β i)}
+      (root : Full F) (children : ∀ i, Tree (β i) (G i)) :
+      Tree (Σ i, β i) (refineFamily F G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbe78e3a2d5a8ed9">
+<h3><a href="#d-fbe78e3a2d5a8ed9">TopComb.NestedPartitions.Tree.prescribe</a></h3>
+<p>Theorem 1.5 of arXiv:2612.18899. Every positive mass vector on the leaves is attained by a nested convex partition from the given families.</p><pre class="source" tabindex="0"><code>theorem Tree.prescribe [Fintype ι] {F : Family ι} (t : Tree ι F) : Full F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/NestedPartitions/Tree.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NestedPartitions.lean#L29">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.NestedPartitions.Refinement/">TopComb.NestedPartitions.Refinement</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.DissectedWheel.Regions/">TopComb.DissectedWheel.Regions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

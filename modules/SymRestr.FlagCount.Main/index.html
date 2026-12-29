@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.FlagCount.Main · TopComb</title>
+<meta name="description" content="Lean module SymRestr.FlagCount.Main of the formalization of Symmetric restrictions of forms and norms, a package of new results. The integration formula on the manifold of flags of oriented planes, as a signed count. The torus Tˢ = (S¹)ˢ acts on the …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.FlagCount.Main/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.FlagCount.Main">
+<meta property="og:description" content="Lean module SymRestr.FlagCount.Main of the formalization of Symmetric restrictions of forms and norms, a package of new results. The integration formula on the manifold of flags of oriented planes, as a signed count. The torus Tˢ = (S¹)ˢ acts on the …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.FlagCount.Main/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.FlagCount.Main">
+<meta name="twitter:description" content="Lean module SymRestr.FlagCount.Main of the formalization of Symmetric restrictions of forms and norms, a package of new results. The integration formula on the manifold of flags of oriented planes, as a signed count. The torus Tˢ = (S¹)ˢ acts on the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Main</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>The integration formula on the manifold of flags of oriented planes, as a signed count</h1>
+
+<p>The torus <code>Tˢ = (S¹)ˢ</code> acts on the Stiefel manifold <code>V_{2s}(ℝⁿ)</code>, here the set <code>SymRestr.stiefelFrames s n</code> of tuples of unit vectors of <code>ℂⁿ</code>, with quotient <code>Fl_{n,s}</code>, a manifold of dimension <code>2 s (n - s - 1)</code>. An equivariant map <code>F</code> from <code>V_{2s}(ℝⁿ)</code> to a sum of <code>s (n - s - 1)</code> characters of weights <code>w_l</code> is a section of the corresponding sum of complex line bundles over <code>Fl_{n,s}</code>. Its Euler class is <code>∏_l ⟨w_l, x⟩</code>, and if all zeros of the section are nondegenerate, the integral of the Euler…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.FlagCount.Main</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8ada770ba1e800d1">
+<h3><a href="#d-8ada770ba1e800d1">SymRestr.RelationIndex</a></h3>
+<p>The index set of the equations of the Stiefel manifold.</p><pre class="source" tabindex="0"><code>abbrev RelationIndex (s : ℕ) : Type := Fin s ⊕ IncreasingPairs s ⊕ IncreasingPairs s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f7591127996a38a">
+<h3><a href="#d-7f7591127996a38a">SymRestr.IsStiefelNondegenerateZero</a></h3>
+<p>A zero <code>z</code> of <code>F</code> in the Stiefel manifold is nondegenerate if the derivative of <code>F</code> at <code>z</code> is bijective on the space of the tangent vectors of the Stiefel manifold which are orthogonal to the torus orbit of <code>z</code>. This space is the tangent space of <code>Fl_{n,s}</code> at the class of <code>z</code>, and the condition depends only on the restriction of <code>F</code> to the Stiefel manifold.</p><pre class="source" tabindex="0"><code>def IsStiefelNondegenerateZero (F : (Fin s → EuclideanSpace ℂ (Fin n)) → ι → ℂ)
+    (z : Fin s → EuclideanSpace ℂ (Fin n)) : Prop :=
+  F z = 0 ∧ Function.Bijective ((fderiv ℝ F z).toLinearMap.domRestrict (stiefelHorizontal z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01b51b32234e65e2">
+<h3><a href="#d-01b51b32234e65e2">SymRestr.normalMap</a></h3>
+<p>The real linear map <code>N_z : (ℂⁿ)ˢ → ℂ^{s²} × ℂˢ</code> whose components are the derivatives at <code>z</code> of the equations of the Stiefel manifold, and the products <code>⟨z_j, v_j⟩</code>. Its kernel is the horizontal space <code>SymRestr.stiefelHorizontal z</code>.</p><pre class="source" tabindex="0"><code>def normalMap (z : Fin s → EuclideanSpace ℂ (Fin n)) :
+    (Fin s → EuclideanSpace ℂ (Fin n)) →ₗ[ℝ] (RelationIndex s → ℂ) × (Fin s → ℂ) :=
+  (fderiv ℝ stiefelRelation z).toLinearMap.prod ((radialMap z).restrictScalars ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76923135f6b10b2b">
+<h3><a href="#d-76923135f6b10b2b">SymRestr.stiefelSign</a></h3>
+<p>The sign of a zero <code>z</code> of <code>F</code> in the Stiefel manifold: the sign of the determinant of the real linear map <code>v ↦ (DF(z) v, N_z v)</code> from <code>(ℂⁿ)ˢ</code> to <code>ℂ^ι × (ℂ^{s²} × ℂˢ)</code>, for the complex orientations, where <code>N_z</code> is the map <code>SymRestr.normalMap z</code>. This is the local sign of the section of <code>Fl_{n,s}</code> given by <code>F</code>. The kernel of <code>N_z</code> is the horizontal space <code>H_z</code>, which is the tangent space of <code>Fl_{n,s}</code> at the class of <code>z</code>. If the zero is nondegenerate, the map is bijective, so <code>N_z</code> is onto. The complex orientations of <code>(ℂⁿ)ˢ</code> and of <code>ℂ^{s²} × ℂˢ</code> then define an orientation of <code>H_z</code>, and the sign is <code>1</code> if <code>DF(z) : H_z → ℂ^ι</code> preserves the orientations and <code>-1</code> if not. This orientation of <code>H_z</code> is defined by <code>z</code> alone. It depends continuously on <code>z</code>, and it is preserved by the torus, because its action on <code>(ℂⁿ)ˢ</code> and on <code>ℂ^{s²} × ℂˢ</code> is complex linear and commutes with the maps <code>N_z</code>; compare <code>SymRestr.stiefelSign_smul</code>. So it is an orientation of <code>Fl_{n,s}</code> which does not depend on <code>F</code>. That the comparison of two maps <code>F</code> and <code>G</code> at a common zero involves only the derivatives on <code>H_z</code> is <code>SymRestr.stiefelSign_eq_orientSign_mul</code>.</p><pre class="source" tabindex="0"><code>def stiefelSign (F : (Fin s → EuclideanSpace ℂ (Fin n)) → ι → ℂ)
+    (z : Fin s → EuclideanSpace ℂ (Fin n)) : ℤ :=
+  orientSign ((fderiv ℝ F z).toLinearMap.prod (normalMap z))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c83f8bd1f1e958b">
+<h3><a href="#d-0c83f8bd1f1e958b">SymRestr.IsStiefelTransversal</a></h3>
+<p>The finite set <code>R</code> contains exactly one point of every torus orbit of zeros of <code>F</code> in the Stiefel manifold.</p><pre class="source" tabindex="0"><code>structure IsStiefelTransversal (F : (Fin s → EuclideanSpace ℂ (Fin n)) → ι → ℂ)
+    (R : Finset (Fin s → EuclideanSpace ℂ (Fin n))) : Prop where
+  mem_stiefelFrames : ∀ z ∈ R, z ∈ stiefelFrames s n
+  apply_eq_zero : ∀ z ∈ R, F z = 0
+  exists_smul_mem : ∀ z ∈ stiefelFrames s n, F z = 0 → ∃ t : Fin s → Circle, t • z ∈ R
+  smul_eq_self : ∀ z ∈ R, ∀ t : Fin s → Circle, t • z ∈ R → t • z = z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8688a12035b86c4f">
+<h3><a href="#d-8688a12035b86c4f">SymRestr.ker_normalMap</a></h3>
+<p>The kernel of <code>N_z</code> is the horizontal space.</p><pre class="source" tabindex="0"><code>theorem ker_normalMap (z : Fin s → 𝔼 n) : LinearMap.ker (normalMap z) = stiefelHorizontal z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3994b231b3d3331">
+<h3><a href="#d-f3994b231b3d3331">SymRestr.IsStiefelNondegenerateZero.eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsStiefelNondegenerateZero.eq_zero {F : (Fin s → 𝔼 n) → ι → ℂ} {z : Fin s → 𝔼 n}
+    (h : IsStiefelNondegenerateZero F z) {v : Fin s → 𝔼 n} (hv : v ∈ stiefelHorizontal z)
+    (h0 : fderiv ℝ F z v = 0) : v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22c666aa11a941d9">
+<h3><a href="#d-22c666aa11a941d9">SymRestr.orientSign_prod_eq_of_ker</a></h3>
+<p>If two maps to <code>W₁</code> agree on the kernel of <code>N</code>, their products with <code>N</code> have the same sign.</p><pre class="source" tabindex="0"><code>theorem orientSign_prod_eq_of_ker {V W₁ W₂ : Type*} [AddCommGroup V] [Module ℂ V] [Module ℝ V]
+    [IsScalarTower ℝ ℂ V] [AddCommGroup W₁] [Module ℂ W₁] [Module ℝ W₁] [IsScalarTower ℝ ℂ W₁]
+    [AddCommGroup W₂] [Module ℂ W₂] [Module ℝ W₂] [IsScalarTower ℝ ℂ W₂] [FiniteDimensional ℂ V]
+    [FiniteDimensional ℂ W₁] [FiniteDimensional ℂ W₂] {A B : V →ₗ[ℝ] W₁} (N : V →ₗ[ℝ] W₂)
+    (h : ∀ v ∈ LinearMap.ker N, A v = B v) : orientSign (A.prod N) = orientSign (B.prod N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L114">Source · L114 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e89583abde66e344">
+<h3><a href="#d-e89583abde66e344">SymRestr.stiefelSign_eq_orientSign_mul</a></h3>
+<p>Comparison of the signs of two maps at a common zero. If <code>G</code> and <code>F</code> are two maps and <code>L</code> is a real linear map of <code>ℂ^ι</code> with <code>DG(z) v = L (DF(z) v)</code> for all horizontal vectors <code>v</code>, that is, for all tangent vectors of <code>Fl_{n,s}</code>, then the sign of <code>G</code> at <code>z</code> is the sign of the determinant of <code>L</code> times the sign of <code>F</code> at <code>z</code>. So the signs are the local signs of sections for an orientation of <code>Fl_{n,s}</code> which does not depend on the section.</p><pre class="source" tabindex="0"><code>theorem stiefelSign_eq_orientSign_mul {F G : (Fin s → 𝔼 n) → ι → ℂ} {z : Fin s → 𝔼 n}
+    (hdim : finrank ℂ (Fin s → 𝔼 n) = finrank ℂ ((ι → ℂ) × (RelationIndex s → ℂ) × (Fin s → ℂ)))
+    (L : (ι → ℂ) →ₗ[ℝ] (ι → ℂ))
+    (h : ∀ v ∈ stiefelHorizontal z, fderiv ℝ G z v = L (fderiv ℝ F z v)) :
+    stiefelSign G z = orientSign L * stiefelSign F z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L1148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-12aa472c058d1d60">
+<h3><a href="#d-12aa472c058d1d60">SymRestr.stiefelSign_congr</a></h3>
+<p>The sign of a zero depends only on the restriction of <code>F</code> to the Stiefel manifold.</p><pre class="source" tabindex="0"><code>theorem stiefelSign_congr {F G : (Fin s → 𝔼 n) → ι → ℂ} (h : ∀ z ∈ stiefelFrames s n, F z = G z)
+    {z : Fin s → 𝔼 n} (hz : z ∈ stiefelFrames s n) (hF : DifferentiableAt ℝ F z)
+    (hG : DifferentiableAt ℝ G z) : stiefelSign F z = stiefelSign G z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d50c29733c1e564c">
+<h3><a href="#d-d50c29733c1e564c">SymRestr.two_mul_card_increasingPairs</a></h3>
+<pre class="source" tabindex="0"><code>theorem two_mul_card_increasingPairs (s : ℕ) :
+    2 * Fintype.card (IncreasingPairs s) = s * (s - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3384fcc929cef30c">
+<h3><a href="#d-3384fcc929cef30c">SymRestr.card_relationIndex</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_relationIndex (s : ℕ) : Fintype.card (RelationIndex s) = s * s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d86f6b2647c8b92">
+<h3><a href="#d-1d86f6b2647c8b92">SymRestr.card_sum_relationIndex</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_sum_relationIndex (hn : s + 1 ≤ n) (hcard : Fintype.card ι = s * (n - s - 1)) :
+    Fintype.card (ι ⊕ RelationIndex s) = Fintype.card (Fin s) * (n - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-790adee40f9b423b">
+<h3><a href="#d-790adee40f9b423b">SymRestr.finrank_frames</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_frames (hn : s + 1 ≤ n) (hcard : Fintype.card ι = s * (n - s - 1)) :
+    finrank ℂ (Fin s → 𝔼 n) = finrank ℂ ((ι → ℂ) × (RelationIndex s → ℂ) × (Fin s → ℂ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d936dac2122071c3">
+<h3><a href="#d-d936dac2122071c3">SymRestr.stiefelSign_eq_one_or_neg_one</a></h3>
+<p>The sign of a nondegenerate zero is <code>1</code> or <code>-1</code>.</p><pre class="source" tabindex="0"><code>theorem stiefelSign_eq_one_or_neg_one (hn : s + 1 ≤ n)
+    (hcard : Fintype.card ι = s * (n - s - 1)) {F : (Fin s → 𝔼 n) → ι → ℂ} {z : Fin s → 𝔼 n}
+    (h : IsStiefelNondegenerateZero F z) : stiefelSign F z = 1 ∨ stiefelSign F z = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L189">Source · L189 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L1158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de8332bebb5da7c7">
+<h3><a href="#d-de8332bebb5da7c7">SymRestr.exists_extension_zeros</a></h3>
+<p>The equations of the Stiefel manifold and an equivariant extension of <code>F</code> form an equivariant map on the product of the unit spheres. Its zeros are the zeros of <code>F</code> in the Stiefel manifold, with the same signs.</p><pre class="source" tabindex="0"><code>theorem exists_extension_zeros (hn : s + 1 ≤ n) (hcard : Fintype.card ι = s * (n - s - 1))
+    {w : ι → Fin s → ℤ} {F : (Fin s → 𝔼 n) → ι → ℂ} (hF : IsStiefelEquivariant w F)
+    (hd : ∀ z ∈ stiefelFrames s n, ContDiffAt ℝ 1 F z) :
+    ∃ G : (Fin s → 𝔼 n) → ι ⊕ RelationIndex s → ℂ,
+      IsTorusEquivariant (Sum.elim w (relationWeight s)) G ∧ Differentiable ℝ G ∧
+      (∀ z, z ∈ unitSpheres (Fin s) n ∧ G z = 0 ↔ z ∈ stiefelFrames s n ∧ F z = 0) ∧
+      ∀ z ∈ stiefelFrames s n, zeroSign G z = stiefelSign F z ∧
+        (IsStiefelNondegenerateZero F z → IsNondegenerateZero G z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a2160f20af0e7192">
+<h3><a href="#d-a2160f20af0e7192">SymRestr.stiefelSign_smul</a></h3>
+<p>The sign is the same at all points of a torus orbit of zeros.</p><pre class="source" tabindex="0"><code>theorem stiefelSign_smul (hn : s + 1 ≤ n) (hcard : Fintype.card ι = s * (n - s - 1))
+    {w : ι → Fin s → ℤ} {F : (Fin s → 𝔼 n) → ι → ℂ} (hF : IsStiefelEquivariant w F)
+    (hd : ∀ z ∈ stiefelFrames s n, ContDiffAt ℝ 1 F z) {z : Fin s → 𝔼 n}
+    (hz : z ∈ stiefelFrames s n) (h0 : F z = 0) (t : Fin s → Circle) :
+    stiefelSign F (t • z) = stiefelSign F z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L259">Source · L259 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L1153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3ce3d55ce3451aa0">
+<h3><a href="#d-3ce3d55ce3451aa0">SymRestr.isStiefelTransversal_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isStiefelTransversal_iff {F : (Fin s → 𝔼 n) → ι → ℂ}
+    {G : (Fin s → 𝔼 n) → ι ⊕ RelationIndex s → ℂ}
+    (h : ∀ z, z ∈ unitSpheres (Fin s) n ∧ G z = 0 ↔ z ∈ stiefelFrames s n ∧ F z = 0)
+    {R : Finset (Fin s → 𝔼 n)} : IsStiefelTransversal F R ↔ IsZeroTransversal G R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bcebdf12fe997903">
+<h3><a href="#d-bcebdf12fe997903">SymRestr.squareDifferences</a></h3>
+<p>The product <code>∏_{i&lt;j} (x_j² - x_i²)</code>.</p><pre class="source" tabindex="0"><code>def squareDifferences (s : ℕ) (K : Type*) [CommRing K] : MvPolynomial (Fin s) K :=
+  ∏ i, ∏ j ∈ Finset.Ioi i, (X j ^ 2 - X i ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4216f490e91f89e">
+<h3><a href="#d-c4216f490e91f89e">SymRestr.prod_relationWeight</a></h3>
+<p>The product of the weights of the equations is <code>2ˢ ∏_i x_i ∏_{i&lt;j} (x_j² - x_i²)</code>.</p><pre class="source" tabindex="0"><code>theorem prod_relationWeight (s : ℕ) :
+    (∏ q, ∑ j, C (relationWeight s q j) * X j : MvPolynomial (Fin s) ℤ) =
+      C (2 ^ s) * (∏ i, X i) * squareDifferences s ℤ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9e178cb90660475">
+<h3><a href="#d-e9e178cb90660475">SymRestr.coeff_mul_prod_relationWeight</a></h3>
+<p>The coefficient of <code>∏_j x_j^{n-1}</code> in the product with all weights of the equations.</p><pre class="source" tabindex="0"><code>theorem coeff_mul_prod_relationWeight (hn : s + 1 ≤ n) (P : MvPolynomial (Fin s) ℤ)
+    {m m&#39; : Fin s →₀ ℕ} (hm : ∀ j, m j = n - 2) (hm&#39; : ∀ j, m&#39; j = n - 1) :
+    (P * ∏ q, ∑ j, C (relationWeight s q j) * X j).coeff m&#39; =
+      2 ^ s * (P * squareDifferences s ℤ).coeff m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7177d86bcf02b99">
+<h3><a href="#d-d7177d86bcf02b99">SymRestr.lemma_2_2_ii</a></h3>
+<p>Lemma 2.2(ii) as a signed count. Let <code>F</code> be a map from the Stiefel manifold <code>V_{2s}(ℝⁿ)</code> to <code>ℂ^ι</code>, <code>|ι| = s (n - s - 1)</code>, with <code>F_l (t z) = t^{w_l} F_l (z)</code> for <code>t</code> in the torus <code>(S¹)ˢ</code>, that is, a section of the sum of the complex line bundles with the first Chern classes <code>⟨w_l, x⟩</code> over <code>Fl_{n,s}</code>. Let <code>F</code> be continuously differentiable, with nondegenerate zeros. Then it has only finitely many orbits of zeros, and the sum of their signs, which is the integral of the Euler class <code>∏_l ⟨w_l, x⟩</code> over <code>Fl_{n,s}</code>, is <code>2ˢ [x₁^{n-2} ⋯ x_s^{n-2}] ∏_l ⟨w_l, x⟩ ∏_{i&lt;j} (x_j² - x_i²)</code>. The orientation of <code>Fl_{n,s}</code> is the one described at <code>SymRestr.stiefelSign</code>. For the other orientation the sign of the right side changes. If the classes <code>x_j</code> are replaced by <code>-x_j</code>, it changes by the factor <code>(-1)^{s (n - s - 1)}</code>, which also depends only on <code>n</code> and <code>s</code>.</p><pre class="source" tabindex="0"><code>theorem lemma_2_2_ii (hn : s + 1 ≤ n) (hcard : Fintype.card ι = s * (n - s - 1))
+    {w : ι → Fin s → ℤ} {F : (Fin s → 𝔼 n) → ι → ℂ} (hF : IsStiefelEquivariant w F)
+    (hd : ∀ z ∈ stiefelFrames s n, ContDiffAt ℝ 1 F z)
+    (h0 : ∀ z ∈ stiefelFrames s n, F z = 0 → IsStiefelNondegenerateZero F z) :
+    (∃ R, IsStiefelTransversal F R) ∧ ∀ R, IsStiefelTransversal F R →
+      ∀ m : Fin s →₀ ℕ, (∀ j, m j = n - 2) → ∑ z ∈ R, stiefelSign F z =
+        2 ^ s * ((∏ l, ∑ j, C (w l j) * X j) * ∏ i, ∏ j ∈ Finset.Ioi i, (X j ^ 2 - X i ^ 2) :
+          MvPolynomial (Fin s) ℤ).coeff m</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-d7177d86bcf02b99/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L345">Source · L345 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L1163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-564d288addf82b3c">
+<h3><a href="#d-564d288addf82b3c">SymRestr.formula_2_3</a></h3>
+<p>Formula (2.2) as a signed count: for <code>s = 2</code> and <code>n ≥ 4</code> the signed number of the zero orbits of a map as in <code>SymRestr.lemma_2_2_ii</code> is <code>4 ([x^{n-2} y^{n-4}] P - [x^{n-4} y^{n-2}] P)</code>, where <code>P = ∏_l (w_{l,1} x + w_{l,2} y)</code>.</p><pre class="source" tabindex="0"><code>theorem formula_2_3 (hn : 4 ≤ n) (hcard : Fintype.card ι = 2 * (n - 3))
+    {w : ι → Fin 2 → ℤ} {F : (Fin 2 → 𝔼 n) → ι → ℂ} (hF : IsStiefelEquivariant w F)
+    (hd : ∀ z ∈ stiefelFrames 2 n, ContDiffAt ℝ 1 F z)
+    (h0 : ∀ z ∈ stiefelFrames 2 n, F z = 0 → IsStiefelNondegenerateZero F z) :
+    (∃ R, IsStiefelTransversal F R) ∧ ∀ R, IsStiefelTransversal F R →
+      ∑ z ∈ R, stiefelSign F z =
+        4 * ((∏ l, (C (w l 0) * X 0 + C (w l 1) * X 1) : MvPolynomial (Fin 2) ℤ).coeff
+            (Finsupp.single 0 (n - 2) + Finsupp.single 1 (n - 4)) -
+          (∏ l, (C (w l 0) * X 0 + C (w l 1) * X 1) : MvPolynomial (Fin 2) ℤ).coeff
+            (Finsupp.single 0 (n - 4) + Finsupp.single 1 (n - 2)))</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-564d288addf82b3c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/FlagCount/Main.lean#L371">Source · L371 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L1168">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.FlagCount.Extension/">SymRestr.FlagCount.Extension</a><a class="ref" href="../../modules/SymRestr.Lib.SignedCount.Main/">SymRestr.Lib.SignedCount.Main</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.FlagCount.Generic/">SymRestr.FlagCount.Generic</a><a class="ref" href="../../modules/SymRestr.FlagCount.Parity/">SymRestr.FlagCount.Parity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

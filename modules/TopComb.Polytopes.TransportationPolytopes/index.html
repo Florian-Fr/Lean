@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.TransportationPolytopes · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.TransportationPolytopes of TopComb. Transportation polytopes with two rows. The transportation polytope with margins a ∈ ℝ^m and b ∈ ℝ^n consists of the nonnegative m × n matrices with row sums a i and column sums b j.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.TransportationPolytopes/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.TransportationPolytopes">
+<meta property="og:description" content="Lean module TopComb.Polytopes.TransportationPolytopes of TopComb. Transportation polytopes with two rows. The transportation polytope with margins a ∈ ℝ^m and b ∈ ℝ^n consists of the nonnegative m × n matrices with row sums a i and column sums b j.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.TransportationPolytopes/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.TransportationPolytopes">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.TransportationPolytopes of TopComb. Transportation polytopes with two rows. The transportation polytope with margins a ∈ ℝ^m and b ∈ ℝ^n consists of the nonnegative m × n matrices with row sums a i and column sums b j.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TransportationPolytopes</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Transportation polytopes with two rows</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The transportation polytope with margins <code>a ∈ ℝ^m</code> and <code>b ∈ ℝ^n</code> consists of the nonnegative <code>m × n</code> matrices with row sums <code>a i</code> and column sums <code>b j</code>. This file describes the polytopes with two rows, all column sums <code>2</code>, and odd row sums <code>2q + 1</code> and <code>2p + 1</code>, where <code>n = p + q + 1</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.TransportationPolytopes</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-df63965297ccb663">
+<h3><a href="#d-df63965297ccb663">TopComb.Polytopes.transportationPolytope</a></h3>
+<p>The transportation polytope with margins <code>a</code> and <code>b</code>: the nonnegative matrices with row sums <code>a i</code> and column sums <code>b j</code>.</p><pre class="source" tabindex="0"><code>def transportationPolytope (a : Fin m → ℝ) (b : Fin n → ℝ) : Set (Fin m → Fin n → ℝ) :=
+  {X | (∀ i j, 0 ≤ X i j) ∧ (∀ i, ∑ j, X i j = a i) ∧ ∀ j, ∑ i, X i j = b j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f25ebd5e7f389f04">
+<h3><a href="#d-f25ebd5e7f389f04">TopComb.Polytopes.marginMap</a></h3>
+<p>The linear map that takes a matrix to its row sums and column sums.</p><pre class="source" tabindex="0"><code>def marginMap : (Fin m → Fin n → ℝ) →ₗ[ℝ] (Fin m → ℝ) × (Fin n → ℝ) where
+  toFun X := (fun i =&gt; ∑ j, X i j, fun j =&gt; ∑ i, X i j)
+  map_add&#39; X Y := by simp [Finset.sum_add_distrib, Prod.ext_iff, funext_iff]
+  map_smul&#39; c X := by simp [Finset.mul_sum, Prod.ext_iff, funext_iff]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8627f230108fa453">
+<h3><a href="#d-8627f230108fa453">TopComb.Polytopes.marginMap_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem marginMap_eq_iff {X : Fin m → Fin n → ℝ} {a : Fin m → ℝ} {b : Fin n → ℝ} :
+    marginMap m n X = (a, b) ↔ (∀ i, ∑ j, X i j = a i) ∧ ∀ j, ∑ i, X i j = b j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f5e4c56360535dfa">
+<h3><a href="#d-f5e4c56360535dfa">TopComb.Polytopes.negCell</a></h3>
+<p>The function <code>X ↦ -X i j</code>.</p><pre class="source" tabindex="0"><code>noncomputable def negCell (s : Fin m × Fin n) : (Fin m → Fin n → ℝ) →ᴬ[ℝ] ℝ :=
+  functionalSub (-(ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin n =&gt; ℝ) s.2).comp
+    (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin m =&gt; Fin n → ℝ) s.1)) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ead1d01c273409a6">
+<h3><a href="#d-ead1d01c273409a6">TopComb.Polytopes.negCell_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem negCell_apply (s : Fin m × Fin n) (X : Fin m → Fin n → ℝ) :
+    negCell s X = -X s.1 s.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ecee67c04d65b1b">
+<h3><a href="#d-0ecee67c04d65b1b">TopComb.Polytopes.marginSpace</a></h3>
+<p>The affine subspace of the matrices with the same row sums and column sums as <code>X₀</code>.</p><pre class="source" tabindex="0"><code>def marginSpace (X₀ : Fin m → Fin n → ℝ) : AffineSubspace ℝ (Fin m → Fin n → ℝ) :=
+  AffineSubspace.mk&#39; X₀ (LinearMap.ker (marginMap m n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a2f8a520fa48acc">
+<h3><a href="#d-2a2f8a520fa48acc">TopComb.Polytopes.mem_marginSpace</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_marginSpace {X₀ X : Fin m → Fin n → ℝ} {a : Fin m → ℝ} {b : Fin n → ℝ}
+    (h₀ : marginMap m n X₀ = (a, b)) :
+    X ∈ marginSpace X₀ ↔ (∀ i, ∑ j, X i j = a i) ∧ ∀ j, ∑ i, X i j = b j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef100a64ef42751c">
+<h3><a href="#d-ef100a64ef42751c">TopComb.Polytopes.transportationPolytope_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem transportationPolytope_eq {X₀ : Fin m → Fin n → ℝ} {a : Fin m → ℝ} {b : Fin n → ℝ}
+    (h₀ : marginMap m n X₀ = (a, b)) :
+    transportationPolytope a b = {X | X ∈ marginSpace X₀ ∧ ∀ s, negCell s X ≤ 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a3e606366f6af64">
+<h3><a href="#d-4a3e606366f6af64">TopComb.Polytopes.isPolytope_transportationPolytope</a></h3>
+<p>Transportation polytopes are polytopes.</p><pre class="source" tabindex="0"><code>theorem isPolytope_transportationPolytope (a : Fin m → ℝ) (b : Fin n → ℝ) :
+    IsPolytope (transportationPolytope a b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04f7a80b3b0b422e">
+<h3><a href="#d-04f7a80b3b0b422e">TopComb.Polytopes.twoRowMatrix</a></h3>
+<p>The matrices with two rows, column sums <code>2</code> and first row <code>x</code>.</p><pre class="source" tabindex="0"><code>def twoRowMatrix (x : Fin n → ℝ) : Fin 2 → Fin n → ℝ := ![x, fun j =&gt; 2 - x j]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6b56d1b30b84348">
+<h3><a href="#d-c6b56d1b30b84348">TopComb.Polytopes.marginMap_twoRowMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem marginMap_twoRowMatrix {x : Fin n → ℝ} {c c&#39; : ℝ} (hx : ∑ j, x j = c)
+    (hc : c + c&#39; = 2 * n) : marginMap 2 n (twoRowMatrix x) = (![c, c&#39;], fun _ =&gt; 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8e9878057155c9d">
+<h3><a href="#d-c8e9878057155c9d">TopComb.Polytopes.finrank_ker_marginMap_two</a></h3>
+<p>The dimension of the space of the matrices with two rows and with row sums and column sums <code>0</code>.</p><pre class="source" tabindex="0"><code>theorem finrank_ker_marginMap_two (n : ℕ) :
+    Module.finrank ℝ (LinearMap.ker (marginMap 2 (n + 1))) = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4b85b8a8147d51d">
+<h3><a href="#d-f4b85b8a8147d51d">TopComb.Polytopes.oddRowSums</a></h3>
+<p>The margins of the transportation polytopes with two rows, <code>p + q + 1</code> columns, row sums <code>2q + 1</code> and <code>2p + 1</code>, and column sums <code>2</code>.</p><pre class="source" tabindex="0"><code>noncomputable def oddRowSums (p q : ℕ) : Fin 2 → ℝ := ![2 * q + 1, 2 * p + 1]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7dde68c8e858079b">
+<h3><a href="#d-7dde68c8e858079b">TopComb.Polytopes.marginMap_twoRowMatrix_odd</a></h3>
+<pre class="source" tabindex="0"><code>theorem marginMap_twoRowMatrix_odd {x : Fin (p + q + 1) → ℝ} (hx : ∑ j, x j = 2 * q + 1) :
+    marginMap 2 (p + q + 1) (twoRowMatrix x) = (oddRowSums p q, fun _ =&gt; 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bcec2d356901724b">
+<h3><a href="#d-bcec2d356901724b">TopComb.Polytopes.negCell_twoRowMatrix_neg</a></h3>
+<pre class="source" tabindex="0"><code>theorem negCell_twoRowMatrix_neg {x : Fin n → ℝ} {s : Fin 2 × Fin n}
+    (h0 : s.1 = 0 → 0 &lt; x s.2) (h1 : s.1 = 1 → x s.2 &lt; 2) : negCell s (twoRowMatrix x) &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-959d8381e92f2ff8">
+<h3><a href="#d-959d8381e92f2ff8">TopComb.Polytopes.oddCenter</a></h3>
+<p>The matrix with constant rows.</p><pre class="source" tabindex="0"><code>noncomputable def oddCenter : Fin 2 → Fin (p + q + 1) → ℝ :=
+  twoRowMatrix fun _ =&gt; (2 * q + 1) / (p + q + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe2c9395cb43e6f5">
+<h3><a href="#d-fe2c9395cb43e6f5">TopComb.Polytopes.marginMap_oddCenter</a></h3>
+<pre class="source" tabindex="0"><code>theorem marginMap_oddCenter :
+    marginMap 2 (p + q + 1) (oddCenter p q) = (oddRowSums p q, fun _ =&gt; 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57d39548d114b6fd">
+<h3><a href="#d-57d39548d114b6fd">TopComb.Polytopes.exists_strict_oddCenter</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_strict_oddCenter :
+    ∃ X ∈ marginSpace (oddCenter p q), ∀ s, negCell s X &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c73b4e0d2d3329b">
+<h3><a href="#d-5c73b4e0d2d3329b">TopComb.Polytopes.affineDim_transportationPolytope_two</a></h3>
+<p>The dimension of the transportation polytope with row sums <code>2q + 1</code> and <code>2p + 1</code> and with <code>p + q + 1</code> columns of sum <code>2</code> is <code>p + q</code>.</p><pre class="source" tabindex="0"><code>theorem affineDim_transportationPolytope_two (p q : ℕ) :
+    affineDim (transportationPolytope (oddRowSums p q) fun _ : Fin (p + q + 1) =&gt; 2) = p + q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L198">Source · L198 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NotWeaklyVertexDecomposable.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f23c3856bf93c65b">
+<h3><a href="#d-f23c3856bf93c65b">TopComb.Polytopes.exists_single_zero_oddRowSums</a></h3>
+<p>For <code>p, q ≥ 1</code> there is a matrix with the given margins in which exactly one prescribed entry is <code>0</code> and all other entries are positive.</p><pre class="source" tabindex="0"><code>theorem exists_single_zero_oddRowSums (hp : 1 ≤ p) (hq : 1 ≤ q) (s : Fin 2 × Fin (p + q + 1)) :
+    ∃ X ∈ marginSpace (oddCenter p q), negCell s X = 0 ∧ ∀ t, t ≠ s → negCell t X &lt; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L206">Source · L206 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c11c787f774daa40">
+<h3><a href="#d-c11c787f774daa40">TopComb.Polytopes.facets_transportationPolytope_two</a></h3>
+<p>The facets of the transportation polytope with row sums <code>2q + 1</code> and <code>2p + 1</code>, <code>p, q ≥ 1</code>, and with <code>p + q + 1</code> columns of sum <code>2</code> are the sets <code>{X | X i j = 0}</code>, one for every entry.</p><pre class="source" tabindex="0"><code>theorem facets_transportationPolytope_two (hp : 1 ≤ p) (hq : 1 ≤ q) :
+    (Function.Injective fun s : Fin 2 × Fin (p + q + 1) =&gt;
+      {X ∈ transportationPolytope (oddRowSums p q) fun _ =&gt; 2 | X s.1 s.2 = 0}) ∧
+    {H | IsFacet (transportationPolytope (oddRowSums p q) fun _ : Fin (p + q + 1) =&gt; 2) H} =
+      range fun s : Fin 2 × Fin (p + q + 1) =&gt;
+        {X ∈ transportationPolytope (oddRowSums p q) fun _ =&gt; 2 | X s.1 s.2 = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L248">Source · L248 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NotWeaklyVertexDecomposable.lean#L81">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-87f826c975519084">
+<h3><a href="#d-87f826c975519084">TopComb.Polytopes.exists_mem_transportationPolytope_two_iff</a></h3>
+<p>The sets of entries that vanish at a common point of the transportation polytope with row sums <code>2q + 1</code> and <code>2p + 1</code> and with <code>p + q + 1</code> columns of sum <code>2</code>: there are no two entries of the same column, at most <code>p</code> entries of the first row and at most <code>q</code> entries of the second row.</p><pre class="source" tabindex="0"><code>theorem exists_mem_transportationPolytope_two_iff (S : Finset (Fin 2 × Fin (p + q + 1))) :
+    (∃ X ∈ transportationPolytope (oddRowSums p q) fun _ : Fin (p + q + 1) =&gt; 2,
+      ∀ s ∈ S, X s.1 s.2 = 0) ↔
+    (∀ s ∈ S, ∀ t ∈ S, s.2 = t.2 → s = t) ∧
+      ∀ i, (S.filter fun s =&gt; s.1 = i).card ≤ (![p, q] : Fin 2 → ℕ) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/TransportationPolytopes.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.FacetRepresentation/">TopComb.Polytopes.FacetRepresentation</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.NotWeaklyVertexDecomposable/">TopComb.Polytopes.NotWeaklyVertexDecomposable</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

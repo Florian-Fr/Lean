@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.TheoremFOrder · TopComb</title>
+<meta name="description" content="Lean module SymRestr.TheoremFOrder of the formalization of Symmetric restrictions of forms and norms, a package of new results. The order in Theorem F for planes. For k = 2 Theorem F gives common members of continuous fields of convex bodies over …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.TheoremFOrder/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.TheoremFOrder">
+<meta property="og:description" content="Lean module SymRestr.TheoremFOrder of the formalization of Symmetric restrictions of forms and norms, a package of new results. The order in Theorem F for planes. For k = 2 Theorem F gives common members of continuous fields of convex bodies over …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.TheoremFOrder/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.TheoremFOrder">
+<meta name="twitter:description" content="Lean module SymRestr.TheoremFOrder of the formalization of Symmetric restrictions of forms and norms, a package of new results. The order in Theorem F for planes. For k = 2 Theorem F gives common members of continuous fields of convex bodies over …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TheoremFOrder</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>The order in Theorem F for planes</h1>
+
+<p>For <code>k = 2</code> Theorem F gives common members of continuous fields of convex bodies over the oriented planes that are within the factor <code>1 + ε</code> of a disc, if <code>n ≥ C m ε^{-1/2}</code>. By Proposition 6.3 the order <code>m ε^{-1/2}</code> is optimal, already for the sections of origin-symmetric convex bodies.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.TheoremFOrder</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/TheoremFOrder.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-df4bcee54e62675b">
+<h3><a href="#d-df4bcee54e62675b">SymRestr.HasCommonRoundMember</a></h3>
+<p>The fields <code>K₁, …, Kₘ</code> have a common member <code>V</code> with Euclidean norms <code>aᵢ|y|</code> such that <code>aᵢ|y| ≤ ‖y‖_{Kᵢ(V)} ≤ (1 + ε) aᵢ|y|</code> for <code>y ∈ V</code>.</p><pre class="source" tabindex="0"><code>def HasCommonRoundMember {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {k m : ℕ}
+    (ε : ℝ) (K : Fin m → BodyField E k) : Prop :=
+  ∃ (V : OrientedSubspace E k) (a : Fin m → ℝ), ∀ i, 0 &lt; a i ∧
+    ∀ y, a i * ‖y‖ ≤ (K i).gauge V y ∧ (K i).gauge V y ≤ (1 + ε) * (a i * ‖y‖)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/TheoremFOrder.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ad1bc91c8b77e18">
+<h3><a href="#d-2ad1bc91c8b77e18">SymRestr.HasCommonRoundMember.hasCommonRoundSection</a></h3>
+<p>A common almost round member of the fields of sections is a common almost round section.</p><pre class="source" tabindex="0"><code>theorem HasCommonRoundMember.hasCommonRoundSection {E : Type*} [NormedAddCommGroup E]
+    [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {k m : ℕ} {ε : ℝ} (hε : 0 &lt; ε)
+    {K : Fin m → ConvexBody E} (h₀ : ∀ i, 0 ∈ interior (K i : Set E))
+    (h : HasCommonRoundMember ε fun i =&gt; BodyField.ofBody (K i) (h₀ i) k) :
+    HasCommonRoundSection k ε fun i =&gt; (K i : Set E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/TheoremFOrder.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L798">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-020587ff6ef6b479">
+<h3><a href="#d-020587ff6ef6b479">SymRestr.theorem_F_two</a></h3>
+<p>Theorem F for <code>k = 2</code>. There are constants <code>c, C &gt; 0</code> such that the following holds for <code>m ≥ 1</code> and <code>0 &lt; ε ≤ 1</code>. If <code>n ≥ C m ε^{-1/2}</code>, then any <code>m</code> continuous fields of convex bodies over the oriented planes in <code>ℝⁿ</code> have a common member within the factor <code>1 + ε</code> of discs with center <code>0</code>. If this holds for all <code>n ≥ N</code>, then <code>N ≥ c m ε^{-1/2}</code>.</p><pre class="source" tabindex="0"><code>theorem theorem_F_two : ∃ c C : ℝ, 0 &lt; c ∧ 0 &lt; C ∧ ∀ (m : ℕ) (ε : ℝ), 1 ≤ m → 0 &lt; ε → ε ≤ 1 →
+    (∀ n : ℕ, C * m * ε ^ (-(1 / 2) : ℝ) ≤ n →
+      ∀ K : Fin m → BodyField (𝔼 n) 2, HasCommonRoundMember ε K) ∧
+    ∀ N : ℕ, (∀ n ≥ N, ∀ K : Fin m → BodyField (𝔼 n) 2, HasCommonRoundMember ε K) →
+      c * m * ε ^ (-(1 / 2) : ℝ) ≤ N</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-020587ff6ef6b479/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/TheoremFOrder.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L803">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.Cylinders/">SymRestr.Cylinders</a><a class="ref" href="../../modules/SymRestr.TheoremF/">SymRestr.TheoremF</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

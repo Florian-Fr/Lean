@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedingt konvergente Reihen und konvexe Systeme · TopComb</title>
+<meta name="description" content="The sums of all convergent rearrangements of a series of vectors in a finite-dimensional space form an affine subspace, for example a single point, a line or the whole space. Results from “Bedingt konvergente Reihen und konvexe Systeme” (Ernst Steinitz, 1913), formalized in Lean.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/literature/steinitz-1913/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Bedingt konvergente Reihen und konvexe Systeme">
+<meta property="og:description" content="The sums of all convergent rearrangements of a series of vectors in a finite-dimensional space form an affine subspace, for example a single point, a line or the whole space. Results from “Bedingt konvergente Reihen und konvexe Systeme” (Ernst Steinitz, 1913), formalized in Lean.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/literature/steinitz-1913/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Bedingt konvergente Reihen und konvexe Systeme">
+<meta name="twitter:description" content="The sums of all convergent rearrangements of a series of vectors in a finite-dimensional space form an affine subspace, for example a single point, a line or the whole space. Results from “Bedingt konvergente Reihen und konvexe Systeme” (Ernst Steinitz, 1913), formalized in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/" aria-current="page">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../papers/#convex-geometry">Convex and discrete geometry</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Steinitz 1913</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Paper &nbsp; · &nbsp; 1913</span>
+<h1>Bedingt konvergente Reihen und konvexe Systeme</h1>
+<p class="authors">Ernst Steinitz</p>
+<p class="citation caption">Journal für die reine und angewandte Mathematik 143, 128–175 (1913). Formalized in this collection; the authors of the paper were not involved.</p>
+<p class="lead">The sums of all convergent rearrangements of a series of vectors in a finite-dimensional space form an affine subspace, for example a single point, a line or the whole space.</p>
+<p class="lead">For real series this is Riemann's theorem. The paper also gives a criterion for the existence of a convergent rearrangement and proves that vectors of bounded length with sum zero can be ordered such that all partial sums stay bounded.</p>
+<div class="actions"><a class="btn" href="https://doi.org/10.1515/crll.1913.143.128">Read paper ↗</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/literature/steinitz-1913/README.md">Page in the repository ↗</a></div>
+<div class="status-line" id="coverage"><b>✓ All main results are formalized</b>
+<a href="#further">7 further statements</a><a href="#differences">6 differences from the paper</a></div>
+<h2 id="main-results">Main results</h2>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem A <span class="thm-title">The set of sums is an affine subspace</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="x_1,x_2,\dots"><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><msub><mi>x</mi><mn>2</mn></msub><mo separator="true">,</mo><mi>…</mi></mrow></math> be a sequence of vectors in a finite-dimensional real vector space that has a convergent rearrangement. Then the sums of its convergent rearrangements form an affine subspace.</p>
+<p class="how">The formal statement describes the direction of the subspace as the common kernel of the linear functionals <math alttext="f"><mi>f</mi></math> with <span class="nb"><math alttext="\sum|f(x_n)|&lt;\infty"><mrow><mo movablelimits="false">∑</mo><mi>|</mi><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi>n</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>&lt;</mo><mi>∞</mi></mrow></math>.</span> It holds for every norm.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem levy_steinitz {x : ℕ → E} {S : E}
+    (hS : Tendsto (fun n =&gt; ∑ i ∈ range n, x i) atTop (𝓝 S)) :
+    {s | ∃ σ : Equiv.Perm ℕ, Tendsto (fun n =&gt; ∑ i ∈ range n, x (σ i)) atTop (𝓝 s)} =
+      AffineSubspace.mk&#39; S (rearrangementDirection x)
+
+theorem exists_affineSubspace_rearrangement (x : ℕ → E) :
+    ∃ A : AffineSubspace ℝ E, (A : Set E) =
+      {s | ∃ σ : Equiv.Perm ℕ, Tendsto (fun n =&gt; ∑ i ∈ range n, x (σ i)) atTop (𝓝 s)}</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.LevySteinitz/#d-aff19ec7876fa7c7">TopComb.levy_steinitz →</a> · <a href="../../modules/TopComb.Convex.LevySteinitz/#d-39905ac4ada027d5">TopComb.exists_affineSubspace_rearrangement →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem A <span class="thm-title">Criterion and description by partial sums</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="\Sigma"><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></math> be the set of the sums of finitely many terms of the sequence, with the empty sum <span class="nb"><math alttext="0"><mn>0</mn></math>.</span> A convergent rearrangement exists if and only if <math alttext="x_n\to0"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>→</mo><mn>0</mn></mrow></math> and <math alttext="\Sigma"><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></math> is bounded in a direction exactly if it is bounded in the opposite direction. The sums of the convergent rearrangements are then the centers of symmetry of the closed convex hull of <span class="nb"><math alttext="2\Sigma"><mrow><mn>2</mn><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></mrow></math>.</span></p>
+<p class="how">Directions are linear functionals in the formal statement, and the norm is arbitrary. It also contains that the dimension of the subspace is <math alttext="n"><mi>n</mi></math> minus the dimension of the space spanned by the directions in which <math alttext="\Sigma"><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></math> is bounded.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem rearrangementSums_nonempty_iff {x : ℕ → E} : (rearrangementSums x).Nonempty ↔
+    Tendsto x atTop (𝓝 0) ∧ SymmetricallyUnbounded (finiteSubsums x)</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.RearrangementCenters/#d-d70d2a8a0fd2ab16">TopComb.rearrangementSums_nonempty_iff →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Section 13 <span class="thm-title">Unconditional convergence</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Every rearrangement of the series converges if and only if <math alttext="\Sigma"><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></math> is bounded. The sum is then the same for all rearrangements, and it is the only center of symmetry of the closed convex hull of <span class="nb"><math alttext="2\Sigma"><mrow><mn>2</mn><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></mrow></math>.</span></p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem forall_perm_exists_tendsto_iff_isBounded {x : ℕ → E} :
+    (∀ σ : Equiv.Perm ℕ, ∃ s, Tendsto (fun n =&gt; ∑ i ∈ range n, x (σ i)) atTop (𝓝 s)) ↔
+      Bornology.IsBounded (finiteSubsums x)</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.RearrangementCenters/#d-87c501dda324b7ed">TopComb.forall_perm_exists_tendsto_iff_isBounded →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Claim B</h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">If <math alttext="x_n\to0"><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>→</mo><mn>0</mn></mrow></math> and <math alttext="\Sigma"><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></math> is unbounded in every direction, then every vector is the sum of a rearrangement.</p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem rearrangementSums_eq_univ {x : ℕ → E} (hx : Tendsto x atTop (𝓝 0))
+    (h : ∀ f : E →L[ℝ] ℝ, f ≠ 0 → ¬ BddAbove (f &#39;&#39; finiteSubsums x)) :
+    rearrangementSums x = Set.univ</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.RearrangementCenters/#d-60a62157862d75fc">TopComb.rearrangementSums_eq_univ →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Section 15, Theorem I</h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="A"><mi>A</mi></math> be a set of vectors of length at most <math alttext="m"><mi>m</mi></math> in dimension <span class="nb"><math alttext="n"><mi>n</mi></math>.</span> Every point of the convex hull of the sums of finitely many elements of <math alttext="A"><mi>A</mi></math> has distance at most <math alttext="nm"><mrow><mi>n</mi><mi>m</mi></mrow></math> from one of these sums. For the Euclidean norm the bound can be replaced by <span class="nb"><math alttext="\tfrac12\sqrt n\,m"><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msqrt><mi>n</mi></msqrt><mspace width="0.1667em"></mspace><mi>m</mi></mrow></math>,</span> which is attained for orthonormal vectors.</p>
+<p class="how">The first bound is formalized for every norm.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_mem_finiteSubsums_norm_sub_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] {v : ι → E} {m : ℝ} (hm : 0 ≤ m) (hv : ∀ i, ‖v i‖ ≤ m) {y : E}
+    (hy : y ∈ convexHull ℝ (finiteSubsums v)) :
+    ∃ s ∈ finiteSubsums v, ‖y - s‖ ≤ finrank ℝ E * m</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.SubsetSumsHull/#d-111130d8fae3a680">TopComb.exists_mem_finiteSubsums_norm_sub_le →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Section 15, Theorem 4 <span class="thm-title">Steinitz' lemma</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Finitely many vectors of length at most <math alttext="m"><mi>m</mi></math> with sum zero in dimension <math alttext="n"><mi>n</mi></math> can be ordered such that all partial sums have length at most <span class="nb"><math alttext="2nm"><mrow><mn>2</mn><mi>n</mi><mi>m</mi></mrow></math>.</span></p>
+<p class="how">The formal statement has the bound <span class="nb"><math alttext="nm"><mrow><mi>n</mi><mi>m</mi></mrow></math>,</span> due to Grinberg and Sevastyanov, and holds for every norm.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_list_norm_sum_take_le (s : Finset ι) (v : ι → E) {r : ℝ} (hr : 0 ≤ r)
+    (hv : ∀ i ∈ s, ‖v i‖ ≤ r) (hs : ∑ i ∈ s, v i = 0) :
+    ∃ l : List ι, l.Nodup ∧ (∀ i, i ∈ l ↔ i ∈ s) ∧
+      ∀ j, ‖((l.take j).map v).sum‖ ≤ finrank ℝ E * r</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.SteinitzConfinement/#d-d597f392ac9d34ea">TopComb.exists_list_norm_sum_take_le →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Section 15, Theorem II</h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Finitely many vectors of length at most <math alttext="m"><mi>m</mi></math> in dimension <math alttext="n"><mi>n</mi></math> whose sum has length at most <math alttext="qm"><mrow><mi>q</mi><mi>m</mi></mrow></math> can be ordered such that all partial sums have length at most <span class="nb"><math alttext="(2n+q)m"><mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>2</mn><mi>n</mi><mo>+</mo><mi>q</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>m</mi></mrow></math>.</span></p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_list_norm_sum_take_le_add (s : Finset ι) (v : ι → E) {r : ℝ} (hr : 0 ≤ r)
+    (hv : ∀ i ∈ s, ‖v i‖ ≤ r) :
+    ∃ l : List ι, l.Nodup ∧ (∀ i, i ∈ l ↔ i ∈ s) ∧
+      ∀ j, ‖((l.take j).map v).sum‖ ≤ 2 * finrank ℝ E * r + ‖∑ i ∈ s, v i‖</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.SteinitzConfinement/#d-89f74a3b89a3d80e">TopComb.exists_list_norm_sum_take_le_add →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Section 16 <span class="thm-title">Every affine subspace occurs</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">For every affine subspace of a finite-dimensional real vector space there is a sequence of vectors such that the subspace is the set of the sums of its convergent rearrangements.</p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_rearrangementSums_eq_affineSubspace (A : AffineSubspace ℝ E)
+    (hA : (A : Set E).Nonempty) : ∃ x : ℕ → E, rearrangementSums x = A</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Convex.RearrangementCenters/#d-57ec83c1b86d3085">TopComb.exists_rearrangementSums_eq_affineSubspace →</a></p></details></section>
+<details class="fold" id="terms"><summary>Terms used above</summary>
+<dl class="gloss"><dt>bounded in a direction</dt><dd>A set <math alttext="\Sigma"><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></math> is bounded in the direction <math alttext="a"><mi>a</mi></math> if the inner products <math alttext="\langle a,s\rangle"><mrow><mo fence="true" form="prefix" stretchy="false">⟨</mo><mi>a</mi><mo separator="true">,</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">⟩</mo></mrow></math> with <math alttext="s\in\Sigma"><mrow><mi>s</mi><mo>∈</mo><mrow><mi mathvariant="normal">Σ</mi><mspace></mspace></mrow></mrow></math> are bounded above.</dd><dt>center of symmetry</dt><dd>A point <math alttext="c"><mi>c</mi></math> such that a set contains <math alttext="c+v"><mrow><mi>c</mi><mo>+</mo><mi>v</mi></mrow></math> exactly if it contains <span class="nb"><math alttext="c-v"><mrow><mi>c</mi><mo>−</mo><mi>v</mi></mrow></math>.</span></dd></dl></details>
+<h2 id="not-formalized">Not formalized</h2>
+<ul class="plain"><li>Theorem 2 of Section 15, an auxiliary statement on combinations of vectors with sum zero.</li></ul>
+<h2>More about the formalization</h2>
+<details class="fold differences" id="differences"><summary>Differences from the paper (6)</summary>
+<p class="caption unconfirmed">The differences listed here are the formalizers&#39; reading; they have not yet been confirmed by the maintainer.</p><ol class="difference-list">
+<li id="difference-1"><p>The paper works with the Euclidean norm on n-dimensional space; Lean allows every norm on a finite-dimensional real vector space, except in the remark with the constant ½√n·m.</p></li>
+<li id="difference-2"><p>Directions of the paper, given by vectors and inner products, are linear functionals in Lean.</p></li>
+<li id="difference-3"><p>The paper speaks of countable systems and all their orders, Lean of a sequence and the permutations of the natural numbers.</p></li>
+<li id="difference-4"><p>The constant d in place of 2d in Satz 4 is that of V. S. Grinberg and S. V. Sevastyanov, whose argument the Lean proof follows.</p></li>
+<li id="difference-5"><p>The theorem of Carathéodory for convex hulls (§ 10, Satz 4) is <code>convexHull_eq_union</code> in Mathlib.</p></li>
+<li id="difference-6"><p>The paper is the first part of a treatise that continues in volumes 144 and 146 of the journal. The theorem on interior points of convex hulls (at most 2d points suffice), formalized in lib/TopComb/Convex/SteinitzInterior.lean, is not in this part.</p></li>
+</ol></details><details class="fold" id="further"><summary>All formalized statements (21)</summary>
+<div class="mapping" role="table" aria-label="Printed statements and their Lean declarations">
+<div role="row" class="sr-only"><span role="columnheader">Printed statement</span><span role="columnheader">Lean declaration</span></div>
+<div class="pair" role="row" id="row-1">
+<div role="rowheader"><strong>Introduction and Satz A (§ 14), the set of sums is a linear manifold</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.LevySteinitz/#d-39905ac4ada027d5">TopComb.exists_affineSubspace_rearrangement →</a><p class="doc">For every sequence of vectors in a finite-dimensional real normed space the set of the sums of its convergent rearrangements is empty or an affine subspace.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/LevySteinitz.lean#L454">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L58">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-2">
+<div role="rowheader"><strong>Introduction and Satz A (§ 14), direction of the linear manifold</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.LevySteinitz/#d-aff19ec7876fa7c7">TopComb.levy_steinitz →</a><p class="doc">For a convergent series with sum S the set of sums is S + V, where V is the common kernel of the linear functionals with absolutely convergent series. The description of the paper by centers of symmetry is <code>TopComb.exists_affineSubspace_eq_rearrangementSums</code>.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/LevySteinitz.lean#L441">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L54">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-3">
+<div role="rowheader"><strong>Satz A (§ 14), existence of a convergent rearrangement</strong><small>weaker form proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.LevySteinitz/#d-1cdb4bbc0ea8f508">TopComb.exists_perm_tendsto_iff_forall_dual →</a><p class="doc">A convergent rearrangement exists if and only if one exists for the image under every linear functional. The criterion in the form of the paper is <code>TopComb.rearrangementSums_nonempty_iff</code>.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/LevySteinitz.lean#L406">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L50">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-4">
+<div role="rowheader"><strong>Behauptung B (§ 14)</strong><small>weaker form proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.LevySteinitz/#d-6fd6e8b790efecb5">TopComb.exists_perm_tendsto_of_forall_not_summable →</a><p class="doc">If the series converges and no nonzero functional gives an absolutely convergent series, every vector is the sum of a rearrangement. The statement of the paper is <code>TopComb.rearrangementSums_eq_univ</code>.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/LevySteinitz.lean#L472">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L62">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-5">
+<div role="rowheader"><strong>Satz I (§ 15)</strong><small>weaker form proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SteinitzConfinement/#d-1ba715f9cfa0618e">TopComb.exists_subset_norm_sum_sub_le →</a><p class="doc">A combination of finitely many vectors of norm at most r with coefficients in [0, 1] differs from a sum over a subset by at most d·r in dimension d. The statement of the paper is <code>TopComb.exists_mem_finiteSubsums_norm_sub_le</code>.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SteinitzConfinement.lean#L139">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L34">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-6">
+<div role="rowheader"><strong>Satz 1 (§ 15)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SteinitzConfinement/#d-a4b0257a1b2667f9">TopComb.exists_few_fractional →</a><p class="doc">A combination with coefficients in [0, 1] can be written with coefficients in [0, 1] of which at most d differ from 0 and 1.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SteinitzConfinement.lean#L44">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L30">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-7">
+<div role="rowheader"><strong>Satz 4 (§ 15), Steinitz' lemma</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SteinitzConfinement/#d-d597f392ac9d34ea">TopComb.exists_list_norm_sum_take_le →</a><p class="doc">Finitely many vectors of norm at most r with sum zero can be ordered such that all partial sums have norm at most d·r. The constant of the paper is 2d.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SteinitzConfinement.lean#L296">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L38">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-8">
+<div role="rowheader"><strong>Satz II (§ 15)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SteinitzConfinement/#d-89f74a3b89a3d80e">TopComb.exists_list_norm_sum_take_le_add →</a><p class="doc">Finitely many vectors of norm at most r can be ordered such that all partial sums have norm at most 2d·r plus the norm of the sum. With sum of norm at most q·r this is the bound (2n + q)·r of the paper.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SteinitzConfinement.lean#L314">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzTheorems.lean#L42">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-9">
+<div role="rowheader"><strong>Satz A (§ 14), complete</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-50b96c53be7a0fec">TopComb.exists_affineSubspace_eq_rearrangementSums →</a><p class="doc">Let the terms tend to zero and let the set Σ of the finite partial sums be bounded in a direction exactly if it is bounded in the opposite direction. The centers of symmetry of the closed convex hull of 2Σ form a nonempty affine subspace, its dimension is the class of Σ (the dimension of the space minus that of the span of the functionals that are bounded above on Σ), and it is the set of the sums of the convergent rearrangements.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L471">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L34">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-10">
+<div role="rowheader"><strong>Satz A (§ 14), criterion</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-d70d2a8a0fd2ab16">TopComb.rearrangementSums_nonempty_iff →</a><p class="doc">A convergent rearrangement exists if and only if the terms tend to zero and Σ is bounded in a direction exactly if it is bounded in the opposite direction.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L367">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L30">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-11">
+<div role="rowheader"><strong>Satz A (§ 14), centers of symmetry</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-76a4540c0a059100">TopComb.rearrangementSums_eq_symmetryCenters →</a><p class="doc">If a convergent rearrangement exists, the set of sums is the set of the centers of symmetry of the closed convex hull of 2Σ.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L406">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L38">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-12">
+<div role="rowheader"><strong>Satz A (§ 14), centers of the hull of Σ</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-51ab8f0d4e293696">TopComb.isSymmetryCenter_iff_two_smul_mem_rearrangementSums →</a><p class="doc">The centers of symmetry of the closed convex hull of Σ itself are the halves of the sums of the convergent rearrangements.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L427">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L42">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-13">
+<div role="rowheader"><strong>Behauptung B (§ 14)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-60a62157862d75fc">TopComb.rearrangementSums_eq_univ →</a><p class="doc">If the terms tend to zero and no nonzero functional is bounded above on Σ, every vector is the sum of a rearrangement.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L501">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L46">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-14">
+<div role="rowheader"><strong>Theorem of § 13, convergence of all rearrangements</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-87c501dda324b7ed">TopComb.forall_perm_exists_tendsto_iff_isBounded →</a><p class="doc">All rearrangements converge if and only if Σ is bounded.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L583">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L50">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-15">
+<div role="rowheader"><strong>Theorem of § 13, the sum as a center of symmetry</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-033ffe0fcc2cb5ab">TopComb.exists_unique_symmetryCenter_of_isBounded →</a><p class="doc">If Σ is bounded, all rearrangements have the same sum, and it is the only center of symmetry of the closed convex hull of 2Σ.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L619">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L54">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-16">
+<div role="rowheader"><strong>§ 13, real series</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-61ede3b15214d595">TopComb.tendsto_sSup_add_sInf_of_isBounded →</a><p class="doc">If Σ is bounded, the sum of a real series is the supremum plus the infimum of Σ, in every order.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L641">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L58">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-17">
+<div role="rowheader"><strong>Satz 3 (§ 15)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SubsetSumsHull/#d-8f84a5549e285e51">TopComb.mem_convexHull_finiteSubsums_iff →</a><p class="doc">The points of the convex hull of the finite partial sums of a finite or infinite family are the combinations of finitely many of its members with coefficients in [0, 1].</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SubsetSumsHull.lean#L89">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L66">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-18">
+<div role="rowheader"><strong>Satz I (§ 15)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SubsetSumsHull/#d-111130d8fae3a680">TopComb.exists_mem_finiteSubsums_norm_sub_le →</a><p class="doc">Let the members of a finite or infinite family have norm at most m in dimension n. Every point of the convex hull of the finite partial sums has distance at most n·m from one of these sums.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SubsetSumsHull.lean#L126">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L70">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-19">
+<div role="rowheader"><strong>Remark on Satz I (§ 15), Euclidean norm</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SubsetSumsHull/#d-3e478ff259fa025e">TopComb.exists_mem_finiteSubsums_norm_sub_le_sqrt →</a><p class="doc">For the Euclidean norm the distance is at most ½√n·m.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SubsetSumsHull.lean#L178">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L74">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-20">
+<div role="rowheader"><strong>Remark on Satz I (§ 15), orthonormal vectors</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.SubsetSumsHull/#d-c64339252bb88935">TopComb.sqrt_div_two_le_norm_sub_of_orthonormal →</a><p class="doc">For the sums of the vectors of an orthonormal basis one point of the convex hull has distance at least ½√n from every sum, so the constant is the best one.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/SubsetSumsHull.lean#L213">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L78">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-21">
+<div role="rowheader"><strong>End of § 16</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Convex.RearrangementCenters/#d-57ec83c1b86d3085">TopComb.exists_rearrangementSums_eq_affineSubspace →</a><p class="doc">Every nonempty affine subspace of a finite-dimensional real normed space is the set of the sums of the convergent rearrangements of some sequence.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Convex/RearrangementCenters.lean#L677">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SteinitzRearrangements.lean#L62">Axiom audit ↗</a></p></div>
+</div>
+</div>
+<h3 class="subhead">Not included</h3><ul><li>Theorem 2 of § 15, an auxiliary statement on the elimination of vectors in a combination with sum zero.</li><li>The foundations in Sections I–III (linear manifolds, limits, convex sets) are not listed; they are standard facts of Mathlib.</li></ul></details>
+<details class="fold" id="checked"><summary>How this was checked</summary>
+<p>Every Lean statement above has a complete proof that Lean’s kernel has checked. The proofs use only Lean’s three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An audit file records this for each of them.</p>
+<p>Compared with the paper itself.</p>
+<h3 class="subhead" id="sources">Sources consulted</h3>
+<ul class="sources"><li>J. Reine Angew. Math. 143 (1913), 128–175 (the printed paper, Sections I–IV, §§ 1–16; read in full)</li></ul><p class="caption">Formalization: TopComb library.</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/literature/steinitz-1913/formalization.yaml">Metadata ↗</a></div></details>
+<div class="chips"><a href="../../topics/convex-geometry/" class="area">Convex and discrete geometry</a><a href="../../topics/analysis/" class="area">Analysis, probability and complexity</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+steinitz-1913&amp;body=Revision+28cbafa4934645e0352f92cdc64e13b6978e2e89%0AReference%3A+steinitz-1913%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../papers/">All papers →</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

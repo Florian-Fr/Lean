@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.CubeSymmetries · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.CubeSymmetries of TopComb. The symmetries of the cube in Euclidean space. The linear isometries of ℝ^m that map the cube [-1, 1]^m onto itself form a group.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.CubeSymmetries/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.CubeSymmetries">
+<meta property="og:description" content="Lean module TopComb.Polytopes.CubeSymmetries of TopComb. The symmetries of the cube in Euclidean space. The linear isometries of ℝ^m that map the cube [-1, 1]^m onto itself form a group.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.CubeSymmetries/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.CubeSymmetries">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.CubeSymmetries of TopComb. The symmetries of the cube in Euclidean space. The linear isometries of ℝ^m that map the cube [-1, 1]^m onto itself form a group.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CubeSymmetries</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The symmetries of the cube in Euclidean space</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The linear isometries of <code>ℝ^m</code> that map the cube <code>[-1, 1]^m</code> onto itself form a group. Its elements are the signed permutations of the coordinates: products of a permutation of the coordinates and of reflections in coordinate hyperplanes. Every vector is the image of a vector with <code>w₀ ≥ w₁ ≥ ⋯ ≥ 0</code> under such a symmetry.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.CubeSymmetries</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-540e684dbd2af86d">
+<h3><a href="#d-540e684dbd2af86d">TopComb.euclideanCube</a></h3>
+<p>The cube <code>[-1, 1]^m</code> in the Euclidean space <code>ℝ^m</code>.</p><pre class="source" tabindex="0"><code>def euclideanCube (m : ℕ) : Set (EuclideanSpace ℝ (Fin m)) := {x | ∀ i, |x i| ≤ 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6b137be2f27568e">
+<h3><a href="#d-c6b137be2f27568e">TopComb.cubeSymmetries</a></h3>
+<p>The group of the linear isometries of <code>ℝ^m</code> that map the cube <code>[-1, 1]^m</code> onto itself.</p><pre class="source" tabindex="0"><code>def cubeSymmetries (m : ℕ) :
+    Subgroup (EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)) where
+  carrier := {g | g &#39;&#39; euclideanCube m = euclideanCube m}
+  one_mem&#39; := Set.image_id _
+  mul_mem&#39; {g h} hg hh := by
+    change (g ∘ h) &#39;&#39; _ = _
+    rw [Set.image_comp, hh, hg]
+  inv_mem&#39; {g} hg := by
+    change g.symm &#39;&#39; _ = _
+    conv_lhs =&gt; rw [← hg]
+    rw [← Set.image_comp]
+    simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04f655194bb289cd">
+<h3><a href="#d-04f655194bb289cd">TopComb.mem_cubeSymmetries</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_cubeSymmetries {g : EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)} :
+    g ∈ cubeSymmetries m ↔ g &#39;&#39; euclideanCube m = euclideanCube m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aad1e05afbdf6951">
+<h3><a href="#d-aad1e05afbdf6951">TopComb.signedPermutation</a></h3>
+<p>The signed permutation of the coordinates with the permutation <code>σ</code> and the signs <code>ε</code>.</p><pre class="source" tabindex="0"><code>noncomputable def signedPermutation (σ : Equiv.Perm (Fin m)) (ε : Fin m → ℤˣ) :
+    EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m) :=
+  (LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ σ).trans
+    (LinearIsometryEquiv.piLpCongrRight 2 fun i =&gt;
+      if ε i = 1 then LinearIsometryEquiv.refl ℝ ℝ else LinearIsometryEquiv.neg ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59d810e1a770035f">
+<h3><a href="#d-59d810e1a770035f">TopComb.signedPermutation_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem signedPermutation_apply (σ : Equiv.Perm (Fin m)) (ε : Fin m → ℤˣ)
+    (x : EuclideanSpace ℝ (Fin m)) (i : Fin m) :
+    signedPermutation σ ε x i = ((ε i : ℤ) : ℝ) * x (σ.symm i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ca06ef1c684d54b">
+<h3><a href="#d-8ca06ef1c684d54b">TopComb.signedPermutation_symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem signedPermutation_symm (σ : Equiv.Perm (Fin m)) (ε : Fin m → ℤˣ) :
+    (signedPermutation σ ε).symm = signedPermutation σ.symm (ε ∘ σ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56d04bd6466005e0">
+<h3><a href="#d-56d04bd6466005e0">TopComb.signedPermutation_mem_cubeSymmetries</a></h3>
+<pre class="source" tabindex="0"><code>theorem signedPermutation_mem_cubeSymmetries (σ : Equiv.Perm (Fin m)) (ε : Fin m → ℤˣ) :
+    signedPermutation σ ε ∈ cubeSymmetries m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff38b73e4c8b2eab">
+<h3><a href="#d-ff38b73e4c8b2eab">TopComb.mem_cubeSymmetries_iff</a></h3>
+<p>The symmetries of the cube are the signed permutations of the coordinates.</p><pre class="source" tabindex="0"><code>theorem mem_cubeSymmetries_iff {g : EuclideanSpace ℝ (Fin m) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin m)} :
+    g ∈ cubeSymmetries m ↔ ∃ (σ : Equiv.Perm (Fin m)) (ε : Fin m → ℤˣ),
+      g = signedPermutation σ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L132">Source · L132 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SignVectorHull.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-91fb945d1438d7b7">
+<h3><a href="#d-91fb945d1438d7b7">TopComb.exists_cubeSymmetry_antitone</a></h3>
+<p>Every vector is the image of a vector with nonincreasing nonnegative coordinates under a symmetry of the cube.</p><pre class="source" tabindex="0"><code>theorem exists_cubeSymmetry_antitone (x : EuclideanSpace ℝ (Fin m)) :
+    ∃ g ∈ cubeSymmetries m, ∃ w : EuclideanSpace ℝ (Fin m),
+      Antitone w ∧ (∀ i, 0 ≤ w i) ∧ g w = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CubeSymmetries.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Analysis.InnerProductSpace.PiL2</span><span class="ref muted">Mathlib.Data.Fin.Tuple.Sort</span><span class="ref muted">Mathlib.Tactic.Linarith</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Polytopes.SignVectorHull/">TopComb.Polytopes.SignVectorHull</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

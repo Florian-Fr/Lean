@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.RealSubspaces.Defs · TopComb</title>
+<meta name="description" content="Lean module SymRestr.RealSubspaces.Defs of the formalization of Symmetric restrictions of forms and norms, a package of new results. Nondegenerate zero subspaces of real forms and their signs. Let f₁, …, fₘ be real forms of degrees d₁, …, dₘ on a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.RealSubspaces.Defs/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.RealSubspaces.Defs">
+<meta property="og:description" content="Lean module SymRestr.RealSubspaces.Defs of the formalization of Symmetric restrictions of forms and norms, a package of new results. Nondegenerate zero subspaces of real forms and their signs. Let f₁, …, fₘ be real forms of degrees d₁, …, dₘ on a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.RealSubspaces.Defs/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.RealSubspaces.Defs">
+<meta name="twitter:description" content="Lean module SymRestr.RealSubspaces.Defs of the formalization of Symmetric restrictions of forms and norms, a package of new results. Nondegenerate zero subspaces of real forms and their signs. Let f₁, …, fₘ be real forms of degrees d₁, …, dₘ on a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Defs</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>Nondegenerate zero subspaces of real forms and their signs</h1>
+
+<p>Let <code>f₁, …, fₘ</code> be real forms of degrees <code>d₁, …, dₘ</code> on a Euclidean space <code>E</code>, and let <code>V ⊆ E</code> be a subspace on which all of them vanish. The forms define a section of the bundle <code>⨁ Sym^{dᵢ} γ*</code> over the Grassmannian, whose value at <code>V</code> is the tuple of the restrictions <code>fᵢ|_V</code>. The tangent space of the Grassmannian at <code>V</code> is <code>Hom(V, V^⊥)</code>, and at a zero <code>V</code> the derivative of the section is the linear map</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.RealSubspaces.Defs</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2d7f40421000d678">
+<h3><a href="#d-2d7f40421000d678">SymRestr.Form.fderiv_apply_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem fderiv_apply_mem (Q : Form E d) (A B : U →L[ℝ] E) :
+    ∃ P : Form U d, ∀ y, P y = fderiv ℝ (fun x =&gt; Q x) (A y) (B y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-485a762e1674ebd4">
+<h3><a href="#d-485a762e1674ebd4">SymRestr.Form.polar</a></h3>
+<p>The form <code>y ↦ DQ(A y)(B y)</code>, which is linear in <code>B</code>. It is the derivative of <code>B ↦ Q ∘ B</code> at <code>A</code> in the direction <code>B</code>.</p><pre class="source" tabindex="0"><code>def polar (Q : Form E d) (A : U →L[ℝ] E) : (U →L[ℝ] E) →ₗ[ℝ] Form U d where
+  toFun B := (fderiv_apply_mem Q A B).choose
+  map_add&#39; B C := ext fun y =&gt; by
+    rw [add_apply, (fderiv_apply_mem Q A _).choose_spec, (fderiv_apply_mem Q A _).choose_spec,
+      (fderiv_apply_mem Q A _).choose_spec]
+    exact map_add _ _ _
+  map_smul&#39; c B := ext fun y =&gt; by
+    rw [smul_apply, (fderiv_apply_mem Q A _).choose_spec, (fderiv_apply_mem Q A _).choose_spec]
+    exact map_smul _ _ _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-73d7de0034c9e2a6">
+<h3><a href="#d-73d7de0034c9e2a6">SymRestr.Form.polar_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem polar_apply (Q : Form E d) (A B : U →L[ℝ] E) (y : U) :
+    polar Q A B y = fderiv ℝ (fun x =&gt; Q x) (A y) (B y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7e36948fbb8e656">
+<h3><a href="#d-e7e36948fbb8e656">SymRestr.Form.polar_comp_self</a></h3>
+<p>If <code>Q ∘ A = 0</code>, then the derivative of <code>B ↦ Q ∘ B</code> at <code>A</code> vanishes in the directions <code>A ∘ C</code>.</p><pre class="source" tabindex="0"><code>theorem polar_comp_self {Q : Form E d} {A : U →L[ℝ] E} (h : Q.comp A = 0) (C : U →L[ℝ] U) :
+    polar Q A (A ∘L C) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0a2afc072b573b7">
+<h3><a href="#d-e0a2afc072b573b7">SymRestr.realZeroSubspaces</a></h3>
+<p>The <code>k</code>-dimensional subspaces of <code>E</code> on which all forms <code>f₁, …, fₘ</code> vanish.</p><pre class="source" tabindex="0"><code>def realZeroSubspaces (k : ℕ) (f : ∀ i, Form E (d i)) : Set (Submodule ℝ E) :=
+  {V | finrank ℝ V = k ∧ ∀ i, ∀ y ∈ V, f i y = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97598cb12bc7886b">
+<h3><a href="#d-97598cb12bc7886b">SymRestr.normalDeriv</a></h3>
+<p>The linear map <code>h ↦ (y ↦ Dfᵢ(X y)(Y (h y)))ᵢ</code> from <code>Hom(U, W)</code> to the tuples of forms of degrees <code>d₁, …, dₘ</code> on <code>U</code>, for linear maps <code>X : U → E</code> and <code>Y : W → E</code>.</p><pre class="source" tabindex="0"><code>def normalDeriv (f : ∀ i, Form E (d i)) (X : U →L[ℝ] E) (Y : W →L[ℝ] E) :
+    (U →L[ℝ] W) →ₗ[ℝ] ∀ i, Form U (d i) where
+  toFun h i := (f i).polar X (Y ∘L h)
+  map_add&#39; g h := funext fun i =&gt; by rw [ContinuousLinearMap.comp_add, map_add]; rfl
+  map_smul&#39; c h := funext fun i =&gt; by rw [ContinuousLinearMap.comp_smul, map_smul]; rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd556e7b23530724">
+<h3><a href="#d-cd556e7b23530724">SymRestr.normalDeriv_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem normalDeriv_apply (f : ∀ i, Form E (d i)) (X : U →L[ℝ] E) (Y : W →L[ℝ] E)
+    (h : U →L[ℝ] W) (i : Fin m) (y : U) :
+    normalDeriv f X Y h i y = fderiv ℝ (fun x =&gt; f i x) (X y) (Y (h y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3661b124cd91447c">
+<h3><a href="#d-3661b124cd91447c">SymRestr.formMap</a></h3>
+<p>The map <code>y ↦ (f₁(y), …, fₘ(y))</code>.</p><pre class="source" tabindex="0"><code>def formMap (f : ∀ i, Form E (d i)) (y : E) : Fin m → ℝ := fun i =&gt; f i y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31d185ca74b8962f">
+<h3><a href="#d-31d185ca74b8962f">SymRestr.formMap_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem formMap_eq_zero_iff {f : ∀ i, Form E (d i)} {y : E} :
+    formMap f y = 0 ↔ ∀ i, f i y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e843c229fa7869b4">
+<h3><a href="#d-e843c229fa7869b4">SymRestr.mem_realZeroSubspaces_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_realZeroSubspaces_iff {k : ℕ} {f : ∀ i, Form E (d i)} {V : Submodule ℝ E} :
+    V ∈ realZeroSubspaces k f ↔ finrank ℝ V = k ∧ ∀ y ∈ V, formMap f y = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17b2867bb1cab6d0">
+<h3><a href="#d-17b2867bb1cab6d0">SymRestr.fderiv_formMap</a></h3>
+<pre class="source" tabindex="0"><code>theorem fderiv_formMap (f : ∀ i, Form E (d i)) (y v : E) (i : Fin m) :
+    fderiv ℝ (formMap f) y v i = fderiv ℝ (fun x =&gt; f i x) y v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e3114434f7ffe1e2">
+<h3><a href="#d-e3114434f7ffe1e2">SymRestr.frameSign</a></h3>
+<p>The sign of the determinant of <code>h ↦ (y ↦ Dfᵢ(X y)(Y (h y)))ᵢ</code>, a linear map from <code>Hom(U, W)</code> to the tuples of forms on <code>U</code>. The determinant is computed with a fixed isomorphism <code>Φ</code> of these spaces.</p><pre class="source" tabindex="0"><code>def frameSign (Φ : (∀ i, Form U (d i)) ≃ₗ[ℝ] (U →L[ℝ] W)) (f : ∀ i, Form E (d i)) (X : U →L[ℝ] E)
+    (Y : W →L[ℝ] E) : ℤ :=
+  SignType.sign ((Φ : (∀ i, Form U (d i)) →ₗ[ℝ] (U →L[ℝ] W)) ∘ₗ normalDeriv f X Y).det</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-64382a898afc7501">
+<h3><a href="#d-64382a898afc7501">SymRestr.IsAdaptedFrame</a></h3>
+<p>The linear isometries <code>X : U → E</code> and <code>Y : W → E</code> have the images <code>V</code> and <code>V^⊥</code>. So they give an orthonormal frame of <code>E</code> whose first vectors span <code>V</code>.</p><pre class="source" tabindex="0"><code>def IsAdaptedFrame (V : Submodule ℝ E) (X : U →ₗᵢ[ℝ] E) (Y : W →ₗᵢ[ℝ] E) : Prop :=
+  LinearMap.range X.toLinearMap = V ∧ LinearMap.range Y.toLinearMap = Vᗮ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a210e64fb0f62b5">
+<h3><a href="#d-9a210e64fb0f62b5">SymRestr.subspaceSign</a></h3>
+<p>The local sign of a nondegenerate zero <code>V</code> of the section of <code>⨁ Sym^{dᵢ} γ*</code> defined by the forms <code>fᵢ</code>. The derivative <code>Hom(V, V^⊥) → ⨁ Sym^{dᵢ} V*</code>, <code>h ↦ (y ↦ Dfᵢ(y)(h y))ᵢ</code>, is written in the coordinates given by an orthonormal frame of <code>E</code> whose first vectors span <code>V</code>, that is, by isometries <code>X : U ≃ V</code> and <code>Y : W ≃ V^⊥</code>. The sign of its determinant is taken with respect to a fixed isomorphism <code>Φ</code> of the coordinate spaces <code>⨁ Sym^{dᵢ} U*</code> and <code>Hom(U, W)</code>; another choice of <code>Φ</code> changes all signs by the same factor. For the dimensions in Theorem D the sign does not depend on the frame, see <code>SymRestr.subspaceSign_eq_frameSign</code>.</p><pre class="source" tabindex="0"><code>def subspaceSign (Φ : (∀ i, Form U (d i)) ≃ₗ[ℝ] (U →L[ℝ] W)) (f : ∀ i, Form E (d i))
+    (V : Submodule ℝ E) : ℤ :=
+  if h : ∃ p : (U →ₗᵢ[ℝ] E) × (W →ₗᵢ[ℝ] E), IsAdaptedFrame V p.1 p.2 then
+    frameSign Φ f h.choose.1.toContinuousLinearMap h.choose.2.toContinuousLinearMap else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e9684db833cf0dd">
+<h3><a href="#d-3e9684db833cf0dd">SymRestr.exists_isometry_range_eq</a></h3>
+<p>A subspace of the dimension of <code>U</code> is the image of a linear isometry of <code>U</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isometry_range_eq [FiniteDimensional ℝ E] [FiniteDimensional ℝ U]
+    (V : Submodule ℝ E) (h : finrank ℝ V = finrank ℝ U) :
+    ∃ X : U →ₗᵢ[ℝ] E, LinearMap.range X.toLinearMap = V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L175">Source · L175 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bddca91656d2d757">
+<h3><a href="#d-bddca91656d2d757">SymRestr.exists_isAdaptedFrame</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_isAdaptedFrame [FiniteDimensional ℝ E] [FiniteDimensional ℝ U]
+    [FiniteDimensional ℝ W] {V : Submodule ℝ E} (hU : finrank ℝ V = finrank ℝ U)
+    (hE : finrank ℝ E = finrank ℝ U + finrank ℝ W) :
+    ∃ (X : U →ₗᵢ[ℝ] E) (Y : W →ₗᵢ[ℝ] E), IsAdaptedFrame V X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L186">Source · L186 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2582886d24004607">
+<h3><a href="#d-2582886d24004607">SymRestr.finrank_range_isometry</a></h3>
+<pre class="source" tabindex="0"><code>theorem finrank_range_isometry (X : U →ₗᵢ[ℝ] E) :
+    finrank ℝ (LinearMap.range X.toLinearMap) = finrank ℝ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a7642de383f48083">
+<h3><a href="#d-a7642de383f48083">SymRestr.exists_isometryEquiv_of_range_eq</a></h3>
+<p>Two linear isometries with the same image differ by an isometry of the source.</p><pre class="source" tabindex="0"><code>theorem exists_isometryEquiv_of_range_eq {X : U →ₗᵢ[ℝ] E} {X&#39; : U&#39; →ₗᵢ[ℝ] E}
+    (h : LinearMap.range X&#39;.toLinearMap = LinearMap.range X.toLinearMap) :
+    ∃ a : U&#39; ≃ₗᵢ[ℝ] U, X&#39; = X.comp a.toLinearIsometry</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b850ac32d85494a2">
+<h3><a href="#d-b850ac32d85494a2">SymRestr.comp_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem comp_eq_zero_iff {f : ∀ i, Form E (d i)} {X : U →ₗᵢ[ℝ] E} :
+    (∀ i, (f i).comp X.toContinuousLinearMap = 0) ↔
+      LinearMap.range X.toLinearMap ∈ realZeroSubspaces (finrank ℝ U) f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8cb3d17e74700a5">
+<h3><a href="#d-d8cb3d17e74700a5">SymRestr.pullback</a></h3>
+<p>The composition <code>(Qᵢ)ᵢ ↦ (Qᵢ ∘ a)ᵢ</code> with an isometry, on tuples of forms.</p><pre class="source" tabindex="0"><code>def pullback (d : Fin m → ℕ) (a : U&#39; ≃ₗᵢ[ℝ] U) :
+    (∀ i, Form U (d i)) ≃ₗ[ℝ] ∀ i, Form U&#39; (d i) where
+  toFun Q i := (Q i).comp a.toLinearIsometry.toContinuousLinearMap
+  invFun Q i := (Q i).comp a.symm.toLinearIsometry.toContinuousLinearMap
+  map_add&#39; _ _ := rfl
+  map_smul&#39; _ _ := rfl
+  left_inv Q := funext fun i =&gt; Form.ext fun y =&gt; congrArg (Q i) (a.apply_symm_apply y)
+  right_inv Q := funext fun i =&gt; Form.ext fun y =&gt; congrArg (Q i) (a.symm_apply_apply y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6a7b48d54cdbcd7">
+<h3><a href="#d-a6a7b48d54cdbcd7">SymRestr.pullback_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem pullback_apply (a : U&#39; ≃ₗᵢ[ℝ] U) (Q : ∀ i, Form U (d i)) (i : Fin m) (y : U&#39;) :
+    pullback d a Q i y = Q i (a y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c23b7404563bdcf2">
+<h3><a href="#d-c23b7404563bdcf2">SymRestr.homConj</a></h3>
+<p>The conjugation <code>h ↦ b ∘ h ∘ a⁻¹</code> of <code>Hom(U', W')</code>.</p><pre class="source" tabindex="0"><code>def homConj (a : U&#39; ≃ₗᵢ[ℝ] U) (b : W&#39; ≃ₗᵢ[ℝ] W) : (U&#39; →L[ℝ] W&#39;) ≃ₗ[ℝ] (U →L[ℝ] W) where
+  toFun h := b.toLinearIsometry.toContinuousLinearMap ∘L h ∘L
+    a.symm.toLinearIsometry.toContinuousLinearMap
+  invFun h := b.symm.toLinearIsometry.toContinuousLinearMap ∘L h ∘L
+    a.toLinearIsometry.toContinuousLinearMap
+  map_add&#39; g h := by ext; simp
+  map_smul&#39; c h := by ext; simp
+  left_inv h := by ext; simp
+  right_inv h := by ext; simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c6acf0bd3dbf05b">
+<h3><a href="#d-3c6acf0bd3dbf05b">SymRestr.homConj_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem homConj_apply (a : U&#39; ≃ₗᵢ[ℝ] U) (b : W&#39; ≃ₗᵢ[ℝ] W) (h : U&#39; →L[ℝ] W&#39;) (y : U) :
+    homConj a b h y = b (h (a.symm y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80e9d31aa41bb101">
+<h3><a href="#d-80e9d31aa41bb101">SymRestr.normalDeriv_comp</a></h3>
+<p>The derivative in another frame.</p><pre class="source" tabindex="0"><code>theorem normalDeriv_comp (f : ∀ i, Form E (d i)) (X : U →ₗᵢ[ℝ] E) (Y : W →ₗᵢ[ℝ] E)
+    (a : U&#39; ≃ₗᵢ[ℝ] U) (b : W&#39; ≃ₗᵢ[ℝ] W) :
+    normalDeriv f (X.comp a.toLinearIsometry).toContinuousLinearMap
+      (Y.comp b.toLinearIsometry).toContinuousLinearMap =
+      (pullback d a : _ →ₗ[ℝ] _) ∘ₗ normalDeriv f X.toContinuousLinearMap Y.toContinuousLinearMap ∘ₗ
+        (homConj a b : _ →ₗ[ℝ] _)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L248">Source · L248 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c7238b97b326e1d">
+<h3><a href="#d-3c7238b97b326e1d">SymRestr.frameSign_comp</a></h3>
+<p>The sign in another frame is the sign in the first frame, for another isomorphism <code>Φ</code>.</p><pre class="source" tabindex="0"><code>theorem frameSign_comp (Φ : (∀ i, Form U&#39; (d i)) ≃ₗ[ℝ] (U&#39; →L[ℝ] W&#39;)) (f : ∀ i, Form E (d i))
+    (X : U →ₗᵢ[ℝ] E) (Y : W →ₗᵢ[ℝ] E) (a : U&#39; ≃ₗᵢ[ℝ] U) (b : W&#39; ≃ₗᵢ[ℝ] W) :
+    frameSign Φ f (X.comp a.toLinearIsometry).toContinuousLinearMap
+      (Y.comp b.toLinearIsometry).toContinuousLinearMap =
+    frameSign ((pullback d a).trans (Φ.trans (homConj a b))) f X.toContinuousLinearMap
+      Y.toContinuousLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L258">Source · L258 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76466c20507bed71">
+<h3><a href="#d-76466c20507bed71">SymRestr.fderiv_eq_zero_of_mem</a></h3>
+<p>The derivative of a form in the directions of a subspace on which the form vanishes.</p><pre class="source" tabindex="0"><code>theorem fderiv_eq_zero_of_mem {k : ℕ} {Q : Form E k} {V : Submodule ℝ E} (h : ∀ y ∈ V, Q y = 0)
+    {y v : E} (hy : y ∈ V) (hv : v ∈ V) : fderiv ℝ (fun x =&gt; Q x) y v = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L272">Source · L272 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e62820d4166db43d">
+<h3><a href="#d-e62820d4166db43d">SymRestr.isNondegenerateOn_iff_injective</a></h3>
+<p>Nondegeneracy in terms of a frame. A zero <code>V</code> of the forms is nondegenerate if and only if <code>h ↦ (y ↦ Dfᵢ(X y)(Y (h y)))ᵢ</code> is injective on <code>Hom(U, W)</code>.</p><pre class="source" tabindex="0"><code>theorem isNondegenerateOn_iff_injective [FiniteDimensional ℝ E] [FiniteDimensional ℝ U]
+    [FiniteDimensional ℝ W] {f : ∀ i, Form E (d i)} {V : Submodule ℝ E}
+    (hV : ∀ i, ∀ y ∈ V, f i y = 0) {X : U →ₗᵢ[ℝ] E} {Y : W →ₗᵢ[ℝ] E} (h : IsAdaptedFrame V X Y) :
+    IsNondegenerateOn (𝕜 := ℝ) (formMap f) V ↔
+      Function.Injective (normalDeriv f X.toContinuousLinearMap Y.toContinuousLinearMap)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07deb9bc09dfa5f7">
+<h3><a href="#d-07deb9bc09dfa5f7">SymRestr.isNondegenerateOn_iff_bijective</a></h3>
+<p>If the tuples of forms on <code>U</code> have the dimension of <code>Hom(U, W)</code>, then <code>V</code> is nondegenerate if and only if the derivative <code>h ↦ (y ↦ Dfᵢ(X y)(Y (h y)))ᵢ</code> is bijective.</p><pre class="source" tabindex="0"><code>theorem isNondegenerateOn_iff_bijective [FiniteDimensional ℝ E] [FiniteDimensional ℝ U]
+    [FiniteDimensional ℝ W] {f : ∀ i, Form E (d i)} {V : Submodule ℝ E}
+    (Φ : (∀ i, Form U (d i)) ≃ₗ[ℝ] (U →L[ℝ] W))
+    (hV : ∀ i, ∀ y ∈ V, f i y = 0) {X : U →ₗᵢ[ℝ] E} {Y : W →ₗᵢ[ℝ] E} (h : IsAdaptedFrame V X Y) :
+    IsNondegenerateOn (𝕜 := ℝ) (formMap f) V ↔
+      Function.Bijective (normalDeriv f X.toContinuousLinearMap Y.toContinuousLinearMap)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L335">Source · L335 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-590321d5a446b71f">
+<h3><a href="#d-590321d5a446b71f">SymRestr.isNondegenerateOn_iff_bijective_subtype</a></h3>
+<p>The same without coordinates: a zero <code>V</code> is nondegenerate if and only if the derivative <code>Hom(V, V^⊥) → ⨁ Sym^{dᵢ} V*</code>, <code>h ↦ (y ↦ Dfᵢ(y)(h y))ᵢ</code>, is bijective.</p><pre class="source" tabindex="0"><code>theorem isNondegenerateOn_iff_bijective_subtype [FiniteDimensional ℝ E] {f : ∀ i, Form E (d i)}
+    {V : Submodule ℝ E} (Φ : (∀ i, Form V (d i)) ≃ₗ[ℝ] (V →L[ℝ] Vᗮ))
+    (hV : ∀ i, ∀ y ∈ V, f i y = 0) : IsNondegenerateOn (𝕜 := ℝ) (formMap f) V ↔
+      Function.Bijective (normalDeriv f V.subtypeL Vᗮ.subtypeL)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L347">Source · L347 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L998">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d41e7f6d46e2c3a3">
+<h3><a href="#d-d41e7f6d46e2c3a3">SymRestr.frameSign_eq_one_or_neg_one</a></h3>
+<p>The sign of a nondegenerate zero is <code>1</code> or <code>-1</code>.</p><pre class="source" tabindex="0"><code>theorem frameSign_eq_one_or_neg_one [FiniteDimensional ℝ U] [FiniteDimensional ℝ W]
+    (Φ : (∀ i, Form U (d i)) ≃ₗ[ℝ] (U →L[ℝ] W)) {f : ∀ i, Form E (d i)} {X : U →L[ℝ] E}
+    {Y : W →L[ℝ] E} (h : Function.Bijective (normalDeriv f X Y)) :
+    frameSign Φ f X Y = 1 ∨ frameSign Φ f X Y = -1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L355">Source · L355 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddb8977da5c5291a">
+<h3><a href="#d-ddb8977da5c5291a">SymRestr.frameSign_trans</a></h3>
+<p>Another isomorphism <code>Φ</code> changes all signs by the same factor.</p><pre class="source" tabindex="0"><code>theorem frameSign_trans (Φ Φ&#39; : (∀ i, Form U (d i)) ≃ₗ[ℝ] (U →L[ℝ] W)) (f : ∀ i, Form E (d i))
+    (X : U →L[ℝ] E) (Y : W →L[ℝ] E) : frameSign Φ&#39; f X Y =
+      SignType.sign ((Φ.symm.trans Φ&#39; : (U →L[ℝ] W) ≃ₗ[ℝ] (U →L[ℝ] W)) :
+        (U →L[ℝ] W) →ₗ[ℝ] (U →L[ℝ] W)).det * frameSign Φ f X Y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/RealSubspaces/Defs.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.GenericForms/">SymRestr.GenericForms</a><a class="ref" href="../../modules/SymRestr.Lib.GenericZeros/">SymRestr.Lib.GenericZeros</a><span class="ref muted">Mathlib.LinearAlgebra.Determinant</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Basic</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.RealSubspaces.Finite/">SymRestr.RealSubspaces.Finite</a><a class="ref" href="../../modules/SymRestr.RealSubspaces.FrameSign/">SymRestr.RealSubspaces.FrameSign</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

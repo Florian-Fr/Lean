@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Polytopes.CorrelationPolytope · TopComb</title>
+<meta name="description" content="Lean module TopComb.Polytopes.CorrelationPolytope of TopComb. The extension complexity of the correlation polytope. The correlation polytope COR(n) ⊆ ℝ^{n × n} is the convex hull of the matrices x xᵀ for x ∈ {0, 1}^n.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.CorrelationPolytope/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Polytopes.CorrelationPolytope">
+<meta property="og:description" content="Lean module TopComb.Polytopes.CorrelationPolytope of TopComb. The extension complexity of the correlation polytope. The correlation polytope COR(n) ⊆ ℝ^{n × n} is the convex hull of the matrices x xᵀ for x ∈ {0, 1}^n.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Polytopes.CorrelationPolytope/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Polytopes.CorrelationPolytope">
+<meta name="twitter:description" content="Lean module TopComb.Polytopes.CorrelationPolytope of TopComb. The extension complexity of the correlation polytope. The correlation polytope COR(n) ⊆ ℝ^{n × n} is the convex hull of the matrices x xᵀ for x ∈ {0, 1}^n.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CorrelationPolytope</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The extension complexity of the correlation polytope</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The correlation polytope <code>COR(n) ⊆ ℝ^{n × n}</code> is the convex hull of the matrices <code>x xᵀ</code> for <code>x ∈ {0, 1}^n</code>. Every polyhedron, bounded or not, that is mapped onto <code>COR(n)</code> by an affine map has at least <code>(3/2)^n</code> facets.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Polytopes.CorrelationPolytope</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-585d8a2888107c1f">
+<h3><a href="#d-585d8a2888107c1f">TopComb.Polytopes.correlationVertex</a></h3>
+<p>The vertex of the correlation polytope given by a set <code>b</code>: the matrix with entry <code>1</code> at <code>(i, j)</code> if <code>i</code> and <code>j</code> are in <code>b</code>, and <code>0</code> otherwise.</p><pre class="source" tabindex="0"><code>def correlationVertex (b : Finset (Fin n)) : Fin n × Fin n → ℝ :=
+  fun ij =&gt; if ij.1 ∈ b ∧ ij.2 ∈ b then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c85455655616d90">
+<h3><a href="#d-1c85455655616d90">TopComb.Polytopes.correlationPolytope</a></h3>
+<p>The correlation polytope <code>COR(n)</code>: the convex hull of the matrices <code>x xᵀ</code>, <code>x ∈ {0, 1}^n</code>.</p><pre class="source" tabindex="0"><code>def correlationPolytope (n : ℕ) : Set (Fin n × Fin n → ℝ) :=
+  convexHull ℝ {y | ∃ x : Fin n → ℝ, (∀ i, x i = 0 ∨ x i = 1) ∧ ∀ i j, y (i, j) = x i * x j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-184bf5035360e21d">
+<h3><a href="#d-184bf5035360e21d">TopComb.Polytopes.setOf_eq_range_correlationVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem setOf_eq_range_correlationVertex :
+    {y : Fin n × Fin n → ℝ | ∃ x : Fin n → ℝ, (∀ i, x i = 0 ∨ x i = 1) ∧
+      ∀ i j, y (i, j) = x i * x j} = range correlationVertex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6004a085eef17351">
+<h3><a href="#d-6004a085eef17351">TopComb.Polytopes.correlationPolytope_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationPolytope_eq :
+    correlationPolytope n = convexHull ℝ (range correlationVertex)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3a015cd8f0f030a">
+<h3><a href="#d-f3a015cd8f0f030a">TopComb.Polytopes.correlationVertex_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationVertex_mem (b : Finset (Fin n)) :
+    correlationVertex b ∈ correlationPolytope n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e82a1a3155dc628e">
+<h3><a href="#d-e82a1a3155dc628e">TopComb.Polytopes.isPolytope_correlationPolytope</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPolytope_correlationPolytope (n : ℕ) : IsPolytope (correlationPolytope n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34bb9726304e3cd3">
+<h3><a href="#d-34bb9726304e3cd3">TopComb.Polytopes.nonneg_of_mem_correlationPolytope</a></h3>
+<p>An affine functional that is nonnegative at the vertices is nonnegative on the polytope.</p><pre class="source" tabindex="0"><code>theorem nonneg_of_mem_correlationPolytope (g : (Fin n × Fin n → ℝ) →ᵃ[ℝ] ℝ)
+    (hg : ∀ b, 0 ≤ g (correlationVertex b)) {y : Fin n × Fin n → ℝ}
+    (hy : y ∈ correlationPolytope n) : 0 ≤ g y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ed7eeb9058bf275">
+<h3><a href="#d-9ed7eeb9058bf275">TopComb.Polytopes.correlationFunctional</a></h3>
+<p>The affine functional <code>∑_{i, j ∈ a} y_{ij} - 2 ∑_{i ∈ a} y_{ii} + 1</code> that arises from the polynomial <code>(∑_{i ∈ a} x_i - 1)²</code>.</p><pre class="source" tabindex="0"><code>noncomputable def correlationFunctional (a : Finset (Fin n)) : (Fin n × Fin n → ℝ) →ᵃ[ℝ] ℝ :=
+  (∑ i ∈ a, ∑ j ∈ a, LinearMap.proj (R := ℝ) (φ := fun _ : Fin n × Fin n =&gt; ℝ) (i, j) -
+    (2 : ℝ) • ∑ i ∈ a, LinearMap.proj (R := ℝ) (φ := fun _ : Fin n × Fin n =&gt; ℝ) (i, i)).toAffineMap
+    + AffineMap.const ℝ _ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3e57bb961dcf773">
+<h3><a href="#d-c3e57bb961dcf773">TopComb.Polytopes.correlationFunctional_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationFunctional_apply (a : Finset (Fin n)) (y : Fin n × Fin n → ℝ) :
+    correlationFunctional a y = ∑ i ∈ a, ∑ j ∈ a, y (i, j) - 2 * ∑ i ∈ a, y (i, i) + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b57a9570118d09fc">
+<h3><a href="#d-b57a9570118d09fc">TopComb.Polytopes.correlationFunctional_correlationVertex</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationFunctional_correlationVertex (a b : Finset (Fin n)) :
+    correlationFunctional a (correlationVertex b) = (((a ∩ b).card : ℝ) - 1) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a381030a5774e2c">
+<h3><a href="#d-9a381030a5774e2c">TopComb.Polytopes.correlationFunctional_nonneg</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationFunctional_nonneg (a : Finset (Fin n)) {y : Fin n × Fin n → ℝ}
+    (hy : y ∈ correlationPolytope n) : 0 ≤ correlationFunctional a y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05d794eba1f3eff5">
+<h3><a href="#d-05d794eba1f3eff5">TopComb.Polytopes.correlationFunctional_correlationVertex_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationFunctional_correlationVertex_eq_zero {a b : Finset (Fin n)} :
+    correlationFunctional a (correlationVertex b) = 0 ↔ (a ∩ b).card = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf44d5a69ec3090b">
+<h3><a href="#d-bf44d5a69ec3090b">TopComb.Polytopes.correlationFace</a></h3>
+<p>The face of <code>COR(n)</code> that is given by a set <code>a</code>.</p><pre class="source" tabindex="0"><code>def correlationFace (a : Finset (Fin n)) : Set (Fin n × Fin n → ℝ) :=
+  {y ∈ correlationPolytope n | correlationFunctional a y = 0}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6745f9b54a4f2c25">
+<h3><a href="#d-6745f9b54a4f2c25">TopComb.Polytopes.correlationVertex_mem_correlationFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem correlationVertex_mem_correlationFace {a b : Finset (Fin n)} :
+    correlationVertex b ∈ correlationFace a ↔ (a ∩ b).card = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fdcc9efd39207d18">
+<h3><a href="#d-fdcc9efd39207d18">TopComb.Polytopes.isFace_correlationFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem isFace_correlationFace (a : Finset (Fin n)) :
+    IsFace (correlationPolytope n) (correlationFace a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c22686529b2ca63">
+<h3><a href="#d-9c22686529b2ca63">TopComb.Polytopes.exists_isFace_correlationPolytope</a></h3>
+<p>The face of a set (V. Kaibel and S. Weltge, arXiv:1307.3543, Lemma 1): for every <code>a</code> there is a face of <code>COR(n)</code> that contains the vertex of <code>b</code> if and only if <code>|a ∩ b| = 1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isFace_correlationPolytope (a : Finset (Fin n)) :
+    ∃ F, IsFace (correlationPolytope n) F ∧
+      ∀ b : Finset (Fin n), correlationVertex b ∈ F ↔ (a ∩ b).card = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L158">Source · L158 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/CorrelationPolytope.lean#L49">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-99268404f16d23e9">
+<h3><a href="#d-99268404f16d23e9">TopComb.Polytopes.exists_isFacet_of_disjoint</a></h3>
+<p>For disjoint sets <code>a</code>, <code>b</code> some facet of <code>Q</code> contains the part of <code>Q</code> over the face of <code>a</code> and not the part of <code>Q</code> over the vertex of <code>b</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isFacet_of_disjoint (hn : 1 ≤ n) (hQ : TauCeti.IsConvexPolyhedron Q)
+    (hp : p &#39;&#39; Q = correlationPolytope n) {a b : Finset (Fin n)} (hab : Disjoint a b) :
+    ∃ G : {G // IsFacet Q G}, p ⁻¹&#39; correlationFace a ∩ Q ⊆ G.1 ∧
+      ¬ p ⁻¹&#39; {correlationVertex b} ∩ Q ⊆ G.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac1891910e6e09e8">
+<h3><a href="#d-ac1891910e6e09e8">TopComb.Polytopes.isRectangleCovering_facets</a></h3>
+<p>The covering given by the facets (V. Kaibel and S. Weltge, arXiv:1307.3543, Lemma 2): if a polyhedron <code>Q</code> is mapped onto <code>COR(n)</code> by an affine map <code>p</code>, then every facet <code>G</code> of <code>Q</code> gives the rectangle of the <code>(a, b)</code> such that <code>p⁻¹(F_a) ∩ Q ⊆ G</code> and <code>p⁻¹(y^b) ∩ Q ⊈ G</code>. These rectangles contain no pair with <code>|a ∩ b| = 1</code>, and they cover all pairs of disjoint sets.</p><pre class="source" tabindex="0"><code>theorem isRectangleCovering_facets (hn : 1 ≤ n) (hQ : TauCeti.IsConvexPolyhedron Q)
+    (hp : p &#39;&#39; Q = correlationPolytope n) :
+    IsRectangleCovering
+      (fun G : {G // IsFacet Q G} =&gt; Finset.univ.filter fun a : Finset (Fin n) =&gt;
+        p ⁻¹&#39; correlationFace a ∩ Q ⊆ G.1)
+      (fun G : {G // IsFacet Q G} =&gt; Finset.univ.filter fun b : Finset (Fin n) =&gt;
+        ¬ p ⁻¹&#39; {correlationVertex b} ∩ Q ⊆ G.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/CorrelationPolytope.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-79ea709272c44fb1">
+<h3><a href="#d-79ea709272c44fb1">TopComb.Polytopes.le_ncard_facets_of_image_eq_correlationPolytope</a></h3>
+<p>Polyhedra over the correlation polytope: a polyhedron <code>Q</code>, bounded or not, in a space of finite dimension that is mapped onto <code>COR(n)</code> by an affine map has at least <code>(3/2)^n</code> facets (V. Kaibel and S. Weltge, arXiv:1307.3543, Theorem 1).</p><pre class="source" tabindex="0"><code>theorem le_ncard_facets_of_image_eq_correlationPolytope (hn : 1 ≤ n)
+    (hQ : TauCeti.IsConvexPolyhedron Q) (hp : p &#39;&#39; Q = correlationPolytope n) :
+    (3 / 2 : ℝ) ^ n ≤ {G | IsFacet Q G}.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L300">Source · L300 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/CorrelationPolytope.lean#L25">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1a90aeff7ef86b60">
+<h3><a href="#d-1a90aeff7ef86b60">TopComb.Polytopes.le_extensionComplexity_correlationPolytope</a></h3>
+<p>The extension complexity of the correlation polytope <code>COR(n)</code> is at least <code>1.5^n</code> (V. Kaibel and S. Weltge, *A Short Proof that the Extension Complexity of the Correlation Polytope Grows Exponentially*, arXiv:1307.3543, Theorem 1).</p><pre class="source" tabindex="0"><code>theorem le_extensionComplexity_correlationPolytope (hn : 1 ≤ n) :
+    (3 / 2 : ℝ) ^ n ≤ extensionComplexity (correlationPolytope n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L312">Source · L312 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/CorrelationPolytope.lean#L17">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e0dec2070113cd2b">
+<h3><a href="#d-e0dec2070113cd2b">TopComb.Polytopes.extensionComplexity_correlationPolytope_zero</a></h3>
+<p>For <code>n = 0</code> the polytope is a point, which has no facet in the sense of <code>Convex.IsFacet</code>.</p><pre class="source" tabindex="0"><code>theorem extensionComplexity_correlationPolytope_zero :
+    extensionComplexity (correlationPolytope 0) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytopes/CorrelationPolytope.lean#L318">Source · L318 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/CorrelationPolytope.lean#L97">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.UniqueDisjointness/">TopComb.Combinatorics.UniqueDisjointness</a><a class="ref" href="../../modules/TopComb.Polytopes.ExtensionComplexity/">TopComb.Polytopes.ExtensionComplexity</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

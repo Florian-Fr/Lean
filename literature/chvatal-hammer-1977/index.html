@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aggregation of inequalities in integer programming · TopComb</title>
+<meta name="description" content="The independent sets of a finite graph are the 0/1 solutions of a single linear inequality if and only if the graph has no induced subgraph 2K₂, P₄ or C₄. Results from “Aggregation of inequalities in integer programming” (Václav Chvátal, Peter L. Hammer, 1977), formalized in Lean.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/literature/chvatal-hammer-1977/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aggregation of inequalities in integer programming">
+<meta property="og:description" content="The independent sets of a finite graph are the 0/1 solutions of a single linear inequality if and only if the graph has no induced subgraph 2K₂, P₄ or C₄. Results from “Aggregation of inequalities in integer programming” (Václav Chvátal, Peter L. Hammer, 1977), formalized in Lean.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/literature/chvatal-hammer-1977/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Aggregation of inequalities in integer programming">
+<meta name="twitter:description" content="The independent sets of a finite graph are the 0/1 solutions of a single linear inequality if and only if the graph has no induced subgraph 2K₂, P₄ or C₄. Results from “Aggregation of inequalities in integer programming” (Václav Chvátal, Peter L. Hammer, 1977), formalized in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/" aria-current="page">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../papers/#graph-theory">Graphs</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chvátal 1977</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Paper &nbsp; · &nbsp; 1977</span>
+<h1>Aggregation of inequalities in integer programming</h1>
+<p class="authors">Václav Chvátal and Peter L. Hammer</p>
+<p class="citation caption">Studies in Integer Programming, Annals of Discrete Mathematics 1, 145–162 (1977). Formalized in this collection; the authors of the paper were not involved.</p>
+<p class="lead">The independent sets of a finite graph are the <math alttext="0/1"><mrow><mn>0</mn><mi>/</mi><mn>1</mn></mrow></math> solutions of a single linear inequality if and only if the graph has no induced subgraph <span class="nb"><math alttext="2K_2"><mrow><mn>2</mn><msub><mi>K</mi><mn>2</mn></msub></mrow></math>,</span> <math alttext="P_4"><msub><mi>P</mi><mn>4</mn></msub></math> or <span class="nb"><math alttext="C_4"><msub><mi>C</mi><mn>4</mn></msub></math>.</span></p>
+<p class="lead">Such graphs are called threshold graphs. The paper studies when a system of linear inequalities with coefficients <math alttext="0"><mn>0</mn></math> and <math alttext="1"><mn>1</mn></math> can be replaced by fewer inequalities, and reduces this question to covering the edges of a graph by threshold graphs.</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/literature/chvatal-hammer-1977/README.md">Page in the repository ↗</a></div>
+<div class="status-line" id="coverage"><b>5 of 9 main results are formalized, 1 in part</b>
+<a href="#differences">2 differences from the paper</a></div>
+<h2 id="main-results">Main results</h2>
+<section class="thm part">
+<div class="thm-head"><h3>Theorem 1 <span class="thm-title">Threshold graphs</span></h3><span class="badge part">Formalized in part</span></div>
+<p class="st">For a finite graph <math alttext="G"><mi>G</mi></math> the following are equivalent: (i) <math alttext="G"><mi>G</mi></math> is a threshold graph; (ii) <math alttext="G"><mi>G</mi></math> has no induced subgraph isomorphic to <span class="nb"><math alttext="2K_2"><mrow><mn>2</mn><msub><mi>K</mi><mn>2</mn></msub></mrow></math>,</span> <math alttext="P_4"><msub><mi>P</mi><mn>4</mn></msub></math> or <span class="nb"><math alttext="C_4"><msub><mi>C</mi><mn>4</mn></msub></math>;</span> (iii) the vertices can be ordered such that every vertex is adjacent to all earlier vertices or to none of them.</p>
+<p class="how">The equivalence of (i) and (ii) is formalized. In place of (iii) the formal statement has the condition that every nonempty set of vertices spans a subgraph with an isolated or a dominating vertex.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem isThresholdGraph_iff_forbidden [Finite V] : IsThresholdGraph G ↔
+    IsEmpty (((⊤ : SimpleGraph (Fin 2)) ⊕g (⊤ : SimpleGraph (Fin 2))) ↪g G) ∧
+      IsEmpty (SimpleGraph.pathGraph 4 ↪g G) ∧ IsEmpty (SimpleGraph.cycleGraph 4 ↪g G)
+
+theorem isThresholdGraph_tfae [Finite V] (G : SimpleGraph V) : List.TFAE [
+    IsThresholdGraph G,
+    ∃ (w : V → ℕ) (t : ℕ), (∀ v, 0 &lt; w v) ∧ ∀ S : Finset V, ∑ v ∈ S, w v ≤ t ↔ G.IsIndepSet S,
+    ∃ (r : V → ℝ) (t : ℝ), ∀ u v, u ≠ v → (G.Adj u v ↔ t &lt; r u + r v),
+    NoAlternatingCycle G,
+    ∀ u v, (∀ x, G.Adj u x → x ≠ v → G.Adj v x) ∨ ∀ x, G.Adj v x → x ≠ u → G.Adj u x,
+    ∀ S : Finset V, S.Nonempty →
+      ∃ v ∈ S, (∀ u ∈ S, ¬ G.Adj v u) ∨ ∀ u ∈ S, u ≠ v → G.Adj v u]</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-e9498e3bbb814fcf">TopComb.isThresholdGraph_iff_forbidden →</a> · <a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-5d12c5c7723a2174">TopComb.isThresholdGraph_tfae →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Corollary 1A <span class="thm-title">Nested neighborhoods</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">A finite graph is a threshold graph if and only if for any two vertices <math alttext="u"><mi>u</mi></math> and <math alttext="v"><mi>v</mi></math> every neighbor of <math alttext="u"><mi>u</mi></math> other than <math alttext="v"><mi>v</mi></math> is a neighbor of <span class="nb"><math alttext="v"><mi>v</mi></math>,</span> or every neighbor of <math alttext="v"><mi>v</mi></math> other than <math alttext="u"><mi>u</mi></math> is a neighbor of <span class="nb"><math alttext="u"><mi>u</mi></math>.</span></p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem isThresholdGraph_tfae [Finite V] (G : SimpleGraph V) : List.TFAE [
+    IsThresholdGraph G,
+    ∃ (w : V → ℕ) (t : ℕ), (∀ v, 0 &lt; w v) ∧ ∀ S : Finset V, ∑ v ∈ S, w v ≤ t ↔ G.IsIndepSet S,
+    ∃ (r : V → ℝ) (t : ℝ), ∀ u v, u ≠ v → (G.Adj u v ↔ t &lt; r u + r v),
+    NoAlternatingCycle G,
+    ∀ u v, (∀ x, G.Adj u x → x ≠ v → G.Adj v x) ∨ ∀ x, G.Adj v x → x ≠ u → G.Adj u x,
+    ∀ S : Finset V, S.Nonempty →
+      ∃ v ∈ S, (∀ u ∈ S, ¬ G.Adj v u) ∨ ∀ u ∈ S, u ≠ v → G.Adj v u]</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-5d12c5c7723a2174">TopComb.isThresholdGraph_tfae →</a></p></details></section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Corollaries 1B and 1C <span class="thm-title">Structure of threshold graphs</span></h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">A finite graph is a threshold graph if and only if its vertices are the union of a clique and an independent set whose vertices have nested neighborhoods. The complement of a threshold graph is a threshold graph.</p>
+</section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem 2 <span class="thm-title">Aggregation of inequalities</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="A"><mi>A</mi></math> be a matrix with entries <math alttext="0"><mn>0</mn></math> and <span class="nb"><math alttext="1"><mn>1</mn></math>,</span> and let <math alttext="G(A)"><mrow><mi>G</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the graph on its columns in which two columns are adjacent if they have a <math alttext="1"><mn>1</mn></math> in a common row. The least number of linear inequalities with the same <math alttext="0/1"><mrow><mn>0</mn><mi>/</mi><mn>1</mn></mrow></math> solutions as <math alttext="Ax\le(1,\dots,1)"><mrow><mi>A</mi><mi>x</mi><mo>≤</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the least number <math alttext="t(G(A))"><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> of threshold graphs that cover the edges of <span class="nb"><math alttext="G(A)"><mrow><mi>G</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+<p class="how">The formal statement concerns the independent sets of a graph <span class="nb"><math alttext="G"><mi>G</mi></math>.</span> For <math alttext="G=G(A)"><mrow><mi>G</mi><mo>=</mo><mi>G</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>A</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> these are the <math alttext="0/1"><mrow><mn>0</mn><mi>/</mi><mn>1</mn></mrow></math> solutions of <span class="nb"><math alttext="Ax\le(1,\dots,1)"><mrow><mi>A</mi><mi>x</mi><mo>≤</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span> The threshold graphs of a cover are subgraphs of <span class="nb"><math alttext="G"><mi>G</mi></math>.</span></p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem hasThresholdCover_iff_exists_inequalities [Finite V] {k : ℕ} : HasThresholdCover G k ↔
+    ∃ (a : Fin k → V → ℝ) (b : Fin k → ℝ),
+      ∀ S : Finset V, G.IsIndepSet S ↔ ∀ i, ∑ v ∈ S, a i v ≤ b i
+
+theorem exists_inequality_iff_isThresholdGraph {ι : Type*} [DecidableEq V] (R : ι → Finset V) :
+    (∃ (a : V → ℝ) (b : ℝ), ∀ S : Finset V, (∀ i, (S ∩ R i).card ≤ 1) ↔ ∑ v ∈ S, a v ≤ b) ↔
+      IsThresholdGraph (packingGraph R)</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-9a0ccacce74b19cf">TopComb.hasThresholdCover_iff_exists_inequalities →</a> · <a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-9257a5877c3b7859">TopComb.exists_inequality_iff_isThresholdGraph →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem 3 <span class="thm-title">Upper bound for the threshold dimension</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="G"><mi>G</mi></math> be a graph with <math alttext="n"><mi>n</mi></math> vertices, and let <math alttext="\alpha(G)"><mrow><mi>α</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> be the largest size of an independent set. Then <span class="nb"><math alttext="t(G)\le n-\alpha(G)"><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>n</mi><mo>−</mo><mi>α</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> with equality if <math alttext="G"><mi>G</mi></math> has no triangle.</p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem thresholdDim_add_indepNum_le (G : SimpleGraph V) :
+    thresholdDim G + G.indepNum ≤ Nat.card V
+
+theorem thresholdDim_add_indepNum_eq (h₃ : G.CliqueFree 3) :
+    thresholdDim G + G.indepNum = Nat.card V</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-50667e1ebf46024e">TopComb.thresholdDim_add_indepNum_le →</a> · <a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-fa54f8e85603cbad">TopComb.thresholdDim_add_indepNum_eq →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Corollary 3A <span class="thm-title">Graphs of large threshold dimension</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">For every <math alttext="\varepsilon&gt;0"><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow></math> there is a graph <math alttext="G"><mi>G</mi></math> with <math alttext="n"><mi>n</mi></math> vertices and <span class="nb"><math alttext="t(G)&gt;(1-\varepsilon)n"><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>&gt;</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ε</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>n</mi></mrow></math>.</span></p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_lt_thresholdDim {ε : ℝ} (hε : 0 &lt; ε) :
+    ∃ (V : Type) (_ : Fintype V) (G : SimpleGraph V), 0 &lt; Fintype.card V ∧
+      (1 - ε) * Fintype.card V &lt; thresholdDim G</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-0b3b83645045e917">TopComb.exists_lt_thresholdDim →</a></p></details></section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Corollary 3B <span class="thm-title">Complexity</span></h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">The computation of <math alttext="t(G)"><mrow><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is an NP-hard problem.</p>
+</section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Inequality (3.4) <span class="thm-title">Lower bound by a chromatic number</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Let <math alttext="G^*"><msup><mi>G</mi><mo form="prefix" stretchy="false" class="tml-med-pad">∗</mo></msup></math> be the graph on the edges of <math alttext="G"><mi>G</mi></math> in which two edges are adjacent if their four ends span <span class="nb"><math alttext="2K_2"><mrow><mn>2</mn><msub><mi>K</mi><mn>2</mn></msub></mrow></math>,</span> <math alttext="P_4"><msub><mi>P</mi><mn>4</mn></msub></math> or <math alttext="C_4"><msub><mi>C</mi><mn>4</mn></msub></math> in <span class="nb"><math alttext="G"><mi>G</mi></math>.</span> Then <span class="nb"><math alttext="\chi(G^*)\le t(G)"><mrow><mi>χ</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>G</mi><mo form="prefix" stretchy="false" class="tml-med-pad">∗</mo></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≤</mo><mi>t</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>G</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>.</span></p>
+<details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem chromaticNumber_conflictGraph_le [Finite V] (G : SimpleGraph V) :
+    (conflictGraph G).chromaticNumber ≤ thresholdDim G</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-0bbe2984a7ad7356">TopComb.chromaticNumber_conflictGraph_le →</a></p></details></section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Theorem 4 <span class="thm-title">Pseudothreshold graphs</span></h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">A finite graph is pseudothreshold if there are real numbers <math alttext="a_v"><msub><mi>a</mi><mi>v</mi></msub></math> and <span class="nb"><math alttext="b"><mi>b</mi></math>,</span> not all zero, such that a set <math alttext="S"><mi>S</mi></math> of vertices with <math alttext="\sum_{v\in S}a_v&lt;b"><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>a</mi><mi>v</mi></msub><mo>&lt;</mo><mi>b</mi></mrow></math> is independent and one with <math alttext="\sum_{v\in S}a_v&gt;b"><mrow><msub><mo movablelimits="false">∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow></msub><msub><mi>a</mi><mi>v</mi></msub><mo>&gt;</mo><mi>b</mi></mrow></math> is not. This holds if and only if the vertices can be divided into sets <span class="nb"><math alttext="P"><mi>P</mi></math>,</span> <span class="nb"><math alttext="Q"><mi>Q</mi></math>,</span> <math alttext="R"><mi>R</mi></math> such that every vertex of <math alttext="P"><mi>P</mi></math> is adjacent to all other vertices of <span class="nb"><math alttext="P\cup R"><mrow><mi>P</mi><mo>∪</mo><mi>R</mi></mrow></math>,</span> no vertex of <math alttext="Q"><mi>Q</mi></math> is adjacent to a vertex of <span class="nb"><math alttext="Q\cup R"><mrow><mi>Q</mi><mo>∪</mo><mi>R</mi></mrow></math>,</span> and <math alttext="R"><mi>R</mi></math> does not contain three pairwise nonadjacent vertices. A third equivalent condition forbids an induced <math alttext="3K_2"><mrow><mn>3</mn><msub><mi>K</mi><mn>2</mn></msub></mrow></math> and certain chains of vertices.</p>
+</section>
+
+<h2 id="not-formalized">Not formalized</h2>
+<ul class="plain"><li>The algorithms for the recognition of threshold and pseudothreshold graphs, and the running time <math alttext="O(mn^2)"><mrow><mi>O</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><msup><mi>n</mi><mn>2</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> for a matrix with <math alttext="m"><mi>m</mi></math> rows and <math alttext="n"><mi>n</mi></math> columns.</li><li>Corollary 1D: a switching function that is given by the independent sets of a graph is a threshold function if and only if it is <span class="nb"><math alttext="2"><mn>2</mn></math>-</span>assumable.</li></ul>
+<h2>More about the formalization</h2>
+<details class="fold differences" id="differences"><summary>Differences from the paper (2)</summary>
+<p class="caption unconfirmed">The differences listed here are the formalizers&#39; reading; they have not yet been confirmed by the maintainer.</p><ol class="difference-list">
+<li id="difference-1"><p>The threshold dimension t(G) of a graph without edges is 0.</p></li>
+<li id="difference-2"><p>Graphs without triangles and with small independence number are obtained from iterated graphs of Mycielski with weights (TopComb.exists_cliqueFree_three_indepNum_lt), not from the probabilistic theorem of Erdős.</p></li>
+</ol></details><details class="fold" id="further"><summary>All formalized statements (9)</summary>
+<div class="mapping" role="table" aria-label="Printed statements and their Lean declarations">
+<div role="row" class="sr-only"><span role="columnheader">Printed statement</span><span role="columnheader">Lean declaration</span></div>
+<div class="pair" role="row" id="row-1">
+<div role="rowheader"><strong>Theorem 1, (i) and (ii)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-e9498e3bbb814fcf">TopComb.isThresholdGraph_iff_forbidden →</a><p class="doc">A finite graph is a threshold graph if and only if it has no induced subgraph isomorphic to 2K₂, P₄ or C₄. In the definition of Lean the independent sets S are given by ∑_{v ∈ S} w_v ≤ t with nonnegative real w_v.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L338">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L46">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-2">
+<div role="rowheader"><strong>Definition of threshold graphs</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-6b876cb918b38457">TopComb.isThresholdGraph_iff_exists_inequality →</a><p class="doc">The definition of the paper with arbitrary real coefficients: G is a threshold graph if and only if the characteristic vectors of its independent sets are the 0/1 solutions of one linear inequality.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L404">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L53">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-3">
+<div role="rowheader"><strong>Theorem 1 and Corollary 1A</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-5d12c5c7723a2174">TopComb.isThresholdGraph_tfae →</a><p class="doc">Equivalent: threshold graph; positive integer weights; weights that decide adjacency of pairs; nested neighborhoods, which is Corollary 1A; every nonempty set of vertices has a vertex that is isolated or dominating in the induced subgraph. The last condition stands for (iii) of Theorem 1, where the vertices are ordered such that each vertex is adjacent to all or to none of the earlier ones.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L228">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L39">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-4">
+<div role="rowheader"><strong>Theorem 2, one inequality</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-9257a5877c3b7859">TopComb.exists_inequality_iff_isThresholdGraph →</a><p class="doc">For a 0/1 matrix A there is one linear inequality with the 0/1 solutions of Ax ≤ (1, …, 1) if and only if the graph G(A) of the pairs of columns with a common 1 is a threshold graph.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L424">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L60">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-5">
+<div role="rowheader"><strong>Theorem 2, several inequalities</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-9a0ccacce74b19cf">TopComb.hasThresholdCover_iff_exists_inequalities →</a><p class="doc">The edges of G are covered by k threshold graphs on its vertices, contained in G, if and only if the independent sets of G are the 0/1 solutions of k linear inequalities. For G = G(A) these are the 0/1 solutions of Ax ≤ (1, …, 1).</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L374">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L67">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-6">
+<div role="rowheader"><strong>Theorem 3, upper bound</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-50667e1ebf46024e">TopComb.thresholdDim_add_indepNum_le →</a><p class="doc">t(G) ≤ n − α(G), for every finite graph.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L517">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L88">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-7">
+<div role="rowheader"><strong>Theorem 3, graphs without triangles</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-fa54f8e85603cbad">TopComb.thresholdDim_add_indepNum_eq →</a><p class="doc">t(G) = n − α(G) for a graph without triangles.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L593">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L95">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-8">
+<div role="rowheader"><strong>Corollary 3A</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-0b3b83645045e917">TopComb.exists_lt_thresholdDim →</a><p class="doc">For every ε &gt; 0 there is a graph with n &gt; 0 vertices and t(G) &gt; (1 − ε)n.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L627">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L102">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-9">
+<div role="rowheader"><strong>Section 3, inequality (3.4)</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Combinatorics.ThresholdGraph/#d-0bbe2984a7ad7356">TopComb.chromaticNumber_conflictGraph_le →</a><p class="doc">χ(G*) ≤ t(G) for the graph G* on the edges of G in which two edges ab and cd are adjacent if ac and bd are not edges, that is, if the four vertices span 2K₂, P₄ or C₄.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/ThresholdGraph.lean#L679">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/ThresholdGraphs.lean#L116">Axiom audit ↗</a></p></div>
+</div>
+</div>
+<h3 class="subhead">Not included</h3><ul><li>Condition (iii) of Theorem 1 as an ordering of the vertices with a partition, and the algorithms of the paper.</li><li>Corollaries 1B, 1C and 1D: the partition into a clique and an independent set with nested neighborhoods, the complement of a threshold graph, and 2-assumable switching functions.</li><li>Corollary 3B: computing t(G) is NP-hard.</li><li>Theorem 4, the characterization of pseudothreshold graphs, with the algorithm of Section 4.</li></ul></details>
+<details class="fold" id="checked"><summary>How this was checked</summary>
+<p>Every Lean statement above has a complete proof that Lean’s kernel has checked. The proofs use only Lean’s three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An audit file records this for each of them.</p>
+<p>Compared with the paper itself.</p>
+<h3 class="subhead" id="sources">Sources consulted</h3>
+<ul class="sources"><li>Technical report STAN-CS-75-518, Computer Science Department, Stanford University, August 1975 (27 numbered pages; read in full). The numbers are those of the report.</li><li>Studies in Integer Programming, Annals of Discrete Mathematics 1 (1977), 145–162 (the printed chapter was not compared)</li></ul><p class="caption">Formalization: TopComb; AI coding agents under the direction of Florian Frick.</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/literature/chvatal-hammer-1977/formalization.yaml">Metadata ↗</a></div></details>
+<div class="chips"><a href="../../topics/graph-theory/" class="area">Graphs</a><a href="../../topics/combinatorics/" class="area">Posets, matroids and complexes</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+chvatal-hammer-1977&amp;body=Revision+28cbafa4934645e0352f92cdc64e13b6978e2e89%0AReference%3A+chvatal-hammer-1977%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../papers/">All papers →</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

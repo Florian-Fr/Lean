@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.SkeletonChordal.Elimination · TopComb</title>
+<meta name="description" content="Lean module TopComb.SkeletonChordal.Elimination of TopComb. Five elimination characterizations of skeleton chordality. Definitions 4 and 44 and Theorem 50 of B. Benedetti and M. Pavelka, *Skeleton Chordalities*, arXiv:2607.21166.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.SkeletonChordal.Elimination/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.SkeletonChordal.Elimination">
+<meta property="og:description" content="Lean module TopComb.SkeletonChordal.Elimination of TopComb. Five elimination characterizations of skeleton chordality. Definitions 4 and 44 and Theorem 50 of B. Benedetti and M. Pavelka, *Skeleton Chordalities*, arXiv:2607.21166.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.SkeletonChordal.Elimination/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.SkeletonChordal.Elimination">
+<meta name="twitter:description" content="Lean module TopComb.SkeletonChordal.Elimination of TopComb. Five elimination characterizations of skeleton chordality. Definitions 4 and 44 and Theorem 50 of B. Benedetti and M. Pavelka, *Skeleton Chordalities*, arXiv:2607.21166.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Elimination</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Five elimination characterizations of skeleton chordality</h1>
+<div class="chips"><a href="../../topics/simplicial-homotopy/" class="method">Simplicial complexes and homotopy</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Definitions 4 and 44 and Theorem 50 of B. Benedetti and M. Pavelka, *Skeleton Chordalities*, arXiv:2607.21166. A complex is represented by its hereditary family of faces, with the empty face included. Restriction to a finite vertex set is implemented by bounding the faces under consideration. The elimination argument also works for families without downward closure.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.SkeletonChordal.Elimination</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ed796fddd384503b">
+<h3><a href="#d-ed796fddd384503b">TopComb.SkeletonChordal.Kind</a></h3>
+<p>The five skeleton properties in Proposition 47 of arXiv:2607.21166.</p><pre class="source" tabindex="0"><code>inductive Kind
+  | emtander
+  | mid
+  | weak
+  | veryWeak
+  | clique</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d39b5c225acba9d2">
+<h3><a href="#d-d39b5c225acba9d2">TopComb.SkeletonChordal.Response</a></h3>
+<p>The required conclusion for two distinct faces of the same size through <code>v</code>. In the very weak case adjacency means that the union has one extra vertex.</p><pre class="source" tabindex="0"><code>def Response (p : Kind) (K : Set (Finset V)) (F G : Finset V) (v : V) : Prop :=
+  match p with
+  | .emtander =&gt; ∀ H ⊆ F ∪ G, #H = #F → H ∈ K
+  | .mid =&gt; ∀ e ⊆ (F ∪ G).erase v, #e = 2 →
+      e ∈ K ∧ ∃ H ⊆ (F ∪ G).erase v, #H = #F ∧ e ⊆ H ∧ H ∈ K
+  | .weak =&gt; ∃ H ⊆ (F ∪ G).erase v, #H = #F ∧ H ∈ K
+  | .veryWeak =&gt; #(F ∪ G) = #F + 1 → (F ∪ G).erase v ∈ K
+  | .clique =&gt; ∀ e ⊆ F ∪ G, #e = 2 → e ∈ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ace9ed7d9135bce3">
+<h3><a href="#d-ace9ed7d9135bce3">TopComb.SkeletonChordal.Simplicial</a></h3>
+<p>A skeleton-simplicial vertex in the complex induced on <code>S</code>, Definition 44 of arXiv:2607.21166. Membership of <code>v</code> in <code>S</code> is specified separately.</p><pre class="source" tabindex="0"><code>def Simplicial (p : Kind) (K : Set (Finset V)) (S : Finset V) (v : V) : Prop :=
+  ∀ F ⊆ S, F ∈ K → v ∈ F → ∀ G ⊆ S, G ∈ K → v ∈ G →
+    F ≠ G → #F = #G → Response p K F G v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ae497a468701ae8">
+<h3><a href="#d-3ae497a468701ae8">TopComb.SkeletonChordal.Ordered</a></h3>
+<p>A labeling satisfies the specified condition whenever <code>v</code> is the common maximum of the two faces, Definition 4 of arXiv:2607.21166.</p><pre class="source" tabindex="0"><code>def Ordered (p : Kind) (K : Set (Finset V)) (S : Finset V) (l : V → ℕ) : Prop :=
+  ∀ v ∈ S, Simplicial p K (S.filter (fun x =&gt; l x ≤ l v)) v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e0e3444b8726082">
+<h3><a href="#d-8e0e3444b8726082">TopComb.SkeletonChordal.Chordal</a></h3>
+<p>Labels are distinct natural numbers on the given vertex set. Only the relative order matters.</p><pre class="source" tabindex="0"><code>def Chordal (p : Kind) (K : Set (Finset V)) (S : Finset V) : Prop :=
+  ∃ l : V → ℕ, Set.InjOn l S ∧ Ordered p K S l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d31a1ae40f0b8e5a">
+<h3><a href="#d-d31a1ae40f0b8e5a">TopComb.SkeletonChordal.Simplicial.restrict</a></h3>
+<pre class="source" tabindex="0"><code>theorem Simplicial.restrict (h : Simplicial p K S v) (ht : T ⊆ S) :
+    Simplicial p K T v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-303a2f8e7f2ec50a">
+<h3><a href="#d-303a2f8e7f2ec50a">TopComb.SkeletonChordal.Ordered.restrict</a></h3>
+<pre class="source" tabindex="0"><code>theorem Ordered.restrict (h : Ordered p K S l) (ht : T ⊆ S) : Ordered p K T l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-98b7445840084829">
+<h3><a href="#d-98b7445840084829">TopComb.SkeletonChordal.Chordal.restrict</a></h3>
+<p>Heredity under vertex deletions, Propositions 26, 28, 30 and 32 of arXiv:2607.21166.</p><pre class="source" tabindex="0"><code>theorem Chordal.restrict (h : Chordal p K S) (ht : T ⊆ S) : Chordal p K T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d54359a4fab44fb2">
+<h3><a href="#d-d54359a4fab44fb2">TopComb.SkeletonChordal.Chordal.exists_simplicial</a></h3>
+<p>Proposition 47 of arXiv:2607.21166 for the five skeleton properties.</p><pre class="source" tabindex="0"><code>theorem Chordal.exists_simplicial (h : Chordal p K S) (hs : S.Nonempty) :
+    ∃ v ∈ S, Simplicial p K S v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-237cfc58f6bf71c0">
+<h3><a href="#d-237cfc58f6bf71c0">TopComb.SkeletonChordal.Ordered.append</a></h3>
+<p>Appending a simplicial vertex as the vertex with largest label.</p><pre class="source" tabindex="0"><code>theorem Ordered.append (h : Ordered p K (S.erase v) l) (hi : Set.InjOn l ↑(S.erase v))
+    (hv : Simplicial p K S v) (m : ℕ) (hm : ∀ x ∈ S.erase v, l x &lt; m) :
+    Set.InjOn (fun x =&gt; if x = v then m else l x) S ∧
+      Ordered p K S (fun x =&gt; if x = v then m else l x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56ddacf07c6b03ba">
+<h3><a href="#d-56ddacf07c6b03ba">TopComb.SkeletonChordal.exists_labeling</a></h3>
+<p>Lemma 49 of arXiv:2607.21166 for the skeleton properties, with labels <code>0, …, #S - 1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_labeling (h : ∀ T ⊆ S, T.Nonempty → ∃ v ∈ T, Simplicial p K T v) :
+    ∃ l : V → ℕ, Set.InjOn l S ∧ Ordered p K S l ∧ ∀ x ∈ S, l x &lt; #S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e40c84a11116c253">
+<h3><a href="#d-e40c84a11116c253">TopComb.SkeletonChordal.chordal_iff</a></h3>
+<p>Theorem 50 of arXiv:2607.21166. For each of the five skeleton chordalities, a single ordering for all face sizes exists exactly when every nonempty induced subcomplex has the corresponding simplicial vertex.</p><pre class="source" tabindex="0"><code>theorem chordal_iff (p : Kind) (K : Set (Finset V)) (S : Finset V) :
+    Chordal p K S ↔ ∀ T ⊆ S, T.Nonempty → ∃ v ∈ T, Simplicial p K T v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L133">Source · L133 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SkeletonChordal.lean#L18">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-69754bbcac247648">
+<h3><a href="#d-69754bbcac247648">TopComb.SkeletonChordal.emtander_iff</a></h3>
+<p>Main Theorem III of arXiv:2607.21166.</p><pre class="source" tabindex="0"><code>theorem emtander_iff (K : Set (Finset V)) (S : Finset V) :
+    Chordal .emtander K S ↔
+      ∀ T ⊆ S, T.Nonempty → ∃ v ∈ T, Simplicial .emtander K T v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/SkeletonChordal/Elimination.lean#L140">Source · L140 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/SkeletonChordal.lean#L24">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Finset.Max</span><span class="ref muted">Mathlib.Data.Finset.Powerset</span><span class="ref muted">Mathlib.Order.Preorder.Finite</span><span class="ref muted">Mathlib.Order.UpperLower.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.SkeletonChordal.Subflag/">TopComb.SkeletonChordal.Subflag</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

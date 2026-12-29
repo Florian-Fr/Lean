@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.CollapseComponentTransfer · TopComb</title>
+<meta name="description" content="Lean module TopComb.Probability.RandomGraph.CollapseComponentTransfer of TopComb. Transferring a normalized collapse through strong components. A strong block consists of high faces of the original complex and is closed under adjacency across a common ridge.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.CollapseComponentTransfer/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Probability.RandomGraph.CollapseComponentTransfer">
+<meta property="og:description" content="Lean module TopComb.Probability.RandomGraph.CollapseComponentTransfer of TopComb. Transferring a normalized collapse through strong components. A strong block consists of high faces of the original complex and is closed under adjacency across a common ridge.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.CollapseComponentTransfer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Probability.RandomGraph.CollapseComponentTransfer">
+<meta name="twitter:description" content="Lean module TopComb.Probability.RandomGraph.CollapseComponentTransfer of TopComb. Transferring a normalized collapse through strong components. A strong block consists of high faces of the original complex and is closed under adjacency across a common ridge.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">CollapseComponentTransfer</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Transferring a normalized collapse through strong components</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A strong block consists of high faces of the original complex and is closed under adjacency across a common ridge. Every high pair with upper face in the block has both faces in its footprint. The indicated pairs of a local collapse can be executed in the original complex and change nothing outside the footprint. Distinct blocks have disjoint footprints, so their sequences can be combined. Crosspolytope top families restrict to whole blocks, by flipping opposite-pair coordinates along common…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.CollapseComponentTransfer</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 16 of the 16 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2899708cb159c52e">
+<h3><a href="#d-2899708cb159c52e">TopComb.RandomGraph.componentFootprint</a></h3>
+<p>All faces of dimension at least d-1 belonging to a high-face block.</p><pre class="source" tabindex="0"><code>def componentFootprint (d : ℕ) (C : Set (Finset α)) : Set (Finset α) :=
+  {s | d ≤ s.card ∧ ∃ t ∈ C, s ⊆ t}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L26">Source · L26 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L505">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b5c2bf58ef3d2488">
+<h3><a href="#d-b5c2bf58ef3d2488">TopComb.RandomGraph.ComponentBlock</a></h3>
+<p>A block of high faces, closed under sharing a ridge in the original complex. The closure includes larger faces incident to that same ridge.</p><pre class="source" tabindex="0"><code>structure ComponentBlock (d : ℕ) (K C : Set (Finset α)) : Prop where
+  high : ∀ s ∈ C, s ∈ K ∧ d &lt; s.card
+  closed : ∀ t ∈ C, ∀ u ∈ K, d &lt; u.card →
+    ∀ r : Finset α, r ⊆ t → r ⊆ u → d ≤ r.card → u ∈ C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L31">Source · L31 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L509">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e43515189ac5442f">
+<h3><a href="#d-e43515189ac5442f">TopComb.RandomGraph.ComponentBlock.footprint_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem ComponentBlock.footprint_subset {d : ℕ} {K C : Set (Finset α)}
+    (hC : ComponentBlock d K C) (hK : ∀ a ∈ K, ∀ b ⊆ a, b ∈ K) :
+    componentFootprint d C ⊆ K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L513">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-118993301ddd2124">
+<h3><a href="#d-118993301ddd2124">TopComb.RandomGraph.ComponentBlock.footprints_disjoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem ComponentBlock.footprints_disjoint {d : ℕ} {K C D : Set (Finset α)}
+    (hC : ComponentBlock d K C) (hD : ComponentBlock d K D)
+    (hCD : Disjoint C D) : Disjoint (componentFootprint d C) (componentFootprint d D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L42">Source · L42 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L517">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-f18de637df6d0f7a">
+<h3><a href="#d-f18de637df6d0f7a">TopComb.RandomGraph.ComponentAgree</a></h3>
+<p>Local and global complexes agree on the block's high faces, and any active lower face of a local high pair in the block is available globally.</p><pre class="source" tabindex="0"><code>def ComponentAgree (d : ℕ) (C F G : Set (Finset α)) : Prop :=
+  (∀ s ∈ C, s ∈ F ↔ s ∈ G) ∧
+    ∀ σ υ : Finset α, d ≤ σ.card → σ ∈ F → υ ∈ F → υ ∈ C → σ ⊂ υ → σ ∈ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L52">Source · L52 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L521">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d9bff20758ed38b6">
+<h3><a href="#d-d9bff20758ed38b6">TopComb.RandomGraph.HighCollapses.transfer_component</a></h3>
+<p>Restrict a high collapse sequence to the pairs whose upper face is in a designated component. All exterior faces of the global complex survive unchanged; the high faces of the block agree with the local residue.</p><pre class="source" tabindex="0"><code>theorem HighCollapses.transfer_component {d : ℕ} {K C F T : Set (Finset α)}
+    (h : HighCollapses d F T) (hC : ComponentBlock d K C)
+    (hF : F ⊆ K) {G : Set (Finset α)} (hG : G ⊆ K)
+    (ha : ComponentAgree d C F G) :
+    ∃ U, HighCollapses d G U ∧ ComponentAgree d C T U ∧
+      ∀ s ∉ componentFootprint d C, s ∈ G ↔ s ∈ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L59">Source · L59 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L525">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-f7e5ee2f58f23e36">
+<h3><a href="#d-f7e5ee2f58f23e36">TopComb.RandomGraph.HighCollapses.trans_seq</a></h3>
+<p>Concatenation of normalized sequences.</p><pre class="source" tabindex="0"><code>theorem HighCollapses.trans_seq {d : ℕ} {A B C : Set (Finset α)}
+    (h₁ : HighCollapses d A B) (h₂ : HighCollapses d B C) : HighCollapses d A C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L529">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-c710025f86ec145a">
+<h3><a href="#d-c710025f86ec145a">TopComb.RandomGraph.ComponentBlock.update_crosspolytopeFacet</a></h3>
+<p>Flipping one coordinate in a crosspolytope facet keeps the other d vertices, so the two facets belong to the same component.</p><pre class="source" tabindex="0"><code>theorem ComponentBlock.update_crosspolytopeFacet {d : ℕ} {K C : Set (Finset α)}
+    (hC : ComponentBlock d K C) (e : Fin (d+1) × Bool ↪ α)
+    (hK : ∀ c, crosspolytopeFacet e c ∈ K)
+    {c : Fin (d+1) → Bool} (hc : crosspolytopeFacet e c ∈ C)
+    (i : Fin (d+1)) (v : Bool) :
+    crosspolytopeFacet e (Function.update c i v) ∈ C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L533">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-fe1405cbc8d78dd4">
+<h3><a href="#d-fe1405cbc8d78dd4">TopComb.RandomGraph.ComponentBlock.whole_crosspolytope</a></h3>
+<p>Every crosspolytope boundary has connected facet-ridge adjacency: if one facet belongs to a strong block, then all its facets do.</p><pre class="source" tabindex="0"><code>theorem ComponentBlock.whole_crosspolytope {d : ℕ} {K C : Set (Finset α)}
+    (hC : ComponentBlock d K C) (e : Fin (d+1) × Bool ↪ α)
+    (hK : ∀ c, crosspolytopeFacet e c ∈ K)
+    {c : Fin (d+1) → Bool} (hc : crosspolytopeFacet e c ∈ C)
+    (b : Fin (d+1) → Bool) : crosspolytopeFacet e b ∈ C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L139">Source · L139 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L537">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-e13cda4499f852cb">
+<h3><a href="#d-e13cda4499f852cb">TopComb.RandomGraph.ComponentDone</a></h3>
+<p>The high faces of this block are now unions of entire crosspolytope boundaries.</p><pre class="source" tabindex="0"><code>def ComponentDone (d : ℕ) (C G : Set (Finset α)) : Prop :=
+  ∀ s ∈ C, s ∈ G →
+    ∃ (e : Fin (d+1) × Bool ↪ α) (c : Fin (d+1) → Bool),
+      s = crosspolytopeFacet e c ∧ ∀ b, crosspolytopeFacet e b ∈ C ∧
+        crosspolytopeFacet e b ∈ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L162">Source · L162 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L541">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c70b5dfc45476c45">
+<h3><a href="#d-c70b5dfc45476c45">TopComb.RandomGraph.ComponentDone.of_agree</a></h3>
+<pre class="source" tabindex="0"><code>theorem ComponentDone.of_agree {d : ℕ} {C G U : Set (Finset α)}
+    (h : ComponentDone d C G) (ha : ∀ s ∈ C, s ∈ G ↔ s ∈ U) :
+    ComponentDone d C U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L545">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-bb5b47be32fa8103">
+<h3><a href="#d-bb5b47be32fa8103">TopComb.RandomGraph.collapse_component_from_local</a></h3>
+<p>Process a single block using an almost-collapse sequence in a local subcomplex that contains the block. The block's whole footprint must still be available globally.</p><pre class="source" tabindex="0"><code>theorem collapse_component_from_local {d : ℕ} {K C F G : Set (Finset α)}
+    (hC : ComponentBlock d K C) (hF : F ⊆ K) (hCF : C ⊆ F)
+    (hG : G ⊆ K) (hCG : componentFootprint d C ⊆ G)
+    (hlocal : AlmostHighCollapsible d F) :
+    ∃ U, HighCollapses d G U ∧ ComponentDone d C U ∧
+      ∀ s ∉ componentFootprint d C, s ∈ G ↔ s ∈ U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L178">Source · L178 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L549">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-df2ba45418b1c4b3">
+<h3><a href="#d-df2ba45418b1c4b3">TopComb.RandomGraph.collapse_finite_components</a></h3>
+<p>Reassemble all local sequences over a finite family of disjoint strong blocks. Their footprints are disjoint, so a block can be processed without damaging any remaining block or one already processed.</p><pre class="source" tabindex="0"><code>theorem collapse_finite_components {ι : Type*} [DecidableEq ι] {d : ℕ}
+    {K : Set (Finset α)} (C F : ι → Set (Finset α)) (I : Finset ι)
+    (hC : ∀ i ∈ I, ComponentBlock d K (C i))
+    (hdis : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (C i) (C j))
+    (hF : ∀ i ∈ I, F i ⊆ K ∧ C i ⊆ F i ∧ AlmostHighCollapsible d (F i))
+    {G : Set (Finset α)} (hG : G ⊆ K)
+    (hCG : ∀ i ∈ I, componentFootprint d (C i) ⊆ G) :
+    ∃ U, HighCollapses d G U ∧ (∀ i ∈ I, ComponentDone d (C i) U) ∧
+      ∀ s, (∀ i ∈ I, s ∉ componentFootprint d (C i)) → (s ∈ G ↔ s ∈ U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L201">Source · L201 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L553">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-f4fd0b1b9562e2c4">
+<h3><a href="#d-f4fd0b1b9562e2c4">TopComb.RandomGraph.almostHighCollapsible_of_component_cover</a></h3>
+<p>If the disjoint blocks cover every high face, local almost collapse sequences combine into a global almost high collapse sequence.</p><pre class="source" tabindex="0"><code>theorem almostHighCollapsible_of_component_cover {ι : Type*} [DecidableEq ι]
+    {d : ℕ} {K : Set (Finset α)} (C F : ι → Set (Finset α)) (I : Finset ι)
+    (hK : ∀ a ∈ K, ∀ b ⊆ a, b ∈ K)
+    (hC : ∀ i ∈ I, ComponentBlock d K (C i))
+    (hdis : ∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (C i) (C j))
+    (hcov : ∀ s ∈ K, d &lt; s.card → ∃ i ∈ I, s ∈ C i)
+    (hF : ∀ i ∈ I, F i ⊆ K ∧ C i ⊆ F i ∧ AlmostHighCollapsible d (F i)) :
+    AlmostHighCollapsible d K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L244">Source · L244 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L557">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-af9deae701557ef0">
+<h3><a href="#d-af9deae701557ef0">TopComb.RandomGraph.HighFace</a></h3>
+<p>The high faces of a complex, with adjacency given by a shared ridge.</p><pre class="source" tabindex="0"><code>abbrev HighFace (d : ℕ) (K : Set (Finset α)) :=
+  {s : Finset α // s ∈ K ∧ d &lt; s.card}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L262">Source · L262 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L561">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e708cd5176449ee2">
+<h3><a href="#d-e708cd5176449ee2">TopComb.RandomGraph.strongBlockSetoid</a></h3>
+<p>The equivalence relation on high faces that is generated by the relation of having a common face of cardinality at least <code>d</code>.</p><pre class="source" tabindex="0"><code>def strongBlockSetoid (d : ℕ) (K : Set (Finset α)) : Setoid (HighFace d K) :=
+  Relation.EqvGen.setoid fun s t =&gt;
+    ∃ r : Finset α, r ⊆ s.val ∧ r ⊆ t.val ∧ d ≤ r.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L565">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b1bca72cdc154be7">
+<h3><a href="#d-b1bca72cdc154be7">TopComb.RandomGraph.StrongBlockIndex</a></h3>
+<p>Actual strong components of the high-face adjacency relation.</p><pre class="source" tabindex="0"><code>abbrev StrongBlockIndex (d : ℕ) (K : Set (Finset α)) := Quotient (strongBlockSetoid d K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L272">Source · L272 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L569">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-de5b25c388df6c4e">
+<h3><a href="#d-de5b25c388df6c4e">TopComb.RandomGraph.strongBlock</a></h3>
+<p>The high faces of one such component.</p><pre class="source" tabindex="0"><code>def strongBlock (d : ℕ) (K : Set (Finset α)) (i : StrongBlockIndex d K) :
+    Set (Finset α) :=
+  {s | ∃ h : s ∈ K ∧ d &lt; s.card,
+    Quotient.mk (strongBlockSetoid d K) ⟨s,h⟩ = i}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L275">Source · L275 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L573">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-04f2dcc83140c354">
+<h3><a href="#d-04f2dcc83140c354">TopComb.RandomGraph.strongBlock_componentBlock</a></h3>
+<pre class="source" tabindex="0"><code>theorem strongBlock_componentBlock (d : ℕ) (K : Set (Finset α))
+    (i : StrongBlockIndex d K) : ComponentBlock d K (strongBlock d K i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L281">Source · L281 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L577">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-f7eb553296675de0">
+<h3><a href="#d-f7eb553296675de0">TopComb.RandomGraph.strongBlock_disjoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem strongBlock_disjoint {d : ℕ} {K : Set (Finset α)}
+    {i j : StrongBlockIndex d K} (h : i ≠ j) :
+    Disjoint (strongBlock d K i) (strongBlock d K j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L290">Source · L290 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L581">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-c3814ea725b57c37">
+<h3><a href="#d-c3814ea725b57c37">TopComb.RandomGraph.strongBlock_cover</a></h3>
+<pre class="source" tabindex="0"><code>theorem strongBlock_cover {d : ℕ} {K : Set (Finset α)} {s : Finset α}
+    (hs : s ∈ K) (hd : d &lt; s.card) : ∃ i, s ∈ strongBlock d K i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L298">Source · L298 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L585">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-181c7776e5c3e3d0">
+<h3><a href="#d-181c7776e5c3e3d0">TopComb.RandomGraph.blockSupport</a></h3>
+<p>The vertex support of a high-face block.</p><pre class="source" tabindex="0"><code>def blockSupport (C : Set (Finset α)) : Set α := {x | ∃ s ∈ C, x ∈ s}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L303">Source · L303 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L589">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a534d07c3f213317">
+<h3><a href="#d-a534d07c3f213317">TopComb.RandomGraph.ComponentBlock.subset_induced_support</a></h3>
+<p>Every face in a block is supported on its vertex support.</p><pre class="source" tabindex="0"><code>theorem ComponentBlock.subset_induced_support {d : ℕ} {K C : Set (Finset α)}
+    (hC : ComponentBlock d K C) : C ⊆ inducedFaces K (blockSupport C)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L307">Source · L307 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L593">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-fa94249204f8e86f">
+<h3><a href="#d-fa94249204f8e86f">TopComb.RandomGraph.ComponentBlock.support_eq_dFaces</a></h3>
+<p>If K is downward closed, each vertex of a component lies in a simplex of cardinality d+1 in that same component. Thus its support is already the union of the vertices of its d-simplices.</p><pre class="source" tabindex="0"><code>theorem ComponentBlock.support_eq_dFaces {d : ℕ} {K C : Set (Finset α)}
+    (hC : ComponentBlock d K C) (hK : ∀ a ∈ K, ∀ b ⊆ a, b ∈ K) :
+    blockSupport C = {x | ∃ s ∈ C, s.card = d+1 ∧ x ∈ s}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L314">Source · L314 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L597">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-b939e2b6fb03f03c">
+<h3><a href="#d-b939e2b6fb03f03c">TopComb.RandomGraph.RidgePeels.almostHighCollapsible_of_local_strong_components</a></h3>
+<p>Local-to-global transfer after peeling. If every strong component of the residue has an almost-collapse sequence in the original induced complex on its vertex support, the original complex is almost high-collapsible. Strong blocks are the actual equivalence classes of shared-ridge adjacency among high faces.</p><pre class="source" tabindex="0"><code>theorem RidgePeels.almostHighCollapsible_of_local_strong_components [Finite α]
+    {d : ℕ} {K T : Set (Finset α)} (h : RidgePeels d K T)
+    (hK : ∀ a ∈ K, ∀ b ⊆ a, b ∈ K)
+    (hlocal : ∀ i : StrongBlockIndex d T,
+      AlmostHighCollapsible d (inducedFaces K (blockSupport (strongBlock d T i)))) :
+    AlmostHighCollapsible d K</code></pre>
+<div class="actions">
+<a href="../../results/random-flag-complexes/d-b939e2b6fb03f03c/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/CollapseComponentTransfer.lean#L337">Source · L337 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhase.lean#L601">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../new-results/random-flag-complexes/">The subcritical collapse phase of random flag complexes</a><h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/random-flag-complexes/">The subcritical collapse phase of random flag complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.CollapseRestriction/">TopComb.Probability.RandomGraph.CollapseRestriction</a><span class="ref muted">Mathlib.Data.Fintype.Powerset</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.ActualCliqueComponents/">TopComb.Probability.RandomGraph.ActualCliqueComponents</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.NewmanFlagClosure/">TopComb.Probability.RandomGraph.NewmanFlagClosure</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

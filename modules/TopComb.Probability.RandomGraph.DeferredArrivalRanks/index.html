@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.DeferredArrivalRanks · TopComb</title>
+<meta name="description" content="Lean module TopComb.Probability.RandomGraph.DeferredArrivalRanks of TopComb. Certified ordered ordinary attachments in the actual ridge exploration">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredArrivalRanks/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Probability.RandomGraph.DeferredArrivalRanks">
+<meta property="og:description" content="Lean module TopComb.Probability.RandomGraph.DeferredArrivalRanks of TopComb. Certified ordered ordinary attachments in the actual ridge exploration">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredArrivalRanks/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Probability.RandomGraph.DeferredArrivalRanks">
+<meta name="twitter:description" content="Lean module TopComb.Probability.RandomGraph.DeferredArrivalRanks of TopComb. Certified ordered ordinary attachments in the actual ridge exploration">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DeferredArrivalRanks</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Certified ordered ordinary attachments in the actual ridge exploration</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.DeferredArrivalRanks</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 2 of the 5 measured in this module are used.</p><section class="declaration" data-item id="d-2ea8b5506d475c69">
+<h3><a href="#d-2ea8b5506d475c69">TopComb.RandomGraph.ArrivalRanks</a></h3>
+<p>A rank certificate for the arrived vertices: the root comes first, and every subsequent ordinary parent consists of exactly d earlier vertices.</p><pre class="source" tabindex="0"><code>structure ArrivalRanks (G : SimpleGraph V) (d : ℕ) (root A : Finset V) where
+   
+  rank : V → ℕ
+   
+  parent : V → Finset V
+  root_subset : root ⊆ A
+  rank_zero : ∀ x ∈ A, rank x = 0 ↔ x ∈ root
+  rank_bound : ∀ x ∈ A, rank x ≤ A.card
+  rank_inj : ∀ x ∈ A, ∀ y ∈ A, 0 &lt; rank x → rank x = rank y → x=y
+  parent_subset : ∀ x ∈ A, x ∉ root → parent x ⊆ A
+  parent_card : ∀ x ∈ A, x ∉ root → (parent x).card=d
+  parent_earlier : ∀ x ∈ A, x ∉ root → ∀ y ∈ parent x, rank y &lt; rank x
+  parent_clique : ∀ x ∈ A, x ∉ root → G.IsClique (↑(insert x (parent x)) : Set V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L21">Source · L21 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L490">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fb22b0450f350f38">
+<h3><a href="#d-fb22b0450f350f38">TopComb.RandomGraph.ArrivalRanks.initial</a></h3>
+<p>The root alone has rank zero.</p><pre class="source" tabindex="0"><code>def ArrivalRanks.initial (G : SimpleGraph V) (d : ℕ) (root : Finset V) :
+    ArrivalRanks G d root root where
+  rank := fun _ =&gt; 0
+  parent := fun _ =&gt; ∅
+  root_subset := subset_rfl
+  rank_zero := by simp
+  rank_bound := by simp
+  rank_inj := by simp
+  parent_subset := by simp
+  parent_card := by intro x hx hn; exact (hn hx).elim
+  parent_earlier := by simp
+  parent_clique := by simp</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L36">Source · L36 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L494">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a63e0b03ae37520">
+<h3><a href="#d-4a63e0b03ae37520">TopComb.RandomGraph.ArrivalRanks.insert</a></h3>
+<p>Inserting one ordinary arrival extends the rank certificate without changing any earlier rank or parent.</p><pre class="source" tabindex="0"><code>def ArrivalRanks.insert (G : SimpleGraph V) (d : ℕ) (root A S : Finset V) (x : V)
+    (C : ArrivalRanks G d root A) (hx : x ∉ A) (hS : S ⊆ A) (hcard : S.card=d)
+    (hcl : G.IsClique (↑(insert x S) : Set V)) :
+    ArrivalRanks G d root (insert x A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L498">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-db6f2634459a2661">
+<h3><a href="#d-db6f2634459a2661">TopComb.RandomGraph.clique_insert_of_candidate</a></h3>
+<pre class="source" tabindex="0"><code>theorem clique_insert_of_candidate (G : SimpleGraph V) (S : Finset V) (x : V)
+    (hS : G.IsClique (S : Set V)) (h : G ∈ bundleSuccess (ridgeBundle x S)) :
+    G.IsClique (↑(insert x S) : Set V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L502">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-40d3ba6c2952cb0e">
+<h3><a href="#d-40d3ba6c2952cb0e">TopComb.RandomGraph.ArrivalRanks.test_exists</a></h3>
+<p>A whole ridge test extends the certificate.</p><pre class="source" tabindex="0"><code>theorem ArrivalRanks.test_exists (G : SimpleGraph V) (d : ℕ) (root A S : Finset V)
+    (C : ArrivalRanks G d root A) (hS : S ⊆ A) (hc : S.card=d)
+    (hcl : G.IsClique (S : Set V)) :
+    Nonempty (ArrivalRanks G d root (A ∪ ridgeArrivals G A S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L506">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8a4853f224d1fb23">
+<h3><a href="#d-8a4853f224d1fb23">TopComb.RandomGraph.discoveredRidges_card_clique</a></h3>
+<pre class="source" tabindex="0"><code>theorem discoveredRidges_card_clique (G : SimpleGraph V) (d : ℕ) (A S : Finset V)
+    (h : S ∈ discoveredRidges G d A) : S.card=d ∧ G.IsClique (S : Set V)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L160">Source · L160 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L510">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-24cc32a1d1480c1f">
+<h3><a href="#d-24cc32a1d1480c1f">TopComb.RandomGraph.ArrivalRanks.testList_exists</a></h3>
+<pre class="source" tabindex="0"><code>theorem ArrivalRanks.testList_exists (G : SimpleGraph V) (d : ℕ) (root : Finset V)
+    (state : CliqueBreadthState V) (l : List (Finset V))
+    (C : ArrivalRanks G d root state.arrived)
+    (hl : ∀ S ∈ l, S ⊆ state.arrived ∧ S.card=d ∧ G.IsClique (S : Set V)) :
+    Nonempty (ArrivalRanks G d root (state.testList G l).arrived)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L167">Source · L167 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L514">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5dadd61c966f0635">
+<h3><a href="#d-5dadd61c966f0635">TopComb.RandomGraph.arrivalRanks_runCliqueBreadth</a></h3>
+<p>The actual breadth exploration admits a rank certificate.</p><pre class="source" tabindex="0"><code>theorem arrivalRanks_runCliqueBreadth (G : SimpleGraph V) (d : ℕ) (root : Finset V) (L : ℕ) :
+    Nonempty (ArrivalRanks G d root (runCliqueBreadth G d root L).arrived)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredArrivalRanks.lean#L183">Source · L183 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanActualExploration.lean#L518">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/random-flag-complexes/">The subcritical collapse phase of random flag complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredOracleEvidence/">TopComb.Probability.RandomGraph.DeferredOracleEvidence</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.ActualCliqueComponents/">TopComb.Probability.RandomGraph.ActualCliqueComponents</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredOrdinaryChildren/">TopComb.Probability.RandomGraph.DeferredOrdinaryChildren</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.NewmanFlagPhaseFull/">TopComb.Probability.RandomGraph.NewmanFlagPhaseFull</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

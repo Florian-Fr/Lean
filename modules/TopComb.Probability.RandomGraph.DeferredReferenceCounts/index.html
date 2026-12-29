@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.DeferredReferenceCounts · TopComb</title>
+<meta name="description" content="Lean module TopComb.Probability.RandomGraph.DeferredReferenceCounts of TopComb. Completed-test counts are witnessed by the actual addressed path log">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredReferenceCounts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Probability.RandomGraph.DeferredReferenceCounts">
+<meta property="og:description" content="Lean module TopComb.Probability.RandomGraph.DeferredReferenceCounts of TopComb. Completed-test counts are witnessed by the actual addressed path log">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredReferenceCounts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Probability.RandomGraph.DeferredReferenceCounts">
+<meta name="twitter:description" content="Lean module TopComb.Probability.RandomGraph.DeferredReferenceCounts of TopComb. Completed-test counts are witnessed by the actual addressed path log">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DeferredReferenceCounts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Completed-test counts are witnessed by the actual addressed path log</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.DeferredReferenceCounts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceCounts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 2 of the 2 measured in this module are used.</p><section class="declaration" data-item id="d-616693e146f74fa0">
+<h3><a href="#d-616693e146f74fa0">TopComb.RandomGraph.ReferenceCountLog</a></h3>
+<p>For each tested ridge its current stable primary address and its maintained count are witnessed by one actual completed query record.</p><pre class="source" tabindex="0"><code>def ReferenceCountLog (scheme : RidgeAddressScheme V A X) (counts : X → Finset V → ℕ)
+    (state : RefState V A X) : Prop :=
+  ∀ S ∈ state.oracle.breadth.tested, ∃ a aux,
+    scheme.address state.data.labels S=some (a,aux) ∧
+    ∃ r ∈ state.log, r.ridge=S ∧ r.address=a ∧ r.count=counts state.data.labels S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceCounts.lean#L20">Source · L20 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2255">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6cdb217faeb3d64c">
+<h3><a href="#d-6cdb217faeb3d64c">TopComb.RandomGraph.referenceRun_countLog</a></h3>
+<p>Transfer the count-log invariant to the exact end of the actual finite reference schedule. The update assumptions are direct identities of the online state; no distributional assumptions are made.</p><pre class="source" tabindex="0"><code>theorem referenceRun_countLog (scheme : RidgeAddressScheme V A X)
+    (counts : X → Finset V → ℕ) (Extra : RefState V A X → Prop) (d : ℕ)
+    (G : SimpleGraph V) (fallback : A)
+    (hextra : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next → Extra next)
+    (hstable : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next →
+      ∀ S, scheme.address state.data.labels S ≠ none →
+        scheme.address next.data.labels S=scheme.address state.data.labels S)
+    (hcount : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next →
+      ∀ S l, state.data.nextPending d state.oracle=S::l →
+        counts next.data.labels S=(ridgeArrivals G state.oracle.breadth.arrived S).card ∧
+        ∀ T≠S, counts next.data.labels T=counts state.data.labels T)
+    (fuel : ℕ) (avail : Finset A) (state : RefState V A X)
+    (hv : ReferenceValid G d state) (hx : Extra state) (hlog : ReferenceCountLog scheme counts state)
+    (haddr : referenceAddressOK scheme d G fuel avail state) :
+    ReferenceCountLog scheme counts (referenceRun scheme d G fallback fuel state)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceCounts.lean#L29">Source · L29 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2259">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-62866c99021f2eba">
+<h3><a href="#d-62866c99021f2eba">TopComb.RandomGraph.reference_counts_le_of_dominated</a></h3>
+<p>Actual primary counts at all tested ridges are simultaneously bounded by the iid array along a dominated actual graph path.</p><pre class="source" tabindex="0"><code>theorem reference_counts_le_of_dominated (scheme : RidgeAddressScheme V A X)
+    (counts : X → Finset V → ℕ) (d : ℕ) (G : SimpleGraph V) (fallback : A)
+    (fuel : ℕ) (avail : Finset A) (state : RefState V A X)
+    (hv : ReferenceValid G d state) (haddr : referenceAddressOK scheme d G fuel avail state)
+    (upper : A→ℕ) (hstart : ∀ r ∈ state.log,r.count≤upper r.address)
+    (hdom : (runAddressedRidgeTree (addressedBreadthPolicy d scheme) d fuel avail state).PathDominated upper
+      ((runAddressedRidgeTree (addressedBreadthPolicy d scheme) d fuel avail state).actualPath G))
+    (hlog : ReferenceCountLog scheme counts (referenceRun scheme d G fallback fuel state)) :
+    let last</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceCounts.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2263">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/random-flag-complexes/">The subcritical collapse phase of random flag complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredReferenceFresh/">TopComb.Probability.RandomGraph.DeferredReferenceFresh</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredFiniteOnlineScheme/">TopComb.Probability.RandomGraph.DeferredFiniteOnlineScheme</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.NewmanFlagPhaseFull/">TopComb.Probability.RandomGraph.NewmanFlagPhaseFull</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

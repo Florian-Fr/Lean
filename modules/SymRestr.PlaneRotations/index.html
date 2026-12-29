@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.PlaneRotations · TopComb</title>
+<meta name="description" content="Lean module SymRestr.PlaneRotations of the formalization of Symmetric restrictions of forms and norms, a package of new results. Rotations in orthogonal planes. Let V = W₁ ⊕ … ⊕ Wₛ be an orthogonal decomposition of a Euclidean space into planes.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.PlaneRotations/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.PlaneRotations">
+<meta property="og:description" content="Lean module SymRestr.PlaneRotations of the formalization of Symmetric restrictions of forms and norms, a package of new results. Rotations in orthogonal planes. Let V = W₁ ⊕ … ⊕ Wₛ be an orthogonal decomposition of a Euclidean space into planes.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.PlaneRotations/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.PlaneRotations">
+<meta name="twitter:description" content="Lean module SymRestr.PlaneRotations of the formalization of Symmetric restrictions of forms and norms, a package of new results. Rotations in orthogonal planes. Let V = W₁ ⊕ … ⊕ Wₛ be an orthogonal decomposition of a Euclidean space into planes.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PlaneRotations</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>Rotations in orthogonal planes</h1>
+
+<p>Let <code>V = W₁ ⊕ … ⊕ Wₛ</code> be an orthogonal decomposition of a Euclidean space into planes. The torus <code>SO(W₁) × … × SO(Wₛ)</code> consists of the linear isometries of <code>V</code> that preserve every <code>Wⱼ</code> and have the determinant <code>1</code> on it. An isometry <code>A : ℂˢ → V</code> gives such a decomposition into the images of the coordinate lines, and <code>A</code> carries the rotations of the coordinates to this torus.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.PlaneRotations</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1333b70f652919eb">
+<h3><a href="#d-1333b70f652919eb">SymRestr.IsPlaneDecomposition</a></h3>
+<p>The subspaces <code>W₁, …, Wₛ</code> are orthogonal planes with <code>V = W₁ ⊕ … ⊕ Wₛ</code>.</p><pre class="source" tabindex="0"><code>structure IsPlaneDecomposition (W : Fin s → Submodule ℝ V) : Prop where
+  finrank_eq : ∀ j, finrank ℝ (W j) = 2
+  orthogonal : ∀ i j, i ≠ j → ∀ x ∈ W i, ∀ y ∈ W j, inner ℝ x y = 0
+  iSup_eq : ⨆ j, W j = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-385b59c161e3c8a5">
+<h3><a href="#d-385b59c161e3c8a5">SymRestr.IsPlaneRotation</a></h3>
+<p>The linear isometry <code>g</code> of <code>V</code> lies in <code>SO(W₁) × … × SO(Wₛ)</code>: it preserves every <code>Wⱼ</code> and its restriction to <code>Wⱼ</code> has the determinant <code>1</code>.</p><pre class="source" tabindex="0"><code>def IsPlaneRotation (W : Fin s → Submodule ℝ V) (g : V ≃ₗᵢ[ℝ] V) : Prop :=
+  ∀ j, ∃ h : ∀ y ∈ W j, (g : V →ₗ[ℝ] V) y ∈ W j,
+    LinearMap.det ((g : V →ₗ[ℝ] V).restrict h) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5c4cecdbfa2efc58">
+<h3><a href="#d-5c4cecdbfa2efc58">SymRestr.coordIsometry</a></h3>
+<p>The inclusion of the coordinate line <code>j</code> of <code>ℂˢ</code>.</p><pre class="source" tabindex="0"><code>def coordIsometry (j : Fin s) : ℂ →ₗᵢ[ℝ] CSpace s where
+  toFun := coordVec j
+  map_add&#39; a b := PiLp.single_add 2 j
+  map_smul&#39; c a := by
+    ext i
+    by_cases h : i = j
+    · subst h
+      simp
+    · simp [h]
+  norm_map&#39; := norm_coordVec j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-44c2e6346e237e41">
+<h3><a href="#d-44c2e6346e237e41">SymRestr.coordIsometry_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem coordIsometry_apply (j : Fin s) (c : ℂ) : coordIsometry j c = coordVec j c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-279c34174792dbd5">
+<h3><a href="#d-279c34174792dbd5">SymRestr.coordPlane</a></h3>
+<p>The image of the coordinate line <code>j</code> under an isometry <code>A : ℂˢ → V</code>.</p><pre class="source" tabindex="0"><code>def coordPlane (A : CSpace s ≃ₗᵢ[ℝ] V) (j : Fin s) : Submodule ℝ V :=
+  LinearMap.range (A.toLinearIsometry.comp (coordIsometry j)).toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f41bd0aa62992baa">
+<h3><a href="#d-f41bd0aa62992baa">SymRestr.isPlaneDecomposition_coordPlane</a></h3>
+<pre class="source" tabindex="0"><code>theorem isPlaneDecomposition_coordPlane (A : CSpace s ≃ₗᵢ[ℝ] V) :
+    IsPlaneDecomposition (coordPlane A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76384d6ec649f075">
+<h3><a href="#d-76384d6ec649f075">SymRestr.IsPlaneRotation.exists_torusRotation</a></h3>
+<p>The rotations of the planes given by an isometry <code>A : ℂˢ → V</code> are the rotations of the coordinates of <code>ℂˢ</code>.</p><pre class="source" tabindex="0"><code>theorem IsPlaneRotation.exists_torusRotation {A : CSpace s ≃ₗᵢ[ℝ] V} {g : V ≃ₗᵢ[ℝ] V}
+    (hg : IsPlaneRotation (coordPlane A) g) :
+    ∃ t : Fin s → Circle, ∀ z, g (A z) = A (torusRotation s t z)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/PlaneRotations.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.Weights/">SymRestr.Weights</a><span class="ref muted">Mathlib.Analysis.Complex.OperatorNorm</span><span class="ref muted">Mathlib.Analysis.InnerProductSpace.Subspace</span><span class="ref muted">Mathlib.LinearAlgebra.Determinant</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.TheoremF/">SymRestr.TheoremF</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.DeferredReferenceFresh · TopComb</title>
+<meta name="description" content="Lean module TopComb.Probability.RandomGraph.DeferredReferenceFresh of TopComb. Online address availability from stable labels and final bounds">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredReferenceFresh/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Probability.RandomGraph.DeferredReferenceFresh">
+<meta property="og:description" content="Lean module TopComb.Probability.RandomGraph.DeferredReferenceFresh of TopComb. Online address availability from stable labels and final bounds">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredReferenceFresh/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Probability.RandomGraph.DeferredReferenceFresh">
+<meta name="twitter:description" content="Lean module TopComb.Probability.RandomGraph.DeferredReferenceFresh of TopComb. Online address availability from stable labels and final bounds">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DeferredReferenceFresh</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Online address availability from stable labels and final bounds</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.DeferredReferenceFresh</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceFresh.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 3 of the 4 measured in this module are used.</p><section class="declaration" data-item id="d-fbd76a0ec110e793">
+<h3><a href="#d-fbd76a0ec110e793">TopComb.RandomGraph.UnavailableTested</a></h3>
+<p>Every unavailable address belongs to a ridge already tested, using the current stable address labels.</p><pre class="source" tabindex="0"><code>def UnavailableTested (scheme : RidgeAddressScheme V A X)
+    (state : RefState V A X) (avail : Finset A) : Prop :=
+  ∀ addr ∉ avail, ∃ S ∈ state.oracle.breadth.tested, ∃ a aux,
+    scheme.address state.data.labels S = some (a,aux) ∧ (addr=a ∨ addr=aux)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceFresh.lean#L20">Source · L20 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2267">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d8d3e23cf653b283">
+<h3><a href="#d-d8d3e23cf653b283">TopComb.RandomGraph.referenceBound_of_final</a></h3>
+<p>Propagate a final-state bound backwards through stable assignments, provided the auxiliary structural label invariant is maintained forward.</p><pre class="source" tabindex="0"><code>theorem referenceBound_of_final (scheme : RidgeAddressScheme V A X) (d : ℕ)
+    (G : SimpleGraph V) (fallback : A) (Extra Bound : RefState V A X → Prop)
+    (hextra : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next → Extra next)
+    (hback : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next → Bound next → Bound state)
+    (fuel : ℕ) (state : RefState V A X) (hv : ReferenceValid G d state) (hx : Extra state)
+    (hb : Bound (referenceRun scheme d G fallback fuel state)) : Bound state</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceFresh.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2271">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-802bbe30dee47bfd">
+<h3><a href="#d-802bbe30dee47bfd">TopComb.RandomGraph.referenceNext_tested</a></h3>
+<p>Exact tested-ridge set after one chosen actual reference block.</p><pre class="source" tabindex="0"><code>theorem referenceNext_tested (scheme : RidgeAddressScheme V A X) (d : ℕ)
+    (G : SimpleGraph V) (fallback : A) (state next : RefState V A X)
+    (hv : ReferenceValid G d state) (hn : referenceNext scheme d G fallback state=some next)
+    (S : Finset V) (l : List (Finset V))
+    (hp : state.data.nextPending d state.oracle=S::l) :
+    next.oracle.breadth.tested = insert S state.oracle.breadth.tested</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceFresh.lean#L48">Source · L48 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2275">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-e33a8d3c6fed9563">
+<h3><a href="#d-e33a8d3c6fed9563">TopComb.RandomGraph.referenceAddressOK_of_finalBound</a></h3>
+<p>Stable labels and a finite final bound suffice for the actual reference scheduler to never fail the online address guards. Extra is the structural label invariant, Bound is the finite seed/depth/group bound.</p><pre class="source" tabindex="0"><code>theorem referenceAddressOK_of_finalBound (scheme : RidgeAddressScheme V A X) (d : ℕ)
+    (G : SimpleGraph V) (fallback : A) (Extra Bound : RefState V A X → Prop)
+    (hextra : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next → Extra next)
+    (hback : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next → Bound next → Bound state)
+    (haddress : ∀ state, ReferenceValid G d state → Extra state → Bound state →
+      ∀ S ∈ state.data.nextPending d state.oracle,
+      ∃ a aux, scheme.address state.data.labels S=some (a,aux) ∧ a≠aux ∧
+        ∀ T ∈ state.oracle.breadth.tested, ∀ b c,
+          scheme.address state.data.labels T=some (b,c) →
+          a≠b ∧ a≠c ∧ aux≠b ∧ aux≠c)
+    (hstable : ∀ state next, ReferenceValid G d state → Extra state →
+      referenceNext scheme d G fallback state=some next →
+      ∀ S, scheme.address state.data.labels S ≠ none →
+        scheme.address next.data.labels S=scheme.address state.data.labels S)
+    (fuel : ℕ) (avail : Finset A) (state : RefState V A X)
+    (hv : ReferenceValid G d state) (hx : Extra state)
+    (hused : UnavailableTested scheme state avail)
+    (hb : Bound (referenceRun scheme d G fallback fuel state)) :
+    referenceAddressOK scheme d G fuel avail state</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceFresh.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2279">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-f8ea379e8727070f">
+<h3><a href="#d-f8ea379e8727070f">TopComb.RandomGraph.referenceRun_invariant</a></h3>
+<p>Any invariant preserved at a genuine reference block holds at the end of the complete reference schedule.</p><pre class="source" tabindex="0"><code>theorem referenceRun_invariant (scheme : RidgeAddressScheme V A X) (d : ℕ)
+    (G : SimpleGraph V) (fallback : A) (Inv : RefState V A X → Prop)
+    (hstep : ∀ state next, ReferenceValid G d state → Inv state →
+      referenceNext scheme d G fallback state=some next → Inv next)
+    (fuel : ℕ) (state : RefState V A X) (hv : ReferenceValid G d state) (hi : Inv state) :
+    ReferenceValid G d (referenceRun scheme d G fallback fuel state) ∧
+      Inv (referenceRun scheme d G fallback fuel state)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredReferenceFresh.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L2283">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/random-flag-complexes/">The subcritical collapse phase of random flag complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredReferenceSchedule/">TopComb.Probability.RandomGraph.DeferredReferenceSchedule</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredReferenceCounts/">TopComb.Probability.RandomGraph.DeferredReferenceCounts</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredReferenceReached/">TopComb.Probability.RandomGraph.DeferredReferenceReached</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.NewmanFlagPhaseFull/">TopComb.Probability.RandomGraph.NewmanFlagPhaseFull</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

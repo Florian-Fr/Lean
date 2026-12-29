@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StellarMoves.DerivedFlips · TopComb</title>
+<meta name="description" content="Lean module TopComb.StellarMoves.DerivedFlips of TopComb. Barycentric subdivisions and subdivisions of edges. Let Δ&#39; be the subdivision of a finite complex Δ at an edge.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.StellarMoves.DerivedFlips/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StellarMoves.DerivedFlips">
+<meta property="og:description" content="Lean module TopComb.StellarMoves.DerivedFlips of TopComb. Barycentric subdivisions and subdivisions of edges. Let Δ&#39; be the subdivision of a finite complex Δ at an edge.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.StellarMoves.DerivedFlips/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StellarMoves.DerivedFlips">
+<meta name="twitter:description" content="Lean module TopComb.StellarMoves.DerivedFlips of TopComb. Barycentric subdivisions and subdivisions of edges. Let Δ&#39; be the subdivision of a finite complex Δ at an edge.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DerivedFlips</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Barycentric subdivisions and subdivisions of edges</h1>
+<div class="chips"><a href="../../topics/pl-manifolds/" class="method">PL maps and manifolds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>Δ'</code> be the subdivision of a finite complex <code>Δ</code> at an edge. This file shows that the barycentric subdivisions of <code>Δ</code> and <code>Δ'</code> are connected, through flag complexes, by subdivisions of edges and their inverses. The complex <code>Δ</code> is not assumed to be a flag complex.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StellarMoves.DerivedFlips</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7818d50ed62ea935">
+<h3><a href="#d-7818d50ed62ea935">TopComb.StellarMoves.FlipVertex</a></h3>
+<p>The vertices of the complexes between the two barycentric subdivisions; the vertex <code>extra</code> is used for the subdivisions.</p><pre class="source" tabindex="0"><code>inductive FlipVertex (ι : Type*)
+  | face (X : Finset ι)
+  | center (G : Finset ι)
+  | side (t : Bool) (G : Finset ι)
+  | extra
+  deriving DecidableEq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5f70c7618644245f">
+<h3><a href="#d-5f70c7618644245f">TopComb.StellarMoves.FlipVertex.rel</a></h3>
+<p>The relation that generates the graphs. The relation <code>A t H G</code> says that the pair of the vertices <code>face (H ∪ {c t})</code> and <code>center G</code> is no edge and, for <code>H ≠ G</code>, that <code>side t H</code> and <code>side t G</code> are joined. The relation <code>B t H G</code> decides for <code>H ⊂ G</code> between the edge from <code>center H</code> to <code>side t G</code> and the edge from <code>center G</code> to <code>side t H</code>.</p><pre class="source" tabindex="0"><code>def rel (c : Bool → ι) (A B : Bool → Finset ι → Finset ι → Prop) :
+    FlipVertex ι → FlipVertex ι → Prop
+  | face X, face Y =&gt; X ⊆ Y
+  | face X, center G =&gt; X ⊆ G ∨ ∃ t H, X = insert (c t) H ∧ H ⊆ G ∧ ¬ A t H G
+  | face X, side t G =&gt; X ⊆ insert (c t) G
+  | center H, center G =&gt; H ⊆ G
+  | center H, side t G =&gt; H = G ∨ (G ⊂ H ∧ ¬ B t G H) ∨ (H ⊂ G ∧ B t H G)
+  | side t H, side t&#39; G =&gt; t = t&#39; ∧ H ⊂ G ∧ A t H G
+  | _, _ =&gt; False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae50bdf8373af763">
+<h3><a href="#d-ae50bdf8373af763">TopComb.StellarMoves.FlipVertex.graph</a></h3>
+<p>The graph for the relations <code>A</code> and <code>B</code>.</p><pre class="source" tabindex="0"><code>def graph (c : Bool → ι) (A B : Bool → Finset ι → Finset ι → Prop) : SimpleGraph (FlipVertex ι) :=
+  .fromRel (rel c A B)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a2677008d8d2e98">
+<h3><a href="#d-2a2677008d8d2e98">TopComb.StellarMoves.FlipVertex.support</a></h3>
+<p>The vertices that occur: the vertex <code>side t G</code> occurs if <code>A t G G</code> holds.</p><pre class="source" tabindex="0"><code>def support (c : Bool → ι) (Δ : PreAbstractSimplicialComplex ι)
+    (A : Bool → Finset ι → Finset ι → Prop) : Set (FlipVertex ι) := {v | match v with
+  | face X =&gt; X ∈ Δ ∧ ¬ (c false ∈ X ∧ c true ∈ X)
+  | center G =&gt; c false ∉ G ∧ c true ∉ G ∧ insert (c false) (insert (c true) G) ∈ Δ
+  | side t G =&gt; c false ∉ G ∧ c true ∉ G ∧ insert (c false) (insert (c true) G) ∈ Δ ∧ A t G G
+  | extra =&gt; False}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-07f3d78687d406c2">
+<h3><a href="#d-07f3d78687d406c2">TopComb.StellarMoves.FlipVertex.insert_eq_insert_iff&#39;</a></h3>
+<pre class="source" tabindex="0"><code>theorem insert_eq_insert_iff&#39; {a : ι} {H K : Finset ι} (hH : a ∉ H) (hK : a ∉ K) :
+    insert a H = insert a K ↔ H = K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L90">Source · L90 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-178835e5f00971a7">
+<h3><a href="#d-178835e5f00971a7">TopComb.StellarMoves.FlipVertex.adj_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem adj_iff {u w : FlipVertex ι} :
+    (graph c A B).Adj u w ↔ u ≠ w ∧ (rel c A B u w ∨ rel c A B w u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc835214eae38627">
+<h3><a href="#d-dc835214eae38627">TopComb.StellarMoves.FlipVertex.cases_of_ssubset</a></h3>
+<p>The position of a set relative to two nested sets.</p><pre class="source" tabindex="0"><code>theorem cases_of_ssubset {H G : Finset ι} (hHG : H ⊂ G) (K : Finset ι) :
+    K = G ∨ K = H ∨ G ⊂ K ∨ (H ⊂ K ∧ K ⊂ G) ∨ K ⊂ H ∨ (¬ K ⊆ G ∧ ¬ G ⊆ K) ∨
+      (K ⊂ G ∧ ¬ K ⊆ H ∧ ¬ H ⊆ K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ea3a65e30c5e01e">
+<h3><a href="#d-7ea3a65e30c5e01e">TopComb.StellarMoves.FlipVertex.insert_eq_insert_side_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem insert_eq_insert_side_iff (hc : c false ≠ c true) {t t&#39; : Bool} {H K : Finset ι}
+    (hH : ∀ t, c t ∉ H) (hK : ∀ t, c t ∉ K) :
+    insert (c t) H = insert (c t&#39;) K ↔ t&#39; = t ∧ K = H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b451dd67fc650ca">
+<h3><a href="#d-4b451dd67fc650ca">TopComb.StellarMoves.FlipVertex.rel_face_center</a></h3>
+<pre class="source" tabindex="0"><code>theorem rel_face_center {t : Bool} {H K : Finset ι} (hc : c false ≠ c true)
+    (hH : ∀ t, c t ∉ H) (hK : ∀ t, c t ∉ K) :
+    (insert (c t) H ⊆ K ∨ ∃ t&#39; H&#39;, insert (c t) H = insert (c t&#39;) H&#39; ∧ H&#39; ⊆ K ∧ ¬ A t&#39; H&#39; K) ↔
+      H ⊆ K ∧ ¬ A t H K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9ce577689e9e41e">
+<h3><a href="#d-f9ce577689e9e41e">TopComb.StellarMoves.FlipVertex.insert_side_mem</a></h3>
+<pre class="source" tabindex="0"><code>theorem insert_side_mem (hc : c false ≠ c true) {H : Finset ι}
+    (hH : insert (c false) (insert (c true) H) ∈ Δ) (hHc : ∀ t, c t ∉ H) (t : Bool) :
+    face (insert (c t) H) ∈ support c Δ A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89413c9c145b3710">
+<h3><a href="#d-89413c9c145b3710">TopComb.StellarMoves.FlipVertex.rel_update</a></h3>
+<pre class="source" tabindex="0"><code>theorem rel_update (hc : c false ≠ c true) {t : Bool} {H G : Finset ι} (hH : ∀ t, c t ∉ H)
+    (hG : ∀ t, c t ∉ G) (X L : Finset ι) :
+    ((X ⊆ L ∨ ∃ t H, X = insert (c t) H ∧ H ⊆ L ∧ ¬ A t H L) ∧
+      (X = insert (c t) H → ¬ L = G)) ↔ X ⊆ L ∨ ∃ t₁ H₁, X = insert (c t₁) H₁ ∧ H₁ ⊆ L ∧
+        ¬ (A t₁ H₁ L ∨ t₁ = t ∧ H₁ = H ∧ L = G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0c61e7cf21522a5b">
+<h3><a href="#d-0c61e7cf21522a5b">TopComb.StellarMoves.FlipVertex.side_flip</a></h3>
+<p>The exchange of the edge between <code>face (H ∪ {c t})</code> and <code>center G</code> for the edge between <code>side t H</code> and <code>side t G</code>.</p><pre class="source" tabindex="0"><code>theorem side_flip (hc : c false ≠ c true) {t : Bool} {H G : Finset ι} (hHG : H ⊂ G)
+    (hG : center G ∈ support c Δ A) (hdiag : ∀ t G, center G ∈ support c Δ A → A t G G)
+    (hA : ¬ A t H G) (hB : ¬ B t H G)
+    (hA&#39; : ∀ t&#39; H&#39; G&#39;, A&#39; t&#39; H&#39; G&#39; ↔ A t&#39; H&#39; G&#39; ∨ (t&#39; = t ∧ H&#39; = H ∧ G&#39; = G))
+    (h1 : ∀ K, center K ∈ support c Δ A → G ⊂ K → A t H K ∧ A t G K ∧ B t H K ∧ B t G K)
+    (h2 : ∀ K, H ⊂ K → K ⊂ G → A t K G ∧ B t K G ∧ ¬ A t H K ∧ ¬ B t H K)
+    (h3 : ∀ J, J ⊂ H → ¬ A t J G ∧ ¬ A t J H ∧ ¬ B t J G ∧ ¬ B t J H) :
+    EdgeConnected b ((graph c A B).supportedCliqueComplex (support c Δ A))
+      ((graph c A&#39; B).supportedCliqueComplex (support c Δ A))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-308f19a9c36cb510">
+<h3><a href="#d-308f19a9c36cb510">TopComb.StellarMoves.FlipVertex.center_flip</a></h3>
+<p>The exchange of the edge between <code>side t H</code> and <code>center G</code> for the edge between <code>center H</code> and <code>side t G</code>.</p><pre class="source" tabindex="0"><code>theorem center_flip (hc : c false ≠ c true) {t : Bool} {H G : Finset ι} (hHG : H ⊂ G)
+    (hG : center G ∈ support c Δ A) (hdiag : ∀ t G, center G ∈ support c Δ A → A t G G)
+    (hA : A t H G) (hB : ¬ B t H G)
+    (hB&#39; : ∀ t&#39; H&#39; G&#39;, B&#39; t&#39; H&#39; G&#39; ↔ B t&#39; H&#39; G&#39; ∨ (t&#39; = t ∧ H&#39; = H ∧ G&#39; = G))
+    (h1 : ∀ K, center K ∈ support c Δ A → G ⊂ K → A t H K ∧ A t G K ∧ B t H K ∧ B t G K)
+    (h2 : ∀ K, H ⊂ K → K ⊂ G → A t K G ∧ B t K G ∧ ¬ A t H K ∧ ¬ B t H K)
+    (h3 : ∀ J, J ⊂ H → ¬ A t J G ∧ ¬ A t J H ∧ ¬ B t J G ∧ ¬ B t J H) :
+    EdgeConnected b ((graph c A B).supportedCliqueComplex (support c Δ A))
+      ((graph c A B&#39;).supportedCliqueComplex (support c Δ A))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa15cf56b84e7016">
+<h3><a href="#d-aa15cf56b84e7016">TopComb.StellarMoves.FlipVertex.insert_side</a></h3>
+<p>The insertion of the vertex <code>side t G</code> is the subdivision of the edge between <code>face (G ∪ {c t})</code> and <code>center G</code>.</p><pre class="source" tabindex="0"><code>theorem insert_side (hc : c false ≠ c true) {t : Bool} {G : Finset ι}
+    (hG : center G ∈ support c Δ A) (hdiag : ∀ t H G, A t H G → H = G) (hA : ¬ A t G G)
+    (hB : ∀ t H G, ¬ B t H G)
+    (hA&#39; : ∀ t&#39; H&#39; G&#39;, A&#39; t&#39; H&#39; G&#39; ↔ A t&#39; H&#39; G&#39; ∨ (t&#39; = t ∧ H&#39; = G ∧ G&#39; = G)) :
+    EdgeConnected b ((graph c A B).supportedCliqueComplex (support c Δ A))
+      ((graph c A&#39; B).supportedCliqueComplex (support c Δ A&#39;))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa2695a250acbf40">
+<h3><a href="#d-fa2695a250acbf40">TopComb.StellarMoves.FlipVertex.stateA</a></h3>
+<p>The relation <code>A</code> after the insertion of the vertices <code>side t G</code> with <code>(t, G) ∈ I</code> and the exchanges for the triples in <code>D</code>.</p><pre class="source" tabindex="0"><code>def stateA (I : Finset (Bool × Finset ι)) (D : Finset (Bool × Finset ι × Finset ι)) (t : Bool)
+    (H G : Finset ι) : Prop := (H = G ∧ (t, G) ∈ I) ∨ (t, H, G) ∈ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L506">Source · L506 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b538c5de40f183a">
+<h3><a href="#d-4b538c5de40f183a">TopComb.StellarMoves.FlipVertex.stateB</a></h3>
+<p>The relation <code>B</code> after the exchanges for the triples in <code>D</code>.</p><pre class="source" tabindex="0"><code>def stateB (D : Finset (Bool × Finset ι × Finset ι)) (t : Bool) (H G : Finset ι) : Prop :=
+  (t, H, G) ∈ D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L510">Source · L510 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-02caaf918f568692">
+<h3><a href="#d-02caaf918f568692">TopComb.StellarMoves.FlipVertex.stateComplex</a></h3>
+<p>The clique complex of the graph for the relations <code>A</code> and <code>B</code>.</p><pre class="source" tabindex="0"><code>def stateComplex (c : Bool → ι) (Δ : PreAbstractSimplicialComplex ι)
+    (A B : Bool → Finset ι → Finset ι → Prop) : PreAbstractSimplicialComplex (FlipVertex ι) :=
+  (graph c A B).supportedCliqueComplex (support c Δ A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L514">Source · L514 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c056402ab27cd0c">
+<h3><a href="#d-3c056402ab27cd0c">TopComb.StellarMoves.FlipVertex.edgeConnected_insert_sides</a></h3>
+<p>The insertion of all vertices <code>side t G</code> with <code>(t, G) ∈ I</code>.</p><pre class="source" tabindex="0"><code>theorem edgeConnected_insert_sides (hc : c false ≠ c true) (I : Finset (Bool × Finset ι))
+    (hI : ∀ p ∈ I, center p.2 ∈ support c Δ (stateA ∅ ∅)) :
+    EdgeConnected b (stateComplex c Δ (stateA ∅ ∅) (stateB ∅))
+      (stateComplex c Δ (stateA I ∅) (stateB ∅))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L519">Source · L519 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9d059c31e308651">
+<h3><a href="#d-e9d059c31e308651">TopComb.StellarMoves.FlipVertex.edgeConnected_flips</a></h3>
+<p>The exchanges for a set <code>D</code> of triples that contains with <code>(t, H, G)</code> all triples which come before it.</p><pre class="source" tabindex="0"><code>theorem edgeConnected_flips (hc : c false ≠ c true) {I : Finset (Bool × Finset ι)}
+    (hI : ∀ t G, center G ∈ support c Δ (stateA ∅ ∅) → (t, G) ∈ I)
+    (D : Finset (Bool × Finset ι × Finset ι))
+    (hD : ∀ t H G, (t, H, G) ∈ D → H ⊂ G ∧ center G ∈ support c Δ (stateA ∅ ∅))
+    (hinv : ∀ t H G, (t, H, G) ∈ D → ∀ t&#39; H&#39; G&#39;, H&#39; ⊂ G&#39; →
+      center G&#39; ∈ support c Δ (stateA ∅ ∅) →
+      (G.card &lt; G&#39;.card ∨ (G.card = G&#39;.card ∧ H.card &lt; H&#39;.card)) → (t&#39;, H&#39;, G&#39;) ∈ D) :
+    EdgeConnected b (stateComplex c Δ (stateA I ∅) (stateB ∅))
+      (stateComplex c Δ (stateA I D) (stateB D))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L544">Source · L544 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bded699caa57e935">
+<h3><a href="#d-bded699caa57e935">TopComb.StellarMoves.faceChains</a></h3>
+<p>The complex of the chains of faces of <code>Δ</code>, with the faces as vertices: the image of the barycentric subdivision in the type of all finite sets.</p><pre class="source" tabindex="0"><code>def _root_.TopComb.StellarMoves.faceChains (Δ : PreAbstractSimplicialComplex ι) :
+    PreAbstractSimplicialComplex (Finset ι) :=
+  (SimpleGraph.fromRel fun X Y : Finset ι =&gt; X ⊆ Y).supportedCliqueComplex {X | X ∈ Δ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L660">Source · L660 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2fb9dd3473cca09a">
+<h3><a href="#d-2fb9dd3473cca09a">TopComb.StellarMoves.FlipVertex.map_supportedCliqueComplex</a></h3>
+<p>The image of a clique complex under an injective relabeling.</p><pre class="source" tabindex="0"><code>theorem map_supportedCliqueComplex {α β : Type*} [DecidableEq β] {G : SimpleGraph α}
+    {G&#39; : SimpleGraph β} {S : Set α} {T : Set β} {f : α → β} (hf : S.InjOn f) (hT : f &#39;&#39; S = T)
+    (h : ∀ u ∈ S, ∀ w ∈ S, u ≠ w → (G.Adj u w ↔ G&#39;.Adj (f u) (f w))) :
+    (G.supportedCliqueComplex S).map f = G&#39;.supportedCliqueComplex T</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L665">Source · L665 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e870c04ea77d8f8">
+<h3><a href="#d-7e870c04ea77d8f8">TopComb.StellarMoves.FlipVertex.coarse</a></h3>
+<p>The faces of <code>Δ</code> for the vertices of the first complex.</p><pre class="source" tabindex="0"><code>def coarse (c : Bool → ι) : FlipVertex ι → Finset ι
+  | face X =&gt; X
+  | center G =&gt; insert (c false) (insert (c true) G)
+  | _ =&gt; ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L688">Source · L688 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c780077b7484f064">
+<h3><a href="#d-c780077b7484f064">TopComb.StellarMoves.FlipVertex.fine</a></h3>
+<p>The faces of the subdivision with the vertex <code>v</code> for the vertices of the last complex.</p><pre class="source" tabindex="0"><code>def fine (c : Bool → ι) (v : ι) : FlipVertex ι → Finset ι
+  | face X =&gt; X
+  | center G =&gt; insert v G
+  | side t G =&gt; insert v (insert (c t) G)
+  | extra =&gt; ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L694">Source · L694 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48d15e0fa64ac9c1">
+<h3><a href="#d-48d15e0fa64ac9c1">TopComb.StellarMoves.FlipVertex.side_notMem_support</a></h3>
+<pre class="source" tabindex="0"><code>theorem side_notMem_support (t : Bool) (G : Finset ι) : side t G ∉ support c Δ (stateA ∅ ∅)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L700">Source · L700 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13103ad860e87b0b">
+<h3><a href="#d-13103ad860e87b0b">TopComb.StellarMoves.FlipVertex.injOn_coarse</a></h3>
+<pre class="source" tabindex="0"><code>theorem injOn_coarse (hc : c false ≠ c true) :
+    (support c Δ (stateA ∅ ∅)).InjOn (coarse c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L705">Source · L705 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ec122b74a55c344">
+<h3><a href="#d-0ec122b74a55c344">TopComb.StellarMoves.FlipVertex.map_coarse</a></h3>
+<p>The first complex is the barycentric subdivision of <code>Δ</code>.</p><pre class="source" tabindex="0"><code>theorem map_coarse (hc : c false ≠ c true) :
+    (stateComplex c Δ (stateA ∅ ∅) (stateB ∅)).map (coarse c) = faceChains Δ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L727">Source · L727 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a525e488854b97fc">
+<h3><a href="#d-a525e488854b97fc">TopComb.StellarMoves.FlipVertex.map_fine</a></h3>
+<p>The last complex is the barycentric subdivision of the subdivision of <code>Δ</code>.</p><pre class="source" tabindex="0"><code>theorem map_fine (hc : c false ≠ c true) {v : ι} (hv : ({v} : Finset ι) ∉ Δ)
+    (hA : ∀ t H G, H ⊆ G → center G ∈ support c Δ (stateA ∅ ∅) → A t H G)
+    (hB : ∀ t H G, H ⊂ G → center G ∈ support c Δ (stateA ∅ ∅) → B t H G) :
+    (support c Δ A).InjOn (fine c v) ∧ (stateComplex c Δ A B).map (fine c v) =
+      faceChains (stellarSubdivision Δ {c false, c true} v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L798">Source · L798 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40026859e47fd054">
+<h3><a href="#d-40026859e47fd054">TopComb.StellarMoves.sameEdgeType_faceChains</a></h3>
+<p>Subdivisions of edges and barycentric subdivisions. The barycentric subdivisions of a finite complex and of its subdivision at an edge are connected by subdivisions of edges and their inverses, and all complexes of the sequence are flag complexes.</p><pre class="source" tabindex="0"><code>theorem _root_.TopComb.StellarMoves.sameEdgeType_faceChains [Countable ι] (hΔ : Δ.faces.Finite)
+    {a a&#39; v : ι} (ha : a ≠ a&#39;) (hv : ({v} : Finset ι) ∉ Δ) :
+    SameEdgeType b (faceChains Δ) (faceChains (stellarSubdivision Δ {a, a&#39;} v))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/StellarMoves/DerivedFlips.lean#L972">Source · L972 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/FlagStellarMoves.lean#L41">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StellarMoves.CliqueFlips/">TopComb.StellarMoves.CliqueFlips</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.StellarMoves.BarycentricEdges/">TopComb.StellarMoves.BarycentricEdges</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

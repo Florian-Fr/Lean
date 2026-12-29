@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.KneserProducts.Rank · TopComb</title>
+<meta name="description" content="Lean module TopComb.KneserProducts.Rank of TopComb. The alternation bound for arbitrary ranks. For rank p q, first force a monochromatic q-matching in the restrictions given by a tuple of threshold sets.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.KneserProducts.Rank/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.KneserProducts.Rank">
+<meta property="og:description" content="Lean module TopComb.KneserProducts.Rank of TopComb. The alternation bound for arbitrary ranks. For rank p q, first force a monochromatic q-matching in the restrictions given by a tuple of threshold sets.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.KneserProducts.Rank/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.KneserProducts.Rank">
+<meta name="twitter:description" content="Lean module TopComb.KneserProducts.Rank of TopComb. The alternation bound for arbitrary ranks. For rank p q, first force a monochromatic q-matching in the restrictions given by a tuple of threshold sets.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Rank</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The alternation bound for arbitrary ranks</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For rank <code>p q</code>, first force a monochromatic <code>q</code>-matching in the restrictions given by a tuple of threshold sets. Color such tuples by the resulting color and take a monochromatic <code>p</code>-matching of them. The disjointness of the outer sets allows the inner matchings to be combined.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.KneserProducts.Rank</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-faf4d0025f9b354a">
+<h3><a href="#d-faf4d0025f9b354a">TopComb.KneserProducts.Forces</a></h3>
+<p>Monochromatic matchings forced by the ordered alternation estimates.</p><pre class="source" tabindex="0"><code>def Forces (ι : Type) (r c : ℕ) : Prop :=
+  ∀ (X : ι → Type) [∀ i, Fintype (X i)] [∀ i, LinearOrder (X i)]
+    (F : Families X), (∀ i, ∅ ∉ F i) →
+    (∀ i, (r - 1) * c &lt; Fintype.card (X i) - orderAlternation r 0 (F i)) →
+    ∀ f : Tuple X → ℕ, (∀ x, Member F x → f x &lt; c) →
+      ∃ z : Fin r → Tuple X, (∀ j, Member F (z j)) ∧ Matching z ∧ ∀ j k, f (z j) = f (z k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2cc0980692a8a3ae">
+<h3><a href="#d-2cc0980692a8a3ae">TopComb.KneserProducts.forces_prime</a></h3>
+<pre class="source" tabindex="0"><code>lemma forces_prime [Fintype ι] [Nonempty ι] (hp : p.Prime) : Forces ι p c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-947367afa1e47b76">
+<h3><a href="#d-947367afa1e47b76">TopComb.KneserProducts.Forces.local_matching</a></h3>
+<pre class="source" tabindex="0"><code>lemma Forces.local_matching [∀ i, Fintype (X i)] [∀ i, LinearOrder (X i)]
+    (force : Forces ι q c) {F : Families X} (ne : ∀ i, ∅ ∉ F i)
+    (f : Tuple X → ℕ) (lt : ∀ x, Member F x → f x &lt; c)
+    {U : Tuple X} (m : Member (fun i =&gt; threshold q c (F i)) U) :
+    ∃ z : Fin q → Tuple X, (∀ j, Member F (z j)) ∧ (∀ j i, z j i ⊆ U i) ∧
+      Matching z ∧ ∀ j k, f (z j) = f (z k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-066f38552102b018">
+<h3><a href="#d-066f38552102b018">TopComb.KneserProducts.Forces.mul</a></h3>
+<pre class="source" tabindex="0"><code>lemma Forces.mul (a : Forces ι p c) (b : Forces ι q c) (hp : 2 ≤ p) (hq : 2 ≤ q) :
+    Forces ι (p * q) c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57570189ebbafda0">
+<h3><a href="#d-57570189ebbafda0">TopComb.KneserProducts.forces</a></h3>
+<pre class="source" tabindex="0"><code>theorem forces [Fintype ι] [Nonempty ι] (hr : 2 ≤ r) : Forces ι r c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean#L123">Source · L123 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/KneserProducts.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4e0a3aad53375171">
+<h3><a href="#d-4e0a3aad53375171">TopComb.KneserProducts.Proper.alternation</a></h3>
+<p>Ordered and unordered alternation estimates for every number of factors.</p><pre class="source" tabindex="0"><code>theorem Proper.alternation [Fintype ι] [Nonempty ι] [∀ i, Fintype (X i)] {F : Families X}
+    {f : Tuple X → ℕ} (col : Proper r c F f) (hr : 2 ≤ r) (ne : ∀ i, ∅ ∉ F i) :
+    ∃ i, Fintype.card (X i) - alternationNumber r 0 (F i) ≤ (r - 1) * c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/KneserProducts/Rank.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/KneserProducts.lean#L28">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.KneserProducts.Prime/">TopComb.KneserProducts.Prime</a><a class="ref" href="../../modules/TopComb.KneserProducts.Threshold/">TopComb.KneserProducts.Threshold</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.KneserProducts.Categorical/">TopComb.KneserProducts.Categorical</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

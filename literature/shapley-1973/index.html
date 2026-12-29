@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On balanced games without side payments · TopComb</title>
+<meta name="description" content="Every balanced game without side payments has a nonempty core, that is, a feasible payoff vector that no coalition can improve for all its members. Results from “On balanced games without side payments” (Lloyd S. Shapley, 1973), formalized in Lean.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/literature/shapley-1973/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="On balanced games without side payments">
+<meta property="og:description" content="Every balanced game without side payments has a nonempty core, that is, a feasible payoff vector that no coalition can improve for all its members. Results from “On balanced games without side payments” (Lloyd S. Shapley, 1973), formalized in Lean.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/literature/shapley-1973/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="On balanced games without side payments">
+<meta name="twitter:description" content="Every balanced game without side payments has a nonempty core, that is, a feasible payoff vector that no coalition can improve for all its members. Results from “On balanced games without side payments” (Lloyd S. Shapley, 1973), formalized in Lean.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+<link rel="stylesheet" href="../../static/temml.css">
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/" aria-current="page">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="wrap page">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../papers/">Papers</a><span aria-hidden="true">/</span><a href="../../papers/#fair-division">Mass partitions and fair division</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Shapley 1973</span></nav>
+<article class="statement-page">
+<span class="eyebrow">Paper &nbsp; · &nbsp; 1973</span>
+<h1>On balanced games without side payments</h1>
+<p class="authors">Lloyd S. Shapley</p>
+<p class="citation caption">Mathematical Programming (T. C. Hu and S. M. Robinson, eds.), Academic Press, New York, 261–290 (1973). Formalized in this collection; the authors of the paper were not involved.</p>
+<p class="lead">Every balanced game without side payments has a nonempty core, that is, a feasible payoff vector that no coalition can improve for all its members. The proof goes through covering theorems for the simplex.</p>
+<p class="lead">The tool is a generalization of Sperner's lemma in which the vertices of a triangulation are labeled by faces of the simplex instead of vertices. It gives the KKMS theorem, a covering theorem with one closed set for every face. The numbering below is that of the technical report of 1972.</p>
+<div class="actions"><a class="btn" href="https://www.sciencedirect.com/science/article/pii/B9780123583505500129">Read paper ↗</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/literature/shapley-1973/README.md">Page in the repository ↗</a></div>
+<div class="status-line" id="coverage"><b>3 of 6 main results are formalized</b>
+<a href="#differences">5 differences from the paper</a></div>
+<h2 id="main-results">Main results</h2>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem 7.2 <span class="thm-title">Generalized Sperner lemma</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">Every vertex of a triangulation of the simplex on <math alttext="\{1,\dots,n\}"><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math> is labeled by a nonempty set of indices, and the labels of the vertices in the face <math alttext="S"><mi>S</mi></math> are contained in <span class="nb"><math alttext="S"><mi>S</mi></math>.</span> Then for every choice of positive weights <math alttext="\pi"><mi>π</mi></math> some cell of the triangulation has a <span class="nb"><math alttext="\pi"><mi>π</mi></math>-</span>balanced set of labels.</p>
+<p class="how">The formal statement is for all polytopes. If every vertex of a triangulation is sent to a point of the smallest face that contains it, then every point of the polytope lies in the convex hull of the images of the vertices of some simplex. For the theorem the label <math alttext="S"><mi>S</mi></math> is replaced by a point in the interior of the face <span class="nb"><math alttext="S"><mi>S</mi></math>,</span> given by <span class="nb"><math alttext="\pi"><mi>π</mi></math>.</span></p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem exists_mem_convexHull_image {P : Set E} (hP : Convex.IsPolytope P)
+    {T : SimplicialComplex ℝ E} (hT : Triangulates T P) {g : E → E}
+    (hg : ∀ t ∈ T.faces, ∀ v ∈ t, g v ∈ Convex.minimalFace P v) {p : E} (hp : p ∈ P) :
+    ∃ t ∈ T.faces, p ∈ convexHull ℝ (g &#39;&#39; (t : Set E))</code></pre>
+<p class="caption"><a href="../../modules/TopComb.Polytope.ColorfulKomiya/#d-d4eef88ef3a2106f">TopComb.Polytope.exists_mem_convexHull_image →</a></p></details></section>
+<section class="thm formalized">
+<div class="thm-head"><h3>Theorem 7.3 <span class="thm-title">KKMS theorem</span></h3><span class="badge formalized">✓ Formalized</span></div>
+<p class="st">For every nonempty <math alttext="S\subseteq\{1,\dots,n\}"><mrow><mi>S</mi><mo>⊆</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow></math> a closed set <math alttext="C_S"><msub><mi>C</mi><mi>S</mi></msub></math> in the simplex is given, such that every face <math alttext="T"><mi>T</mi></math> is covered by the sets <math alttext="C_S"><msub><mi>C</mi><mi>S</mi></msub></math> with <span class="nb"><math alttext="S\subseteq T"><mrow><mi>S</mi><mo>⊆</mo><mi>T</mi></mrow></math>.</span> Then for all positive weights <math alttext="\pi"><mi>π</mi></math> there is a <span class="nb"><math alttext="\pi"><mi>π</mi></math>-</span>balanced family of sets <math alttext="S"><mi>S</mi></math> for which the sets <math alttext="C_S"><msub><mi>C</mi><mi>S</mi></msub></math> have a common point.</p>
+<p class="how">The first two statements are the case of ordinary balance; they also bound the number of members of the family by <span class="nb"><math alttext="n"><mi>n</mi></math>.</span> The third one, for polytopes, contains the case of all weights.</p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem closed_kkms_balanced_subfamily (A : Finset (Fin (k + 1)) → Set (SE k))
+    (hc : ∀ T, T.Nonempty → IsClosed (A T)) (hcov : IsKKMSCover A) :
+    ∃ (C : Finset (Finset (Fin (k + 1)))) (w : Finset (Fin (k + 1)) → ℝ) (x : SE k),
+      C.Nonempty ∧ C.card ≤ k + 1 ∧ x ∈ simplexP k ∧
+      (∀ T ∈ C, T.Nonempty ∧ 0 &lt; w T ∧ x ∈ A T) ∧
+      ∀ j : Fin (k + 1), ∑ T ∈ C with j ∈ T, w T = 1</code></pre>
+<p class="caption"><a href="../../modules/ColorfulKomiya.BalancedCoalitions/#d-3543c65eb48bb60a">ColorfulKomiya.closed_kkms_balanced_subfamily →</a></p></details></section>
+<section class="thm corrected">
+<div class="thm-head"><h3>Theorem 3.1 <span class="thm-title">Scarf's theorem</span></h3><span class="badge corrected">✓ Formalized with a correction</span></div>
+<p class="st">Every balanced game without side payments has a nonempty core.</p>
+<p class="how">The condition that all players together can achieve exactly the feasible vectors and the vectors below them, up to closure, is added. The paper mentions it as (2.4) and assumes only that the set of feasible vectors is closed. In that generality the core can be empty, for example if the feasible vectors for two players form the two curves <math alttext="\{(-t,1/t):t&gt;0\}"><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mo separator="true">,</mo><mn>1</mn><mi>/</mi><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>t</mi><mo>&gt;</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math> and <span class="nb"><math alttext="\{(1/t,-t):t&gt;0\}"><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>t</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>t</mi><mo>&gt;</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math>.</span></p><details><summary>Lean statement</summary>
+<pre class="source" tabindex="0"><code>theorem core_nonempty_of_isBalancedGame [Fintype ι] [DecidableEq ι] [Nonempty ι]
+    {V : Finset ι → Set (ι → ℝ)} {b : ι → ℝ} (hV : IsGame V b) (hbal : IsBalancedGame V) :
+    (core V).Nonempty</code></pre>
+<p class="caption"><a href="../../modules/ColorfulKomiya.BalancedGames/#d-d45c433e0d336163">ColorfulKomiya.core_nonempty_of_isBalancedGame →</a></p></details></section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Theorem 7.1</h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">For weights <math alttext="\pi"><mi>π</mi></math> in general position the number of cells with a <span class="nb"><math alttext="\pi"><mi>π</mi></math>-</span>balanced set of labels is odd.</p>
+</section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Theorem 8.1 <span class="thm-title">Billera's theorem</span></h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">For all positive weights <span class="nb"><math alttext="\pi"><mi>π</mi></math>,</span> every <span class="nb"><math alttext="\pi"><mi>π</mi></math>-</span>balanced game without side payments has a nonempty core.</p>
+</section>
+<section class="thm not-formalized">
+<div class="thm-head"><h3>Theorem 4.1</h3><span class="badge not-formalized">Not formalized</span></div>
+<p class="st">The game of an exchange economy with production is balanced if the sets of holdings and of productions are compact and convex and the utilities are continuous and quasi-concave.</p>
+</section>
+<details class="fold" id="terms"><summary>Terms used above</summary>
+<dl class="gloss"><dt>balanced</dt><dd>A family of subsets of <math alttext="\{1,\dots,n\}"><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>n</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></math> with nonnegative weights such that for every <math alttext="i"><mi>i</mi></math> the weights of the sets containing <math alttext="i"><mi>i</mi></math> have sum one.</dd><dt><span class="nb"><math alttext="\pi"><mi>π</mi></math>-</span>balanced</dt><dd>The barycenter of the simplex lies in the convex hull of the points <span class="nb"><math alttext="m_S(\pi)"><mrow><msub><mi>m</mi><mi>S</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math>,</span> for <math alttext="S"><mi>S</mi></math> in the family. Here <math alttext="m_S(\pi)"><mrow><msub><mi>m</mi><mi>S</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow></math> is the point in the interior of the face <math alttext="S"><mi>S</mi></math> whose coordinates are proportional to the numbers <span class="nb"><math alttext="\pi_{S,i}"><msub><mi>π</mi><mrow><mi>S</mi><mo separator="true">,</mo><mi>i</mi></mrow></msub></math>.</span></dd><dt>game without side payments</dt><dd>It gives for every coalition the set of payoff vectors that its members can ensure by acting together.</dd><dt>core</dt><dd>The set of feasible payoff vectors that no coalition can improve for all its members.</dd></dl></details>
+
+<h2>More about the formalization</h2>
+<details class="fold differences" id="differences"><summary>Differences from the paper (5)</summary>
+<p class="caption unconfirmed">The differences listed here are the formalizers&#39; reading; they have not yet been confirmed by the maintainer.</p><ol class="difference-list">
+<li id="difference-1"><p>The paper assumes of the feasible set F only that it is closed and that D(N) lies in its comprehensive hull F̂; it mentions the condition (2.4), closure of D(N) = F̂, but does not assume it. Theorem 3.1 needs that F̂ is closed, which follows from (2.4). Without it the core can be empty: for two players with D({i}) = {a : aᵢ &lt; 0} and D(N) = {a : a₁ + a₂ &lt; 0}, let F be the union of the curves {(−t, 1/t) : t &gt; 0} and {(1/t, −t) : t &gt; 0}. The game satisfies (2.1)–(2.3) and is balanced, and every point of F lies in D({1}) or in D({2}).</p></li>
+<li id="difference-2"><p>The core in Lean is a subset of V(N) = F̂. A vector of F above a vector of this core is in the core of the paper.</p></li>
+<li id="difference-3"><p>Balance is stated in Lean with positive weights whose sum over the coalitions containing any given player is one, as in (3.1); the paper allows weight zero and also gives the form with barycenters.</p></li>
+<li id="difference-4"><p>The bound on the number of members of the balanced family is an addition.</p></li>
+<li id="difference-5"><p>The Lean proof of the labeling theorem uses that a map preserving the faces of a polytope is onto, not the path-following argument of the paper.</p></li>
+</ol></details><details class="fold" id="further"><summary>All formalized statements (5)</summary>
+<div class="mapping" role="table" aria-label="Printed statements and their Lean declarations">
+<div role="row" class="sr-only"><span role="columnheader">Printed statement</span><span role="columnheader">Lean declaration</span></div>
+<div class="pair" role="row" id="row-1">
+<div role="rowheader"><strong>Theorem 7.2, generalized Sperner lemma</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/TopComb.Polytope.ColorfulKomiya/#d-d4eef88ef3a2106f">TopComb.Polytope.exists_mem_convexHull_image →</a><p class="doc">For a triangulation of a polytope P and a map g that sends every vertex into the smallest face containing it, every point of P lies in the convex hull of the images of the vertices of some simplex. Theorem 7.2 is the case in which P is the simplex, the point is its barycenter, and g sends a vertex with label S to the point m_S(π) in the interior of the face S: a cell is π-balanced exactly if the barycenter lies in the convex hull of the points of its labels. Lean gives a simplex of any dimension; it is contained in a cell of full dimension, which then is π-balanced too.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytope/ColorfulKomiya.lean#L81">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PolytopeKomiya.lean#L84">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-2">
+<div role="rowheader"><strong>Theorem 7.3, KKMS theorem, general weights π</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../results/1710.07722/d-b42c6d15a40a1fb8/">TopComb.Polytope.colorful_komiya →</a><p class="doc">The colorful theorem for polytopes, with an arbitrary point in every face. Theorem 7.3 is the case in which P is the simplex, all colors have the same closed sets, the face S has the point m_S(π), and the target is the barycenter.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Polytope/ColorfulKomiya.lean#L187">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PolytopeKomiya.lean#L94">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-3">
+<div role="rowheader"><strong>Theorem 7.3, KKMS theorem, with weights on all coalitions</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/ColorfulKomiya.BalancedCoalitions/#d-aebdeed18f0f52f1">ColorfulKomiya.closed_kkms →</a><p class="doc">The case of ordinary balance. If closed sets A_T, one for every nonempty T, satisfy the covering condition (7.2) on the standard simplex, there are a point x and nonnegative weights with sum 1 over the coalitions containing any given player, such that x lies in A_T whenever T has positive weight.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean#L108">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/papers/1710.07722/Audit.lean#L279">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-4">
+<div role="rowheader"><strong>Theorem 7.3, KKMS theorem, balanced subfamily</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/ColorfulKomiya.BalancedCoalitions/#d-3543c65eb48bb60a">ColorfulKomiya.closed_kkms_balanced_subfamily →</a><p class="doc">The coalitions of positive weight form a balanced family with a common point of the sets A_T; the family has at most as many members as there are players.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean#L149">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/papers/1710.07722/Audit.lean#L287">Axiom audit ↗</a></p></div>
+</div>
+<div class="pair" role="row" id="row-5">
+<div role="rowheader"><strong>Theorem 3.1, a balanced game has a nonempty core</strong><small>proved</small></div>
+<div role="cell"><a class="ref" href="../../modules/ColorfulKomiya.BalancedGames/#d-d45c433e0d336163">ColorfulKomiya.core_nonempty_of_isBalancedGame →</a><p class="doc">A game is given by closed comprehensive sets V(S), the closures of the open sets D(S) of the paper; V(S) depends only on the coordinates of S, each player alone has a largest payoff, and the individually rational payoffs of each coalition are bounded. If the game is balanced, some vector of V(N) cannot be improved by any coalition for all its members. This is Theorem 3.1 with the condition (2.4), that the closure of D(N) is the comprehensive hull of the feasible set F.</p>
+<p class="caption"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/papers/1710.07722/ColorfulKomiya/BalancedGames.lean#L65">Lean source ↗</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/papers/1710.07722/Audit.lean#L437">Axiom audit ↗</a></p></div>
+</div>
+</div>
+<h3 class="subhead">Not included</h3><ul><li>Theorem 7.1: for weights π in general position the number of π-balanced cells is odd.</li><li>Theorem 8.1: every π-balanced game has a nonempty core.</li><li>Theorem 4.1: the game of an exchange economy with production, with compact convex sets of holdings and productions and continuous quasi-concave utilities, is balanced.</li><li>The path-following algorithm of Section 9 and the notation for iterated barycentric subdivisions of the appendix.</li></ul></details>
+<details class="fold" id="checked"><summary>How this was checked</summary>
+<p>Every Lean statement above has a complete proof that Lean’s kernel has checked. The proofs use only Lean’s three standard axioms <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. An audit file records this for each of them.</p>
+<p>Compared with the paper itself.</p>
+<h3 class="subhead" id="sources">Sources consulted</h3>
+<ul class="sources"><li>L. S. Shapley, On balanced games without side payments, Technical Report P-4910, The RAND Corporation, September 1972, with its correction sheet of May 1973 (complete; the numbering in this record is that of the report)</li><li><a href="https://www.sciencedirect.com/science/article/pii/B9780123583505500129">https://www.sciencedirect.com/science/article/pii/B9780123583505500129</a> (bibliographic data of the chapter of 1973)</li></ul><p class="caption">Formalization: Paper package 1710.07722 (ColorfulKomiya).</p>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/literature/shapley-1973/formalization.yaml">Metadata ↗</a></div></details>
+<div class="chips"><a href="../../topics/fair-division/" class="area">Mass partitions and fair division</a><a href="../../topics/polytopes/" class="area">Polytopes and their faces</a></div>
+<div class="actions"><a href="https://github.com/Florian-Fr/Lean/issues/new?title=Statement+review+%C2%B7+shapley-1973&amp;body=Revision+28cbafa4934645e0352f92cdc64e13b6978e2e89%0AReference%3A+shapley-1973%0A%0AExpected+statement%3A%0A%0AObserved+difference%3A%0A">Report a mismatch ↗</a><a href="../../papers/">All papers →</a></div>
+</article></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival · TopComb</title>
+<meta name="description" content="Lean module TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival of TopComb. Ordinary downward bushes force iid-address survival. The words recorded by actual ridge tests give the parent count and the child-group and child-position coordinates.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival">
+<meta property="og:description" content="Lean module TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival of TopComb. Ordinary downward bushes force iid-address survival. The words recorded by actual ridge tests give the parent count and the child-group and child-position coordinates.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival">
+<meta name="twitter:description" content="Lean module TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival of TopComb. Ordinary downward bushes force iid-address survival. The words recorded by actual ridge tests give the parent count and the child-group and child-position coordinates.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">DeferredOnlineBushSurvival</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Ordinary downward bushes force iid-address survival</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The words recorded by actual ridge tests give the parent count and the child-group and child-position coordinates. An ordinary bush of positive depth therefore survives in the regular array attached to its root word.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Probability.RandomGraph.DeferredOnlineBushSurvival</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredOnlineBushSurvival.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 2 of the 2 measured in this module are used.</p><section class="declaration" data-item id="d-0d5ebec4071343f9">
+<h3><a href="#d-0d5ebec4071343f9">TopComb.RandomGraph.onlineBush_regular_survival</a></h3>
+<p>Induction on the actual downward bush. Every address in the regular subtree decodes to the root word followed by its local path, and uses the primary query tag. No genealogy or independence assumption is needed for this deterministic implication.</p><pre class="source" tabindex="0"><code>theorem onlineBush_regular_survival {G : SimpleGraph V} {d D S L R : ℕ}
+    {root A : Finset V} {C : ArrivalRanks G d root A}
+    {X : OnlineCountLabels V d} {tested : Finset (Finset V)}
+    (fallback : DRidge d V) (hd : 0 &lt; d)
+    (hAgree : ArrivalAddressAgreement C X tested)
+    (hbound : ∀ q w, X.labels.labels q = some w → FiniteRidgeWordBound S D d (L+1) w)
+    (upper : TaggedRidgeAddress S D d (L+R+1) → ℕ)
+    (hdom : ∀ q ∈ tested, ∀ a : FiniteRidgeAddress S D d (L+R+1),
+      X.labels.labels q = some (finiteRidgeDecode S D d (L+R+1) a) →
+      X.counts q ≤ upper (a,false))
+    (t : ℕ) (q : DRidge d V) (w : RidgeWord d)
+    (hlabel : X.labels.labels q.val = some w)
+    (e : RegularPoissonAddress D d t → TaggedRidgeAddress S D d (L+R+1))
+    (htag : ∀ b, (e b).2 = false)
+    (hdecode : ∀ b, finiteRidgeDecode S D d (L+R+1) (e b).1 =
+      (w.1,w.2 ++ (regularAddressList D d t b).map finiteRidgeLetter))
+    (hbush : DownwardBush C.ordinary (C.ordinaryParent fallback)
+      (C.ordinaryCreated fallback) t q) :
+    regularPoissonSurvives D d t (fun b =&gt; upper (e b))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredOnlineBushSurvival.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L1535">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<section class="declaration" data-item id="d-c4509b4f9c2e9c45">
+<h3><a href="#d-c4509b4f9c2e9c45">TopComb.RandomGraph.actualOnlineBushWitness</a></h3>
+<p>The complete deterministic interface used by the actual fixed-root probability argument, for positive ridge dimension.</p><pre class="source" tabindex="0"><code>theorem actualOnlineBushWitness (V : Type) [DecidableEq V] :
+    ActualOnlineBushWitness V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Probability/RandomGraph/DeferredOnlineBushSurvival.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/NewmanFlagPhaseFull.lean#L1539">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/random-flag-complexes/">Collapses of random flag complexes</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/random-flag-complexes/">The subcritical collapse phase of random flag complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.DeferredActualRootBush/">TopComb.Probability.RandomGraph.DeferredActualRootBush</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.NewmanFirstPhase/">TopComb.Probability.RandomGraph.NewmanFirstPhase</a><a class="ref" href="../../modules/TopComb.Probability.RandomGraph.NewmanFlagPhaseFull/">TopComb.Probability.RandomGraph.NewmanFlagPhaseFull</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

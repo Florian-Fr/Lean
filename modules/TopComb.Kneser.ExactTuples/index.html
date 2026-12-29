@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Kneser.ExactTuples · TopComb</title>
+<meta name="description" content="Lean module TopComb.Kneser.ExactTuples of TopComb. The complex of tuples of sets with exact multiplicities. Let s : [n] → ℕ have values at most r.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Kneser.ExactTuples/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Kneser.ExactTuples">
+<meta property="og:description" content="Lean module TopComb.Kneser.ExactTuples of TopComb. The complex of tuples of sets with exact multiplicities. Let s : [n] → ℕ have values at most r.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Kneser.ExactTuples/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Kneser.ExactTuples">
+<meta name="twitter:description" content="Lean module TopComb.Kneser.ExactTuples of TopComb. The complex of tuples of sets with exact multiplicities. Let s : [n] → ℕ have values at most r.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ExactTuples</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The complex of tuples of sets with exact multiplicities</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>s : [n] → ℕ</code> have values at most <code>r</code>. The vertices of the complex <code>C_s(n, k_1, …, k_r)</code> (<code>TopComb.ExactTuples.exactTupleComplex</code>) are the <code>r</code>-tuples <code>(A_1, …, A_r)</code> of subsets of <code>[n]</code> with <code>|A_j| ≥ k_j</code> such that every <code>x</code> lies in exactly <code>s x</code> of the sets. A set of tuples is a face if for every <code>j</code> the intersection of the <code>j</code>-th sets of its members has at least <code>k_j</code> elements. In the source, this complex is the nerve of the maximal faces of the box complex of a Kneser hypergraph with…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Kneser.ExactTuples</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f8f415494ec72e5b">
+<h3><a href="#d-f8f415494ec72e5b">TopComb.ExactTuples.exactTupleComplex</a></h3>
+<p>The complex <code>C_s(n, k_1, …, k_r)</code>: a face is a nonempty finite set of <code>r</code>-tuples of subsets of <code>[n]</code> such that in each tuple every <code>x</code> lies in exactly <code>s x</code> of the sets, and such that for every <code>j</code> the intersection of the <code>j</code>-th sets has at least <code>k j</code> elements.</p><pre class="source" tabindex="0"><code>def exactTupleComplex (s : Fin n → ℕ) (k : Fin r → ℕ) :
+    PreAbstractSimplicialComplex (Fin r → Finset (Fin n)) where
+  faces := {σ | σ.Nonempty ∧ (∀ v ∈ σ, ∀ x, #{j | x ∈ v j} = s x) ∧
+    ∀ j, k j ≤ #{x | ∀ v ∈ σ, x ∈ v j}}
+  isRelLowerSet_faces := fun _ ⟨h₁, h₂, h₃⟩ =&gt; ⟨h₁, fun _ hτ hne =&gt;
+    ⟨hne, fun v hv =&gt; h₂ v (hτ hv), fun j =&gt; (h₃ j).trans
+      (card_le_card (monotone_filter_right _ fun _ _ hx v hv =&gt; hx v (hτ hv)))⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f03efc1e059f9223">
+<h3><a href="#d-f03efc1e059f9223">TopComb.ExactTuples.mem_exactTupleComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_exactTupleComplex {s : Fin n → ℕ} {k : Fin r → ℕ}
+    {σ : Finset (Fin r → Finset (Fin n))} : σ ∈ exactTupleComplex s k ↔ σ.Nonempty ∧
+      (∀ v ∈ σ, ∀ x, #{j | x ∈ v j} = s x) ∧ ∀ j, k j ≤ #{x | ∀ v ∈ σ, x ∈ v j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b58d7a401571fdf1">
+<h3><a href="#d-b58d7a401571fdf1">TopComb.ExactTuples.IsTuple</a></h3>
+<p>The tuples with the multiplicities <code>s</code> whose coordinates outside <code>J</code> are those of <code>F</code>.</p><pre class="source" tabindex="0"><code>def IsTuple (s : Fin n → ℕ) (J : Finset (Fin r)) (F v : Fin r → Finset (Fin n)) : Prop :=
+  (∀ j ∉ J, v j = F j) ∧ ∀ x, #{j | x ∈ v j} = s x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e75f4bb2497df863">
+<h3><a href="#d-e75f4bb2497df863">TopComb.ExactTuples.partComplex</a></h3>
+<p>The subcomplex of the tuples whose coordinates outside <code>J</code> are those of <code>F</code> and which have the property <code>P</code>. The condition on the intersections is only imposed for the coordinates in <code>J</code>.</p><pre class="source" tabindex="0"><code>def partComplex (s : Fin n → ℕ) (k : ℕ) (J : Finset (Fin r)) (F : Fin r → Finset (Fin n))
+    (P : (Fin r → Finset (Fin n)) → Prop) :
+    PreAbstractSimplicialComplex (Fin r → Finset (Fin n)) where
+  faces := {σ | σ.Nonempty ∧ (∀ v ∈ σ, IsTuple s J F v ∧ P v) ∧
+    ∀ j ∈ J, k ≤ #{x | ∀ v ∈ σ, x ∈ v j}}
+  isRelLowerSet_faces := fun _ ⟨h₁, h₂, h₃⟩ =&gt; ⟨h₁, fun _ hτ hne =&gt;
+    ⟨hne, fun v hv =&gt; h₂ v (hτ hv), fun j hj =&gt; (h₃ j hj).trans
+      (card_le_card (monotone_filter_right _ fun _ _ hx v hv =&gt; hx v (hτ hv)))⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-edf6de5ed23358fd">
+<h3><a href="#d-edf6de5ed23358fd">TopComb.ExactTuples.mem_partComplex</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_partComplex {s : Fin n → ℕ} {k : ℕ} {J : Finset (Fin r)} {F : Fin r → Finset (Fin n)}
+    {P : (Fin r → Finset (Fin n)) → Prop} {σ : Finset (Fin r → Finset (Fin n))} :
+    σ ∈ partComplex s k J F P ↔ σ.Nonempty ∧ (∀ v ∈ σ, IsTuple s J F v ∧ P v) ∧
+      ∀ j ∈ J, k ≤ #{x | ∀ v ∈ σ, x ∈ v j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5220d6c1e30a81b1">
+<h3><a href="#d-5220d6c1e30a81b1">TopComb.ExactTuples.fixedCount</a></h3>
+<p>The number of the fixed coordinates that contain <code>x</code>.</p><pre class="source" tabindex="0"><code>def fixedCount (J : Finset (Fin r)) (F : Fin r → Finset (Fin n)) (x : Fin n) : ℕ :=
+  #{j | j ∉ J ∧ x ∈ F j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fc32cadc34e4aee9">
+<h3><a href="#d-fc32cadc34e4aee9">TopComb.ExactTuples.IsTuple.card_free</a></h3>
+<p>The free coordinates of a tuple that contain <code>x</code>.</p><pre class="source" tabindex="0"><code>theorem IsTuple.card_free {s : Fin n → ℕ} {J : Finset (Fin r)} {F v : Fin r → Finset (Fin n)}
+    (h : IsTuple s J F v) (x : Fin n) : fixedCount J F x + #{j ∈ J | x ∈ v j} = s x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0424b982c40b3fef">
+<h3><a href="#d-0424b982c40b3fef">TopComb.ExactTuples.fullElements</a></h3>
+<p>The elements that lie in every free coordinate of every tuple.</p><pre class="source" tabindex="0"><code>def fullElements (s : Fin n → ℕ) (J : Finset (Fin r)) (F : Fin r → Finset (Fin n)) :
+    Finset (Fin n) := {x | s x = fixedCount J F x + #J}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a4cb1ac07c4f9ee">
+<h3><a href="#d-4a4cb1ac07c4f9ee">TopComb.ExactTuples.IsTuple.fullElements_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsTuple.fullElements_subset {s : Fin n → ℕ} {J : Finset (Fin r)}
+    {F v : Fin r → Finset (Fin n)} (h : IsTuple s J F v) {j : Fin r} (hj : j ∈ J) :
+    fullElements s J F ⊆ v j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31eebcdbf7fea58d">
+<h3><a href="#d-31eebcdbf7fea58d">TopComb.ExactTuples.freeCoordinate</a></h3>
+<p>A coordinate in <code>J</code> that does not contain <code>x</code>.</p><pre class="source" tabindex="0"><code>def freeCoordinate (J : Finset (Fin r)) (j₀ : Fin r) (v : Fin r → Finset (Fin n)) (x : Fin n) :
+    Fin r := if h : ∃ j ∈ J, x ∉ v j then h.choose else j₀</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2927ac68be015128">
+<h3><a href="#d-2927ac68be015128">TopComb.ExactTuples.moveOut</a></h3>
+<p>The coordinate <code>j₀</code> becomes <code>I</code>, and its other elements move to other coordinates.</p><pre class="source" tabindex="0"><code>def moveOut (J : Finset (Fin r)) (j₀ : Fin r) (I : Finset (Fin n)) (v : Fin r → Finset (Fin n)) :
+    Fin r → Finset (Fin n) := fun j =&gt;
+  if j = j₀ then I else v j ∪ {x ∈ v j₀ | x ∉ I ∧ freeCoordinate J j₀ v x = j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-276004e25f659751">
+<h3><a href="#d-276004e25f659751">TopComb.ExactTuples.moveOut_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem moveOut_self (v : Fin r → Finset (Fin n)) : moveOut J j₀ I v j₀ = I</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L128">Source · L128 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-846540f7c82b8334">
+<h3><a href="#d-846540f7c82b8334">TopComb.ExactTuples.mem_moveOut</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_moveOut {v : Fin r → Finset (Fin n)} {j : Fin r} (hj : j ≠ j₀) {x : Fin n} :
+    x ∈ moveOut J j₀ I v j ↔ x ∈ v j ∨ x ∈ v j₀ ∧ x ∉ I ∧ freeCoordinate J j₀ v x = j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-94d1d6b1ff9a4b8c">
+<h3><a href="#d-94d1d6b1ff9a4b8c">TopComb.ExactTuples.fixedCount_update</a></h3>
+<pre class="source" tabindex="0"><code>theorem fixedCount_update (hj₀ : j₀ ∉ J) (x : Fin n) :
+    fixedCount J (Function.update F j₀ I) x =
+      fixedCount (insert j₀ J) F x + if x ∈ I then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95f0927c5aaa2dc4">
+<h3><a href="#d-95f0927c5aaa2dc4">TopComb.ExactTuples.IsAdmissible</a></h3>
+<p>The hypotheses on <code>I</code>: it contains the elements that lie in all free coordinates, and all its elements lie in some free coordinate.</p><pre class="source" tabindex="0"><code>structure IsAdmissible (s : Fin n → ℕ) (J : Finset (Fin r)) (F : Fin r → Finset (Fin n))
+    (I : Finset (Fin n)) : Prop where
+  full_subset : fullElements s J F ⊆ I
+  lt_of_mem : ∀ x ∈ I, fixedCount J F x &lt; s x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L159">Source · L159 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b502d270bccb498">
+<h3><a href="#d-4b502d270bccb498">TopComb.ExactTuples.exists_freeCoordinate</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_freeCoordinate (hj₀ : j₀ ∉ J) (hs : ∀ x, s x ≤ fixedCount (insert j₀ J) F x + #J + 1)
+    (hI : IsAdmissible s (insert j₀ J) F I) {v : Fin r → Finset (Fin n)}
+    (hv : IsTuple s (insert j₀ J) F v) {x : Fin n} (hx : x ∉ I) (hx₀ : x ∈ v j₀) :
+    freeCoordinate J j₀ v x ∈ J ∧ x ∉ v (freeCoordinate J j₀ v x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81da1245a7309b9c">
+<h3><a href="#d-81da1245a7309b9c">TopComb.ExactTuples.isTuple_moveOut</a></h3>
+<pre class="source" tabindex="0"><code>theorem isTuple_moveOut (hj₀ : j₀ ∉ J) (hs : ∀ x, s x ≤ fixedCount (insert j₀ J) F x + #J + 1)
+    (hI : IsAdmissible s (insert j₀ J) F I) {v : Fin r → Finset (Fin n)}
+    (hv : IsTuple s (insert j₀ J) F v) (hIv : I ⊆ v j₀) :
+    IsTuple s J (Function.update F j₀ I) (moveOut J j₀ I v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-432f4fa47b3e7f38">
+<h3><a href="#d-432f4fa47b3e7f38">TopComb.ExactTuples.nonempty_homotopyEquiv_update</a></h3>
+<p>If <code>I</code> has at least <code>k</code> elements, then the tuples whose coordinate <code>j₀</code> contains <code>I</code> and the tuples whose coordinate <code>j₀</code> is <code>I</code> form homotopy equivalent complexes. This is Lemma 3.4 of arXiv:2002.01748.</p><pre class="source" tabindex="0"><code>theorem nonempty_homotopyEquiv_update (hj₀ : j₀ ∉ J)
+    (hs : ∀ x, s x ≤ fixedCount (insert j₀ J) F x + #J + 1)
+    (hI : IsAdmissible s (insert j₀ J) F I) (hk : k ≤ #I) :
+    Nonempty (Poly (partComplex s k J (Function.update F j₀ I) fun _ =&gt; True) ≃ₕ
+      Poly (partComplex s k (insert j₀ J) F fun v =&gt; I ⊆ v j₀))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L226">Source · L226 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TransversalKneserHypergraphs.lean#L91">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-94ddaa752e2197f6">
+<h3><a href="#d-94ddaa752e2197f6">TopComb.ExactTuples.isConnBelow_partComplex</a></h3>
+<p>The connectivity of the complex of the tuples with fixed coordinates outside <code>J</code>.</p><pre class="source" tabindex="0"><code>theorem isConnBelow_partComplex {s : Fin n → ℕ} {k : ℕ} (J : Finset (Fin r)) :
+    ∀ F : Fin r → Finset (Fin n), (∀ x, fixedCount J F x ≤ s x ∧ s x ≤ fixedCount J F x + #J) →
+      ∀ m, (m + #J * k + ∑ x, fixedCount J F x ≤ ∑ x, s x ∨ k ≤ #(fullElements s J F)) →
+        IsConnBelow m (Poly (partComplex s k J F fun _ =&gt; True))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-822d59edb70ecc24">
+<h3><a href="#d-822d59edb70ecc24">TopComb.ExactTuples.partComplex_univ</a></h3>
+<p>With all coordinates free, the part complex is the complex of tuples.</p><pre class="source" tabindex="0"><code>theorem partComplex_univ (s : Fin n → ℕ) (k : ℕ) (F : Fin r → Finset (Fin n)) :
+    partComplex s k univ F (fun _ =&gt; True) = exactTupleComplex s fun _ =&gt; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L449">Source · L449 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae0a3d70ebbf57a2">
+<h3><a href="#d-ae0a3d70ebbf57a2">TopComb.ExactTuples.connGE_exactTupleComplex</a></h3>
+<p>Theorem 3.2 of arXiv:2002.01748 (S. Azarpendar, A. Jafari). For <code>s : [n] → {0, …, r}</code>, the complex <code>C_s(n, k, …, k)</code>, where <code>k</code> is repeated <code>r</code> times, is <code>(s(1) + ⋯ + s(n) - rk - 1)</code>-connected.</p><pre class="source" tabindex="0"><code>theorem connGE_exactTupleComplex (s : Fin n → ℕ) (hs : ∀ x, s x ≤ r) (k : ℕ) :
+    ConnGE (Poly (exactTupleComplex (r := r) s fun _ =&gt; k)) ((∑ x, s x : ℕ) - (r * k : ℕ) - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L460">Source · L460 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TransversalKneserHypergraphs.lean#L101">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e70b65b298f7e19b">
+<h3><a href="#d-e70b65b298f7e19b">TopComb.ExactTuples.exists_exact_tuple</a></h3>
+<p>Lemma 3.1 of arXiv:2002.01748 (S. Azarpendar, A. Jafari). For <code>s : [n] → {0, …, r}</code>, there are <code>r</code> sets with at least <code>k</code> elements such that every <code>x</code> lies in exactly <code>s x</code> of them if and only if <code>s(1) + ⋯ + s(n) ≥ rk</code>.</p><pre class="source" tabindex="0"><code>theorem exists_exact_tuple (s : Fin n → ℕ) (hs : ∀ x, s x ≤ r) (k : ℕ) :
+    (∃ A : Fin r → Finset (Fin n), (∀ j, k ≤ #(A j)) ∧ ∀ x, #{j | x ∈ A j} = s x) ↔
+      r * k ≤ ∑ x, s x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Kneser/ExactTuples.lean#L476">Source · L476 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TransversalKneserHypergraphs.lean#L81">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Connectivity.GlueCover/">TopComb.Connectivity.GlueCover</a><a class="ref" href="../../modules/TopComb.Index.Conn/">TopComb.Index.Conn</a><a class="ref" href="../../modules/TopComb.Nerve.ContiguousRetraction/">TopComb.Nerve.ContiguousRetraction</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

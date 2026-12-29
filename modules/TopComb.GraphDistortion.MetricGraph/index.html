@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphDistortion.MetricGraph · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphDistortion.MetricGraph of TopComb. From the ordinary edge presentation to the graph estimates. Use the closed arclength parametrizations of the core edges.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphDistortion.MetricGraph/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphDistortion.MetricGraph">
+<meta property="og:description" content="Lean module TopComb.GraphDistortion.MetricGraph of TopComb. From the ordinary edge presentation to the graph estimates. Use the closed arclength parametrizations of the core edges.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphDistortion.MetricGraph/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphDistortion.MetricGraph">
+<meta name="twitter:description" content="Lean module TopComb.GraphDistortion.MetricGraph of TopComb. From the ordinary edge presentation to the graph estimates. Use the closed arclength parametrizations of the core edges.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MetricGraph</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>From the ordinary edge presentation to the graph estimates</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Use the closed arclength parametrizations of the core edges. An interior parameter has a unique representation, and every short arc at a fixed parameter realizes distance. Distinct edges may have the same two endpoints, and both ends of an edge may be the same point. Hanging trees are ordered from their roots outwards. The root of any attachment can be an interior point of a core edge, so this ordering preserves the core edge lengths.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphDistortion.MetricGraph</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-09dba04bf21a1f5a">
+<h3><a href="#d-09dba04bf21a1f5a">TopComb.GraphDistortion.FiniteGraph</a></h3>
+<p>A metric graph given by core edges and finitely many interval attachments. The ambient length metric and the arclength conditions allow shortcuts between far points of the same edge.</p><pre class="source" tabindex="0"><code>structure FiniteGraph (X E : Type*) [MetricSpace X] where
+   
+  len : E → ℝ
+  pos : ∀ i, 0 &lt; len i
+   
+  run : E → ℝ → X
+  edge : ∀ i, ∀ s ∈ Icc 0 (len i), ∀ t ∈ Icc 0 (len i), dist (run i s) (run i t) ≤ dist s t
+  speed : ∀ i, ∀ s ∈ Icc 0 (len i), ∀ᶠ t in 𝓝 s,
+    t ∈ Icc 0 (len i) → dist (run i s) (run i t) = dist s t
+  interior : ∀ i j, ∀ s ∈ Ioo 0 (len i), ∀ t ∈ Icc 0 (len j),
+    run i s = run j t → i = j ∧ s = t
+  trees : Grown (⋃ i, run i &#39;&#39; Icc 0 (len i)) univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L25">Source · L25 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c643b63614d45c91">
+<h3><a href="#d-c643b63614d45c91">TopComb.GraphDistortion.FiniteGraph.core</a></h3>
+<p>The core, including any bridges between cycles.</p><pre class="source" tabindex="0"><code>def core := ⋃ i, G.run i &#39;&#39; Icc 0 (G.len i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec8aa44a65f9857c">
+<h3><a href="#d-ec8aa44a65f9857c">TopComb.GraphDistortion.FiniteGraph.shortest</a></h3>
+<p>Shortest core edge length.</p><pre class="source" tabindex="0"><code>noncomputable def shortest : ℝ≥0∞ := ⨅ i, ENNReal.ofReal (G.len i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e59ac77ff479cb70">
+<h3><a href="#d-e59ac77ff479cb70">TopComb.GraphDistortion.FiniteGraph.coord</a></h3>
+<p>Parameter of an interior point of edge i, zero everywhere else.</p><pre class="source" tabindex="0"><code>noncomputable def coord (i : E) (x : X) : ℝ := by
+  classical
+  exact if h : ∃ s ∈ Ioo 0 (G.len i), G.run i s = x then h.choose else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e50873eb96b153b0">
+<h3><a href="#d-e50873eb96b153b0">TopComb.GraphDistortion.FiniteGraph.bounds</a></h3>
+<pre class="source" tabindex="0"><code>theorem bounds (i : E) (x : X) : G.coord i x ∈ Ico 0 (G.len i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d4b7d1c6cbdb499">
+<h3><a href="#d-0d4b7d1c6cbdb499">TopComb.GraphDistortion.FiniteGraph.own</a></h3>
+<pre class="source" tabindex="0"><code>theorem own (i : E) (s : ℝ) (hs : s ∈ Icc 0 (G.len i)) :
+    G.coord i (G.run i s) = if s = G.len i then 0 else s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f3a51ed9a5c9267">
+<h3><a href="#d-1f3a51ed9a5c9267">TopComb.GraphDistortion.FiniteGraph.other</a></h3>
+<pre class="source" tabindex="0"><code>theorem other (i j : E) (h : j ≠ i) (s : ℝ) (hs : s ∈ Icc 0 (G.len i)) :
+    G.coord j (G.run i s) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9464e77b1524b66">
+<h3><a href="#d-e9464e77b1524b66">TopComb.GraphDistortion.FiniteGraph.compact</a></h3>
+<pre class="source" tabindex="0"><code>theorem compact : CompactSpace X</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b72d3f1e51ab39c">
+<h3><a href="#d-3b72d3f1e51ab39c">TopComb.GraphDistortion.FiniteGraph.parameter</a></h3>
+<pre class="source" tabindex="0"><code>theorem parameter (i : E) : Parameter G.core (G.len i) (G.coord i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de3affcdd4aa5fa4">
+<h3><a href="#d-de3affcdd4aa5fa4">TopComb.GraphDistortion.FiniteGraph.coordinates</a></h3>
+<p>Derivation of wrapped nonexpanding coordinates from ordinary edge parameters.</p><pre class="source" tabindex="0"><code>theorem coordinates [IsGeodesicSpace X] :
+    ∃ H : Core X E, H.Graph ∧ H.base = G.core ∧ H.shortest = G.shortest</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a41f37c9335965ca">
+<h3><a href="#d-a41f37c9335965ca">TopComb.GraphDistortion.FiniteGraph.equality</a></h3>
+<p>Theorem 6.11 for the intrinsic length metric.</p><pre class="source" tabindex="0"><code>theorem equality {S : Set X} (hl : (leaves X).Nonempty → boundaryGap (leaves X) S &lt; gap S)
+    (hd : correspondenceEGHDist X S &lt; G.shortest / 24) :
+    correspondenceEGHDist X S = gap S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L129">Source · L129 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphDistortion.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-05f66a3443df3d6c">
+<h3><a href="#d-05f66a3443df3d6c">TopComb.GraphDistortion.FiniteGraph.fractional</a></h3>
+<p>Theorem 7.5 for the intrinsic length metric.</p><pre class="source" tabindex="0"><code>theorem fractional (S : Set X) :
+    min (min (min (gap S / 2) (leafLength (leaves X) G.core / 4))
+      (separation (leaves X) / 2)) (G.shortest / 24) ≤ correspondenceEGHDist X S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphDistortion/MetricGraph.lean#L138">Source · L138 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphDistortion.lean#L57">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GraphDistortion.Propagation/">TopComb.GraphDistortion.Propagation</a></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

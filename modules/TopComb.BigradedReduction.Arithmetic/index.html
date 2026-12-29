@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BigradedReduction.Arithmetic · TopComb</title>
+<meta name="description" content="Lean module TopComb.BigradedReduction.Arithmetic of TopComb. Arithmetic work in the reduction to bigraded presentations. Coefficient formulas are trees of field instructions with indexed loads.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BigradedReduction.Arithmetic/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BigradedReduction.Arithmetic">
+<meta property="og:description" content="Lean module TopComb.BigradedReduction.Arithmetic of TopComb. Arithmetic work in the reduction to bigraded presentations. Coefficient formulas are trees of field instructions with indexed loads.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BigradedReduction.Arithmetic/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BigradedReduction.Arithmetic">
+<meta name="twitter:description" content="Lean module TopComb.BigradedReduction.Arithmetic of TopComb. Arithmetic work in the reduction to bigraded presentations. Coefficient formulas are trees of field instructions with indexed loads.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Arithmetic</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Arithmetic work in the reduction to bigraded presentations</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Coefficient formulas are trees of field instructions with indexed loads. Each node costs one unit, including each constant and each read. The addresses are separate from the coefficient data. A table is materialized entry by entry.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BigradedReduction.Arithmetic</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-365958437977f71d">
+<h3><a href="#d-365958437977f71d">TopComb.BigradedReduction.Formula</a></h3>
+<p>A formula on an array of coefficients indexed by <code>A</code>.</p><pre class="source" tabindex="0"><code>inductive Formula (A : Type)
+  | zero
+  | one
+  | read (addr : A)
+  | mul (x y : Formula A)
+  | neg (x : Formula A)
+  | div (x y : Formula A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0ceb017518c0db7">
+<h3><a href="#d-d0ceb017518c0db7">TopComb.BigradedReduction.Formula.eval</a></h3>
+<p>Evaluate a field formula with the specified input.</p><pre class="source" tabindex="0"><code>def eval (a : A → K) : Formula A → K
+  | .zero =&gt; 0
+  | .one =&gt; 1
+  | .read i =&gt; a i
+  | .mul x y =&gt; x.eval a * y.eval a
+  | .neg x =&gt; -x.eval a
+  | .div x y =&gt; x.eval a / y.eval a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0c3a7880b36c78a">
+<h3><a href="#d-c0c3a7880b36c78a">TopComb.BigradedReduction.Formula.work</a></h3>
+<p>Count of coefficient reads, loads of constants and field operations.</p><pre class="source" tabindex="0"><code>def work : Formula A → ℕ
+  | .zero | .one | .read _ =&gt; 1
+  | .neg x =&gt; x.work + 1
+  | .mul x y | .div x y =&gt; x.work + y.work + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc9ef672860a4cef">
+<h3><a href="#d-cc9ef672860a4cef">TopComb.BigradedReduction.Formula.valid</a></h3>
+<p>Divisors must evaluate to nonzero field elements.</p><pre class="source" tabindex="0"><code>def valid (a : A → K) : Formula A → Prop
+  | .zero | .one | .read _ =&gt; True
+  | .neg x =&gt; x.valid a
+  | .mul x y =&gt; x.valid a ∧ y.valid a
+  | .div x y =&gt; x.valid a ∧ y.valid a ∧ y.eval a ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e24baa3476f7fd4">
+<h3><a href="#d-8e24baa3476f7fd4">TopComb.BigradedReduction.Formula.table</a></h3>
+<p>Table of values produced by a rectangular family of formulas.</p><pre class="source" tabindex="0"><code>def table {I J : Type} (a : A → K) (f : I → J → Formula A) : Matrix I J K :=
+  Matrix.of fun i j =&gt; (f i j).eval a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b8529d3751d1e3f">
+<h3><a href="#d-6b8529d3751d1e3f">TopComb.BigradedReduction.Formula.cost</a></h3>
+<p>Total work in the table.</p><pre class="source" tabindex="0"><code>def cost {I J : Type} [Fintype I] [Fintype J] (f : I → J → Formula A) : ℕ :=
+  ∑ i, ∑ j, (f i j).work</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b947642ac157018">
+<h3><a href="#d-0b947642ac157018">TopComb.BigradedReduction.Formula.cost_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem cost_eq {I J : Type} [Fintype I] [Fintype J] (f : I → J → Formula A) {c : ℕ}
+    (h : ∀ i j, (f i j).work = c) : cost f = Fintype.card I * Fintype.card J * c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd3170204b43819d">
+<h3><a href="#d-dd3170204b43819d">TopComb.BigradedReduction.Formula.ratio</a></h3>
+<p>Four coefficient reads, two multiplications, one negation and one division.</p><pre class="source" tabindex="0"><code>def ratio {I J : Type} (i z : I) (j w : J) : Formula (I × J) :=
+  .div (.neg (.mul (.read (i,j)) (.read (z,w)))) (.mul (.read (i,w)) (.read (z,j)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0e91a44954c87797">
+<h3><a href="#d-0e91a44954c87797">TopComb.BigradedReduction.Formula.ratio_work</a></h3>
+<pre class="source" tabindex="0"><code>theorem ratio_work {I J : Type} (i z : I) (j w : J) : (ratio i z j w).work = 8</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9fa895e8c525bde0">
+<h3><a href="#d-9fa895e8c525bde0">TopComb.BigradedReduction.Formula.ratio_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem ratio_valid {I J : Type} (a : I × J → K) (i z : I) (j w : J) :
+    (ratio i z j w).valid a ↔ a (i,w) ≠ 0 ∧ a (z,j) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/BigradedReduction/Arithmetic.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Matrix.Basic</span><span class="ref muted">Mathlib.Data.Fintype.BigOperators</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BigradedReduction.Tables/">TopComb.BigradedReduction.Tables</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

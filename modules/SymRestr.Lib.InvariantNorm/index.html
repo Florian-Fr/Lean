@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.Lib.InvariantNorm · TopComb</title>
+<meta name="description" content="Lean module SymRestr.Lib.InvariantNorm of the formalization of Symmetric restrictions of forms and norms, a package of new results. Invariant norms from invariant forms. Let K be a convex body in ℝᵏ with 0 in its interior and G a group of linear …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.Lib.InvariantNorm/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.Lib.InvariantNorm">
+<meta property="og:description" content="Lean module SymRestr.Lib.InvariantNorm of the formalization of Symmetric restrictions of forms and norms, a package of new results. Invariant norms from invariant forms. Let K be a convex body in ℝᵏ with 0 in its interior and G a group of linear …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.Lib.InvariantNorm/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.Lib.InvariantNorm">
+<meta name="twitter:description" content="Lean module SymRestr.Lib.InvariantNorm of the formalization of Symmetric restrictions of forms and norms, a package of new results. Invariant norms from invariant forms. Let K be a convex body in ℝᵏ with 0 in its interior and G a group of linear …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">InvariantNorm</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>Invariant norms from invariant forms</h1>
+
+<p>Let <code>K</code> be a convex body in <code>ℝᵏ</code> with <code>0</code> in its interior and <code>G</code> a group of linear isometries of <code>ℝᵏ</code> that contains <code>-1</code>. If the forms that encode <code>K</code> are invariant under <code>G</code>, then the function <code>f = ‖·‖_K ∘ T</code> satisfies <code>|f(T⁻¹gTy) - f(y)| ≤ (ε/4)|y|</code> for <code>g ∈ G</code>, and <code>ν(y) = (1 - ε/4) sup_{g ∈ G} ‖gy‖_K</code> is a <code>G</code>-invariant norm with <code>ν ≤ ‖·‖_K ≤ (1 + ε)ν</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.Lib.InvariantNorm</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b39f8c062dd51bf1">
+<h3><a href="#d-b39f8c062dd51bf1">SymRestr.IsNorm</a></h3>
+<p>The function <code>ν</code> is a norm on the real vector space <code>V</code>.</p><pre class="source" tabindex="0"><code>structure IsNorm {V : Type*} [AddCommGroup V] [Module ℝ V] (ν : V → ℝ) : Prop where
+  add_le : ∀ x y, ν (x + y) ≤ ν x + ν y
+  smul : ∀ (c : ℝ) x, ν (c • x) = |c| * ν x
+  pos : ∀ x, x ≠ 0 → 0 &lt; ν x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-51186de4f0e14a5a">
+<h3><a href="#d-51186de4f0e14a5a">SymRestr.IsNorm.comp_isometry</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsNorm.comp_isometry {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] {ν : V → ℝ} (h : IsNorm ν) (e : W ≃ₗᵢ[ℝ] V) :
+    IsNorm fun y =&gt; ν (e y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-777065825afadd42">
+<h3><a href="#d-777065825afadd42">SymRestr.exists_norm_of_almost_invariant</a></h3>
+<p>The norm. If <code>|‖gy‖_K - ‖y‖_K| ≤ (ε/4) S(y)</code> for all <code>g ∈ G</code>, where <code>S(y) = ½(‖y‖_K + ‖-y‖_K)</code> and <code>-1 ∈ G</code>, then <code>ν(y) = (1 - ε/4) sup_{g ∈ G} ‖gy‖_K</code> is a <code>G</code>-invariant norm with <code>ν ≤ ‖·‖_K ≤ (1 + ε)ν</code>.</p><pre class="source" tabindex="0"><code>theorem exists_norm_of_almost_invariant (K : CenteredBody k) (G : Subgroup (𝔼 k ≃ₗᵢ[ℝ] 𝔼 k))
+    (hG : LinearIsometryEquiv.neg ℝ ∈ G) {ε : ℝ} (hε : 0 &lt; ε) (hε1 : ε ≤ 1)
+    (h : ∀ g ∈ G, ∀ y, |K.gauge (g y) - K.gauge y| ≤ ε / 4 * K.symm y) :
+    ∃ ν : 𝔼 k → ℝ, IsNorm ν ∧ (∀ g ∈ G, ∀ y, ν (g y) = ν y) ∧
+      ∀ y, ν y ≤ K.gauge y ∧ K.gauge y ≤ (1 + ε) * ν y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04a178cfdb866dfa">
+<h3><a href="#d-04a178cfdb866dfa">SymRestr.exists_invariant_norm</a></h3>
+<p>Invariant norms from invariant forms. Let <code>P₀</code>, <code>P₁</code> be maps from the continuous functions on the unit sphere to forms that commute with linear isometries, such that <code>P₀ψ + P₁ψ</code> differs from <code>ψ(u) = dist(Ru, L)²</code> by at most <code>(R - 2√k) ε/4</code> for every convex body <code>L</code> in the ball of radius <code>2√k</code>. If the forms of <code>K</code> for <code>P₀</code> and <code>P₁</code> and the form <code>|T⁻¹y|²</code> are invariant under a group <code>G</code> of linear isometries that contains <code>-1</code>, then there is a <code>G</code>-invariant norm <code>ν</code> with <code>ν ≤ ‖·‖_K ≤ (1 + ε)ν</code>.</p><pre class="source" tabindex="0"><code>theorem exists_invariant_norm {d : Fin 2 → ℕ} (P : ∀ e, C(USphere k, ℝ) → Form (𝔼 k) (d e)) {R : ℝ}
+    (hR : 2 * √k &lt; R) {ε : ℝ} (hε : 0 &lt; ε) (hε1 : ε ≤ 1)
+    (happrox : ∀ L : ConvexBody (𝔼 k), (∀ z ∈ L, ‖z‖ ≤ 2 * √k) → ∀ u : USphere k,
+      |P 0 (encoding R L) u + P 1 (encoding R L) u - encoding R L u| ≤ (R - 2 * √k) * ε / 4)
+    (K : CenteredBody k) (G : Subgroup (𝔼 k ≃ₗᵢ[ℝ] 𝔼 k)) (hG : LinearIsometryEquiv.neg ℝ ∈ G)
+    (hinv : ∀ e, IsInvariant G (bodyForm (P e) R K)) (hsq : IsInvariant G (bodySquare K)) :
+    ∃ ν : 𝔼 k → ℝ, IsNorm ν ∧ (∀ g ∈ G, ∀ y, ν (g y) = ν y) ∧
+      ∀ y, ν y ≤ K.gauge y ∧ K.gauge y ≤ (1 + ε) * ν y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ee9421cf377e49b">
+<h3><a href="#d-8ee9421cf377e49b">SymRestr.bodyDegree</a></h3>
+<p>The degrees <code>2r</code>, <code>2r + 1</code> and <code>2</code> of the forms of a convex body.</p><pre class="source" tabindex="0"><code>def bodyDegree (r : ℕ) : Option (Fin 2) → ℕ
+  | none =&gt; 2
+  | some e =&gt; 2 * r + e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee5570c9dcd36bfa">
+<h3><a href="#d-ee5570c9dcd36bfa">SymRestr.exists_body_forms</a></h3>
+<p>The forms of a convex body. For <code>k ≥ 2</code> there is a constant <code>A</code> such that for <code>0 &lt; ε ≤ 1</code> there are <code>r ≤ A ε^{-1/2}</code> and three forms of the degrees <code>2r</code>, <code>2r + 1</code> and <code>2</code> on <code>ℝᵏ</code> that depend continuously on the convex body <code>K</code> in the Hausdorff metric, commute with linear isometries, and have the following property. If the three forms of <code>K</code> are invariant under a group <code>G</code> of linear isometries that contains <code>-1</code>, then there is a <code>G</code>-invariant norm <code>ν</code> with <code>ν ≤ ‖·‖_K ≤ (1 + ε)ν</code>.</p><pre class="source" tabindex="0"><code>theorem exists_body_forms (hk : 2 ≤ k) : ∃ A : ℝ, 0 &lt; A ∧ ∀ ε : ℝ, 0 &lt; ε → ε ≤ 1 →
+    ∃ r : ℕ, (r : ℝ) ≤ A * ε ^ (-(1 / 2) : ℝ) ∧
+      ∃ Φ : ∀ t, CenteredBody k → Form (𝔼 k) (bodyDegree r t),
+        (∀ t, Continuous (Φ t)) ∧
+        (∀ t (K K&#39; : CenteredBody k) (g : 𝔼 k ≃ₗᵢ[ℝ] 𝔼 k), (∀ y, K&#39;.gauge y = K.gauge (g y)) →
+          ∀ y, Φ t K&#39; y = Φ t K (g y)) ∧
+        ∀ (K : CenteredBody k) (G : Subgroup (𝔼 k ≃ₗᵢ[ℝ] 𝔼 k)), LinearIsometryEquiv.neg ℝ ∈ G →
+          (∀ t, IsInvariant G (Φ t K)) → ∃ ν : 𝔼 k → ℝ, IsNorm ν ∧
+            (∀ g ∈ G, ∀ y, ν (g y) = ν y) ∧ ∀ y, ν y ≤ K.gauge y ∧ K.gauge y ≤ (1 + ε) * ν y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/InvariantNorm.lean#L177">Source · L177 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L783">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.Lib.BodyForms/">SymRestr.Lib.BodyForms</a><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Pow.Real</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.BodyFields/">SymRestr.BodyFields</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

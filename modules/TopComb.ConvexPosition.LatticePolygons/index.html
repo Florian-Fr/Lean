@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ConvexPosition.LatticePolygons · TopComb</title>
+<meta name="description" content="Lean module TopComb.ConvexPosition.LatticePolygons of TopComb. The sides of convex lattice polygons. Consider the sides of a convex polygon whose vertices are lattice points in an m × m square, and write every side as L v times a vector v with …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ConvexPosition.LatticePolygons/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ConvexPosition.LatticePolygons">
+<meta property="og:description" content="Lean module TopComb.ConvexPosition.LatticePolygons of TopComb. The sides of convex lattice polygons. Consider the sides of a convex polygon whose vertices are lattice points in an m × m square, and write every side as L v times a vector v with …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ConvexPosition.LatticePolygons/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ConvexPosition.LatticePolygons">
+<meta name="twitter:description" content="Lean module TopComb.ConvexPosition.LatticePolygons of TopComb. The sides of convex lattice polygons. Consider the sides of a convex polygon whose vertices are lattice points in an m × m square, and write every side as L v times a vector v with …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LatticePolygons</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The sides of convex lattice polygons</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Consider the sides of a convex polygon whose vertices are lattice points in an <code>m × m</code> square, and write every side as <code>L v</code> times a vector <code>v</code> with coprime coordinates. The sides on which a coordinate increases have disjoint projections to the axis of this coordinate. Therefore <code>∑ L v (|v₁| + |v₂|) ≤ 4 m</code>, where the sum is over all sides. As there are only <code>O(P²)</code> vectors <code>v</code> with <code>|v₁| + |v₂| ≤ P</code>, the sum of the numbers <code>√(L v)</code> is <code>O(m / P + P²)</code> for every <code>P</code>, and hence <code>O(m^(2/3))</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ConvexPosition.LatticePolygons</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/LatticePolygons.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 3 of the 3 measured in this module are used.</p><section class="declaration" data-item id="d-872e22ad13589558">
+<h3><a href="#d-872e22ad13589558">TopComb.ConvexPosition.LatticeSides</a></h3>
+<p>The sides of a convex polygon in an <code>m × m</code> square: for every direction <code>v ∈ V</code> the side starts at <code>A v</code> and has the length <code>L v</code> in terms of <code>v</code>.</p><pre class="source" tabindex="0"><code>structure LatticeSides (m : ℕ) (V : Finset (ℤ × ℤ)) (A : ℤ × ℤ → ℤ × ℤ) (L : ℤ × ℤ → ℕ) :
+    Prop where
+   
+  coprime : ∀ v ∈ V, IsCoprime v.1 v.2
+   
+  one_le : ∀ v ∈ V, 1 ≤ L v
+   
+  mem : ∀ v ∈ V, A v ∈ Ico (0 : ℤ) m ×ˢ Ico (0 : ℤ) m
+   
+  mem&#39; : ∀ v ∈ V, A v + (L v * v.1, L v * v.2) ∈ Ico (0 : ℤ) m ×ˢ Ico (0 : ℤ) m
+   
+  det : ∀ v ∈ V, ∀ v&#39; ∈ V, 0 ≤ latticeDet v (A v&#39; - A v)
+   
+  det&#39; : ∀ v ∈ V, ∀ v&#39; ∈ V, 0 ≤ latticeDet v (A v&#39; + (L v&#39; * v&#39;.1, L v&#39; * v&#39;.2) - A v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/LatticePolygons.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3e3fd95ad9ba797">
+<h3><a href="#d-b3e3fd95ad9ba797">TopComb.ConvexPosition.LatticeSides.sum_max_le</a></h3>
+<p>The length of the sides on which a coordinate increases.</p><pre class="source" tabindex="0"><code>theorem LatticeSides.sum_max_le {m : ℕ} {V : Finset (ℤ × ℤ)} {A : ℤ × ℤ → ℤ × ℤ}
+    {L : ℤ × ℤ → ℕ} (h : LatticeSides m V A L) (a b c : ℤ)
+    (hc : ∀ z ∈ Ico (0 : ℤ) m ×ˢ Ico (0 : ℤ) m, c ≤ a * z.1 + b * z.2 ∧
+      a * z.1 + b * z.2 ≤ c + m) :
+    ∑ v ∈ V, (L v : ℤ) * max (a * v.1 + b * v.2) 0 ≤ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/LatticePolygons.lean#L103">Source · L103 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-21e2579b630a63ca">
+<h3><a href="#d-21e2579b630a63ca">TopComb.ConvexPosition.LatticeSides.sum_le</a></h3>
+<p>The length of the boundary of a convex polygon in an <code>m × m</code> square.</p><pre class="source" tabindex="0"><code>theorem LatticeSides.sum_le {m : ℕ} {V : Finset (ℤ × ℤ)} {A : ℤ × ℤ → ℤ × ℤ}
+    {L : ℤ × ℤ → ℕ} (h : LatticeSides m V A L) :
+    ∑ v ∈ V, (L v : ℝ) * (|(v.1 : ℝ)| + |(v.2 : ℝ)|) ≤ 4 * m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/LatticePolygons.lean#L145">Source · L145 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-77a8a962477c4bf1">
+<h3><a href="#d-77a8a962477c4bf1">TopComb.ConvexPosition.LatticeSides.sum_sqrt_le</a></h3>
+<p>The sum of the square roots of the lengths of the sides.</p><pre class="source" tabindex="0"><code>theorem LatticeSides.sum_sqrt_le {m P : ℕ} {V : Finset (ℤ × ℤ)} {A : ℤ × ℤ → ℤ × ℤ}
+    {L : ℤ × ℤ → ℕ} (h : LatticeSides m V A L) (hP : 1 ≤ P) (hPm : m ≤ 8 * P ^ 3) :
+    ∑ v ∈ V, √(L v) ≤ 41 * P ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/LatticePolygons.lean#L217">Source · L217 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ConvexPosition.PerturbedLattice/">TopComb.ConvexPosition.PerturbedLattice</a><span class="ref muted">Mathlib.Algebra.Order.BigOperators.Group.Finset</span><a class="ref" href="../../modules/TopComb.ConvexPosition.DenseSets/">TopComb.ConvexPosition.DenseSets</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConvexPosition.DenseSetsOptimality/">TopComb.ConvexPosition.DenseSetsOptimality</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

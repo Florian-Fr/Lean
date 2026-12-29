@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Pseudolines.ClassNumbers · TopComb</title>
+<meta name="description" content="Lean module TopComb.Pseudolines.ClassNumbers of TopComb. Upper bounds for the number of arrangements of pseudolines. There are at most 2 ^ ((n - 1) ^ 2) affine isomorphism classes of arrangements of n pseudolines, simple or not.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Pseudolines.ClassNumbers/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Pseudolines.ClassNumbers">
+<meta property="og:description" content="Lean module TopComb.Pseudolines.ClassNumbers of TopComb. Upper bounds for the number of arrangements of pseudolines. There are at most 2 ^ ((n - 1) ^ 2) affine isomorphism classes of arrangements of n pseudolines, simple or not.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Pseudolines.ClassNumbers/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Pseudolines.ClassNumbers">
+<meta name="twitter:description" content="Lean module TopComb.Pseudolines.ClassNumbers of TopComb. Upper bounds for the number of arrangements of pseudolines. There are at most 2 ^ ((n - 1) ^ 2) affine isomorphism classes of arrangements of n pseudolines, simple or not.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ClassNumbers</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Upper bounds for the number of arrangements of pseudolines</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>There are at most <code>2 ^ ((n - 1) ^ 2)</code> affine isomorphism classes of arrangements of <code>n</code> pseudolines, simple or not. By the lower bound <code>2 ^ (n ^ 2 / 81)</code> the logarithm of the number of classes, for simple arrangements and for all arrangements, has the order <code>n ^ 2</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Pseudolines.ClassNumbers</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 8 of the 8 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d456e0d3b55b4421">
+<h3><a href="#d-d456e0d3b55b4421">TopComb.Pseudolines.blockWord</a></h3>
+<p>A path from <code>(0, 0)</code> to <code>(a, b)</code> that begins with the step <code>(1, 1)</code> if <code>a</code> and <code>b</code> are positive.</p><pre class="source" tabindex="0"><code>def blockWord : ℕ → ℕ → List LatticeStep
+  | 0, b =&gt; replicate b .up
+  | a + 1, 0 =&gt; replicate (a + 1) .right
+  | a + 1, b + 1 =&gt; .diagonal :: (replicate a .right ++ replicate b .up)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a20d2505b06eb6a">
+<h3><a href="#d-2a20d2505b06eb6a">TopComb.Pseudolines.crossingWord</a></h3>
+<p>The word of the crossings of <code>i</code> with the pseudolines of <code>R</code>, from left to right: a crossing with <code>a</code> smaller and <code>b</code> larger numbers contributes <code>blockWord a b</code>.</p><pre class="source" tabindex="0"><code>def crossingWord (X : ι → ι → ℝ) (i : ι) (R : Finset ι) : List LatticeStep :=
+  if _h : R.Nonempty then
+    blockWord #(R.filter fun k =&gt; IsFirstCrossing X i R k ∧ k &lt; i)
+      #(R.filter fun k =&gt; IsFirstCrossing X i R k ∧ i &lt; k) ++
+      crossingWord X i (R.filter fun k =&gt; ¬IsFirstCrossing X i R k)
+  else []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84e79da6b725cb95">
+<h3><a href="#d-84e79da6b725cb95">TopComb.Pseudolines.crossingWord_empty</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingWord_empty : crossingWord X i ∅ = []</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L120">Source · L120 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-47ad7f1c4b42bbd8">
+<h3><a href="#d-47ad7f1c4b42bbd8">TopComb.Pseudolines.crossingWord_of_nonempty</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingWord_of_nonempty (h : R.Nonempty) : crossingWord X i R =
+    blockWord #(R.filter fun k =&gt; IsFirstCrossing X i R k ∧ k &lt; i)
+      #(R.filter fun k =&gt; IsFirstCrossing X i R k ∧ i &lt; k) ++
+      crossingWord X i (R.filter fun k =&gt; ¬IsFirstCrossing X i R k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L124">Source · L124 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-58eb3b0001a6d441">
+<h3><a href="#d-58eb3b0001a6d441">TopComb.Pseudolines.crossingWord_mem_delannoyWords</a></h3>
+<p>The word belongs to a path whose end is given by the numbers of the smaller and of the larger elements of <code>R</code>.</p><pre class="source" tabindex="0"><code>theorem crossingWord_mem_delannoyWords (hR : i ∉ R) :
+    crossingWord X i R ∈ delannoyWords #(R.filter (· &lt; i)) #(R.filter (i &lt; ·))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L132">Source · L132 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-385c96628794d28c">
+<h3><a href="#d-385c96628794d28c">TopComb.Pseudolines.affinelyIsomorphic_iff_crossingWord_eq</a></h3>
+<p>The words of the crossings determine the class of an arrangement of pseudolines, simple or not.</p><pre class="source" tabindex="0"><code>theorem affinelyIsomorphic_iff_crossingWord_eq [Fintype ι] {f g : ι → ℝ → ℝ}
+    (hf : IsPseudolineArrangement f) (hg : IsPseudolineArrangement g) :
+    AffinelyIsomorphic f g ↔ ∀ i, crossingWord (crossing f) i (univ.erase i) =
+      crossingWord (crossing g) i (univ.erase i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L205">Source · L205 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-2b02797efbe10a78">
+<h3><a href="#d-2b02797efbe10a78">TopComb.Pseudolines.ncard_simpleClasses_le_prod_choose</a></h3>
+<p>The number of classes of simple arrangements of <code>n</code> pseudolines is at most <code>∏_{i &lt; n} C(n - 1, i)</code>.</p><pre class="source" tabindex="0"><code>theorem ncard_simpleClasses_le_prod_choose (n : ℕ) :
+    (simpleClasses n).ncard ≤ ∏ i ∈ range n, (n - 1).choose i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L253">Source · L253 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3986c46f1d07d4d8">
+<h3><a href="#d-3986c46f1d07d4d8">TopComb.Pseudolines.ncard_isomorphismClasses_le_prod_delannoyNumber</a></h3>
+<pre class="source" tabindex="0"><code>theorem ncard_isomorphismClasses_le_prod_delannoyNumber (n : ℕ) :
+    (isomorphismClasses n).ncard ≤ ∏ i ∈ range n, delannoyNumber i (n - 1 - i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L282">Source · L282 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-f737bb1d9dba3750">
+<h3><a href="#d-f737bb1d9dba3750">TopComb.Pseudolines.ncard_isomorphismClasses_le_prod_choose</a></h3>
+<p>The number of classes of arrangements of <code>n</code> pseudolines, simple or not, is at most <code>∏_{j &lt; n - 1} C(2 j + 1, j)</code>.</p><pre class="source" tabindex="0"><code>theorem ncard_isomorphismClasses_le_prod_choose (n : ℕ) :
+    (isomorphismClasses n).ncard ≤ ∏ j ∈ range (n - 1), (2 * j + 1).choose j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L308">Source · L308 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0f20c6d514b629f5">
+<h3><a href="#d-0f20c6d514b629f5">TopComb.Pseudolines.ncard_isomorphismClasses_le</a></h3>
+<p>The number of arrangements of pseudolines: there are at most <code>2 ^ ((n - 1) ^ 2)</code> affine isomorphism classes of arrangements of <code>n</code> pseudolines, simple or not.</p><pre class="source" tabindex="0"><code>theorem ncard_isomorphismClasses_le (n : ℕ) : (isomorphismClasses n).ncard ≤ 2 ^ (n - 1) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Pseudolines/ClassNumbers.lean#L317">Source · L317 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.DelannoyNumbers/">TopComb.Combinatorics.DelannoyNumbers</a><a class="ref" href="../../modules/TopComb.Pseudolines.CrossingMatrices/">TopComb.Pseudolines.CrossingMatrices</a><a class="ref" href="../../modules/TopComb.Pseudolines.ManyArrangements/">TopComb.Pseudolines.ManyArrangements</a><span class="ref muted">Mathlib.Algebra.BigOperators.Fin</span><span class="ref muted">Mathlib.Data.Fintype.BigOperators</span><span class="ref muted">Mathlib.Data.Fintype.Pi</span><span class="ref muted">Mathlib.Order.Interval.Finset.Fin</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/LecturesOnDiscreteGeometry.Chapter6.PseudolineEncodings/">LecturesOnDiscreteGeometry.Chapter6.PseudolineEncodings</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphBraid.ExplodeCount · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphBraid.ExplodeCount of TopComb. Components of exploded graphs and vertices of degree two. The numbers of components of exploded graphs do not change if the edges of the graph are divided or if vertices of degree two are removed.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphBraid.ExplodeCount/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphBraid.ExplodeCount">
+<meta property="og:description" content="Lean module TopComb.GraphBraid.ExplodeCount of TopComb. Components of exploded graphs and vertices of degree two. The numbers of components of exploded graphs do not change if the edges of the graph are divided or if vertices of degree two are removed.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphBraid.ExplodeCount/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphBraid.ExplodeCount">
+<meta name="twitter:description" content="Lean module TopComb.GraphBraid.ExplodeCount of TopComb. Components of exploded graphs and vertices of degree two. The numbers of components of exploded graphs do not change if the edges of the graph are divided or if vertices of degree two are removed.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ExplodeCount</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Components of exploded graphs and vertices of degree two</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The numbers of components of exploded graphs do not change if the edges of the graph are divided or if vertices of degree two are removed. Hence the numbers <code>Λ^i</code>, <code>E^i</code> and <code>Δ^i</code> of a connected graph with a vertex of degree at least three can be computed for a graph without vertices of degree two. In particular, for the set <code>W</code> of all vertices of degree at least three, <code>E^W</code> is zero, and <code>Λ^W</code> is the number of edges of the graph without vertices of degree two.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphBraid.ExplodeCount</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-12fd15ee8e4feba0">
+<h3><a href="#d-12fd15ee8e4feba0">TopComb.Multigraph.IsRefinement</a></h3>
+<p>A refinement. The graph <code>Γ</code> arises from the graph <code>Γ'</code> by the subdivision of edges. The map <code>φ</code> sends the vertices of <code>Γ'</code> to vertices of <code>Γ</code>, the map <code>f</code> sends an edge of <code>Γ</code> to the edge of <code>Γ'</code> of which it is a part, and the map <code>g</code> sends a half-edge of <code>Γ'</code> to the half-edge of <code>Γ</code> at the same vertex.</p><pre class="source" tabindex="0"><code>structure IsRefinement (Γ : Multigraph V E) (Γ&#39; : Multigraph V&#39; E&#39;) (φ : V&#39; → V) (f : E → E&#39;)
+    (g : E&#39; × Bool → E × Bool) : Prop where
+  injective_vertex : Function.Injective φ
+  injective_halfEdge : Function.Injective g
+  ends_halfEdge : ∀ h, Γ.ends (g h).1 (g h).2 = φ (Γ&#39;.ends h.1 h.2)
+  edge_halfEdge : ∀ h, f (g h).1 = h.1
+   
+  mem_range : ∀ e b, Γ.ends e b ∈ range φ → (e, b) ∈ range g
+   
+  edge_eq : ∀ e b e&#39; b&#39;, Γ.ends e b = Γ.ends e&#39; b&#39; → Γ.ends e b ∉ range φ → f e = f e&#39;
+   
+  eq_or_exists : ∀ e e&#39;, f e = f e&#39; →
+    e = e&#39; ∨ ∃ b b&#39;, Γ.ends e b = Γ.ends e&#39; b&#39; ∧ Γ.ends e b ∉ range φ
+  degree_lt : ∀ v ∉ range φ, Γ.degree v &lt; 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-839e133a1a295a1f">
+<h3><a href="#d-839e133a1a295a1f">TopComb.Multigraph.IsRefinement.degree_eq</a></h3>
+<p>The vertices of the coarser graph keep their degrees.</p><pre class="source" tabindex="0"><code>theorem degree_eq (h : Γ.IsRefinement Γ&#39; φ f g) (v : V&#39;) : Γ.degree (φ v) = Γ&#39;.degree v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-05e20f0aec08d4e3">
+<h3><a href="#d-05e20f0aec08d4e3">TopComb.Multigraph.IsRefinement.exists_ends_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_ends_eq (hV : ∀ v, ∃ e b, Γ.ends e b = v) (v : V&#39;) :
+    ∃ e b, Γ&#39;.ends e b = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb7ec22092fb3715">
+<h3><a href="#d-cb7ec22092fb3715">TopComb.Multigraph.IsRefinement.reachable_iff</a></h3>
+<p>Edges of the finer graph are in the same component of the exploded graph if and only if the edges of the coarser graph are.</p><pre class="source" tabindex="0"><code>theorem reachable_iff (e e&#39; : E) : (Γ.explode (φ &#39;&#39; S)).edgeGraph.Reachable e e&#39; ↔
+    (Γ&#39;.explode S).edgeGraph.Reachable (f e) (f e&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d1b6b316ed331a4f">
+<h3><a href="#d-d1b6b316ed331a4f">TopComb.Multigraph.IsRefinement.componentEquiv</a></h3>
+<p>The components of the two exploded graphs correspond to each other.</p><pre class="source" tabindex="0"><code>def componentEquiv : (Γ.explode (φ &#39;&#39; S)).edgeGraph.ConnectedComponent ≃
+    (Γ&#39;.explode S).edgeGraph.ConnectedComponent :=
+  .ofBijective (Quot.map f fun e e&#39; =&gt; (h.reachable_iff S e e&#39;).1) &lt;| by
+    refine ⟨?_, ?_⟩
+    · rintro ⟨e⟩ ⟨e&#39;⟩ he
+      exact Quot.sound ((h.reachable_iff S e e&#39;).2 (SimpleGraph.ConnectedComponent.eq.1 he))
+    · rintro ⟨e⟩
+      exact ⟨Quot.mk _ (g (e, false)).1, congrArg (Quot.mk _) (h.edge_halfEdge (e, false))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9c47e2f53c09d68">
+<h3><a href="#d-b9c47e2f53c09d68">TopComb.Multigraph.IsRefinement.componentEquiv_mk</a></h3>
+<pre class="source" tabindex="0"><code>theorem componentEquiv_mk (e : E) :
+    h.componentEquiv S ((Γ.explode (φ &#39;&#39; S)).edgeGraph.connectedComponentMk e) =
+      (Γ&#39;.explode S).edgeGraph.connectedComponentMk (f e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76e28552aa254616">
+<h3><a href="#d-76e28552aa254616">TopComb.Multigraph.IsRefinement.isEssentialClass_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isEssentialClass_iff (c : (Γ.explode (φ &#39;&#39; S)).edgeGraph.ConnectedComponent) :
+    Γ.IsEssentialClass (φ &#39;&#39; S) c ↔ Γ&#39;.IsEssentialClass S (h.componentEquiv S c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-471a4913f63486cf">
+<h3><a href="#d-471a4913f63486cf">TopComb.Multigraph.IsRefinement.num_eq</a></h3>
+<p>The numbers of components of exploded graphs do not change under a refinement.</p><pre class="source" tabindex="0"><code>theorem num_eq (hV : ∀ v, ∃ e b, Γ.ends e b = v) :
+    Γ.numComponents (φ &#39;&#39; S) = Γ&#39;.numComponents S ∧ Γ.numEssential (φ &#39;&#39; S) = Γ&#39;.numEssential S ∧
+      Γ.numInessential (φ &#39;&#39; S) = Γ&#39;.numInessential S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L180">Source · L180 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L31">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f7583bd6516199a0">
+<h3><a href="#d-f7583bd6516199a0">TopComb.Multigraph.isRefinement_congr</a></h3>
+<p>An isomorphism of graphs that can reverse edges is a refinement.</p><pre class="source" tabindex="0"><code>theorem isRefinement_congr (φV : V ≃ V&#39;) (φE : E ≃ E&#39;) (c : E → Bool)
+    (h : ∀ e b, φV (Γ.ends e b) = Γ&#39;.ends (φE e) (xor b (c e))) :
+    Γ.IsRefinement Γ&#39; φV.symm φE fun x =&gt; (φE.symm x.1, xor x.2 (c (φE.symm x.1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78eefe10db2180cb">
+<h3><a href="#d-78eefe10db2180cb">TopComb.Multigraph.isRefinement_subdivide</a></h3>
+<p>A subdivision is a refinement.</p><pre class="source" tabindex="0"><code>theorem isRefinement_subdivide (Γ : Multigraph V E) (T : Set E) :
+    (Γ.subdivide T).IsRefinement Γ Sum.inl (Sum.elim Subtype.val fun x =&gt; x.1)
+      fun x =&gt; if h : x.1 ∈ T then (.inr (⟨x.1, h⟩, x.2), x.2) else (.inl ⟨x.1, h⟩, x.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f42e065acdbad521">
+<h3><a href="#d-f42e065acdbad521">TopComb.Multigraph.num_subdivide_eq</a></h3>
+<p>The numbers of components of exploded graphs do not change under a subdivision.</p><pre class="source" tabindex="0"><code>theorem num_subdivide_eq (hV : ∀ v, ∃ e b, Γ.ends e b = v) (T : Set E) (S : Set V) :
+    (Γ.subdivide T).numComponents (Sum.inl &#39;&#39; S) = Γ.numComponents S ∧
+      (Γ.subdivide T).numEssential (Sum.inl &#39;&#39; S) = Γ.numEssential S ∧
+      (Γ.subdivide T).numInessential (Sum.inl &#39;&#39; S) = Γ.numInessential S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df61cdbbf312b981">
+<h3><a href="#d-df61cdbbf312b981">TopComb.Multigraph.IsSmoothing</a></h3>
+<p>The model without vertices of degree two. The graph <code>Γ'</code> has no vertices of degree two, its vertices are the vertices of <code>Γ</code> of degree different from two, with the same degrees, and the numbers of components of the exploded graphs agree.</p><pre class="source" tabindex="0"><code>structure IsSmoothing (Γ : Multigraph V E) (Γ&#39; : Multigraph V&#39; E&#39;) (φ : V&#39; ↪ V) : Prop where
+  degree_ne_two : ∀ v, Γ&#39;.degree v ≠ 2
+  range_eq : range φ = {v | Γ.degree v ≠ 2}
+  degree_eq : ∀ v, Γ.degree (φ v) = Γ&#39;.degree v
+  numComponents_image : ∀ S : Set V&#39;, Γ.numComponents (φ &#39;&#39; S) = Γ&#39;.numComponents S
+  numEssential_image : ∀ S : Set V&#39;, Γ.numEssential (φ &#39;&#39; S) = Γ&#39;.numEssential S
+  numInessential_image : ∀ S : Set V&#39;, Γ.numInessential (φ &#39;&#39; S) = Γ&#39;.numInessential S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccd20641f200f5d2">
+<h3><a href="#d-ccd20641f200f5d2">TopComb.Multigraph.removeVertex_num_eq</a></h3>
+<p>The removal of a vertex of degree two: the realizations are homeomorphic, with corresponding vertices, and the numbers of components of the exploded graphs agree.</p><pre class="source" tabindex="0"><code>theorem removeVertex_num_eq {v : V} {e e&#39; : E} {b b&#39; : Bool} (h : Γ.IsPassage v e b e&#39; b&#39;)
+    (hV : ∀ v, ∃ e b, Γ.ends e b = v) :
+    (∃ F : Γ.Realization ≃ₜ (Γ.removeVertex v e b e&#39; b&#39; h).Realization,
+      ∀ u : {u // u ≠ v}, F.symm (.vertex u) = .vertex u.1) ∧
+    ∀ S : Set {u // u ≠ v},
+      Γ.numComponents (Subtype.val &#39;&#39; S) = (Γ.removeVertex v e b e&#39; b&#39; h).numComponents S ∧
+      Γ.numEssential (Subtype.val &#39;&#39; S) = (Γ.removeVertex v e b e&#39; b&#39; h).numEssential S ∧
+      Γ.numInessential (Subtype.val &#39;&#39; S) = (Γ.removeVertex v e b e&#39; b&#39; h).numInessential S</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6fca97c85f00342e">
+<h3><a href="#d-6fca97c85f00342e">TopComb.Multigraph.exists_isSmoothing</a></h3>
+<p>The model without vertices of degree two. Every connected finite graph <code>Γ</code> with a vertex of degree at least three has the same realization, up to homeomorphism, as a finite graph <code>Γ'</code> without vertices of degree two. The vertices of <code>Γ'</code> are the vertices of <code>Γ</code> of degree different from two; they have the same degrees, and the numbers of components of the graphs exploded at corresponding sets of vertices agree.</p><pre class="source" tabindex="0"><code>theorem exists_isSmoothing [Finite V] [Finite E] (Γ : Multigraph V E)
+    [ConnectedSpace Γ.Realization] (hw : ∃ w, 3 ≤ Γ.degree w) :
+    ∃ (V&#39; : Type u) (E&#39; : Type v) (_ : Finite V&#39;) (_ : Finite E&#39;) (Γ&#39; : Multigraph V&#39; E&#39;)
+      (φ : V&#39; ↪ V), Γ.IsSmoothing Γ&#39; φ ∧
+        ∃ F : Γ.Realization ≃ₜ Γ&#39;.Realization, ∀ v, F.symm (.vertex v) = .vertex (φ v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L309">Source · L309 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f2f17f77b85a397">
+<h3><a href="#d-4f2f17f77b85a397">TopComb.Multigraph.IsSmoothing.image_setOf_degree</a></h3>
+<p>The vertices of degree at least three correspond to each other.</p><pre class="source" tabindex="0"><code>theorem image_setOf_degree : φ &#39;&#39; {v | 3 ≤ Γ&#39;.degree v} = {v | 3 ≤ Γ.degree v}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc37deda6f88bb3a">
+<h3><a href="#d-dc37deda6f88bb3a">TopComb.Multigraph.IsSmoothing.numInessential_setOf_degree</a></h3>
+<p>The value <code>Λ^W</code> for the set <code>W</code> of all vertices of degree at least three is the number of edges of the model without vertices of degree two.</p><pre class="source" tabindex="0"><code>theorem numInessential_setOf_degree [Finite E&#39;] [Nonempty E&#39;] [ConnectedSpace Γ&#39;.Realization] :
+    Γ.numInessential {v | 3 ≤ Γ.degree v} = Nat.card E&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L383">Source · L383 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L55">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2c2f0eeb62b61939">
+<h3><a href="#d-2c2f0eeb62b61939">TopComb.Multigraph.IsSmoothing.essentialVertices_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem essentialVertices_eq : Γ.essentialVertices = Γ&#39;.essentialVertices.map φ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L390">Source · L390 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b7fceb319b3dcb5">
+<h3><a href="#d-9b7fceb319b3dcb5">TopComb.Multigraph.IsSmoothing.card_essentialVertices_eq</a></h3>
+<p>The numbers of vertices of degree at least three agree.</p><pre class="source" tabindex="0"><code>theorem card_essentialVertices_eq : Γ.essentialVertices.card = Γ&#39;.essentialVertices.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L395">Source · L395 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f329d3dcb382a70">
+<h3><a href="#d-3f329d3dcb382a70">TopComb.Multigraph.IsSmoothing.essentialSets_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem essentialSets_eq (i : ℕ) :
+    Γ.essentialSets i = (Γ&#39;.essentialSets i).map (Finset.mapEmbedding φ).toEmbedding</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L398">Source · L398 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e9797ce61c2f088">
+<h3><a href="#d-4e9797ce61c2f088">TopComb.Multigraph.IsSmoothing.sum_essentialSets</a></h3>
+<p>Sums over the sets of <code>i</code> vertices of degree at least three.</p><pre class="source" tabindex="0"><code>theorem sum_essentialSets {M : Type*} [AddCommMonoid M] (i : ℕ) (F : Finset V → M) :
+    ∑ S ∈ Γ.essentialSets i, F S = ∑ S ∈ Γ&#39;.essentialSets i, F (S.map φ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L403">Source · L403 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-156dae0a48595a88">
+<h3><a href="#d-156dae0a48595a88">TopComb.Multigraph.IsSmoothing.maxComponents_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxComponents_eq (i : ℕ) : Γ.maxComponents i = Γ&#39;.maxComponents i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L408">Source · L408 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7c4d46c2b239ba59">
+<h3><a href="#d-7c4d46c2b239ba59">TopComb.Multigraph.IsSmoothing.maxEssential_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxEssential_eq (i : ℕ) : Γ.maxEssential i = Γ&#39;.maxEssential i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L413">Source · L413 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-36ab1fd3a79b5ee6">
+<h3><a href="#d-36ab1fd3a79b5ee6">TopComb.Multigraph.IsSmoothing.maxInessential_eq</a></h3>
+<p>The numbers <code>Λ^i</code> of a graph and of its model without vertices of degree two agree.</p><pre class="source" tabindex="0"><code>theorem maxInessential_eq (i : ℕ) : Γ.maxInessential i = Γ&#39;.maxInessential i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L419">Source · L419 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06636f96ae247227">
+<h3><a href="#d-06636f96ae247227">TopComb.Multigraph.IsSmoothing.sum_filter_essentialSets</a></h3>
+<p>Sums over the sets <code>S</code> with <code>Λ^S = Λ^i</code> agree for a graph and its model without vertices of degree two, if the summands depend only on <code>E^S</code> and on the degrees of the vertices in <code>S</code>. The sum in Theorem 1.2 of arXiv:2510.00201 has this form.</p><pre class="source" tabindex="0"><code>theorem sum_filter_essentialSets {M : Type*} [CommSemiring M] (i : ℕ) (a b : ℕ → M) :
+    ∑ S ∈ (Γ.essentialSets i).filter fun S : Finset V =&gt;
+        Γ.numInessential S = Γ.maxInessential i,
+      a (Γ.numEssential S) * ∏ w ∈ S, b (Γ.degree w) =
+    ∑ S ∈ (Γ&#39;.essentialSets i).filter fun S : Finset V&#39; =&gt;
+        Γ&#39;.numInessential S = Γ&#39;.maxInessential i,
+      a (Γ&#39;.numEssential S) * ∏ w ∈ S, b (Γ&#39;.degree w)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphBraid/ExplodeCount.lean#L427">Source · L427 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L63">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GraphBraid.DegreeTwo/">TopComb.GraphBraid.DegreeTwo</a><a class="ref" href="../../modules/TopComb.GraphBraid.Explode/">TopComb.GraphBraid.Explode</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GraphAsymptotics.TopDegree/">TopComb.GraphAsymptotics.TopDegree</a><a class="ref" href="../../modules/TopComb.GraphBraid.ExplodeMonotone/">TopComb.GraphBraid.ExplodeMonotone</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

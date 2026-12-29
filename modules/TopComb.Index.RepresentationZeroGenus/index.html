@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Index.RepresentationZeroGenus · TopComb</title>
+<meta name="description" content="Lean module TopComb.Index.RepresentationZeroGenus of TopComb. Genus of zero sets of elementary abelian representations. A zero set cannot have genus at most the dimension of an auxiliary nontrivial-isotypic representation if the sum of the two …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Index.RepresentationZeroGenus/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Index.RepresentationZeroGenus">
+<meta property="og:description" content="Lean module TopComb.Index.RepresentationZeroGenus of TopComb. Genus of zero sets of elementary abelian representations. A zero set cannot have genus at most the dimension of an auxiliary nontrivial-isotypic representation if the sum of the two …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Index.RepresentationZeroGenus/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Index.RepresentationZeroGenus">
+<meta name="twitter:description" content="Lean module TopComb.Index.RepresentationZeroGenus of TopComb. Genus of zero sets of elementary abelian representations. A zero set cannot have genus at most the dimension of an auxiliary nontrivial-isotypic representation if the sum of the two …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RepresentationZeroGenus</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Genus of zero sets of elementary abelian representations</h1>
+<div class="chips"><a href="../../topics/borsuk-ulam/" class="method">Borsuk–Ulam and the Z/2-index</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A zero set cannot have genus at most the dimension of an auxiliary nontrivial-isotypic representation if the sum of the two representation dimensions is no greater than the connectivity bound of the domain. This follows from the join model of genus, equivariant extension, and Volovikov's representation-sphere obstruction.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Index.RepresentationZeroGenus</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Index/RepresentationZeroGenus.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-6f0f7b7a7caa2f31">
+<h3><a href="#d-6f0f7b7a7caa2f31">TopComb.representationZeros</a></h3>
+<p>The invariant zero set of a map equivariant for a linear representation.</p><pre class="source" tabindex="0"><code>def representationZeros {G X V : Type*} [Group G] [TopologicalSpace X]
+    [MulAction G X] [AddCommGroup V] [Module ℝ V] (ρ : Representation ℝ G V)
+    (f : X → V) (heq : ∀ (g : G) (x : X), f (g • x) = ρ g (f x)) : SubMulAction G X where
+  carrier := {x | f x = 0}
+  smul_mem&#39; g x hx := by
+    change f (g • x) = 0
+    rw [heq, show f x = 0 from hx, map_zero]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Index/RepresentationZeroGenus.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47950a2c4e5b9c66">
+<h3><a href="#d-47950a2c4e5b9c66">TopComb.exists_equivariant_nonzero_on_zeros_of_genus</a></h3>
+<p>A genus bound on the zero set of an equivariant map produces another equivariant map, nonvanishing on that zero set, into any isometric representation of the corresponding dimension.</p><pre class="source" tabindex="0"><code>theorem exists_equivariant_nonzero_on_zeros_of_genus
+    {G X V U : Type} [Group G] [Fintype G]
+    [TopologicalSpace X] [NormalSpace X] [MulAction G X] [ContinuousConstSMul G X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [FiniteDimensional ℝ U]
+    (ρ : Representation ℝ G V) (τ : Representation ℝ G U) (hτ : ∀ g u, ‖τ g u‖ = ‖u‖)
+    {f : X → V} (hf : Continuous f)
+    (hfe : ∀ (g : G) (x : X), f (g • x) = ρ g (f x))
+    (hgen : GroupGenus.GenusLE G (representationZeros ρ f hfe) (finrank ℝ U)) :
+    ∃ F : X → U, Continuous F ∧ (∀ g x, F (g • x) = τ g (F x)) ∧
+      ∀ x, f x = 0 → F x ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Index/RepresentationZeroGenus.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TverbergCores.lean#L150">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cd7423344b0b17a6">
+<h3><a href="#d-cd7423344b0b17a6">TopComb.not_genusLE_representationZeros</a></h3>
+<p>The genus obstruction for an elementary abelian group: two representations without nonzero fixed vectors, of total dimension at most the connectivity parameter, cannot give an equivariant map to their product without zeros.</p><pre class="source" tabindex="0"><code>theorem not_genusLE_representationZeros {p : ℕ} [Fact p.Prime]
+    {G X V U : Type} [Group G] [Fintype G] [TopologicalSpace X] [NormalSpace X]
+    [MulAction G X] [ContinuousConstSMul G X]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
+    [NormedAddCommGroup U] [NormedSpace ℝ U] [FiniteDimensional ℝ U]
+    (hcomm : ∀ g h : G, g * h = h * g) (hexp : ∀ g : G, g ^ p = 1)
+    (ρ : Representation ℝ G V) (hρ : ∀ v, (∀ g, ρ g v = v) → v = 0)
+    (τ : Representation ℝ G U) (hτ : ∀ u, (∀ g, τ g u = u) → u = 0)
+    (hτn : ∀ g u, ‖τ g u‖ = ‖u‖) {n : ℕ}
+    (hX : IsConnBelow n X) (hn : finrank ℝ V + finrank ℝ U ≤ n)
+    {f : X → V} (hf : Continuous f) (hfe : ∀ (g : G) (x : X), f (g • x) = ρ g (f x)) :
+    ¬ GroupGenus.GenusLE G (representationZeros ρ f hfe) (finrank ℝ U)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Index/RepresentationZeroGenus.lean#L100">Source · L100 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TverbergCores.lean#L158">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Index.FreeActionJoin/">TopComb.Index.FreeActionJoin</a><a class="ref" href="../../modules/TopComb.Volovikov.GroupJoinMaps/">TopComb.Volovikov.GroupJoinMaps</a><a class="ref" href="../../modules/TopComb.Volovikov.Representation/">TopComb.Volovikov.Representation</a><a class="ref" href="../../modules/TopComb.Dimension.Sphere/">TopComb.Dimension.Sphere</a><a class="ref" href="../../modules/TopComb.Basic.AverageGroup/">TopComb.Basic.AverageGroup</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Index.RepresentationZeroBorel/">TopComb.Index.RepresentationZeroBorel</a><a class="ref" href="../../modules/TopComb.Tverberg.RepresentationCore/">TopComb.Tverberg.RepresentationCore</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

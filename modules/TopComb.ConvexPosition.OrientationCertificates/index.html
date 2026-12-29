@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ConvexPosition.OrientationCertificates · TopComb</title>
+<meta name="description" content="Lean module TopComb.ConvexPosition.OrientationCertificates of TopComb. Certificates for statements on orientations of triples of points. Let p 0, …, p (n - 1) be points in the plane, no three on a line.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ConvexPosition.OrientationCertificates/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ConvexPosition.OrientationCertificates">
+<meta property="og:description" content="Lean module TopComb.ConvexPosition.OrientationCertificates of TopComb. Certificates for statements on orientations of triples of points. Let p 0, …, p (n - 1) be points in the plane, no three on a line.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ConvexPosition.OrientationCertificates/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ConvexPosition.OrientationCertificates">
+<meta name="twitter:description" content="Lean module TopComb.ConvexPosition.OrientationCertificates of TopComb. Certificates for statements on orientations of triples of points. Let p 0, …, p (n - 1) be points in the plane, no three on a line.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OrientationCertificates</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Certificates for statements on orientations of triples of points</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>p 0, …, p (n - 1)</code> be points in the plane, no three on a line. Whether a statement on the orientations of all triples <code>p i, p j, p k</code> holds is a question on finitely many signs, which satisfy the relations between the signed areas of four or five points. This module contains a function <code>TopComb.ConvexPosition.check</code> that verifies refutations of finite sets of clauses in these signs, and the proof that the function is correct. The function is evaluated by the kernel.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ConvexPosition.OrientationCertificates</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 20 of the 20 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-b26f49aecbfe6c8e">
+<h3><a href="#d-b26f49aecbfe6c8e">TopComb.ConvexPosition.ClauseTree</a></h3>
+<p>A binary tree with a natural number at each node. The number at the root has the position <code>0</code>, the two subtrees contain the numbers with odd positions and with even positions.</p><pre class="source" tabindex="0"><code>inductive ClauseTree
+  | nil
+  | node (C : ℕ) (l r : ClauseTree)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76af5f025ad43201">
+<h3><a href="#d-76af5f025ad43201">TopComb.ConvexPosition.ClauseTree.get</a></h3>
+<p>The number at a position.</p><pre class="source" tabindex="0"><code>def get : ClauseTree → ℕ → Option ℕ
+  | nil, _ =&gt; none
+  | node C l r, i =&gt; bif i.beq 0 then some C else
+      bif (i % 2).beq 1 then l.get (i / 2) else r.get (i / 2 - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2272575c51e7759d">
+<h3><a href="#d-2272575c51e7759d">TopComb.ConvexPosition.ClauseTree.insert</a></h3>
+<p>The tree with a further number at the first free position on the way to the position <code>i</code>.</p><pre class="source" tabindex="0"><code>def insert (D : ℕ) : ClauseTree → ℕ → ClauseTree
+  | nil, _ =&gt; node D nil nil
+  | node C l r, i =&gt; bif (i % 2).beq 1 then node C (l.insert D (i / 2)) r else
+      node C l (r.insert D (i / 2 - 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-149d0bdd25581ca8">
+<h3><a href="#d-149d0bdd25581ca8">TopComb.ConvexPosition.ClauseTree.ofList</a></h3>
+<p>The tree of the numbers in a list, where the first number has the position <code>i</code>.</p><pre class="source" tabindex="0"><code>def ofList : List ℕ → ℕ → ClauseTree → ClauseTree
+  | [], _, T =&gt; T
+  | C :: L, i, T =&gt; ofList L (i + 1) (T.insert C i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1d476ef221ff7ff0">
+<h3><a href="#d-1d476ef221ff7ff0">TopComb.ConvexPosition.ClauseTree.All</a></h3>
+<p>All numbers in the tree have a property.</p><pre class="source" tabindex="0"><code>def All (P : ℕ → Prop) : ClauseTree → Prop
+  | nil =&gt; True
+  | node C l r =&gt; P C ∧ l.All P ∧ r.All P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f4925c933463dbd">
+<h3><a href="#d-0f4925c933463dbd">TopComb.ConvexPosition.ClauseTree.All.get</a></h3>
+<pre class="source" tabindex="0"><code>theorem All.get {T : ClauseTree} (h : T.All P) {i C : ℕ} (hC : T.get i = some C) : P C</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L84">Source · L84 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-115348df2873582d">
+<h3><a href="#d-115348df2873582d">TopComb.ConvexPosition.ClauseTree.All.insert</a></h3>
+<pre class="source" tabindex="0"><code>theorem All.insert {T : ClauseTree} (h : T.All P) {D : ℕ} (hD : P D) (i : ℕ) :
+    (T.insert D i).All P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L95">Source · L95 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d3b5113919e29c5e">
+<h3><a href="#d-d3b5113919e29c5e">TopComb.ConvexPosition.ClauseTree.All.ofList</a></h3>
+<pre class="source" tabindex="0"><code>theorem All.ofList {L : List ℕ} (hL : ∀ C ∈ L, P C) {T : ClauseTree} (h : T.All P) (i : ℕ) :
+    (ofList L i T).All P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L105">Source · L105 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-59a3a4a4edbcdf04">
+<h3><a href="#d-59a3a4a4edbcdf04">TopComb.ConvexPosition.digitSum</a></h3>
+<p>The number whose binary digits are given by a list.</p><pre class="source" tabindex="0"><code>def digitSum (L : List ℕ) : ℕ :=
+  L.foldr (fun i m =&gt; 1 &lt;&lt;&lt; i ||| m) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L115">Source · L115 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76cf6fbcfbec9d48">
+<h3><a href="#d-76cf6fbcfbec9d48">TopComb.ConvexPosition.flipIndex</a></h3>
+<p>The number of the negation of the literal with the number <code>i</code>, where <code>N</code> is the number of triples.</p><pre class="source" tabindex="0"><code>def flipIndex (N i : ℕ) : ℕ :=
+  bif i.blt N then i + N else i - N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18110936ef161ec0">
+<h3><a href="#d-18110936ef161ec0">TopComb.ConvexPosition.propagate</a></h3>
+<p>Unit propagation. The binary digits of <code>f</code> are the literals that are known to be false. The clauses with the given positions are used one after the other. Each of them has at most one literal that is not known to be false; if there is one, then it is true, and its negation is false. The result is <code>true</code> if all literals of a clause are false.</p><pre class="source" tabindex="0"><code>def propagate (N : ℕ) (T : ClauseTree) : List ℕ → ℕ → Bool
+  | [], _ =&gt; false
+  | h :: H, f =&gt;
+    match T.get h with
+    | none =&gt; false
+    | some C =&gt;
+      bif (C ^^^ (C &amp;&amp;&amp; f)).beq 0 then true else
+        bif (C ^^^ (C &amp;&amp;&amp; f)).beq (1 &lt;&lt;&lt; (C ^^^ (C &amp;&amp;&amp; f)).log2) then
+          propagate N T H (f ||| 1 &lt;&lt;&lt; flipIndex N (C ^^^ (C &amp;&amp;&amp; f)).log2) else false</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3127745f14e554ea">
+<h3><a href="#d-3127745f14e554ea">TopComb.ConvexPosition.check</a></h3>
+<p>The verification of a certificate. The clauses in the list <code>L</code> follow one after the other from the earlier ones by unit propagation. A clause is given by the list of its literals, together with the positions of the clauses that are used. The binary digits of <code>f</code> are literals that are known to be false. The result is <code>true</code> if the empty clause is reached.</p><pre class="source" tabindex="0"><code>def check (N f : ℕ) : List (List ℕ × List ℕ) → ℕ → ClauseTree → Bool
+  | [], _, _ =&gt; false
+  | (C, H) :: L, i, T =&gt; propagate N T H (f ||| digitSum C) &amp;&amp;
+      ((digitSum C).beq 0 || check N f L (i + 1) (T.insert (digitSum C) i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-217e211a66fe9c1a">
+<h3><a href="#d-217e211a66fe9c1a">TopComb.ConvexPosition.IsTrueClause</a></h3>
+<p>One of the binary digits of <code>C</code> is the number of a true literal.</p><pre class="source" tabindex="0"><code>def IsTrueClause (P : ℕ → Prop) (C : ℕ) : Prop :=
+  ∃ i, C.testBit i ∧ P i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f33b369728a802bc">
+<h3><a href="#d-f33b369728a802bc">TopComb.ConvexPosition.testBit_digitSum</a></h3>
+<pre class="source" tabindex="0"><code>theorem testBit_digitSum {L : List ℕ} {i : ℕ} : (digitSum L).testBit i ↔ i ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L154">Source · L154 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-770392540f661bb0">
+<h3><a href="#d-770392540f661bb0">TopComb.ConvexPosition.not_isTrueClause_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem not_isTrueClause_zero : ¬ IsTrueClause P 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L161">Source · L161 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-eba094a187bc9b96">
+<h3><a href="#d-eba094a187bc9b96">TopComb.ConvexPosition.not_propagate</a></h3>
+<pre class="source" tabindex="0"><code>theorem not_propagate (hP : ∀ i, P i → ¬ P (flipIndex N i)) {T : ClauseTree}
+    (hT : T.All (IsTrueClause P)) (H : List ℕ) {f : ℕ} (hf : ∀ i, f.testBit i → ¬ P i) :
+    propagate N T H f = false</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L165">Source · L165 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-a5caee853e268ae5">
+<h3><a href="#d-a5caee853e268ae5">TopComb.ConvexPosition.false_of_check</a></h3>
+<p>Correctness of the verification. Let no literal be true together with its negation. If all clauses in the tree are true, and the literals in <code>f</code> are false, then the verification does not succeed.</p><pre class="source" tabindex="0"><code>theorem false_of_check (hP : ∀ i, P i → ¬ P (flipIndex N i)) {f : ℕ}
+    (hf : ∀ i, f.testBit i → ¬ P i) {L : List (List ℕ × List ℕ)} {i : ℕ} {T : ClauseTree}
+    (hT : T.All (IsTrueClause P)) (h : check N f L i T = true) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L198">Source · L198 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-931cdcc443f14c75">
+<h3><a href="#d-931cdcc443f14c75">TopComb.ConvexPosition.tripleCount</a></h3>
+<p>The number of the triples <code>a &lt; b &lt; c</code> of natural numbers with <code>c &lt; n</code>.</p><pre class="source" tabindex="0"><code>def tripleCount (n : ℕ) : ℕ :=
+  n * (n - 1) * (n - 2) / 6</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f01c679805c34c71">
+<h3><a href="#d-f01c679805c34c71">TopComb.ConvexPosition.tripleIndex</a></h3>
+<p>The position of the triple <code>a &lt; b &lt; c</code> in the colexicographic order.</p><pre class="source" tabindex="0"><code>def tripleIndex (a b c : ℕ) : ℕ :=
+  tripleCount c + (b * (b - 1) / 2 + a)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-249d337782066300">
+<h3><a href="#d-249d337782066300">TopComb.ConvexPosition.literalIndex</a></h3>
+<p>The number of the literal <code>0 &lt; signedArea (p a) (p b) (p c)</code> for different <code>a</code>, <code>b</code>, <code>c</code>. The literals of increasing triples have the numbers below <code>N</code>; the number of the negation is larger by <code>N</code>.</p><pre class="source" tabindex="0"><code>def literalIndex (N a b c : ℕ) : ℕ :=
+  bif a.blt b then
+    bif b.blt c then tripleIndex a b c else
+      bif a.blt c then N + tripleIndex a c b else tripleIndex c a b
+  else
+    bif a.blt c then N + tripleIndex b a c else
+      bif b.blt c then tripleIndex b c a else N + tripleIndex c b a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L231">Source · L231 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09266d11a753e011">
+<h3><a href="#d-09266d11a753e011">TopComb.ConvexPosition.tripleCount_eq_choose</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleCount_eq_choose (n : ℕ) : tripleCount n = n.choose 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L239">Source · L239 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-3e95144e688bd9c2">
+<h3><a href="#d-3e95144e688bd9c2">TopComb.ConvexPosition.tripleIndex_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleIndex_lt {a b c n : ℕ} (hab : a &lt; b) (hbc : b &lt; c) (hcn : c &lt; n) :
+    tripleIndex a b c &lt; tripleCount n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L246">Source · L246 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-44a7a5d93d533256">
+<h3><a href="#d-44a7a5d93d533256">TopComb.ConvexPosition.tripleIndex_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem tripleIndex_injective {a b c a&#39; b&#39; c&#39; : ℕ} (hab : a &lt; b) (hbc : b &lt; c) (hab&#39; : a&#39; &lt; b&#39;)
+    (hbc&#39; : b&#39; &lt; c&#39;) (h : tripleIndex a b c = tripleIndex a&#39; b&#39; c&#39;) : a = a&#39; ∧ b = b&#39; ∧ c = c&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L256">Source · L256 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-d82b7233dfe94b8f">
+<h3><a href="#d-d82b7233dfe94b8f">TopComb.ConvexPosition.IsTrueLiteral</a></h3>
+<p>The literal with the number <code>i</code> is true for the first <code>n</code> points of the sequence <code>p</code>.</p><pre class="source" tabindex="0"><code>def IsTrueLiteral (p : ℕ → ℝ²) (n i : ℕ) : Prop :=
+  ∃ a b c, a &lt; b ∧ b &lt; c ∧ c &lt; n ∧ (i = tripleIndex a b c ∧ 0 &lt; signedArea (p a) (p b) (p c) ∨
+    i = tripleCount n + tripleIndex a b c ∧ signedArea (p a) (p b) (p c) &lt; 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L278">Source · L278 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-734ca16168d8bf45">
+<h3><a href="#d-734ca16168d8bf45">TopComb.ConvexPosition.IsTrueLiteral.not_flipIndex</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsTrueLiteral.not_flipIndex {p : ℕ → ℝ²} {n i : ℕ} (h : IsTrueLiteral p n i) :
+    ¬ IsTrueLiteral p n (flipIndex (tripleCount n) i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L285">Source · L285 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-854cbf04b1e9ddf7">
+<h3><a href="#d-854cbf04b1e9ddf7">TopComb.ConvexPosition.isTrueLiteral_literalIndex</a></h3>
+<pre class="source" tabindex="0"><code>theorem isTrueLiteral_literalIndex {p : ℕ → ℝ²} {n a b c : ℕ} (ha : a &lt; n) (hb : b &lt; n) (hc : c &lt; n)
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) (h : 0 &lt; signedArea (p a) (p b) (p c)) :
+    IsTrueLiteral p n (literalIndex (tripleCount n) a b c)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L312">Source · L312 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-59d3738ab18ba833">
+<h3><a href="#d-59d3738ab18ba833">TopComb.ConvexPosition.isTriple</a></h3>
+<p>The three numbers are different and smaller than <code>n</code>.</p><pre class="source" tabindex="0"><code>def isTriple (n : ℕ) (t : ℕ × ℕ × ℕ) : Bool :=
+  t.1.blt n &amp;&amp; t.2.1.blt n &amp;&amp; t.2.2.blt n &amp;&amp; !t.1.beq t.2.1 &amp;&amp; !t.1.beq t.2.2 &amp;&amp; !t.2.1.beq t.2.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L342">Source · L342 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7151f7835b21a6df">
+<h3><a href="#d-7151f7835b21a6df">TopComb.ConvexPosition.tripleArea</a></h3>
+<p>The signed area of a triangle that is given by the numbers of its vertices.</p><pre class="source" tabindex="0"><code>def tripleArea (p : ℕ → ℝ²) (t : ℕ × ℕ × ℕ) : ℝ :=
+  signedArea (p t.1) (p t.2.1) (p t.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L346">Source · L346 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d08d694eaaccffaa">
+<h3><a href="#d-d08d694eaaccffaa">TopComb.ConvexPosition.clause</a></h3>
+<p>The number of a clause that is given by a list of triples.</p><pre class="source" tabindex="0"><code>def clause (N : ℕ) (L : List (ℕ × ℕ × ℕ)) : ℕ :=
+  digitSum (L.map fun t =&gt; literalIndex N t.1 t.2.1 t.2.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L350">Source · L350 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9cb7e601bb966583">
+<h3><a href="#d-9cb7e601bb966583">TopComb.ConvexPosition.isTriple_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isTriple_iff {n : ℕ} {t : ℕ × ℕ × ℕ} : isTriple n t = true ↔
+    t.1 &lt; n ∧ t.2.1 &lt; n ∧ t.2.2 &lt; n ∧ t.1 ≠ t.2.1 ∧ t.1 ≠ t.2.2 ∧ t.2.1 ≠ t.2.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L353">Source · L353 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-974bdba6a4ffe4a5">
+<h3><a href="#d-974bdba6a4ffe4a5">TopComb.ConvexPosition.isTrueClause_clause</a></h3>
+<p>A clause is true if one of its literals is true.</p><pre class="source" tabindex="0"><code>theorem isTrueClause_clause {p : ℕ → ℝ²} {n : ℕ} {L : List (ℕ × ℕ × ℕ)}
+    (hL : ∀ t ∈ L, isTriple n t = true) (h : ∃ t ∈ L, 0 &lt; tripleArea p t) :
+    IsTrueClause (IsTrueLiteral p n) (clause (tripleCount n) L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L360">Source · L360 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9dea27d5b300c7b4">
+<h3><a href="#d-9dea27d5b300c7b4">TopComb.ConvexPosition.signedArea_three_term</a></h3>
+<p>The three-term relation for the signed areas of the triangles with the vertex <code>a</code>.</p><pre class="source" tabindex="0"><code>theorem signedArea_three_term (a b c d e : ℝ²) :
+    signedArea a b c * signedArea a d e + signedArea a d b * signedArea a c e +
+      signedArea a c d * signedArea a b e = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L375">Source · L375 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-be0bba973a404a4f">
+<h3><a href="#d-be0bba973a404a4f">TopComb.ConvexPosition.not_sink</a></h3>
+<p>If the point <code>a</code> lies in the interior of the triangle <code>b c d</code>, then the three vertices are not all on the right side of a ray that begins at <code>a</code>.</p><pre class="source" tabindex="0"><code>theorem not_sink (h1 : 0 &lt; signedArea a b c) (h2 : 0 &lt; signedArea a c d)
+    (h3 : 0 &lt; signedArea a d b) (h4 : 0 &lt; signedArea a b e) (h5 : 0 &lt; signedArea a c e)
+    (h6 : 0 &lt; signedArea a d e) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L383">Source · L383 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7080548ea564671e">
+<h3><a href="#d-7080548ea564671e">TopComb.ConvexPosition.not_source</a></h3>
+<p>If the point <code>a</code> lies in the interior of the triangle <code>b c d</code>, then the three vertices are not all on the left side of a ray that begins at <code>a</code>.</p><pre class="source" tabindex="0"><code>theorem not_source (h1 : 0 &lt; signedArea a b c) (h2 : 0 &lt; signedArea a c d)
+    (h3 : 0 &lt; signedArea a d b) (h4 : 0 &lt; signedArea a e b) (h5 : 0 &lt; signedArea a e c)
+    (h6 : 0 &lt; signedArea a e d) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L394">Source · L394 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-70ef7bd9ecb9f4a8">
+<h3><a href="#d-70ef7bd9ecb9f4a8">TopComb.ConvexPosition.signedArea_pos_trans</a></h3>
+<p>The order of the directions from <code>a</code> is transitive for points on one side of a line through <code>a</code> and <code>b</code>.</p><pre class="source" tabindex="0"><code>theorem signedArea_pos_trans (hc : 0 &lt; signedArea a b c) (hd : 0 &lt; signedArea a b d)
+    (he : 0 &lt; signedArea a b e) (h1 : 0 &lt; signedArea a c d) (h2 : 0 &lt; signedArea a d e) :
+    0 &lt; signedArea a c e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L408">Source · L408 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-9f68843c9d24c779">
+<h3><a href="#d-9f68843c9d24c779">TopComb.ConvexPosition.signedArea_pos_of_turns</a></h3>
+<p>Let <code>b</code>, <code>c</code>, <code>d</code>, <code>e</code> be ordered around <code>a</code>. If there are left turns at <code>c</code> and at <code>d</code>, then the points <code>b</code>, <code>c</code>, <code>d</code>, <code>e</code> are the vertices of a convex quadrilateral.</p><pre class="source" tabindex="0"><code>theorem signedArea_pos_of_turns (hbc : 0 &lt; signedArea a b c) (hbd : 0 &lt; signedArea a b d)
+    (hcd : 0 &lt; signedArea a c d) (hce : 0 &lt; signedArea a c e) (hde : 0 &lt; signedArea a d e)
+    (h1 : 0 &lt; signedArea b c d) (h2 : 0 &lt; signedArea c d e) :
+    0 &lt; signedArea b c e ∧ 0 &lt; signedArea b d e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L421">Source · L421 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-b89ef622599a66f9">
+<h3><a href="#d-b89ef622599a66f9">TopComb.ConvexPosition.isConvexPolygon_five_of_fan</a></h3>
+<p>Convex pentagons. Let the points <code>b</code>, <code>c</code>, <code>d</code>, <code>e</code> be ordered around <code>a</code>, on one side of the line <code>a b</code>, with left turns at <code>c</code> and <code>d</code>. Then the five points are the vertices of a convex pentagon.</p><pre class="source" tabindex="0"><code>theorem isConvexPolygon_five_of_fan (hc : 0 &lt; signedArea a b c) (hd : 0 &lt; signedArea a b d)
+    (he : 0 &lt; signedArea a b e) (hcd : 0 &lt; signedArea a c d) (hde : 0 &lt; signedArea a d e)
+    (h1 : 0 &lt; signedArea b c d) (h2 : 0 &lt; signedArea c d e) :
+    IsConvexPolygon ![a, b, c, d, e]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/ConvexPosition/OrientationCertificates.lean#L444">Source · L444 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ConvexPosition.ConvexPolygons/">TopComb.ConvexPosition.ConvexPolygons</a><span class="ref muted">Mathlib.Data.Nat.Bitwise</span><span class="ref muted">Mathlib.Tactic.Ring</span><span class="ref muted">Mathlib.Tactic.Linarith</span><a class="ref" href="../../modules/TopComb.KSets.Planar/">TopComb.KSets.Planar</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ConvexPosition.TenPointHoles/">TopComb.ConvexPosition.TenPointHoles</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

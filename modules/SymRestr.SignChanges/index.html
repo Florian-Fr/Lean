@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.SignChanges · TopComb</title>
+<meta name="description" content="Lean module SymRestr.SignChanges of the formalization of Symmetric restrictions of forms and norms, a package of new results. Sign changes of the coordinates. The group {±1}ᵏ acts on ℝᵏ by sign changes of the coordinates, and so on the Stiefel …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.SignChanges/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.SignChanges">
+<meta property="og:description" content="Lean module SymRestr.SignChanges of the formalization of Symmetric restrictions of forms and norms, a package of new results. Sign changes of the coordinates. The group {±1}ᵏ acts on ℝᵏ by sign changes of the coordinates, and so on the Stiefel …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.SignChanges/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.SignChanges">
+<meta name="twitter:description" content="Lean module SymRestr.SignChanges of the formalization of Symmetric restrictions of forms and norms, a package of new results. Sign changes of the coordinates. The group {±1}ᵏ acts on ℝᵏ by sign changes of the coordinates, and so on the Stiefel …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SignChanges</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>Sign changes of the coordinates</h1>
+
+<p>The group <code>{±1}ᵏ</code> acts on <code>ℝᵏ</code> by sign changes of the coordinates, and so on the Stiefel manifold of linear isometries <code>X : ℝᵏ → ℝⁿ</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.SignChanges</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7e08e5c5dd09ecb4">
+<h3><a href="#d-7e08e5c5dd09ecb4">SymRestr.signReal</a></h3>
+<p>The multiplication by a sign as an isometry of <code>ℝ</code>.</p><pre class="source" tabindex="0"><code>def signReal (u : ℤˣ) : ℝ ≃ₗᵢ[ℝ] ℝ := if u = 1 then .refl ℝ ℝ else .neg ℝ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb2c5a259cd0654e">
+<h3><a href="#d-cb2c5a259cd0654e">SymRestr.signReal_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem signReal_apply (u : ℤˣ) (x : ℝ) : signReal u x = ((u : ℤ) : ℝ) * x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c506edde1cdcb328">
+<h3><a href="#d-c506edde1cdcb328">SymRestr.signIsometry</a></h3>
+<p>The action of <code>{±1}ᵏ</code> on <code>ℝᵏ</code> by sign changes of the coordinates.</p><pre class="source" tabindex="0"><code>def signIsometry (k : ℕ) : (Fin k → ℤˣ) →*
+    (EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) where
+  toFun ε := LinearIsometryEquiv.piLpCongrRight 2 fun i =&gt; signReal (ε i)
+  map_one&#39; := by ext; simp [signReal_apply]
+  map_mul&#39; _ _ := by ext; simp [signReal_apply, mul_assoc]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f05b917ae59416e">
+<h3><a href="#d-2f05b917ae59416e">SymRestr.signIsometry_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem signIsometry_apply (ε : Fin k → ℤˣ) (y : EuclideanSpace ℝ (Fin k)) (i : Fin k) :
+    signIsometry k ε y i = ((ε i : ℤ) : ℝ) * y i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01ff77390f42c0b8">
+<h3><a href="#d-01ff77390f42c0b8">SymRestr.signGroup</a></h3>
+<p>The group <code>{±1}ᵏ</code> of the sign changes of the coordinates.</p><pre class="source" tabindex="0"><code>def signGroup (k : ℕ) : Subgroup (EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) :=
+  (signIsometry k).range</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c0114665ee54a28">
+<h3><a href="#d-6c0114665ee54a28">SymRestr.frameIsometry</a></h3>
+<p>The isometry given by an orthonormal frame.</p><pre class="source" tabindex="0"><code>def frameIsometry (f : TopComb.Z2.Stiefel k n) :
+    EuclideanSpace ℝ (Fin k) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n) :=
+  LinearMap.isometryOfOrthonormal
+    (v := (EuclideanSpace.basisFun (Fin k) ℝ).toBasis)
+    ((EuclideanSpace.basisFun (Fin k) ℝ).toBasis.constr ℝ
+      fun i =&gt; (WithLp.toLp 2 (f.vec i) : EuclideanSpace ℝ (Fin n)))
+    (by simp) (by
+      convert f.orthonormal using 1
+      funext i
+      simp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b06b6968f72ec6da">
+<h3><a href="#d-b06b6968f72ec6da">SymRestr.frameIsometry_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem frameIsometry_apply (f : TopComb.Z2.Stiefel k n) (y : EuclideanSpace ℝ (Fin k)) :
+    frameIsometry f y = ∑ i, y i • (WithLp.toLp 2 (f.vec i) : EuclideanSpace ℝ (Fin n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-263ec17107a5ad78">
+<h3><a href="#d-263ec17107a5ad78">SymRestr.continuous_frameIsometry</a></h3>
+<pre class="source" tabindex="0"><code>theorem continuous_frameIsometry : Continuous (frameIsometry (k := k) (n := n))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89618b34523b3989">
+<h3><a href="#d-89618b34523b3989">SymRestr.frameIsometry_negAt</a></h3>
+<pre class="source" tabindex="0"><code>theorem frameIsometry_negAt (f : TopComb.Z2.Stiefel k n) (i : Fin k) :
+    frameIsometry (f.negAt i) =
+      (frameIsometry f).comp (signIsometry k (Pi.mulSingle i (-1))).toLinearIsometry</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bf0f5908c8261cc">
+<h3><a href="#d-2bf0f5908c8261cc">SymRestr.degreeOf_pairProd_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem degreeOf_pairProd_le (i : Fin k) : degreeOf i (TopComb.Products.pairProd k) ≤ k - 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a047a442f748da71">
+<h3><a href="#d-a047a442f748da71">SymRestr.sum_X_ne_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_X_ne_zero {I : Finset (Fin k)} (hI : I.Nonempty) :
+    ∑ i ∈ I, (X i : MvPolynomial (Fin k) (ZMod 2)) ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf012070728ab7cf">
+<h3><a href="#d-cf012070728ab7cf">SymRestr.exists_zero_signs</a></h3>
+<p>Zeros of <code>{±1}ᵏ</code>-equivariant maps. Let <code>I_l</code>, <code>l ∈ ι</code>, be nonempty subsets of <code>{1, …, k}</code> such that at most <code>n - k</code> of them contain <code>i</code>, for every <code>i</code>. Let <code>F</code> be a continuous map from the linear isometries <code>ℝᵏ → ℝⁿ</code> to <code>ℝ^ι</code> whose coordinate <code>l</code> changes by the character <code>ε ↦ ∏_{i ∈ I_l} εᵢ</code>. Then <code>F</code> has a zero.</p><pre class="source" tabindex="0"><code>theorem exists_zero_signs {ι : Type*} [Fintype ι] (I : ι → Finset (Fin k))
+    (hI : ∀ l, (I l).Nonempty) (hn : ∀ i, k + (Finset.univ.filter fun l =&gt; i ∈ I l).card ≤ n)
+    (F : (EuclideanSpace ℝ (Fin k) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) → ι → ℝ) (hF : Continuous F)
+    (hε : ∀ ε X l, F (X.comp (signIsometry k ε).toLinearIsometry) l =
+      (∏ i ∈ I l, ((ε i : ℤ) : ℝ)) * F X l) : ∃ X, F X = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L137">Source · L137 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L158">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f5567e6c2829e459">
+<h3><a href="#d-f5567e6c2829e459">SymRestr.span_eigenvectors</a></h3>
+<p>The space of a representation of <code>{±1}ᵏ</code> is spanned by common eigenvectors.</p><pre class="source" tabindex="0"><code>theorem span_eigenvectors (ρ : Representation ℝ (Fin k → ℤˣ) R) (T : Finset (Fin k)) :
+    Submodule.span ℝ {v : R | ∀ i ∈ T, ρ (Pi.mulSingle i (-1)) v = v ∨
+      ρ (Pi.mulSingle i (-1)) v = -v} = ⊤</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20639fc238c1f3cb">
+<h3><a href="#d-20639fc238c1f3cb">SymRestr.exists_character</a></h3>
+<p>A common eigenvector of the generators changes by a character of <code>{±1}ᵏ</code>.</p><pre class="source" tabindex="0"><code>theorem exists_character (ρ : Representation ℝ (Fin k → ℤˣ) R) {v : R}
+    (hv : ∀ i, ρ (Pi.mulSingle i (-1)) v = v ∨ ρ (Pi.mulSingle i (-1)) v = -v) :
+    ∃ I : Finset (Fin k), ∀ ε, ρ ε v = (∏ i ∈ I, ((ε i : ℤ) : ℝ)) • v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-447260b2504c2a24">
+<h3><a href="#d-447260b2504c2a24">SymRestr.klartag_novikov</a></h3>
+<p>The theorem of Klartag and Novikov. Let <code>R</code> be a real representation of the group <code>{±1}ᵏ</code> without nonzero invariant vectors, and let <code>dim R ≤ n - k</code>. Then every continuous <code>{±1}ᵏ</code>-equivariant map from the Stiefel manifold of the linear isometries <code>ℝᵏ → ℝⁿ</code> to <code>R</code> has a zero.</p><pre class="source" tabindex="0"><code>theorem klartag_novikov [FiniteDimensional ℝ R] [TopologicalSpace R] [IsTopologicalAddGroup R]
+    [ContinuousSMul ℝ R] [T2Space R] (ρ : Representation ℝ (Fin k → ℤˣ) R)
+    (hρ : ∀ v, (∀ ε, ρ ε v = v) → v = 0) (hn : k + finrank ℝ R ≤ n)
+    (F : (EuclideanSpace ℝ (Fin k) →ₗᵢ[ℝ] EuclideanSpace ℝ (Fin n)) → R) (hF : Continuous F)
+    (hε : ∀ ε X, F (X.comp (signIsometry k ε).toLinearIsometry) = ρ ε (F X)) :
+    ∃ X, F X = 0</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-447260b2504c2a24/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L247">Source · L247 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-85b54aaca132b8cf">
+<h3><a href="#d-85b54aaca132b8cf">SymRestr.exists_real_polynomial</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_real_polynomial (Q : Form (EuclideanSpace ℝ (Fin k)) d) :
+    ∃ p : MvPolynomial (Fin k) ℝ, p.IsHomogeneous d ∧ ∀ y, Q y = eval y p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L285">Source · L285 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c79fdf630c055e48">
+<h3><a href="#d-c79fdf630c055e48">SymRestr.realPoly</a></h3>
+<p>The polynomial of a form on <code>ℝᵏ</code>.</p><pre class="source" tabindex="0"><code>def realPoly (Q : Form (EuclideanSpace ℝ (Fin k)) d) : MvPolynomial (Fin k) ℝ :=
+  (exists_real_polynomial Q).choose</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e43a3b54b93c1604">
+<h3><a href="#d-e43a3b54b93c1604">SymRestr.eval_realPoly</a></h3>
+<pre class="source" tabindex="0"><code>theorem eval_realPoly (Q : Form (EuclideanSpace ℝ (Fin k)) d) (y : EuclideanSpace ℝ (Fin k)) :
+    eval y (realPoly Q) = Q y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L293">Source · L293 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7691d00baa51fa0">
+<h3><a href="#d-f7691d00baa51fa0">SymRestr.eq_realPoly</a></h3>
+<pre class="source" tabindex="0"><code>theorem eq_realPoly {Q : Form (EuclideanSpace ℝ (Fin k)) d} {p : MvPolynomial (Fin k) ℝ}
+    (h : ∀ y : EuclideanSpace ℝ (Fin k), eval y p = Q y) : p = realPoly Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L297">Source · L297 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ea9dda652b9c290b">
+<h3><a href="#d-ea9dda652b9c290b">SymRestr.realCoeff</a></h3>
+<p>The coefficient of a form on <code>ℝᵏ</code> at the monomial <code>y^α</code>.</p><pre class="source" tabindex="0"><code>def realCoeff (α : Fin k →₀ ℕ) : Form (EuclideanSpace ℝ (Fin k)) d →ₗ[ℝ] ℝ where
+  toFun Q := (realPoly Q).coeff α
+  map_add&#39; Q R := by
+    have h : realPoly Q + realPoly R = realPoly (Q + R) := eq_realPoly fun y =&gt; by
+      rw [map_add, eval_realPoly, eval_realPoly, Form.add_apply]
+    rw [← h]
+    exact map_add (coeffAddMonoidHom α) _ _
+  map_smul&#39; c Q := by
+    have h : C c * realPoly Q = realPoly (c • Q) := eq_realPoly fun y =&gt; by
+      rw [map_mul, eval_C, eval_realPoly, Form.smul_apply]
+    rw [RingHom.id_apply, smul_eq_mul, ← h, coeff_C_mul]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7583fc865839df9">
+<h3><a href="#d-c7583fc865839df9">SymRestr.realCoeff_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem realCoeff_apply (α : Fin k →₀ ℕ) (Q : Form (EuclideanSpace ℝ (Fin k)) d) :
+    realCoeff α Q = (realPoly Q).coeff α</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L314">Source · L314 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9ae1d4e16fdc6866">
+<h3><a href="#d-9ae1d4e16fdc6866">SymRestr.realCoeff_eq_zero</a></h3>
+<pre class="source" tabindex="0"><code>theorem realCoeff_eq_zero {α : Fin k →₀ ℕ} (hα : α.degree ≠ d)
+    (Q : Form (EuclideanSpace ℝ (Fin k)) d) : realCoeff α Q = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6b09659df8c6566">
+<h3><a href="#d-f6b09659df8c6566">SymRestr.oddSupport</a></h3>
+<p>The coordinates in which the exponent <code>α</code> is odd.</p><pre class="source" tabindex="0"><code>def oddSupport (α : Fin k →₀ ℕ) : Finset (Fin k) := Finset.univ.filter fun i =&gt; Odd (α i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-990cfc710b059027">
+<h3><a href="#d-990cfc710b059027">SymRestr.realCoeff_comp_sign</a></h3>
+<pre class="source" tabindex="0"><code>theorem realCoeff_comp_sign (ε : Fin k → ℤˣ) (α : Fin k →₀ ℕ)
+    (Q : Form (EuclideanSpace ℝ (Fin k)) d) :
+    realCoeff α (Q.comp (signIsometry k ε).toLinearIsometry.toContinuousLinearMap) =
+      (∏ i ∈ oddSupport α, ((ε i : ℤ) : ℝ)) * realCoeff α Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L324">Source · L324 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db57a53164cae6de">
+<h3><a href="#d-db57a53164cae6de">SymRestr.isInvariant_sign_iff</a></h3>
+<p>A form is invariant under sign changes if and only if it involves only monomials with even exponents.</p><pre class="source" tabindex="0"><code>theorem isInvariant_sign_iff {Q : Form (EuclideanSpace ℝ (Fin k)) d} :
+    IsInvariant (signGroup k) Q ↔ ∀ α, (oddSupport α).Nonempty → realCoeff α Q = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L349">Source · L349 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-773c6807aed63d51">
+<h3><a href="#d-773c6807aed63d51">SymRestr.OddIndex</a></h3>
+<p>The exponents of degree <code>d</code> with an odd entry.</p><pre class="source" tabindex="0"><code>abbrev OddIndex (k d : ℕ) : Type := {α : Fin k →₀ ℕ // α.degree = d ∧ (oddSupport α).Nonempty}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L371">Source · L371 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89ac7d708185a1c2">
+<h3><a href="#d-89ac7d708185a1c2">SymRestr.signDegree</a></h3>
+<p>The number <code>D^±_d(k) = #{α ∈ ℕᵏ : |α| = d, α₁ odd}</code>.</p><pre class="source" tabindex="0"><code>def signDegree (d k : ℕ) [NeZero k] : ℕ := {α : Fin k → ℕ | ∑ i, α i = d ∧ Odd (α 0)}.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L381">Source · L381 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-06c63ddc05594f22">
+<h3><a href="#d-06c63ddc05594f22">SymRestr.ncard_odd</a></h3>
+<pre class="source" tabindex="0"><code>theorem ncard_odd [NeZero k] (d : ℕ) (i : Fin k) :
+    {l : OddIndex k d | i ∈ oddSupport l.1}.ncard = signDegree d k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L383">Source · L383 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-caead3ec7650d0c4">
+<h3><a href="#d-caead3ec7650d0c4">SymRestr.sign_restriction</a></h3>
+<p>(2.5) for continuous fields. Let <code>k ≥ 1</code> and <code>n ≥ k + ∑ᵢ D^±_{dᵢ}(k)</code>. Then any continuous fields of forms of degrees <code>d₁, …, dₘ</code> over the <code>k</code>-dimensional subspaces of <code>ℝⁿ</code> have a common <code>{±1}ᵏ</code>-symmetric restriction.</p><pre class="source" tabindex="0"><code>theorem sign_restriction [NeZero k] {m : ℕ} {d : Fin m → ℕ} (hn : k + ∑ i, signDegree (d i) k ≤ n)
+    (P : ∀ i, UnorientedFormField (EuclideanSpace ℝ (Fin n)) k (d i)) :
+    UnorientedFormField.HasCommonRestriction (signGroup k) finrank_euclideanSpace_fin P</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-caead3ec7650d0c4/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L410">Source · L410 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9e6a708c0fcfacad">
+<h3><a href="#d-9e6a708c0fcfacad">SymRestr.sign_restriction_forms</a></h3>
+<p>(2.5) for forms.</p><pre class="source" tabindex="0"><code>theorem sign_restriction_forms [NeZero k] {m : ℕ} {d : Fin m → ℕ}
+    (hn : k + ∑ i, signDegree (d i) k ≤ n) : AlwaysRestricts (signGroup k) d n</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-9e6a708c0fcfacad/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/SignChanges.lean#L434">Source · L434 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L173">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.Fields/">SymRestr.Fields</a><a class="ref" href="../../modules/SymRestr.Polynomials/">SymRestr.Polynomials</a><a class="ref" href="../../modules/SymRestr.Lib.Torus.Ideal/">SymRestr.Lib.Torus.Ideal</a><a class="ref" href="../../modules/TopComb.Index.Products.Stiefel/">TopComb.Index.Products.Stiefel</a><span class="ref muted">Mathlib.RepresentationTheory.Basic</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.Squares/">SymRestr.Squares</a><a class="ref" href="../../modules/SymRestr.TheoremF/">SymRestr.TheoremF</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

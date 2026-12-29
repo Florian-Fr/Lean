@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.InfiniteMatrices.RowReduction · TopComb</title>
+<meta name="description" content="Lean module TopComb.InfiniteMatrices.RowReduction of TopComb. Row reduction of tight matrices with countably many rows. Let J ⊆ I and let A be an I × J matrix over a division ring with rows of finite support.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.InfiniteMatrices.RowReduction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.InfiniteMatrices.RowReduction">
+<meta property="og:description" content="Lean module TopComb.InfiniteMatrices.RowReduction of TopComb. Row reduction of tight matrices with countably many rows. Let J ⊆ I and let A be an I × J matrix over a division ring with rows of finite support.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.InfiniteMatrices.RowReduction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.InfiniteMatrices.RowReduction">
+<meta name="twitter:description" content="Lean module TopComb.InfiniteMatrices.RowReduction of TopComb. Row reduction of tight matrices with countably many rows. Let J ⊆ I and let A be an I × J matrix over a division ring with rows of finite support.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RowReduction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Row reduction of tight matrices with countably many rows</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>J ⊆ I</code> and let <code>A</code> be an <code>I × J</code> matrix over a division ring with rows of finite support. The matrix is *proudly diagonal* if <code>A i j = 0</code> for <code>i ≠ j</code> and <code>A j j ≠ 0</code> for all <code>j ∈ J</code>; the rows with index in <code>I \ J</code> are then zero. For <code>I = ℕ</code> the matrix <code>A</code> is *reducible* to <code>B</code> if there are matrices <code>A = C 0, C 1, C 2, …</code> such that <code>C (k + 1)</code> arises from <code>C k</code> by finitely many elementary row operations and the first <code>k</code> rows of <code>C k</code> and <code>B</code> agree.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.InfiniteMatrices.RowReduction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-fdfe1ccab7c997ed">
+<h3><a href="#d-fdfe1ccab7c997ed">TopComb.InfiniteMatrices.RowOperation</a></h3>
+<p>An *elementary row operation* exchanges two rows, or replaces a row <code>A i</code> by a linear combination of finitely many rows in which <code>A i</code> has a nonzero coefficient (arXiv:2301.10312, Section 2).</p><pre class="source" tabindex="0"><code>def RowOperation (A B : I → J →₀ K) : Prop :=
+  (∃ i k, B = A ∘ Equiv.swap i k) ∨
+    ∃ i, ∃ c : I →₀ K, c i ≠ 0 ∧ B = Function.update A i (c.sum fun k a ↦ a • A k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-52daaa7101b20671">
+<h3><a href="#d-52daaa7101b20671">TopComb.InfiniteMatrices.RowReduces</a></h3>
+<p>The matrix <code>B</code> is obtained from <code>A</code> by finitely many elementary row operations.</p><pre class="source" tabindex="0"><code>def RowReduces (A B : I → J →₀ K) : Prop :=
+  Relation.ReflTransGen RowOperation A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd3ff39cdf44dc1b">
+<h3><a href="#d-fd3ff39cdf44dc1b">TopComb.InfiniteMatrices.IsReducibleTo</a></h3>
+<p>A matrix <code>A</code> with rows indexed by <code>ℕ</code> is *reducible* to <code>B</code> if there is a sequence of matrices <code>A = C 0, C 1, …</code> such that <code>C (k + 1)</code> is obtained from <code>C k</code> by finitely many elementary row operations and <code>C k</code> has the same first <code>k</code> rows as <code>B</code> (arXiv:2301.10312, Section 2).</p><pre class="source" tabindex="0"><code>def IsReducibleTo (A B : ℕ → J →₀ K) : Prop :=
+  ∃ C : ℕ → ℕ → J →₀ K, C 0 = A ∧ (∀ k, RowReduces (C k) (C (k + 1))) ∧
+    ∀ k, ∀ i &lt; k, C k i = B i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f91c82c92e661392">
+<h3><a href="#d-f91c82c92e661392">TopComb.InfiniteMatrices.IsProudlyDiagonal</a></h3>
+<p>For <code>J ⊆ I</code>, an <code>I × J</code> matrix <code>B</code> is *proudly diagonal* if <code>B i j = 0</code> for <code>i ≠ j</code> and <code>B j j ≠ 0</code> for all <code>j ∈ J</code> (arXiv:2301.10312, Section 2).</p><pre class="source" tabindex="0"><code>def IsProudlyDiagonal {J : Set I} (B : I → J →₀ K) : Prop :=
+  (∀ (i : I) (j : J), i ≠ j → B i j = 0) ∧ ∀ j : J, B j j ≠ 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bf2fc37079c0d0e">
+<h3><a href="#d-2bf2fc37079c0d0e">TopComb.InfiniteMatrices.IsProudlyRowDiagonalizable</a></h3>
+<p>For <code>J ⊆ ℕ</code>, an <code>ℕ × J</code> matrix is *proudly row-diagonalizable* if it is reducible to a proudly diagonal matrix (arXiv:2301.10312, Section 2).</p><pre class="source" tabindex="0"><code>def IsProudlyRowDiagonalizable {J : Set ℕ} (A : ℕ → J →₀ K) : Prop :=
+  ∃ B : ℕ → J →₀ K, IsProudlyDiagonal B ∧ IsReducibleTo A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1c4e39443345124">
+<h3><a href="#d-f1c4e39443345124">TopComb.InfiniteMatrices.RowOperation.exists_linearEquiv</a></h3>
+<p>An elementary row operation is the multiplication by an invertible matrix from the left.</p><pre class="source" tabindex="0"><code>theorem RowOperation.exists_linearEquiv {A B : I → J →₀ K} (h : RowOperation A B) :
+    ∃ T : (I →₀ K) ≃ₗ[K] (I →₀ K),
+      Finsupp.linearCombination K B = Finsupp.linearCombination K A ∘ₗ T.toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-921d84c4c805dc39">
+<h3><a href="#d-921d84c4c805dc39">TopComb.InfiniteMatrices.RowReduces.exists_linearEquiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem RowReduces.exists_linearEquiv {A B : I → J →₀ K} (h : RowReduces A B) :
+    ∃ T : (I →₀ K) ≃ₗ[K] (I →₀ K),
+      Finsupp.linearCombination K B = Finsupp.linearCombination K A ∘ₗ T.toLinearMap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b006de413fd9e7d2">
+<h3><a href="#d-b006de413fd9e7d2">TopComb.InfiniteMatrices.RowReduces.isTight_iff</a></h3>
+<p>Row operations preserve tightness.</p><pre class="source" tabindex="0"><code>theorem RowReduces.isTight_iff {A B : I → J →₀ K} (h : RowReduces A B) :
+    IsTight B ↔ IsTight A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76b916c7b38139d6">
+<h3><a href="#d-76b916c7b38139d6">TopComb.InfiniteMatrices.RowReduces.rank_ker_eq</a></h3>
+<p>Row operations preserve the dimension of the space of linear relations between the rows.</p><pre class="source" tabindex="0"><code>theorem RowReduces.rank_ker_eq {A B : I → J →₀ K} (h : RowReduces A B) :
+    Module.rank K (LinearMap.ker (Finsupp.linearCombination K B)) =
+      Module.rank K (LinearMap.ker (Finsupp.linearCombination K A))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a128ab2a4bc2a4ad">
+<h3><a href="#d-a128ab2a4bc2a4ad">TopComb.InfiniteMatrices.unitMatrix</a></h3>
+<p>The <code>I × J</code> matrix with rows <code>e i</code> for <code>i ∈ J</code> and <code>0</code> for <code>i ∉ J</code>.</p><pre class="source" tabindex="0"><code>noncomputable def unitMatrix (J : Set I) (K : Type w) [DivisionRing K] (i : I) : J →₀ K :=
+  if h : i ∈ J then Finsupp.single ⟨i, h⟩ 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-550bd28f18818f15">
+<h3><a href="#d-550bd28f18818f15">TopComb.InfiniteMatrices.unitMatrix_apply_of_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem unitMatrix_apply_of_ne {i : I} {j : J} (h : i ≠ j) : unitMatrix J K i j = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be66a36ebf0dea5c">
+<h3><a href="#d-be66a36ebf0dea5c">TopComb.InfiniteMatrices.unitMatrix_apply_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem unitMatrix_apply_self (j : J) : unitMatrix J K j j = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L178">Source · L178 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-254f07e6b8f6fcbd">
+<h3><a href="#d-254f07e6b8f6fcbd">TopComb.InfiniteMatrices.isProudlyDiagonal_unitMatrix</a></h3>
+<pre class="source" tabindex="0"><code>theorem isProudlyDiagonal_unitMatrix : IsProudlyDiagonal (unitMatrix J K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a398a8e1a0e3c053">
+<h3><a href="#d-a398a8e1a0e3c053">TopComb.InfiniteMatrices.IsTight.rank_ker_eq</a></h3>
+<p>For finite <code>J</code> the space of relations between the rows of a tight matrix has dimension <code>|I \ J|</code>.</p><pre class="source" tabindex="0"><code>theorem IsTight.rank_ker_eq {J : Set I} {A : I → J →₀ K} (hA : IsTight A) (hJ : J.Finite) :
+    Module.rank K (LinearMap.ker (Finsupp.linearCombination K A)) =
+      lift.{w} #(Jᶜ : Set I)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-014b8603537b3d4b">
+<h3><a href="#d-014b8603537b3d4b">TopComb.InfiniteMatrices.isProudlyRowDiagonalizable_iff</a></h3>
+<p>Proudly row-diagonalizable matrices. Let <code>J ⊆ ℕ</code>. An <code>ℕ × J</code> matrix <code>A</code> with rows of finite support is reducible to a proudly diagonal matrix if and only if it is tight and the space of linear relations between the rows of <code>A</code> has at least dimension <code>|ℕ \ J|</code>. This is the form of Theorem 2.5 of arXiv:2301.10312 for all subsets <code>J</code>.</p><pre class="source" tabindex="0"><code>theorem isProudlyRowDiagonalizable_iff {J : Set ℕ} (A : ℕ → J →₀ K) :
+    IsProudlyRowDiagonalizable A ↔ IsTight A ∧
+      lift.{w} #(Jᶜ : Set ℕ) ≤ Module.rank K (LinearMap.ker (Finsupp.linearCombination K A))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L313">Source · L313 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TightInfiniteMatrices.lean#L83">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-56d519cbb652df48">
+<h3><a href="#d-56d519cbb652df48">TopComb.InfiniteMatrices.isProudlyRowDiagonalizable_iff_isTight</a></h3>
+<p>Tightness and row reduction. Let <code>J = ℕ</code>, or let <code>J ⊆ ℕ</code> be finite. An <code>ℕ × J</code> matrix with rows of finite support is tight if and only if it is proudly row-diagonalizable. This is Theorem 2.5 of arXiv:2301.10312 for these <code>J</code>, in particular for all initial segments <code>J</code> of <code>ℕ</code>.</p><pre class="source" tabindex="0"><code>theorem isProudlyRowDiagonalizable_iff_isTight {J : Set ℕ} (hJ : J = univ ∨ J.Finite)
+    (A : ℕ → J →₀ K) : IsProudlyRowDiagonalizable A ↔ IsTight A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L375">Source · L375 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TightInfiniteMatrices.lean#L91">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af15188a23a6a9b0">
+<h3><a href="#d-af15188a23a6a9b0">TopComb.InfiniteMatrices.isTight_iff_exists_rowReduces</a></h3>
+<p>Tightness and row reduction for finite <code>I</code>. Let <code>I</code> be finite and <code>J ⊆ I</code>. An <code>I × J</code> matrix is tight if and only if it can be transformed into a proudly diagonal matrix by finitely many elementary row operations (arXiv:2301.10312, Theorem 2.5, for finite <code>I</code>).</p><pre class="source" tabindex="0"><code>theorem isTight_iff_exists_rowReduces [Finite I] {J : Set I} (A : I → J →₀ K) :
+    IsTight A ↔ ∃ B, IsProudlyDiagonal B ∧ RowReduces A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L386">Source · L386 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TightInfiniteMatrices.lean#L99">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-ed2628e70137d225">
+<h3><a href="#d-ed2628e70137d225">TopComb.InfiniteMatrices.shift</a></h3>
+<p>For <code>J = {1, 2, …} ⊆ ℕ</code>, the <code>ℕ × J</code> matrix whose row with index <code>i</code> is the unit vector <code>e (i + 1)</code>.</p><pre class="source" tabindex="0"><code>noncomputable def shift (K : Type w) [DivisionRing K] (i : ℕ) : ({0}ᶜ : Set ℕ) →₀ K :=
+  Finsupp.single ⟨i + 1, Nat.succ_ne_zero i⟩ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbb1ade24493c8da">
+<h3><a href="#d-cbb1ade24493c8da">TopComb.InfiniteMatrices.isTight_shift</a></h3>
+<p>The matrix <code>shift K</code> is tight.</p><pre class="source" tabindex="0"><code>theorem isTight_shift : IsTight (shift K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L415">Source · L415 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TightInfiniteMatrices.lean#L107">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-db118e63e034062c">
+<h3><a href="#d-db118e63e034062c">TopComb.InfiniteMatrices.not_isProudlyRowDiagonalizable_shift</a></h3>
+<p>The matrix <code>shift K</code> is not proudly row-diagonalizable: a proudly diagonal matrix with columns <code>{1, 2, …}</code> has the row <code>0</code> with index <code>0</code>, and the rows of <code>shift K</code> are linearly independent.</p><pre class="source" tabindex="0"><code>theorem not_isProudlyRowDiagonalizable_shift : ¬ IsProudlyRowDiagonalizable (shift K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/InfiniteMatrices/RowReduction.lean#L423">Source · L423 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/TightInfiniteMatrices.lean#L114">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (8)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.InfiniteMatrices.Tight/">TopComb.InfiniteMatrices.Tight</a><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Basic</span><span class="ref muted">Mathlib.Logic.Relation</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Constructions</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.DivisionRing</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.RankNullity</span><span class="ref muted">Mathlib.LinearAlgebra.Finsupp.VectorSpace</span><span class="ref muted">Mathlib.SetTheory.Cardinal.Arithmetic</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

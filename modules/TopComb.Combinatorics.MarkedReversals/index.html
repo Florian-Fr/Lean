@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.MarkedReversals · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.MarkedReversals of TopComb. Reversals of a sequence with marked positions. A sequence of n elements is reversed by exchanges of neighbours, such that every pair is exchanged once.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.MarkedReversals/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.MarkedReversals">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.MarkedReversals of TopComb. Reversals of a sequence with marked positions. A sequence of n elements is reversed by exchanges of neighbours, such that every pair is exchanged once.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.MarkedReversals/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.MarkedReversals">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.MarkedReversals of TopComb. Reversals of a sequence with marked positions. A sequence of n elements is reversed by exchanges of neighbours, such that every pair is exchanged once.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MarkedReversals</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reversals of a sequence with marked positions</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>A sequence of <code>n</code> elements is reversed by exchanges of neighbours, such that every pair is exchanged once. Each position carries a mark <code>true</code> or <code>false</code>, and an exchange does not change the marks. Two neighbours can be exchanged only if the marks of their positions are not <code>true</code> for the lower and <code>false</code> for the upper position. So a position with the mark <code>true</code> next to a position with the mark <code>false</code> is a barrier. At certain other times one mark is changed. Finally the marks are the…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.MarkedReversals</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 5 of the 5 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-db3ecd8f502fc0e2">
+<h3><a href="#d-db3ecd8f502fc0e2">TopComb.MarkedReversals.IsMarkedReversal</a></h3>
+<p>A reversal with marks. At the time <code>t</code> the element <code>r</code> has the position <code>σ t r</code>, and the position <code>k</code> has the mark <code>D t k</code>. At first <code>σ 0 r = r</code>, and at the time <code>T</code> the order is reversed and each mark is the opposite of the first mark at the mirrored position. In one step either the order does not change, and marks change only at the times in <code>B</code>, for one position each, or the marks do not change and two neighbours are exchanged that were not exchanged before. If the lower one of the two neighbouring positions has the mark <code>true</code>, then so has the upper one.</p><pre class="source" tabindex="0"><code>structure IsMarkedReversal (T : ℕ) (σ : ℕ → Equiv.Perm (Fin n)) (D : ℕ → Fin n → Bool)
+    (B : Finset ℕ) : Prop where
+  zero : σ 0 = 1
+  last : ∀ r, σ T r = r.rev
+  marks : ∀ k, D T k.rev = !D 0 k
+  step : ∀ t &lt; T, (σ (t + 1) = σ t ∧
+      (D (t + 1) = D t ∨ t ∈ B ∧ ∃ k₀, ∀ k ≠ k₀, D (t + 1) k = D t k)) ∨
+    (D (t + 1) = D t ∧ ∃ i j : Fin n, (j : ℕ) = i + 1 ∧ (σ t).symm i &lt; (σ t).symm j ∧
+      (D t i = true → D t j = true) ∧ σ (t + 1) = Equiv.swap i j * σ t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7206389f15aeedcc">
+<h3><a href="#d-7206389f15aeedcc">TopComb.MarkedReversals.IsBorder</a></h3>
+<p>Borders. At the time <code>t</code> the first <code>L t</code> positions are below the lower border and the last <code>U t</code> positions are above the upper border. The last position below the lower border has the mark <code>true</code>, as well as all positions that the lower border passes in a step. The marks at the upper border are <code>false</code>. The reversal exchanges the two borders.</p><pre class="source" tabindex="0"><code>structure IsBorder (T : ℕ) (D : ℕ → Fin n → Bool) (L U : ℕ → ℕ) : Prop where
+  add_le : ∀ t ≤ T, L t + U t ≤ n
+  low : ∀ t &lt; T, ∀ k : Fin n, min (L t) (L (t + 1)) ≤ k + 1 → k + 1 ≤ max (L t) (L (t + 1)) →
+    D t k = true ∧ D (t + 1) k = true
+  high : ∀ t &lt; T, ∀ k : Fin n, min (U t) (U (t + 1)) + k ≤ n → n ≤ max (U t) (U (t + 1)) + k →
+    D t k = false ∧ D (t + 1) k = false
+  left_last : L T = U 0
+  right_last : U T = L 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-084135b71cda5b06">
+<h3><a href="#d-084135b71cda5b06">TopComb.MarkedReversals.state</a></h3>
+<p>The state of a position with respect to borders: <code>false</code> below the lower border, <code>true</code> above the upper border, and the opposite of the mark between the borders.</p><pre class="source" tabindex="0"><code>def state (l u : ℕ) (d : Fin n → Bool) (k : Fin n) : Bool :=
+  decide (n ≤ k + u) || (decide (l ≤ k) &amp;&amp; !d k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-061be135cea765c8">
+<h3><a href="#d-061be135cea765c8">TopComb.MarkedReversals.state_eq_true</a></h3>
+<pre class="source" tabindex="0"><code>theorem state_eq_true {l u : ℕ} {d : Fin n → Bool} {k : Fin n} :
+    state l u d k = true ↔ n ≤ k + u ∨ l ≤ k ∧ d k = false</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L85">Source · L85 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-524fd93a3587736a">
+<h3><a href="#d-524fd93a3587736a">TopComb.MarkedReversals.state_eq_false</a></h3>
+<pre class="source" tabindex="0"><code>theorem state_eq_false {l u : ℕ} {d : Fin n → Bool} {k : Fin n} :
+    state l u d k = false ↔ k + u &lt; n ∧ (k &lt; l ∨ d k = true)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L89">Source · L89 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-1d478b71dd1b8187">
+<h3><a href="#d-1d478b71dd1b8187">TopComb.MarkedReversals.IsBorder.state_succ</a></h3>
+<p>The state of a position changes only if its mark changes.</p><pre class="source" tabindex="0"><code>theorem IsBorder.state_succ {t : ℕ} (ht : t &lt; T) {k : Fin n} (h : D (t + 1) k = D t k) :
+    state (L (t + 1)) (U (t + 1)) (D (t + 1)) k = state (L t) (U t) (D t) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L99">Source · L99 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-997c72ffab949a4c">
+<h3><a href="#d-997c72ffab949a4c">TopComb.MarkedReversals.IsBorder.state_imp</a></h3>
+<p>If two neighbours can be exchanged and the upper position has the state <code>true</code>, then so has the lower position.</p><pre class="source" tabindex="0"><code>theorem IsBorder.state_imp {t : ℕ} (ht : t &lt; T) {i j : Fin n} (hij : (j : ℕ) = i + 1)
+    (h : D t i = true → D t j = true) (hj : state (L t) (U t) (D t) j = true) :
+    state (L t) (U t) (D t) i = true</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L113">Source · L113 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-c74666bfe5a2e231">
+<h3><a href="#d-c74666bfe5a2e231">TopComb.MarkedReversals.IsConstantPair</a></h3>
+<p>A constant pair: two positions <code>g t &lt; g' t</code> between the borders, mirrored by the reversal, that follow the exchanges of neighbours and always have the states <code>b</code> and <code>!b</code>.</p><pre class="source" tabindex="0"><code>structure IsConstantPair (T : ℕ) (D : ℕ → Fin n → Bool) (L U : ℕ → ℕ) (g g&#39; : ℕ → Fin n)
+    (b : Bool) : Prop where
+  le_zero : L 0 ≤ g 0
+  lt : ∀ t ≤ T, g t &lt; g&#39; t
+  state_left : ∀ t ≤ T, state (L t) (U t) (D t) (g t) = b
+  state_right : ∀ t ≤ T, state (L t) (U t) (D t) (g&#39; t) = !b
+  step_left : ∀ t &lt; T, (g (t + 1) = g t ∨ D (t + 1) = D t) ∧
+    (g (t + 1) : ℕ) ≤ g t + 1 ∧ (g t : ℕ) ≤ g (t + 1) + 1
+  step_right : ∀ t &lt; T, (g&#39; (t + 1) = g&#39; t ∨ D (t + 1) = D t) ∧
+    (g&#39; (t + 1) : ℕ) ≤ g&#39; t + 1 ∧ (g&#39; t : ℕ) ≤ g&#39; (t + 1) + 1
+  last_left : (g T : ℕ) + g&#39; 0 + 1 = n
+  last_right : (g&#39; T : ℕ) + g 0 + 1 = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ac02d8f7638a1c4">
+<h3><a href="#d-1ac02d8f7638a1c4">TopComb.MarkedReversals.IsConstantPair.exists_larger_border</a></h3>
+<p>A larger border. A constant pair gives a larger border, for the marks or for the opposite marks.</p><pre class="source" tabindex="0"><code>theorem IsConstantPair.exists_larger_border {g g&#39; : ℕ → Fin n} {b : Bool}
+    (h : IsConstantPair T D L U g g&#39; b) (hb : IsBorder T D L U) :
+    ∃ L&#39; U&#39;, IsBorder T (if b then fun t k =&gt; !D t k else D) L&#39; U&#39; ∧
+      (∀ t ≤ T, L t ≤ L&#39; t ∧ U t ≤ U&#39; t) ∧ L 0 &lt; L&#39; 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/MarkedReversals.lean#L308">Source · L308 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Algebra.Order.Ring.Nat</span><span class="ref muted">Mathlib.Data.Fintype.Perm</span><span class="ref muted">Mathlib.Order.Fin.Basic</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.MarkedReversalChanges/">TopComb.Combinatorics.MarkedReversalChanges</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.GraphAsymptotics.TopDegree · TopComb</title>
+<meta name="description" content="Lean module TopComb.GraphAsymptotics.TopDegree of TopComb. The top Betti number of the ordered configuration spaces of a graph. Let Γ be a connected finite graph with a vertex of degree at least three, W the set of all vertices of degree at least …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.GraphAsymptotics.TopDegree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.GraphAsymptotics.TopDegree">
+<meta property="og:description" content="Lean module TopComb.GraphAsymptotics.TopDegree of TopComb. The top Betti number of the ordered configuration spaces of a graph. Let Γ be a connected finite graph with a vertex of degree at least three, W the set of all vertices of degree at least …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.GraphAsymptotics.TopDegree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.GraphAsymptotics.TopDegree">
+<meta name="twitter:description" content="Lean module TopComb.GraphAsymptotics.TopDegree of TopComb. The top Betti number of the ordered configuration spaces of a graph. Let Γ be a connected finite graph with a vertex of degree at least three, W the set of all vertices of degree at least …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TopDegree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The top Betti number of the ordered configuration spaces of a graph</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>Γ</code> be a connected finite graph with a vertex of degree at least three, <code>W</code> the set of all vertices of degree at least three, and <code>N</code> the number of these vertices. The homology of the space <code>F_k(Γ)</code> of <code>k</code> ordered points on <code>Γ</code> vanishes above the degree <code>N</code>. The leading term of the Betti number in the degree <code>N</code> for <code>k → ∞</code> is <code>∏_{w ∈ W} (d(w) - 2) / (Λ - 1)! * k ^ (Λ - 1) * k!</code>. Here <code>d(w)</code> is the degree of <code>w</code>, and <code>Λ = Λ^W</code> is the number of components of the graph that arises from <code>Γ</code> if…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.GraphAsymptotics.TopDegree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cf97cea23a6a2e7e">
+<h3><a href="#d-cf97cea23a6a2e7e">TopComb.Multigraph.patternBetti_endsAt</a></h3>
+<p>The Betti numbers if the ends at the vertices of a set <code>R</code> are used. All vertices of <code>R</code> have degree at least three, and <code>m</code> is the number of edges. The Betti numbers vanish above the degree <code>|R|</code>, they lie in <code>O(k ^ (m - 2) * k!)</code> below the degree <code>|R|</code>, and in the degree <code>|R|</code> the Betti number agrees up to <code>O(k ^ (m - 2) * k!)</code> with the product of the operators <code>f ↦ (k ↦ (d(w) - 1) * k * f (k - 1) - f k)</code> for <code>w ∈ R</code>, applied to the number of <code>m</code>-tuples of words.</p><pre class="source" tabindex="0"><code>theorem patternBetti_endsAt [Nonempty E] (R : Finset V) (hR : ∀ w ∈ R, 3 ≤ Γ.degree w) :
+    (∀ j, R.card &lt; j → ∀ k, patternBetti F Γ (Γ.endsAt R) j k = 0) ∧
+      (∀ j &lt; R.card, (fun k =&gt; (patternBetti F Γ (Γ.endsAt R) j k : ℝ)) =O[atTop]
+        growthScale (Fintype.card E - 2)) ∧
+      ((fun k =&gt; (patternBetti F Γ (Γ.endsAt R) R.card k : ℝ)) -
+        shiftFactors (fun w =&gt; (Γ.degree w : ℝ) - 1) R
+          fun k =&gt; (wordTupleCount (Fintype.card E) k : ℝ)) =O[atTop]
+        growthScale (Fintype.card E - 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L255">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-216fd9a41f763180">
+<h3><a href="#d-216fd9a41f763180">TopComb.Multigraph.bettiConf</a></h3>
+<p>The <code>i</code>-th Betti number over the field <code>F</code> of the space of <code>k</code> ordered points on the graph <code>Γ</code>, for singular homology.</p><pre class="source" tabindex="0"><code>def bettiConf (Γ : Multigraph V E) (i k : ℕ) : ℕ :=
+  finrank F (((AlgebraicTopology.singularHomologyFunctor.{u} (ModuleCat.{u} F) i).obj
+    (ModuleCat.of F F)).obj (TopCat.of (OrderedConfiguration Γ.Realization k)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3f90ff6f58dbefb">
+<h3><a href="#d-b3f90ff6f58dbefb">TopComb.Multigraph.bettiConf_congr</a></h3>
+<p>The Betti numbers agree for graphs with homeomorphic realizations.</p><pre class="source" tabindex="0"><code>theorem bettiConf_congr {V&#39; E&#39; : Type u} {Γ : Multigraph V E} {Γ&#39; : Multigraph V&#39; E&#39;}
+    (f : Γ.Realization ≃ₜ Γ&#39;.Realization) (i k : ℕ) : bettiConf F Γ i k = bettiConf F Γ&#39; i k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L139">Source · L139 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bbebb1cc46dfc02b">
+<h3><a href="#d-bbebb1cc46dfc02b">TopComb.Multigraph.bettiConf_eq</a></h3>
+<p>The Betti numbers of the configuration spaces are the Betti numbers of the posets of patterns without states at the leaves.</p><pre class="source" tabindex="0"><code>theorem bettiConf_eq [Fintype V] [Fintype E] (hΓ : ∀ v, Γ.degree v ≠ 0) (i k : ℕ) :
+    bettiConf F Γ i k = patternBetti F Γ Γ.nonleafEnds i k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L149">Source · L149 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cf2523a6435af983">
+<h3><a href="#d-cf2523a6435af983">TopComb.Multigraph.nonleafEnds_eq</a></h3>
+<p>Without vertices of degree two, the ends that do not lie at a leaf are the ends at the vertices of degree at least three.</p><pre class="source" tabindex="0"><code>theorem nonleafEnds_eq [Fintype V] (h0 : ∀ v, Γ.degree v ≠ 0) (h2 : ∀ v, Γ.degree v ≠ 2) :
+    Γ.nonleafEnds = Γ.endsAt Γ.essentialVertices</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-492e380e3272b3f8">
+<h3><a href="#d-492e380e3272b3f8">TopComb.Multigraph.bettiConf_of_degree_ne_two</a></h3>
+<p>The Betti numbers for a graph without vertices of degree two.</p><pre class="source" tabindex="0"><code>theorem bettiConf_of_degree_ne_two [Fintype V] [Fintype E] [ConnectedSpace Γ.Realization]
+    (hw : ∃ w, 3 ≤ Γ.degree w) (h2 : ∀ v, Γ.degree v ≠ 2) :
+    (∀ j &lt; Γ.essentialVertices.card, (fun k =&gt; (bettiConf F Γ j k : ℝ)) =O[atTop]
+        growthScale (Fintype.card E - 2)) ∧
+      (fun k =&gt; (bettiConf F Γ Γ.essentialVertices.card k : ℝ)) ~[atTop] fun k =&gt;
+        (∏ w ∈ Γ.essentialVertices, ((Γ.degree w : ℝ) - 2)) / (Fintype.card E - 1)! *
+          growthScale (Fintype.card E - 1) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4cac69626610dc33">
+<h3><a href="#d-4cac69626610dc33">TopComb.Multigraph.two_le_numInessential_essentialVertices</a></h3>
+<p>The graph that arises if every vertex of degree at least three is replaced by leaves has at least two components.</p><pre class="source" tabindex="0"><code>theorem two_le_numInessential_essentialVertices (hw : ∃ w, 3 ≤ Γ.degree w) :
+    2 ≤ Γ.numInessential Γ.essentialVertices</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-672cf843fae48180">
+<h3><a href="#d-672cf843fae48180">TopComb.Multigraph.maxInessential_card_pos</a></h3>
+<p>The number <code>Λ^N</code> is positive if <code>N ≥ 1</code> is the number of vertices of degree at least three.</p><pre class="source" tabindex="0"><code>theorem maxInessential_card_pos (hw : ∃ w, 3 ≤ Γ.degree w) :
+    0 &lt; Γ.maxInessential Γ.essentialVertices.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L295">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b597649e961621a7">
+<h3><a href="#d-b597649e961621a7">TopComb.Multigraph.bettiConf_asymptotics</a></h3>
+<p>The Betti numbers for a graph that may have vertices of degree two.</p><pre class="source" tabindex="0"><code>theorem bettiConf_asymptotics (hw : ∃ w, 3 ≤ Γ.degree w) :
+    (∀ j &lt; Γ.essentialVertices.card, (fun k =&gt; (bettiConf F Γ j k : ℝ)) =O[atTop]
+        growthScale (Γ.numInessential Γ.essentialVertices - 2)) ∧
+      (fun k =&gt; (bettiConf F Γ Γ.essentialVertices.card k : ℝ)) ~[atTop] fun k =&gt;
+        (∏ w ∈ Γ.essentialVertices, ((Γ.degree w : ℝ) - 2)) /
+          (Γ.numInessential Γ.essentialVertices - 1)! *
+          growthScale (Γ.numInessential Γ.essentialVertices - 1) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a15d5fb50b52f517">
+<h3><a href="#d-a15d5fb50b52f517">TopComb.Multigraph.isEquivalent_bettiConf_card_essentialVertices</a></h3>
+<p>The leading term of the top Betti number of the ordered configuration spaces of a graph. Let <code>Γ</code> be a connected finite graph with a vertex of degree at least three, let <code>W</code> be the set of these vertices, and let <code>Λ</code> be the number of components of the graph that arises if each vertex in <code>W</code> is replaced by one leaf for each end of an edge. Then the Betti number of the space of <code>k</code> ordered points in the degree <code>|W|</code>, over every field, is asymptotic to <code>∏_{w ∈ W} (d(w) - 2) / (Λ - 1)! * (k ^ (Λ - 1) * k!)</code>. This is Theorem 1.2 of arXiv:2510.00201 for <code>i = |W|</code>. Loops, multiple edges, leaves and vertices of degree two are allowed.</p><pre class="source" tabindex="0"><code>theorem isEquivalent_bettiConf_card_essentialVertices (hw : ∃ w, 3 ≤ Γ.degree w) :
+    (fun k =&gt; (bettiConf F Γ Γ.essentialVertices.card k : ℝ)) ~[atTop] fun k =&gt;
+      (∏ w ∈ Γ.essentialVertices, ((Γ.degree w : ℝ) - 2)) /
+          (Γ.numInessential Γ.essentialVertices - 1)! *
+        ((k : ℝ) ^ (Γ.numInessential Γ.essentialVertices - 1) * k !)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L236">Source · L236 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L287">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b4dab2874fafd076">
+<h3><a href="#d-b4dab2874fafd076">TopComb.Multigraph.isEquivalent_bettiConf_sum_essentialSets</a></h3>
+<p>The leading term of the top Betti number, with a sum over sets of vertices. This is the formula of Theorem 1.2 of arXiv:2510.00201 for <code>i = N</code>, the number of vertices of degree at least three: the sum is over the sets <code>S</code> of <code>i</code> such vertices with <code>Λ^S = Λ^i</code>. The set of all such vertices is the only summand, and <code>E^S = 0</code>. The condition <code>Λ^i &gt; 0</code> holds by <code>TopComb.Multigraph.maxInessential_card_pos</code>.</p><pre class="source" tabindex="0"><code>theorem isEquivalent_bettiConf_sum_essentialSets (hw : ∃ w, 3 ≤ Γ.degree w) :
+    (fun k =&gt; (bettiConf F Γ Γ.essentialVertices.card k : ℝ)) ~[atTop] fun k =&gt;
+      (∑ S ∈ (Γ.essentialSets Γ.essentialVertices.card).filter fun S : Finset V =&gt;
+          Γ.numInessential S = Γ.maxInessential Γ.essentialVertices.card,
+        Real.exp (Γ.numEssential S) / (Γ.maxInessential Γ.essentialVertices.card - 1).factorial *
+          ∏ w ∈ S, ((Γ.degree w : ℝ) - 2)) *
+        ((k : ℝ) ^ (Γ.maxInessential Γ.essentialVertices.card - 1) * k.factorial)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L248">Source · L248 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L279">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b9ce92c0edf79114">
+<h3><a href="#d-b9ce92c0edf79114">TopComb.Multigraph.isBigO_bettiConf_of_lt</a></h3>
+<p>The Betti numbers in the degrees below the number <code>N</code> of vertices of degree at least three lie in <code>O(k ^ (Λ - 2) * k!)</code>, where <code>Λ</code> is as in <code>TopComb.Multigraph.isEquivalent_bettiConf_card_essentialVertices</code>.</p><pre class="source" tabindex="0"><code>theorem isBigO_bettiConf_of_lt (hw : ∃ w, 3 ≤ Γ.degree w) {j : ℕ}
+    (hj : j &lt; Γ.essentialVertices.card) : (fun k =&gt; (bettiConf F Γ j k : ℝ)) =O[atTop] fun k =&gt;
+      (k : ℝ) ^ (Γ.numInessential Γ.essentialVertices - 2) * k !</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/GraphAsymptotics/TopDegree.lean#L264">Source · L264 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/GraphAsymptotics.lean#L303">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.GraphAsymptotics.PatternBetti/">TopComb.GraphAsymptotics.PatternBetti</a><a class="ref" href="../../modules/TopComb.GraphBraid.ExplodeCount/">TopComb.GraphBraid.ExplodeCount</a><a class="ref" href="../../modules/TopComb.GraphBraid.LabelledConfigurations/">TopComb.GraphBraid.LabelledConfigurations</a><a class="ref" href="../../modules/TopComb.GraphConfiguration.IntervalCircle/">TopComb.GraphConfiguration.IntervalCircle</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.GraphAsymptotics.ExplodedGraph/">TopComb.GraphAsymptotics.ExplodedGraph</a><a class="ref" href="../../modules/TopComb.GraphAsymptotics.Star/">TopComb.GraphAsymptotics.Star</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

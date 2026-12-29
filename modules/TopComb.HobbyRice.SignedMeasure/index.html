@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.HobbyRice.SignedMeasure · TopComb</title>
+<meta name="description" content="Lean module TopComb.HobbyRice.SignedMeasure of TopComb. The Hobby–Rice theorem for signed measures. A. Pinkus, *A simple proof of the Hobby–Rice theorem*, Proc.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.HobbyRice.SignedMeasure/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.HobbyRice.SignedMeasure">
+<meta property="og:description" content="Lean module TopComb.HobbyRice.SignedMeasure of TopComb. The Hobby–Rice theorem for signed measures. A. Pinkus, *A simple proof of the Hobby–Rice theorem*, Proc.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.HobbyRice.SignedMeasure/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.HobbyRice.SignedMeasure">
+<meta name="twitter:description" content="Lean module TopComb.HobbyRice.SignedMeasure of TopComb. The Hobby–Rice theorem for signed measures. A. Pinkus, *A simple proof of the Hobby–Rice theorem*, Proc.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SignedMeasure</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Hobby–Rice theorem for signed measures</h1>
+<div class="chips"><a href="../../topics/fixed-points-kkm/" class="method">Fixed points, Sperner and KKM</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A. Pinkus, *A simple proof of the Hobby–Rice theorem*, Proc. Amer. Math. Soc. 60 (1976), 82–84, Theorem A: let <code>μ</code> be a finite nonatomic real measure on <code>[0, 1]</code> and let <code>f₁, …, fₙ</code> be integrable with respect to <code>μ</code>. There are <code>r ≤ n</code> and points <code>0 = ξ₀ &lt; ξ₁ &lt; ⋯ &lt; ξᵣ₊₁ = 1</code> with <code>∑ₖ (-1)ᵏ ∫_{ξₖ}^{ξₖ₊₁} fᵢ dμ = 0</code> for all <code>i</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.HobbyRice.SignedMeasure</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/HobbyRice/SignedMeasure.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-defaa76212f517b0">
+<h3><a href="#d-defaa76212f517b0">TopComb.HobbyRice.exists_strict_cuts</a></h3>
+<p>Cuts <code>c 0 ≤ c 1 ≤ ⋯ ≤ c (n + 1)</code> that may coincide can be replaced by at most as many different cuts, if alternating sums of functions <code>I i a b</code> of the intervals are considered that are additive for adjacent intervals: an empty interval and one of the two equal cuts are left out, and its two neighbors, which have the same sign, are joined.</p><pre class="source" tabindex="0"><code>theorem exists_strict_cuts {ι : Type*} {a b : ℝ} (hab : a &lt; b) (I : ι → ℝ → ℝ → ℝ)
+    (hadd : ∀ i x y z, a ≤ x → x ≤ y → y ≤ z → z ≤ b → I i x z = I i x y + I i y z) (n : ℕ)
+    (c : ℕ → ℝ) (hc : Monotone c) (h0 : c 0 = a) (h1 : c (n + 1) = b)
+    (hz : ∀ i, ∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * I i (c k) (c (k + 1)) = 0) :
+    ∃ r ≤ n, ∃ ξ : ℕ → ℝ, ξ 0 = a ∧ ξ (r + 1) = b ∧ (∀ k ≤ r, ξ k &lt; ξ (k + 1)) ∧
+      ∀ i, ∑ k ∈ Finset.range (r + 1), (-1 : ℝ) ^ k * I i (ξ k) (ξ (k + 1)) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/HobbyRice/SignedMeasure.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/HobbyRiceSignedMatrix.lean#L14">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d6289d7810b2a07a">
+<h3><a href="#d-d6289d7810b2a07a">TopComb.HobbyRice.setIntegral_signedMeasure_eq</a></h3>
+<p>Integrals with respect to a signed measure. There is a measurable function <code>h</code> with values <code>1</code> and <code>-1</code> such that the integral of <code>f</code> with respect to <code>μ</code> on a measurable set is the integral of <code>h f</code> with respect to the total variation of <code>μ</code>.</p><pre class="source" tabindex="0"><code>theorem setIntegral_signedMeasure_eq (μ : SignedMeasure X) :
+    ∃ h : X → ℝ, Measurable h ∧ (∀ x, h x = 1 ∨ h x = -1) ∧
+      ∀ (f : X → ℝ) (s : Set X), MeasurableSet s → IntegrableOn f s μ.totalVariation →
+        ∫ᵛ x in s, f x ∂&lt;•μ = ∫ x in s, h x * f x ∂μ.totalVariation</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/HobbyRice/SignedMeasure.lean#L121">Source · L121 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/HobbyRiceSignedMatrix.lean#L22">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fa0259305650a46e">
+<h3><a href="#d-fa0259305650a46e">TopComb.hobby_rice_signedMeasure</a></h3>
+<p>The Hobby–Rice theorem for signed measures (A. Pinkus, *A simple proof of the Hobby–Rice theorem*, 1976, Theorem A; C. R. Hobby and J. R. Rice, *A moment problem in L₁ approximation*, 1965). Let <code>μ</code> be a finite real measure on the Borel sets of <code>ℝ</code>, possibly with negative values, for which points have measure zero, and let <code>f 0, …, f (n - 1)</code> be integrable on <code>[0, 1]</code> with respect to the total variation of <code>μ</code>. Then there are <code>r ≤ n</code> and <code>0 = ξ 0 &lt; ξ 1 &lt; ⋯ &lt; ξ (r + 1) = 1</code> such that the alternating sums of the integrals of the <code>f i</code> over the intervals from <code>ξ k</code> to <code>ξ (k + 1)</code> vanish.</p><pre class="source" tabindex="0"><code>theorem hobby_rice_signedMeasure (μ : SignedMeasure ℝ) (hμ : ∀ x, μ {x} = 0) (n : ℕ)
+    (f : Fin n → ℝ → ℝ) (hf : ∀ i, IntegrableOn (f i) (Icc 0 1) μ.totalVariation) :
+    ∃ r ≤ n, ∃ ξ : ℕ → ℝ, ξ 0 = 0 ∧ ξ (r + 1) = 1 ∧ (∀ k ≤ r, ξ k &lt; ξ (k + 1)) ∧
+      ∀ i, ∑ k ∈ Finset.range (r + 1),
+        (-1 : ℝ) ^ k * ∫ᵛ x in Ioc (ξ k) (ξ (k + 1)), f i x ∂&lt;•μ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/HobbyRice/SignedMeasure.lean#L170">Source · L170 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/HobbyRiceSignedMatrix.lean#L30">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.HobbyRice.Measure/">TopComb.HobbyRice.Measure</a><span class="ref muted">Mathlib.MeasureTheory.VectorMeasure.SetIntegral</span><span class="ref muted">Mathlib.MeasureTheory.VectorMeasure.Variation.SignedMeasure</span></details>
+<details><summary>Directly imported by (0)</summary><p class="caption">Modules whose own import lines name this module.</p><p>None in this release.</p></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

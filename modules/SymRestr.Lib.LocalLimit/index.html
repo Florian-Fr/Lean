@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.Lib.LocalLimit · TopComb</title>
+<meta name="description" content="Lean module SymRestr.Lib.LocalLimit of the formalization of Symmetric restrictions of forms and norms, a package of new results. The local limit argument. SymRestr.tendsto_integral_local_limit: let ψ_a be functions on a neighbourhood B of zero in a …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.Lib.LocalLimit/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.Lib.LocalLimit">
+<meta property="og:description" content="Lean module SymRestr.Lib.LocalLimit of the formalization of Symmetric restrictions of forms and norms, a package of new results. The local limit argument. SymRestr.tendsto_integral_local_limit: let ψ_a be functions on a neighbourhood B of zero in a …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.Lib.LocalLimit/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.Lib.LocalLimit">
+<meta name="twitter:description" content="Lean module SymRestr.Lib.LocalLimit of the formalization of Symmetric restrictions of forms and norms, a package of new results. The local limit argument. SymRestr.tendsto_integral_local_limit: let ψ_a be functions on a neighbourhood B of zero in a …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalLimit</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>The local limit argument</h1>
+
+<p><code>SymRestr.tendsto_integral_local_limit</code>: let <code>ψ_a</code> be functions on a neighbourhood <code>B</code> of zero in a space of dimension <code>n</code>, and let <code>A_a → ∞</code>. Suppose that <code>|ψ_a(θ)| ≤ exp(-A_a q(θ))</code> on <code>B</code> and <code>ψ_a(θ) = exp(-½ A_a Q(θ) + O(A_a |θ|³))</code> near zero, where <code>q</code> and <code>Q</code> are homogeneous of degree 2, and let <code>W</code> be a weight with the leading term <code>P</code> of degree <code>N</code> at zero. Then <code>A_a^{(n+N)/2} ∫_B ψ_a W → ∫ exp(-Q/2) P</code>. It is used for Theorems D and E of the manuscript.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.Lib.LocalLimit</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/LocalLimit.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-1b83061c55010ca0">
+<h3><a href="#d-1b83061c55010ca0">SymRestr.tendsto_integral_local_limit</a></h3>
+<p>The local limit argument. The hypotheses <code>h_decay</code> and <code>h_near</code> are the decay and the expansion of the functions <code>ψ_a</code>, and <code>hW_lim</code>, <code>hW_bound</code> describe the weight <code>W</code> near zero.</p><pre class="source" tabindex="0"><code>theorem tendsto_integral_local_limit {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
+    {α : Type*} {L : Filter α} [L.IsCountablyGenerated] {A : α → ℝ} (hA : Tendsto A L atTop)
+    {B : Set E} (hB : MeasurableSet B) (hB0 : B ∈ 𝓝 0) {ψ : α → E → ℂ}
+    (hψ : ∀ᶠ a in L, Continuous (ψ a)) {Q q : E → ℝ} (hQ : ∀ (s : ℝ) θ, Q (s • θ) = s ^ 2 * Q θ)
+    (hq : ∀ (s : ℝ) θ, q (s • θ) = s ^ 2 * q θ)
+    (h_decay : ∀ᶠ a in L, ∀ θ ∈ B, ‖ψ a θ‖ ≤ Real.exp (-(A a * q θ))) {r K : ℝ} (hr : 0 &lt; r)
+    (h_near : ∀ᶠ a in L, ∀ θ : E, ‖θ‖ ≤ r → ∃ R : ℂ, ‖R‖ ≤ K * ‖θ‖ ^ 3 * A a ∧
+      ψ a θ = Complex.exp (-(A a * Q θ : ℝ) / 2 + R))
+    {W P : E → ℂ} (hW : Continuous W) {P&#39; : E → ℝ} {N : ℕ}
+    (hW_lim : ∀ w, Tendsto (fun s : ℝ =&gt; (s : ℂ) ^ N * W (s⁻¹ • w)) atTop (𝓝 (P w)))
+    (hW_bound : ∀ s : ℝ, 0 &lt; s → ∀ w, ‖(s : ℂ) ^ N * W (s⁻¹ • w)‖ ≤ P&#39; w)
+    (hint : Integrable (fun w =&gt; P&#39; w * Real.exp (-q w)) μ) :
+    Tendsto (fun a =&gt; ((√(A a) ^ (finrank ℝ E + N) : ℝ) : ℂ) * ∫ θ in B, ψ a θ * W θ ∂μ) L
+      (𝓝 (∫ w, Complex.exp (-(Q w : ℂ) / 2) * P w ∂μ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/LocalLimit.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.MeasureTheory.Integral.DominatedConvergence</span><span class="ref muted">Mathlib.MeasureTheory.Measure.Haar.NormedSpace</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Complex.Analytic</span><span class="ref muted">Mathlib.Analysis.SpecialFunctions.Exp</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.TheoremDAsymptotics/">SymRestr.TheoremDAsymptotics</a><a class="ref" href="../../modules/SymRestr.TheoremECharacteristic/">SymRestr.TheoremECharacteristic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

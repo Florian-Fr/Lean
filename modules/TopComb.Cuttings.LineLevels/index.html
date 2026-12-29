@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Cuttings.LineLevels · TopComb</title>
+<meta name="description" content="Lean module TopComb.Cuttings.LineLevels of TopComb. The levels of an arrangement of lines as functions. Let l i, i ∈ ι, be n lines y = a x + b.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Cuttings.LineLevels/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Cuttings.LineLevels">
+<meta property="og:description" content="Lean module TopComb.Cuttings.LineLevels of TopComb. The levels of an arrangement of lines as functions. Let l i, i ∈ ι, be n lines y = a x + b.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Cuttings.LineLevels/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Cuttings.LineLevels">
+<meta name="twitter:description" content="Lean module TopComb.Cuttings.LineLevels of TopComb. The levels of an arrangement of lines as functions. Let l i, i ∈ ι, be n lines y = a x + b.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LineLevels</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The levels of an arrangement of lines as functions</h1>
+<div class="chips"><a href="../../topics/discrete-geometry/" class="method">Discrete and computational geometry</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 1 book ↓</a></p><p>Let <code>l i</code>, <code>i ∈ ι</code>, be <code>n</code> lines <code>y = a x + b</code>. The level <code>k</code>, <code>k &lt; n</code>, is the graph of the function that assigns to <code>x</code> the <code>(k + 1)</code>-st smallest of the numbers <code>l i x</code>. This function is continuous, and close to each point <code>x</code>, apart from finitely many abscissas, the turns, it agrees with one of the lines. If the lines are different, then all levels together have at most <code>n (n - 1)</code> turns. A level with <code>t</code> turns has <code>t + 1</code> edges, so all levels together have at most <code>n ^ 2</code> edges.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Cuttings.LineLevels</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 18 of the 22 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-49b9b86856421f72">
+<h3><a href="#d-49b9b86856421f72">TopComb.Cuttings.lineLevel</a></h3>
+<p>The level <code>k</code> of the lines <code>l i</code> as a function: the <code>(k + 1)</code>-st smallest of the heights of the lines over <code>x</code>, for <code>k &lt; n</code>. (For <code>k ≥ n</code> the value is <code>0</code>.)</p><pre class="source" tabindex="0"><code>def lineLevel (l : ι → ℝ × ℝ) (k : ℕ) (x : ℝ) : ℝ :=
+  if h : k &lt; Fintype.card ι then
+    (existsUnique_orderStatistic (fun i =&gt; lineHeight (l i) x) h).choose else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-026c7f03e942d02a">
+<h3><a href="#d-026c7f03e942d02a">TopComb.Cuttings.lineLevel_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem lineLevel_spec (hk : k &lt; Fintype.card ι) (x : ℝ) :
+    (Finset.univ.filter fun i =&gt; lineHeight (l i) x &lt; lineLevel l k x).card ≤ k ∧
+      k &lt; (Finset.univ.filter fun i =&gt; lineHeight (l i) x ≤ lineLevel l k x).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L53">Source · L53 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-722c5f8b0d5a341e">
+<h3><a href="#d-722c5f8b0d5a341e">TopComb.Cuttings.le_lineLevel_iff</a></h3>
+<p>The point <code>(x, t)</code> lies on or below the level <code>k</code> if and only if at most <code>k</code> lines lie strictly below it.</p><pre class="source" tabindex="0"><code>theorem le_lineLevel_iff (hk : k &lt; Fintype.card ι) : t ≤ lineLevel l k x ↔
+    (Finset.univ.filter fun i =&gt; lineHeight (l i) x &lt; t).card ≤ k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L61">Source · L61 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-4c5db3e4ac415983">
+<h3><a href="#d-4c5db3e4ac415983">TopComb.Cuttings.lineLevel_le_iff</a></h3>
+<p>The point <code>(x, t)</code> lies on or above the level <code>k</code> if and only if more than <code>k</code> lines lie below it or pass through it.</p><pre class="source" tabindex="0"><code>theorem lineLevel_le_iff (hk : k &lt; Fintype.card ι) : lineLevel l k x ≤ t ↔
+    k &lt; (Finset.univ.filter fun i =&gt; lineHeight (l i) x ≤ t).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L72">Source · L72 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7ea9b34479ebcccd">
+<h3><a href="#d-7ea9b34479ebcccd">TopComb.Cuttings.lineLevel_eq_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem lineLevel_eq_iff (hk : k &lt; Fintype.card ι) : lineLevel l k x = t ↔
+    (Finset.univ.filter fun i =&gt; lineHeight (l i) x &lt; t).card ≤ k ∧
+      k &lt; (Finset.univ.filter fun i =&gt; lineHeight (l i) x ≤ t).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L81">Source · L81 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-113d6f847c25d964">
+<h3><a href="#d-113d6f847c25d964">TopComb.Cuttings.lineLevel_mono</a></h3>
+<p>The levels are ordered.</p><pre class="source" tabindex="0"><code>theorem lineLevel_mono {j : ℕ} (hkj : k ≤ j) (hj : j &lt; Fintype.card ι) (x : ℝ) :
+    lineLevel l k x ≤ lineLevel l j x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L87">Source · L87 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-6661881f1ca94a84">
+<h3><a href="#d-6661881f1ca94a84">TopComb.Cuttings.exists_lineHeight_eq_lineLevel</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_lineHeight_eq_lineLevel (hk : k &lt; Fintype.card ι) (x : ℝ) :
+    ∃ i, lineHeight (l i) x = lineLevel l k x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L91">Source · L91 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-cf48f5bb8865e5e6">
+<h3><a href="#d-cf48f5bb8865e5e6">TopComb.Cuttings.exists_lineLevel_eq</a></h3>
+<p>Every point of a line lies on a level.</p><pre class="source" tabindex="0"><code>theorem exists_lineLevel_eq (l : ι → ℝ × ℝ) (i : ι) (x : ℝ) :
+    ∃ k &lt; Fintype.card ι, lineLevel l k x = lineHeight (l i) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L99">Source · L99 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7885bce77877009e">
+<h3><a href="#d-7885bce77877009e">TopComb.Cuttings.lineForm</a></h3>
+<p>The affine form <code>y - (a x + b)</code> whose zero set is the line <code>y = a x + b</code>.</p><pre class="source" tabindex="0"><code>def lineForm (ℓ : ℝ × ℝ) : ℝ × ℝ →ᵃ[ℝ] ℝ := planeForm (-ℓ.1) 1 (-ℓ.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fcd93d9e5c151850">
+<h3><a href="#d-fcd93d9e5c151850">TopComb.Cuttings.lineForm_apply</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem lineForm_apply (ℓ p : ℝ × ℝ) : lineForm ℓ p = p.2 - lineHeight ℓ p.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c64dd019ef8d09d8">
+<h3><a href="#d-c64dd019ef8d09d8">TopComb.Cuttings.lineForm_linear</a></h3>
+<pre class="source" tabindex="0"><code>theorem lineForm_linear (ℓ : ℝ × ℝ) : (lineForm ℓ).linear (0, 1) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7db83d8c74839f2f">
+<h3><a href="#d-7db83d8c74839f2f">TopComb.Cuttings.level_eq_card</a></h3>
+<p>The level of a point in the sense of arrangements of hyperplanes is the number of the lines strictly below the point.</p><pre class="source" tabindex="0"><code>theorem level_eq_card (l : ι → ℝ × ℝ) (p : ℝ × ℝ) :
+    AffineArrangement.level (fun i =&gt; lineForm (l i)) (0, 1) p =
+      (Finset.univ.filter fun i =&gt; lineHeight (l i) p.1 &lt; p.2).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-08a374d2e2039198">
+<h3><a href="#d-08a374d2e2039198">TopComb.Cuttings.mem_levelSurface_iff</a></h3>
+<p>The surface of level <code>k</code> in the sense of arrangements of hyperplanes is the graph of the function <code>lineLevel l k</code>.</p><pre class="source" tabindex="0"><code>theorem mem_levelSurface_iff (hk : k &lt; Fintype.card ι) (p : ℝ × ℝ) :
+    p ∈ AffineArrangement.levelSurface (fun i =&gt; lineForm (l i)) (0, 1) k ↔
+      lineLevel l k p.1 = p.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22124e7c70afbe94">
+<h3><a href="#d-22124e7c70afbe94">TopComb.Cuttings.continuous_lineLevel</a></h3>
+<p>The levels are continuous.</p><pre class="source" tabindex="0"><code>theorem continuous_lineLevel (hk : k &lt; Fintype.card ι) : Continuous (lineLevel l k)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L157">Source · L157 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-63efc7724682fca2">
+<h3><a href="#d-63efc7724682fca2">TopComb.Cuttings.fst_ne_of_lineHeight_eq</a></h3>
+<p>Two lines through a common point have different slopes or are equal.</p><pre class="source" tabindex="0"><code>theorem fst_ne_of_lineHeight_eq {ℓ ℓ&#39; : ℝ × ℝ} (hne : ℓ ≠ ℓ&#39;)
+    (h : lineHeight ℓ x = lineHeight ℓ&#39; x) : ℓ.1 ≠ ℓ&#39;.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L186">Source · L186 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0962b5de382d816e">
+<h3><a href="#d-0962b5de382d816e">TopComb.Cuttings.eq_of_lineHeight_eq</a></h3>
+<p>Two different lines have at most one common point.</p><pre class="source" tabindex="0"><code>theorem eq_of_lineHeight_eq {ℓ ℓ&#39; : ℝ × ℝ} (hne : ℓ ≠ ℓ&#39;) {x y : ℝ}
+    (h : lineHeight ℓ x = lineHeight ℓ&#39; x) (h&#39; : lineHeight ℓ y = lineHeight ℓ&#39; y) : x = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L192">Source · L192 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-e8e0d4df07965d5f">
+<h3><a href="#d-e8e0d4df07965d5f">TopComb.Cuttings.lineHeight_trichotomy_right</a></h3>
+<p>On the right side of a point the order of two lines does not change.</p><pre class="source" tabindex="0"><code>theorem lineHeight_trichotomy_right (ℓ ℓ&#39; : ℝ × ℝ) (x : ℝ) :
+    (∀ᶠ z in 𝓝[&gt;] x, lineHeight ℓ z &lt; lineHeight ℓ&#39; z) ∨
+      (∀ᶠ z in 𝓝[&gt;] x, lineHeight ℓ&#39; z &lt; lineHeight ℓ z) ∨ ℓ = ℓ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L198">Source · L198 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-248395a6c22387dc">
+<h3><a href="#d-248395a6c22387dc">TopComb.Cuttings.lineHeight_trichotomy_left</a></h3>
+<p>On the left side of a point the order of two lines does not change.</p><pre class="source" tabindex="0"><code>theorem lineHeight_trichotomy_left (ℓ ℓ&#39; : ℝ × ℝ) (x : ℝ) :
+    (∀ᶠ z in 𝓝[&lt;] x, lineHeight ℓ z &lt; lineHeight ℓ&#39; z) ∨
+      (∀ᶠ z in 𝓝[&lt;] x, lineHeight ℓ&#39; z &lt; lineHeight ℓ z) ∨ ℓ = ℓ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L221">Source · L221 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7f35a5b52bbc21e2">
+<h3><a href="#d-7f35a5b52bbc21e2">TopComb.Cuttings.turnSet</a></h3>
+<p>The abscissas of the turns of the level <code>k</code> as a set: the level does not agree with a line close to the point.</p><pre class="source" tabindex="0"><code>def turnSet (l : ι → ℝ × ℝ) (k : ℕ) : Set ℝ :=
+  {x | ¬∃ ℓ, lineLevel l k =ᶠ[𝓝 x] lineHeight ℓ}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-694e5466dfdba5c9">
+<h3><a href="#d-694e5466dfdba5c9">TopComb.Cuttings.exists_sides</a></h3>
+<p>The two sides of a point of a level: on the left the level agrees with a line <code>l i</code>, on the right with a line <code>l j</code>. Both contain the point, and the point is a turn if and only if the lines are different.</p><pre class="source" tabindex="0"><code>theorem exists_sides (l : ι → ℝ × ℝ) (hk : k &lt; Fintype.card ι) (x : ℝ) :
+    ∃ i j, lineLevel l k =ᶠ[𝓝[&lt;] x] lineHeight (l i) ∧ lineLevel l k =ᶠ[𝓝[&gt;] x] lineHeight (l j) ∧
+      lineHeight (l i) x = lineLevel l k x ∧ lineHeight (l j) x = lineLevel l k x ∧
+      (x ∈ turnSet l k ↔ l i ≠ l j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L282">Source · L282 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-85a0118703c51f91">
+<h3><a href="#d-85a0118703c51f91">TopComb.Cuttings.finite_turnSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite_turnSet (l : ι → ℝ × ℝ) (k : ℕ) : (turnSet l k).Finite</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L317">Source · L317 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-0b9b40e3a73ce4fa">
+<h3><a href="#d-0b9b40e3a73ce4fa">TopComb.Cuttings.turns</a></h3>
+<p>The abscissas of the turns of the level <code>k</code>. A level with <code>t</code> turns has <code>t + 1</code> edges.</p><pre class="source" tabindex="0"><code>def turns (l : ι → ℝ × ℝ) (k : ℕ) : Finset ℝ := (finite_turnSet l k).toFinset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L329">Source · L329 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a5f010381c6d4aa">
+<h3><a href="#d-7a5f010381c6d4aa">TopComb.Cuttings.mem_turns</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_turns : x ∈ turns l k ↔ ¬∃ ℓ, lineLevel l k =ᶠ[𝓝 x] lineHeight ℓ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L331">Source · L331 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-7aef190daca5ad61">
+<h3><a href="#d-7aef190daca5ad61">TopComb.Cuttings.mem_turns_iff_mem_turnSet</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_turns_iff_mem_turnSet : x ∈ turns l k ↔ x ∈ turnSet l k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L335">Source · L335 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-badeed98daa40f6a">
+<h3><a href="#d-badeed98daa40f6a">TopComb.Cuttings.exists_eventuallyEq_of_notMem_turns</a></h3>
+<p>Outside of the turns a level agrees with one of the lines.</p><pre class="source" tabindex="0"><code>theorem exists_eventuallyEq_of_notMem_turns (hk : k &lt; Fintype.card ι) (hx : x ∉ turns l k) :
+    ∃ i, lineLevel l k =ᶠ[𝓝 x] lineHeight (l i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L339">Source · L339 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<section class="declaration" data-item id="d-14c8a9f078c43502">
+<h3><a href="#d-14c8a9f078c43502">TopComb.Cuttings.sum_card_turns_le</a></h3>
+<p>All levels together have at most <code>n (n - 1)</code> turns, for <code>n</code> different lines: a turn is determined by the line on its left and the line on its right.</p><pre class="source" tabindex="0"><code>theorem sum_card_turns_le (hl : Function.Injective l) :
+    ∑ k ∈ Finset.range (Fintype.card ι), (turns l k).card ≤
+      Fintype.card ι * (Fintype.card ι - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Cuttings/LineLevels.lean#L353">Source · L353 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 book</summary>
+<p><a href="../../books/lectures-on-discrete-geometry/">Lectures on discrete geometry</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>Books (1)</h3>
+<a href="../../books/lectures-on-discrete-geometry/">Lectures on Discrete Geometry</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Arrangement.Levels.LevelSurface/">TopComb.Arrangement.Levels.LevelSurface</a><a class="ref" href="../../modules/TopComb.Cuttings.VerticalDecompositions/">TopComb.Cuttings.VerticalDecompositions</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Cuttings.LinesTouchingLevels/">TopComb.Cuttings.LinesTouchingLevels</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

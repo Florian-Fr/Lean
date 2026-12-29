@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SymRestr.Lib.JacksonKernel · TopComb</title>
+<meta name="description" content="Lean module SymRestr.Lib.JacksonKernel of the formalization of Symmetric restrictions of forms and norms, a package of new results. Approximation on the sphere by a Jackson kernel. For a polynomial p in one variable the operator ψ ↦ ∫ p(⟨u, v⟩) ψ(v) …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/SymRestr.Lib.JacksonKernel/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SymRestr.Lib.JacksonKernel">
+<meta property="og:description" content="Lean module SymRestr.Lib.JacksonKernel of the formalization of Symmetric restrictions of forms and norms, a package of new results. Approximation on the sphere by a Jackson kernel. For a polynomial p in one variable the operator ψ ↦ ∫ p(⟨u, v⟩) ψ(v) …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/SymRestr.Lib.JacksonKernel/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SymRestr.Lib.JacksonKernel">
+<meta name="twitter:description" content="Lean module SymRestr.Lib.JacksonKernel of the formalization of Symmetric restrictions of forms and norms, a package of new results. Approximation on the sphere by a Jackson kernel. For a polynomial p in one variable the operator ψ ↦ ∫ p(⟨u, v⟩) ψ(v) …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/SymRestr/">SymRestr</a><span aria-hidden="true">/</span><span class="here" aria-current="page">JacksonKernel</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Symmetric restrictions of forms and norms &nbsp; / &nbsp; Module</span>
+<h1>Approximation on the sphere by a Jackson kernel</h1>
+
+<p>For a polynomial <code>p</code> in one variable the operator <code>ψ ↦ ∫ p(⟨u, v⟩) ψ(v) dv</code> maps continuous functions on the unit sphere of <code>ℝᵏ</code> to restrictions of polynomials of degree at most <code>deg p</code>, and it commutes with linear isometries. For the kernel <code>j_ℓ(cos θ) = c_ℓ (sin((ℓ+1)θ/2) / sin(θ/2))^{2k}</code> it approximates functions whose derivatives along great circles are <code>Γ</code>-Lipschitz up to an error of order <code>Γ ℓ⁻²</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import SymRestr.Lib.JacksonKernel</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a876e3e3c3b66016">
+<h3><a href="#d-a876e3e3c3b66016">SymRestr.sphereRestrict</a></h3>
+<p>The restriction of a form to the unit sphere.</p><pre class="source" tabindex="0"><code>def sphereRestrict {a : ℕ} (Q : Form (EuclideanSpace ℝ (Fin k)) a) : C(USphere k, ℝ) :=
+  Q.1.restrict _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c9bda2f87a35fca0">
+<h3><a href="#d-c9bda2f87a35fca0">SymRestr.integral_kernel_eq_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem integral_kernel_eq_sum (p : Polynomial ℝ) {n : ℕ} (hn : p.natDegree &lt; n)
+    (ψ : C(USphere (j + 1), ℝ)) (u : USphere (j + 1)) :
+    ∫ v, p.eval ⟪(u : EuclideanSpace ℝ (Fin (j + 1))), v⟫ * ψ v ∂sphereMeasure j =
+      ∑ a ∈ Finset.range n, p.coeff a * moment a ψ u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5dd3125652b162e6">
+<h3><a href="#d-5dd3125652b162e6">SymRestr.kernelOperator</a></h3>
+<p>The operator <code>ψ ↦ ∫ p(⟨u, v⟩) ψ(v) dv</code> on the continuous functions on the unit sphere, for a polynomial <code>p</code>.</p><pre class="source" tabindex="0"><code>def kernelOperator (p : Polynomial ℝ) :
+    C(USphere (j + 1), ℝ) →ₗ[ℝ] C(USphere (j + 1), ℝ) where
+  toFun ψ := ∑ a ∈ Finset.range (p.natDegree + 1), p.coeff a • sphereRestrict (moment a ψ)
+  map_add&#39; ψ φ := by
+    rw [← Finset.sum_add_distrib]
+    refine Finset.sum_congr rfl fun a _ =&gt; ?_
+    rw [moment_add, ← smul_add]
+    rfl
+  map_smul&#39; c ψ := by
+    rw [RingHom.id_apply, Finset.smul_sum]
+    refine Finset.sum_congr rfl fun a _ =&gt; ?_
+    rw [moment_smul, smul_comm]
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d0371393d1a52c7">
+<h3><a href="#d-0d0371393d1a52c7">SymRestr.kernelOperator_eq_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem kernelOperator_eq_sum (p : Polynomial ℝ) (ψ : C(USphere (j + 1), ℝ))
+    (u : USphere (j + 1)) : kernelOperator p ψ u =
+      ∑ a ∈ Finset.range (p.natDegree + 1), p.coeff a * moment a ψ u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d59ab054d0aaa0d9">
+<h3><a href="#d-d59ab054d0aaa0d9">SymRestr.kernelOperator_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem kernelOperator_apply (p : Polynomial ℝ) (ψ : C(USphere (j + 1), ℝ))
+    (u : USphere (j + 1)) : kernelOperator p ψ u =
+      ∫ v, p.eval ⟪(u : EuclideanSpace ℝ (Fin (j + 1))), v⟫ * ψ v ∂sphereMeasure j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-91a1305d61ec80f4">
+<h3><a href="#d-91a1305d61ec80f4">SymRestr.kernelOperator_comp</a></h3>
+<p>The operator commutes with linear isometries.</p><pre class="source" tabindex="0"><code>theorem kernelOperator_comp (p : Polynomial ℝ) (ψ : C(USphere (j + 1), ℝ))
+    (g : EuclideanSpace ℝ (Fin (j + 1)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (j + 1))) :
+    kernelOperator p (ψ.comp (sphereMap g)) = (kernelOperator p ψ).comp (sphereMap g)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cddac182b479c09a">
+<h3><a href="#d-cddac182b479c09a">SymRestr.exists_polynomial_kernelOperator</a></h3>
+<p>The values of the operator are restrictions of polynomials of degree at most <code>deg p</code>.</p><pre class="source" tabindex="0"><code>theorem exists_polynomial_kernelOperator (p : Polynomial ℝ) (ψ : C(USphere (j + 1), ℝ)) :
+    ∃ q : MvPolynomial (Fin (j + 1)) ℝ, q.totalDegree ≤ p.natDegree ∧
+      ∀ u : USphere (j + 1), kernelOperator p ψ u =
+        MvPolynomial.eval (u : EuclideanSpace ℝ (Fin (j + 1))) q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bee65f97fba5a2dd">
+<h3><a href="#d-bee65f97fba5a2dd">SymRestr.abs_second_difference_le</a></h3>
+<p>If the derivative of <code>h</code> is <code>Γ</code>-Lipschitz, then <code>|h(t) + h(-t) - 2h(0)| ≤ 2Γt²</code>.</p><pre class="source" tabindex="0"><code>theorem abs_second_difference_le {h h&#39; : ℝ → ℝ} {Γ : ℝ} (hd : ∀ t, HasDerivAt h (h&#39; t) t)
+    (hL : ∀ t t&#39;, |h&#39; t - h&#39; t&#39;| ≤ Γ * |t - t&#39;|) {t : ℝ} (ht : 0 ≤ t) :
+    |h t + h (-t) - 2 * h 0| ≤ 2 * Γ * t ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b7402b8a09092df5">
+<h3><a href="#d-b7402b8a09092df5">SymRestr.exists_greatCircle</a></h3>
+<p>For unit vectors <code>u</code>, <code>v</code> in dimension at least <code>2</code> there is a great circle through <code>u</code> with <code>v = cos θ u + sin θ w</code>, <code>θ ∈ [0, π]</code>.</p><pre class="source" tabindex="0"><code>theorem exists_greatCircle (hk : 2 ≤ k) (u v : USphere k) :
+    ∃ (w : EuclideanSpace ℝ (Fin k)), ‖w‖ = 1 ∧ ⟪(u : EuclideanSpace ℝ (Fin k)), w⟫ = 0 ∧
+      (v : EuclideanSpace ℝ (Fin k)) = Real.cos (Real.arccos ⟪(u : EuclideanSpace ℝ (Fin k)), v⟫) •
+        (u : EuclideanSpace ℝ (Fin k)) +
+          Real.sin (Real.arccos ⟪(u : EuclideanSpace ℝ (Fin k)), v⟫) • w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a564f06acae43f1">
+<h3><a href="#d-9a564f06acae43f1">SymRestr.abs_reflection_difference_le</a></h3>
+<p>The second difference of <code>ψ</code> at <code>u</code> is at most <code>10 Γ (1 - ⟨u, v⟩)</code>.</p><pre class="source" tabindex="0"><code>theorem abs_reflection_difference_le (hk : 2 ≤ k) {ψ : C(USphere k, ℝ)} {Γ : ℝ}
+    (hψ : HasLipschitzCircleDeriv Γ ψ) (u v : USphere k) :
+    |ψ v + ψ (sphereMap (Submodule.reflection (ℝ ∙ (u : EuclideanSpace ℝ (Fin k)))) v) - 2 * ψ u| ≤
+      10 * Γ * (1 - ⟪(u : EuclideanSpace ℝ (Fin k)), v⟫)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L158">Source · L158 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b5b088478a05768">
+<h3><a href="#d-1b5b088478a05768">SymRestr.jacksonPolynomial</a></h3>
+<p>The normalized Jackson kernel <code>j_ℓ</code>, as a polynomial in <code>cos θ</code>.</p><pre class="source" tabindex="0"><code>def jacksonPolynomial (j ℓ : ℕ) : Polynomial ℝ :=
+  Polynomial.C (∫ v, (fejer (ℓ + 1)).eval ⟪(spherePole j : EuclideanSpace ℝ (Fin (j + 1))), v⟫ ^
+    (j + 1) ∂sphereMeasure j)⁻¹ * fejer (ℓ + 1) ^ (j + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c8393067df02391">
+<h3><a href="#d-9c8393067df02391">SymRestr.natDegree_jacksonPolynomial_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem natDegree_jacksonPolynomial_le (j ℓ : ℕ) :
+    (jacksonPolynomial j ℓ).natDegree ≤ (j + 1) * ℓ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L202">Source · L202 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24cc1ec9eb14586f">
+<h3><a href="#d-24cc1ec9eb14586f">SymRestr.exists_norm_jackson_sub_le</a></h3>
+<p>The error of the approximation by the Jackson kernel.</p><pre class="source" tabindex="0"><code>theorem exists_norm_jackson_sub_le (hj : 0 &lt; j) : ∃ J : ℝ, 0 &lt; J ∧ ∀ (ℓ : ℕ), 1 ≤ ℓ →
+    ∀ (ψ : C(USphere (j + 1), ℝ)) (Γ : ℝ), HasLipschitzCircleDeriv Γ ψ → ∀ u,
+      |kernelOperator (jacksonPolynomial j ℓ) ψ u - ψ u| ≤ J * Γ / (ℓ : ℝ) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab5272b7d8d72b01">
+<h3><a href="#d-ab5272b7d8d72b01">SymRestr.lemma_6_2</a></h3>
+<p>Lemma 6.2. For <code>k ≥ 2</code> there is a constant <code>J</code> such that for every <code>ℓ ≥ 1</code> there is a linear operator <code>𝒜</code> on the continuous functions on the unit sphere of <code>ℝᵏ</code> that commutes with the linear isometries of <code>ℝᵏ</code>, whose values are restrictions of polynomials of degree at most <code>kℓ</code>, and with <code>‖𝒜ψ - ψ‖ ≤ J Γ ℓ⁻²</code> for every function <code>ψ</code> whose derivative along every unit-speed great circle is <code>Γ</code>-Lipschitz.</p><pre class="source" tabindex="0"><code>theorem lemma_6_2 (hk : 2 ≤ k) : ∃ J : ℝ, 0 &lt; J ∧ ∀ ℓ : ℕ, 1 ≤ ℓ →
+    ∃ 𝒜 : C(USphere k, ℝ) →ₗ[ℝ] C(USphere k, ℝ),
+      (∀ (g : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) (ψ : C(USphere k, ℝ)),
+        𝒜 (ψ.comp (sphereMap g)) = (𝒜 ψ).comp (sphereMap g)) ∧
+      (∀ ψ, ∃ q : MvPolynomial (Fin k) ℝ, q.totalDegree ≤ k * ℓ ∧
+        ∀ u : USphere k, 𝒜 ψ u = MvPolynomial.eval (u : EuclideanSpace ℝ (Fin k)) q) ∧
+      ∀ (ψ : C(USphere k, ℝ)) (Γ : ℝ), HasLipschitzCircleDeriv Γ ψ →
+        ‖𝒜 ψ - ψ‖ ≤ J * Γ / (ℓ : ℝ) ^ 2</code></pre>
+<div class="actions">
+<a href="../../results/symmetric-restrictions/d-ab5272b7d8d72b01/">Result page →</a><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L296">Source · L296 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L773">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f411cf6d856756dc">
+<h3><a href="#d-f411cf6d856756dc">SymRestr.raise</a></h3>
+<p>The form <code>y ↦ |y|²ʳ Q(y)</code>.</p><pre class="source" tabindex="0"><code>def raise {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
+    {a d : ℕ} (Q : Form V a) (r : ℕ) (h : a + 2 * r = d) : Form V d :=
+  ⟨Q.1 * (roundForm V r).1, h ▸ mul_mem_formSpace Q.2 (roundForm V r).2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L316">Source · L316 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2689fd4485e548c">
+<h3><a href="#d-e2689fd4485e548c">SymRestr.raise_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem raise_apply {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
+    [FiniteDimensional ℝ V] {a d : ℕ} (Q : Form V a) (r : ℕ) (h : a + 2 * r = d) (y : V) :
+    raise Q r h y = Q y * ‖y‖ ^ (2 * r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L320">Source · L320 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9ea6293cc4e3e90">
+<h3><a href="#d-b9ea6293cc4e3e90">SymRestr.parityForm</a></h3>
+<p>The form of degree <code>2r</code> or <code>2r + 1</code> (for <code>e = 0</code> or <code>e = 1</code>) that agrees on the sphere with the even or odd part of the polynomial <code>∫ p(⟨y, v⟩) ψ(v) dv</code>, if <code>deg p ≤ 2r + 1</code>.</p><pre class="source" tabindex="0"><code>def parityForm (p : Polynomial ℝ) (r e : ℕ) (ψ : C(USphere (j + 1), ℝ)) :
+    Form (EuclideanSpace ℝ (Fin (j + 1))) (2 * r + e) :=
+  ∑ b : Fin (r + 1), p.coeff (2 * b + e) • raise (moment (2 * b + e) ψ) (r - b) (by omega)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L327">Source · L327 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa2ec6346a9c1eac">
+<h3><a href="#d-aa2ec6346a9c1eac">SymRestr.parityForm_apply</a></h3>
+<pre class="source" tabindex="0"><code>theorem parityForm_apply (p : Polynomial ℝ) (r e : ℕ) (ψ : C(USphere (j + 1), ℝ))
+    (y : EuclideanSpace ℝ (Fin (j + 1))) : parityForm p r e ψ y =
+      ∑ b : Fin (r + 1), p.coeff (2 * b + e) * (moment (2 * b + e) ψ y * ‖y‖ ^ (2 * (r - b)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L331">Source · L331 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cdfec06265359fb">
+<h3><a href="#d-5cdfec06265359fb">SymRestr.sum_range_two_mul</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_range_two_mul (f : ℕ → ℝ) (r : ℕ) :
+    ∑ a ∈ Finset.range (2 * r), f a = ∑ b ∈ Finset.range r, (f (2 * b) + f (2 * b + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L343">Source · L343 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-396d7bda4eebbf92">
+<h3><a href="#d-396d7bda4eebbf92">SymRestr.lemma_6_2_forms</a></h3>
+<p>Lemma 6.2 for forms. For <code>k ≥ 2</code> there is a constant <code>J</code> such that for all <code>ℓ ≥ 1</code> and <code>2r ≥ kℓ</code> there are maps <code>P₀</code>, <code>P₁</code> from the continuous functions on the unit sphere of <code>ℝᵏ</code> to the forms of degree <code>2r</code> and <code>2r + 1</code> that commute with linear isometries, depend continuously on the function, and satisfy <code>|P₀ψ + P₁ψ - ψ| ≤ J Γ ℓ⁻²</code> on the sphere for every function <code>ψ</code> whose derivative along every unit-speed great circle is <code>Γ</code>-Lipschitz.</p><pre class="source" tabindex="0"><code>theorem lemma_6_2_forms (hk : 2 ≤ k) : ∃ J : ℝ, 0 &lt; J ∧ ∀ ℓ r : ℕ, 1 ≤ ℓ → k * ℓ ≤ 2 * r →
+    ∃ P : ∀ e : Fin 2, C(USphere k, ℝ) → Form (EuclideanSpace ℝ (Fin k)) (2 * r + e),
+      (∀ e (g : EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin k)) ψ y,
+        P e (ψ.comp (sphereMap g)) y = P e ψ (g y)) ∧
+      (∀ e, Continuous (P e)) ∧
+      ∀ (ψ : C(USphere k, ℝ)) (Γ : ℝ), HasLipschitzCircleDeriv Γ ψ → ∀ u : USphere k,
+        |P 0 ψ u + P 1 ψ u - ψ u| ≤ J * Γ / (ℓ : ℝ) ^ 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/SymRestr/Lib/JacksonKernel.lean#L356">Source · L356 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/new-results/symmetric-restrictions/Audit.lean#L778">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Listed in result tables</h2>
+<p class="caption">These result tables name a declaration of this module.</p>
+<a href="../../new-results/symmetric-restrictions/">Torus weights and symmetric restrictions of forms and norms</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/SymRestr.Polynomials/">SymRestr.Polynomials</a><a class="ref" href="../../modules/SymRestr.Lib.SphereIntegrals/">SymRestr.Lib.SphereIntegrals</a><span class="ref muted">Mathlib.Analysis.Calculus.MeanValue</span><span class="ref muted">Mathlib.Analysis.Real.Pi.Bounds</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/SymRestr.Lib.BodyForms/">SymRestr.Lib.BodyForms</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Graph.ConnectedSums · TopComb</title>
+<meta name="description" content="Lean module TopComb.Graph.ConnectedSums of TopComb. Connected sums of graphs along cliques. A *t-connected sum* of two graphs G₁ and G₂ arises from them by identifying a clique F₁ of G₁ with a clique F₂ of G₂, both with t vertices.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Graph.ConnectedSums/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Graph.ConnectedSums">
+<meta property="og:description" content="Lean module TopComb.Graph.ConnectedSums of TopComb. Connected sums of graphs along cliques. A *t-connected sum* of two graphs G₁ and G₂ arises from them by identifying a clique F₁ of G₁ with a clique F₂ of G₂, both with t vertices.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Graph.ConnectedSums/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Graph.ConnectedSums">
+<meta name="twitter:description" content="Lean module TopComb.Graph.ConnectedSums of TopComb. Connected sums of graphs along cliques. A *t-connected sum* of two graphs G₁ and G₂ arises from them by identifying a clique F₁ of G₁ with a clique F₂ of G₂, both with t vertices.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ConnectedSums</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Connected sums of graphs along cliques</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A *<code>t</code>-connected sum* of two graphs <code>G₁</code> and <code>G₂</code> arises from them by identifying a clique <code>F₁</code> of <code>G₁</code> with a clique <code>F₂</code> of <code>G₂</code>, both with <code>t</code> vertices. The edges of the cliques are not removed. The number <code>b_k</code> of a <code>t</code>-connected sum, the sum of <code>cc(G[W]) - 1</code> over the sets <code>W</code> of <code>k</code> vertices, depends only on the numbers of vertices of the two graphs and on their numbers <code>b_i</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Graph.ConnectedSums</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-aa29d980d75ac02e">
+<h3><a href="#d-aa29d980d75ac02e">TopComb.GraphSums.IsConnectedSumAlong</a></h3>
+<p>The connected sum of two graphs for the cliques <code>F₁</code> and <code>F₂</code>. The vertex sets of <code>G₁</code> and <code>G₂</code> are embedded by <code>e₁</code> and <code>e₂</code> into the vertex set <code>V</code> of <code>G</code>, they cover <code>V</code>, their intersection is the image of <code>F₁</code> and the image of <code>F₂</code>, and the edges of <code>G</code> are the edges of the two graphs. For <code>V₁ ⊆ V</code> and the inclusion <code>e₁</code> this is the graph <code>G₁ # G₂</code> for the relabeling <code>e₂</code>.</p><pre class="source" tabindex="0"><code>structure IsConnectedSumAlong (F₁ : Finset V₁) (F₂ : Finset V₂) (e₁ : V₁ ↪ V) (e₂ : V₂ ↪ V)
+    (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂) (G : SimpleGraph V) : Prop where
+   
+  isClique_left : G₁.IsClique (F₁ : Set V₁)
+   
+  isClique_right : G₂.IsClique (F₂ : Set V₂)
+   
+  range_union : Set.range e₁ ∪ Set.range e₂ = Set.univ
+   
+  range_inter : Set.range e₁ ∩ Set.range e₂ = e₁ &#39;&#39; F₁
+   
+  image_eq : e₂ &#39;&#39; F₂ = e₁ &#39;&#39; F₁
+   
+  eq_sup : G = G₁.map e₁ ⊔ G₂.map e₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84268cb882243fbd">
+<h3><a href="#d-84268cb882243fbd">TopComb.GraphSums.IsConnectedSum</a></h3>
+<p><code>G</code> is a <code>t</code>-connected sum of the graphs <code>G₁</code> and <code>G₂</code>.</p><pre class="source" tabindex="0"><code>def IsConnectedSum (t : ℕ) (G₁ : SimpleGraph V₁) (G₂ : SimpleGraph V₂) (G : SimpleGraph V) : Prop :=
+  ∃ (F₁ : Finset V₁) (F₂ : Finset V₂) (e₁ : V₁ ↪ V) (e₂ : V₂ ↪ V),
+    F₁.card = t ∧ F₂.card = t ∧ IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L66">Source · L66 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9b0c07d89de0707b">
+<h3><a href="#d-9b0c07d89de0707b">TopComb.GraphSums.IsIteratedConnectedSum</a></h3>
+<p><code>G</code> is a <code>t</code>-connected sum of <code>G₁</code> and the graphs <code>H₁, …, H_m</code> of the list <code>l</code>: there is a sequence of graphs that starts with <code>G₁</code> and ends with <code>G</code>, up to isomorphism, such that the <code>i</code>-th step is a <code>t</code>-connected sum with <code>H_i</code>.</p><pre class="source" tabindex="0"><code>def IsIteratedConnectedSum (t : ℕ) : ∀ {V₁ : Type u}, SimpleGraph V₁ →
+    List (Σ W : Type u, SimpleGraph W) → ∀ {V : Type u}, SimpleGraph V → Prop
+  | _, G₁, [], _, G =&gt; Nonempty (G₁ ≃g G)
+  | _, G₁, H :: l, _, G =&gt; ∃ (V&#39; : Type u) (G&#39; : SimpleGraph V&#39;), IsConnectedSum t G₁ H.2 G&#39; ∧
+      IsIteratedConnectedSum t G&#39; l G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd542f4ec8d6fc0b">
+<h3><a href="#d-dd542f4ec8d6fc0b">TopComb.GraphSums.IsConnectedSumAlong.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem symm (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) :
+    IsConnectedSumAlong F₂ F₁ e₂ e₁ G₂ G₁ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc46759aff2c96fa">
+<h3><a href="#d-dc46759aff2c96fa">TopComb.GraphSums.IsConnectedSumAlong.adj_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem adj_iff (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) {v w : V} :
+    G.Adj v w ↔ (∃ a b, G₁.Adj a b ∧ e₁ a = v ∧ e₁ b = w) ∨
+      ∃ a b, G₂.Adj a b ∧ e₂ a = v ∧ e₂ b = w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b7c8f916590d9ee">
+<h3><a href="#d-5b7c8f916590d9ee">TopComb.GraphSums.IsConnectedSumAlong.mem_of_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_of_eq (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) {a : V₁} {b : V₂}
+    (hab : e₂ b = e₁ a) : a ∈ F₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14934b18c4baf5dc">
+<h3><a href="#d-14934b18c4baf5dc">TopComb.GraphSums.IsConnectedSumAlong.inl</a></h3>
+<p>The first graph is an induced subgraph of the connected sum.</p><pre class="source" tabindex="0"><code>def inl (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) : G₁ ↪g G where
+  toEmbedding := e₁
+  map_rel_iff&#39; {a b} := by
+    change G.Adj (e₁ a) (e₁ b) ↔ _
+    rw [h.adj_iff]
+    constructor
+    · rintro (⟨a&#39;, b&#39;, hab, ha, hb⟩ | ⟨a&#39;, b&#39;, hab, ha, hb⟩)
+      · rwa [← e₁.injective ha, ← e₁.injective hb]
+      · refine h.isClique_left (h.mem_of_eq ha) (h.mem_of_eq hb) fun h&#39; =&gt; hab.ne ?_
+        exact e₂.injective (by rw [ha, hb, h&#39;])
+    · exact fun hab =&gt; .inl ⟨a, b, hab, rfl, rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-067d2ba4df3855a8">
+<h3><a href="#d-067d2ba4df3855a8">TopComb.GraphSums.IsConnectedSumAlong.inr</a></h3>
+<p>The second graph is an induced subgraph of the connected sum.</p><pre class="source" tabindex="0"><code>def inr (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) : G₂ ↪g G := h.symm.inl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39c134b73ce2f88a">
+<h3><a href="#d-39c134b73ce2f88a">TopComb.GraphSums.IsConnectedSumAlong.univ_map_union</a></h3>
+<pre class="source" tabindex="0"><code>theorem univ_map_union [Fintype V] [Fintype V₁] [Fintype V₂] [DecidableEq V]
+    (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) : univ.map e₁ ∪ univ.map e₂ = univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-49d00888da1a9a52">
+<h3><a href="#d-49d00888da1a9a52">TopComb.GraphSums.IsConnectedSumAlong.univ_map_inter</a></h3>
+<pre class="source" tabindex="0"><code>theorem univ_map_inter [Fintype V₁] [Fintype V₂] [DecidableEq V]
+    (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) : univ.map e₁ ∩ univ.map e₂ = F₁.map e₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d880e331304d3b6">
+<h3><a href="#d-5d880e331304d3b6">TopComb.GraphSums.IsConnectedSumAlong.card_add_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_add_card [Fintype V] [Fintype V₁] [Fintype V₂]
+    (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) :
+    Fintype.card V + F₁.card = Fintype.card V₁ + Fintype.card V₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f089f67397e9d624">
+<h3><a href="#d-f089f67397e9d624">TopComb.GraphSums.IsConnectedSumAlong.numComponents_add</a></h3>
+<p>The components of an induced subgraph of a connected sum.</p><pre class="source" tabindex="0"><code>theorem numComponents_add [Fintype V] [Fintype V₁] [Fintype V₂] [DecidableEq V]
+    (h : IsConnectedSumAlong F₁ F₂ e₁ e₂ G₁ G₂ G) (W : Finset V) :
+    numComponents G W + (if (W ∩ F₁.map e₁).Nonempty then 1 else 0) =
+      numComponents G (W ∩ univ.map e₁) + numComponents G (W ∩ univ.map e₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L142">Source · L142 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ee2dceef31625ec">
+<h3><a href="#d-8ee2dceef31625ec">TopComb.GraphSums.sum_ite_inter_nonempty</a></h3>
+<p>The number of the sets of <code>k</code> vertices that meet <code>F</code>.</p><pre class="source" tabindex="0"><code>theorem sum_ite_inter_nonempty [Fintype V] [DecidableEq V] (F : Finset V) (k : ℕ) :
+    ∑ W ∈ powersetCard k (univ : Finset V), (if (W ∩ F).Nonempty then (1 : ℤ) else 0) =
+      (Fintype.card V).choose k - (Fintype.card V - F.card).choose k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8d6cce81d91b428a">
+<h3><a href="#d-8d6cce81d91b428a">TopComb.GraphSums.IsConnectedSum.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem symm (h : IsConnectedSum t G₁ G₂ G) : IsConnectedSum t G₂ G₁ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83a71aae7e611498">
+<h3><a href="#d-83a71aae7e611498">TopComb.GraphSums.IsConnectedSum.finite</a></h3>
+<pre class="source" tabindex="0"><code>theorem finite [Finite V₁] [Finite V₂] (h : IsConnectedSum t G₁ G₂ G) : Finite V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17f9cf6ced34b99e">
+<h3><a href="#d-17f9cf6ced34b99e">TopComb.GraphSums.IsConnectedSum.of_iso</a></h3>
+<p>The first graph can be replaced by an isomorphic graph.</p><pre class="source" tabindex="0"><code>theorem of_iso {V₁&#39; : Type*} {G₁&#39; : SimpleGraph V₁&#39;} (h : IsConnectedSum t G₁ G₂ G)
+    (e : G₁&#39; ≃g G₁) : IsConnectedSum t G₁&#39; G₂ G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L194">Source · L194 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-241917d06b3d9290">
+<h3><a href="#d-241917d06b3d9290">TopComb.GraphSums.IsConnectedSum.card_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_add (h : IsConnectedSum t G₁ G₂ G) :
+    Fintype.card V + t = Fintype.card V₁ + Fintype.card V₂ ∧ t ≤ Fintype.card V₁ ∧
+      t ≤ Fintype.card V₂</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1688ef88acb12578">
+<h3><a href="#d-1688ef88acb12578">TopComb.GraphSums.IsConnectedSum.componentSum_eq</a></h3>
+<p>The numbers of components of a connected sum: Lemma 3.1 of arXiv:0902.2444. For a <code>t</code>-connected sum <code>G</code> of graphs with <code>n₁</code> and <code>n₂</code> vertices <code>c_k(G) = ∑ i ≤ k, (c_i(G₁) C(n₂ - t, k - i) + c_i(G₂) C(n₁ - t, k - i)) - C(n₁ + n₂ - t, k) + C(n₁ + n₂ - 2 t, k)</code>. The case <code>t = 0</code> of a disjoint union is included.</p><pre class="source" tabindex="0"><code>theorem componentSum_eq (h : IsConnectedSum t G₁ G₂ G) (k : ℕ) :
+    componentSum G k = ∑ i ∈ range (k + 1),
+        (componentSum G₁ i * (Fintype.card V₂ - t).choose (k - i) +
+          componentSum G₂ i * (Fintype.card V₁ - t).choose (k - i)) -
+      (Fintype.card V₁ + Fintype.card V₂ - t).choose k +
+      (Fintype.card V₁ + Fintype.card V₂ - 2 * t).choose k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L232">Source · L232 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/StackedPolytopes.lean#L41">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9f8bda958caec158">
+<h3><a href="#d-9f8bda958caec158">TopComb.GraphSums.IsConnectedSum.specialBetti_eq</a></h3>
+<p>The numbers <code>b_k</code> of a connected sum: Theorem 3.2 of arXiv:0902.2444. For a <code>t</code>-connected sum <code>G</code> of graphs with <code>n₁</code> and <code>n₂</code> vertices <code>b_k(G) = ∑ i ≤ k, (b_i(G₁) C(n₂ - t, k - i) + b_i(G₂) C(n₁ - t, k - i)) + C(n₁ + n₂ - 2 t, k)</code>. The case <code>t = 0</code> of a disjoint union is included.</p><pre class="source" tabindex="0"><code>theorem specialBetti_eq (h : IsConnectedSum t G₁ G₂ G) (k : ℕ) :
+    specialBetti G k = ∑ i ∈ range (k + 1),
+        (specialBetti G₁ i * (Fintype.card V₂ - t).choose (k - i) +
+          specialBetti G₂ i * (Fintype.card V₁ - t).choose (k - i)) +
+      (Fintype.card V₁ + Fintype.card V₂ - 2 * t).choose k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L267">Source · L267 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/StackedPolytopes.lean#L49">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-562aedc2d7b20233">
+<h3><a href="#d-562aedc2d7b20233">TopComb.GraphSums.IsIteratedConnectedSum.refl</a></h3>
+<pre class="source" tabindex="0"><code>theorem refl (t : ℕ) (G₁ : SimpleGraph V₁) : IsIteratedConnectedSum t G₁ [] G₁</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cd8abfff37135540">
+<h3><a href="#d-cd8abfff37135540">TopComb.GraphSums.IsIteratedConnectedSum.append_singleton</a></h3>
+<p>One more summand at the end of the list.</p><pre class="source" tabindex="0"><code>theorem append_singleton (h : IsIteratedConnectedSum t G₁ l G) {W : Type u} {H : SimpleGraph W}
+    (h&#39; : IsConnectedSum t G H G&#39;) : IsIteratedConnectedSum t G₁ (l ++ [⟨W, H⟩]) G&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41160c1d900a1a93">
+<h3><a href="#d-41160c1d900a1a93">TopComb.GraphSums.IsIteratedConnectedSum.card_add</a></h3>
+<p>The number of vertices of a <code>t</code>-connected sum.</p><pre class="source" tabindex="0"><code>theorem card_add [Fintype V₁] [Fintype V] (h : IsIteratedConnectedSum t G₁ l G)
+    (hl : ∀ H ∈ l, Finite H.1) :
+    Fintype.card V + l.length * t = Fintype.card V₁ + (l.map fun H =&gt; Nat.card H.1).sum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a4868be110b5718">
+<h3><a href="#d-8a4868be110b5718">TopComb.GraphSums.IsIteratedConnectedSum.specialBetti_eq</a></h3>
+<p>The numbers <code>b_k</code> do not depend on the choices: Corollary 3.3 of arXiv:0902.2444. If <code>G</code> and <code>G'</code> are <code>t</code>-connected sums of the same finite graphs, then <code>b_k(G) = b_k(G')</code> for all <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem specialBetti_eq [Finite V₁] [Fintype V] [Fintype V&#39;] (h : IsIteratedConnectedSum t G₁ l G)
+    (h&#39; : IsIteratedConnectedSum t G₁ l G&#39;) (hl : ∀ H ∈ l, Finite H.1) (k : ℕ) :
+    specialBetti G k = specialBetti G&#39; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L333">Source · L333 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/StackedPolytopes.lean#L57">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b8c83198fb6117d3">
+<h3><a href="#d-b8c83198fb6117d3">TopComb.GraphSums.IsConnectedSum.specialBetti_of_complete</a></h3>
+<p>One more complete graph with <code>t + 1</code> vertices.</p><pre class="source" tabindex="0"><code>theorem IsConnectedSum.specialBetti_of_complete [Fintype V] [Fintype V₁] [Fintype V₂] {m : ℕ}
+    (h : IsConnectedSum t G₁ G₂ G) (h₁ : Fintype.card V₁ = t + m)
+    (hb : ∀ k : ℕ, specialBetti G₁ k = ((k : ℤ) - 1) * m.choose k) (h₂ : G₂ = ⊤)
+    (hc : Fintype.card V₂ = t + 1) (k : ℕ) :
+    specialBetti G k = ((k : ℤ) - 1) * (m + 1).choose k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L368">Source · L368 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2e0b49dcfe84c34">
+<h3><a href="#d-d2e0b49dcfe84c34">TopComb.GraphSums.specialBetti_of_complete</a></h3>
+<p>Connected sums of complete graphs: Theorem 3.5 of arXiv:0902.2444. For a <code>t</code>-connected sum <code>G</code> of <code>n</code> complete graphs with <code>t + 1</code> vertices <code>b_k(G) = (k - 1) C(n, k)</code>. The <code>n</code> graphs are <code>G₁</code> and the graphs of the list <code>l</code>. The case <code>t = 0</code> of a graph without edges is included.</p><pre class="source" tabindex="0"><code>theorem specialBetti_of_complete {V V₁ : Type u} {G₁ : SimpleGraph V₁} {G : SimpleGraph V}
+    {l : List (Σ W : Type u, SimpleGraph W)} [Fintype V] {n : ℕ}
+    (h : IsIteratedConnectedSum t G₁ l G) (h₁ : G₁ = ⊤ ∧ Nat.card V₁ = t + 1)
+    (hl : ∀ H ∈ l, H.2 = ⊤ ∧ Nat.card H.1 = t + 1) (hn : l.length + 1 = n) (k : ℕ) :
+    specialBetti G k = ((k : ℤ) - 1) * n.choose k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Graph/ConnectedSums.lean#L393">Source · L393 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/StackedPolytopes.lean#L73">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Graph.InducedComponents/">TopComb.Graph.InducedComponents</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Graph.ConnectedSumsTrees/">TopComb.Graph.ConnectedSumsTrees</a><a class="ref" href="../../modules/TopComb.Simplicial.ConnectedSums/">TopComb.Simplicial.ConnectedSums</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

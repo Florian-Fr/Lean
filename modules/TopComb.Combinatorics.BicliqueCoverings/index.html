@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Combinatorics.BicliqueCoverings · TopComb</title>
+<meta name="description" content="Lean module TopComb.Combinatorics.BicliqueCoverings of TopComb. Coverings of a graph by complete bipartite graphs. A t-biclique covering of a graph G is a collection of complete bipartite graphs that cover every edge of G at least once and at most t times.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.BicliqueCoverings/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Combinatorics.BicliqueCoverings">
+<meta property="og:description" content="Lean module TopComb.Combinatorics.BicliqueCoverings of TopComb. Coverings of a graph by complete bipartite graphs. A t-biclique covering of a graph G is a collection of complete bipartite graphs that cover every edge of G at least once and at most t times.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.Combinatorics.BicliqueCoverings/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Combinatorics.BicliqueCoverings">
+<meta name="twitter:description" content="Lean module TopComb.Combinatorics.BicliqueCoverings of TopComb. Coverings of a graph by complete bipartite graphs. A t-biclique covering of a graph G is a collection of complete bipartite graphs that cover every edge of G at least once and at most t times.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">BicliqueCoverings</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Coverings of a graph by complete bipartite graphs</h1>
+<div class="chips"><a href="../../topics/configuration-spaces/" class="method">Configuration spaces and test maps</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A <code>t</code>-biclique covering of a graph <code>G</code> is a collection of complete bipartite graphs that cover every edge of <code>G</code> at least once and at most <code>t</code> times. The least size of such a covering is <code>bp_t(G)</code>. For <code>t = 1</code> this is the least number <code>bp(G)</code> of complete bipartite graphs that partition the edges.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Combinatorics.BicliqueCoverings</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2a42bc2abd380748">
+<h3><a href="#d-2a42bc2abd380748">TopComb.BicliquePartition.IsBicliqueCovering</a></h3>
+<p>The complete bipartite graphs with parts <code>A i</code> and <code>B i</code> form a <code>t</code>-biclique covering of <code>G</code>: they cover every edge of <code>G</code> at least once and at most <code>t</code> times.</p><pre class="source" tabindex="0"><code>structure IsBicliqueCovering (t : ℕ) (G : SimpleGraph V) (A B : ι → Set V) : Prop where
+   
+  disjoint : ∀ i, Disjoint (A i) (B i)
+   
+  adj_iff : ∀ u v, G.Adj u v ↔ ∃ i, BicliqueAdj (A i) (B i) u v
+   
+  ncard_le : ∀ u v, {i | BicliqueAdj (A i) (B i) u v}.ncard ≤ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e57267ae2860016">
+<h3><a href="#d-6e57267ae2860016">TopComb.BicliquePartition.bicliqueCoverNumber</a></h3>
+<p>The <code>t</code>-biclique covering number <code>bp_t(G)</code> of a finite graph.</p><pre class="source" tabindex="0"><code>noncomputable def bicliqueCoverNumber (t : ℕ) (G : SimpleGraph V) : ℕ :=
+  sInf {k | ∃ A B : Fin k → Set V, IsBicliqueCovering t G A B}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83525df101c428a5">
+<h3><a href="#d-83525df101c428a5">TopComb.BicliquePartition.bicliquePartitionNumber</a></h3>
+<p>The biclique partition number <code>bp(G)</code> of a finite graph.</p><pre class="source" tabindex="0"><code>noncomputable def bicliquePartitionNumber (G : SimpleGraph V) : ℕ :=
+  sInf {k | HasBicliquePartition G k}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7cc649c7ac49675">
+<h3><a href="#d-e7cc649c7ac49675">TopComb.BicliquePartition.isBicliqueCovering_one_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem isBicliqueCovering_one_iff [Finite ι] {G : SimpleGraph V} {A B : ι → Set V} :
+    IsBicliqueCovering 1 G A B ↔ IsBicliquePartition G A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L70">Source · L70 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-48e989da7dffac4d">
+<h3><a href="#d-48e989da7dffac4d">TopComb.BicliquePartition.bicliqueCoverNumber_one</a></h3>
+<pre class="source" tabindex="0"><code>theorem bicliqueCoverNumber_one (G : SimpleGraph V) :
+    bicliqueCoverNumber 1 G = bicliquePartitionNumber G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-223971b33104e388">
+<h3><a href="#d-223971b33104e388">TopComb.BicliquePartition.IsBicliqueCovering.mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsBicliqueCovering.mono {s t : ℕ} (hst : s ≤ t) {G : SimpleGraph V} {A B : ι → Set V}
+    (h : IsBicliqueCovering s G A B) : IsBicliqueCovering t G A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ab678b7bb4cdf95">
+<h3><a href="#d-2ab678b7bb4cdf95">TopComb.BicliquePartition.IsBicliqueCovering.reindex</a></h3>
+<p>A covering with another set of indices.</p><pre class="source" tabindex="0"><code>theorem IsBicliqueCovering.reindex {t : ℕ} {G : SimpleGraph V} {A B : ι → Set V}
+    (h : IsBicliqueCovering t G A B) (e : κ ≃ ι) : IsBicliqueCovering t G (A ∘ e) (B ∘ e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b12319962e91f7c3">
+<h3><a href="#d-b12319962e91f7c3">TopComb.BicliquePartition.IsBicliqueCovering.bicliqueCoverNumber_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsBicliqueCovering.bicliqueCoverNumber_le [Fintype ι] {t : ℕ} {G : SimpleGraph V}
+    {A B : ι → Set V} (h : IsBicliqueCovering t G A B) :
+    bicliqueCoverNumber t G ≤ Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24e84ad098c61204">
+<h3><a href="#d-24e84ad098c61204">TopComb.BicliquePartition.IsBicliquePartition.bicliquePartitionNumber_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem IsBicliquePartition.bicliquePartitionNumber_le [Fintype ι] {G : SimpleGraph V}
+    {A B : ι → Set V} (h : IsBicliquePartition G A B) :
+    bicliquePartitionNumber G ≤ Fintype.card ι</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1a72abc27469c96">
+<h3><a href="#d-c1a72abc27469c96">TopComb.BicliquePartition.isBicliquePartition_star</a></h3>
+<p>The stars at the vertices, one after the other, partition the edges of a graph.</p><pre class="source" tabindex="0"><code>theorem isBicliquePartition_star [LinearOrder V] (G : SimpleGraph V) :
+    IsBicliquePartition G (fun w =&gt; {w}) (fun w =&gt; {v | w &lt; v ∧ G.Adj w v})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ddc4c2ad821c7fa0">
+<h3><a href="#d-ddc4c2ad821c7fa0">TopComb.BicliquePartition.hasBicliquePartition_bicliquePartitionNumber</a></h3>
+<pre class="source" tabindex="0"><code>theorem hasBicliquePartition_bicliquePartitionNumber [Finite V] (G : SimpleGraph V) :
+    HasBicliquePartition G (bicliquePartitionNumber G)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L135">Source · L135 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/AlonSaksSeymour.lean#L163">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f4316e98ab446bef">
+<h3><a href="#d-f4316e98ab446bef">TopComb.BicliquePartition.exists_isBicliqueCovering</a></h3>
+<p>The covering number is attained for <code>t ≥ 1</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isBicliqueCovering [Finite V] {t : ℕ} (ht : 1 ≤ t) (G : SimpleGraph V) :
+    ∃ A B : Fin (bicliqueCoverNumber t G) → Set V, IsBicliqueCovering t G A B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L143">Source · L143 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/AlonSaksSeymour.lean#L171">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0a88e72756401b70">
+<h3><a href="#d-0a88e72756401b70">TopComb.BicliquePartition.card_le_of_isBicliqueCovering</a></h3>
+<p>Proposition 3.1 of H. Huang and B. Sudakov, *A counterexample to the Alon–Saks–Seymour conjecture and related problems*, arXiv:1002.4687: if the complete graph with <code>k</code> vertices has a <code>t</code>-biclique covering of size <code>d</code>, then <code>k ≤ 1 + ∑_{s = 1}^t 2^{s - 1} C(d, s)</code>.</p><pre class="source" tabindex="0"><code>theorem card_le_of_isBicliqueCovering [Fintype V] [Fintype ι] {t : ℕ} {A B : ι → Set V}
+    (h : IsBicliqueCovering t (⊤ : SimpleGraph V) A B) :
+    Fintype.card V ≤ 1 + ∑ s ∈ Icc 1 t, 2 ^ (s - 1) * (Fintype.card ι).choose s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L203">Source · L203 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/AlonSaksSeymour.lean#L65">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-2164c412a2ce7590">
+<h3><a href="#d-2164c412a2ce7590">TopComb.BicliquePartition.card_le_bicliqueCoverNumber</a></h3>
+<p>Proposition 3.1 of H. Huang and B. Sudakov, arXiv:1002.4687, for the number <code>bp_t(K_k)</code>.</p><pre class="source" tabindex="0"><code>theorem card_le_bicliqueCoverNumber [Fintype V] {t : ℕ} (ht : 1 ≤ t) :
+    Fintype.card V ≤ 1 + ∑ s ∈ Icc 1 t,
+      2 ^ (s - 1) * (bicliqueCoverNumber t (⊤ : SimpleGraph V)).choose s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L336">Source · L336 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/AlonSaksSeymour.lean#L73">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4c400cf8243d8236">
+<h3><a href="#d-4c400cf8243d8236">TopComb.BicliquePartition.card_le_bicliquePartitionNumber_add_one</a></h3>
+<p>The theorem of R. Graham and H. Pollak: the edges of the complete graph with <code>k</code> vertices cannot be partitioned into fewer than <code>k - 1</code> complete bipartite graphs.</p><pre class="source" tabindex="0"><code>theorem card_le_bicliquePartitionNumber_add_one [Fintype V] :
+    Fintype.card V ≤ bicliquePartitionNumber (⊤ : SimpleGraph V) + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L344">Source · L344 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/AlonSaksSeymour.lean#L89">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-851c223babbf6913">
+<h3><a href="#d-851c223babbf6913">TopComb.BicliquePartition.eventually_mul_le_bicliqueCoverNumber_pow</a></h3>
+<p>The order of the lower bound for <code>bp_t(K_k)</code> (H. Huang and B. Sudakov, arXiv:1002.4687, Section 3): for every <code>c &lt; t! / 2^{t - 1}</code> and all large <code>k</code> we have <code>c k ≤ bp_t(K_k)^t</code>.</p><pre class="source" tabindex="0"><code>theorem eventually_mul_le_bicliqueCoverNumber_pow {t : ℕ} (ht : 1 ≤ t) {c : ℝ}
+    (hc : c &lt; t.factorial / 2 ^ (t - 1)) :
+    ∀ᶠ k : ℕ in Filter.atTop,
+      c * k ≤ (bicliqueCoverNumber t (⊤ : SimpleGraph (Fin k)) : ℝ) ^ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/Combinatorics/BicliqueCoverings.lean#L352">Source · L352 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/AlonSaksSeymour.lean#L81">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Clique</span><span class="ref muted">Mathlib.Data.Nat.Choose.Bounds</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.Constructions</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.StrongRankCondition</span><a class="ref" href="../../modules/TopComb.Combinatorics.BicliquePartitionColoring/">TopComb.Combinatorics.BicliquePartitionColoring</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Combinatorics.AlonSaksSeymour/">TopComb.Combinatorics.AlonSaksSeymour</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

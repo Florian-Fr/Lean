@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TopologicalPach.GenericFaces · TopComb</title>
+<meta name="description" content="Lean module TopComb.TopologicalPach.GenericFaces of TopComb. Intersection cochains in arbitrary dimension">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TopologicalPach.GenericFaces/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TopologicalPach.GenericFaces">
+<meta property="og:description" content="Lean module TopComb.TopologicalPach.GenericFaces of TopComb. Intersection cochains in arbitrary dimension">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TopologicalPach.GenericFaces/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TopologicalPach.GenericFaces">
+<meta name="twitter:description" content="Lean module TopComb.TopologicalPach.GenericFaces of TopComb. Intersection cochains in arbitrary dimension">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">GenericFaces</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Intersection cochains in arbitrary dimension</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TopologicalPach.GenericFaces</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TopologicalPach/GenericFaces.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 3 of the 3 measured in this module are used.</p><section class="declaration" data-item id="d-8e1b2dae35435289">
+<h3><a href="#d-8e1b2dae35435289">TopComb.TopologicalPach.genericFaceIntersection</a></h3>
+<p>The intersection cochain for a singular target simplex of dimension <code>i</code>, evaluated on an original source face of complementary dimension.</p><pre class="source" tabindex="0"><code>def genericFaceIntersection {d n : ℕ} [LinearOrder (Vert d n)]
+    {M : TopCat.{0}}
+    (f : C((complex d n).Realization, M))
+    (U : (schains (M ⊗ M)).X d ⟶ coeffTwo)
+    (i : ℕ) (b : (TopCat.toSSet.obj M) _⦋i⦌) :
+    Finset (Vert d n) → ZMod 2 :=
+  fun s =&gt; intersectionEval U (orderedFaceChain f (d-i) s)
+    ((TopCat.toSSet.obj M).ιChainComplex b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TopologicalPach/GenericFaces.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8f6465a669980f6">
+<h3><a href="#d-f8f6465a669980f6">TopComb.TopologicalPach.genericFaceIntersection_chain</a></h3>
+<p>The chain-cochain identity for the intersection cochains on the original source simplices.</p><pre class="source" tabindex="0"><code>theorem genericFaceIntersection_chain {d n : ℕ} [LinearOrder (Vert d n)]
+    {M : TopCat.{0}}
+    (f : C((complex d n).Realization, M))
+    (U : (schains (M ⊗ M)).X d ⟶ coeffTwo)
+    (hU : (schains (M ⊗ M)).d (d+1) d ≫ U = 0)
+    {i : ℕ} (hi : i &lt; d) (b : (TopCat.toSSet.obj M) _⦋i+1⦌)
+    (s : Finset (Vert d n)) (hs : s ∈ multipartite (Fin (d+1)) (Fin n))
+    (hc : s.card = d+1-i) :
+    cobdTwo (genericFaceIntersection f U (i+1) b) s =
+      ∑ v, genericFaceIntersection f U i ((TopCat.toSSet.obj M).δ v b) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TopologicalPach/GenericFaces.lean#L39">Source · L39 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PachCompactManifold.lean#L18">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-pach/">Topological Pach families</a></p></details></section>
+<section class="declaration" data-item id="d-283ecc87c14b7a13">
+<h3><a href="#d-283ecc87c14b7a13">TopComb.TopologicalPach.genericFaceIntersection_support</a></h3>
+<p>A nonzero intersection pairing has support in the intersection of the original face image with the image of the target singular simplex.</p><pre class="source" tabindex="0"><code>theorem genericFaceIntersection_support {d n : ℕ} [LinearOrder (Vert d n)]
+    {M : TopCat.{0}}
+    (f : C((complex d n).Realization, M))
+    (U : (schains (M ⊗ M)).X d ⟶ coeffTwo)
+    (hU : ((singularChains (ZMod 2)).map (diagIncl M)).f d ≫ U = 0)
+    {i : ℕ} (hi : i ≤ d) (b : (TopCat.toSSet.obj M) _⦋i⦌)
+    (s : Finset (Vert d n)) (hs : s ∈ multipartite (Fin (d+1)) (Fin n))
+    (hc : s.card = d+1-i) (hne : genericFaceIntersection f U i b s ≠ 0) :
+    (originalFaceImage f s ∩ Set.range (M.toSSetObjEquiv _ b)).Nonempty</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TopologicalPach/GenericFaces.lean#L90">Source · L90 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PachCompactManifold.lean#L26">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-pach/">Topological Pach families</a></p></details></section>
+<section class="declaration" data-item id="d-3f1775fb710f0510">
+<h3><a href="#d-3f1775fb710f0510">TopComb.TopologicalPach.genericFaceIntersection_vertex_coboundary</a></h3>
+<p>A point-intersection cochain is exact if every top-degree singular cohomology class on the target pulls back to zero along the map.</p><pre class="source" tabindex="0"><code>theorem genericFaceIntersection_vertex_coboundary {d n : ℕ} [LinearOrder (Vert d n)]
+    {M : TopCat.{0}} (hd : 0 &lt; d)
+    (f : C((complex d n).Realization, M))
+    (hpull : ∀ u : H M coeffTwo d, pull f coeffTwo d u = 0)
+    (U : (schains (M ⊗ M)).X d ⟶ coeffTwo)
+    (hU : (schains (M ⊗ M)).d (d+1) d ≫ U = 0)
+    (b : (TopCat.toSSet.obj M) _⦋0⦌) :
+    IsCoboundary (multipartite (Fin (d+1)) (Fin n)) (d+1)
+      (genericFaceIntersection f U 0 b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/TopComb/TopologicalPach/GenericFaces.lean#L120">Source · L120 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/lib/Audit/PachCompactManifold.lean#L34">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-pach/">Topological Pach families</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/topological-pach/">Topological Pach families in nonspherical manifolds</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (5)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TopologicalPach.IntersectionSlice/">TopComb.TopologicalPach.IntersectionSlice</a><a class="ref" href="../../modules/TopComb.TopologicalPach.PullbackFaceChain/">TopComb.TopologicalPach.PullbackFaceChain</a><a class="ref" href="../../modules/TopComb.TopologicalPach.PullbackCriterion/">TopComb.TopologicalPach.PullbackCriterion</a><a class="ref" href="../../modules/TopComb.TopologicalPach.LowerFace/">TopComb.TopologicalPach.LowerFace</a><a class="ref" href="../../modules/TopComb.TopologicalPach.IntersectionNeighborhood/">TopComb.TopologicalPach.IntersectionNeighborhood</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TopologicalPach.GenericCertificate/">TopComb.TopologicalPach.GenericCertificate</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/28cbafa4934645e0352f92cdc64e13b6978e2e89">28cbafa</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/28cbafa4934645e0352f92cdc64e13b6978e2e89/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
