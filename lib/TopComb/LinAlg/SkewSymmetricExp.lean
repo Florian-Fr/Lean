@@ -15,7 +15,7 @@ import Mathlib.LinearAlgebra.Vandermonde
 Every real skew-symmetric matrix `B` is, for a finite set of numbers `θ > 0`, a sum `∑ θ • B_θ` with
 skew-symmetric matrices `B_θ ≠ 0` such that `B_θ ^ 3 = - B_θ` and `B_θ B_η = 0` for `θ ≠ η`
 (`exists_rodrigues_decomposition`); the numbers `θ` and the matrices `B_θ` are determined by `B`
-(`rodrigues_decomposition_unique`). Rodrigues' formula `TopComb.matrix_exp_rodrigues` then gives
+(`IsRodriguesDecomposition.unique`). Rodrigues' formula `TopComb.matrix_exp_rodrigues` then gives
 `exp B`.
 
 Every rotation matrix `R ∈ SO(n)` is the exponential of such a sum with angles `0 < θ ≤ π`
@@ -25,7 +25,7 @@ preserving motions, are exponentials of block matrices with rows `(B, U)` and `(
 skew-symmetric (`exists_exp_fromBlocks_eq`).
 
 Reference: J. Gallier and D. Xu, *Computing exponentials of skew-symmetric matrices and logarithms
-of orthogonal matrices*, Internat. J. Robot. Autom. 18 (2003), 10–20.
+of orthogonal matrices*, Internat. J. Robot. Autom. 17 (2002), no. 4.
 -/
 
 open Real NormedSpace Matrix

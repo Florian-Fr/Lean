@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: On balanced games without side payments in Lean
+  description: A labeling theorem for triangulations of the simplex that generalizes Sperner’s lemma,
+    the KKMS covering theorem that follows from it, and a proof that every balanced game without side
+    payments has a nonempty core. The labeling theorem and the KKMS theorem for general weights, and the
+    core theorem for games in which all players together can achieve exactly the feasible vectors and
+    those below them.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: On balanced games without side payments
+  authors:
+  - Lloyd S. Shapley
+  id: https://www.sciencedirect.com/science/article/pii/B9780123583505500129
+  type: article
+  year: 1973
+  venue: Mathematical Programming (T. C. Hu and S. M. Robinson, eds.), Academic Press, New York, 261–290
+  url: https://www.sciencedirect.com/science/article/pii/B9780123583505500129
+  location: The labeling theorem and the KKMS theorem for general weights, and the core theorem for games
+    in which all players together can achieve exactly the feasible vectors and those below them.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: The labeling theorem and the KKMS theorem for general weights, and the core theorem for games
+    in which all players together can achieve exactly the feasible vectors and those below them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.Polytope.exists_mem_convexHull_image
+    file: ../../lib/TopComb/Polytope/ColorfulKomiya.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.Polytope.colorful_komiya
+    file: ../../lib/TopComb/Polytope/ColorfulKomiya.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ColorfulKomiya.closed_kkms
+    file: ../../papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ColorfulKomiya.closed_kkms_balanced_subfamily
+    file: ../../papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: ColorfulKomiya.core_nonempty_of_isBalancedGame
+    file: ../../papers/1710.07722/ColorfulKomiya/BalancedGames.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: 'The paper assumes of the feasible set F only that it is closed and that D(N) lies in its
+    comprehensive hull F̂; it mentions the condition (2.4), closure of D(N) = F̂, but does not assume
+    it. Theorem 3.1 needs that F̂ is closed, which follows from (2.4). Without it the core can be empty:
+    for two players with D({i}) = {a : aᵢ < 0} and D(N) = {a : a₁ + a₂ < 0}, let F be the union of the
+    curves {(−t, 1/t) : t > 0} and {(1/t, −t) : t > 0}. The game satisfies (2.1)–(2.3) and is balanced,
+    and every point of F lies in D({1}) or in D({2}). The core in Lean is a subset of V(N) = F̂. A vector
+    of F above a vector of this core is in the core of the paper. Balance is stated in Lean with positive
+    weights whose sum over the coalitions containing any given player is one, as in (3.1); the paper allows
+    weight zero and also gives the form with barycenters. The bound on the number of members of the balanced
+    family is an addition. The Lean proof of the labeling theorem uses that a map preserving the faces
+    of a polytope is onto, not the path-following argument of the paper.'
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem 7.2, generalized Sperner lemma
+    lean: TopComb.Polytope.exists_mem_convexHull_image
+    module: ../../lib/TopComb/Polytope/ColorfulKomiya.lean
+    status: proved
+    note: 'For a triangulation of a polytope P and a map g that sends every vertex into the smallest face
+      containing it, every point of P lies in the convex hull of the images of the vertices of some simplex.
+      Theorem 7.2 is the case in which P is the simplex, the point is its barycenter, and g sends a vertex
+      with label S to the point m_S(π) in the interior of the face S: a cell is π-balanced exactly if
+      the barycenter lies in the convex hull of the points of its labels. Lean gives a simplex of any
+      dimension; it is contained in a cell of full dimension, which then is π-balanced too.'
+  - source: Theorem 7.3, KKMS theorem, general weights π
+    lean: TopComb.Polytope.colorful_komiya
+    module: ../../lib/TopComb/Polytope/ColorfulKomiya.lean
+    status: proved
+    note: The colorful theorem for polytopes, with an arbitrary point in every face. Theorem 7.3 is the
+      case in which P is the simplex, all colors have the same closed sets, the face S has the point m_S(π),
+      and the target is the barycenter.
+  - source: Theorem 7.3, KKMS theorem, with weights on all coalitions
+    lean: ColorfulKomiya.closed_kkms
+    module: ../../papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean
+    status: proved
+    note: The case of ordinary balance. If closed sets A_T, one for every nonempty T, satisfy the covering
+      condition (7.2) on the standard simplex, there are a point x and nonnegative weights with sum 1
+      over the coalitions containing any given player, such that x lies in A_T whenever T has positive
+      weight.
+  - source: Theorem 7.3, KKMS theorem, balanced subfamily
+    lean: ColorfulKomiya.closed_kkms_balanced_subfamily
+    module: ../../papers/1710.07722/ColorfulKomiya/BalancedCoalitions.lean
+    status: proved
+    note: The coalitions of positive weight form a balanced family with a common point of the sets A_T;
+      the family has at most as many members as there are players.
+  - source: Theorem 3.1, a balanced game has a nonempty core
+    lean: ColorfulKomiya.core_nonempty_of_isBalancedGame
+    module: ../../papers/1710.07722/ColorfulKomiya/BalancedGames.lean
+    status: proved
+    note: A game is given by closed comprehensive sets V(S), the closures of the open sets D(S) of the
+      paper; V(S) depends only on the coordinates of S, each player alone has a largest payoff, and the
+      individually rational payoffs of each coalition are bounded. If the game is balanced, some vector
+      of V(N) cannot be improved by any coalition for all its members. This is Theorem 3.1 with the condition
+      (2.4), that the closure of D(N) is the comprehensive hull of the feasible set F.
+literature:
+  survey_row: 168
+  coverage: mostly
+  review_base: 94b07db35018f6e3757a37bcc1f7225ed8e98ee4
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - fair-division
+  - polytopes
+  source_evidence:
+  - L. S. Shapley, On balanced games without side payments, Technical Report P-4910, The RAND Corporation,
+    September 1972, with its correction sheet of May 1973 (complete; the numbering in this record is that
+    of the report)
+  - https://www.sciencedirect.com/science/article/pii/B9780123583505500129 (bibliographic data of the
+    chapter of 1973)
+  formalization_credit: Paper package 1710.07722 (ColorfulKomiya)
+  audit_files:
+  - lib/Audit/PolytopeKomiya.lean
+  - papers/1710.07722/Audit.lean

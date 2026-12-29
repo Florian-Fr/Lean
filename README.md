@@ -96,15 +96,29 @@ explains where the formal statements differ from the printed ones.
 | [`books/lectures-on-polytopes`](books/lectures-on-polytopes/) | G. M. Ziegler, *Lectures on Polytopes*, Graduate Texts in Mathematics 152, Springer, 1995, corrected and updated printing 2007, ISBN 978-0-387-94365-7 | `lecturesOnPolytopes` | `lib/` |
 | [`books/lectures-on-discrete-geometry`](books/lectures-on-discrete-geometry/) | J. Matoušek, *Lectures on Discrete Geometry*, Graduate Texts in Mathematics 212, Springer, 2002, ISBN 978-0-387-95374-8 | `lecturesOnDiscreteGeometry` | `lib/` |
 
+## New results
+
+Results that were formalized before a paper about them has appeared, one Lake package per entry in
+`new-results/<name>/`. The `README.md` of each package states the results, names the earlier work that
+they continue, and lists what is not formalized.
+
+| Folder | Results | Lake package | Requires |
+| --- | --- | --- | --- |
+| [`new-results/topological-pach`](new-results/topological-pach/) | Topological Pach families in nonspherical manifolds | `sharpPach` | `lib/` |
+| [`new-results/symmetric-restrictions`](new-results/symmetric-restrictions/) | Torus weights and symmetric restrictions of forms and norms | `symmetricRestrictions` | `lib/`, `papers/2609.26723/` |
+| [`new-results/metric-thickenings`](new-results/metric-thickenings/) | Vietoris complexes and their metric thickenings are homotopy equivalent | `vietorisThickenings` | `lib/`, `papers/1706.04876/` |
+| [`new-results/random-flag-complexes`](new-results/random-flag-complexes/) | The subcritical collapse phase of random flag complexes | `randomFlagComplexes` | `lib/` |
+| [`new-results/homological-fractional-helly`](new-results/homological-fractional-helly/) | Fractional Helly theorems from Betti numbers of small intersections | `homologicalFractionalHelly` | `lib/` |
+
 ## The library
 
 [`lib/`](lib/README.md) is the Lake package `topcomb` (library `TopComb`, namespace `TopComb`):
 everything that is not specific to one package, such as equivariant topology and Tverberg-type
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
-intersections. This release contains the part of the library that the papers and books above and the
-catalogue use, and further modules: 10,967 modules, about 2,996,000 lines, plus 201 modules vendored
-from the PaperLib library of
+intersections. This release contains the part of the library that the papers, books and new results
+above and the catalogue use, and further modules: 12,521 modules, about 3,347,000 lines, plus 201
+modules vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
 [leanprover/cslib](https://github.com/leanprover/cslib) and
@@ -127,7 +141,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (250 papers); the authors of these papers were not involved. Each
+formalized in this collection (448 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the
@@ -143,6 +157,7 @@ scripts/         fetch-cache.sh: prebuilt Mathlib and TauCeti oleans; lake-cache
 lib/             the library TopComb (Lake package `topcomb`); lib/scripts/verify.sh
 papers/<id>/     one Lake package per paper; papers/<id>/scripts/verify.sh
 books/<name>/    one Lake package per book; books/<name>/scripts/verify.sh
+new-results/<name>/ one Lake package per entry; new-results/<name>/scripts/verify.sh
 catalogue/       the Catalogue of Topological Bounds (Lake package `topBounds`)
 literature/<key>/  results from papers by other authors: README.md, formalization.yaml
 examples/        using-topcomb/: a small project that uses the library, with worked examples

@@ -11,3 +11,4 @@ public import Youden.GaleSeparations
 public import Youden.OrderStatistics
 public import Youden.Planar
 public import Youden.RadonMeasurable
+public import Youden.CoverSurfaces

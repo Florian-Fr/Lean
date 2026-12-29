@@ -8,7 +8,8 @@ Source: doi:10.1016/0097-3165(78)90023-7 — https://doi.org/10.1016/0097-3165(7
 Formalized in this collection; the authors of the paper were not involved.
 
 A concise geometric proof of Kneser's conjecture using Gale's hemisphere theorem and the Borsuk–Ulam
-theorem. Kneser chromatic lower bound and the strengthened box-complex coindex form in TopComb.
+theorem. The theorem with the proof of the paper, the chromatic number of Kneser graphs, and the
+strengthened box-complex coindex form in TopComb.
 
 Formalization: TopComb; the hemisphere result is reused from vendored PaperLib; the box-complex
 proofs are in the collection.
@@ -23,6 +24,8 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Paper | Lean | Status | Note |
 | --- | --- | --- | --- |
+| Theorem (p. 325), with the proof of the paper | `TopComb.exists_disjoint_eq_of_gale` | proved | If the k-element subsets of a set with 2k + d elements, k ≥ 1, are divided into d + 1 classes, one class has two disjoint members. The proof covers the sphere S^d by the open sets of the centers of the hemispheres that contain a member of a class. |
+| Theorem (p. 325), chromatic number, with the proof of the paper | `TopComb.le_chromaticNumber_kneserGraph_of_gale` | proved | The Kneser graph of the k-element subsets of a set with 2k + d elements, k ≥ 1, has chromatic number at least d + 2. |
 | Theorem (p. 325) | `TopComb.Lovasz.le_chromaticNumber_kneserGraph` | proved | For n=d+2k and k≥1, χ(KG(n,k))≥d+2, equivalent to the partition statement. The proof uses a Gale-type hemisphere theorem and equivariant map. |
 | Theorem (p. 325), coindex strengthening | `TopComb.BoxComplex.coindexGE_kneserGraph_gale` | proved | A ℤ₂-map S^{n−2k+1} → B₀(KG(n, k)), n = d + 2k, through the stable Kneser graph; a modern strengthening, the paper uses a sphere cover. |
 | Proof (p. 326), as a ℤ₂-map to the box complex | `TopComb.Lovasz.coindexGE_boxComplex_kneserGraph` | proved | For n = d + 2k and k ≥ 1, a ℤ₂-map S^{n−2k} → \|B(KG(n, k))\| (Matoušek's box complex), through the stable Kneser graph; C. Schultz (arXiv:1003.5688, Remark 3.4) reads Bárány's covering as such a map. A modern reading of the argument, not a statement of the paper. |
@@ -32,6 +35,8 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 | Lean | Source | Audit |
 | --- | --- | --- |
+| `TopComb.exists_disjoint_eq_of_gale` | [Lean file](../../lib/TopComb/Kneser/GaleCover.lean) | [Audit](../../lib/Audit/GaleCover.lean) |
+| `TopComb.le_chromaticNumber_kneserGraph_of_gale` | [Lean file](../../lib/TopComb/Kneser/GaleCover.lean) | [Audit](../../lib/Audit/GaleCover.lean) |
 | `TopComb.Lovasz.le_chromaticNumber_kneserGraph` | [Lean file](../../lib/TopComb/Index/SchrijverBoxComplex.lean) | [Audit](../../lib/Audit/SchrijverBoxComplex.lean) |
 | `TopComb.BoxComplex.coindexGE_kneserGraph_gale` | [Lean file](../../lib/TopComb/Index/SchrijverBoxComplex.lean) | [Audit](../../lib/Audit/SchrijverBoxComplex.lean) |
 | `TopComb.Lovasz.coindexGE_boxComplex_kneserGraph` | [Lean file](../../lib/TopComb/Index/SchrijverBoxComplex.lean) | [Audit](../../lib/Audit/SchrijverBoxComplex.lean) |
@@ -43,17 +48,16 @@ Bárány partitions the n-subsets of a (2n + k)-set into k + 1 classes. In Lean 
 positive and the excess d is his k. The lower bound d + 2 gives the stated disjoint pair. The exact
 chromatic number also uses an upper bound.
 
-Bárány's argument becomes a box-complex/coindex argument in the library; this is a modern
-strengthening, not a printed indexed-complex assertion.
+The first two results follow the proof of the paper: Gale's lemma, the open cover of the sphere
+S^{n−2k} indexed by the colors, and the Lyusternik–Shnirelman form of the Borsuk–Ulam theorem.
 
-The hemisphere lemma itself is supplied by vendored PaperLib; the box-complex and chromatic
-arguments are separate library statements.
+The other results have a second proof. The construction is read as equivariant maps (S^{n−2k} →
+|B(KG(n, k))| and S^{n−2k+1} → B₀(KG(n, k))), and the chromatic bound follows from the coindex. This
+is a modern strengthening, not a statement of the paper. Both maps pass through the stable Kneser
+graph.
 
-Bárány covers the sphere S^{n−2k} by open sets indexed by the colors, using Gale's lemma, and
-applies the Lyusternik–Shnirelman form of the Borsuk–Ulam theorem. In Lean the construction is read
-as equivariant maps (S^{n−2k} → |B(KG(n, k))| and S^{n−2k+1} → B₀(KG(n, k))), and the chromatic
-bound follows from the coindex. Both maps pass through the stable Kneser graph, using the stable
-form of Gale's lemma (exists_cyclicallyStable_in_open_hemisphere, vendored PaperLib).
+Gale's lemma is proved with the stable form of the lemma
+(exists_cyclicallyStable_in_open_hemisphere), which is vendored PaperLib code.
 
 
 ## Not formalized

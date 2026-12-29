@@ -12,6 +12,7 @@ lake env lean --version
 lake build NormedGH
 echo "Declarations and transitive axioms"
 lake env lean -DwarningAsError=true Audit.lean
+lake env lean -DwarningAsError=true AuditJungExtremal.lean
 echo "Replaying the paper's modules through Lean's kernel"
 # Use a separate process for each module to limit peak memory. The root module
 # `NormedGH` only re-exports imports and has no declarations of its own, so it is

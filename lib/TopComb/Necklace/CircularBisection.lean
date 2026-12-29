@@ -65,10 +65,11 @@ theorem card_changes [NeZero N] (S : Finset (Fin N)) :
 
 /-! ### Existence -/
 
-/-- **Bisection of circle colorings** (C. H. Goldberg and D. B. West (1985)). On a circle of beads
-of `q` colors let `w i 0 + w i 1` be the number of the beads of color `i` and let `w i 0` and
-`w i 1` differ by at most one. Then there is a set `S` of beads with exactly `w i 0` beads of each
-color `i` such that `S` and its complement have at most `⌈q / 2⌉` arcs. -/
+/-- **Bisection of circle colorings** (C. H. Goldberg and D. B. West (1985), Theorem 3; there one of
+the cuts can also be prescribed). On a circle of beads of `q` colors let `w i 0 + w i 1` be the
+number of the beads of color `i` and let `w i 0` and `w i 1` differ by at most one. Then there is a
+set `S` of beads with exactly `w i 0` beads of each color `i` such that `S` and its complement have
+at most `⌈q / 2⌉` arcs. -/
 theorem exists_circular_bisection [NeZero N] (b : Fin N → Fin q) (w : Fin q → Fin 2 → ℕ)
     (hw : ∀ i, w i 0 + w i 1 = beadCount b i)
     (hw' : ∀ i j, w i j = beadCount b i / 2 ∨ w i j = beadCount b i / 2 + 1) :

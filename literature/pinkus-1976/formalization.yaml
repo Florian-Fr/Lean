@@ -1,0 +1,172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: A simple proof of the Hobby–Rice theorem in Lean
+  description: 'A short proof, from Borsuk’s antipodal theorem, that n integrable functions on [0, 1]
+    are orthogonal to a step function with values ±1 and at most n changes of sign, and a version for
+    matrices. Both theorems: Theorem A for real measures of any sign with strictly increasing cut points,
+    and the matrix version, Theorem B.'
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: A simple proof of the Hobby–Rice theorem
+  authors:
+  - Allan Pinkus
+  id: doi:10.1090/S0002-9939-1976-0425470-0
+  type: article
+  year: 1976
+  venue: Proceedings of the American Mathematical Society 60(1), 82–84
+  url: https://doi.org/10.1090/S0002-9939-1976-0425470-0
+  location: 'Both theorems: Theorem A for real measures of any sign with strictly increasing cut points,
+    and the matrix version, Theorem B.'
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: 'Both theorems: Theorem A for real measures of any sign with strictly increasing cut points,
+    and the matrix version, Theorem B.'
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.hobby_rice_signedMeasure
+    file: ../../lib/TopComb/HobbyRice/SignedMeasure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_alternatesBetween_mulVec_eq_zero
+    file: ../../lib/TopComb/HobbyRice/MatrixVersion.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.HobbyRice.alternatesBetween_iff
+    file: ../../lib/TopComb/HobbyRice/MatrixVersion.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure_counter
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure_line
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_measure_of_borel_le
+    file: ../../lib/TopComb/HobbyRice/Measure.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.exists_signed_integral_partition
+    file: ../../lib/TopComb/HobbyRice/Cuts.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice_sign
+    file: ../../lib/TopComb/HobbyRice/Theorem.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.hobby_rice
+    file: ../../lib/TopComb/HobbyRice/Theorem.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: 'Theorem A for measures of any sign is derived from the case of nonnegative measures: the
+    total variation of μ takes the place of μ, and the functions are multiplied by the density ±1 of μ.
+    The other results on Theorem A have nonnegative measures and n cut points that may coincide. The proof
+    assigns to a point x of the n-sphere the intervals of length xᵢ² with the signs of xᵢ; the paper uses
+    the lengths |xᵢ| on the sphere of the ℓ₁ norm. The general measure is obtained from Lebesgue measure
+    by a quantile function. Theorem B is derived from the theorem for step functions on [0, 1]; the entries
+    of z are the mean values of the sign function on M intervals of equal length.'
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Theorem A
+    lean: TopComb.hobby_rice_signedMeasure
+    module: ../../lib/TopComb/HobbyRice/SignedMeasure.lean
+    status: proved
+    note: For a signed measure μ on the Borel sets of the line for which points have measure zero, and
+      n functions that are integrable on [0, 1] with respect to the total variation of μ, there are r
+      ≤ n and 0 = ξ₀ < … < ξᵣ₊₁ = 1 for which the alternating sums of the integrals vanish. The common
+      sign of the sums differs from the paper.
+  - source: Theorem B
+    lean: TopComb.exists_alternatesBetween_mulVec_eq_zero
+    module: ../../lib/TopComb/HobbyRice/MatrixVersion.lean
+    status: proved
+    note: For a real n × M matrix A with n < M there is a vector z with maximum norm 1 and Az = 0 that
+      alternates between n indices.
+  - source: Theorem B, the alternation property
+    lean: TopComb.HobbyRice.alternatesBetween_iff
+    module: ../../lib/TopComb/HobbyRice/MatrixVersion.lean
+    status: proved
+    note: The definition used in Lean, with the number of the chosen indices before a given one, agrees
+      with the definition by the stretches between consecutive indices.
+  - source: Theorem A, cut points
+    lean: TopComb.hobby_rice_measure
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved-weaker
+    note: For a finite measure μ on the line without atoms and n functions that are μ-integrable on (0,
+      1] there are cuts 0 = c₀ ≤ … ≤ c_{n+1} = 1 for which the alternating sums of the integrals vanish.
+      The paper allows a real measure, which may take negative values; Lean has a nonnegative one.
+  - source: Theorem A, counter form
+    lean: TopComb.hobby_rice_measure_counter
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved-weaker
+    note: The sign is (−1)^g for a monotone function g with values in {0, …, n}; μ is nonnegative.
+  - source: Theorem A, measures on the line
+    lean: TopComb.hobby_rice_measure_line
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved-weaker
+    note: The counter form for a finite nonatomic nonnegative measure on the whole line.
+  - source: Theorem A, larger σ-algebras
+    lean: TopComb.hobby_rice_measure_of_borel_le
+    module: ../../lib/TopComb/HobbyRice/Measure.lean
+    status: proved-weaker
+    note: The cut form for a finite nonnegative measure on any σ-algebra that contains the Borel sets,
+      with points of measure zero.
+  - source: Theorem A for Lebesgue measure, partition form
+    lean: TopComb.exists_signed_integral_partition
+    module: ../../lib/TopComb/HobbyRice/Cuts.lean
+    status: proved-weaker
+    note: There are 0 = t₀ ≤ … ≤ t_{n+1} = 1 and signs εᵢ = ±1 such that ∑ᵢ εᵢ ∫ f over [tᵢ, tᵢ₊₁] vanishes
+      for each function f.
+  - source: Theorem A for Lebesgue measure, sign function
+    lean: TopComb.hobby_rice_sign
+    module: ../../lib/TopComb/HobbyRice/Theorem.lean
+    status: proved-weaker
+    note: A measurable function with values ±1 and at most n changes of sign annihilates all n functions.
+  - source: Theorem A for Lebesgue measure, counter form
+    lean: TopComb.hobby_rice
+    module: ../../lib/TopComb/HobbyRice/Theorem.lean
+    status: proved-weaker
+    note: The sign is (−1)^g for a monotone function g with values in {0, …, n}.
+literature:
+  survey_row: 167
+  coverage: full
+  review_base: d086cbd819bf26f422f3bc8650f48dc2f92c2923
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - fair-division
+  - analysis
+  source_evidence:
+  - https://doi.org/10.1090/S0002-9939-1976-0425470-0 (journal text, complete)
+  formalization_credit: TopComb
+  audit_files:
+  - lib/Audit/HobbyRice.lean
+  - lib/Audit/HobbyRiceMeasure.lean
+  - lib/Audit/HobbyRiceSignedMatrix.lean

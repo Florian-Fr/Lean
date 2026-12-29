@@ -17,7 +17,7 @@ of `B`. The rainbow facets of `K` have at least
 pairwise distinct color sets, where `f₀(B)` is the number of vertices of `B` and `δ` is the least
 degree of a vertex in the graph of `B`. For triangulations of polytopes this is the bound of
 F. Meunier, *Sperner labellings: a combinatorial approach*, J. Combin. Theory Ser. A 113 (2006),
-1462-1475, in the form in which it is quoted by O. R. Musin, *Extensions of Sperner and Tucker's
+1462-1475, Theorem 1. It is also quoted by O. R. Musin, *Extensions of Sperner and Tucker's
 lemma for manifolds*, arXiv:1212.1899, Theorem 1.3 (with `d = n + 1`: at least
 `n + ⌈minᵢ dᵢ / d⌉ - d - 1` rainbow simplices with pairwise different color sets).
 

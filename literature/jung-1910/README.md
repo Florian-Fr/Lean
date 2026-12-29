@@ -31,6 +31,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | I, p. 311, converse | `TopComb.Jung.isCircumcenter_of_mem_convexHull` | proved | A ball that contains the set is the smallest one if its center lies in the convex hull of the points of the set on its boundary. |
 | I, p. 311, the largest circle of the triples, radius | `TopComb.Jung.isGreatest_circumradius_card_eq` | proved | For a compact set in dimension n with at least n+1 points, the largest circumradius of the subsets with n+1 points is the circumradius of the set; Jung has n = 2 and finite sets. |
 | I, p. 311, the largest circle of the triples, circle | `TopComb.Jung.isCircumcenter_iff_of_card_eq` | proved | The smallest ball of a subset with n+1 points and the largest circumradius is the smallest ball of the set. |
+| II, pp. 312–313, with the proof of the paper | `TopComb.Jung.circumradius_le_of_acute_triangle` | proved | The radius of the smallest circle of a compact plane set with at least two points is at most its diameter divided by √3. The proof takes the acute triangle on the smallest circle and a side opposite to an angle of at least 60°. |
+| II, p. 313, equality, with the proof of the paper | `TopComb.Jung.exists_equilateral_of_circumradius_eq` | proved | In the case of equality the compact set contains the vertices of an equilateral triangle whose sides are equal to the diameter. |
+| II, p. 312, the sides of the triangle | `TopComb.Jung.dist_eq_two_mul_mul_sin_angle` | proved | A side of a triangle in the plane is 2R times the sine of the opposite angle, where R is the radius of the circle through the vertices. |
 | II, pp. 312–313 | `TopComb.Jung.exists_enclosing_disk` | proved | A nonempty bounded planar set of diameter D lies in a closed disk of radius D/√3. |
 | II, p. 313, sharpness | `TopComb.Jung.equilateral_sharp` | proved | The equilateral example has side √3 and circumradius 1 in Lean, a rescaling of Jung’s unit-side triangle. |
 | Further consequence of the extremal argument | `TopComb.Jung.planar_jung_eq_iff` | proved | For D > 0 equality holds precisely if the closure contains an equilateral triple of side D. |
@@ -47,6 +50,9 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.Jung.isCircumcenter_of_mem_convexHull` | [Lean file](../../lib/TopComb/Convex/SmallestDisk.lean) | [Audit](../../lib/Audit/SmallestDisk.lean) |
 | `TopComb.Jung.isGreatest_circumradius_card_eq` | [Lean file](../../lib/TopComb/Convex/SmallestDisk.lean) | [Audit](../../lib/Audit/SmallestDisk.lean) |
 | `TopComb.Jung.isCircumcenter_iff_of_card_eq` | [Lean file](../../lib/TopComb/Convex/SmallestDisk.lean) | [Audit](../../lib/Audit/SmallestDisk.lean) |
+| `TopComb.Jung.circumradius_le_of_acute_triangle` | [Lean file](../../lib/TopComb/Convex/AcuteTriangleJung.lean) | [Audit](../../lib/Audit/AcuteTriangleJung.lean) |
+| `TopComb.Jung.exists_equilateral_of_circumradius_eq` | [Lean file](../../lib/TopComb/Convex/AcuteTriangleJung.lean) | [Audit](../../lib/Audit/AcuteTriangleJung.lean) |
+| `TopComb.Jung.dist_eq_two_mul_mul_sin_angle` | [Lean file](../../lib/TopComb/Convex/AcuteTriangleJung.lean) | [Audit](../../lib/Audit/AcuteTriangleJung.lean) |
 | `TopComb.Jung.exists_enclosing_disk` | [Lean file](../../lib/TopComb/Riemannian/Jung/PlanarJung.lean) | [Audit](../../lib/Audit/Literature.lean) |
 | `TopComb.Jung.equilateral_sharp` | [Lean file](../../lib/TopComb/Riemannian/Jung/PlanarJung.lean) | [Audit](../../lib/Audit/Literature.lean) |
 | `TopComb.Jung.planar_jung_eq_iff` | [Lean file](../../lib/TopComb/Riemannian/Jung/PlanarJung.lean) | [Audit](../../lib/Audit/Literature.lean) |
@@ -64,6 +70,10 @@ gives the equilateral example. The equivalence involving the closure is a streng
 
 The general bound in Jung (1901) already implies the planar upper bound. This record concerns the
 separate planar argument and attainer, and does not credit Jung twice for the same Lean declaration.
+
+For compact sets Problem II is proved with the argument of the paper. The statements for bounded
+sets, with the closure in the case of equality, have another proof, by the inequality for all
+dimensions.
 
 
 ## Not formalized

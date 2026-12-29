@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Voronoi diagrams from convex hulls in Lean
+  description: The nearest-point and the farthest-point Voronoi diagram of N points in the plane or in
+    K-space are obtained from the convex hull of N points in one dimension more, the images of the points
+    under an inversion. In the plane this gives an algorithm with O(N log N) steps. The correspondence
+    between the points of the two Voronoi diagrams and the supporting hyperplanes of the convex hull of
+    the inverted points, in every dimension; not the algorithm.
+  authors:
+  - AI coding agents under the direction of Florian Frick
+  responsible_maintainers:
+  - Florian Frick
+  license: Apache-2.0
+sources:
+- title: Voronoi diagrams from convex hulls
+  authors:
+  - Kevin Q. Brown
+  id: doi:10.1016/0020-0190(79)90074-7
+  type: article
+  year: 1979
+  venue: Information Processing Letters 9(5), 223–228
+  url: https://doi.org/10.1016/0020-0190(79)90074-7
+  location: The correspondence between the points of the two Voronoi diagrams and the supporting hyperplanes
+    of the convex hull of the inverted points, in every dimension; not the algorithm.
+  relationship: formalizes
+  author_endorsement: not-contacted
+  note: Formalized in this collection; the authors of the paper were not involved.
+status:
+  scope: The correspondence between the points of the two Voronoi diagrams and the supporting hyperplanes
+    of the convex hull of the inverted points, in every dimension; not the algorithm.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: &id001
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: TopComb.nearestSites_iff_exists_supporting
+    file: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.farthestSites_iff_exists_supporting
+    file: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.isExposed_convexHull_inversion_nearest
+    file: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.isExposed_convexHull_inversion_farthest
+    file: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.existsUnique_center_iff_existsUnique_normal
+    file: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    sorry_count: 0
+    axioms: *id001
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build,
+      an axiom audit and a kernel replay.
+  notes: The Lean code was written by AI coding agents under the direction of Florian Frick.
+fidelity:
+  divergences: 'Stated for sites in a hyperplane of a real inner product space of any dimension. Steps
+    4 and 5 of Section 5 assign a Voronoi point to every face of the hull. Lean considers the faces whose
+    plane does not contain the centre of the inversion. A face whose plane contains the centre comes from
+    sites on a line: for the sites (0,0), (1,0), (2,0), (0,1) the images of the first three span such
+    a face, and the three sites have no equidistant point.'
+review:
+  status: agent-reviewed
+  notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
+alignment:
+  result_map: README.md
+  statements:
+  - source: Sections 5 and 7, nearest-point diagram
+    lean: TopComb.nearestSites_iff_exists_supporting
+    module: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    status: proved
+    note: The sites lie in a hyperplane H and the centre c of the inversion does not. A nonempty set T
+      of sites is the set of all nearest sites of some point of H if and only if there is a hyperplane
+      that does not contain c, has the hull of the inverted sites on the same closed side as c, and contains
+      exactly the images of T.
+  - source: Sections 5 and 7, farthest-point diagram
+    lean: TopComb.farthestSites_iff_exists_supporting
+    module: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    status: proved
+    note: The same for the farthest sites and the hyperplanes that separate the hull from c.
+  - source: Section 5, nearest sites and faces
+    lean: TopComb.isExposed_convexHull_inversion_nearest
+    module: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    status: proved
+    note: The images of the nearest sites of a point are the inverted sites on an exposed face of the
+      hull.
+  - source: Section 5, farthest sites and faces
+    lean: TopComb.isExposed_convexHull_inversion_farthest
+    module: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    status: proved
+    note: The images of the farthest sites of a point are the inverted sites on an exposed face of the
+      hull.
+  - source: Section 5, Voronoi points and planes
+    lean: TopComb.existsUnique_center_iff_existsUnique_normal
+    module: ../../lib/TopComb/Arrangement/VoronoiInversion.lean
+    status: proved
+    note: A set of sites has exactly one equidistant point in H if and only if the images lie on exactly
+      one hyperplane that avoids c.
+literature:
+  survey_row: 226
+  coverage: mostly
+  review_base: 94b07db35018f6e3757a37bcc1f7225ed8e98ee4
+  publication_approved: true
+  source_basis: primary
+  topics:
+  - convex-geometry
+  source_evidence:
+  - Information Processing Letters 9, no. 5 (16 December 1979), 223–228 (the printed paper; read in full)
+  formalization_credit: lib/TopComb/Arrangement
+  audit_files:
+  - lib/Audit/VoronoiInversion.lean

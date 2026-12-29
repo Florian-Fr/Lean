@@ -141,7 +141,8 @@ theorem IsKRegular.even_dim_bound {d n k : ℕ} {f : E d → E n} (h : IsKRegula
   rw [Nat.add_mul,one_mul]
   simpa [Module.finrank_prod,Module.finrank_pi_fintype,Nat.mul_comm] using bound
 
-/-- The original minimal-dimension form of the Boltyansky–Ryzhkov–Shashkin estimate. -/
+/-- The estimate of Boltyansky, Ryzhkov and Shashkin for `ℝᵈ` and the even order `2k`, in terms of
+the least dimension. -/
 theorem boltyansky_ryzhkov_shashkin {d : ℕ} (hd : 1 ≤ d) (k : ℕ) :
     (d+1)*k ≤ regularDimension d (2*k) := by
   obtain ⟨f,hf⟩ := exists_at_regularDimension d (2*k)

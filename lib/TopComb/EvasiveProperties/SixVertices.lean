@@ -400,7 +400,8 @@ theorem isEvasiveGraphProperty_of_card_eq_six {V : Type*} (hV : Nat.card V = 6)
       (isLowerSet_transferProperty h) (transferProperty_nonempty_iff.2 hne)
       (mt transferProperty_eq_univ_iff.1 huniv))
 
-/-- **The evasiveness conjecture for at most nine vertices** (J. Kahn, M. Saks, D. Sturtevant).
+/-- **The evasiveness conjecture for at most nine vertices**, by the theorems of J. Kahn, M. Saks
+and D. Sturtevant for a prime power number of vertices and for six vertices.
 Every graph property on a finite set with at most nine vertices that is closed under the removal of
 edges is evasive, if some but not every graph has the property. -/
 theorem isEvasiveGraphProperty_of_card_le_nine {V : Type*} [Finite V] (hV : Nat.card V ≤ 9)

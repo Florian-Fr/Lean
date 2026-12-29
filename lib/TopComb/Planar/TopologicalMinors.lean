@@ -20,7 +20,7 @@ A finite graph without subdivisions of `K₅` and `K_{3,3}` has a plane drawing 
 by the proofs of Kuratowski's theorem that produce convex drawings (C. Thomassen). Together with
 the last statement this gives the theorem of I. Fáry, *On straight-line representation of planar
 graphs*, Acta Sci. Math. (Szeged) 11 (1948), 229-233: every finite planar graph has a drawing with
-straight edges.
+straight edges (`TopComb.IsPlanarGraph.exists_isStraightDrawing`).
 -/
 
 @[expose] public section

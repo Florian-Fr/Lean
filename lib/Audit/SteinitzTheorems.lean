@@ -9,7 +9,8 @@ Prints main results and checks that each of them depends on no axioms beyond `pr
 `lake env lean -DwarningAsError=true Audit/SteinitzTheorems.lean`.
 
 Source: E. Steinitz, *Bedingt konvergente Reihen und konvexe Systeme*, J. Reine Angew. Math. 143
-(1913), 128–175. -/
+(1913), 128–175, and, for the last theorem, on points in the interior of a convex hull, the
+continuation in vol. 144 (1914). -/
 
 #check TopComb.exists_few_fractional
 #check TopComb.exists_subset_norm_sum_sub_le

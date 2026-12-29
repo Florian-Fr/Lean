@@ -47,6 +47,8 @@ ham sandwich theorem.
 | 1.2.4 Theorem, first part, p. 6 | `theorem_1_2_4_weak`, `theorem_1_2_4_weak'` | Two disjoint nonempty convex sets in `ℝ^d` lie in opposite closed halfspaces of a hyperplane; for `d ≥ 1` this holds for all disjoint convex sets different from `ℝ^d`, one of which may be empty. |
 | 1.2.5 Lemma, the Farkas lemma in the form of Gordan, p. 7 | `lemma_1_2_5` | For every real `d × n` matrix `A` exactly one of the following holds: the system `A x = 0` has a solution `x ≥ 0` with `x ≠ 0`, or there is a vector `y ∈ ℝ^d` such that all entries of `yᵀ A` are negative. |
 | Section 1.2, Steinitz' theorem, p. 8 | `page_8_steinitz` | If `x` is in the interior of the convex hull of `X ⊆ ℝ^d`, `d ≥ 1`, then it is in the interior of the convex hull of at most `2d` points of `X`. |
+| Section 1.2, `k`-interior points, pp. 8–9 | `page_9_k_interior_points` | A `k`-interior point of `C` lies in the relative interior of the convex hull of `k + 1` affinely independent points of `C`. The `0`-interior points of `conv X`, for `X ⊆ ℝ^d`, are its points, and its `d`-interior points are the points of its interior. |
+| Section 1.2, the theorem of Bonnice and Klee, pp. 8–9 | `page_8_bonnice_klee` | Every `k`-interior point of the convex hull of `X ⊆ ℝ^d` is a `k`-interior point of the convex hull of some `Y ⊆ X` with at most `max(2k, d + 1)` points. |
 | 1.3.1 Theorem, Radon's lemma, p. 9 | `theorem_1_3_1` | Every set `A` of `d + 2` points in `ℝ^d` is the union of two disjoint subsets whose convex hulls have a common point. |
 | 1.3.2 Theorem, Helly's theorem, p. 10 | `theorem_1_3_2` | Let `C_1, …, C_n` be convex sets in `ℝ^d`, `n ≥ d + 1`, such that every `d + 1` of them have a common point. Then all of them have a common point. |
 | Section 1.3, Helly's theorem in contrapositive form, p. 10 | `page_10_helly_witness` | If convex sets `C_1, …, C_n` in `ℝ^d` have empty intersection, then some at most `d + 1` of them have empty intersection. |
@@ -63,13 +65,12 @@ ham sandwich theorem.
 | Section 1.4, sets of odd size, p. 15 | `page_15_odd_sizes` | If `d` disjoint sets in `ℝ^d` have odd sizes and their union is in general position, then every hyperplane that bisects all of them contains exactly one point of each set and is the affine hull of these points; there are only finitely many such hyperplanes. |
 | 1.4.4 Center transversal theorem, p. 15 | `theorem_1_4_4` | For `k` finite sets `A_i` in `ℝ^d`, `1 ≤ k ≤ d`, there is a `(k-1)`-flat such that for every hyperplane that contains it both closed halfspaces contain at least `∣A_i∣/(d-k+2)` points of `A_i`, for all `i`. |
 
-**Not formalized:** the theorem of Bonnice and Klee (pp. 8–9); the remarks on algorithms (p. 16); the exercises
-that are not in the table.
+**Not formalized:** the remarks on algorithms (p. 16); the exercises that are not in the table.
 
 ### Chapter 2: Lattices and Minkowski's theorem
 
-Minkowski's theorem for `ℤ^d` and for general lattices, approximation by fractions, successive minima, and sums
-of two squares.
+Minkowski's theorem for `ℤ^d` and for general lattices, approximation by fractions, the lattice constant and
+lattice packings, the Minkowski–Hlawka theorem, successive minima, the flatness theorem, and sums of two squares.
 
 | Item | Lean | Statement |
 | --- | --- | --- |
@@ -83,18 +84,25 @@ of two squares.
 | 2.2.1 Theorem, Minkowski's theorem for general lattices, p. 22 | `theorem_2_2_1` | Let `Λ` be a lattice in `ℝ^d` and let `C ⊆ ℝ^d` be a convex set that is symmetric about the origin and has volume greater than `2^d det Λ`. Then `C` contains a point of `Λ` different from `0`. |
 | Section 2.2, a group that is not discrete, p. 22 | `page_22_dense` | The integer combinations of `1` and `√2` are dense in the real line. |
 | 2.2.2 Theorem, the lattice basis theorem, p. 22 | `theorem_2_2_2` | Let `Λ` be a discrete subgroup of `ℝ^d` that spans `ℝ^d`. Then there is a basis `z_1, …, z_d` of `ℝ^d` such that `Λ` consists of the integer combinations of the `z_i`. |
+| Section 2.2, Mahler's compactness theorem, p. 23 | `page_23_mahler` | Let `Λ_1, Λ_2, …` be lattices in `ℝ^d` with determinants at most `M` such that every nonzero vector of each of them has length at least `r > 0`. Then a subsequence converges to a lattice `Λ'`: it has bases that converge to a basis of `Λ'`. The determinants converge to `det Λ'`. |
+| Section 2.2, the lattice constant, p. 23 | `page_23_lattice_constant`, `page_23_not_attained` | Let `C ⊆ ℝ^d` be a bounded set with the origin in its interior. Among the lattices that have no point except the origin in the interior of `C` there is one of least determinant, and this determinant is the lattice constant `Δ(C) > 0`. With `C` in place of its interior, for compact `C` and `d ≥ 1`, there is no such lattice of least determinant. |
+| Section 2.2, the best constant, p. 23 | `page_23_best_constant` | For a bounded star body `C ⊆ ℝ^d` with the origin in its interior, `vol(C)/Δ(C)` is the smallest number `D` such that every lattice `Λ` with `D det Λ < vol(C)` has a point different from the origin in `C`. |
+| Section 2.2, lattice packings, p. 23 | `page_23_packing`, `page_23_packing_density`, `page_23_packing_density_cubes` | Let `C ⊆ ℝ^d` be a bounded convex set. If the translates `v + C`, `v ∈ Λ`, have pairwise disjoint interiors, they cover the part `vol(C)/det Λ` of the space, as a limit for large balls. If `C` is symmetric about the origin and has interior points, the largest density of such a packing is `2^(-d) vol(C)/Δ(C)`, for balls and for cubes. |
+| Section 2.2, the Minkowski–Hlawka theorem, p. 23 | `page_23_minkowski_hlawka`, `page_23_minkowski_hlawka_symmetric`, `page_23_compact_sets` | Let `C ⊆ ℝ^d`, `d ≥ 1`, be compact and star-shaped. For every `c > vol(C)` there is a lattice of determinant `c` without a point of `C` except the origin, and `vol(C)/Δ(C) ≥ 1` if the origin is an interior point. If `C` is symmetric and `d ≥ 2`, the same holds for `2ζ(d) c > vol(C)`, and `vol(C)/Δ(C) ≥ 2ζ(d)`. For `d ≥ 2` and any compact `C` there is such a lattice of determinant at most `c`, for every `c > vol(C)`. |
 | Section 2.2, successive minima, p. 24 | `page_24_successive_minima` | Let `C` be a convex body in `ℝ^d` with the origin in its interior. The `i`-th successive minimum of `C` with respect to the lattice `Λ` is the smallest `λ ≥ 0` for which `λ C` contains `i` linearly independent points of `Λ`. (The library counts `i` from zero.) |
 | Section 2.2, Minkowski's second theorem, p. 24 | `page_24_second_theorem` | For a lattice `Λ` in `ℝ^d` and a convex body `C` with the origin in its interior that is symmetric about the origin, the successive minima `λ_1, …, λ_d` satisfy `(2^d / d!) det Λ ≤ λ_1 ⋯ λ_d vol(C) ≤ 2^d det Λ`. |
+| Section 2.2, the lattice width, p. 24 | `page_24_lattice_width` | For a compact set `K ⊆ ℝ^d`, `d ≥ 1`, with interior points the lattice width is the least of the numbers `max_{x ∈ K} ⟨x, y⟩ - min_{x ∈ K} ⟨x, y⟩` for nonzero vectors `y ∈ ℤ^d`. |
+| Section 2.2, the flatness theorem, p. 24 | `page_24_flatness` | A compact convex set `K ⊆ ℝ^d`, `d ≥ 1`, without integer points has lattice width at most `d(d+1)(d!)²/2^d`: for some nonzero `y ∈ ℤ^d` the values `⟨x, y⟩`, `x ∈ K`, differ by at most this number. |
 | 2.3.1 Theorem, the two-square theorem, p. 27 | `theorem_2_3_1` | Every prime `p ≡ 1 (mod 4)` is a sum of two squares. |
 | 2.3.2 Lemma, p. 27 | `lemma_2_3_2` | For a prime `p ≡ 1 (mod 4)` the number `-1` is a quadratic residue modulo `p`. |
 
-**Not formalized:** the results that are quoted on pp. 23–24 (Mahler's compactness theorem, lattice packings,
-the Minkowski–Hlawka theorem, the flatness theorem), the bound for the first successive minimum (p. 24) and the
-remarks on algorithms; the exercises that are not in the table.
+**Not formalized:** the bound `O(d^(3/2))` of Banaszczyk, Litvak, Pajor and Szarek in the flatness theorem
+(p. 24), the bound for the first successive minimum (p. 24) and the remarks on algorithms; the exercises
+that are not in the table.
 
 ### Chapter 3: Convex independent subsets
 
-Ramsey's theorem, the Erdős–Szekeres theorem with cups and caps, the upper bound for `n(k)`, holes and Horton sets.
+Ramsey's theorem, the Erdős–Szekeres theorem with cups and caps, the upper bound for `n(k)`, convex sets in convex position, dense sets, holes and Horton sets, convex independent sets and holes in higher dimensions, holes modulo `q`, and holes in almost convex sets.
 
 | Item | Lean | Statement |
 | --- | --- | --- |
@@ -113,9 +121,18 @@ Ramsey's theorem, the Erdős–Szekeres theorem with cups and caps, the upper bo
 | Section 3.1, convex independent subsets of logarithmic size, p. 31 | `page_31_logarithmic` | For every `n ≥ 1` there are `n` points in general position in the plane such that every convex independent subset has at most `log₂ n + 2` points. |
 | Section 3.1, the lower bound, p. 32 | `page_32_lower_bound` | For `k ≥ 2` there are `2^(k - 2)` points in general position in the plane such that no `k` of them are convex independent. Hence `n(k) ≥ 2^(k - 2) + 1`. |
 | Section 3.1, the upper bound for `n(k)`, p. 32 | `page_32_upper_bound` | For `k ≥ 3` every set of at least `C(2k - 5, k - 2) + 2` points in general position in the plane contains a convex independent set of `k` points. |
+| Section 3.1, the proof of 3.1.3 by Ramsey's theorem for triples (Tarsi), p. 32 | `page_32_homogeneous`, `page_32_ramsey_triples` | Let points in the plane be numbered in an arbitrary way. If all triples `x_i, x_j, x_k` with `i < j < k` make a left turn, or all make a right turn, then at least three points are convex independent. Let `N` be a number as in Ramsey's theorem for triples and two colors, for homogeneous sets of `max(k, 3)` elements. Then every set of `N` points in general position in the plane contains a convex independent set of `k` points. |
 | Section 3.1, the ratio of the distances, p. 33 | `page_33_distances` | If the distances of any two points of a finite set in the plane are between `δ > 0` and `D`, then the set has at most `(1 + 2D/δ)²` points. For `n ≥ 2` points the ratio of the largest and the smallest distance is at least `√n / 3`. |
+| Section 3.1, the upper bound for `n_d(k)`, a theorem of Károlyi, p. 33 | `page_33_upper_bound` | Let `d ≥ 2` and `k ≥ d + 1`. Every set of at least `C(2k - 2d - 1, k - d) + d` points in general position in `ℝ^d` contains a convex independent set of `k` points. |
+| Section 3.1, the doubling construction of Károlyi and Valtr, p. 33 | `page_33_doubling` | For `d ≥ 1` and every `m` there are `2^m` points in general position in `ℝ^d` such that every convex independent subset has at most `2 (m + 1)^(d - 1)` points. |
+| Section 3.1, the lower bound for `n_d(k)`, a theorem of Károlyi and Valtr, p. 33 | `page_33_lower_bound` | For `d ≥ 2` there is `c > 0` such that `n_d(k) ≥ exp(c k^(1/(d-1)))` for all `k ≥ 2`. |
+| Section 3.1, the Erdős–Szekeres theorem for convex sets, a theorem of Bisztriczky and G. Fejes Tóth, p. 33 | `page_33_convex_sets` | For every `k` there is `N` such that any `n ≥ N` pairwise disjoint convex sets in the plane, none of which is contained in the convex hull of the union of two others, include `k` sets none of which is contained in the convex hull of the union of the other `k - 1`. |
+| Section 3.1, general position of convex sets is necessary, p. 33 | `page_33_general_position` | For every `n` there are `n` pairwise disjoint convex sets in the plane, namely parallel segments of the same length, such that no three or more of them are in convex position. |
+| Section 3.1, dense sets, p. 33 | `page_33_dense_set` | A set of `n` points in the plane is `c`-dense if and only if every distance of two points is at most `c √n` times the distance of any two different points. |
 | Exercise 3.1.5, p. 34 | `exercise_3_1_5` | Let `k, l ≥ 2`, and let `t` be the topmost point of a set `X` of `C(k + l - 4, k - 2) + 2` points in general position in the plane. Then `X \ {t}` contains `k` points that are convex independent together with `t`, or `l` points no three of which are convex independent together with `t`. |
 | Section 3.2, holes, p. 34 | `page_34_hole` | A subset `Y` of `X ⊆ ℝ^d` is a hole in `X` if and only if it is convex independent and `conv(Y) ∩ X = Y`. Subsets of holes are holes. |
+| Section 3.1, convex independent subsets of dense sets, a theorem of Valtr, p. 34 | `page_34_dense_sets` | For every `c > 0` there is `c₁ > 0` such that every `c`-dense set of `n` points in the plane contains a convex independent subset with at least `c₁ n^(1/3)` points. |
+| Section 3.1, the bound for dense sets is optimal, a theorem of Valtr, p. 34 | `page_34_dense_sets_optimal` | There is `C` such that for all `c ≥ 8` and all `n` there is a `c`-dense set of `n` points in general position in the plane whose convex independent subsets have at most `C n^(1/3)` points. |
 | 3.2.1 Proposition, the existence of a `5`-hole, p. 35 | `proposition_3_2_1` | Every set of at least `37` points in general position in the plane contains a `5`-hole. |
 | 3.2.2 Theorem, the seven-hole theorem, p. 35 | `theorem_3_2_2` | For every `n` there are `n` points in general position in the plane, with different first coordinates, without a `k`-hole for any `k ≥ 7`. |
 | Section 3.2, sets high above others, pp. 35–36 | `page_35_high_above` | The set `X` lies high above `Y` if and only if no two points of `X ∪ Y` lie on a vertical line, every line through two points of `X` lies above all points of `Y`, and every line through two points of `Y` lies below all points of `X`. |
@@ -125,12 +142,22 @@ Ramsey's theorem, the Erdős–Szekeres theorem with cups and caps, the upper bo
 | Section 3.2, sets that are `r`-closed, p. 36 | `page_36_closed` | A set `X` is `r`-closed from above if for every cup of `r` points of `X` there is a point of `X` above the lower boundary of the convex hull of the cup, and `r`-closed from below if the corresponding condition holds for caps. |
 | 3.2.4 Lemma, p. 36 | `lemma_3_2_4` | Every Horton set is `4`-closed from above and `4`-closed from below. |
 | 3.2.5 Proposition, p. 37 | `proposition_3_2_5` | No Horton set contains a `k`-hole for any `k ≥ 7`. |
+| Section 3.2, holes with `2d + 1` points, a theorem of Valtr, p. 37 | `page_37_large_holes` | For `d ≥ 2` every set of at least `C(6d + 1, 3d + 1) + d` points in general position in `ℝ^d` contains a `(2d + 1)`-hole. |
+| Section 3.2, large sets without large holes, a theorem of Valtr, p. 37 | `page_37_no_large_holes` | Let `P` be the product of the first `d - 1` prime numbers, `d ≥ 1`. For every `n` there are `n` points in general position in `ℝ^d` without a `k`-hole for any `k > 2^(d-1) (P + 1)`. |
+| Section 3.2, `5`-holes among ten points, a theorem of Harborth, p. 37 | `page_37_harborth` | Every set of at least `10` points in general position in the plane contains a `5`-hole. |
+| Section 3.2, the definition of Horton sets in `ℝ^d`, p. 38 | `page_38_high_above`, `page_38_residue_classes`, `page_38_horton` | A set `A` in `ℝ^d` lies high above `B` if every hyperplane through `d` points of `A` lies above `B` and every hyperplane through `d` points of `B` lies below `A`. All finite sets in `ℝ^1` are Horton sets. For `d ≥ 2` let `p` be the prime number with the number `d - 1`. A finite set in general position without common coordinates is a Horton set if its projection to `ℝ^(d-1)` is one and if it has at most one point or satisfies the condition on the residue classes modulo `p` and their partitions. |
+| Section 3.2, Horton sets in `ℝ^2`, p. 38 | `page_38_plane` | For sets in general position in the plane without common coordinates the definition for `d = 2` agrees with the definition on p. 36. |
+| Section 3.2, existence of Horton sets in `ℝ^d`, p. 38 | `page_38_existence` | For all `d ≥ 1` and `n` there is a Horton set with `n` points in `ℝ^d`. |
+| Section 3.2, holes in Horton sets in `ℝ^d`, p. 38 | `page_38_holes` | No Horton set in `ℝ^d` contains a `k`-hole for any `k > 2^(d-1) (P + 1)`, where `P` is the product of the first `d - 1` prime numbers. |
+| Section 3.2, holes modulo `q`, a theorem of Bialostocki, Dierker and Voxman (also Exercise 3.2.6(b)), p. 38 | `page_38_holes_modulo` | Let `q ≥ 1` and `k ≥ q + 2`. Every sufficiently large set `X` of points in general position in the plane contains a convex independent set `Y` of `k` points such that the number of points of `X` in the interior of `conv(Y)` is divisible by `q`. |
+| Section 3.2, almost convex sets, p. 38 | `page_38_almost_convex` | A finite set `X` in the plane is `k`-almost convex if and only if every triangle with vertices in `X` has at most `k` points of `X` in its interior. |
+| Section 3.2, holes in almost convex sets, a theorem of Károlyi, Pach and Tóth and of Valtr, p. 38 | `page_38_almost_convex_holes` | For all `k` and `m` every sufficiently large `k`-almost convex set of points in general position in the plane contains an `m`-hole. |
+| Exercise 3.2.2, p. 38 | `exercise_3_2_2` | There are `9` points in general position in the plane without a `5`-hole. |
+| Exercise 3.2.6(a), p. 39 | `exercise_3_2_6_a` | The statement on holes modulo `q` for `q ≥ 2` and `k = m q + 2` with `m ≥ 1`. |
 
-**Not formalized:** the proof of the Erdős–Szekeres theorem by Ramsey's theorem for sets of three points
-(p. 32); the quoted generalizations to convex sets and to higher dimensions (p. 33); the quoted results
-on dense sets (pp. 33–34); holes with six points (p. 34); the quoted results on holes, among them
-`5`-holes in sets of ten points and holes in higher dimensions (pp. 37–38); the exercises that are not in
-the table.
+**Not formalized:** the conjecture of Füredi on `n_3(k)` (p. 33); holes with six points (p. 34); holes
+modulo `q` for `k ≥ 5q/6 + O(1)`, a theorem of Károlyi, Pach and Tóth (p. 38); the exercises that are not
+in the table.
 
 ### Chapter 4: Incidence problems
 
@@ -150,6 +177,7 @@ edges.
 | Section 4.1, the number `U(n)`, p. 42 | `page_42_maximum_unit_distances`, `page_42_small_sets` | `U(n)` is the largest number of pairs of points at distance one among `n` points in the plane. `U(n) = C(n,2)` for `n ≤ 3`, and `U(4) = 5`. |
 | Section 4.1, incidences with unit circles, p. 42 | `page_42_unit_circles`, `page_42_unit_distances_as_incidences` | `I_1circ(m,n)` is the largest number of incidences between `m` points and `n` unit circles, and `U(n) ≤ I_1circ(n,n)/2`. |
 | Section 4.1, the number `g(n)`, p. 42 | `page_42_least_number_of_distances`, `page_42_distances_and_unit_distances` | `g(n)` is the least number of different distances between two of `n` points in the plane, and `g(n) ≥ C(n,2)/U(n)`. |
+| Section 4.1, few distinct distances, p. 42 | `page_42_upper_bound` | `g(n) ≤ 124 n/√(log n)` for `n ≥ 2`. |
 | Section 4.1, cells, p. 43 | `page_43_cells` | The cells, that is the faces of dimension two, are the faces on which no form vanishes. They are open, and they are the connected components of the complement of the lines. |
 | Section 4.1, vertices, p. 43 | `page_43_vertices` | The faces of dimension zero are single points; each of them is the only common point of the lines that contain it. |
 | Section 4.1, edges, p. 43 | `page_43_edges` | A face of dimension one lies on a line of the arrangement and spans this line. |
@@ -160,6 +188,7 @@ edges.
 | Section 4.1, the order of magnitude of `K(m, n)`, p. 43 | `page_43_order` | `K(m, n) ≤ A (m^(2/3) n^(2/3) + m + n)` for all `m` and `n`, and `m^(2/3) n^(2/3) + m + n ≤ A K(m, n)` for `n ≥ 2` and `1 ≤ m ≤ n²`, with a constant `A`. |
 | Section 4.1, Sylvester's problem, p. 44 | `page_44_sylvester` | If finitely many points in the plane do not all lie on a line, then some line contains exactly two of them; there are even at least `3 n / 7` such lines for `n` points. |
 | Section 4.1, finite projective planes in `ℝ²`, p. 44 | `page_44_projective_planes` | If the points of a finite projective plane are different points of `ℝ²` and the points of each line are collinear, then all points are on one straight line. Hence points and lines cannot be represented by different points and different straight lines. |
+| Section 4.1, distances in the square grid, p. 45 | `page_45_square_grid` | For `s ≥ 2` and `n = s²` the points of the `√n × √n` grid have at least `c n/√(log n)` and at most `124 n/√(log n)` different distances, with a constant `c > 0`. |
 | Exercise 4.1.6, lines with at least `k` points, p. 50 | `exercise_4_1_6` | For `k ≥ 2` and a set `P` of `m` points in the plane, at most `256m²/k³ + 8m/k` lines contain at least `k` points of `P`, and these lines have at most `256m²/k² + 8m` incidences with `P`. |
 | 4.2.1 Proposition, many incidences, p. 51 | `proposition_4_2_1` | `I(n,n) ≥ 4k⁴ = 4^(-1/3) n^(4/3)` for `n = 4k³`, and `I(n,n) ≥ n^(4/3)/8` for every `n`. |
 | 4.2.2 Theorem, many unit distances, p. 52 | `theorem_4_2_2`, `page_52_three_points` | There is a constant `c > 0` such that for every `n ≥ 4` some `n` points in the plane have at least `n^(1 + c/log log n)` unit distances. For `n = 3` this does not hold. |
@@ -197,13 +226,24 @@ edges.
 | Section 4.5, definition of a cutting, p. 66 | `page_66_cutting` | A `1/r`-cutting for `n` lines is a finite family of generalized triangles with interior points, that is, of intersections of three closed half-planes, that cover the plane, such that the interior of each of them meets at most `n/r` of the lines. The lines may be repeated. |
 | 4.5.3 Lemma, cutting lemma, p. 66 | `lemma_4_5_3` | There is a constant `C`, such that for every set of `n` lines in the plane and every `r ≥ 1` there is a `1/r`-cutting with at most `C r²` generalized triangles, which have disjoint interiors. |
 | Section 4.6, lower bound for cuttings, p. 71 | `page_71_lower_bound` | For `1 ≤ r ≤ n` every `1/r`-cutting for `n` lines in general position has at least `r²/4` generalized triangles. |
+| 4.6.1 Lemma, a sample that gives a cutting, p. 71 | `lemma_4_6_1` | Let `n ≥ 2` nonvertical lines and `r > 0` be given, and let `S` be the set of the lines that occur in `s ≥ 6 r ln n` independent random draws. With positive probability every trapezoid in the vertical decomposition of the arrangement of `S` meets at most `n/r` of the `n` lines in its interior. |
+| Section 4.6, the weaker cutting lemma, p. 71 | `page_71_weaker_cutting_lemma` | For every set of `n ≥ 2` lines in the plane and every `r ≥ 1` there is a `1/r`-cutting with at most `200 r² ln² n` generalized triangles, which have disjoint interiors. |
+| Section 4.6, the probability of missing a large set, p. 71 | `page_71_missed_lines` | If more than `n/r` of `n` lines are marked and `s ≥ 6 r ln n`, then none of `s` random draws gives a marked line with probability at most `n^(-6)`. |
+| Section 4.6, the number of interesting trapezoids, p. 72 | `page_72_interesting_trapezoids` | The trapezoids that occur in the vertical decompositions for all subsets of `n` lines are at most `n(n-1)(2n-1)² + 2n³ + 1`; for `n ≥ 2` this is less than `n^6`. |
 | Section 4.7, level of a point, p. 73 | `page_73_level` | The level of a point is the number of the lines strictly below it. It is constant on every cell and on every edge; the level of an edge is at least that of an endpoint and exceeds it by at most the number of the lines through the endpoint. |
 | Section 4.7, level k, p. 73 | `page_73_level_k` | For `n` nonvertical lines in general position and `k < n`, every vertical line meets the union of the closed edges of level `k` in exactly one point, and two edges of level `k` with a common endpoint lie on different lines. |
 | Section 4.7, number of edges of the levels, p. 73 | `page_73_edges` | For `n` lines in general position the levels `0, …, n-1` have `n²` edges altogether; for arbitrary lines the number is at most `n²`. |
+| Section 4.7, the reduction to general position, p. 73 | `page_73_reduction_to_general_position` | If every family of `n` nonvertical lines in general position has a `1/r`-cutting with at most `N` generalized triangles and disjoint interiors, then so has every family of `n` lines in the plane. |
+| Section 4.7, the edges of a level, p. 74 | `page_74_level_edges` | For `k < n` nonvertical lines the level `k` is the graph of a continuous function, which agrees with one of the lines close to every point that is not a turn. There are points `P_0, …, P_t` in the interiors of the edges, where `t` is the number of the turns. |
+| Section 4.7, the q-simplification of a level, p. 74 | `page_74_simplification` | The polygonal line that agrees with the level on the left of `P_0` and on the right of `P_t` and consists of segments between the points `P_0, P_q, P_2q, …, P_t`. It has at most `⌈t/q⌉ + 1` vertices, hence at most `⌈t/q⌉ + 2` edges. |
+| 4.7.1 Lemma, p. 74 | `lemma_4_7_1` | For `n` lines in general position and `q ≥ 2`: the part of the level `k` between `P_j` and `P_(j+q)` meets at most `q + 1` lines, the segment between these points meets at most `q + 1` lines, and the `q`-simplification of the level `k` lies between the levels `k - ⌈q/2⌉` and `k + ⌈q/2⌉`. |
+| Section 4.7, a group of levels with few edges, p. 74 | `page_74_group` | For `n` different lines and `q ≥ 1` there is `i < q` such that the levels `i, q + i, 2q + i, …` have together at most `n(n-1)/q` turns. |
+| Section 4.7, the trapezoids between simplified levels, p. 75 | `page_75_trapezoids` | For lines in general position and `q ≥ 2` the `q`-simplifications of two levels with a distance of at least `q` are disjoint. Each trapezoid in the vertical decomposition for the simplified levels `i, q + i, 2q + i, …` meets at most `4q + 2` lines in its interior. If these levels have at most `n(n-1)/q` turns, then there are at most `2(n/q)² + 5n/q + 6` trapezoids. |
+| Section 4.7, the cutting lemma in general position, p. 75 | `page_75_cutting_general_position` | For `n` lines in general position and `r ≥ 1` the plane is divided into at most `256 r²` generalized trapezoids that meet at most `n/r` lines in their interiors, and there is a `1/r`-cutting with at most `512 r²` generalized triangles. |
+| 4.5.3 with an explicit constant, by simplified levels, p. 75 | `lemma_4_5_3_explicit` | For every set of `n` lines in the plane and every `r ≥ 1` there is a `1/r`-cutting with at most `512 r²` generalized triangles, which have disjoint interiors. |
 
-**Not formalized:** the results that are quoted on pp. 42, 44–49, 56–58, 61–63, 65, 68–70 and 75; the weaker
-form of the cutting lemma by independent random draws, 4.6.1 (pp. 69–72); the simplification of levels, 4.7.1,
-and the proof of the cutting lemma by levels (pp. 73–75); the exercises that are not in the table.
+**Not formalized:** the other results that are quoted on pp. 42, 44–49, 56–58, 61–63, 65, 68–70 and 75; the
+exercises that are not in the table.
 
 ### Chapter 5: Convex polytopes
 
@@ -352,6 +392,7 @@ Faces of arrangements of hyperplanes, zonotopes, pseudolines and oriented matroi
 | Exercise 6.1.1, p. 129 | `exercise_6_1_1` | A simple arrangement of `n` hyperplanes in `ℝ^d` has `C(n,d-k) Φ_k(n-d+k)` faces of dimension `k`; for `d = 3` these are `C(n,2)(n-1)` edges and `n(C(n-1,0) + C(n-1,1) + C(n-1,2))` faces of dimension two. |
 | Section 6.1, central and affine arrangements, p. 129 | `page_129_central` | A hyperplane `φ = 1` of `ℝ^{d+1}` meets exactly the faces of a central arrangement that contain points with `φ > 0`, and the dimension decreases by one; every affine arrangement in this hyperplane comes from exactly one central arrangement. |
 | Section 6.2, arrangements of arbitrary sets, p. 130 | `page_130_arrangement`, `page_130_hyperplanes` | The faces of the arrangement of sets `A_1, …, A_n` are the maximal connected sets whose points lie in the same sets `A_i`; they form a partition of the space. For hyperplanes they are the faces defined by sign vectors. |
+| Section 6.2, arrangements of segments, p. 130 | `page_130_segments` | The cells of the arrangement of `n` segments in the plane are the connected components of the complement of their union. If two segments have exactly one common point, it is a vertex. There are at most `4n² + 3n + 1` faces of all dimensions together, and at most `C(n, 2) + n + 1` of them are cells. |
 | 6.2.1 Theorem, number of sign patterns, p. 131 | `theorem_6_2_1` | For `n ≥ d` real polynomials of degree at most `D ≥ 1` in `d` variables the arrangement of the zero sets has at most `(48e·Dn/d)^d` faces; the number of sign patterns is at most the number of faces and at most `(32e·Dn/d)^d`. |
 | Section 6.2, the bound for fixed d and D, p. 131 | `page_131_faces` | For `n ≥ 1` and arbitrary `d` the arrangement of the zero sets has at most `(48e·Dn)^d` faces. |
 | Section 6.2, the theorem of Szemerédi and Trotter for pseudolines, p. 132 | `page_132_pseudoline_incidences` | Let `γ_1, …, γ_n` be injective continuous curves in the plane, any two of which have at most one common point. Then there are at most `2^(5/3) (m n)^(2/3) + 4 m + n` incidences between the curves and `m` points. |
@@ -371,9 +412,13 @@ Faces of arrangements of hyperplanes, zonotopes, pseudolines and oriented matroi
 | Section 6.2, the representation theorem, a theorem of Lawrence, p. 137 | `page_137_representation` | Every oriented matroid of rank `n + 1` without loops and parallel elements comes from an essential arrangement of pseudospheres in the unit sphere of `ℝ^(n+1)`, unique up to homeomorphisms of the sphere. With loops and parallel elements there is a representation in which pseudospheres may coincide or be the whole sphere. |
 | Section 6.2, the oriented matroids of a sequence of vectors, p. 137 | `page_137_vector_configurations` | Let `v` be a sequence of `n` vectors that spans `ℝ^r`. The sign vectors of the values `(f(v_1), …, f(v_n))` of the linear functions `f` are the covectors of an oriented matroid of rank `r`, and the sign vectors of the linear dependences of `v` are the covectors of an oriented matroid of rank `n - r`. |
 | Exercise 6.2.1, p. 139 | `exercise_6_2_1` | `n` real polynomials of degree at most `D` in one variable have at most `2nD + 1` sign patterns. |
+| Section 6.2, the encoding of simple arrangements of pseudolines by matrices, a theorem of Felsner, p. 139 | `page_139_encoding` | Let the entry in row `i` and column `j` of a matrix be `1` if the `j`-th crossing from the left on the pseudoline `i` is with a pseudoline of larger number, and `0` otherwise. Two simple arrangements of `n` pseudolines are affinely isomorphic if and only if their matrices are equal. |
+| Section 6.2, an upper bound for the number of arrangements of pseudolines, p. 139 | `page_139_number_of_classes` | There are at most `2^{(n-1)²}`, hence at most `2^{n²}`, affine isomorphism classes of arrangements of `n` pseudolines, simple or not, and at most `∏_{i<n} C(n-1, i)` classes of simple arrangements. For `n ≥ 5` there are at least `2^{n²/81}` classes of simple arrangements. |
 | Section 6.3, definition of the level, p. 141 | `page_141_level` | The level of a point is the number of the hyperplanes that contain a point strictly below it on the same vertical line. It is constant on every face, and a point of the closure of a face has at most the level of the face. |
 | Section 6.3, vertices of level 0, p. 141 | `page_141_level_zero` | An arrangement of `n` nonvertical hyperplanes in `ℝ^D`, `D ≥ 1`, has at most `2 C(n, ⌊D/2⌋)` vertices of level `0`. |
 | 6.3.1 Theorem, Clarkson's theorem on levels, p. 141 | `theorem_6_3_1` | An arrangement of `n` nonvertical hyperplanes in `ℝ^D`, `D ≥ 1`, simple or not, has at most `6 C(n, ⌊D/2⌋) (k+1)^⌈D/2⌉ ≤ 6 n^⌊D/2⌋ (k+1)^⌈D/2⌉` vertices of level at most `k`. |
+| 6.3.1 Theorem, tightness, p. 141 | `page_141_tightness` | For `D ≥ 1` and every `n` there is a simple arrangement of `n` nonvertical hyperplanes in `ℝ^D` that has, for all `0 ≤ k ≤ n-D`, at least `c n^⌊D/2⌋ (k+1)^⌈D/2⌉` vertices of level at most `k`. The constant is `c = 1/((D+1)^⌊D/2⌋ 2^⌈D/2⌉ ⌊D/2⌋! ⌈D/2⌉!)`, and the arrangement does not depend on `k`. |
+| Section 6.3, an arrangement with known numbers of vertices of all levels, p. 141 | `page_141_numbers_of_levels` | For `D ≥ 1`, `a = ⌊D/2⌋`, `b = ⌈D/2⌉` and every `n` there is a simple arrangement of `n` nonvertical hyperplanes in `ℝ^D` with exactly `C(k+b-1, k) C(n-D-k+a, a)` vertices of level `k`, for all `0 ≤ k ≤ n-D`. |
 | 6.3.1 for d = 2, p. 142 | `page_142_plane` | `n` nonvertical lines in the plane have at most `3(k+1)n` vertices of level at most `k`. |
 | Inequality (6.2), p. 144 | `formula_6_2` | In a simple arrangement of `n` nonvertical hyperplanes in `ℝ^D`, for `D ≤ r ≤ n`, the number of vertices of level at most `k` times `C(n-D-k, r-D)/C(n, r)` is at most the largest number of vertices of level `0` for `r` of the hyperplanes, which is at most `2 C(r, ⌊D/2⌋)`. |
 | 6.3.2 Lemma, p. 144 | `lemma_6_3_2` | For `d ≥ 1`, `1 ≤ k ≤ n/(2d) - 1` and `r = ⌊n/(k+1)⌋`: `2d ≤ r ≤ n/2` and `C(n-d-k, r-d)/C(n, r) ≥ e⁻¹ 2^{-d} (k+1)^{-d}`. |
@@ -386,13 +431,21 @@ Faces of arrangements of hyperplanes, zonotopes, pseudolines and oriented matroi
 | Section 6.4, deletion of a random hyperplane, pp. 148–149 | `page_149_deletion` | In general position in `ℝ^{d+1}`, the number of the `(k+1)`-faces of the zone outside of a hyperplane `h` is at most the number of the `(k+1)`-faces of the zone without `h` plus the number of the `k`-faces of the zone in the arrangement induced in `h`. If the zone has `N` faces of dimension `k+1`, the sum of the first number over all `h` is `(n-(d-k)) N`. |
 | Section 6.4, recurrence, p. 149 | `page_149_recurrence` | If `k ≤ d-2` and `((n-k)/n) F(n) ≤ F(n-1) + C n^{d-2}` for all `n > k`, then `F(n) ≤ C' n^{d-1}` for all `n ≥ 1`, with a constant `C'`. |
 | Section 6.4, vertices and edges, p. 150 | `page_150_vertices` | In general position in `ℝ^d`, the zone has at most twice as many vertices as `2`-faces if `d ≥ 3`; if `n ≥ d`, it has at most `2d` times as many edges as vertices and at most `3^d` times as many faces as vertices. |
+| Section 6.4, the zone of a segment and single cells, p. 150 | `page_150_zone_of_segment` | Let `K(n)` be the largest number of vertices and edges on the boundary of a cell in an arrangement of `n` segments in the plane. The zone of a segment in such an arrangement has at most `K(2n)` vertices and edges. The zone of a point of a cell consists of this cell and of the vertices and edges on its boundary, so the largest number of vertices and edges in a zone is between `K(n)` and `K(2n)`. |
 | Section 6.5, blocks of tails, p. 154 | `page_154_blocks` | Among `n` tosses of a coin that shows heads with probability `p` there are no `k` consecutive tails with probability at most `(1 - (1 - p)^k)^⌊n/k⌋`. |
 | Section 6.5, two-level decomposition, p. 154 | `page_154_refinement` | Each simplex `Δ` of a family with excess `t_Δ > 1` is covered by simplices whose interiors meet at most the fraction `1/t_Δ` of the hyperplanes through the interior of `Δ`. Then the union of the family is a union of simplices whose interiors meet at most `n/r` hyperplanes; `Δ` contributes one simplex if `t_Δ ≤ 1`, and otherwise at most `C(4^(d+1), d+1)` for each member of its covering. |
 | 6.5.1 Lemma, suboptimal cutting lemma, abstract form, p. 155 | `lemma_6_5_1_abstract` | Under (C0)–(C3) for every `u ≥ 1` some `S ⊆ V` has at most `K (u log(u+1))^k` regions, each in conflict with at most `n/u` elements of `V`; `K` depends only on the constants in the axioms. |
+| 6.5.1 Lemma, suboptimal cutting lemma, p. 155 | `lemma_6_5_1` | For every finite set of lines in the plane and every `u ≥ 1` there is a `1/u`-cutting with at most `K(u log(u+1))²` generalized triangles, with `K = 1200`. |
 | 6.5.2 Proposition, regions with large excess are rare, abstract form, p. 156 | `proposition_6_5_2_abstract` | Under (C0)–(C3), for `1 ≤ r ≤ n/2`, `p = r/n` and `t ≥ 0`, the expected number of regions with at least `t n/r` conflicts is at most `C 2^(-t) r^k`, with `C = 8 m! 4^m A ((k+1)^k + 1)`. |
+| Section 6.5, definition of the vertical decomposition, p. 156 | `page_156_vertical_decomposition` | From each vertex of the arrangement of the lines in `S` the vertical segments upwards and downwards are drawn until they meet another line, or to infinity. The regions are the closures of the components of the rest of the plane. |
+| Section 6.5, the regions are trapezoids, p. 156 | `page_156_trapezoids` | The regions are generalized trapezoids, whose lower and upper sides lie on lines of `S`. They cover the plane, they have disjoint interiors, and each of them is the union of at most two generalized triangles with disjoint interiors. |
+| 6.5.2 Proposition, trapezoids with large excess are rare, p. 156 | `proposition_6_5_2` | Let `n` lines in general position be given, `1 ≤ r ≤ n/2`, `t ≥ 0`, and let `S` be a random sample with probability `r/n`. The expected number of the trapezoids for `S` that meet at least `t n/r` lines in their interiors is at most `C 2^(-t) r²`, with `C = 737280`. |
+| Section 6.5, the sample in the proof of 6.5.1, p. 156 | `page_156_good_sample` | For lines in general position and `u ≥ 1` some set `S` of the lines has a vertical decomposition with at most `K(u log(u+1))²` trapezoids, each of which meets at most `n/u` lines in its interior. |
 | Section 6.5, average of the excess, p. 157 | `page_157_excess_average` | The expected sum of `max(1, t_Δ^c)` over the regions of the sample is at most a constant times `r^k`. |
 | Section 6.5, the cutting lemma in the plane, p. 157 | `page_157_cutting_lemma` | 4.5.3 as the case `d = 2` of 6.5.3, for families of lines. |
+| Section 6.5, the defining set of a trapezoid, p. 157 | `page_157_defining_set` | `D(Δ)` consists of the lines that meet `Δ`, but not its interior. If `Δ` has a vertex, then these are the lines through at least one vertex of `Δ`. |
 | Section 6.5, inequality (6.4), p. 158 | `page_158_expected_size` | Under (C3) the expected number of regions is at most `A ((k+1)^k + 1) r^k`. |
+| Section 6.5, (C0)–(C3) in the plane, p. 158 | `page_158_axioms` | For the vertical decompositions `𝒯(S)` of lines in general position, with the lines `I(Δ)` that meet the interior of `Δ`: `∣D(Δ)∣ ≤ 4`, and at most 23 trapezoids have a given defining set; `Δ` belongs to `𝒯(S)` if and only if `D(Δ) ⊆ S` and `I(Δ) ∩ S = ∅`, for the trapezoids that occur for some set; `∣𝒯(S)∣ ≤ 3 C(∣S∣, 2) + ∣S∣ + 1`. |
 | Section 6.5, probability of a region, p. 159 | `page_159_probability` | A region `Δ` occurs for the sample `S` with probability `p^∣D(Δ)∣ (1 - p)^∣I(Δ)∣`. |
 | Section 6.5, definition of the bottom-vertex triangulation, p. 160 | `bottomOrder`, `page_160_bottom_vertex_simplices` | The lowest vertex is the one with the smallest last coordinate; ties are broken by the other coordinates. The simplices for a polytope `P` of dimension `n + 1` are the cones with the lowest vertex `v` as apex over the simplices for the facets that do not contain `v`. The only simplex for a segment is the segment. |
 | Section 6.5, the bottom-vertex triangulation is a triangulation, p. 160 | `page_160_bottom_vertex_triangulation` | The simplices cover `P`, their vertices are affinely independent vertices of `P`, and two simplices or faces of simplices meet in the convex hull of their common vertices. So they form a simplicial complex whose space is `P` and whose vertices are the vertices of `P`. |
@@ -406,17 +459,15 @@ Faces of arrangements of hyperplanes, zonotopes, pseudolines and oriented matroi
 | Exercise 6.5.3, binomial moments, p. 163 | `exercise_6_5_3` | `E C(∣S∣, d) = p^d C(n, d)`, and `E∣S∣^d ≤ 2^d (np)^d` for `np ≥ d`. |
 | Exercise 6.5.4, triangulations of simple polytopes, p. 163 | `exercise_6_5_4` | The bottom-vertex triangulation of a simple polytope of dimension `n` with `f_0` vertices has at most `n!·f_0` simplices. |
 
-**Not formalized:** arrangements of segments (p. 130); the explicit sums in the bounds of pp. 131 and 135; sign
-patterns on a variety (p. 135); arrangements of pseudolines in the projective plane and their isomorphism (pp.
-133–134); that arrangements of at most eight pseudolines are stretchable, and a simple arrangement of nine
-pseudolines that is not (p. 134); the complexity of stretchability (p. 135); the extension of arrangements of
-pseudolines to topological planes (p. 136); the quoted results on realizations (pp. 138–139), and the encoding
-by 0/1 matrices with the resulting upper bound for the number of classes (p. 139); the optimality of 6.3.1 (p.
-141) and the quoted exact bounds (p. 145); the zones of flats of lower dimension and of varieties, and the other
-quoted bounds for zones and single cells (pp. 150–152); the examples in which a random sample or an arbitrary
-triangulation does not give a `1/r`-cutting (pp. 153–156); vertical decompositions of arrangements of lines, and
-6.5.1 and 6.5.2 for them (pp. 155–158); the weaker form of (C2) and the quoted decompositions for algebraic
-surfaces (pp. 162–163); the exercises that are not in the table.
+**Not formalized:** the explicit sums in the bounds of pp. 131 and 135; sign patterns on a variety (p.
+135); arrangements of pseudolines in the projective plane and their isomorphism (pp. 133–134); that
+arrangements of at most eight pseudolines are stretchable, and a simple arrangement of nine pseudolines
+that is not (p. 134); the complexity of stretchability (p. 135); the extension of arrangements of
+pseudolines to topological planes (p. 136); the quoted results on realizations (pp. 138–139); the quoted
+exact bounds (p. 145); the zones of flats of lower dimension and of varieties, and the other quoted
+bounds for zones and single cells (pp. 150–152); the examples in which a random sample or an arbitrary
+triangulation does not give a `1/r`-cutting (pp. 153–156); the weaker form of (C2) and the quoted
+decompositions for algebraic surfaces (pp. 162–163); the exercises that are not in the table.
 
 ### Chapter 7: Lower envelopes
 
@@ -425,6 +476,7 @@ Davenport–Schinzel sequences, lower envelopes of segments and of curves in the
 | Item | Lean | Statement |
 | --- | --- | --- |
 | Section 7.1, vertices and pieces, p. 165 | `page_165_vertices` | For `n` segments that are not vertical and of which any two have at most one common point, at most `3 σ(n)` points of the lower envelope belong to at least two of the segments. |
+| Section 7.1, the edges and the vertices of a cell, p. 165 | `page_165_edges_of_cell` | If the boundary of a cell of `n` segments in the plane contains `v` vertices, then it contains at most `3 (v + 2n)` edges. |
 | Section 7.1, the lower envelope of segments, p. 166 | `page_166_lower_envelope` | `σ(n)` is the largest number of pieces of the lower envelope of `n` segments that are not vertical: the largest length of a sequence of indices such that adjacent indices are different and there are points `x_1 < … < x_ℓ` for which the segment with the `k`-th index is the only lowest one above `x_k`. |
 | Section 7.1, Davenport–Schinzel sequences, p. 166 | `page_166_davenport_schinzel` | A sequence is a Davenport–Schinzel sequence of order `s` if and only if adjacent terms are different and there are no symbols `a ≠ b` and `s + 2` increasing indices with the terms `a, b, a, b, …`. |
 | Section 7.1, lower envelopes of curves, p. 166 | `page_166_curves` | For continuous functions on the line of which any two have at most `s` common points, the sequence of the indices along the lower envelope is a Davenport–Schinzel sequence of order `s`. |
@@ -448,6 +500,11 @@ Davenport–Schinzel sequences, lower envelopes of segments and of curves in the
 | Section 7.3, the order of magnitude of `λ_3`, p. 174 | `page_174_order_of_magnitude` | `λ_3(n) = Θ(n α(n))`, and `n α(n) / 6 ≤ λ_3(n) ≤ 70 n α(n)` for every `n`. |
 | Section 7.3, the lower bound for `σ`, p. 174 | `page_174_lower_bound_segments` | `σ(n) ≥ n α(n) / 2 - 2 n` for every `n`. |
 | Section 7.3, the order of magnitude of `σ`, p. 174 | `page_174_order_of_magnitude_segments` | `σ(n) = Θ(n α(n))`, and `n α(n) / 6 ≤ σ(n) ≤ 70 n α(n)` for every `n`. |
+| Section 7.3, the complexity of a single cell, a theorem of Pollack, Sharir and Sifrony, p. 176 | `page_176_single_cell` | The largest number of vertices and edges on the boundary of a cell of `n` segments in the plane is `O(n α(n))`. |
+| Section 7.3, matrices without a given permutation matrix, the conjecture of Füredi and Hajnal, p. 177 | `page_177_furedi_hajnal` | Let `σ` be a permutation of `k` elements. A matrix of zeros and ones with `n` rows and `n` columns that has no rows `r_1 < … < r_k` and columns `s_1 < … < s_k` with ones at all the positions `(r_u, s_{σ(u)})` has at most `2 k⁴ C(k², k) n` ones (Marcus and Tardos). |
+| Section 7.3, a theorem of Klazar, p. 177 | `page_177_klazar` | If the matrices with `m` rows and `m` columns that do not contain the permutation matrix of `σ` have at most `c m` ones, for all `m`, there are at most `15^{2cn}` permutations of `n` elements that do not contain `σ`. |
+| Section 7.3, permutations that avoid a pattern, the conjecture of Stanley and Wilf, p. 177 | `page_177_stanley_wilf` | For every `k` there is a number `C`, namely `15^{4 k⁴ C(k², k)}`, such that for every permutation `σ` of `k` elements and all `n` at most `C^n` permutations of `n` elements do not contain `σ` (Marcus and Tardos). |
+| Exercise 7.3.1 (c), a single cell, p. 177 | `exercise_7_3_1_c` | The boundary of a cell of `n` segments in the plane contains at most `3 λ_3(4n) + 38 n` vertices and edges, and at most `2558 n α(n)`. The segments are arbitrary, and the boundary need not be connected. |
 | Section 7.4, the numbers `ψ(m, n)`, p. 178 | `page_178_decomposable` | `ψ(m, n)` is the largest length of a Davenport–Schinzel sequence of order `3` over `n` symbols that is the concatenation of at most `m` words without repeated symbols. It is at most `m n`. |
 | 7.4.1 Lemma, p. 178 | `lemma_7_4_1` | Every Davenport–Schinzel sequence of order `3` over `n` symbols is the concatenation of at most `2 n - 1` words without repeated symbols. Consequently `λ_3(n) = ψ(2 n, n)`. |
 | 7.4.2 Proposition, p. 179 | `proposition_7_4_2` | If `m = m_1 + ⋯ + m_p`, then there is a partition `n = n_1 + ⋯ + n_p + N` with `ψ(m, n) ≤ 4 m + 4 N + ψ(p, N) + ∑ k, ψ(m_k, n_k)`. |
@@ -477,12 +534,13 @@ Davenport–Schinzel sequences, lower envelopes of segments and of curves in the
 | Section 7.7, the minimization diagram, p. 191 | `page_191_minimization_diagram` | The set `M_i` of the points `x` for which the lowest point above `x` of the union of finitely many algebraic surface patches exists and belongs to the `i`-th patch is semialgebraic. |
 | Section 7.7, Voronoi diagrams, p. 192 | `page_192_voronoi` | The Voronoi diagram of sets `s_1, …, s_n` in a metric space is the minimization diagram of the graphs of the functions `x ↦ dist(x, s_i)`. |
 
-**Not formalized:** the complexity of a single cell (pp. 165 and 176); the realization of
-Davenport–Schinzel sequences by curves (p. 167); the quoted upper bound for λ_3 with the constant 2, the
-bounds for λ_s with s ≥ 4, generalized sequences, path compression, and geometric graphs and permutations
-with forbidden patterns (pp. 174–177); the quoted bounds of order n² α(n) for triangles and n^(d−1) α(n)
-for simplices (p. 186); the proof of 7.6.1 by charging (pp. 187–189); the quoted results 7.7.1 and 7.7.2
-and those on pp. 191–194; the exercises that are not in the table.
+**Not formalized:** a single cell for curves with at most `s` common points of any two (p. 176); the
+realization of Davenport–Schinzel sequences by curves (p. 167); the quoted upper bound for λ_3 with the
+constant 2, the bounds for λ_s with s ≥ 4, generalized sequences, path compression, geometric graphs with
+forbidden patterns, and matrices with other forbidden patterns of ones (pp. 174–177); the quoted bounds
+of order n² α(n) for triangles and n^(d−1) α(n) for simplices (p. 186); the proof of 7.6.1 by charging
+(pp. 187–189); the quoted results 7.7.1 and 7.7.2 and those on pp. 191–194; the exercises that are not in
+the table.
 
 ### Chapter 8: Intersection patterns of convex sets
 
@@ -496,7 +554,10 @@ The fractional Helly theorem, the colorful Carathéodory theorem, and the theore
 | 8.1.2 Lemma, p. 196 | `lemma_8_1_2` | The lexicographically smallest point of a nonempty intersection of the compact convex sets `F_i`, `i ∈ I`, in `ℝ^d` is also that of the intersection of at most `d` of these sets. |
 | Section 8.1, nerves, collapsibility and Leray complexes, p. 197 | `page_197_nerves` | The nerve of a family of sets is a simplicial complex. The definitions of `d`-collapsible complexes, by elementary `d`-collapses, and of `d`-Leray complexes, by the homology of the induced subcomplexes. |
 | Section 8.1, Wegner's theorem, p. 197 | `page_197_wegner` | The nerve of finitely many convex sets in `ℝ^d` is `d`-collapsible, and every `d`-collapsible complex is `d`-Leray, over every commutative ring. |
+| Section 8.1, the exact form of the fractional Helly theorem, p. 197 | `page_197_exact_form` | Let `d ≤ m ≤ n`. If at most `m` of `n` convex sets in `ℝ^d` have a common point, then at most `C(n, d+1) - C(n-m+d, d+1)` of the `(d + 1)`-tuples are intersecting. For `n - m + d` hyperplanes in general position and `m - d` copies of `ℝ^d` equality holds, and for `d ≥ 1` there are such hyperplanes. |
+| Section 8.1, the theorem of Eckhoff and Kalai, p. 197 | `page_197_eckhoff_kalai` | Let `d ≥ 1`, let `f_0, f_1, …` be natural numbers, almost all `0`, and let `h_k = f_k` for `k < d` and `h_k = ∑_j (-1)^j C(k+j-d, j) f_(k+j)` for `k ≥ d`. The following are equivalent: (1) `h_k ≥ 0` for all `k`, `∂_(k+1)(h_k) ≤ h_(k-1)` for `1 ≤ k < d`, and `∂_d(h_k) ≤ h_(k-1) - h_k` for `k ≥ d`, where `∂_r(m)` is the bound of Kruskal and Katona for the shadow of `m` sets with `r` elements; (2) `f` is the f-vector of the nerve of finitely many convex sets in `ℝ^d`; (3) the same with nonempty compact convex sets; (4) `f` is the f-vector of a finite `d`-collapsible complex; (5) `f` is the f-vector of a finite complex that is `d`-Leray over a given field. |
 | Exercise 8.1.1, p. 198 | `exercise_8_1_1` | Every nonempty compact set in `ℝ^d` has a unique lexicographically smallest point. |
+| Section 8.1, the upper bound theorem for families of convex sets, p. 198 | `page_198_upper_bound_theorem` | Let `d ≤ r ≤ n`. If no `r + 1` of `n` convex sets in `ℝ^d` have a common point, then the number of intersecting `(k + 1)`-tuples is at most the sum of `C(r-d, k+1-j) C(n-r+d, j)` over `j ≤ min(d, k + 1)`. Equality holds for `n - r + d` hyperplanes in general position and `r - d` copies of `ℝ^d`. |
 | 8.2.1 Theorem, the colorful Carathéodory theorem, p. 199 | `theorem_8_2_1` | Let `M_1, …, M_{d+1}` be finite sets in `ℝ^d` whose convex hulls contain `0`. Then there are points `z_i ∈ M_i` such that `0` lies in the convex hull of `z_1, …, z_{d+1}`. The sets `M_i` need not be disjoint. |
 | 8.3.1 Theorem, Tverberg's theorem, p. 200 | `theorem_8_3_1` | Every set of at least `(d + 1) (r - 1) + 1` points in `ℝ^d` contains `r` pairwise disjoint subsets whose convex hulls have a common point. |
 | Section 8.3, the lower bound, p. 200 | `page_200_lower_bound` | For `d ≥ 1` and `r ≥ 1` there are `(d + 1) (r - 1)` points in `ℝ^d` without `r` pairwise disjoint subsets whose convex hulls have a common point. |
@@ -508,15 +569,18 @@ The fractional Helly theorem, the colorful Carathéodory theorem, and the theore
 | 8.3.3 Theorem, the colored Tverberg theorem, p. 203 | `theorem_8_3_3` | For all `d` and `r ≥ 2` there is a number `t` such that for any `d + 1` pairwise disjoint color classes with `t` points each in `ℝ^d` there are `r` pairwise disjoint rainbow sets whose convex hulls have a common point; `t = 2 r - 2` has this property. |
 | Section 8.3, the numbers `T_col(d, r)`, the plane, p. 203 | `HasRainbowTverbergSets`, `coloredTverbergNumber`, `page_203_plane` | `T_col(d, r)` is the smallest `t` such that any `d + 1` color classes of `t` points in `ℝ^d` have `r` pairwise disjoint rainbow sets whose convex hulls have a common point. In the plane `T_col(2, r) = r`. |
 | Section 8.3, bounds for `T_col(d, r)`, p. 203 | `page_203_bounds` | For all `d` and `r ≥ 2` one has `T_col(d, r) ≤ 2 r - 2`, and so `T_col(d, r) ≤ 2 r - 1`. If `r` or `r + 1` is a prime number and `d ≥ 1`, then `T_col(d, r) = r`. |
+| Section 8.3, Tverberg partitions and edge colorings, pp. 204–205 | `page_204_edge_colorings`, `page_204_components` | Let `G` be a finite graph in which all vertices have degree `3`, and let `X ⊆ ℝ^V` be the set of the points `e_u + e_v` for the edges `uv`. If `G` is connected, then its edges can be colored by three colors if and only if `X` has a Tverberg `3`-partition. In general `X` has such a partition if and only if the edges of some component of `G` can be colored by three colors. |
 | Section 8.3, two rainbow sets, a theorem of Lovász, p. 205 | `page_205_two` | `T_col(d, 2) = 2` for `d ≥ 1`. |
 | Section 8.3, the bound of Vučić and Živaljević, p. 205 | `page_205_many_partitions` | For a prime number `r` and `(d+1)(r-1) + 1` points in `ℝ^d` there are at least `(1/(r-1)!) (r/2)^((d+1)(r-1)/2)` partitions of the set of indices into `r` nonempty sets such that the convex hulls of the corresponding points have a common point. The points need not be in general position. |
 | Section 8.3, divisible points and halfspaces, p. 205 | `page_205_halfspaces` | Every closed halfspace that contains an `r`-divisible point of `X` contains at least `r` points of `X`. |
 | Section 8.3 and Exercise 8.3.6, pp. 205–206 | `page_205_centerpoints` | For `r = ⌈∣X∣/(d+1)⌉`, Tverberg's theorem gives `r`-divisible points of a nonempty finite set `X ⊆ ℝ^d`, and each of them is a centerpoint of `X`. |
+| Section 8.3, many points in every halfspace, a result of Avis, p. 205 | `page_205_avis` | For `d ≥ 3` and `r ≥ 2` there are finite sets `X ⊆ ℝ^d` with arbitrarily many points and a point `x` that is not `r`-divisible, although every closed halfspace that contains `x` contains at least `r` points of `X`. |
+| Section 8.3, divisible points in the plane, p. 205 | `page_205_plane`, `page_205_pentagon` | For a set `X` of at least `3r` points in the plane, `x` is `r`-divisible if and only if every closed halfplane that contains `x` contains at least `r` points of `X`. For five points and `r = 2` the two properties are not equivalent. |
 
-**Not formalized:** the exact form of the fractional Helly theorem and the upper bound theorem for families of
-convex sets (pp. 197–198); the theorem of Eckhoff and Kalai (p. 197); the remarks on algorithms (pp. 199 and
-201) and on the minimum of a generic linear function (p. 196); the quoted results and the open questions on
-Tverberg partitions (pp. 203–205); the exercises that are not in the table.
+**Not formalized:** the remarks on algorithms (pp. 199 and 201) and on the minimum of a generic linear
+function (p. 196); the other quoted results and the open questions on Tverberg partitions, among them
+that it is NP-complete to decide whether there is a `3`-partition (pp. 203–205); the exercises that are
+not in the table.
 
 ### Chapter 9: Geometric selection theorems
 
@@ -575,9 +639,13 @@ Transversals and packings with their fractional forms, epsilon nets, weak epsilo
 | 10.1.2 Proposition, duality of linear programming, p. 233 | `proposition_10_1_2` | If `P = {x ≥ 0, Ax ≥ b}` and `D = {y ≥ 0, yA ≤ c}` are not empty, then the minimum of `cx` over `P` and the maximum of `yb` over `D` are attained and equal. This holds over every linearly ordered field. |
 | Section 10.1, finitely many sets on an infinite ground set, p. 234 | `page_234_infinite_ground_set` | For finitely many nonempty subsets `U i` of an arbitrary set `X` there is a finite set `Y ⊆ X`, with one point from every class of points that lie in the same sets `U i`, such that the traces on `Y` are nonempty and have the same fractional transversal number and the same fractional packing number. |
 | Section 10.1, the intervals `[i, ∞)`, p. 234 | `page_234_intervals` | For the intervals `[i, ∞)`, `i = 1, 2, …`, the largest size of a fractional packing with finitely many nonzero weights is `1`, but no weights on finitely many points, and no finite Borel measure on the line, give every interval at least the weight `1`. |
+| Section 10.1, fractional numbers of infinite families, pp. 234–235 | `page_234_infinite_families` | For an arbitrary family of nonempty sets `ν*` is defined with weights in `[0, 1]` on finitely many members, and `τ*` is the infimum of `μ(X)` over the Borel measures `μ` that give every member at least the measure `1`. |
 | Section 10.1, Kőnig's edge-covering theorem, p. 235 | `page_235_koenig` | `ν(F) = τ(F)` for the system `F` of the edges of a finite bipartite graph. The vertices are divided into two classes, and every edge has exactly one vertex in each class. |
 | Section 10.1, Aharoni's theorem, p. 235 | `page_235_aharoni` | `τ(F) ≤ 2 ν(F)` for every finite tripartite 3-uniform hypergraph. The vertices are divided into three classes, and every edge has exactly one vertex in each class. This is the case `k = 3` of Ryser's conjecture. |
 | Section 10.1, compact sets of measure `1/2`, p. 235 | `page_235_compact_sets` | For the compact subsets of `[0, 1]` of Lebesgue measure `1/2` every fractional packing with finitely many nonzero weights has size at most `2`. Every finite set of points is disjoint from some member, so no fractional transversal has weights on finitely many points only. |
+| Section 10.1, duality in compact spaces, a theorem of Kalai and Matoušek, p. 235 | `page_235_compact_duality` | For every family of closed sets in a compact Hausdorff space `ν* = τ*`. If this number is finite, then `τ*` is attained by a regular Borel measure. |
+| Section 10.1, the greedy algorithm for set covers, a theorem of Chvátal and Lovász, pp. 235–236 | `page_236_set_cover` | If a finite set `X` is covered by `k` sets of a system, then the greedy algorithm finds a cover with at most `(1 + ln ∣X∣) k` sets. |
+| Section 10.1, the greedy bound, and Exercise 10.1.4(b), p. 236 | `page_236_greedy` | For finitely many nonempty sets of maximum degree `Δ` the greedy algorithm finds a transversal with at most `τ* (1 + 1/2 + ⋯ + 1/Δ) ≤ τ* (1 + ln Δ)` points. |
 | 10.2.1 Definition, p. 237 | `definition_10_2_1` | Let `F` be a system of subsets of a finite set `X`. A set `N ⊆ X` is an `ε`-net for `F` if it meets all members with at least `ε ∣X∣` elements. |
 | 10.2.2 Definition, p. 237 | `definition_10_2_2` | A set `N` is an `ε`-net for the system `F` with respect to the probability measure `μ` if it meets all members of measure at least `ε`; the same for nonnegative weights on finitely many points. |
 | 10.2.3 Definition, the Vapnik–Chervonenkis dimension, p. 238 | `HasVCDimLE`, `definition_10_2_3` | The dimension is at most `d` if every finite shattered set has at most `d` elements. For a finite system of finite sets this is `Finset.vcDim` of Mathlib. The dimension is infinite if and only if there are shattered sets of every finite size. |
@@ -609,6 +677,7 @@ Transversals and packings with their fractional forms, epsilon nets, weak epsilo
 | Section 10.5, the condition `q ≥ d + 1`, p. 256 | `page_256_hyperplanes` | For `d ≥ 1` and every `n` there are `n` hyperplanes in `ℝ^d` that satisfy the `(d, d)`-condition, and every transversal of them has at least `n/d` points. |
 | Section 10.5, sets of large measure, p. 256 | `page_256_measure` | Measurable sets of measure more than `1/2` for a probability measure satisfy the `(4, 3)`-condition, and those of measure more than `c` satisfy the `(p, 3)`-condition if `pc ≥ 2`. Conversely, for every finite family of nonempty convex sets in the plane with the `(4, 3)`-condition there is a probability measure on finitely many points for which all members have measure at least `1/105`. |
 | 10.5.2 Lemma, bounded `ν*`, p. 256 | `lemma_10_5_2` | For a finite family of nonempty convex sets in `ℝ^d` with the `(p, d + 1)`-condition, `p ≥ d + 1`, the number `ν*` is at most `(d + 1) C(d (p - 1) + 1, d + 1)`. |
+| Section 10.5, exact values, a theorem of Hadwiger and Debrunner, and Exercise 10.5.2, p. 256 | `page_256_exact_values` | If `p ≥ q ≥ d + 1` and `p (d - 1) < (q - 1) d`, where `d ≥ 1`, then `HD_d(p, q) = p - q + 1`. |
 | Section 10.5, the bound from the fractional Helly theorem alone, p. 258 | `page_258_logarithm` | `n` nonempty convex sets in `ℝ^d` with the `(p, d + 1)`-condition, `p ≥ d + 1`, have a transversal of at most `C ln n + 1` points, where `C = (d + 1) C(d (p - 1) + 1, d + 1)`; the points are chosen one after another. |
 | Section 10.6, the general scheme, p. 259 | `page_259_scheme` | If a fractional Helly theorem and a bound of `τ` in terms of `τ*` hold for a class of sets, both of them hypotheses of the statement, then the class satisfies a `(p, q)`-theorem. |
 | 10.6.1 Theorem, the `(p, q)`-theorem for hyperplane transversals, in the plane, p. 259 | `theorem_10_6_1_plane` | For every `p ≥ 3` there is a number `C` such that for every finite family of nonempty convex sets in the plane, among any `p` of which there are three with a line transversal, at most `C` lines are enough to meet all sets. |
@@ -618,12 +687,11 @@ Transversals and packings with their fractional forms, epsilon nets, weak epsilo
 | Section 10.6, transversal numbers for lines, p. 261 | `page_261_transversal_numbers` | For finite families of nonempty convex sets in the plane the least number of lines that meet all sets is at most `K (τ*)²`, where `τ*` is the fractional transversal number for lines. |
 | Section 10.6, transversal numbers and fractional Helly theorems, in part, p. 262 | `page_262_leray` | Finite families with a `d`-Leray nerve have a fractional Helly property for `(d + 1)`-tuples (Alon, Kalai, Matoušek and Meshulam). A class of sets with a fractional Helly property and a selection property satisfies a `(p, q)`-theorem; the quoted theorem has instead a fractional Helly property for the intersections of members. |
 
-**Not formalized:** the duality of fractional transversals and packings for closed sets in compact spaces (pp.
-234–235); the greedy bound (p. 236); the quoted results on the constant in 10.2.4, on lower bounds and on
-ε-approximations (pp. 239–243); the quoted results on art galleries (pp. 247–250); the quoted bounds for weak
-epsilon nets (pp. 253–254); the quoted values and bounds for `(p, q)`-problems (pp. 256, 258); 10.6.1 in
-dimension `d ≥ 3` (p. 259); that a fractional Helly property of all intersections of members is enough for a
-`(p, q)`-theorem (p. 262); the other quoted results; the exercises.
+**Not formalized:** the quoted results on the constant in 10.2.4, on lower bounds and on ε-approximations
+(pp. 239–243); the quoted results on art galleries (pp. 247–250); the quoted bounds for weak epsilon nets
+(pp. 253–254); the quoted bounds for `(p, q)`-problems (p. 258); 10.6.1 in dimension `d ≥ 3` (p. 259);
+that a fractional Helly property of all intersections of members is enough for a `(p, q)`-theorem (p.
+262); the other quoted results; the exercises that are not in the table.
 
 ### Chapter 11: Attempts to count k-sets
 
@@ -648,9 +716,12 @@ dimension `d ≥ 3` (p. 259); that a fractional Helly property of all intersecti
 | Section 11.1, the average level, p. 267 | `page_267_average_level` | A simple arrangement of `n ≥ D` hyperplanes in `ℝ^D`, `D ≥ 1`, has `C(n, D)` vertices, all of level at most `n-D`. The average of the numbers of vertices of the levels `0, …, n-D` is `C(n, D-1)/D`, and the average over the levels `0, …, n` is at most `n^{D-1}`. |
 | Section 11.1, the average number of `k`-facets, p. 267 | `page_267_average_k_facets` | For a set `X` of `n ≥ d` points in general position in `ℝ^d`, `d ≥ 1`, the sum of `KFAC(X, k)` over `k = 0, …, n-d` is `2 C(n, d)`, and the average is `2 C(n, d-1)/d`. |
 | 11.1.1 Theorem, the theorem of Agarwal, Aronov, Chan and Sharir, p. 267 | `theorem_11_1_1` | If `HFAC_d(n) = O(n^{d-c})` for a constant `c > 0`, then there is a constant `C` such that `KFAC_d(n, k) ≤ C n^⌊d/2⌋ (k+1)^{⌈d/2⌉-c}` for all `n` and `k`. |
+| Section 11.1, the lower bound for `k`-facets, p. 267 | `page_267_lower_bound` | For `d ≥ 1`, `k ≤ n/2` and `k ≤ n-d` it is `KFAC_d(n, k) ≥ c n^⌊d/2⌋ (k+1)^(⌈d/2⌉-1)` with `c = 1/((2d)^⌊d/2⌋ ⌊d/2⌋! (⌈d/2⌉-1)!)`. The upper bound is `12 (k+1)` times the same product of powers. |
+| Section 11.1, the condition for the lower bound, p. 267 | `page_267_condition` | `KFAC_d(n, k) = 0` for `k > n-d`. For example, `KFAC_3(3, 1) = 0`. |
 | Section 11.1, bounds for planar `k`-sets and `k`-edges, p. 269 | `page_269_planar_bounds` | A set of `n` points in general position in the plane has at most `8 (k + 1)^(1/3) n` directed `k`-edges and, for `1 ≤ k < n`, at most `8 k^(1/3) n` subsets of `k` points that are cut off by a line. This is the bound of Dey. It implies the bounds `8 (k + 1)^(1/2) n` and `8 k^(1/2) n` of Lovász and of Erdős, Lovász, Simmons and Straus. |
 | 11.1.1, the constants of the proof, p. 269 | `page_269_constant` | For every `d` there is a constant `C` such that for all `c ≥ 0` and `B` the bound `HFAC_d(n) ≤ B n^{d-c}` for all `n` implies `KFAC_d(n, k) ≤ C B n^⌊d/2⌋ (k+1)^{⌈d/2⌉-c}` for all `n` and `k`. |
 | Section 11.1, bounds in every dimension, p. 270 | `page_270_every_dimension` | For every `d ≥ 1` there are a natural number `s` with `1 ≤ s ≤ (2d-1)^d` and a constant `C` such that `HFAC_d(n) ≤ C n^{d-1/s}` and `KFAC_d(n, k) ≤ C n^⌊d/2⌋ (k+1)^{⌈d/2⌉-1/s}` for all `n` and `k`. |
+| Section 11.1 and Exercise 11.3.2, `k`-edges for several values of `k`, p. 270 | `page_270_several_levels` | For `n` points in general position in the plane and a finite set `K` of positive integers, the number of the directed `k`-edges with `k ∈ K` is at most `12 n (∑ k)^(1/2)` and at most `11 n (∣K∣ ∑ k)^(1/3)`, with sums over `k ∈ K`. |
 | Exercise 11.1.1, p. 272 | `exercise_11_1_1` | `KFAC_d(n, k) ≤ 2 HFAC_d(2n + d)` for all `d`, `n` and `k`. |
 | Exercise 11.1.2, p. 272 | `exercise_11_1_2_topmost`, `exercise_11_1_2` | In a simple arrangement every vertex is the topmost point of exactly one cell, for every generic height. For points in general position in `ℝ^d`, `d ≥ 1`, the number of `k`-facets is at most twice the sum of the numbers of `j`-sets for `k ≤ j ≤ k + d - 1`. |
 | Section 11.2, vertices of the middle level on a line, p. 273 | `page_273_middle_vertices` | In an arrangement of `2k + 2` nonvertical lines in general position in the plane every line contains a vertex of the middle level, which is the level `k`. The number of these vertices on a line is odd. |
@@ -665,6 +736,7 @@ dimension `d ≥ 3` (p. 259); that a fractional Helly property of all intersecti
 | 11.3.2 Corollary, the Lovász lemma, p. 278 | `corollary_11_3_2` | Let `n` points in `ℝ^d` be in general position. A line that is not parallel to any halving facet meets the relative interiors of at most `C(n, d-1) ≤ n^{d-1}` halving facets, and of at most `C(n, d-1)/2` if `d ≥ 2`. |
 | 11.3.3 Theorem for `d = 2`, p. 279 | `theorem_11_3_3_plane` | A set of `n` points in general position in the plane has at most `4 n^(3/2)` halving edges. |
 | 11.3.3 Theorem, p. 279 | `theorem_11_3_3` | Let `d ≥ 2`, and let `s > 0` be an exponent for which the second selection lemma 9.2.1 holds in dimension `d-1`. Then `HFAC_d(n) = O(n^{d-1/s})`. |
+| Section 11.3 and Exercise 11.3.4 (d), balanced lines, p. 280 | `IsBalancedLine`, `page_280_balanced_lines` | A line is balanced if it contains exactly one red and one blue point and if on each side the number of the red points is equal to the number of the blue points. For disjoint sets of `n` red and `n` blue points in the plane, no three of all points on a line, there are at least `n` balanced lines. |
 | 11.4.1 Theorem, the theorem of Dey, p. 283 | `halvingEdges`, `theorem_11_4_1` | A set of `n` points in general position in the plane has at most `4 (n/2)^(1/3) n ≤ 4 n^(4/3)` halving edges, that is, pairs of points of the set such that the line through them has the same number of points of the set on both sides. |
 | Section 11.4, the graph of halving edges, p. 283 | `page_283_halving_graph` | For a finite set `X` in the plane two points are adjacent in `halvingGraph` if and only if they are the ends of a halving edge of `X`. |
 | 11.4.2 Theorem with the identity (11.2), p. 283 | `theorem_11_4_2` | For an even number `n` of points in general position in the plane, `cr(X) + ∑_x C((deg x + 1)/2, 2) = C(n/2, 2)`. Here `deg x` is the number of halving edges at `x`, and `cr(X)` is the number of pairs of halving edges that cross. |
@@ -676,15 +748,15 @@ dimension `d ≥ 3` (p. 259); that a fractional Helly property of all intersecti
 | Section 11.4, the point that passes over a segment, p. 284 | `page_284_passing_point` | In every mutation in the plane one of the three points passes over the segment between the other two points. This is the point that lies between the other two at the moment of collinearity. |
 | Section 11.4, the types of mutations, p. 285 | `page_285_types` | Let `z` pass over the segment between `x` and `y`. The halving edge `{x, y}` is replaced by `{x, z}` and `{y, z}`, or conversely, or there is no halving edge between the three points and the graph and the number of crossings do not change. |
 | Section 11.4, the changes in a mutation, p. 285 | `page_285_changes` | Let `z`, of degree `2r+1`, pass over the halving edge `{x, y}`, for an even number of points. Then `deg z` increases by `2`, the other degrees do not change, and `cr(X)` decreases by `r+1`. |
+| Sections 11.1 and 11.4, halving triangles in space, p. 286 | `page_286_halving_triangles` | Any `n` points in general position in `ℝ³` have at most `60 n^(5/2)` halving triangles, so `HFAC_3(n) ≤ 60 n^(5/2)`, and `KFAC_3(n, k) ≤ C n (k+1)^(3/2)` with an absolute constant `C`. |
 | Section 11.4, convex and concave chains, pp. 287–288 | `page_288_chains` | The halving edges of `n = 2m` points in general position can be divided into at most `n/2` classes, each on the graph of a convex function, and also into at most `n/2` classes on graphs of concave functions. So at most `n²/2` ordered pairs of halving edges cross. |
 
-**Not formalized:** the lower bound for the number of `k`-facets from cyclic polytopes (p. 267); halving
-triangles in space (pp. 286–288); the quoted results on pp. 269–271, 280 and 285–286, among them the exact
-maxima for small `n`; the exercises that are not in the table.
+**Not formalized:** the other quoted results on pp. 269–271, 280 and 285–286, among them the exact maxima
+for small `n`; the exercises that are not in the table.
 
 ### Chapter 12: Two applications of high-dimensional polytopes
 
-Parameters of graphs, perfect graphs with the polytope `P(G)`, and matching polytopes. The inequalities of Brunn and Minkowski and of Prékopa and Leindler. Order polytopes, and sorting of partially ordered sets.
+Parameters of graphs, perfect graphs with the polytope `P(G)`, and matching polytopes. The inequalities of Brunn and Minkowski and of Prékopa and Leindler. Order polytopes and chain polytopes, and sorting of partially ordered sets.
 
 | Item | Lean | Statement |
 | --- | --- | --- |
@@ -716,25 +788,31 @@ Parameters of graphs, perfect graphs with the polytope `P(G)`, and matching poly
 | Section 12.3, sorting by efficient comparisons, p. 303 | `page_303_sorting` | If 12.3.1 holds with a constant `0 < δ < 1` for the partial orderings of a finite set, then each of them can be sorted with at most `⌈log_{1/(1-δ)} e(r)⌉` comparisons. This holds with `δ = e⁻²`, and `6 log₂ e(r)` comparisons are enough. |
 | Section 12.3, the constant `1/3`, p. 303 | `page_303_one_third` | The ordering of three elements with one relation has three linear extensions. For it the statement of 12.3.1 holds with the number `δ` if and only if `δ ≤ 1/3`. |
 | 12.3.2 Definition, the order polytope, p. 303 | `definition_12_3_2` | The points `x ∈ [0, 1]^X` with `x_a ≤ x_b` for all `a ≤ b`. This set is compact and convex, and it is the convex hull of a finite set. |
+| 12.3.1 Theorem with the constant of the book, p. 303 | `theorem_12_3_1_constant` | If `r` is not linear, then there are elements `a` and `b` with `δ ≤ e(r + (a, b)) / e(r) ≤ 1 - δ`, where `δ = 1/(2e) ≈ 0.184`. |
+| Section 12.3, sorting with the constant of the book, p. 303 | `page_303_sorting_constant` | Every partial ordering `r` of a finite set can be sorted with at most `⌈log_{1/(1-δ)} e(r)⌉` comparisons, where `δ = 1/(2e)`, and with at most `⌈(7/2) log₂ e(r)⌉` comparisons. |
 | 12.3.3 Observation, the vertices of the order polytope, p. 304 | `observation_12_3_3` | The vertices are the characteristic vectors of the up-sets, and the order polytope is their convex hull. |
 | 12.3.4 Observation, the volume of the order polytope, p. 304 | `observation_12_3_4_i`, `observation_12_3_4_ii` | For a linear ordering of `n` elements the order polytope is the convex hull of `n + 1` affinely independent points and has the volume `1 / n!`. For a partial ordering `r` the simplices of the linear extensions cover the order polytope and have disjoint interiors, and the volume is `e(r) / n!`. |
 | Section 12.3, heights, pp. 304–305 | `page_305_height` | The position of `a` in a linear ordering is the number of the elements `x ≤ a`. The height of `a` in a partial ordering is the mean of its positions in the linear extensions. |
 | 12.3.5 Lemma, the centre of gravity of the order polytope, p. 305 | `lemma_12_3_5` | The centre of gravity has the coordinates `h(a) / (n + 1)`, where `h(a)` is the height of `a`. |
 | Section 12.3 and Exercise 12.3.1, close heights, p. 305 | `page_305_close_heights` | If `r` is not linear, then there are two different elements whose heights differ by less than `1`. Any two such elements are incomparable and satisfy the inequalities of 12.3.1 with `δ = e⁻²`. |
 | Section 12.3, the two parts of the order polytope, p. 305 | `page_305_slices` | The hyperplane `x_a = x_b` divides the order polytope of `r` into those of `r + (a, b)` and `r + (b, a)`. |
+| Section 12.3, close heights with the constant of the book, p. 305 | `page_305_close_heights_constant` | Any two different elements whose heights differ by less than `1` satisfy the inequalities of 12.3.1 with `δ = 1/(2e)`. |
+| Section 12.3, a hyperplane near the centre of gravity, pp. 305–308 | `page_306_convex_bodies` | Let `P` be a compact convex set of dimension `n` and `φ` a linear form that maps `P` onto `[-1, 1]` and whose value at the centre of gravity of `P` has absolute value at most `1/(n + 1)`. The hyperplane `{φ = 0}` divides `P` into two parts, and each of them has at least the part `1/(2e)` of the volume. |
+| Section 12.3, the chain polytope, p. 309 | `page_309_chain_polytope` | The convex hull of the characteristic vectors of the antichains of a finite partially ordered set is the polytope of the independent sets of the comparability graph. It consists of the points with nonnegative coordinates whose sums over chains are at most `1`. The comparability graph is perfect. |
+| Section 12.3, the volume of the chain polytope, p. 309 | `page_309_volume` | The chain polytope of a partial ordering `r` of `n` elements has the volume `e(r) / n!` of the order polytope. There is a bijection of `ℝ^n` that preserves the volume and maps the order polytope onto the chain polytope. |
 
 **Not formalized:** the other direction of the strong perfect graph conjecture, which is a theorem of
-Chudnovsky, Robertson, Seymour and Thomas (p. 291), the remarks on computational complexity and algorithms and
-the function `ϑ` of Lovász (pp. 290–293), the theorem of Edmonds that the odd set inequalities describe the
-matching polytope of every graph, and totally unimodular matrices (p. 294); Lemma 12.2.3 and the proof of 12.2.2
-with brick sets (pp. 298–300), since 12.2.2 is proved here with the Prékopa–Leindler inequality; mixed volumes
-(p. 301); 12.3.1 with the constant `1/(2e)` of the book (pp. 303–308) and with the larger constants that are
-quoted, Fredman's bound, algorithms for the volume and for sorting, the chain polytope and the graph entropy
-(pp. 308–309); the other exercises.
+Chudnovsky, Robertson, Seymour and Thomas (p. 291), the remarks on computational complexity and
+algorithms and the function `ϑ` of Lovász (pp. 290–293), the theorem of Edmonds that the odd set
+inequalities describe the matching polytope of every graph, and totally unimodular matrices (p. 294);
+Lemma 12.2.3 and the proof of 12.2.2 with brick sets (pp. 298–300), since 12.2.2 is proved here with the
+Prékopa–Leindler inequality; mixed volumes (p. 301); 12.3.1 with the larger constants that are quoted (p.
+308), Fredman's bound, algorithms for the volume and for sorting, and the graph entropy (pp. 308–309);
+the other exercises.
 
 ### Chapter 13: Volumes in high dimension
 
-Volumes of balls, nets on the sphere, sections of the cube, polytopes with few vertices in a ball, and simplices in a ball and about a ball; ellipsoids and John's lemma, and a parallelotope around a convex body.
+Volumes of balls, nets on the sphere, sections of the cube, polytopes with few vertices in a ball, and simplices in a ball and about a ball; intersections of slabs and the Blaschke–Santaló inequality; ellipsoids and John's lemma, and a parallelotope around a convex body.
 
 | Item | Lean | Statement |
 | --- | --- | --- |
@@ -747,6 +825,8 @@ Volumes of balls, nets on the sphere, sections of the cube, polytopes with few v
 | Section 13.1, sections of the ball of volume `1`, p. 313 | `page_313_ball_sections` | In `ℝ^(n+1)` all sections of the ball of volume `1` by hyperplanes through its centre have the same `n`-dimensional volume `s_n`, and `s_n` tends to `√e`. |
 | Section 13.1, the vectors `±e_i`, p. 313 | `page_313_basis_dense` | Every point of the unit sphere of `ℝ^n` is at distance at most `√(2 - 2 / √n)`, hence at most `√2`, from one of the `2 n` vectors `e_i` and `-e_i`. |
 | Section 13.1, nets in metric spaces, pp. 313–314 | `page_314_nets` | Let `η ≥ 0`. In a metric space every maximal set with distances greater than `η` is `η`-dense, and every set with distances greater than `η` is contained in a maximal one. |
+| Section 13.1, Ball's theorem on sections of the cube, p. 313 | `page_313_cube_sections` | The section of the unit cube `[0, 1]^n` by a hyperplane has `(n - 1)`-dimensional volume at most `√2`. For `n ≥ 2` there is a hyperplane for which the volume is `√2`. |
+| Section 13.1, the cube and a ball for the problem of Busemann and Petty, p. 313 | `page_313_cube_and_ball` | In every sufficiently high dimension there is a ball with centre `0` whose sections by hyperplanes through `0` all have larger volume than those of the cube `[-1/2, 1/2]^n`, while the volume of the ball is smaller than that of the cube. |
 | 13.1.1 Lemma, p. 314 | `lemma_13_1_1` | A set `N ⊆ S^(n-1)` is an `η`-net if the distances of its points are greater than `η` and `N` is maximal by inclusion with this property. For `0 < η ≤ 1` every subset of `S^(n-1)` with distances greater than `η` has at most `(4 / η)^n` points, so this holds for every `η`-net. Every point of the sphere is at distance at most `η` from every `η`-net, and `η`-nets exist. |
 | 13.2.1 Theorem, p. 315 | `theorem_13_2_1` | If a convex polytope `P` is contained in the unit ball `B` of `ℝ^n` and has at most `N` vertices, then `vol(P) / vol(B) ≤ (C ln(N/n + 1) / n)^(n/2)` with `C = 50`. |
 | Formula (13.1), p. 315 | `formula_13_1` | In the situation of 13.2.1, `vol(P) / vol(B) ≤ (C ln N / n)^(n/2)` with `C = 10`. |
@@ -761,6 +841,10 @@ Volumes of balls, nets on the sphere, sections of the cube, polytopes with few v
 | Section 13.2, the number `M(k - 1)`, p. 319 | `page_319_regular_simplex` | A `(k - 1)`-dimensional simplex in the unit ball of `ℝ^n` has at most the `(k - 1)`-dimensional volume `M(k - 1) = (k / (k - 1))^((k - 1)/2) √k / (k - 1)!`. |
 | Formula (13.2), p. 319 | `formula_13_2` | Let `P` be a convex polytope in the unit ball `B^n` with at most `N` vertices and `1 ≤ k ≤ n`. Then `vol(P) / vol(B^n)` is at most `C(N, k) M(k - 1) ρ(n, k)^(n - k + 1) vol(B^(n - k + 1)) / vol(B^n)`, with `M(k - 1)` as above and `ρ(n, k)` as in 13.2.3. |
 | Section 13.2, Vaaler's theorem, p. 320 | `page_320_vaaler` | The section of the cube `[-1, 1]^N` by a linear subspace `V` of dimension `n` has `n`-dimensional volume at least `2^n`. |
+| Section 13.2, slabs with normals of length at most `1`, p. 320 | `page_320_slabs` | Let `u_1, …, u_N` be vectors of `ℝ^n` of length at most `1`, and let `K` be the intersection of the slabs `{x ∣ ∣⟨u_i, x⟩∣ ≤ 1}`. Then `vol(B) / vol(K) ≤ ((C / n) ln(N/n + 1))^(n/2)` with `C = 12`, where `B` is the unit ball. |
+| Section 13.2, the bound of Ball and Pajor for slabs, p. 320 | `page_320_ball_pajor`, `page_320_ball_pajor_le_two`, `page_320_ball_pajor_cube` | Let `K` be the intersection of the slabs `{x ∣ ∣⟨u_i, x⟩∣ ≤ 1}` for vectors `u_1, …, u_N` of `ℝ^n`, `n ≥ 1`, and let `R = ((1/n) ∑ ‖u_i‖^p)^(1/p)`. Then `vol(K)^(1/n) ≥ 2 / (√(p/2) R)` for `p ≥ 2`, and `vol(K)^(1/n) ≥ 2 / R` for `1 ≤ p ≤ 2`. For the standard basis `R = 1` and `vol(K)^(1/n) = 2`, which is less than `2 / √(p/2)` for `p < 2`. |
+| Section 13.2, the Blaschke–Santaló inequality, p. 320 | `page_320_blaschke_santalo`, `page_320_blaschke_santalo_centroid`, `page_320_ball_volume` | Let `K` be a convex body in `ℝ^n` that is symmetric about the origin or has the origin as its centre of gravity. Then `vol(K) vol(K*) ≤ vol(B)²` for the polar body `K*` and the unit ball `B`. Moreover, `vol(B)² ≤ c₁^n / n!` with `c₁ = 2π`. |
+| Section 13.2, from slabs to polytopes, p. 320 | `page_320_slabs_and_polytopes`, `page_320_polytopes_in_balls` | If `K` is the intersection of the slabs `{x ∣ ∣⟨u_i, x⟩∣ ≤ 1}` and `P` is the convex hull of the points `u_i`, then `vol(P) vol(K) ≤ vol(B)²`. With the bound for slabs this gives 13.2.1 with `C = 12`. |
 | Section 13.2, the parallelotope algorithm, p. 321 | `page_321_parallelotope` | Let `K` be a compact convex set in `ℝ^n`, `n ≥ 1`, with interior points. One can choose vectors `v_1, …, v_n ≠ 0` and points `p_i, q_i ∈ K` where `⟨v_i, x⟩` has its minimum and its maximum on `K`, such that `v_i` is orthogonal to `q_j - p_j` for all `j < i`. For all such choices the `n` pairs of supporting hyperplanes bound a parallelotope `P`, the convex hull `Q` of the `2n` points satisfies `Q ⊆ K ⊆ P`, and `vol(P) ≤ n! vol(Q)`. |
 | Section 13.3, a polytope from a `1`-net, pp. 322–323 | `page_323_net` | Let `k ≥ 1`. If every point of the unit sphere of `ℝ^k` is at distance at most `1` from a finite subset `V` of the sphere, then `conv(V)` contains the ball of radius `1/2`. There is such a set `V` with at most `4^k` points. |
 | Section 13.3, polytopes that contain a large ball, p. 322 | `section_13_3` | For `n ≥ 2` and `2 n ≤ N ≤ 4^n` there is a polytope in the unit ball of `ℝ^n` that has `N` vertices and contains the ball of radius `c √(ln(N/n) / n)`, `c = 1/5`. |
@@ -782,14 +866,16 @@ Volumes of balls, nets on the sphere, sections of the cube, polytopes with few v
 | Section 13.4 and Exercise 13.4.3, the enclosing ellipsoid of smallest volume, p. 327 | `page_327_minimal_ellipsoid` | For every bounded set `X` in `ℝ^n` that is not contained in a hyperplane there is exactly one ellipsoid of smallest volume that contains `X`. |
 | Exercise 13.4.1, p. 328 | `exercise_13_4_1` | For a nonsingular matrix `A` the ellipsoid `A B^n` is the set of all `x` with `xᵀ B x ≤ 1`, where `B = (A Aᵀ)⁻¹` is positive definite. There is an orthogonal matrix `T` such that `T B Tᵀ` is diagonal with entries `λ_i > 0`, and `T` takes the ellipsoid to `∑ λ_i x_i² ≤ 1`, with the semiaxes `λ_i^(-1/2)`. |
 
-**Not formalized:** the quoted results on volumes and on algorithms for the volume (pp. 313, 316–317, 320–322),
-among them the bound `(c n / log n)^n` for deterministic algorithms; the quoted results on the computation of
-ellipsoids (p. 327); the inequality for the volumes in Exercise 13.4.3(b) as a separate statement; the other
-exercises.
+**Not formalized:** the quoted answer to the problem of Busemann and Petty in each dimension (p. 313); the
+inverse Blaschke–Santaló inequality (pp. 317, 320–321); the quoted results on polytopes in `ℓ_p`-balls
+and on the approximation of the ball by polytopes (pp. 320–321); the quoted results on algorithms for the
+volume (pp. 316–317, 320–322), among them the bound `(c n / log n)^n` for deterministic algorithms; the
+quoted results on the computation of ellipsoids (p. 327); the inequality for the volumes in Exercise
+13.4.3(b) as a separate statement; the other exercises.
 
 ### Chapter 14: Measure concentration and almost spherical sections
 
-Measures on the sphere, measure concentration on the sphere, for the Gaussian measure, for the cube and for permutations, medians, Lévy's lemma, the Laplace functional, averages of norms, spherical sections of ellipsoids, almost spherical sections of the cube and of symmetric convex bodies, the numbers of vertices and facets of symmetric polytopes, and Dvoretzky's theorem.
+Measures on the sphere, measure concentration on the sphere, for the Gaussian measure, for the cube and for permutations, the reverse isoperimetric inequality, medians, Lévy's lemma, the Laplace functional, averages of norms, spherical sections of ellipsoids, almost spherical sections of the cube and of symmetric convex bodies, the numbers of vertices and facets of symmetric polytopes, and Dvoretzky's theorem.
 
 | Item | Lean | Statement |
 | --- | --- | --- |
@@ -798,24 +884,38 @@ Measures on the sphere, measure concentration on the sphere, for the Gaussian me
 | Section 14.1, formula (14.1), p. 331 | `formula_14_1` | `vol((A + B) / 2) ≥ √(vol(A) vol(B))` for nonempty compact sets `A` and `B` in `ℝ^n`. |
 | 14.1.1 Theorem, measure concentration on the sphere, p. 331 | `theorem_14_1_1`, `theorem_14_1_1_dimension_one` | Let `A ⊆ S^(n-1)` be a measurable set with `P[A] ≥ 1/2`, and let `A_t` be its closed `t`-neighbourhood in the sphere. For all `n` and all `t ≥ 0` one has `1 - P[A_t] ≤ 2 (1 - t²/8)^(2n)` and `1 - P[A_t] ≤ 2 e^(-t² n / 4)`. For `n = 1`, `t = 19/10` and a set `A` of one point, `1 - P[A_t] = 1/2 > 2 e^(-t² n / 2)`. |
 | 14.1.2 Lemma, p. 331 | `lemma_14_1_2` | If `x` and `y` are points of the unit sphere at distance at least `t ≥ 0` and `α, β ∈ [0, 1]`, then the midpoint of `α x` and `β y` has norm at most `1 - t²/8`. |
+| 14.1.1 Theorem, the exponent of the text, p. 331 | `theorem_14_1_1_printed` | Let `A ⊆ S^(n-1)` be a set with `P[A] ≥ 1/2`, and let `t ≥ 0`. If `n ≥ 2` or `t ≤ 1`, then `1 - P[A_t] ≤ 2 e^(-t² n / 2)`. |
 | Section 14.1, two sets on the sphere, p. 332 | `page_332_two_sets` | If the measurable sets `A, B ⊆ S^(n-1)`, `n ≥ 1`, have distance at least `t`, then `P[A] P[B] ≤ (1 - t²/8)^(2n)`. If `P[A] ≥ α > 0`, then `1 - P[A_t] ≤ e^(-t² n / 4) / α`. |
 | 14.2.1 Proposition, p. 333 | `proposition_14_2_1` | If `A ⊆ ℝ^d` is a nonempty compact set and `B` is a ball with `vol(B) = vol(A)`, then `vol(A_t) ≥ vol(B_t)` for all `t ≥ 0`. |
+| Section 14.2, the isoperimetric inequality on the sphere, p. 333 | `page_334_sphere_isoperimetry`, `page_333_balls` | Let `C = {x ∈ S^(n-1) : ⟨v, x⟩ ≥ c}` with `‖v‖ = 1` be a spherical cap, and let `A ⊆ S^(n-1)` be a nonempty set with `P[C] ≤ P[A]`. Then `P[C_t] ≤ P[A_t]` for all `t ≥ 0`. For `n ≥ 2` and `0 < p < 1` there is a cap with `P[C] = p` for every unit vector `v`. The `r`-ball around `v` in the sphere is the cap with `c = 1 - r²/2`. |
 | Section 14.2, the Gaussian measure, p. 334 | `page_334_gaussian_measure` | The measure `γ` on `ℝ^n` with the density `(2 π)^(-n/2) e^(-‖x‖²/2)` is a probability measure. It is the distribution of `(Z_1, …, Z_n)` for independent variables `Z_i` with the standard normal distribution, and it is invariant under all linear isometries. |
 | Section 14.2, the measure of a cap, p. 334 | `page_334_cap` | `P[x_i ≥ sin θ] ≤ (cos θ)^(n-1) / 2` on the sphere `S^(n-1)` for `0 ≤ θ ≤ π/2`. |
 | Section 14.2, concentration for a hemisphere, p. 334 | `page_334_hemisphere` | For the hemisphere `C = {x ∈ S^(n-1) : x_i ≤ 0}`, `n ≥ 2`, one has `1 - P[C_t] ≤ 2 e^(-t² n / 2)` for all `t ≥ 0`. |
 | 14.2.2 Theorem, concentration of the Gaussian measure, p. 334 | `theorem_14_2_2` | If `A ⊆ ℝ^n` is measurable and `γ(A) ≥ 1/2`, then `γ(A_t) ≥ 1 - 2 e^(-t²/4)` for all `t ≥ 0`, and `γ(A_t) ≥ 1 - 2^(θ/(1-θ)) e^(-θ t²/2)` for every `θ` with `0 < θ < 1`. |
+| Section 14.2, the isoperimetric inequality for the Gaussian measure, p. 334 | `page_334_gaussian_isoperimetry` | Let `A ⊆ ℝ^n`, let `H` be a half-space `{x : ⟨v, x⟩ ≤ c}` with `‖v‖ = 1`, and let `γ(H) ≤ γ(A)`. Then `γ(H_t) ≤ γ(A_t)` for all `t ≥ 0`. For `0 < γ(A) < 1` there is a half-space with `γ(H) = γ(A)` for every unit vector `v`. |
+| 14.2.2 Theorem, the exponent of the text, p. 334 | `theorem_14_2_2_printed` | If `γ(A) ≥ 1/2`, then `γ(A_t) ≥ 1 - e^(-t²/2)` for all `t ≥ 0`, and even `γ(A_t) ≥ 1 - e^(-t²/2) / 2`. |
+| Section 14.2, the measure of a cap from below and above, p. 334 | `page_334_cap_estimates`, `page_334_cap_constant` | Let `n ≥ 3` and `C(τ) = {x ∈ S^(n-1) : x_i ≥ τ}`. If `0 ≤ τ ≤ √(2/n)`, then `1/13 ≤ P[C(τ)] ≤ 1/2`. If `√(2/n) ≤ τ < 1`, then `(1 - τ²)^((n-1)/2) / (6 τ √n) < P[C(τ)] < (1 - τ²)^((n-1)/2) / (2 τ √n)`. For `n = 13` and `τ = √(2/n)` the measure is less than `1/12`. |
 | Section 14.2, Lipschitz functions for the Gaussian measure, p. 335 | `page_335_gaussian_lipschitz` | If `f : ℝ^n → ℝ` has the Lipschitz constant `1`, then `γ[∣f - E f∣ ≥ t] ≤ 2 e^(-t²/2)` for all `t ≥ 0`. |
 | Section 14.2, the sphere from the Gaussian measure, p. 335 | `page_335_sphere` | If `f` is a function on `S^(n-1)`, `n ≥ 1`, with the Lipschitz constant `1`, then `P[∣f - E f∣ ≥ t] ≤ 2 e^(-t² n / 12)` for all `t ≥ 0`. |
 | 14.2.3 Theorem, measure concentration for the cube, p. 335 | `theorem_14_2_3` | Let `A ⊆ {0, 1}^n` have at least `2^(n-1)` elements, and let `A_t` be the set of the words that differ from some word of `A` in at most `t` places. Then `1 - P[A_t] ≤ e^(-t²/(2n))` for all `t ≥ 0`. |
 | Section 14.2, concentration for permutations, p. 335 | `page_335_permutations` | Let `A` contain at least half of the permutations of `n` elements, and let `A_t` be the set of the permutations that differ from some member of `A` in at most `t` places. Then `1 - P[A_t] ≤ e^(-t²/(8n))` for all `t ≥ 0`. For `t ≥ 3 √n / 2` this is at most `e^(-(t - 3 √n)²/(8n))`. |
+| Section 14.2, concentration on the torus, p. 335 | `page_335_torus`, `page_335_torus_lipschitz` | Let `A` be a measurable subset of the `n`-dimensional torus, the product of `n` circles of radius `1` in `ℝ^(2n)`, with `P[A] ≥ 1/2`. Then `1 - P[A_t] ≤ e^(-t²/(4π))` for all `t ≥ 0`, for the Euclidean distance of `ℝ^(2n)`. A function `f` with the Lipschitz constant `L` satisfies `E e^(s (f - E f)) ≤ e^(π L² s²)` for all real `s`. |
+| Section 14.2, concentration on the group of rotations, p. 335 | `page_335_rotations`, `page_335_rotations_opNorm`, `page_335_rotations_lipschitz` | Let `A` be a measurable subset of `SO(n)` with `P[A] ≥ 1/2` for the Haar probability measure. Then `1 - P[A_t] ≤ e^(-t² (n - 2)/32)` for all `t ≥ 0`, for the Hilbert–Schmidt distance and for the distance given by the operator norm. If `n ≥ 3` and `f` has the Lipschitz constant `L` for the Hilbert–Schmidt distance, then `E e^(s (f - E f)) ≤ e^(2 L² s²/(n - 2))` for all real `s`. |
+| Section 14.2, the isoperimetric inequality for the Hamming cube, p. 335 | `page_335_harper`, `page_335_ball_neighbourhood`, `page_335_harper_segments` | Let `B` be the `r`-ball around `v` in `{0, 1}^n`, and let `A ⊆ {0, 1}^n` be a set with `P[A] ≥ P[B]`. Then `P[A_t] ≥ P[B_t]` for all natural numbers `t`, and `B_t` is the `(r + t)`-ball around `v`. Among the sets with a given number of elements the initial segments of the simplicial order have the smallest `t`-neighbourhoods. |
+| Section 14.2, concentration for the cube from the isoperimetric inequality, p. 335 | `page_335_cube_sharp` | With `A` and `A_t` as in 14.2.3, `1 - P[A_t] ≤ e^(-2t²/n)` for all natural numbers `t`. |
 | Section 14.2, the Gaussian measure and the inequality of Prékopa and Leindler, p. 336 | `page_336_gaussian_integral` | `γ(A) ∫ e^(d(x, A)²/4) dγ ≤ 1` for every measurable set `A ⊆ ℝ^n`. |
 | 14.3.1 Lemma, p. 337 | `med`, `lemma_14_3_1` | The median `med(f)` is the supremum of the numbers `t` with `P[f ≤ t] ≤ 1/2`. For a measurable function `f` one has `P[f < med(f)] ≤ 1/2` and `P[f > med(f)] ≤ 1/2`. |
+| Section 14.2, the reverse isoperimetric inequality, p. 337 | `page_337_reverse_isoperimetric`, `page_337_reverse_isoperimetric_symmetric` | Every compact convex set `C` in `ℝ^n` with interior points has an affine image of volume `1` whose surface area is at most that of the regular `n`-dimensional simplex of volume `1`. If `C = -C`, then `C` has a linear image of volume `1` whose surface area is at most that of the unit cube `[0, 1]^n`. |
+| Section 14.2, the surface areas of the simplex and of the cube, p. 337 | `page_337_simplex`, `page_337_cube`, `page_337_extremal` | For `n ≥ 1` there are regular simplices of volume `1` in `ℝ^n`, and their surface area is `n^(3/2) (n + 1)^((n + 1)/(2n)) / (n!)^(1/n)`. The surface area of the unit cube is `2n`. An affine image of volume `1` of the simplex or of the cube has at least the same surface area, so both bounds are best possible. |
 | 14.3.2 Theorem, Lévy's lemma, p. 338 | `theorem_14_3_2` | If `f` is a function on `S^(n-1)`, `n ≥ 1`, with the Lipschitz constant `1`, then `P[f > med(f) + t] ≤ 2 e^(-t² n / 4)` and `P[f < med(f) - t] ≤ 2 e^(-t² n / 4)` for all `t ≥ 0`. |
 | Section 14.3, the example after Lévy's lemma, p. 338 | `page_338_percent` | Such a function differs from its median by at most `5 / √n` on `99` percent of the sphere. |
 | 14.3.3 Proposition, p. 338 | `proposition_14_3_3` | For such a function `∣med(f) - E f∣ ≤ 4 √(π/n) ≤ 12 / √n`. |
+| 14.3.2 Theorem, the exponent of the text, p. 338 | `theorem_14_3_2_printed` | If `f` is a function on `S^(n-1)`, `n ≥ 1`, with the Lipschitz constant `1`, then `P[f > med(f) + t] ≤ 2 e^(-t² n / 2)` and `P[f < med(f) - t] ≤ 2 e^(-t² n / 2)` for `0 ≤ t ≤ 1`, and for all `t ≥ 0` if `n ≥ 2`. |
+| Section 14.3, the example with the constant of the text, p. 338 | `page_338_percent_printed` | Such a function differs from its median by at most `3.5 / √n` on `99` percent of the sphere, for all `n ≥ 1`. |
 | Section 14.3, random rotations, p. 339 | `page_339_random_rotation` | Let `u` be a fixed point of `S^(n-1)`. If `ρ` is a random element of `O(n)`, or of `SO(n)` with `n ≥ 2`, with respect to the Haar probability measure, then `ρ u` is uniformly distributed on the sphere. |
 | Section 14.3, a random rotation step by step, p. 339 | `page_339_stepwise`, `page_339_stepwise_special` | A probability measure on `O(n)` is the Haar measure if and only if each column `a_(k+1)` of a random matrix, given `a_1, …, a_k`, is uniformly distributed on the unit sphere of the orthogonal complement of `a_1, …, a_k`. For the Haar measure on `SO(n)` this distribution of `a_(k+1)` holds for `k ≤ n - 2`. |
 | 14.3.4 Proposition, p. 339 | `proposition_14_3_4` | If `f` is a function on `S^(n-1)`, `n ≥ 1`, with the Lipschitz constant `1`, and `0 < δ ≤ 1`, then `∣f - med(f)∣ ≤ δ` on `S^(n-1) ∩ L` for a linear subspace `L` of dimension at least `δ² n / (16 ln(20 / δ)) - 1`. |
+| 14.3.4 Proposition, the constants of the text, p. 339 | `proposition_14_3_4_printed` | If `f` is a function on `S^(n-1)`, `n ≥ 1`, with the Lipschitz constant `1`, and `0 < δ ≤ 1`, then `∣f - med(f)∣ ≤ δ` on `S^(n-1) ∩ L` for a linear subspace `L` of dimension at least `δ² n / (8 ln(8 / δ)) - 1`. |
 | Section 14.3, the Laplace functional and concentration, p. 340 | `laplaceFunctional`, `page_340_laplace` | Suppose that `E(l) ≤ e^(a l² / 2)` for all `l > 0`, where `a > 0`. Then `P[f ≥ E f + t] ≤ e^(-t² / (2 a))` for every integrable function `f` with Lipschitz constant `1` and every `t ≥ 0`. |
 | Section 14.3, spaces of diameter at most `1`, p. 341 | `page_341_diameter` | The Laplace functional satisfies `E(l) ≤ e^(l² / 8) ≤ e^(l² / 2)`. |
 | Section 14.3, products of `n` spaces, p. 341 | `page_341_product` | Let `P` be the product of the probability measures `P_i` on `n` spaces of diameter at most `1`, and let `f` be a measurable function on the product that has the Lipschitz constant `1` for the sum of the metrics. Then `P[f ≥ E f + t] ≤ e^(-2 t² / n) ≤ e^(-t² / (2 n))` for all `t ≥ 0`. |
@@ -837,6 +937,9 @@ Measures on the sphere, measure concentration on the sphere, for the Gaussian me
 | 14.4.5 Theorem, p. 345 | `theorem_14_4_5` | Under the assumptions of 14.4.4 there is a `2`-almost spherical section of dimension at least `β n m²`, `β = 1/7000`, and of dimension at least `1`. |
 | Section 14.4, nets and norms, pp. 345–346 | `page_346_net` | If a norm satisfies `7/8 a ≤ ‖y‖_K ≤ a` for all points `y` of a `1/5`-net on `S^(n-1)`, then `5/8 a ≤ ‖x‖_K ≤ 5/4 a` for all `x ∈ S^(n-1)`. |
 | Section 14.4, the Banach–Mazur distance, p. 346 | `page_346_banach_mazur`, `page_346_metric`, `page_346_bounds` | For symmetric convex bodies in `ℝ^n`, `n ≥ 1`, let `d(K_1, K_2)` be the smallest `t > 0` with `T(K_1) ⊆ K_2 ⊆ t T(K_1)` for an invertible linear map `T`. The logarithm of `d` is a metric on the classes of linearly equivalent bodies, `d(K, B^n) ≤ √n`, and `d(K_1, K_2) ≤ n`. A body `K` is `t`-almost ellipsoidal if and only if `d(K, B^n) ≤ t`. |
+| Section 14.4, sections of the crosspolytope from random signs, p. 346 | `page_346_random_signs` | Let `A` be a random matrix with `n` rows and `k ≤ n/200` columns whose entries are independent and equal to `1` or `-1` with probability `1/2` each. With probability at least `1 - 3 e^(-n/50)` the image of `ℝ^k` under `A` has dimension `k`, and the section of the `n`-dimensional crosspolytope by it is `13`-almost spherical. |
+| Section 14.4, Kashin's theorem, p. 346 | `page_346_kashin` | Let `B` be the crosspolytope in `ℝ^n`. For a random rotation `ρ`, an element of `SO(n)` or of `O(n)`, the set `B ∩ ρ(B)` is `32`-almost spherical with positive probability. |
+| Section 14.4, sections of the crosspolytope of dimension `n/2`, p. 346 | `page_346_half` | The `n`-dimensional crosspolytope has a `32`-almost spherical section of dimension `⌊n/2⌋`. |
 | Exercise 14.4.1, p. 347 | `exercise_14_4_1` | `K ⊆ B^n` if and only if `B^n ⊆ K*`. If `B^n ⊆ K ⊆ t B^n` with `t > 0`, then `t⁻¹ B^n ⊆ K* ⊆ B^n`. |
 | 14.5.1 Theorem, p. 347 | `theorem_14_5_1` | For an `n`-dimensional convex polytope `P = -P` in `ℝ^n` with `f_0` vertices and `f_(n-1)` facets, `ln f_0 · ln f_(n-1) ≥ n / 16`. |
 | 14.5.2 Lemma, p. 348 | `lemma_14_5_2` | Let `P = -P` be an `n`-dimensional convex polytope in `ℝ^n`, `n ≥ 1`, and let `P*` be the dual polytope. The medians of the two norms on the sphere `S^(n-1)` satisfy `med(f_P) med(f_{P*}) ≥ 1`. |
@@ -847,13 +950,15 @@ Measures on the sphere, measure concentration on the sphere, for the Gaussian me
 | 14.6.3 Lemma, p. 351 | `lemma_14_6_3` | For vectors `v_1, …, v_n` in a normed space the average of `‖σ_1 v_1 + ⋯ + σ_n v_n‖` over all sequences of signs `σ_i ∈ {-1, 1}` is at least `max ‖v_i‖`. |
 | Section 14.6, the parallelotope is no worse than the cube, p. 351 | `page_351_parallelotope` | Let `u_1, …, u_n` be an orthonormal basis of `ℝ^n`, `n ≥ 1`, and let `p` be a seminorm with `p(u_i) ≥ 1/2` for all `i`, such as the norm given by the parallelotope `P`. The average of `p` on the sphere is at least the average of `f_C(x) = 1/2 max ∣⟨u_i, x⟩∣`, the norm given by the cube of side `4`. |
 | 14.6.4 Lemma, pp. 351–352 | `lemma_14_6_4` | For all `n ≥ 1` the average of `f_C(x) = 1/2 max ∣x_i∣` on the unit sphere of `ℝ^n` is at least `c √(ln n / n)` with `c = 1/64`. |
+| 14.6.2, the lemma of Dvoretzky and Rogers with dimension `n/2`, p. 352 | `page_352_dvoretzky_rogers` | Let `K` be a symmetric convex body in `ℝ^n` and `m = ⌈n/2⌉`. There are an `m`-dimensional linear subspace `Z`, an orthonormal basis `u_1, …, u_m` of `Z` and an invertible linear map `T` such that the norm of the body `T(K) ∩ Z` is at most the Euclidean norm on `Z` and at least `1/√2` at each `u_i`. |
 | Section 14.6, almost ellipsoidal sections from the Gaussian mean, p. 353 | `page_353_gaussian_sections` | Let `K` be a symmetric convex body in `ℝ^n` with `‖x‖_K ≤ b ‖x‖`, let `M` be the mean of `‖x‖_K` for the standard Gaussian measure, and `0 < ε ≤ 1`. If `k ln(17 / ε) + ln 2 < ε² M² / (128 b²)`, then `K` has a `(1 + ε)`-almost ellipsoidal section of dimension `k`. |
+| 14.6.1, the dependence on `ε`, p. 353 | `page_353_dependence` | There is a constant `C` such that for all `k`, `0 < ε ≤ 1` and `n ≥ e^(C k/ε²)` every symmetric convex body in `ℝ^n` has a `(1 + ε)`-almost spherical section by a `k`-dimensional linear subspace. |
+| 14.6.1 for bodies without symmetry, p. 353 | `page_353_nonsymmetric` | There is a constant `C` such that for all `k`, `0 < ε ≤ 1` and `n ≥ e^(C k/ε²)` the following holds. Every compact convex set in `ℝ^n` with the origin in its interior has a section by a `k`-dimensional linear subspace that lies between the balls of radius `r` and `(1 + ε) r` around the origin, for some `r > 0`. |
+| Section 14.6, sections of the balls of `ℓ_p`, p. 353 | `page_353_lp_balls` | Let `ε > 0` and `c = min(ε, 1)²/3500`. The unit ball of the norm of `ℓ_p` on `ℝ^n` has `(1 + ε)`-almost spherical sections of all dimensions `k ≤ c n` if `1 ≤ p ≤ 2`, and of all dimensions `k ≤ c n^(2/p)` if `2 ≤ p < ∞`. |
+| Exercise 14.6.2, p. 353 | `exercise_14_6_2` | The unit ball of the norm of `ℓ_1` on `ℝ^n` has `2`-almost spherical sections of all dimensions `k ≤ n/3500`. |
 
-**Not formalized:** the isoperimetric inequalities on the sphere, for the Gaussian measure and for the cube, and
-what follows from them: the exponent `t² n / 2` in 14.1.1 and 14.3.2, the bound `1 - e^(-t²/2)` in 14.2.2, and
-the printed constants in 14.3.4 (pp. 331–340); concentration for the torus and for groups of rotations (pp.
-335–336); large almost spherical sections of the crosspolytope (pp. 346–347); the best dependence on `ε` in
-14.6.1 and the theorem for bodies without symmetry (pp. 348–349); the other quoted results; the other exercises.
+**Not formalized:** almost spherical sections of projections, and the estimates by type and cotype (p.
+353); the other quoted results; the other exercises.
 
 ### Chapter 15: Embedding finite metric spaces into normed spaces
 
@@ -870,6 +975,7 @@ Embeddings and distortion, the spaces `ℓ_p` and their finite subsets, the John
 | 15.2.1 Theorem, the Johnson–Lindenstrauss lemma, p. 358 | `theorem_15_2_1` | Let `n` points of a Euclidean space of any dimension be given and let `0 < ε ≤ 1`. For every `k ≥ 41 ε⁻² ln n` some linear map to `ℓ_2^k` is a `(1 + ε)`-embedding of the points; in particular this holds for some `k ≤ 43 ε⁻² ln n`. |
 | 15.2.2 Lemma, the length of a projection, p. 359 | `projLength`, `lemma_15_2_2` | Let `f(x)` be the length of the projection of a random point of `S^(n-1)` on the first `k` coordinates, and let `m` be the median of `f`. Then `P[f ≥ m + t]` and `P[f ≤ m - t]` are at most `2 e^(-t² n / 4)` for all `t ≥ 0`. If `k ≥ 10 ln n` and `n` is large, namely `n ≥ e^40`, then `m ≥ √(k / n) / 2`; for `k ≥ 20 ln n` this holds for all `n ≥ 3`. |
 | Section 15.2, random subspaces, p. 359 | `page_359_random_subspace`, `page_359_random_projection` | The projection of a fixed unit vector on a random rotation `g L` of a subspace `L` of `ℝ^n` has the same distribution of lengths as the projection of a random unit vector on `L`. For `n` points of `ℝ^n`, `n ≥ 3`, `0 < ε ≤ 1` and `dim L = k ≥ 20 ln n`, the projection on `g L` is a `(1 + ε)`-embedding with the exception of an event of probability at most `2 n² e^(-ε² k / 144)`; for `432 ε⁻² ln n < k ≤ n` some subspace of dimension `k` has this property. |
+| 15.2.2 Lemma, the constants of the text, p. 359 | `lemma_15_2_2_printed` | With `f` and `m` as in 15.2.2, `P[f ≥ m + t]` and `P[f ≤ m - t]` are at most `2 e^(-t² n / 2)` for all `t ≥ 0`. If `k ≥ 10 ln n`, then `m ≥ √(k / n) / 2`, for all `n ≥ 1`. |
 | Section 15.2, the order of the median, p. 360 | `page_360_median` | For all `k ≤ n` the median in 15.2.2 differs from `√(k / n)` by at most `10 / √n`. |
 | Section 15.2, independent random unit vectors, p. 360 | `page_360_unit_vectors` | For independent random unit vectors `θ_1, …, θ_k` in `ℝ^d` and `0 < ε ≤ 1`, the map `x ↦ (⟨θ_1, x⟩, …, ⟨θ_k, x⟩)` is a `(1 + ε)`-embedding of `n` given points with the exception of an event of probability at most `n² e^(-99 ε² k / 2000)`. |
 | Section 15.2, random matrices, p. 361 | `page_361_normal_entries`, `page_361_random_signs` | The same estimate for the map `x ↦ X x` of a random matrix `X` with `k` rows whose entries are independent, either with the distribution `N(0, 1)` or equal to `1` and `-1` with probability `1/2` each. |
@@ -915,12 +1021,12 @@ Embeddings and distortion, the spaces `ℓ_p` and their finite subsets, the John
 | Section 15.7, cut pseudometrics, p. 392 | `page_392_cut_pseudometrics` | Every line pseudometric on a finite set `V` is a sum of at most `∣V∣ - 1` cut pseudometrics with positive coefficients. |
 | Section 15.7, the sparsest cut, p. 392 | `edgeDistanceRatio`, `page_392_cut_from_embedding`, `page_392_sparsest_cut` | For a pseudometric `ρ` on the vertices of a graph let `R_1(ρ)` be the sum of the distances over the edges divided by the sum over all pairs. A `D`-embedding of `ρ ≠ 0` into `ℓ_1^d` gives a cut with a density of at most `D R_1(ρ)`. The minimum of `R_1` is attained, and the least density of a cut is between this minimum and its product with `48 (⌊log₂ n⌋ + 1)`. |
 
-**Not formalized:** the exponent `t² n / 2` in 15.2.2 (p. 359); the extension of Lipschitz maps (p. 361); the
-constructions of graphs without short cycles for `ℓ ≥ 8` (pp. 363, 367); the Moore bound for the average degree,
-normed spaces that depend on the metric space, and the distortion for a fixed dimension (pp. 367–368); random
-and explicit expanders, the edge expansion of planar graphs, and the lower bound for `μ₂` in terms of the edge
-expansion (pp. 373–374); the running time for computing the least distortion (pp. 378–379); the quoted results
-and the conjecture on p. 379; the running times of the algorithms (pp. 391–392); trees, planar graphs and the
+**Not formalized:** the extension of Lipschitz maps (p. 361); the constructions of graphs without short
+cycles for `ℓ ≥ 8` (pp. 363, 367); the Moore bound for the average degree, normed spaces that depend on
+the metric space, and the distortion for a fixed dimension (pp. 367–368); random and explicit expanders,
+the edge expansion of planar graphs, and the lower bound for `μ₂` in terms of the edge expansion (pp.
+373–374); the running time for computing the least distortion (pp. 378–379); the quoted results and the
+conjecture on p. 379; the running times of the algorithms (pp. 391–392); trees, planar graphs and the
 other quoted results (pp. 391–398); the other exercises.
 
 ## Differences from the book
@@ -1005,11 +1111,46 @@ bottom-vertex triangulation also for `d = 2`. The conditions of general position
 treated by a limit: the family is approximated by families in general position together with simplices that grow
 to the whole space, and a subsequence of the cuttings converges, since the number of their members is bounded.
 
+**4.6.1 (reading and correction).** The cells of the arrangement of the sample are divided by the vertical
+decomposition, not by arbitrary diagonals, and a trapezoid with four sides is divided into two triangles. The
+number `s` of the draws is any integer with `s ≥ 6 r ln n`. For `n = 1` no draw is needed under this condition,
+and the statement does not hold for `r > 1`. The bound `n²` for the number of the unbounded triangles in the
+footnote on p. 72 is too small: two lines have four unbounded cells, so the pairs of lines alone give `2n(n-1)`
+of them. In the formal proof all trapezoids are counted together.
+
+**4.7.1 and Section 4.7, pp. 73–75 (reading and corrections).** The lines are not vertical. The
+`q`-simplification has at most `⌈t/q⌉ + 2` edges; the bound `t/q + 2` does not hold for `t = 9` and `q = 4`. If
+one of the levels `k - ⌈q/2⌉` and `k + ⌈q/2⌉` does not exist, then the statement (iii) says that at most `k +
+⌈q/2⌉` lines lie strictly below a point of the simplification and that more than `k - ⌈q/2⌉` lines lie below it
+or pass through it. For `q = ⌈n/(10r)⌉` one has `10q ≥ n/r`, so the bound `10q` for the lines that meet a
+trapezoid is not sufficient. The bound `4q + 2` is proved; it is at most `n/r` for `n > 10r`. For `n ≤ 10r` the
+vertical decomposition of the whole arrangement is taken. In the reduction to general position the half-planes
+that bound the triangles are normalized, and the cuttings for the perturbed lines converge along a subsequence.
+
+**6.5.2 and (C0)–(C3) in the plane (reading and corrections).** General position means that all lines have
+different slopes and that no two crossings lie on a vertical line. It is not sufficient that no three lines have
+a common point: the lines `y = 0`, `y = -x` and `y = x + 2` give the trapezoid `x ≥ 0`, `0 ≤ y ≤ x + 2` with the
+vertex `(0, 2)`, and the line `y = 2x + 2` passes through this vertex, so (C1) does not hold. The defining set
+`D(Δ)` consists of the lines that touch `Δ`. These are the lines through the vertices of `Δ`, unless `Δ` is a
+half-plane. A half-plane has no vertex, and with `D(Δ) = ∅` the condition (C2) would not hold for `S = ∅`.
+
+**6.5.1 (proof for lines).** The statement for arbitrary lines is derived from the stronger bound `512 u²`. The
+proof with a random sample gives the trapezoids for lines in general position.
+
 **6.5, bottom-vertex triangulation of an arrangement (reading).** The box is a bounded polyhedron whose walls
 are in general position with the hyperplanes, and the height is a linear form that is not constant on any line
 of the arrangement; then no face has two lowest vertices. The constants in (C0) and (C3) depend on `d` and on
 the number of the walls. The proof of the locality condition (C2), for which the book gives a reference, uses
 that a point of a convex set is its lowest point if this holds close to the point.
+
+**Section 4.1, pp. 42 and 45, distances in the square grid (reading and proof).** The logarithm is the natural
+one, and `n ≥ 2`, since `log 1 = 0`. For `n` that is not a square, `g(n)` is bounded by the least grid with at
+least `n` points. That the bound is attained for the grid is read as: the number of its distances has the order
+`n/√(log n)`. The squares of these distances are sums of two squares, and the proof needs both bounds for the
+number of such integers up to `x`, `c x/√(1 + log x)` and `62 x/√(1 + log x)`. The upper bound is elementary:
+the reciprocals of the integers up to `N` whose prime factors are all of the form `4k + 1` have a sum of at most
+`√(1 + 2 log N)`, by comparison with the character modulo 4. The lower bound uses in addition 4.2.4 for the
+primes `4k + 1`.
 
 **4.4.1 (constant and proof).** The constant is explicit. In the proof every circle is cut open at its leftmost
 point, which is removed, and only the arcs between consecutive points on the remaining curve serve as edges. So
@@ -1024,6 +1165,12 @@ counts only the hyperplanes strictly below it.
 **6.3.1 (difference).** The constant is explicit. The proof takes every hyperplane with probability `1/(k+1)`,
 as the text does for `d = 2`, and needs no condition on `k` and `n`. Inequality (6.2) and 6.3.2, which the text
 uses for samples of fixed size, are separate statements.
+
+**6.3.1, tightness (proof).** The text takes an arrangement whose lowest cell has many vertices and replaces
+every hyperplane by `k` close parallel ones. Here one arrangement serves for all `k`: the hyperplanes dual to
+`n` points of a moment curve with reflected last coordinate. A hyperplane through `D` of the points has the
+other points above it whose parameters lie in `⌈D/2⌉` of the `D + 1` intervals between the parameters of the `D`
+points, and this gives the number of the vertices of every level.
 
 **6.3.2 (difference).** The statement holds for all `d ≥ 1`, with the constant `e⁻¹ 2^{-d}`; the estimate in the
 text is for `d ≥ 2`.
@@ -1073,6 +1220,14 @@ equivalent to affine isomorphism.
 c`, which have `m²` triple points if `a, b < m` and `c < 3m`. The arrangement is given by the abscissas of its
 crossings: whenever these satisfy the condition for triples on p. 133, there is a wiring diagram with these
 crossings.
+
+**Section 6.2, p. 139 (reading).** The matrix is considered for simple arrangements, where every pseudoline has
+`n - 1` crossings; the last column of the matrix with `n` columns is zero. For three pseudolines with a common
+point the matrix is not defined without a further convention. The bound for all arrangements uses words in place
+of the rows: a crossing on the pseudoline `i` with `a` pseudolines of smaller and `b` of larger number
+contributes a lattice path from `(0, 0)` to `(a, b)` whose first step is `(1, 1)` if `a` and `b` are positive.
+The number of these words is a Delannoy number, and the product of these numbers for the `n` pseudolines is at
+most `2^{(n-1)²}`.
 
 **Section 6.2, p. 134 (reading).** The arrangement of nine pseudolines is one in the projective plane.
 Pseudolines are given by pseudocircles in the unit sphere of `ℝ^3` that are symmetric about the origin.
@@ -1163,11 +1318,34 @@ need `d ≥ 1`. Indices start at 0.
 hold: the hull of a line and a point outside it is not closed. `page_6_halfspaces` is for the closure of the
 hull, `page_6_halfspaces_compact` for closed convex sets and for hulls of compact sets.
 
+**Section 1.2, pp. 8–9, the theorem of Bonnice and Klee (correction by the author).** The affinely independent
+points are points of `conv X`, not of `X`. With points of `X` itself the theorem says nothing, since these `k +
+1` points can be taken as `Y`, and it does not contain Steinitz' theorem: the centre of a square is not in the
+interior of a triangle with vertices of the square.
+
 **2.1.1, 2.2.1 (reading).** The convex set need not be bounded; its volume may be infinite. In 2.1.3 the
 numerator `m = 0` is allowed.
 
 **2.1.3 (correction by the author).** The number `m` may be `0`, for example for `N = 1` and `α < 1/2`; `n` and
 `N` are at least `1`.
+
+**Section 2.2, p. 23, the lattice constant (corrections by the author and difference).** The set `C` is a star
+body with the origin in its interior, and the inequality in the characterization of `D = D(C)` is `det Λ < D`
+instead of `det Λ > D`. Since `D` is the ratio `vol(C)/Δ(C)`, the condition is read as `D det Λ < vol(C)`. The
+text defines `Δ(C)` by the lattices with `Λ ∩ C = {0}`. For compact `C` this minimum is not attained: for `C =
+[-1, 1]` these are the lattices `tℤ` with `t > 1`. Here the condition is that no point of `Λ` except the origin
+lies in the interior of `C`. That the minimum is attained does not need that `C` is star-shaped. For the best
+constant `C` is a star body in the strict sense: for `x ∈ C` the points `t x`, `0 ≤ t < 1`, are interior points.
+Convex bodies have this property.
+
+**Section 2.2, p. 23, lattice packings (reading).** The formula for the density is for convex sets `C` that are
+symmetric about the origin. The density is a limit of the covered part of balls or cubes about the origin.
+
+**Section 2.2, p. 23, the Minkowski–Hlawka theorem (reading).** Star-shaped means star-shaped about the origin.
+The bound `2ζ(d)` is for `d ≥ 2`, since the series diverges for `d = 1`.
+
+**Section 2.2, p. 24, the flatness theorem (constant and proof).** The text does not name a constant `c(d)`. The
+proof uses Minkowski's second theorem for the difference body `K - K` and gives `c(d) = d(d+1)(d!)²/2^d`.
 
 **Section 2.2, p. 24 (difference).** Minkowski's second theorem needs that `C` is symmetric about the origin;
 the text asks only that the origin is an interior point. A triangle is a counterexample without the symmetry.
@@ -1175,6 +1353,54 @@ the text asks only that the origin is an interior point. A triangle is a counter
 **Chapter 3 (reading).** General position means that no three points lie on a line; for cups and caps the first
 coordinates are also different. The bound (3.1) is for `k, l ≥ 2`. A point lies above a cup if it lies above a
 point of the convex hull of the cup with the same first coordinate.
+
+**Section 3.1, p. 33, higher dimensions (reading and constants).** General position in `ℝ^d` means that any at
+most `d + 1` points are affinely independent. The bound of Károlyi is stated for `d ≥ 2` and `k ≥ d + 1`; for `k
+≤ d + 1` every `k` points in general position are convex independent. The lower bound is a statement on every
+number `N` with the property of `n_d(k)`, and one can take `c = ln 2 / 6` for all `d`. It is stated for `k ≥ 2`,
+since `n_d(1) = 1`.
+
+**Section 3.1, p. 33, convex sets (reading and proof).** The sets are arbitrary convex sets, not necessarily
+closed or bounded. The proof uses Ramsey's theorem for triples and Helly's theorem on a line, for the arcs of
+the directions in which some point of one set lies beyond another set. The directions belong to an ultrapower of
+the circle, since disjoint convex sets need not be strictly separated by a line. No bound for the number of sets
+is given.
+
+**Section 3.1, pp. 33–34, dense sets (reading and proof).** For the lower bound the points need not be in
+general position. The proof replaces the probabilistic argument by an average over finitely many families of
+strips along parabolas. The optimality is stated for `c ≥ 8`; for `c < 1/3` no set of two or more points is
+`c`-dense, by the bound for the ratio of the distances on p. 33. The examples are `8`-dense, and `C = 656` is
+possible. They are subsets of a square in the integer lattice, perturbed according to the binary digits of the
+coordinates.
+
+**Section 3.2, p. 37, holes with `2d + 1` points (proof).** The proof takes `4d + 1` convex independent points
+whose convex hull contains as few points of the set as possible, and divides them by a hyperplane through `d`
+points inside, or through all points inside if there are fewer.
+
+**Section 3.2, pp. 37–38, Horton sets in `ℝ^d` (correction).** The text has `k ≥ 2^(d-1) (P + 1)`. For `d = 2`
+this would exclude `6`-holes, but by the theorem of Gerken and Nicolás all large sets in general position in the
+plane have `6`-holes (this theorem is not formalized here). The proof gives `k > 2^(d-1) (P + 1)`, which for `d
+= 2` is the seven-hole theorem.
+
+**Section 3.2, p. 38, Horton sets in `ℝ^d` (reading and proof).** The points are numbered from `0`, which only
+permutes the residue classes. In Lean `IsHortonOfDim d` is the property for sets in `ℝ^(d+1)`. In place of
+closed sets the proof shows that the convex hull of any more than `2^(d-1) (P + 1)` points of a Horton set has a
+point of the set in its interior; the residue classes of this point are chosen by the Chinese remainder theorem.
+The idea is that of a proof of B. Bukh, T.-W. Chao and R. Holzman.
+
+**Section 3.2, p. 38, holes modulo `q` (reading).** The text has no condition on `q`, and part (a) of Exercise
+3.2.6 has `q ≥ 2`; the statement is proved for `q ≥ 1`. The sufficiently large number depends on `q` and `k`,
+and no bound for it is given. The weaker condition `k ≥ 5q/6 + O(1)` of Károlyi, Pach and Tóth is not covered.
+
+**Section 3.2, p. 38, almost convex sets (reading and proof).** General position is a separate hypothesis. The
+points are described by the direction from a vertex of the convex hull and by the inverse of the distance from a
+line through this vertex, so that a hole at this vertex is a cup without points above it.
+
+**Section 3.2, p. 37, `5`-holes among ten points (proof).** The proof is a verified finite computation. Ten
+points are ordered by their directions from a vertex of the convex hull. A refutation with 121 steps, from 374
+relations between the orientations of triples of points, shows that there is no order type without a `5`-hole;
+the kernel of Lean checks it. The nine points of Exercise 3.2.2 are `(0, 0)`, `(3, 1)`, `(5, 1)`, `(5, 2)`, `(7,
+2)`, `(8, 0)`, `(4, 3)`, `(6, 6)`, `(6, 8)`.
 
 **3.2.1, p. 35 (explicit bound).** The proposition is stated for sets of at least `37 = C(7, 4) + 2` points, by
 the upper bound for `n(6)` on p. 32. The text does not name a number.
@@ -1206,6 +1432,19 @@ need not cross. In the representation theorem the pseudospheres lie in the unit 
 + 1`. The rank is the number of steps of a longest chain of covectors that begins with `0`; the printed text
 counts the members of the chain, which gives one more.
 
+**Section 6.2, p. 130, and Section 6.4, p. 150, segments (reading).** The segments are arbitrary: they may
+overlap, have common ends, and consist of one point. As in the text, the faces are the connected components of
+the classes of points that lie in the same segments, so the end of a segment with more than one point is not a
+vertex if it lies on no other segment. The complexity of a cell is the number of the vertices and edges that are
+contained in its boundary. The zone of a segment `g` consists of the faces in the closures of the cells that
+meet `g`. This is the notion for which the zone of a point is its cell, as p. 150 says; the points that can be
+seen from a point of a cell that is not convex need not form the whole cell.
+
+**Section 6.4, p. 150, the zone of a segment (proof).** The segment `g` is moved by a small translation, so that
+it meets the same cells and avoids a chosen point of every vertex and edge of the zone. Then a thin
+neighbourhood of `g` is removed from the segments. Every segment leaves at most two parts, and all cells of the
+zone become parts of one cell of these `2n` segments.
+
 **Section 7.1 (reading).** The number of pieces of a lower envelope is defined by witness points: it is the
 largest `ℓ` for which there are points `x_1 < … < x_ℓ` such that above every `x_k` exactly one curve or segment
 is lowest, and the lowest ones above `x_k` and `x_{k+1}` are different. Segments are not vertical and have two
@@ -1223,6 +1462,18 @@ they persist if the segments are changed by a small amount. For the composition 
 number `λ` is added to the fans with many segments, so that their slopes are nearly equal, and small affine
 copies of the other fans are placed at their left ends. For the details of this step the book refers to the
 literature.
+
+**Section 7.1, p. 165, and Exercise 7.3.1 (c) (reading and proof).** The cell and its complexity are as in
+Section 6.4 above. The constant on p. 165 is `3`; it comes from the bound for the number of edges of a planar
+graph whose vertices are the ends of the segments and the crossings. For the exercise a point of the cell is
+joined by disjoint curves to points on the sides of the boundary, which gives a cyclic order of these points
+also if the boundary is not connected. The symbols of the sequence are the `2n` sides of the segments, each
+divided into two parts at its first point, and the sequence has order `3`. The constant `2558` is not optimized.
+
+**Section 7.3, p. 177 (difference).** The two conjectures of the book are stated as theorems. They were proved
+by A. Marcus and G. Tardos, *Excluded permutation matrices and the Stanley–Wilf conjecture*, J. Combin. Theory
+Ser. A 107 (2004), 153–160. The constants are those of this proof and of Klazar's reduction; the constant for
+`σ` depends only on `k`.
 
 **Section 7.4, p. 181 (difference).** The bound `ψ(m, n) ≤ (4 k - 4) r m + (4 k - 2) n` for `m = A_k(r)` is
 stated for `k ≥ 2`. For `k = 1` and `r = n` it would give `λ_3(n) = ψ(2 n, n) ≤ 2 n`, but `a b a c a c b c` is a
@@ -1260,6 +1511,21 @@ the formulas are those of the first-order language of ordered rings with real pa
 
 **Section 8.1, p. 197 (reading).** The nerve contains the empty face, and a collapse ends with the complex
 without faces. Leray complexes are defined over every commutative ring.
+
+**Section 8.1, p. 197, the exact form (difference).** The number of intersecting `(d + 1)`-tuples is the largest
+possible one for the family in the text; the book has "smallest". The smallest number for convex sets is `C(m, d
++ 1)`, for `m` copies of `ℝ^d` and `n - m` empty sets; this remark is not formalized.
+
+**Section 8.1, p. 197, the theorem of Eckhoff and Kalai (reading and proof).** The text mentions a
+characterization of the f-vectors without the conditions; they are stated here with the numbers `h_k`. The
+f-vector does not count the empty face, and the complexes in the statement contain it. The field in the
+condition on Leray complexes is arbitrary, so the f-vectors do not depend on it. The proof differs from the one
+of Kalai. For the necessity the faces of the Alexander dual with few elements form a Cohen–Macaulay complex, and
+Macaulay's theorem on its h-vector gives the inequalities. For the sufficiency the convex sets are intersections
+of boxes with slabs around hyperplanes in general position; their nerve is given by initial segments of the
+colexicographic order.
+
+**Section 8.1, p. 198, the upper bound theorem (reading).** Terms with `j > k + 1` in the printed sum are `0`.
 
 **8.1.2 (reading).** The index set `I` is not empty, since `ℝ^d` has no lexicographically smallest point for
 `d ≥ 1`.
@@ -1328,9 +1594,23 @@ of points in general position.
 **Section 9.4, p. 226 (reading).** The regularity lemma has no exceptional class; the sizes of the classes
 differ by at most one.
 
+**Section 8.3, p. 204, edge colorings (reading).** The book mentions a suitable point set. The set of the points
+`e_u + e_v` is used here. A Tverberg `3`-partition of this set gives an edge coloring of at least one component
+of the graph, so the graph is assumed to be connected.
+
+**Section 8.3, p. 205, halfspaces and divisible points (difference).** The equivalence in the plane is stated
+for sets of at least `3r` points; `page_205_pentagon` shows that a condition of this kind is needed. The example
+for `d ≥ 3` is constructed here and is not taken from the paper of Avis. Its sets are as large as one likes, so
+no condition on the size gives the equivalence in higher dimensions.
+
 **Section 10.1 (reading).** The members are nonempty, since the empty set has no transversal. The numbers `τ`
 and `ν` may be infinite. Weights in `[0, 1]` and nonnegative weights give the same fractional numbers. The
 members are given as a family, so a set may occur more than once.
+
+**Section 10.1, pp. 234–235, compact spaces (reading).** `ν*` and `τ*` have values in `[0, ∞]`. In
+`page_235_compact_duality` the weights are nonnegative, without an upper bound. For nonempty sets this is the
+same as weights in `[0, 1]`. If the empty set is a member, then both numbers are infinite here, whereas weights
+in `[0, 1]` can give a finite `ν*`.
 
 **10.2.2–10.2.4 (reading).** An `ε`-net need not be measurable, and its points need not lie in the support of
 the measure, except in the third part of 10.2.4. The Vapnik–Chervonenkis dimension is used in the form "at most
@@ -1369,6 +1649,10 @@ gallery.
 **10.5.1 (reading).** The convex sets are nonempty, and for infinite families compact.
 
 **10.4.4, 10.5.2 (reading).** The convex sets are nonempty, since the empty set has no transversal.
+
+**Section 10.5, p. 256, exact values (reading).** The families have at least `p` members. A family of `p - 1`
+pairwise disjoint sets satisfies the `(p, q)`-condition for trivial reasons and has no transversal with fewer
+than `p - 1` points.
 
 **Section 10.5, p. 256 (difference).** The sets of large measure are assumed to be measurable. In the converse
 statement the members have measure at least `1/105`.
@@ -1409,6 +1693,29 @@ nondecreasing for even `n`; for odd `n` there are no halving edges. In the const
 through a vertex are divided into two classes, with two distances in the bundles; the step to all even `n` also
 uses bundles of parallel lines.
 
+**Section 11.1, p. 267, the lower bound for `k`-facets (difference).** The text has the condition `k ≤ n/2`. For
+`n < 2d` the condition `k ≤ n-d` is also needed, because there are no `k`-facets for `k > n-d`. The points are
+those that show the tightness of 6.3.1, and their `k`-facets are counted directly.
+
+**Section 11.1, p. 270, `k`-edges for several values of `k` (reading and proof).** The text takes `K` as a set
+of integers between 1 and `n/2`. The upper limit is not needed, but `0 ∉ K` is: for `K = {0}` the sum is 0, and
+there are at least three 0-edges for `n ≥ 3`. Both bounds follow from the number of crossings between edges for
+different values of `k` and the crossing lemma. The first bound is not proved as in Exercise 11.3.2 but follows
+from the second one, because `|K|² ≤ 2 ∑ k`.
+
+**Section 11.3, p. 280, balanced lines (proof).** The text refers to a result on halving triangles of sets in
+convex position. The proof here is elementary and follows the idea of D. Orden, P. Ramos and G. Salazar: the
+points are ordered by their heights in a direction that turns, and the exchanges in this order are counted.
+General position means here that no three points are on a line. The other parts of Exercise 11.3.4 are not
+formalized.
+
+**Section 11.4, pp. 286–288, halving triangles (proof).** The upper bound for the number of crossings is the one
+of the text. For the lower bound at a point `p` the text decomposes the projected triangles into convex chains.
+Here one direction divides the rays into halves, and the crossings between flat and steep segments are counted
+by the signs at the ends of the common intervals; the terms at each vertex cancel up to a small rest by the
+interleaving lemma. So the author's correction for p. 286, on the number `n_p` and on chains that end with a
+bounded edge, is not needed.
+
 **11.3.3 for `d = 2` (proof).** The bound follows here from the stronger Theorem 11.4.1; the separate argument
 on p. 279 is not formalized.
 
@@ -1437,11 +1744,17 @@ block of a doubly stochastic matrix, for which Birkhoff's theorem holds.
 **12.2.1, 12.2.2 (reading).** The dimension `n` is at least 1. In the Prékopa–Leindler inequality the functions
 have values in `[0, ∞]`, and only `h` has to be measurable.
 
-**12.3.1 (constant and proof).** The constant is `e⁻² ≈ 0.135`; the proof in the book gives `1/(2e) ≈ 0.184`.
-For the centre of gravity `c` of the order polytope the number `c_b - c_a` is greater than `-1/(n + 1)`. By
-Grünbaum's theorem (Exercise 12.3.3) the half-space with this direction and `c` on its boundary contains at
-least the part `(n/(n + 1))^n` of the volume. A homothety whose centre is a vertex with `x_b - x_a = 1` moves
-this part into the half-space `x_a ≤ x_b`, and at least the part `(n/(n + 2))^n ≥ e⁻²` is left.
+**12.3.1 (two constants and their proofs).** `theorem_12_3_1` has the constant `e⁻² ≈ 0.135` with a short proof,
+and `theorem_12_3_1_constant` has the constant `1/(2e) ≈ 0.184` of the book. For the centre of gravity `c` of
+the order polytope the number `c_b - c_a` is greater than `-1/(n + 1)`. By Grünbaum's theorem (Exercise 12.3.3)
+the half-space with this direction and `c` on its boundary contains at least the part `(n/(n + 1))^n` of the
+volume. A homothety whose centre is a vertex with `x_b - x_a = 1` moves this part into the half-space `x_a ≤
+x_b`, and at least the part `(n/(n + 2))^n ≥ e⁻²` is left.
+
+For the constant `1/(2e)` the book compares the slices of the order polytope with those of a double cone. Here
+the same comparison is made for the part `G(t)` of the volume in the half-space `x_b - x_a ≥ t`: the `n`-th
+roots of `G` and `1 - G` are concave, and the integral of `G` over `[-1, 1]` is determined by the centre of
+gravity. The result is the bound `(1 - 1/n)^(n - 1)/2 ≥ 1/(2e)`.
 
 **Section 12.3, p. 305 (correction by the author).** In the text the first coordinate of the centre of gravity
 has the opposite sign; it is `(h(b) - h(a)) / (n + 1)`.
@@ -1455,6 +1768,12 @@ ordering are counted from `1`.
 **Section 13.1, p. 312 (correction by the author).** The printed expression `(2 π e / n)^(n/2)` describes the
 volume of the unit ball. For the ball of radius `1/2` in the unit cube it becomes `(π e / (2 n))^(n/2)`; the
 numerical values in the text agree with this.
+
+**Section 13.1, p. 313, sections of the cube (reading and proof).** The hyperplanes need not pass through the
+centre of the cube, and the volume of a section is the `(n - 1)`-dimensional Euclidean Hausdorff measure. The
+text quotes the bound `√2`. The proof follows K. Ball: Fourier transforms, Hölder's inequality and the bound
+`√(2/s)`, `s ≥ 2`, for the integral of `|sin(π t) / (π t)|^s`. This bound is derived from a comparison of
+truncated integrals.
 
 **13.2.1 (proof and constant).** The proof uses averages of `k` vertices, with repetitions, following B. Maurey:
 each point of the polytope is at distance at most `1 / √k` from such an average. This replaces the simplices of
@@ -1479,7 +1798,19 @@ simplices.
 **Formula (13.2) (reading).** The covering uses simplices with at least `k` vertices. The points of `P` that lie
 only in simplices with fewer than `k ≤ n` vertices form a set of volume `0`.
 
-**Section 13.2, p. 320 (reading).** The volume of the section is measured in the subspace.
+**Section 13.2, p. 320, Vaaler's theorem (reading).** The volume of the section is measured in the subspace.
+
+**Section 13.2, p. 320, slabs (correction, constant and proof).** The text states the bound `2 / (√(p/2) R)` for
+all `p ≥ 1`. It holds for `p ≥ 2`. For `p < 2` it is larger than `2 / R`, and the cube `[-1, 1]^n`, the
+intersection of the slabs of the standard basis, shows that `2 / R` is best possible. For `R = 0` the
+intersection is the whole space, and the bounds are read as `0`. The proof compares the volume with Gaussian
+integrals. The bound for normals of length at most `1` is the case `p = 2 max(1, ln(N/n))`; the text does not
+name its constant.
+
+**Section 13.2, p. 320, the Blaschke–Santaló inequality (reading and proof).** Volumes are elements of `[0, ∞]`,
+and a convex body is a compact convex set, with or without interior points. If its volume is `0`, the product is
+`0`. The proof follows J. Lehec: a functional form of the inequality is proved by induction on the dimension,
+with a hyperplane that halves the integral. Cases of equality are not considered.
 
 **Section 13.2, p. 321 (reading).** The vector `v_i` is orthogonal to the differences of the two contact points
 of each earlier step. In dimension at least 3 the affine hull of all earlier contact points can be the whole
@@ -1493,34 +1824,75 @@ the cube holds for ellipsoids with any centre.
 
 **14.1.1 (exponent).** The proof with the Brunn–Minkowski inequality gives the exponent `t² n / 4`, and it holds
 for all `n`. The printed exponent `t² n / 2` does not hold for `n = 1`, for example for `t = 19/10`. For `n ≥ 2`
-it follows from the isoperimetric inequality on the sphere, which is not formalized, and from the bound for the
-hemisphere, `page_334_hemisphere`.
+it follows from the isoperimetric inequality on the sphere and from the bound for the hemisphere,
+`page_334_hemisphere`; this is `theorem_14_1_1_printed`. For `t ≤ 1` the printed bound also holds for `n = 1`.
 
 **14.2.1 (reading).** The set `A` is nonempty and the neighbourhoods are closed.
 
+**Section 14.2, pp. 333–334, the isoperimetric inequality on the sphere (proof).** The text quotes the
+inequality. The proof uses two-point symmetrization by the reflections in hyperplanes and the compactness of the
+space of closed sets with the Hausdorff metric. The neighbourhoods are closed, and the set `A` need not be
+measurable. It is nonempty, since for `n ≥ 2` a cap can be a point, which has the measure `0`.
+
+**Section 14.2, p. 334, the measure of a cap (correction).** The footnote gives `1/12` as the lower bound for `0
+≤ τ ≤ √(2/n)`. This does not hold for large `n`; for `n = 13` see `page_334_cap_constant`. The bound `1/13`
+holds for all `n ≥ 3`. For `n = 2` and `τ = 1` the cap is a point, so `n ≥ 3` is needed.
+
 **14.2.2 (exponent).** The proof with the Prékopa–Leindler inequality gives the exponent `t² / 4`, and with
-other weights each exponent `θ t² / 2` with `θ < 1`. The printed bound follows from the isoperimetric inequality
-for the Gaussian measure, which is not formalized. For functions with the Lipschitz constant 1 the deviation
-from the mean has the exponent `t² / 2`.
+other weights each exponent `θ t² / 2` with `θ < 1`. The printed bound `1 - e^(-t² / 2)` is
+`theorem_14_2_2_printed`; it follows from the isoperimetric inequality for the Gaussian measure. For functions
+with the Lipschitz constant 1 the deviation from the mean has the exponent `t² / 2`.
+
+**Section 14.2, p. 334, the isoperimetric inequality for the Gaussian measure (proof).** The text quotes the
+inequality. The proof uses the heat flow and the maximum principle for the inequality of Bobkov for Lipschitz
+functions, and then passes to sets. The neighbourhoods are closed, and the sets need not be measurable. No
+half-space has the measure `0` or `1`; the inequality is stated for half-spaces of measure at most `γ(A)`.
+
+**Section 14.2, p. 335, the torus and the rotations (reading and proof).** The text names these spaces without a
+bound. On the torus the distance is the Euclidean distance of `ℝ^(2n)`, and the exponent does not depend on `n`,
+while the diameter is `2 √n`. The circle is the image of the real line with the Gaussian measure under a map
+with the Lipschitz constant `√(2π)`, so the bound follows from the one for the Gaussian measure on `ℝ^n`. On
+`SO(n)` the Hilbert–Schmidt distance is the Euclidean distance of the `n²` entries. The operator norm is not
+larger, so the same bound holds for it. For `n ≤ 2` the bound says nothing. The proof is for polynomials in the
+entries first. For a polynomial `f` with mean `0` it solves the equation `Δ w = f` by a polynomial `w`, bounds
+the gradient of `w` by the maximum principle, and integrates by parts; this gives a differential inequality for
+`E e^(s f)`. Every Lipschitz function on `SO(n)` is a limit of polynomials with the same Lipschitz constant.
+
+**Section 14.2, p. 335, the isoperimetric inequality for the cube (proof).** The text quotes Harper's theorem.
+The proof is by induction on `n` and by compression: the two parts of a set that belong to the values `0` and
+`1` of a coordinate are replaced by initial segments of the simplicial order. The exponent `2t²/n` is four times
+that of 14.2.3. It is stated for natural numbers `t`; for real `t` it does not hold, for example for `n = 1`, a
+set `A` of one point and `t = 99/100`.
 
 **Section 14.2, p. 335 (difference).** For permutations the printed bound `e^(-(t - 3 √n)² / (8n))` does not
 hold for `t = 0`. The bound `e^(-t² / (8n))` is proved for all `t ≥ 0`, and it is stronger than the printed one
 for `t ≥ 3 √n / 2`.
 
+**Section 14.2, p. 337, the reverse isoperimetric inequality (reading and proof).** The text quotes the
+inequality of K. Ball. The surface area is the `(n - 1)`-dimensional Euclidean Hausdorff measure of the
+boundary, and a symmetric convex body has its centre at the origin. That the simplex and the cube are extremal
+means here that the bounds hold and are attained; the bodies with equality are not determined. The affine image
+is the one in which the inscribed ellipsoid of largest volume is a ball. If this is the unit ball, then the
+surface area is at most `n` times the volume. This follows from the coarea formula for the gauge function. The
+volume is estimated by John's theorem and the inequality of Brascamp and Lieb for projections of rank one, which
+is proved by F. Barthe's transport of measure. In the general case the inequality is used in `ℝ^(n+1)`.
+
 **14.3.1 (reading).** The median is the largest one. The Laplace functional may be infinite, and only integrable
 functions are considered in it.
 
-**14.3.2 (exponent).** The exponent is that of 14.1.1. With it the number `3.5` in the example on p. 338 becomes
-`5`.
+**14.3.2 (exponent).** The exponent of `theorem_14_3_2` is that of `theorem_14_1_1`. With it the number `3.5` in
+the example on p. 338 becomes `5`. The printed exponent and the number `3.5` are in `theorem_14_3_2_printed` and
+`page_338_percent_printed`.
 
 **Section 14.3, p. 340 (correction by the author).** For spaces of diameter at most 1 the text first gives the
 bound of `E(λ)` with a negative exponent; the bound with the exponent `λ²/2` is meant, and the sharper `λ²/8` is
 proved.
 
-**14.3.4 (constants).** The constants `16` and `20` follow from the exponent in 14.3.2 and from the bound
-`(1 + 4/δ)^k` for a net on the sphere. The printed constants `8` and `8` belong to the exponent `t² n / 2`. The
-logarithm is the natural one. The errata of the author replace the summand `-1` by `-2`; with the constants
-given here `-1` is correct.
+**14.3.4 (constants).** The constants `16` and `20` in `proposition_14_3_4` follow from the exponent `t² n / 4`
+and from the bound `(1 + 4/δ)^k` for a net on the sphere. The printed constants `8` and `8` belong to the
+exponent `t² n / 2` and are proved in `proposition_14_3_4_printed`, with a net of distance `δ/4` in place of
+`δ/2`; so the factor `4` in the estimate of the text is covered for all `k ≥ 1`. The logarithm is the natural
+one. The errata of the author replace the summand `-1` by `-2`; with `-1` the proposition holds as well.
 
 **14.4.1 (reading).** The dimension of the ellipsoid is at least `2k - 1`.
 
@@ -1539,6 +1911,13 @@ most `√n`, and the distance of two such bodies is at most `n`. The bound `√n
 hold in general: by a theorem of E. D. Gluskin (1981), which is quoted here, the largest distance is at least a
 constant times `n`.
 
+**Section 14.4, p. 346, the crosspolytope (reading and proof).** The text names the results without proofs. For
+random signs the text refers to a proof with martingales. Here the sum of the absolute values of the coordinates
+is estimated from below by its moment generating function, and a net on the sphere gives the bound for all
+vectors. Kashin's theorem is proved with the volume of the crosspolytope in polar coordinates, and this gives
+the printed constant `32`. The section of dimension `⌊n/2⌋` is not taken from the intersection `B ∩ ρ(B)` itself
+but from the subspace of the vectors `(x, ρ x)`.
+
 **14.5.1 (reading).** The polytope is contained in `ℝ^n` and has interior points. The constant is `1/16`. The
 proof uses John's lemma and the bounds for the numbers of vertices and facets of a polytope between two balls,
 and no almost spherical sections.
@@ -1554,6 +1933,18 @@ measure on `Z` and a random linear map with Gaussian entries, and then 14.4.1. T
 
 **14.6.2 (reading).** The dimension `n` is at least `2`, because `log₂ 1 = 0`.
 
+**14.6.2, p. 352, dimension `n/2` (proof).** The basis comes, by orthogonalization, from points in which the
+inscribed ellipsoid of largest volume touches the body; they are chosen one after the other. The bound for the
+norm at the vector `u_j` is `√(1 - (j - 1)/n)`.
+
+**14.6.1, p. 353, the dependence on `ε` and bodies without symmetry (proof).** The text refers to Y. Gordon,
+whose proof uses a comparison inequality for Gaussian processes. The proof here is different. For a random
+linear map `G` with Gaussian entries and unit vectors `x` and `y` the difference of the norms of `G x` and `G y`
+has a Gaussian tail with a parameter proportional to `‖x - y‖`, by a remark of G. Schechtman. A sequence of
+finer and finer nets then gives the bound for the whole sphere without the factor `ln(1/ε)`. Symmetry is not
+used in this step. For a body `K` without symmetry the lower bound for the mean comes from 14.6.2 for `K ∩
+(-K)`. The constant is `C = 4 · 10⁷`.
+
 **14.6.4 (reading).** The constant is `c = 1/64`, for all `n ≥ 1`.
 
 **15.1.1 (reading).** The formula for the distortion with the Lipschitz constants of `f` and `f⁻¹` needs at
@@ -1563,9 +1954,12 @@ least two points: for one point the distortion is `1` and the product is `0`.
 moment generating function of the squared length of the image. The proof of the text, by projections on random
 subspaces and 15.2.2, is given as well, for `k > 432 ε⁻² ln n`.
 
-**15.2.2 (exponent).** The exponent `t² n / 4` is that of 14.1.1 and 14.3.2. With it the estimate for `m` in the
-text needs `k ≥ 20 ln n`. For `k ≥ 10 ln n` and large `n` the bound follows from the order of the median, which
-differs from `√(k / n)` by at most `10 / √n`; this is proved with the variance of `f`.
+**15.2.2 (exponent).** The exponent `t² n / 4` in `lemma_15_2_2` is that of `theorem_14_1_1` and
+`theorem_14_3_2`. With it the estimate for `m` in the text needs `k ≥ 20 ln n`. The printed exponent `t² n / 2`
+is in `lemma_15_2_2_printed`; with it the estimate of the text gives the bound for `k ≥ 10 ln n` and all `n`.
+The remarks that follow refer to `lemma_15_2_2`. For `k ≥ 10 ln n` and large `n` the bound follows from the
+order of the median, which differs from `√(k / n)` by at most `10 / √n`; this is proved with the variance of
+`f`.
 
 **15.3.3 (reading).** The condition `ℓ ≤ 5 D` of the text is not needed, because the estimate for the size of a
 net holds for all radii. The condition `D ≥ 1` is a part of the definition of a `D`-embedding.

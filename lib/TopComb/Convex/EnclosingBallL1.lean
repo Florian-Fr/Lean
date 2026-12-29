@@ -10,9 +10,9 @@ public import TopComb.Riemannian.Jung.Euclidean
 
 V. L. Dol'nikov, *Jung constant in `l₁ⁿ`*, Math. Notes 42 (1987), 787–791, determines when the
 general bound `n/(n+1)` for the ratio of circumradius and diameter is attained in `ℓ₁ⁿ`. This file
-proves his theorems as they are quoted in X. Li, *Upper bounds for Jung constants of `ℓ₁ᵈ`*
-(arXiv:2610.14055), Section 1, and uses the contact points of a smallest enclosing ball from
-Section 2 of that paper.
+proves the theorems of the paper, which are also quoted in X. Li, *Upper bounds for Jung constants
+of `ℓ₁ᵈ`* (arXiv:2610.14055), Section 1, and uses the contact points of a smallest enclosing ball
+from Section 2 of that paper.
 
 * If a Hadamard matrix of order `h` exists and `d ≥ h - 1`, then `ℓ₁ᵈ` contains `h` points with
   pairwise distances one that lie in no ball of radius less than `(h - 1)/h`

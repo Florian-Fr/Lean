@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the package with warnings as errors, audit the transitive axioms of the paper's results
 # and of the library modules written for it, and replay through Lean's kernel the modules of this
-# paper (twenty-two in the package, twenty-four in the library). Writes no tracked file.
+# paper (twenty-eight in the package, twenty-four in the library). Writes no tracked file.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 unset LEAN_PATH
@@ -12,6 +12,7 @@ lake env lean --version
 lake --wfail build FanCovering
 echo "Declarations and transitive axioms"
 lake env lean -DautoImplicit=false -DwarningAsError=true Audit.lean
+lake env lean -DautoImplicit=false -DwarningAsError=true AuditSignedClosedSets.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/Crosspolytope.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/MomentRadon.lean
 lake env lean -DautoImplicit=false -DwarningAsError=true ../../lib/Audit/LabelingComplex.lean
@@ -70,6 +71,12 @@ modules=(
   FanCovering.ColorfulProductMasses
   FanCovering.OddLabeling
   FanCovering.LocalChromatic
+  FanCovering.Haxell
+  FanCovering.SeveralOrders
+  FanCovering.SeveralOrdersSharp
+  FanCovering.EvenDistribution
+  FanCovering.PrescribedBipartition
+  FanCovering.SignedClosedSets
 )
 for module in "${modules[@]}"; do
   if [[ -n "${LEANCHECKER:-}" ]]; then

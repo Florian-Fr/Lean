@@ -14,3 +14,4 @@ public import TverbergConstraints.TypeBRainbow
 public import TverbergConstraints.TypeBSubcomplex
 public import TverbergConstraints.LabeledBMZ
 public import TverbergConstraints.CompleteTransversals
+public import TverbergConstraints.TypeBNumber

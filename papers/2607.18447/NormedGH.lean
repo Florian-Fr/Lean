@@ -15,6 +15,7 @@ public import NormedGH.Holes
 public import NormedGH.Line
 public import NormedGH.Lattice
 public import NormedGH.JungValues
+public import NormedGH.JungExtremal
 
 /-!
 # Gromov–Hausdorff distance and Jung constant of finite-dimensional normed spaces

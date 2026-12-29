@@ -8,9 +8,10 @@ Prints the main results and checks that each depends on no axioms beyond `propex
 `lake env lean -DwarningAsError=true Audit/SkewSymmetricExp.lean`.
 
 From J. Gallier and D. Xu, *Computing exponentials of skew-symmetric matrices and logarithms of
-orthogonal matrices*, Internat. J. Robot. Autom. 18 (2003), 10–20. -/
+orthogonal matrices*, Internat. J. Robot. Autom. 17 (2002), no. 4. -/
 
 #check TopComb.exists_rodrigues_decomposition
+#check TopComb.exists_skew_mul_self_eq_neg
 
 /-- info: 'TopComb.exists_rodrigues_decomposition' depends on axioms: [propext, Classical.choice,
 Quot.sound] -/
@@ -83,3 +84,7 @@ Quot.sound] -/
 Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.exists_exp_fromBlocks_eq
+
+/-- info: 'TopComb.exists_skew_mul_self_eq_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.exists_skew_mul_self_eq_neg

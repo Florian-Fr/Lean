@@ -45,3 +45,7 @@ Prints main results of the library and checks that each of them depends on no ax
 /-- info: 'TopComb.Polytope.ncard_extremePoints_add_le_rainbowColorSets' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.Polytope.ncard_extremePoints_add_le_rainbowColorSets
+
+/-- info: 'TopComb.Pseudomanifold.card_le_mul_card_filter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.Pseudomanifold.card_le_mul_card_filter

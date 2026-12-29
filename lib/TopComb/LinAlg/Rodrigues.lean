@@ -28,7 +28,7 @@ rotation with given axis and angle. For matrices, the exponential of the block m
 the same kind (`rodriguesV_mul_inv`).
 
 Reference: J. Gallier and D. Xu, *Computing exponentials of skew-symmetric matrices and logarithms
-of orthogonal matrices*, Internat. J. Robot. Autom. 18 (2003), 10–20.
+of orthogonal matrices*, Internat. J. Robot. Autom. 17 (2002), no. 4.
 -/
 
 open Real NormedSpace

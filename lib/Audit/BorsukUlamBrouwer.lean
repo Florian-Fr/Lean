@@ -44,3 +44,7 @@ info: 'TopComb.BorsukUlam.exists_fixedPoint_cube' depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.BorsukUlam.exists_fixedPoint_cube
+
+/-- info: 'TopComb.BorsukUlam.exists_antipodal_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TopComb.BorsukUlam.exists_antipodal_eq_prod

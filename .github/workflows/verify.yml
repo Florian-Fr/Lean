@@ -1,5 +1,5 @@
-# Continuous verification of this repository: builds the library and every paper and book
-# package with warnings as errors and runs every audit (the axiom guards); the kernel replay of
+# Continuous verification of this repository: builds the library and every paper, book
+# and new-results package with warnings as errors and runs every audit (the axiom guards); the kernel replay of
 # every module is optional (run the workflow by hand with "replay" checked). The packages' own
 # scripts/verify.sh do the same locally, see README.md.
 name: verify
@@ -63,6 +63,7 @@ jobs:
             lib/.lake/build
             papers/*/.lake/build
             books/*/.lake/build
+            new-results/*/.lake/build
           key: build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
           restore-keys: |
             build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-
@@ -75,10 +76,10 @@ jobs:
       - name: Build the library
         run: cd lib && lake build TopComb PaperLib
 
-      - name: Build the papers, the books and the example project
+      - name: Build the papers, the books, the new results and the example project
         run: |
           shopt -s nullglob
-          for p in papers/*/ books/*/ examples/*/; do
+          for p in papers/*/ books/*/ new-results/*/ examples/*/; do
             echo "::group::$p"
             (cd "$p" && lake build)
             echo "::endgroup::"
@@ -94,13 +95,14 @@ jobs:
             lib/.lake/build
             papers/*/.lake/build
             books/*/.lake/build
+            new-results/*/.lake/build
           key: build-${{ hashFiles('lib/lean-toolchain', 'lib/lake-manifest.json') }}-${{ github.sha }}
 
       - name: Audits (axioms of the main results)
         run: |
           (cd lib && for a in Audit/*.lean; do echo "lib/$a"; lake env lean -DwarningAsError=true "$a"; done)
           shopt -s nullglob
-          for p in papers/*/ books/*/; do
+          for p in papers/*/ books/*/ new-results/*/; do
             for a in "$p"Audit*.lean; do
               echo "$a"
               (cd "$p" && lake env lean -DwarningAsError=true "$(basename "$a")")

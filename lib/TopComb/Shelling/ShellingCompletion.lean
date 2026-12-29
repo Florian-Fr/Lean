@@ -1,0 +1,462 @@
+module
+
+public import PaperLib.AlgebraicTopology.SimplicialComplex.ShellableHomotopy
+public import TopComb.CohenMacaulay.Homology
+public import TopComb.Shelling.ColexShelling
+public import TopComb.Shelling.ExtendableShellings
+public import TopComb.Shelling.SimplicialCells
+
+/-!
+# Completing shellings to shellings of a skeleton of a simplex
+
+Let `V` be a finite set of vertices. The complex of all subsets of `V` with at most `d + 1` elements
+is the `d`-skeleton of the simplex on `V`. A pure shellable complex `K` of dimension `d` on `V` is
+*shelling completable* if every shelling of `K` is an initial part of a shelling of the
+`d`-skeleton. If the `d`-skeleton is extendably shellable, then all such complexes `K` are shelling
+completable.
+
+* `TopComb.CellShelling.isShelling_ofFn`: a shelling order in the sense of `IsShellingOrder` is a
+  shelling of the poset of the faces, with the empty face.
+* `TopComb.CellShelling.IsShelling.eq_filter_of_minimal`: if a facet `a` can be added in a shelling,
+  then `a` contains only one minimal nonface of the complex of the preceding facets.
+* `TopComb.IsAustere K d`: every set with `d + 1` elements that is not in `K` contains at least two
+  minimal nonfaces of `K`, and there is such a set.
+* `TopComb.IsShellingCompletable K d`, `TopComb.not_isShellingCompletable_of_isAustere`: **austere
+  shellable complexes are not shelling completable**; the same holds for a subcomplex that contains
+  all faces of dimension less than `d`.
+* `TopComb.simplexJoin f K`: the join of `K` with the simplex on the vertices outside the range of
+  `f`; `TopComb.not_isShellingCompletable_simplexJoin`: **if `K` is not shelling completable, then
+  neither is the join**. For one additional vertex this is the cone over `K`.
+* `TopComb.not_isExtendablyShellable_of_not_isShellingCompletable`.
+
+## References
+
+* D. Bolognini, P. Sentinelli, *Non-extendably shellable skeleta of simplices*, arXiv:2605.24732,
+  Sections 2 to 4.
+-/
+
+@[expose] public section
+
+open Finset PreAbstractSimplicialComplex PaperLib.PreAbstractSimplicialComplex
+
+namespace TopComb
+
+variable {V W : Type*}
+
+namespace CellShelling
+
+/-! ### Shelling orders and lists -/
+
+/-- The part of the list of the values of `F` before one of its members. -/
+theorem exists_of_ofFn_eq_append {α : Type*} {m : ℕ} {F : Fin m → α} {u w : List α} {a : α}
+    (h : List.ofFn F = u ++ a :: w) : ∃ j, F j = a ∧ ∀ b, b ∈ u ↔ ∃ i < j, F i = b := by
+  have hlen : u.length < m := by
+    have := congrArg List.length h
+    rw [List.length_ofFn, List.length_append, List.length_cons] at this
+    omega
+  have hget : ∀ (i : ℕ) (hi : i < m), (u ++ a :: w)[i]? = some (F ⟨i, hi⟩) := fun i hi => by
+    rw [← h, List.getElem?_ofFn, dite_eq_left hi]
+  refine ⟨⟨u.length, hlen⟩, ?_, fun b => ?_⟩
+  · simpa using (hget u.length hlen).symm
+  · rw [List.mem_iff_getElem?]
+    constructor
+    · rintro ⟨i, hi⟩
+      obtain ⟨hiu, -⟩ := List.getElem?_eq_some_iff.1 hi
+      refine ⟨⟨i, hiu.trans hlen⟩, hiu, ?_⟩
+      have := hget i (hiu.trans hlen)
+      rw [List.getElem?_append_left hiu, hi] at this
+      exact (Option.some.inj this).symm
+    · rintro ⟨i, hi, rfl⟩
+      refine ⟨i, ?_⟩
+      rw [← hget i i.2, List.getElem?_append_left hi]
+
+/-- **Shelling orders are shellings.** Let `F` be a shelling order of dimension `d` with at least
+one facet. Then the list of its members is a shelling of the complex of the faces, with the empty
+face. -/
+theorem isShelling_ofFn [DecidableEq V] {d m : ℕ} {F : Fin m → Finset V} (hm : 0 < m)
+    (hF : IsShellingOrder d F) : IsShelling (augFaces (ofFacets F)) (List.ofFn F) := by
+  have hc := fun j => IsShellingOrder.card_eq hF j
+  refine (isShelling_iff_forall_exists finite_Iic_finset fun a _ => hasCommonFacets_finset a).2
+    ⟨List.nodup_ofFn.2 hF.injective, fun a => ?_, ?_⟩
+  · rw [List.mem_ofFn]
+    refine (Shelling.maximal_mem_ofFacets_iff hc).symm.trans ⟨fun h => ⟨.inr h.prop, ?_⟩,
+      fun h => ⟨?_, fun b hb hab => h.2 (.inr hb) hab⟩⟩
+    · rintro b (rfl | hb) hab
+      exacts [empty_subset _, h.2 hb hab]
+    · rcases h.prop with rfl | h1
+      · have h2 : F ⟨0, hm⟩ ∈ ofFacets F :=
+          mem_ofFacets_iff.2 ⟨card_pos.1 (by rw [hc]; omega), _, Subset.rfl⟩
+        have h3 := card_le_card (h.2 (.inr h2) (empty_subset _))
+        rw [hc, card_empty] at h3
+        omega
+      · exact h1
+  · intro u a w he b hb y hya hyb
+    obtain ⟨j, rfl, hu⟩ := exists_of_ofFn_eq_append he
+    obtain ⟨i, hij, rfl⟩ := (hu b).1 hb
+    obtain ⟨k, hkj, x, hx, hk⟩ := (isShellingOrder_iff_diff_singleton.1 hF).2 i j hij
+    obtain ⟨hxj, hxi⟩ := mem_sdiff.1 hx
+    refine ⟨(F j).erase x, erase_covBy hxj, subset_erase.2 ⟨hya.le, fun h => hxi (hyb h)⟩, F k,
+      (hu _).2 ⟨k, hkj, rfl⟩, ?_⟩
+    rw [← hk]
+    exact inter_subset_left
+
+/-! ### The minimal nonfaces in a facet that can be added -/
+
+/-- **A facet that can be added contains only one minimal nonface.** Let `u ++ a :: w` be a shelling
+of a simplicial complex, and let `N ⊆ a` be a minimal nonface of the complex generated by the
+facets in `u`. Then `N` consists of the vertices `x ∈ a` such that `a \ {x}` lies in a member of
+`u`. -/
+theorem IsShelling.eq_filter_of_minimal [DecidableEq V] {K : Set (Finset V)}
+    {u w : List (Finset V)} {a N : Finset V} (h : IsShelling K (u ++ a :: w)) (hNa : N ⊆ a)
+    (hN : ∀ b ∈ u, ¬ N ⊆ b) (hN' : ∀ M ⊂ N, ∃ b ∈ u, M ⊆ b) :
+    N = {x ∈ a | ∃ b ∈ u, a.erase x ⊆ b} := by
+  set R := {x ∈ a | ∃ b ∈ u, a.erase x ⊆ b} with hR
+  have hRN : R ⊆ N := by
+    intro x hx
+    obtain ⟨-, b, hb, hxb⟩ := mem_filter.1 hx
+    by_contra hxN
+    exact hN b hb ((subset_erase.2 ⟨hNa, hxN⟩).trans hxb)
+  refine Subset.antisymm ?_ hRN
+  by_contra hcon
+  obtain ⟨b, hb, hRb⟩ := hN' R ⟨hRN, hcon⟩
+  have hRa : R < a := by
+    refine lt_of_le_of_ne (hRN.trans hNa) fun h' => ?_
+    exact h.not_le hb (h' ▸ hRb)
+  obtain ⟨c, hc, hRc, b', hb', hcb⟩ := h.exists_covBy_le rfl hb hRa hRb
+  obtain ⟨x, hx, rfl⟩ := covBy_iff_exists_insert.1 hc
+  refine hx (hRc (mem_filter.2 ⟨mem_insert_self x c, b', hb', ?_⟩))
+  rwa [erase_insert hx]
+
+end CellShelling
+
+open CellShelling
+
+/-! ### Austere complexes -/
+
+/-- A complex `K` of dimension `d` is **austere** (Definition 3.1 of arXiv:2605.24732) if every set
+with `d + 1` vertices that is not a face contains at least two minimal nonfaces, and there is such
+a set. The minimal nonfaces are the minimal finite sets that are not empty and not faces. -/
+def IsAustere (K : PreAbstractSimplicialComplex V) (d : ℕ) : Prop :=
+  (∃ F : Finset V, #F = d + 1 ∧ F ∉ K) ∧ ∀ F : Finset V, #F = d + 1 → F ∉ K →
+    ∃ N₁ N₂, N₁ ≠ N₂ ∧ N₁ ⊆ F ∧ N₂ ⊆ F ∧ Minimal (· ∉ augFaces K) N₁ ∧
+      Minimal (· ∉ augFaces K) N₂
+
+/-- The complex `K` of dimension `d` is **shelling completable** if every shelling of `K` is an
+initial part of a shelling of the `d`-skeleton of the simplex on `V`, the complex of all subsets of
+`V` with at most `d + 1` elements. The complexes contain the empty face. -/
+def IsShellingCompletable (K : PreAbstractSimplicialComplex V) (d : ℕ) : Prop :=
+  ∀ u, IsShelling (augFaces K) u → ∃ v, IsShelling {s : Finset V | #s ≤ d + 1} (u ++ v)
+
+/-- Every face lies in a member of a shelling. -/
+theorem CellShelling.IsShelling.exists_subset_mem [Finite V] {K : Set (Finset V)}
+    {l : List (Finset V)} (h : IsShelling K l) {c : Finset V} (hc : c ∈ K) : ∃ b ∈ l, c ⊆ b := by
+  obtain ⟨b, hcb, hb⟩ := (Set.toFinite K).exists_le_maximal hc
+  exact ⟨b, (h.mem_iff b).2 hb, hcb⟩
+
+/-- A complex is generated by the members of a shelling. -/
+theorem CellShelling.IsShelling.eq_generated [Finite V] {K : Set (Finset V)} (hK : IsLowerSet K)
+    {l : List (Finset V)} (h : IsShelling K l) : K = {c | ∃ b ∈ l, c ≤ b} :=
+  Set.ext fun _ => ⟨fun hc => h.exists_subset_mem hc,
+    fun ⟨b, hb, hcb⟩ => hK hcb ((h.mem_iff b).1 hb).prop⟩
+
+theorem isLowerSet_augFaces (K : PreAbstractSimplicialComplex V) : IsLowerSet (augFaces K) :=
+  fun _ _ h hs => augFaces_down _ hs _ h
+
+/-- For a shellable complex it does not matter which shelling is completed. -/
+theorem isShellingCompletable_iff_exists [Finite V] {K : PreAbstractSimplicialComplex V} {d : ℕ}
+    (hK : CellShelling.IsShellable (augFaces K)) : IsShellingCompletable K d ↔
+      ∃ u v, IsShelling (augFaces K) u ∧ IsShelling {s : Finset V | #s ≤ d + 1} (u ++ v) := by
+  constructor
+  · intro h
+    obtain ⟨u, hu⟩ := hK
+    obtain ⟨v, hv⟩ := h u hu
+    exact ⟨u, v, hu, hv⟩
+  · rintro ⟨u, v, hu, hv⟩ u' hu'
+    exact ⟨v, hv.append_congr (hu'.eq_generated (isLowerSet_augFaces K) ▸ hu') fun a => by
+      rw [hu.mem_iff, hu'.mem_iff]⟩
+
+/-- The first member of a list for which a property does not hold. -/
+theorem CellShelling.exists_eq_append_cons_of_not {α : Type*} {p : α → Prop} {l : List α}
+    (h : ∃ a ∈ l, ¬ p a) : ∃ u a w, l = u ++ a :: w ∧ (∀ b ∈ u, p b) ∧ ¬ p a := by
+  induction l with
+  | nil => simp at h
+  | cons b l ih =>
+    by_cases hb : p b
+    · obtain ⟨a, ha, hpa⟩ := h
+      have hal : a ∈ l := (List.mem_cons.1 ha).resolve_left fun h' => hpa (h' ▸ hb)
+      obtain ⟨u, a, w, rfl, hu, ha⟩ := ih ⟨a, hal, hpa⟩
+      refine ⟨b :: u, a, w, rfl, fun c hc => ?_, ha⟩
+      rcases List.mem_cons.1 hc with rfl | hc
+      exacts [hb, hu c hc]
+    · exact ⟨[], b, l, rfl, by simp, hb⟩
+
+/-- The maximal faces of the `d`-skeleton are the sets with `d + 1` elements, if there are any. -/
+theorem maximal_card_le_iff {d : ℕ} (hd : ∃ s : Finset V, #s = d + 1) {F : Finset V} :
+    Maximal (· ∈ {s : Finset V | #s ≤ d + 1}) F ↔ #F = d + 1 := by
+  classical
+  constructor
+  · intro h
+    refine le_antisymm h.prop ?_
+    by_contra hlt
+    obtain ⟨s, hs⟩ := hd
+    obtain ⟨x, -, hx⟩ := exists_mem_notMem_of_card_lt_card (s := F) (t := s) (by omega)
+    have h1 := h.le_of_ge (y := insert x F) (by
+      change #(insert x F) ≤ d + 1
+      rw [card_insert_of_notMem hx]
+      omega) (subset_insert x F)
+    exact hx (h1 (mem_insert_self x F))
+  · intro h
+    exact ⟨h.le, fun s hs hle => (eq_of_subset_of_card_le hle (h ▸ hs)).ge⟩
+
+/-- **Austere complexes are not shelling completable** (Section 3 of arXiv:2605.24732). Let `K` be a
+subcomplex of the austere complex `L` of dimension `d` that contains all faces of `L` with at most
+`d` vertices. Then no shelling of `K` is an initial part of a shelling of the `d`-skeleton of the
+simplex on the set of all vertices. -/
+theorem not_isShelling_append_of_isAustere [Finite V] {K L : PreAbstractSimplicialComplex V} {d : ℕ}
+    (hL : IsAustere L d) (hKL : K ≤ L) (hsk : ∀ s ∈ L, #s ≤ d → s ∈ K) {u v : List (Finset V)}
+    (hu : IsShelling (augFaces K) u) : ¬ IsShelling {s : Finset V | #s ≤ d + 1} (u ++ v) := by
+  classical
+  intro h
+  obtain ⟨⟨F, hF, hFL⟩, hL⟩ := hL
+  have hmax : ∀ a, a ∈ u ++ v ↔ #a = d + 1 := fun a =>
+    (h.mem_iff a).trans (maximal_card_le_iff ⟨F, hF⟩)
+  -- the first facet that is not in `L`
+  obtain ⟨l, a, w, he, hl, ha⟩ := exists_eq_append_cons_of_not (p := (· ∈ L)) (l := u ++ v)
+    ⟨F, (hmax F).2 hF, hFL⟩
+  have haF : #a = d + 1 := (hmax a).1 (by simp [he])
+  have hul : ∀ b ∈ u, b ∈ l := by
+    have hb : ∀ b ∈ u, b ∈ L := fun b hb => by
+      rcases ((hu.mem_iff b).1 hb).prop with rfl | hbK
+      · have := (hmax ∅).1 (List.mem_append_left _ hb)
+        rw [card_empty] at this
+        omega
+      · exact hKL hbK
+    rcases List.append_eq_append_iff.1 he with ⟨l', rfl, -⟩ | ⟨l', rfl, hl'⟩
+    · exact fun b hb => List.mem_append_left _ hb
+    · cases l' with
+      | nil => simp
+      | cons c l' =>
+        obtain ⟨rfl, -⟩ := List.cons.inj hl'
+        exact absurd (hb a (by simp)) ha
+  -- a minimal nonface of `L` in `a` is determined by the preceding facets
+  have key : ∀ N, N ⊆ a → Minimal (· ∉ augFaces L) N →
+      N = {x ∈ a | ∃ b ∈ l, a.erase x ⊆ b} := by
+    intro N hNa hN
+    refine (he ▸ h).eq_filter_of_minimal hNa (fun b hb hNb => ?_) fun M hM => ?_
+    · exact hN.prop (augFaces_down _ (.inr (hl b hb)) _ hNb)
+    · have hML : M ∈ augFaces L := by
+        by_contra hcon
+        exact hM.2 (hN.le_of_le hcon hM.1)
+      have hMd : #M ≤ d := by
+        have h1 := card_lt_card hM
+        have h2 := card_le_card hNa
+        omega
+      obtain ⟨b, hb, hMb⟩ := hu.exists_subset_mem (c := M) (hML.imp id fun h' => hsk M h' hMd)
+      exact ⟨b, hul b hb, hMb⟩
+  obtain ⟨N₁, N₂, hne, h1, h2, hN₁, hN₂⟩ := hL a haF ha
+  exact hne ((key N₁ h1 hN₁).trans (key N₂ h2 hN₂).symm)
+
+/-- An austere shellable complex is not shelling completable; the same holds for every shellable
+subcomplex that contains all faces with at most `d` vertices. -/
+theorem not_isShellingCompletable_of_isAustere [Finite V] {K L : PreAbstractSimplicialComplex V}
+    {d : ℕ} (hL : IsAustere L d) (hKL : K ≤ L) (hsk : ∀ s ∈ L, #s ≤ d → s ∈ K)
+    (hK : CellShelling.IsShellable (augFaces K)) : ¬ IsShellingCompletable K d := by
+  intro h
+  obtain ⟨u, hu⟩ := hK
+  obtain ⟨v, hv⟩ := h u hu
+  exact not_isShelling_append_of_isAustere hL hKL hsk hu hv
+
+/-- If the `d`-skeleton of the simplex on `V` is extendably shellable, then every pure shellable
+complex of dimension `d` on `V` is shelling completable. -/
+theorem not_isExtendablyShellable_of_not_isShellingCompletable [Finite V]
+    {K : PreAbstractSimplicialComplex V} {d : ℕ} (hK : ∀ a, Maximal (· ∈ augFaces K) a → #a = d + 1)
+    (h : ¬ IsShellingCompletable K d) : ¬ IsExtendablyShellable {s : Finset V | #s ≤ d + 1} := by
+  intro hE
+  refine h fun u hu => hE u (fun a ha => ?_) ?_
+  · have := hK a ((hu.mem_iff a).1 ha)
+    exact (maximal_card_le_iff ⟨a, this⟩).2 this
+  · rw [← hu.eq_generated (isLowerSet_augFaces K)]
+    exact hu
+
+/-! ### Joins with a simplex -/
+
+/-- Let `K` be a complex on `V` and `f` an embedding of `V` into `W`. The **join** of `K` with the
+simplex on the elements of `W` outside the range of `f`: a set is a face if its vertices in the
+range of `f` form a face of `K` or the empty set. If there is one element outside the range, then
+this is the cone over `K`. -/
+def simplexJoin (f : V ↪ W) (K : PreAbstractSimplicialComplex V) :
+    PreAbstractSimplicialComplex W where
+  faces := {s | s.Nonempty ∧ s.preimage f f.injective.injOn ∈ augFaces K}
+  isRelLowerSet_faces := fun _ hs => ⟨hs.1, fun _ ht hne =>
+    ⟨hne, augFaces_down _ hs.2 _ fun _ hx => mem_preimage.2 (ht (mem_preimage.1 hx))⟩⟩
+
+theorem mem_simplexJoin {f : V ↪ W} {K : PreAbstractSimplicialComplex V} {s : Finset W} :
+    s ∈ simplexJoin f K ↔ s.Nonempty ∧ s.preimage f f.injective.injOn ∈ augFaces K := Iff.rfl
+
+theorem mem_augFaces_simplexJoin {f : V ↪ W} {K : PreAbstractSimplicialComplex V} {s : Finset W} :
+    s ∈ augFaces (simplexJoin f K) ↔ s.preimage f f.injective.injOn ∈ augFaces K := by
+  rcases s.eq_empty_or_nonempty with rfl | hs
+  · simp [mem_augFaces]
+  · rw [mem_augFaces_of_nonempty hs, mem_simplexJoin, and_iff_right hs]
+
+variable [DecidableEq W]
+
+/-- The facets of the join of a complex with a simplex: the images of the facets of the complex
+together with all vertices of the simplex `σ`. -/
+def joinFacets (f : V ↪ W) (σ : Finset W) {m : ℕ} (F : Fin m → Finset V) (j : Fin m) : Finset W :=
+  (F j).map f ∪ σ
+
+variable {f : V ↪ W} {σ : Finset W} {d m : ℕ} {F : Fin m → Finset V}
+
+theorem ofFacets_joinFacets (hσ : ∀ w, w ∈ σ ↔ w ∉ Set.range f) (hm : 0 < m) :
+    ofFacets (joinFacets f σ F) = simplexJoin f (ofFacets F) := by
+  refine SetLike.ext fun s => ?_
+  rw [mem_ofFacets_iff, mem_simplexJoin]
+  refine and_congr_right fun _ => ?_
+  have hj : ∀ j, s ⊆ joinFacets f σ F j ↔ s.preimage f f.injective.injOn ⊆ F j := by
+    intro j
+    constructor
+    · intro h x hx
+      rcases mem_union.1 (h (mem_preimage.1 hx)) with h1 | h1
+      · exact (mem_map' f).1 h1
+      · exact absurd ⟨x, rfl⟩ ((hσ _).1 h1)
+    · intro h w hw
+      by_cases hwf : w ∈ Set.range f
+      · obtain ⟨x, rfl⟩ := hwf
+        exact mem_union_left _ (mem_map_of_mem f (h (mem_preimage.2 hw)))
+      · exact mem_union_right _ ((hσ w).2 hwf)
+  simp only [hj]
+  constructor
+  · rintro ⟨j, h⟩
+    rcases (s.preimage f f.injective.injOn).eq_empty_or_nonempty with h0 | h0
+    · exact .inl h0
+    · exact .inr (mem_ofFacets_iff.2 ⟨h0, j, h⟩)
+  · rintro (h | h)
+    · exact ⟨⟨0, hm⟩, h ▸ empty_subset _⟩
+    · exact (mem_ofFacets_iff.1 h).2
+
+omit [DecidableEq W] in
+/-- The images of sets under `f` are disjoint from a set outside the range of `f`. -/
+theorem disjoint_map_of_forall_mem_iff (hσ : ∀ w, w ∈ σ ↔ w ∉ Set.range f) (s : Finset V) :
+    Disjoint (s.map f) σ :=
+  disjoint_left.2 fun w hw hwσ => by
+    obtain ⟨x, -, rfl⟩ := mem_map.1 hw
+    exact (hσ _).1 hwσ ⟨x, rfl⟩
+
+/-- **A shelling of the join with a simplex.** -/
+theorem isShellingOrder_joinFacets (hσ : ∀ w, w ∈ σ ↔ w ∉ Set.range f)
+    (hF : IsShellingOrder d F) : IsShellingOrder (d + #σ) (joinFacets f σ F) := by
+  classical
+  have hdis := fun s => disjoint_map_of_forall_mem_iff hσ (f := f) s
+  refine isShellingOrder_iff_diff_singleton.2 ⟨fun j => ?_, fun i j hij => ?_⟩
+  · rw [joinFacets, card_union_of_disjoint (hdis _), card_map, IsShellingOrder.card_eq hF]
+    omega
+  · obtain ⟨k, hkj, x, hx, hk⟩ := (isShellingOrder_iff_diff_singleton.1 hF).2 i j hij
+    obtain ⟨hxj, hxi⟩ := mem_sdiff.1 hx
+    have hfx : ∀ s : Finset V, f x ∈ s.map f ∪ σ ↔ x ∈ s := fun s => by
+      rw [mem_union, mem_map', or_iff_left]
+      exact fun h => (hσ _).1 h ⟨x, rfl⟩
+    refine ⟨k, hkj, f x, mem_sdiff.2 ⟨(hfx _).2 hxj, fun h => hxi ((hfx _).1 h)⟩, ?_⟩
+    rw [joinFacets, joinFacets, ← inter_union_distrib_right, ← map_inter, hk, map_erase]
+    rw [erase_union_distrib, erase_eq_of_notMem (s := σ) fun h => (hσ _).1 h ⟨x, rfl⟩]
+
+/-- In the shelling of the join no facet is attached along its whole boundary, if this holds for
+the shelling of the complex. -/
+theorem not_isSpanningFacet_joinFacets (hσ : ∀ w, w ∈ σ ↔ w ∉ Set.range f)
+    (hF : ∀ j, ¬ IsSpanningFacet F j) (j : Fin m) : ¬ IsSpanningFacet (joinFacets f σ F) j := by
+  classical
+  intro h
+  refine hF j (isSpanningFacet_iff.2
+    (Subset.antisymm (restrictionSet_subset F j) fun x hx => ?_))
+  have h1 : f x ∈ restrictionSet (joinFacets f σ F) j := by
+    rw [isSpanningFacet_iff.1 h]
+    exact mem_union_left _ (mem_map_of_mem f hx)
+  obtain ⟨-, i, hij, hi⟩ := mem_restrictionSet_iff_erase_subset.1 h1
+  refine mem_restrictionSet_iff_erase_subset.2 ⟨hx, i, hij, fun y hy => ?_⟩
+  obtain ⟨hyx, hyj⟩ := mem_erase.1 hy
+  have h2 := hi (mem_erase.2 ⟨f.injective.ne hyx, mem_union_left _ (mem_map_of_mem f hyj)⟩)
+  exact (mem_map' f).1 ((mem_union.1 h2).resolve_right fun h => (hσ _).1 h ⟨y, rfl⟩)
+
+/-- **Joins with a simplex and completions** (proof of Theorem 4.2 of arXiv:2605.24732). If the
+shellable complex `K` of dimension `d` on `V` is not shelling completable, then its join with the
+simplex on the vertices of `W` outside the range of `f` is not shelling completable either. -/
+theorem not_isShellingCompletable_simplexJoin [Finite W] (hσ : ∀ w, w ∈ σ ↔ w ∉ Set.range f)
+    (hm : 0 < m) (hF : IsShellingOrder d F) (h : ¬ IsShellingCompletable (ofFacets F) d) :
+    ¬ IsShellingCompletable (simplexJoin f (ofFacets F)) (d + #σ) := by
+  classical
+  have := Finite.of_injective f f.injective
+  have hdis := fun s => disjoint_map_of_forall_mem_iff hσ (f := f) s
+  intro hcon
+  refine h ((isShellingCompletable_iff_exists ⟨_, isShelling_ofFn hm hF⟩).2 ?_)
+  have hsh := isShelling_ofFn hm (isShellingOrder_joinFacets hσ hF)
+  rw [ofFacets_joinFacets hσ hm] at hsh
+  obtain ⟨v, hv⟩ := hcon _ hsh
+  -- the links of the simplex
+  have h1 := hsh.link_map (isLowerSet_augFaces _) σ
+  have h2 := hv.link_map (fun s t hts (hs : #s ≤ _) => (card_le_card hts).trans hs) σ
+  rw [List.filter_append, List.map_append] at h2
+  let φ : Finset V ↪o Finset W := mapEmbedding f
+  have himg : ∀ τ : Finset W, Disjoint τ σ → ∃ s : Finset V, φ s = τ := by
+    intro τ hτ
+    refine ⟨τ.preimage f f.injective.injOn, ?_⟩
+    ext w
+    change w ∈ (τ.preimage f f.injective.injOn).map f ↔ w ∈ τ
+    rw [mem_map]
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      exact mem_preimage.1 hx
+    · intro hw
+      obtain ⟨x, rfl⟩ : w ∈ Set.range f := by
+        by_contra hwf
+        exact disjoint_left.1 hτ hw ((hσ w).2 hwf)
+      exact ⟨x, mem_preimage.2 hw, rfl⟩
+  have hpre : ∀ s : Finset V, (s.map f ∪ σ).preimage f f.injective.injOn = s := by
+    intro s
+    ext x
+    rw [mem_preimage, mem_union, mem_map', or_iff_left]
+    exact fun h => (hσ _).1 h ⟨x, rfl⟩
+  have hK1 : φ '' augFaces (ofFacets F) =
+      {τ | Disjoint τ σ ∧ τ ∪ σ ∈ augFaces (simplexJoin f (ofFacets F))} := by
+    ext τ
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      refine ⟨hdis s, mem_augFaces_simplexJoin.2 ?_⟩
+      change (s.map f ∪ σ).preimage f f.injective.injOn ∈ _
+      rwa [hpre]
+    · rintro ⟨h3, h4⟩
+      obtain ⟨s, rfl⟩ := himg τ h3
+      refine ⟨s, ?_, rfl⟩
+      have h5 := mem_augFaces_simplexJoin.1 h4
+      change (s.map f ∪ σ).preimage f f.injective.injOn ∈ _ at h5
+      rwa [hpre] at h5
+  have hK2 : φ '' {s : Finset V | #s ≤ d + 1} =
+      {τ | Disjoint τ σ ∧ τ ∪ σ ∈ {s : Finset W | #s ≤ d + #σ + 1}} := by
+    have hc : ∀ s : Finset V, #(s.map f ∪ σ) = #s + #σ := fun s => by
+      rw [card_union_of_disjoint (hdis s), card_map]
+    ext τ
+    constructor
+    · rintro ⟨s, hs, rfl⟩
+      refine ⟨hdis s, ?_⟩
+      change #(s.map f ∪ σ) ≤ _
+      have : #s ≤ d + 1 := hs
+      rw [hc]
+      omega
+    · rintro ⟨h3, h4⟩
+      obtain ⟨s, rfl⟩ := himg τ h3
+      refine ⟨s, ?_, rfl⟩
+      change #(s.map f ∪ σ) ≤ _ at h4
+      rw [hc] at h4
+      change #s ≤ d + 1
+      omega
+  have hlow1 : IsLowerSet {τ | Disjoint τ σ ∧ τ ∪ σ ∈ augFaces (simplexJoin f (ofFacets F))} :=
+    fun _ _ hts hs => ⟨hs.1.mono_left hts,
+      isLowerSet_augFaces _ (union_subset_union_left hts) hs.2⟩
+  have hlow2 : IsLowerSet {τ | Disjoint τ σ ∧ τ ∪ σ ∈ {s : Finset W | #s ≤ d + #σ + 1}} :=
+    fun _ _ hts hs => ⟨hs.1.mono_left hts,
+      (card_le_card (union_subset_union_left hts)).trans hs.2⟩
+  obtain ⟨l, hl, hl'⟩ := h2.exists_map_eq φ hlow2 hK2 fun s t hts (hs : #s ≤ _) =>
+    (card_le_card hts).trans hs
+  obtain ⟨l₁, l₂, rfl, h3, -⟩ := List.map_eq_append_iff.1 hl
+  exact ⟨l₁, l₂, (isShelling_map_iff φ (isLowerSet_augFaces _) hK1 hlow1).1 (h3 ▸ h1), hl'⟩
+
+end TopComb

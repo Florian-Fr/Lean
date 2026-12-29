@@ -12,8 +12,9 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 /-!
 # Hobby--Rice partitions from Borsuk--Ulam
 
-Pinkus's construction assigns intervals of length `xᵢ²` to the coordinates
-of a point `x` on `Sⁿ`, with the sign of `xᵢ` on the corresponding interval.
+The construction of Pinkus assigns intervals to the coordinates of a point `x`
+on a sphere, of length `|xᵢ|` for the unit sphere of the `ℓ₁` norm. Here the
+length is `xᵢ²` for a point `x` on `Sⁿ`, with the sign of `xᵢ` on the corresponding interval.
 When a coordinate vanishes, its interval collapses. Thus each signed
 integral remains continuous across the change of sign.
 

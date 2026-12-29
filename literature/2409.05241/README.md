@@ -1,0 +1,87 @@
+# Maximum persistent Betti numbers of Čech complexes
+
+Herbert Edelsbrunner, Matthew Kahle, Shu Kanazawa, *Maximum persistent Betti numbers of Čech
+complexes*, arXiv (2024).
+
+Source: arXiv:2409.05241 — https://arxiv.org/abs/2409.05241
+
+Formalized in this collection; the authors of the paper were not involved.
+
+The Čech complex of n points in ℝ^d can have many more than n holes, but only few of them survive a
+small enlargement of the balls. The number of holes at radius 1 that are still present at radius 1 +
+ε is at most a constant times n, and the constant depends only on ε and d. The same bound holds for
+Vietoris–Rips complexes. The proof maps each point to a nearby representative and counts the
+simplices of the image complex by a packing argument. Theorem 6 with its version for Vietoris–Rips
+complexes, Lemma 4 and Corollary 5.
+
+Formalization: TopComb library.
+
+**Review status:** Statement-level comparison; the differences listed here are the formalizers'
+reading and have not yet been confirmed by the maintainer.
+
+Each listed declaration is proved without `sorry`; its audit file checks that it depends only on the
+standard axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+## Results
+
+| Paper | Lean | Status | Note |
+| --- | --- | --- | --- |
+| Theorem 6 | `TopComb.PersistentCech.linear_bound` | proved | For every dimension d and every ε > 0 there is one constant c such that the persistent Betti number between radius 1 and radius 1 + ε is at most c times the number of points, for all finite sets in ℝ^d, all degrees and all coefficient fields. |
+| Remark after Theorem 6 | `TopComb.PersistentCech.linear_bound_rips` | proved | The same statement for Vietoris–Rips complexes, where the radius of a set of points is half of its diameter. |
+| Section 1, other scales | `TopComb.PersistentCech.linear_bound_ratio` | proved | One constant works for all intervals from r to (1 + ε)r with r > 0, for both complexes. |
+| Theorem 6, explicit constant | `TopComb.PersistentCech.cechBetti_le` | proved | For radii 0 ≤ s < t the constant can be chosen as 2 to the power ⌊(2t + δ/2)^d/(δ/2)^d⌋ with δ = t − s. |
+| Remark after Theorem 6, explicit constant | `TopComb.PersistentCech.ripsBetti_le` | proved | The same constant for Vietoris–Rips complexes. |
+| Lemma 4 | `TopComb.PersistentCech.sub_mem_boundaries_of_snap_eq` | proved | Two cycles in the smaller Čech complex with the same image under a map that moves every point by at most t − s are homologous in the larger complex. |
+| Lemma 4, homology classes | `TopComb.PersistentCech.inclusion_eq_of_snap_eq` | proved | Two homology classes with the same image under such a map agree in the larger complex. |
+| Corollary 5 | `TopComb.PersistentCech.cech_persistentBetti_le_snap` | proved | The persistent Betti number is at most the Betti number of the image complex, for every map of the points that moves each point by at most t − s. |
+| Remark after Corollary 5 | `TopComb.SetChain.RedHom.simplicialMap_eq_of_contiguous` | proved | Contiguous simplicial maps out of a finite complex induce the same map on reduced homology. |
+| Remark after Corollary 5, commuting triangle | `TopComb.PersistentCech.inclusion_eq_comp_snap` | proved | The inclusion of the smaller complex and the composition through the image complex agree on homology. |
+| Section 4, packing | `TopComb.PersistentCech.exists_net_capacity` | proved | A finite set in ℝ^d contains a net such that the number of nonempty subsets of the net with bounded diameter is at most a constant times the number of points. |
+
+## Proof locations and audits
+
+| Lean | Source | Audit |
+| --- | --- | --- |
+| `TopComb.PersistentCech.linear_bound` | [Lean file](../../lib/TopComb/PersistentCech/Bound.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.linear_bound_rips` | [Lean file](../../lib/TopComb/PersistentCech/Bound.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.linear_bound_ratio` | [Lean file](../../lib/TopComb/PersistentCech/Bound.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.cechBetti_le` | [Lean file](../../lib/TopComb/PersistentCech/Bound.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.ripsBetti_le` | [Lean file](../../lib/TopComb/PersistentCech/Bound.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.sub_mem_boundaries_of_snap_eq` | [Lean file](../../lib/TopComb/PersistentCech/Complexes.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.inclusion_eq_of_snap_eq` | [Lean file](../../lib/TopComb/PersistentCech/Complexes.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.cech_persistentBetti_le_snap` | [Lean file](../../lib/TopComb/PersistentCech/Complexes.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.SetChain.RedHom.simplicialMap_eq_of_contiguous` | [Lean file](../../lib/TopComb/PersistentCech/Contiguity.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.inclusion_eq_comp_snap` | [Lean file](../../lib/TopComb/PersistentCech/Snap.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+| `TopComb.PersistentCech.exists_net_capacity` | [Lean file](../../lib/TopComb/PersistentCech/Packing.lean) | [Audit](../../lib/Audit/PersistentCech.lean) |
+
+## Differences from the paper
+
+Theorem 6 is new as an explicit statement. The paper explains that it can also be derived from
+earlier work on sparse filtrations, and its own contribution is a direct proof. The formal proof has
+the same two parts: comparison with the image complex and packing.
+
+The comparison follows the remark after Corollary 5 with contiguous maps. Lemma 4 is then a
+consequence. The paper proves Lemma 4 first, by gluing two vertices at a time.
+
+The points are mapped to a maximal subset with distances greater than ε. The paper uses a partition
+of ℝ^d into cubes of diameter ε, and the vertices of its snap complex are the occupied cubes. The
+formal image complex has the chosen representatives as vertices.
+
+The formal count uses volumes of balls and counts the simplices of all dimensions together, so that
+one constant is valid for all degrees. The paper counts cubes in a larger cube and simplices of one
+dimension.
+
+The formal statements use reduced homology over an arbitrary field. The proof in the paper is
+written for coefficients in ℤ/2ℤ, with a remark on other fields.
+
+
+## Not formalized
+
+- The bound for Alpha complexes, which the paper derives from the homotopy equivalence with Čech
+  complexes.
+- Lemma 1 on the radii of smallest enclosing spheres and Lemmas 2 and 3 on gluing two vertices.
+- The examples after Corollary 5 and the comparison with sparse filtrations in Section 1.
+
+## Sources consulted
+
+- arXiv:2409.05241v2 (full text)

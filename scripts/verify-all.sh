@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Verify the whole repository: the library lib/, every paper package under papers/ and every book
-# package under books/, and the example projects under examples/ (built only). Each step
+# Verify the whole repository: the library lib/, every package under papers/, books/ and
+# new-results/, and the example projects under examples/ (built only). Each step
 # builds its package, checks the axioms of its results (Audit.lean, lib/Audit/*.lean for the
 # library, with warnings as errors) and replays its own modules through Lean's kernel.
 # LEANCHECKER may name another command for the replay of one module, called as `leanchecker -v MODULE`
@@ -20,7 +20,8 @@ modules() {  # the modules of the package directory $1, one per line
     sed -e "s|^\./||" -e "s/\.lean$//" -e "s|/|.|g")
 }
 collisions=$(
-  for p in "$root"/lib/ "$root"/papers/*/ "$root"/books/*/ "$root"/catalogue/; do
+  for p in "$root"/lib/ "$root"/papers/*/ "$root"/books/*/ "$root"/new-results/*/ \
+    "$root"/catalogue/; do
     if [[ -d "$p" ]]; then
       modules "$p" | awk -v pkg="${p#"$root"/}" '{ m[$0] = 1; n[NR] = $0 }
         END { for (i = 1; i <= NR; i++) { s = n[i]
@@ -45,7 +46,7 @@ verify() {
 }
 verify "$root/lib"
 shopt -s nullglob
-for p in "$root"/papers/*/ "$root"/books/*/ "$root"/examples/*/; do
+for p in "$root"/papers/*/ "$root"/books/*/ "$root"/new-results/*/ "$root"/examples/*/; do
   verify "${p%/}"
 done
 if [[ ${#failed[@]} -gt 0 ]]; then

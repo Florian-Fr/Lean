@@ -481,9 +481,10 @@ theorem fracMatchingWeight_le_of_no_projectivePlane {r : ℕ} (hr : 3 ≤ r) {H 
       hno P (h𝒬 P hP).1 (h𝒬 P hP).2)).le) hw
   simpa using h
 
-/-- **The extremal case of Füredi's bound** (1981). If the hyperedges of `H` are nonempty with at
-most `r ≥ 3` vertices, and some fractional matching has weight at least `(r - 1 + 1 / r) ν(H)`, then
-`H` contains `ν(H)` pairwise disjoint projective planes of order `r - 1`. -/
+/-- **The extremal case of Füredi's bound** (1981, part of Corollary 1). If the hyperedges of `H`
+are nonempty with at most `r ≥ 3` vertices, and some fractional matching has weight at least
+`(r - 1 + 1 / r) ν(H)`, then `H` contains `ν(H)` pairwise disjoint projective planes of order
+`r - 1`. -/
 theorem exists_projectivePlanes_of_le_fracMatchingWeight {r : ℕ} (hr : 3 ≤ r) {H : Hypergraph V}
     (hne : H.HasNonemptyEdges) (hrank : ∀ e ∈ E(H), e.ncard ≤ r) {w : Set V → ℝ}
     (hw : H.IsFracMatching' w)

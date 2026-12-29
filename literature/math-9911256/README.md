@@ -48,6 +48,9 @@ same dimension.
 Corollary 5.8 of the paper assumes that the link is shellable. Lean assumes that it is a
 combinatorial sphere.
 
+Theorem 5.9 follows the paper. For Theorem 4.5 Lean compares barycentric subdivisions, where the
+paper stars balls; for manifolds with boundary (Theorem 5.10) Lean takes another route.
+
 
 ## Not formalized
 

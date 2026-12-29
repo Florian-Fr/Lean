@@ -5,6 +5,7 @@ public import GHSpheres.AllScales
 public import GHSpheres.Asymptotics
 public import GHSpheres.Background
 public import GHSpheres.CircleModulus
+public import GHSpheres.CircleOddSpheres
 public import GHSpheres.CriticalScales
 public import GHSpheres.DubinsSchwarz
 public import GHSpheres.Euclidean

@@ -27,3 +27,4 @@ public import FanCovering.OddLabeling
 public import FanCovering.LocalChromatic
 public import FanCovering.EvenDistribution
 public import FanCovering.PrescribedBipartition
+public import FanCovering.SignedClosedSets

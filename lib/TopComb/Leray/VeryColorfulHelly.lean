@@ -148,10 +148,10 @@ private theorem exists_colorClass_of_card_lt (U : ι → Set E) (c : ι → κ)
   exact ⟨j, 0, Set.mem_iInter₂.2 fun i hi => absurd ⟨i, hi⟩ hj⟩
 
 /-- **The colorful Helly theorem** (L. Lovász, see I. Bárány, *A generalization of Carathéodory's
-theorem* (1982); Theorem 1.1 of arXiv:2305.12360). Let finitely many convex sets in a real vector
-space of dimension `d` be colored with `d + 1` colors. If any `d + 1` of the sets with `d + 1`
-different colors have a common point, then for some color all sets of this color have a common
-point. -/
+theorem* (1982), Theorem 3.1; Theorem 1.1 of arXiv:2305.12360). Let finitely many convex sets in a
+real vector space of dimension `d` be colored with `d + 1` colors. If any `d + 1` of the sets with
+`d + 1` different colors have a common point, then for some color all sets of this color have a
+common point. -/
 theorem exists_colorClass_nonempty_iInter {U : ι → Set E} (hconv : ∀ i, Convex ℝ (U i))
     (c : ι → κ) (hκ : Fintype.card κ = finrank ℝ E + 1)
     (hU : ∀ T : Finset ι, #T = finrank ℝ E + 1 → T.image c = univ → (⋂ i ∈ T, U i).Nonempty) :

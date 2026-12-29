@@ -12,7 +12,9 @@ shortest geodesics of length less than `r(M)`, and shows in Theorem 3.5 that the
 complex of `M` at a scale below `r(M)` is homotopy equivalent to `M`. This file states the
 properties as `TopComb.Rips.HasShortGeodesics` and proves the theorem,
 `TopComb.Rips.nonempty_homotopyEquiv_vietorisRipsComplex_of_hasShortGeodesics`, for the weak
-realization of the complex and an arbitrary, not necessarily compact, metric space.
+realization of the complex and an arbitrary, not necessarily compact, metric space. In the paper the
+theorem also includes the scale `r(M)` itself and names a homotopy equivalence; these two points are
+not covered here.
 
 The proof differs from Hausmann's. Choose a small number `ρ`. The open balls of radius `ρ` form a
 good cover of `M`, so that `M` is homotopy equivalent to its Čech complex at the scale `ρ`. A
