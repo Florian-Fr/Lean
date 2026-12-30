@@ -1,5 +1,7 @@
 # The subcritical collapse phase of random flag complexes
 
+**Resolves Newman’s conjecture on the subcritical phase of random flag complexes.**
+
 This package contains new results. They have not been published in a journal or on the arXiv.
 
 Let `G(n, p)` be the random graph on `n` vertices in which every edge is present with probability

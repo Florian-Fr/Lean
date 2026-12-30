@@ -5,9 +5,11 @@ project:
   description: The Čech complex of n points in ℝ^d can have many more than n holes, but only few of them
     survive a small enlargement of the balls. The number of holes at radius 1 that are still present at
     radius 1 + ε is at most a constant times n, and the constant depends only on ε and d. The same bound
-    holds for Vietoris–Rips complexes. The proof maps each point to a nearby representative and counts
-    the simplices of the image complex by a packing argument. Theorem 6 with its version for Vietoris–Rips
-    complexes, Lemma 4 and Corollary 5.
+    holds for Vietoris–Rips complexes and for Alpha complexes, whose persistent Betti numbers agree with
+    those of Čech complexes. The proof maps each point to a nearby representative and counts the simplices
+    of the image complex by a packing argument. Theorem 6 with its versions for Vietoris–Rips and Alpha
+    complexes, Lemma 4, Corollary 5, and the statement of the introduction that Alpha and Čech complexes
+    have the same maximal persistent Betti numbers.
   authors:
   - AI coding agents under the direction of Florian Frick
   responsible_maintainers:
@@ -24,12 +26,16 @@ sources:
   year: 2024
   venue: arXiv
   url: https://arxiv.org/abs/2409.05241
-  location: Theorem 6 with its version for Vietoris–Rips complexes, Lemma 4 and Corollary 5.
+  location: Theorem 6 with its versions for Vietoris–Rips and Alpha complexes, Lemma 4, Corollary 5, and
+    the statement of the introduction that Alpha and Čech complexes have the same maximal persistent Betti
+    numbers.
   relationship: formalizes
   author_endorsement: not-contacted
   note: Formalized in this collection; the authors of the paper were not involved.
 status:
-  scope: Theorem 6 with its version for Vietoris–Rips complexes, Lemma 4 and Corollary 5.
+  scope: Theorem 6 with its versions for Vietoris–Rips and Alpha complexes, Lemma 4, Corollary 5, and
+    the statement of the introduction that Alpha and Čech complexes have the same maximal persistent Betti
+    numbers.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -81,6 +87,34 @@ status:
     file: ../../lib/TopComb/PersistentCech/Packing.lean
     sorry_count: 0
     axioms: *id001
+  - declaration: TopComb.AlphaPersistence.linear_bound_alpha
+    file: ../../lib/TopComb/AlphaPersistence/Bound.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AlphaPersistence.alphaBetti_le
+    file: ../../lib/TopComb/AlphaPersistence/Bound.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AlphaExtrema.alpha_bijective
+    file: ../../lib/TopComb/AlphaExtrema/Equality.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AlphaExtrema.alphaBetti_eq_cech
+    file: ../../lib/TopComb/AlphaExtrema/Equality.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AlphaExtrema.maxima_eq
+    file: ../../lib/TopComb/AlphaExtrema/Maximum.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AlphaExtrema.common_maximizer
+    file: ../../lib/TopComb/AlphaExtrema/Maximum.lean
+    sorry_count: 0
+    axioms: *id001
+  - declaration: TopComb.AlphaExtrema.linear_maxima
+    file: ../../lib/TopComb/AlphaExtrema/Maximum.lean
+    sorry_count: 0
+    axioms: *id001
 automation:
   methods:
   - method: agent
@@ -98,7 +132,15 @@ fidelity:
     The formal count uses volumes of balls and counts the simplices of all dimensions together, so that
     one constant is valid for all degrees. The paper counts cubes in a larger cube and simplices of one
     dimension. The formal statements use reduced homology over an arbitrary field. The proof in the paper
-    is written for coefficients in ℤ/2ℤ, with a remark on other fields.'
+    is written for coefficients in ℤ/2ℤ, with a remark on other fields. The Alpha complex for radius r
+    is the nerve of the intersections of the closed balls of radius r with the closed Voronoi regions
+    of the points. The formal proof shows that its inclusion in the Čech complex is a homotopy equivalence
+    for every r ≥ 0, so that it induces isomorphisms on homology, and compares the two persistent Betti
+    numbers through the commuting square of inclusions. The paper refers to the homotopy equivalence of
+    the two complexes. The maxima (1) and (2) are taken for the Čech complexes, with reduced homology,
+    which agrees with ordinary homology in positive degrees. The identification of (1) with the union
+    of the balls by the nerve theorem is not part of the formal statements. The bound for other scales
+    is stated for r > 0; for r = 0 the two radii coincide.'
 review:
   status: agent-reviewed
   notes: Statement-level comparison recorded in the literature survey. Maintainer confirmation pending.
@@ -168,10 +210,52 @@ alignment:
     status: proved
     note: A finite set in ℝ^d contains a net such that the number of nonempty subsets of the net with
       bounded diameter is at most a constant times the number of points.
+  - source: Abstract and Section 5, Alpha complexes
+    lean: TopComb.AlphaPersistence.linear_bound_alpha
+    module: ../../lib/TopComb/AlphaPersistence/Bound.lean
+    status: proved
+    note: For every dimension d and every ε > 0 there is one constant c such that the persistent Betti
+      number of the Alpha complexes between radius 1 and radius 1 + ε is at most c times the number of
+      points, for all finite sets in ℝ^d, all degrees and all coefficient fields.
+  - source: Alpha complexes, explicit constant
+    lean: TopComb.AlphaPersistence.alphaBetti_le
+    module: ../../lib/TopComb/AlphaPersistence/Bound.lean
+    status: proved
+    note: For radii 0 ≤ s < t the constant of the Čech complexes, 2 to the power ⌊(2t + δ/2)^d/(δ/2)^d⌋
+      with δ = t − s, works for Alpha complexes.
+  - source: Introduction, Alpha and Čech complexes
+    lean: TopComb.AlphaExtrema.alpha_bijective
+    module: ../../lib/TopComb/AlphaExtrema/Equality.lean
+    status: proved
+    note: At every radius r ≥ 0 the inclusion of the Alpha complex in the Čech complex induces an isomorphism
+      on reduced homology in every degree.
+  - source: Introduction, persistent Betti numbers of Alpha complexes
+    lean: TopComb.AlphaExtrema.alphaBetti_eq_cech
+    module: ../../lib/TopComb/AlphaExtrema/Equality.lean
+    status: proved
+    note: For radii 0 ≤ s ≤ t the persistent Betti numbers of the Alpha complexes and of the Čech complexes
+      of the same points are equal, in every degree.
+  - source: Introduction, maxima (1) and (2)
+    lean: TopComb.AlphaExtrema.maxima_eq
+    module: ../../lib/TopComb/AlphaExtrema/Maximum.lean
+    status: proved
+    note: The maxima of these numbers over all sets of n points are the same for Alpha and Čech complexes.
+  - source: Introduction, maxima (1) and (2), attainment
+    lean: TopComb.AlphaExtrema.common_maximizer
+    module: ../../lib/TopComb/AlphaExtrema/Maximum.lean
+    status: proved
+    note: If there are sets of n points, then one set of n points attains the maxima for both complexes.
+  - source: Theorem 6 for the maxima
+    lean: TopComb.AlphaExtrema.linear_maxima
+    module: ../../lib/TopComb/AlphaExtrema/Maximum.lean
+    status: proved
+    note: For d ≥ 1 and ε > 0 one constant c bounds the maxima over all sets of n points of the persistent
+      Betti numbers between radius r and radius (1 + ε)r by c n, for every r > 0, for Čech, Alpha and
+      Vietoris–Rips complexes, in all degrees and over all fields.
 literature:
   survey_row: 515
-  coverage: mostly
-  review_base: x
+  coverage: full
+  review_base: a6594ba9637fa8072f1576090bb6f28748d60849
   publication_approved: true
   source_basis: primary
   topics:
@@ -181,4 +265,6 @@ literature:
   - arXiv:2409.05241v2 (full text)
   formalization_credit: TopComb library
   audit_files:
+  - lib/Audit/AlphaExtrema.lean
+  - lib/Audit/AlphaPersistence.lean
   - lib/Audit/PersistentCech.lean

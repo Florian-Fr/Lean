@@ -108,7 +108,10 @@ they continue, and lists what is not formalized.
 | [`new-results/symmetric-restrictions`](new-results/symmetric-restrictions/) | Torus weights and symmetric restrictions of forms and norms | `symmetricRestrictions` | `lib/`, `papers/2609.26723/` |
 | [`new-results/metric-thickenings`](new-results/metric-thickenings/) | Vietoris complexes and their metric thickenings are homotopy equivalent | `vietorisThickenings` | `lib/`, `papers/1706.04876/` |
 | [`new-results/random-flag-complexes`](new-results/random-flag-complexes/) | The subcritical collapse phase of random flag complexes | `randomFlagComplexes` | `lib/` |
-| [`new-results/homological-fractional-helly`](new-results/homological-fractional-helly/) | Fractional Helly theorems from Betti numbers of small intersections | `homologicalFractionalHelly` | `lib/` |
+| [`new-results/homological-fractional-helly`](new-results/homological-fractional-helly/) | Fractional Helly theorems and forbidden homological minors | `homologicalFractionalHelly` | `lib/` |
+| [`new-results/random-complex-torsion`](new-results/random-complex-torsion/) | Torsion in the homology of random simplicial complexes | `randomComplexTorsion` | `lib/` |
+| [`new-results/heawood-inequalities`](new-results/heawood-inequalities/) | Higher-dimensional Heawood inequalities and ranks of partial matrices | `heawoodInequalities` | `lib/` |
+| [`new-results/topological-hedetniemi`](new-results/topological-hedetniemi/) | Counterexamples to the topological Hedetniemi conjecture | `topologicalHedetniemi` | `lib/` |
 
 ## The library
 
@@ -117,7 +120,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers, books and new results
-above and the catalogue use, and further modules: 12,521 modules, about 3,347,000 lines, plus 201
+above and the catalogue use, and further modules: 13,434 modules, about 3,527,000 lines, plus 201
 modules vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from
@@ -141,7 +144,7 @@ are licensed under CC BY 4.0, its code under the Apache License 2.0.
 ## Results from the literature
 
 [`literature/`](literature/) has one folder per paper by other authors whose main results are
-formalized in this collection (448 papers); the authors of these papers were not involved. Each
+formalized in this collection (467 papers); the authors of these papers were not involved. Each
 `README.md` maps the paper's numbered results to the Lean declarations that state them (in the
 library, a paper package or a book package), lists the differences from the printed statements
 and what is not formalized, and names the sources consulted; `formalization.yaml` records the

@@ -1,5 +1,7 @@
 # Topological Pach families in nonspherical manifolds
 
+**Resolves the conjecture of Bukh and Hubard on topological Pach families.**
+
 This package contains new results. They have not been published in a journal or on the arXiv.
 
 Color `d + 1` sets of `n` vertices with `d + 1` different colors, and let `X` be their join: the

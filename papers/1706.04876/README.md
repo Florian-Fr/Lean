@@ -850,6 +850,11 @@ This package requires [`lib/`](../../lib/README.md) by path, with Lean `v4.36.0`
 * `TopComb/MetricThickening/Barycenter.lean` and `TopComb/Discontinuity/`: the angular sphere and
   the normalized barycenter below the regular-simplex angle
   (`TopComb.MetricThickening.normalizedBarycenter`, `barycenter_ne_zero`);
+* `TopComb/MetricThickening/CriticalSphere/`: the proofs of Lemmas 3.6, 3.7 and 3.9, Main
+  Theorem (1), Proposition 5.3, Theorem 5.4 and Remark 5.5, the homology shift of Remark 5.6 and
+  part of the homology of the rotation quotients, written for this package and moved into the
+  library, where they are also used for arXiv:2612.10355. The modules of this package with the
+  same file names restate them under the names of this package (see "Layout");
 * TauCeti's Fréchet barycenters (`TauCeti.IsFrechetBarycenter`,
   `isFrechetBarycenter_iff_forall_frechetPower_le`) and
   `TopComb/MetricThickening/FiniteMeasure.lean` (the measure of a finite law,
@@ -898,6 +903,8 @@ package through Lean's kernel with `leanchecker`. It also builds, audits
 and replays the library modules written for this paper, `MetricThickening/Mass.lean`,
 `MetricThickening/SphereMean.lean`, `MetricThickening/SphereSmall.lean` and
 `Spaces/SphereJoin.lean`, with `Spaces/QuotientJoinTopology.lean` (homeomorphisms of joins).
+The modules of `lib/TopComb/MetricThickening/CriticalSphere/` are replayed by the check of the
+library, `../../lib/scripts/verify.sh`.
 [`verification.log`](verification.log) is the output of a run.
 
 ## Layout
@@ -1090,6 +1097,22 @@ MetricReconstruction/GeometricComplexStability.lean    stability for Dowker, Če
 MetricReconstruction/OpenRipsCountable.lean            Vietoris–Rips homology of totally bounded spaces
 MetricReconstruction/HausmannRealization.lean          Hausmann's theorem for Riemannian manifolds
 ```
+
+The following modules restate results proved in the modules of
+[`lib/TopComb/MetricThickening/CriticalSphere/`](../../lib/TopComb/MetricThickening/CriticalSphere/)
+with the same file name, under the names of this package (namespace `TopComb.CriticalSphere` in the
+library): `Basic`, `Circle`, `CriticalConnectivity`, `CriticalDisks`, `CriticalJoin`,
+`CriticalMean`, `CriticalOuter`, `DiskJoin`, `JoinSphereHomology`, `JoinSphereHomologyCoefficients`,
+`RationalLowDegreeProducts`, `Reweight`, `RotationQuotientCodimensionTwo`,
+`RotationQuotientFiniteCW`, `RotationQuotientFirstHomology`, `RotationQuotientGroupHomology`,
+`RotationQuotientHomology`, `RotationQuotientIntegralCodimensionOne`,
+`RotationQuotientIntegralRank`, `RotationQuotientRationalFive`, `RotationQuotientRationalFour`,
+`RotationQuotientRationalSeven`, `RotationQuotientRationalSix`, `RotationQuotientSecondHomology`,
+`RotationQuotientSpinFiveIntegral`, `RotationQuotientThirdCore`, `RotationQuotientThirdIntegral`,
+`RotationQuotientTopHomology`, `SimplexFrames`, `SimplexModuli`, `SimplexRotations`,
+`SphereChordal`, `SphereCritical`, `SphereReweight`, `Spheres`, `TetrahedralAbelianization`,
+`TetrahedralFirstHomology`, `TetrahedralHomology`, `TetrahedralQuotient`, `Theorem54`,
+`Theorem54General`.
 
 ## License and authorship
 

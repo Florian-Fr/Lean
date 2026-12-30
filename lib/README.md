@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 12,521 modules, about 3,347,000 lines, plus 201 vendored PaperLib modules;
+* 13,434 modules, about 3,527,000 lines, plus 201 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * 799 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
   5, Brown's theorem on bicollared spheres and the smooth h-cobordism theorem, with a form for
@@ -13835,8 +13835,21 @@ induced subcomplex `X[W]` of the clique complex of `G`, with `∅`.
 | It collapses to vertex-disjoint cross-polytope boundaries, and all copies in the complex remain, w.h.p. | `RandomGraph.whp_newman_first_phase_disjoint` | `Probability/RandomGraph/NewmanFirstPhase.lean` |
 | Its integral homology in degree `d` is free, of rank the number of cross-polytope boundaries, w.h.p.; Poisson limit with mean `a^(2(d+1)) / (2^(d+1) (d+1)!)` | `RandomGraph.whp_newman_first_phase_integral_rank`, `RandomGraph.tendsto_newman_first_phase_integral_rank_poisson` | `Probability/RandomGraph/NewmanFirstPhase.lean` |
 | The same for homology over any field | `RandomGraph.whp_newman_first_phase_field_rank`, `RandomGraph.tendsto_newman_first_phase_field_rank_poisson` | `Probability/RandomGraph/ActualCrosspolytopeFieldRank.lean` |
+| W.h.p. its homology vanishes above degree `d`, and the fundamental cycles of the cross-polytope boundaries form a basis of `H_d` over every commutative ring | `RandomGraph.whp_newman_first_phase_homology` | `Probability/RandomGraph/NewmanFlagHomology.lean` |
+| Its probability of being `d`-collapsible tends to `exp(-a^(2(d+1)) / (2^(d+1) (d+1)!))`; w.h.p. it is `d`-collapsible exactly when it contains no cross-polytope boundary | `RandomGraph.tendsto_newman_first_phase_collapsesBelow`, `RandomGraph.whp_newman_first_phase_collapsesBelow_iff` | `Probability/RandomGraph/NewmanFlagCollapsible.lean` |
+| For `d = 2` its fundamental group is free w.h.p. | `RandomGraph.whp_newman_first_phase_isFreeGroup_fundamentalGroup` | `Probability/RandomGraph/NewmanFlagFundamentalGroup.lean` |
 | Exploration of adjacent cliques of a random graph and its coupling with Poisson trees (collected modules) | `RandomGraph.traceValid_runCliqueOracle`, `RandomGraph.finiteOnline_good_reference`, `RandomGraph.actualOnlineBushWitness`, `RandomGraph.real_rootBushBad_le_of_witness` | `Probability/RandomGraph/NewmanFlagPhaseFull.lean` |
 | The number of copies of the cross-polytope graph in `G(n, (a/n)^(1/d))` has a Poisson limit; the copies are vertex-disjoint and induced w.h.p. | `RandomGraph.tendsto_crossCount_poissonMeasure_mass`, `RandomGraph.whp_cross_copies_clean_critical` | `Probability/RandomGraph/NewmanCrossPolytopeMoments.lean` |
+| Isolated pentagon incidences, exact forbidden d-face count, and overlap union bound | `RandomGraph.pentagonRidge_subset_facet_iff`, `RandomGraph.card_pentagonForbidden`, `RandomGraph.card_pentagon_facet_biUnion_lower` | `Probability/RandomGraph/PentagonPattern.lean` |
+| Pivotal-column span-probability bound for finite Bernoulli subset sampling with transitive linear symmetry | `RandomGraph.outsideSpanProb_le_rank_div_of_transitive` | `Probability/RandomGraph/TorsionPivotal.lean` |
+| Exact finite Bernoulli cylinder probabilities, disjoint coordinate read law and second moment inequality | `RandomGraph.prescribedPatternProb_eq`, `RandomGraph.prescribedReadProb_eq_mul`, `RandomGraph.weighted_positive_prob_ge_second_moment` | `Probability/RandomGraph/TorsionPatternProbability.lean` |
+| Harris inequality for finite increasing Bernoulli events, including conditioned prescribed pattern | `RandomGraph.bernoulliEventProb_eventsInter_ge_prod`, `RandomGraph.prescribedReadProb_eventsInter_ge_prod` | `Probability/RandomGraph/TorsionHarris.lean` |
+| An element of order two in integral homology from rational fill and mod-two row detection, or the signed pentagon incidence block | `RandomGraph.exists_two_torsion_homology_of_rational_fill_row_parity`, `RandomGraph.exists_two_torsion_homology_of_pentagon_matrix` | `Probability/RandomGraph/TorsionPatternRank.lean` |
+| Cone filling of a cycle avoiding designated ridges, with clean induced supports | `RandomGraph.exists_exterior_cone_clean` | `Probability/RandomGraph/TorsionExteriorCone.lean` |
+| Exact isolated pentagon probability on dimension-d Bernoulli coordinates and conditional law on clean induced vertex sets | `RandomGraph.pentagonIsolationProb_eq`, `RandomGraph.pentagon_induced_readProb_eq_mul` | `Probability/RandomGraph/TorsionPentagonProbability.lean` |
+| The oriented integer boundary projected to the pentagon ridge rows gives the odd-cycle incidence block | `RandomGraph.pentagon_oriented_boundary_entry`, `RandomGraph.pentagon_reoriented_row_projection` | `Probability/RandomGraph/TorsionPentagonSigns.lean` |
+| Boundary chain parity on distinguished pentagon ridges: zero on isolated present and exterior facets, one on fresh-apex cycle | `RandomGraph.pentagonParity_bdFace_facet`, `RandomGraph.pentagonParity_bdFace_avoids`, `RandomGraph.pentagonParity_bdFace_exterior` | `Probability/RandomGraph/TorsionPentagonParity.lean` |
+| Explicit rational solution and linear combination matching an arbitrary five-row projection | `RandomGraph.pentagonRationalSolve_eq`, `RandomGraph.exists_pentagon_projection_match` | `Probability/RandomGraph/TorsionPentagonRational.lean` |
 | Finitely many properties w.h.p. hold together w.h.p. | `RandomGraph.WHP.forall_lt` | `Probability/RandomGraph/SmallSubgraphs.lean` |
 | Minimum degree `2k` gives `k` edges per vertex; growth of a strong class | `RandomGraph.hasDense_of_le_degree`, `RandomGraph.hasDense_of_strongClass` | `Probability/RandomGraph/SmallSubgraphs.lean` |
 | Clique number of `G(n, n^{-α})` at most `c` w.h.p. for `α c > 2` | `RandomGraph.whp_isClique_card_le` | `Probability/RandomGraph/SmallSubgraphs.lean` |
@@ -15973,6 +15986,160 @@ cover. The modules are in `MetricThickening/Vietoris/` (namespace `TopComb`), th
   at all scales `2⁻ⁿ`, locally finite families of scales at which little mass is lost
   (`ScaleSelection.nonempty`), and the approximation of a continuous family of measures by points of
   the complex (`ScaleSelection.exists_approximation`).
+
+## The first plateau of the Vietoris–Rips thickenings of spheres (arXiv:2612.10355)
+
+The first plateau of the Vietoris–Rips coindex of spheres (Sunhyuk Lim, Facundo Mémoli and Qingsong
+Wang, *The First Plateau for the Vietoris–Rips Coindex of Spheres*, arXiv:2612.10355). The threshold
+`c_{m,n}` is the infimum of the scales `r` with an odd map from `Sⁿ` to the Vietoris–Rips metric
+thickening `VR^m(S^m; r)`, and `ζ_m` is the diameter of an inscribed regular simplex with `m + 2`
+vertices. Names without a module are in the namespace `TopComb.Rips.Plateau`. Audit:
+`Audit/PlateauA.lean` to `Audit/PlateauF2.lean`, `Audit/PlateauLemma42.lean` and
+`Audit/PlateauSummary.lean`.
+
+### Main statements of the paper
+
+* [`Rips/Plateau/Cutoff`](TopComb/Rips/Plateau/Cutoff.lean),
+  [`Rips/Plateau/FirstPlateau`](TopComb/Rips/Plateau/FirstPlateau.lean): Main Theorem A. The last
+  `n` with `c_{m,n} = ζ_m` is the coindex of the join `J_m` of `S^m` with the space `F_m` of
+  inscribed regular simplices, and the next threshold is larger (`first_plateau`). The same for the
+  Vietoris–Rips complexes and the Gromov–Hausdorff distances (`first_plateau_complex`, Remark 2.10).
+* [`Rips/Plateau/ExactValues`](TopComb/Rips/Plateau/ExactValues.lean): Main Theorem B,
+  `coind F_m = R_m - 1` for the largest Hurwitz–Radon number `R_m` of the integers up to `m + 1`.
+  Cutoffs `3, 6, 7, 15` for `m = 1, 2, 3, 7`.
+* [`Rips/Plateau/Summary`](TopComb/Rips/Plateau/Summary.lean): Main Theorem D, the cutoffs
+  `3, 6, 7, 8, 15` for `m = 1, 2, 3, 4, 7`, and `coind J₄ = 8 < 9 = ht J₄`. The general bounds for
+  the cutoff and for the heights, and the table for `m = 1, 2, 3, 4, 7` (Proposition 5.2, Corollary
+  5.3, Theorem 5.6, Corollary 5.10).
+* [`Rips/Plateau/PlateauWidth`](TopComb/Rips/Plateau/PlateauWidth.lean): `c_{m,m+ℓ} = ζ_m` for
+  `1 ≤ ℓ ≤ R_m`, for `m ≥ 2` also for `ℓ ≤ 4`, and `(m + 1)(c_{m,m+ℓ} - π/2) → 1` (Corollaries 3.3,
+  3.4 and 4.3).
+* [`Index/HomologicalCoindex`](TopComb/Index/HomologicalCoindex.lean): Main Theorem C, an odd map
+  `Sⁿ → X` from `H_i(X; 𝔽₂) = 0` for `0 < i < n`, for simply connected `X`.
+* [`Index/HomologyConnCoindex`](TopComb/Index/HomologyConnCoindex.lean),
+  [`Hom/BoxComplexHomologyConn`](TopComb/Hom/BoxComplexHomologyConn.lean): `coind X ≥ conn X + 1`
+  for the homological connectivity over `𝔽₂`, for simply connected spaces, for suspensions and for
+  the box complexes `B₀(G)` of all finite graphs (Main Corollary, Corollary 6.2).
+* [`Rips/Plateau/FiniteSubsets`](TopComb/Rips/Plateau/FiniteSubsets.lean): `c_{m,n} ≤ r` from a
+  finite set `A = -A` in `S^m` (Corollary 6.1).
+
+### The thickenings at the critical scale
+
+* [`Rips/Plateau/Basic`](TopComb/Rips/Plateau/Basic.lean): The metric thickening
+  `SphereThickening m r`, the space `SimplexSpace m` of inscribed regular simplices with its free
+  involution, and the join `SimplexJoin m`.
+* [`Rips/Plateau/HausdorffTopology`](TopComb/Rips/Plateau/HausdorffTopology.lean): `SimplexSpace m`
+  is homeomorphic to the space of the vertex sets with the Hausdorff distance and to
+  `SO(m+1)/A_{m+2}`.
+* [`Rips/Plateau/Threshold`](TopComb/Rips/Plateau/Threshold.lean): The thresholds `c_{m,n}`
+  (Definition 1.1), their agreement with `Rips.cnk` and their monotonicity.
+* [`Rips/Plateau/JoinToThickening`](TopComb/Rips/Plateau/JoinToThickening.lean): The odd map
+  `J_m → VR^m(S^m; ζ_m)` (Lemma 2.2).
+* [`Rips/Plateau/ZeroMean`](TopComb/Rips/Plateau/ZeroMean.lean),
+  [`Rips/Plateau/ThirdMoment`](TopComb/Rips/Plateau/ThirdMoment.lean): A Borel probability measure
+  on the sphere with mean zero and support of diameter at most `ζ_m` is the uniform measure of a
+  unique inscribed regular simplex (Lemma 2.3). The vertices are the maximizers of its third moment
+  (Lemma 2.4).
+* [`Rips/Plateau/SimplexRecovery`](TopComb/Rips/Plateau/SimplexRecovery.lean),
+  [`Rips/Plateau/ThickeningToJoin`](TopComb/Rips/Plateau/ThickeningToJoin.lean): The odd
+  neighborhood retraction onto these measures (Lemma 2.5) and the odd map `VR^m(S^m; ζ_m + ε) → J_m`
+  (Proposition 2.8).
+* [`Index/SphereJoinGluing`](TopComb/Index/SphereJoinGluing.lean): Odd maps to the join of a sphere
+  with a space, glued over the join parameter (Lemma 2.7).
+* [`MetricThickening/IsometricAction`](TopComb/MetricThickening/IsometricAction.lean),
+  [`MetricThickening/WeakTopology`](TopComb/MetricThickening/WeakTopology.lean): Actions of monoids
+  of isometries on metric thickenings, and the comparison of the 1-Wasserstein metric with weak
+  convergence of Borel measures.
+* [`GromovHausdorff/SphereThresholds`](TopComb/GromovHausdorff/SphereThresholds.lean):
+  `cnk n k ≤ 2 d_GH(Sⁿ, Sᵏ)` for the geodesic metrics, the lower bound in the Main Theorem of
+  arXiv:2301.00246.
+
+### Coindex and height of the spaces of simplices
+
+* [`Rips/Plateau/RotationFamily`](TopComb/Rips/Plateau/RotationFamily.lean),
+  [`Rips/Plateau/SimplexCoindex`](TopComb/Rips/Plateau/SimplexCoindex.lean): Odd maps from spheres
+  to `F_m` from Clifford modules, `coind F_m ≥ R_m - 1` and `R_m → ∞`.
+* [`Adams/RealOddFamilies`](TopComb/Adams/RealOddFamilies.lean),
+  [`Rips/Plateau/SimplexCoindexUpper`](TopComb/Rips/Plateau/SimplexCoindexUpper.lean): Continuous
+  families `f : Sⁿ → GL_N(ℝ)` with `f(-x) h = f(x)` and `h² = 1`: a power of two divides the
+  multiplicity of the eigenvalue `-1` of `h` (Lemma 3.2). It follows that there is no odd map from
+  the sphere of dimension `R_m` to `F_m`.
+* [`Rips/Plateau/PointedSimplices`](TopComb/Rips/Plateau/PointedSimplices.lean),
+  [`Rips/Plateau/JoinCoindexValues`](TopComb/Rips/Plateau/JoinCoindexValues.lean): The
+  Stiefel–Whitney height of `F_m` is at most `m` for odd `m`. The coindex of `J_m` for
+  `m = 1, 2, 3, 7`, and `coind J_m ≥ m + 4` for `m ≥ 2`.
+* [`Index/JoinHeight`](TopComb/Index/JoinHeight.lean),
+  [`Rips/Plateau/JoinHeight`](TopComb/Rips/Plateau/JoinHeight.lean): The height of joins, and the
+  height of `J_m` is `m + 1` plus the height of `F_m` (Proposition 5.1).
+* [`Rips/Plateau/SimplexHeightUpper`](TopComb/Rips/Plateau/SimplexHeightUpper.lean): The height of
+  `F_m` is at most `κ_bin(m + 2) - 1` (Proposition 5.2). It uses
+  [`BinaryBound`](TopComb/Rips/Plateau/BinaryBound.lean) for the number `κ_bin`,
+  [`LabelledSimplices`](TopComb/Rips/Plateau/LabelledSimplices.lean),
+  [`SimplexFrames`](TopComb/Rips/Plateau/SimplexFrames.lean) for the case that `m + 2` is not a
+  power of two, and [`HalvesGroup`](TopComb/Rips/Plateau/HalvesGroup.lean) for the other case.
+* [`StiefelWhitney/LineMultiples`](TopComb/StiefelWhitney/LineMultiples.lean),
+  [`DoubleCover/Associated`](TopComb/Cohomology/DoubleCover/Associated.lean),
+  [`DoubleCover/CharacterTransfer`](TopComb/Cohomology/DoubleCover/CharacterTransfer.lean): Flat
+  bundles that are multiples of a line bundle, and double covers with their transfer.
+* [`Index/HomogeneousHeight`](TopComb/Index/HomogeneousHeight.lean),
+  [`Rips/Plateau/FiveSimplexHeight`](TopComb/Rips/Plateau/FiveSimplexHeight.lean),
+  [`FiveSimplexHeightValue`](TopComb/Rips/Plateau/FiveSimplexHeightValue.lean): The height of
+  homogeneous spaces `G/H` with a free involution. The height of `F₄` is `4` and the height of `J₄`
+  is `9` (Proposition 5.9).
+* [`Index/OddMapsTopDegree`](TopComb/Index/OddMapsTopDegree.lean),
+  [`Rips/Plateau/FourthHomology`](TopComb/Rips/Plateau/FourthHomology.lean): If `ω(X)^{n+1} = 0`, an
+  odd map `Sⁿ → X` is not zero on `Hⁿ( ; 𝔽₂)` (Lemma 5.7), and `H₄(F₄; ℤ₍₂₎) = 0` (Lemma 5.8).
+* [`Rips/Plateau/LowHomology`](TopComb/Rips/Plateau/LowHomology.lean): `H₁(F_m; ℤ)` and `H₂(F_m; ℤ)`
+  for all `m ≥ 2`; both groups vanish modulo two (Lemma 4.2). It uses
+  [`RotationQuotientLowHomology`](TopComb/MetricThickening/CriticalSphere/RotationQuotientLowHomology.lean)
+  and
+  [`RotationQuotientIntegralLowHomology`](TopComb/MetricThickening/CriticalSphere/RotationQuotientIntegralLowHomology.lean)
+  for `SO(m+1)/A_{m+2}`.
+* [`Rips/Plateau/JoinedGap`](TopComb/Rips/Plateau/JoinedGap.lean): The coindex of `J₄` is `8`
+  and `q₄ = 8` (Theorem 5.6).
+
+### General results
+
+* [`GroupTheory/AlternatingRelations`](TopComb/GroupTheory/AlternatingRelations.lean),
+  [`BinaryAlternating`](TopComb/GroupTheory/BinaryAlternating.lean),
+  [`BinaryAlternatingThree`](TopComb/GroupTheory/BinaryAlternatingThree.lean): Carmichael's
+  relations for the alternating groups. Central extensions of the binary alternating groups by
+  groups of exponent `ℓ` split if `ℓ` is prime to three, and for `ℓ = 3` if the number of letters is
+  five or at least eight.
+* [`GroupTheory/AlternatingTripleCover`](TopComb/GroupTheory/AlternatingTripleCover.lean): The
+  extension that is defined by Carmichael's relations up to a central element, and a central
+  extension of degree three for six and seven letters that does not split.
+* [`GroupTheory/CentralExtensionHomology`](TopComb/GroupTheory/CentralExtensionHomology.lean),
+  [`CentralExtensionCommutator`](TopComb/GroupTheory/CentralExtensionCommutator.lean),
+  [`CentralExtensionHomologyCard`](TopComb/GroupTheory/CentralExtensionHomologyCard.lean): `H₂(G; 𝔽_p)`
+  from the splitting of central extensions, and from the commutators of lifts of two commuting
+  elements.
+* [`SubmonoidTorsion`](TopComb/Homotopy/FiniteGeneration/SubmonoidTorsion.lean):
+  Serre's theorem in a range for the finite groups that are killed by a multiplicative set of
+  integers. Homotopy groups of odd order from vanishing homology modulo two (Lemma 4.1).
+* [`Homotopy/SphereDegreePower`](TopComb/Homotopy/SphereDegreePower.lean),
+  [`Index/OddPowerMap`](TopComb/Index/OddPowerMap.lean): Composition with a self-map of `Sⁿ` of
+  degree `d` is the `d`-th power in `π_n`. Odd self-maps of `Sⁿ`, `n ≥ 2`, of every odd degree that
+  fix the north pole.
+* [`Homology/HomologyConn`](TopComb/Homology/HomologyConn.lean): The homological connectivity
+  `homologyConn k X`, with values in `WithTop ℤ`.
+* [`Index/QuotientJoinFree`](TopComb/Index/QuotientJoinFree.lean): Free actions on joins, and
+  `coind (X ∗ Y) ≥ coind X + coind Y + 1`.
+* [`Index/OddCover`](TopComb/Index/OddCover.lean): Coverings of odd degree are injective on
+  cohomology over `𝔽₂`. A free `ℤ/2`-space has the same Stiefel–Whitney height as its coverings of
+  odd degree.
+* [`Cohomology/CoinvariantComplexes`](TopComb/Cohomology/CoinvariantComplexes.lean),
+  [`Cohomology/RegularCoverHomology`](TopComb/Cohomology/RegularCoverHomology.lean),
+  [`Cohomology/FiniteSubgroupCoset`](TopComb/Cohomology/FiniteSubgroupCoset.lean),
+  [`Cohomology/QuaternionFourthHomology`](TopComb/Cohomology/QuaternionFourthHomology.lean): The
+  homology of the base of a regular cover beyond the connectivity of the total space, quotients of
+  topological groups by finite subgroups, and `H₄(Q; ℤ) = 0` for the generalized quaternion groups.
+* [`Cohomology/FlatCoefficients`](TopComb/Cohomology/FlatCoefficients.lean),
+  [`Cohomology/CoprimeTorsion`](TopComb/Cohomology/CoprimeTorsion.lean): Singular homology with flat
+  coefficients, and maps that are zero on cohomology because of torsion prime to `p`.
+* `MetricThickening/CriticalSphere/` (namespace `TopComb.CriticalSphere`): the thickening of `Sⁿ` at
+  the diameter of an inscribed regular simplex is `S^n ∗ SO(n+1)/A_{n+2}` (Theorem 5.4 of
+  arXiv:1706.04876), with the homology of the rotation quotients in low and in top degrees.
 
 ## Cubes, Hamming Vietoris–Rips complexes and index bounds (arXiv:2604.01510)
 
@@ -19023,6 +19190,76 @@ The audit is in `Audit/DeligneArrangements.lean`.
 
 The audit is in `Audit/GTheorem.lean`.
 
+### The g-numbers of spheres without large missing faces
+
+* **Lower bounds for the g-numbers of spheres without large missing faces** (I. Novik and H. Zheng,
+  [arXiv:2604.16905](https://arxiv.org/abs/2604.16905)), for homology spheres over a field of
+  characteristic two.
+  * [`Basic`](TopComb/GNumbers/Basic.lean),
+    [`StressDimension`](TopComb/GNumbers/StressDimension.lean),
+    [`Duality`](TopComb/GNumbers/Duality.lean): the quotient of the face ring by generic linear
+    forms whose graded dimensions are the g-numbers, its socle, and functionals on its parts.
+  * [`LowerBound`](TopComb/GNumbers/LowerBound.lean): `g_i ≥ 1` if all missing faces of a sphere of
+    dimension `d - 1` have dimension at most `d - i`.
+    [`Socle`](TopComb/GNumbers/Socle.lean): the socle is counted by missing faces.
+  * [`VertexSums`](TopComb/GNumbers/VertexSums.lean): the g-numbers of the vertex links and
+    `f_0 ≤ (k + 2) g_k` for spheres of dimension `2 k` without missing faces of dimension greater
+    than `k`. [`GammaNumbers`](TopComb/GNumbers/GammaNumbers.lean): γ-numbers of spheres and of
+    their vertex links.
+  * [`LevelAlgebras`](TopComb/GNumbers/LevelAlgebras.lean),
+    [`SumsOfMSequences`](TopComb/GNumbers/SumsOfMSequences.lean): level sequences, the inequalities
+    `g_i ≤ g_j g_{i+j}` and the reversed sequence as a sum of M-sequences.
+    [`LevelSpheres`](TopComb/GNumbers/LevelSpheres.lean): the g-numbers of spheres without large
+    missing faces form a level sequence.
+  * [`Stars`](TopComb/GNumbers/Stars.lean), [`StarDimension`](TopComb/GNumbers/StarDimension.lean),
+    [`StarFunctionals`](TopComb/GNumbers/StarFunctionals.lean): affine stresses on the stars of
+    faces, and `g_i ≥ α` for the independence number `α` of the graph.
+  * [`FlagSpheres`](TopComb/GNumbers/FlagSpheres.lean): `g_i ≥ (d - 2 i) α` for flag spheres of
+    dimension `d - 1`. [`DegreeTwo`](TopComb/GNumbers/DegreeTwo.lean),
+    [`FlagPseudomanifolds`](TopComb/GNumbers/FlagPseudomanifolds.lean): `g_2 ≥ (d - 4) α` for flag
+    normal pseudomanifolds, and a bound by the number of vertices from
+    [Turán's theorem](TopComb/GNumbers/IndependenceNumber.lean), so `g_2 ≥ (1/2 - 5/d) f_0`.
+  * [`VertexStresses`](TopComb/GNumbers/VertexStresses.lean): `g_i ≥ 2 α` for spheres without
+    missing faces of dimension greater than about `d / 2`.
+  * [`IndependentFaces`](TopComb/GNumbers/IndependentFaces.lean),
+    [`MSequenceGrowth`](TopComb/GNumbers/MSequenceGrowth.lean),
+    [`FaceGrowth`](TopComb/GNumbers/FaceGrowth.lean): `g_{k+1}` is at least a constant times a power
+    of `f_{k-1}` with exponent greater than two thirds, for spheres with many vertices.
+  * [`FourSpheres`](TopComb/GNumbers/FourSpheres.lean): `5 g_2 ≥ 2 f_0 - 6` for spheres of dimension
+    four without missing faces of dimension greater than two.
+    [`LinkTypes`](TopComb/GNumbers/LinkTypes.lean) and
+    [`AdjacentLinkTypes`](TopComb/GNumbers/AdjacentLinkTypes.lean): adjacent vertices whose links
+    have `g_2 = 1`.
+  * [`ThreeSpheres`](TopComb/GNumbers/ThreeSpheres.lean): the homology spheres of dimension three
+    without missing faces of dimension greater than two and with `g_2 = 1` are the joins of a cycle
+    and the boundary of a triangle, with [`InducedEdges`](TopComb/GNumbers/InducedEdges.lean),
+    [`MissingTriangles`](TopComb/GNumbers/MissingTriangles.lean) and
+    [`CycleJoins`](TopComb/GNumbers/CycleJoins.lean).
+  * [`OneStress`](TopComb/OneStress/Main.lean) proves the Nevo–Novinsky classification
+    (Theorem 2.5) for `d ≥ 5`. The two possibilities are a join of simplex boundaries
+    or a join of a cycle with a simplex boundary. The proof uses the generic quotient,
+    vertex-link sums and ridge incidence. See the [audit](Audit/OneStress.lean).
+  * [`HomologyBalls`](TopComb/GNumbers/HomologyBalls.lean),
+    [`SphereGluing`](TopComb/GNumbers/SphereGluing.lean),
+    [`SphereDecomposition`](TopComb/GNumbers/SphereDecomposition.lean): a homology sphere is divided
+    by a homology sphere of codimension one into two parts, and a cone over the boundary of a part
+    gives a homology sphere. [`SphereContraction`](TopComb/GNumbers/SphereContraction.lean): the
+    contraction of an edge that is in no missing face.
+  * [`AffineStresses`](TopComb/GNumbers/AffineStresses.lean): affine stresses of a complex with real
+    vertex coordinates as polynomials, and the duality with the quotient of the face ring.
+    [`GenericEmbeddings`](TopComb/GNumbers/GenericEmbeddings.lean): the graded dimensions of the
+    quotient are smallest for generic coordinates.
+  * [`JoinSocles`](TopComb/GNumbers/JoinSocles.lean),
+    [`JoinExamples`](TopComb/GNumbers/JoinExamples.lean): polytopal spheres of dimension `2 u - 1`
+    with missing faces of dimension at most `u` whose quotient ring is not level, for `u ≥ 3`, and
+    simplicial polytopes with a face of dimension `2 m` in no affine stress of degree `2 m + 1`.
+    The spheres are [joins of three boundaries](TopComb/GNumbers/JoinBoundaries.lean) of simplices,
+    realized by [polytopes](TopComb/GNumbers/JoinPolytopes.lean), with bounds for their
+    [stresses](TopComb/GNumbers/JoinStresses.lean) from products of
+    [linear forms in the plane](TopComb/GNumbers/PlaneLinearForms.lean).
+
+The audit is in `Audit/GNumbers.lean`.
+
 ### Orlik–Solomon algebras and the cohomology of complements
 
 * **Orlik–Solomon algebras and complements of hyperplanes**
@@ -19746,6 +19983,10 @@ The audit is in `Audit/PeriodicTriangulations.lean`.
 * `TopComb.KuehnelBounds.Subcomplexes`, `TopComb.KuehnelBounds.CompleteSkeleton`: face numbers of
   subcomplexes and complete skeleta in triangulated manifolds of dimension `2 m`, with an error
   term given by the middle Betti number.
+* `TopComb.KuehnelBounds.Embeddings`: **Kühnel's conjecture for piecewise linear embeddings** in
+  closed piecewise linear manifolds: if the `m`-skeleton of the `n`-simplex embeds, then
+  `binom (n - m - 1) (m + 1) ≤ (2m+1 choose m+1) b_m`, coefficients of characteristic two (theorems
+  of K. Adiprasito, arXiv:1812.10454, and of K. Adiprasito and Z. Patáková, arXiv:2404.12265).
 * `TopComb.KuehnelBounds.RationalBetti`: Betti numbers of a finite complex in characteristic zero
   are at most those over every field; Gorenstein* complexes and homology manifolds over some field
   are such over all fields of characteristic zero.
@@ -22769,6 +23010,54 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   [`MutationCrossings`](TopComb/KSets/MutationCrossings.lean),
   [`MutationPaths`](TopComb/KSets/MutationPaths.lean)).
 
+## Bier spheres, boxes, grids and Kneser graphs
+
+* [Independence numbers of Bier spheres](TopComb/BierIndependence/Bound.lean)
+  (J. A. De Loera et al., [arXiv:2608.05568](https://arxiv.org/abs/2608.05568v1),
+  Theorem 1.4). A Bier sphere with `N ≥ 3` actual vertices has independence number at
+  most `⌊N/2⌋`. [Discrete complexes](TopComb/BierIndependence/Sharp.lean) attain the
+  bound for every such `N`. The [formula](TopComb/BierIndependence/Formula.lean)
+  uses the independence numbers of the two factors and the presence of a matched pair.
+  The bounds for general simplicial spheres are not included.
+  See the [audit](Audit/BierIndependence.lean).
+* [A counterexample to the table conjecture](TopComb/SphereTable/Counterexample.lean)
+  (P. Soberón, [hexagon:2610.00484v1](https://hexagonmath.org/pdf/2610.00484v1),
+  Theorem 1). No rotation makes `14z³ − 6z + y + xz` constant on the four vertices of
+  the [square](TopComb/SphereTable/Square.lean) at height `1/√7`. The proof derives
+  contradictory conditions on a [determinant](TopComb/SphereTable/Determinant.lean).
+  See the [audit](Audit/SphereTable.lean).
+* [Discrete Helly theorems for boxes](TopComb/DiscreteBoxes/Colorful.lean)
+  (T. Edwards and P. Soberón, [arXiv:2404.14308](https://arxiv.org/abs/2404.14308v1),
+  Theorems 1.2, 2.8 and 3.1). One of the `2d` color classes meets all the quotas
+  satisfied by every transversal. The [nerve](TopComb/DiscreteBoxes/Collapse.lean)
+  of the boxes restricted to an arbitrary point set is `(2d − 1)`-collapsible.
+  The fractional and `(p,q)` versions are not included.
+  See the [audit](Audit/DiscreteBoxes.lean).
+* [Redistricting the square grid](TopComb/Redistricting/LowerBound.lean)
+  (C. Donnay and M. Kahle, [arXiv:2311.13550](https://arxiv.org/abs/2311.13550v2),
+  Theorems 2 and 4). Balanced cell exchanges give at least `(√2 + o(1))^(n²)`
+  unlabeled connected plans with equal populations. For `0 < ε < 0.08`, the
+  [fraction of plans with at most εn² cut edges](TopComb/Redistricting/Compactness.lean)
+  tends to zero. The upper bound of Theorem 1 is not included.
+  See the [audit](Audit/Redistricting.lean).
+* [Transversal numbers of pure complexes](TopComb/FacetTransversals/General.lean)
+  (I. Novik and H. Zheng, [arXiv:2407.19693](https://arxiv.org/abs/2407.19693v2),
+  Theorems 3.1 and 3.6). For `m > 0` facets of size `d ≥ 2` on `n` vertices, a counting
+  argument gives a transversal of size at most `n + 1 − n m^(−1/d)`. The [paired facet
+  families](TopComb/FacetTransversals/Families.lean) have explicit periodic transversals
+  and [lower bounds](TopComb/FacetTransversals/Bounds.lean) from consecutive gaps.
+  The results on polytopes and spheres are not included.
+  See the [audit](Audit/FacetTransversals.lean).
+* [Ramsey numbers in Kneser graphs](TopComb/KneserRamsey/Basic.lean)
+  (E. Heath, G. McCourt, A. Parker, C. Schwieder and S. Zerbib,
+  [arXiv:2510.25734](https://arxiv.org/abs/2510.25734v2)).
+  The results proved without a computer search include [monochromatic triangles](TopComb/KneserRamsey/Triangle.lean),
+  [multicolor estimates](TopComb/KneserRamsey/Neighborhood.lean) and the
+  [hypergraph Ramsey lower bound](TopComb/KneserRamsey/Induced.lean). A permutation proof of
+  [Bollobás's set-pairs inequality and equality case](TopComb/KneserRamsey/SetPairs.lean)
+  gives the [induced-copy results](TopComb/KneserRamsey/Copies.lean).
+  See the [audit](Audit/KneserRamsey.lean).
+
 ## Theorems from single papers
 
 Modules that state and prove the main theorems of one paper each. The audit has the name of the module
@@ -23669,6 +23958,53 @@ unless another name is given.
   facets. [O'Neil's poset](TopComb/HyperplaneSections/ONeilPoset.lean) is the order for the cube,
   with its [largest antichains](TopComb/HyperplaneSections/PosetWidth.lean).
   Audit in [HyperplaneSections.lean](Audit/HyperplaneSections.lean).
+* [Hyperplane sections of a polytope](TopComb/PolytopeSections/SectionTypes.lean)
+  (M.-C. Brandenburg, J. A. De Loera and C. Meroni,
+  [arXiv:2304.14239](https://arxiv.org/abs/2304.14239)). The face lattice of the section of a
+  polytope by a hyperplane depends only on the
+  [signs of the vertices](TopComb/PolytopeSections/VertexSigns.lean) with respect to the hyperplane,
+  up to a common change of sign. Hyperplanes without vertices of the polytope give the same signs if
+  and only if they meet the same edges. The
+  [number of combinatorial types](TopComb/PolytopeSections/NumberOfTypes.lean) of sections of a
+  `d`-polytope with `n` vertices is at most `2 (2 n - 1) ^ d`, by a
+  [count of sign vectors](TopComb/PolytopeSections/SignCount.lean).
+  [Examples](TopComb/PolytopeSections/EdgeExamples.lean) of lines that meet the same edges of a
+  triangle and of a square. The two decompositions of the space of hyperplanes into
+  [slicing chambers](TopComb/PolytopeSections/SlicingChambers.lean), and
+  [bounds for the number of chambers](TopComb/PolytopeSections/ChamberCount.lean). On a chamber
+  there is [one triangulation](TopComb/PolytopeSections/SectionTriangulation.lean) of all sections,
+  and the integral of a polynomial over the section is a
+  [rational function](TopComb/PolytopeSections/SectionDegrees.lean) with degree bounds, also stated
+  for the [chambers](TopComb/PolytopeSections/ChamberIntegrals.lean) and for
+  [limits](TopComb/PolytopeSections/SectionLimits.lean). Parallel sections with the same signs have
+  the same [normal fan](TopComb/PolytopeSections/SectionNormalFans.lean). The combinatorial type of
+  a [projection](TopComb/PolytopeSections/Projections.lean) along a direction depends only on the
+  signs of the direction on the [facet normals](TopComb/PolytopeSections/FacetNormals.lean), and
+  [integrals over projections](TopComb/PolytopeSections/ProjectionIntegrals.lean) are polynomials in
+  the direction. A [pyramid](TopComb/PolytopeSections/PyramidSections.lean) whose largest hyperplane
+  section is its base. The [integral of a polynomial](TopComb/PolytopeSections/SimplexIntegrals.lean)
+  over a simplex, and [monomials as sums of powers](TopComb/PolytopeSections/MonomialPowers.lean) of
+  linear forms.
+  Audit in [PolytopeSections.lean](Audit/PolytopeSections.lean).
+* Polynomial time algorithms for optimal hyperplane sections of rational polytopes, in fixed
+  dimension ([`OptimalFaceCounts`](TopComb/PolytopeSections/OptimalFaceCounts.lean),
+  [`WeightedFaceSums`](TopComb/PolytopeSections/WeightedFaceSums.lean)): a hyperplane section with
+  the largest number of `k`-faces, a halfspace with the origin on its boundary whose intersection
+  with the polytope has the largest number of `k`-faces, and hyperplanes for which the sum of the
+  weights of the `(k + 1)`-faces that they meet is largest or smallest. The input is a list of
+  rational points in binary, and the optimum is over all real hyperplanes. The numbers of faces of
+  sections in terms of the faces of the polytope are in
+  [`SectionFaceCounts`](TopComb/PolytopeSections/SectionFaceCounts.lean), integer representatives of
+  all sign patterns of a list of vectors in
+  [`SignRepresentatives`](TopComb/PolytopeSections/SignRepresentatives.lean), and the faces and
+  their dimensions in
+  [`CandidateHyperplanes`](TopComb/PolytopeSections/CandidateHyperplanes.lean). Integer and rational
+  arithmetic, determinants of fixed size and optimization over lists in polynomial time are in
+  [`BinaryIntegers`](TopComb/Computability/BinaryIntegers.lean) and
+  [`VectorsAndDeterminants`](TopComb/Computability/VectorsAndDeterminants.lean). Source:
+  M.-C. Brandenburg, J. A. De Loera, C. Meroni, *The Best Ways to Slice a Polytope*,
+  [arXiv:2304.14239](https://arxiv.org/abs/2304.14239), Theorem 1.3 (ii), (iii). Audit in
+  [PolytopeSectionsAlgorithms.lean](Audit/PolytopeSectionsAlgorithms.lean).
 * [`AdaptiveMeasurements`](TopComb/AdaptiveMeasurements/Basic.lean) (Mario Ullrich, *A Borsuk-Ulam
   theorem for adaptive continuous measurements*,
   [arXiv:2610.33781](https://arxiv.org/abs/2610.33781)):
@@ -23754,12 +24090,114 @@ unless another name is given.
   arbitrary mass vectors for cobwebs. The audits cover
   [wheels](Audit/WheelPartitions.lean), [six-region partitions](Audit/DissectedWheel.lean),
   [cobwebs](Audit/Cobweb.lean) and [refinement](Audit/NestedPartitions.lean).
+* [Persistent cohomology operations](TopComb/OperationStability/Stability.lean)
+  (A. M. Medina-Mardones and L. Zhou, [arXiv:2503.17130](https://arxiv.org/abs/2503.17130v3)).
+  Theorem C: image and kernel modules of a linear cohomology operation are stable for the homotopy
+  interleaving distance. For open Vietoris–Rips filtrations the interleaving distance is
+  at most twice the Gromov–Hausdorff distance. Theorems A, B and D are not included. See the
+  [extension to spaces](TopComb/OperationStability/Operation.lean) and
+  [audit](Audit/OperationStability.lean).
+* [Cup product persistence](TopComb/CupStability/Main.lean)
+  (T. K. Dey and A. Rathod, [arXiv:2212.01633](https://arxiv.org/abs/2212.01633v3)).
+  Theorem 24 bounds the interleaving distance for partition modules by twice the
+  Gromov–Hausdorff distance for closed Vietoris–Rips and by the Hausdorff distance for
+  ambient Čech at radius scale. The algorithms are not included.
+  See the [audit](Audit/CupStability.lean).
+* [Dual diameter and flag deficiency](TopComb/FlagDiameter/Main.lean)
+  (B. Benedetti and G. Menara, [arXiv:2611.08071](https://arxiv.org/abs/2611.08071v1)).
+  Main Theorem B bounds the dual diameter by `2^fd* (n - d)`, with the refined
+  exponent, the uniform estimate and the constant two for flag vertex links.
+  The other main theorems are not included.
+  See the [walk construction](TopComb/FlagDiameter/Routes.lean) and
+  [audit](Audit/FlagDiameter.lean).
+* [Generalized rank via the boundary zigzag](TopComb/BoundaryZigzag/Main.lean)
+  (T. K. Dey, W. Kim and F. Mémoli, [arXiv:2111.15058](https://arxiv.org/abs/2111.15058v3)).
+  For a finite interval in the integer grid, the canonical limit-to-colimit map has
+  the same rank as its boundary zigzag. Theorem 3.12 identifies this rank with the
+  multiplicity of full bars. The algorithms are not included.
+  See the [audit](Audit/BoundaryZigzag.lean).
+* [Persistent relative homology](TopComb/RelativePersistence/Main.lean)
+  (C. Lentz, G. Henselman-Petrusek and L. Ziegelmeier,
+  [arXiv:2602.03163](https://arxiv.org/abs/2602.03163v2)).
+  The two U-match reductions on the total chain space give an interval decomposition
+  of the relative quotient with cycle representatives and birth and death formulas.
+  See the [audit](Audit/RelativePersistence.lean).
+* [Reconstruction from a facet-ridge graph](TopComb/SphereReconstruction/Main.lean)
+  (Y. Yang, [arXiv:2401.04220](https://arxiv.org/abs/2401.04220v2)).
+  Theorem 1.2 holds in dimensions at most two and for shellings satisfying a deletion
+  criterion. The [codimension-two deletion theorem](TopComb/SphereReconstruction/Costars.lean)
+  supplies a separate sufficient condition in all dimensions.
+  A [nine-vertex 3-sphere](TopComb/SphereReconstruction/Example.lean) has a shelling that does
+  [not satisfy](TopComb/SphereReconstruction/Obstruction.lean) the criterion, and the
+  [reverse order](TopComb/SphereReconstruction/LiftExample.lean) gives reconstruction for it.
+  Theorem 1.2 in dimension three and higher without a further condition is not included.
+  See the [audit](Audit/SphereReconstruction.lean).
+* [Local versus global distances for zigzag persistence modules](TopComb/ZigzagDistance/Window.lean)
+  (Gasparovic et al., [arXiv:1903.08298](https://arxiv.org/abs/1903.08298)).
+  Restriction to a common interval cannot increase bottleneck distance.
+  The decomposition handles arbitrary orientations. Applications cover
+  [level sets](TopComb/ZigzagDistance/LevelSets.lean),
+  [metric spaces](TopComb/ZigzagDistance/Canonical.lean) and
+  [positive slices](TopComb/ZigzagDistance/Slices.lean).
+  On [metric multigraphs](TopComb/GraphDiagrams/Theorems.lean), radial functions
+  have [Morse type](TopComb/GraphDiagrams/Morse.lean) and the diagrams have
+  finite-dimensional homology at every grade, including for interior basepoints.
+  The [Mayer–Vietoris pyramid](TopComb/Pyramid/Correspondence.lean)
+  gives a sampled extended decomposition. For a [metric graph](TopComb/Pyramid/Graphs.lean)
+  its two degrees recover the level-set occurrences with multiplicity.
+  See the [zigzag](Audit/ZigzagDistance.lean), [graph](Audit/GraphDiagrams.lean),
+  [Morse](Audit/MetricMorse.lean) and [pyramid](Audit/Pyramid.lean) audits
+  and the statement map.
+* [Projective implicit representations from poset towers](TopComb/PosetTowers/Tower.lean)
+  (T. K. Dey and F. Russold, [arXiv:2505.08755](https://arxiv.org/abs/2505.08755v3)).
+  Propositions 20 and 21 give the cycle and homology comparison maps. Theorem 22
+  identifies the homology of the projective representation with that of the tower,
+  naturally over the indexing poset. The [compact encoding](TopComb/TowerEvents/Decode.lean)
+  recovers the tower. A [minimal presentation](TopComb/TowerBases/Splice.lean)
+  and [forest construction](TopComb/ForestResolution/Tower.lean) give Theorem 25's
+  matrices, with [sharp column counts](TopComb/TowerSize/Sharpness.lean) and
+  [bounds on scans, forest solves and output](TopComb/TowerWork/Assembly.lean).
+  The [combined computation](TopComb/TowerAlgorithm/Algorithm.lean) includes
+  [compact decoding](TopComb/TowerScatter/Integrated.lean), [graph searches](TopComb/TowerTraversal/Tower.lean)
+  and [elementary reduction](TopComb/TowerAlgorithm/Computed.lean).
+  See the [comparison audit](Audit/PosetTowers.lean), [algorithm audit](Audit/TowerAlgorithm.lean)
+  and operation model.
+* [Many neighborly spheres](TopComb/ManyNeighborly/Counting.lean)
+  (Novik and Zheng, [arXiv:2104.04476](https://arxiv.org/abs/2104.04476)).
+  A sequence of bistellar moves on cyclic spheres gives the labeled lower
+  bound in Theorem 1.2 for both parities and the
+  [stacked balls](TopComb/ManyNeighborly/Balls.lean) of Theorem 4.2.
+  The [count up to relabeling](TopComb/SphereCounts/Neighborly.lean)
+  gives Remark 4.3 with twice the denominator in the exponent.
+  The [relative squeezed balls](TopComb/RelativeSqueezed/Main.lean) satisfy
+  the PL, stackedness and uniqueness assertions of Theorem 3.1. The claim
+  of exactly `n` vertices requires `k ≥ 2` by the [edge example](TopComb/RelativeSqueezed/Edge.lean).
+  See the [construction](Audit/ManyNeighborly.lean), [counting](Audit/SphereCounts.lean)
+  and [relative ball](Audit/RelativeSqueezed.lean) audits.
+* [Shellability of the Nevo–Santos–Wilson spheres](TopComb/NSWSpheres/Closing.lean)
+  (Yang, [arXiv:2305.03186](https://arxiv.org/abs/2305.03186)).
+  A quadratic ordering of the coned ridges gives a shelling for arbitrary
+  choices of the [two triangulations](TopComb/NSWConstruction/Main.lean),
+  including a truncated last layer. The [closing cone](TopComb/NSWConstruction/Boundary.lean)
+  is attached along the boundary of the modified ball.
+  [Independent diagonal choices](TopComb/NSWSpheres/Counting.lean) and a
+  [facet encoding](TopComb/ShellableCount/Encoding.lean) give the
+  [count of shellable spheres](TopComb/SphereCounts/Yang.lean) in Corollary 1.2
+  for every fixed dimension at least three, up to vertex relabeling.
+  See the audits of the [triangulations](Audit/NSWConstruction.lean),
+  [shelling](Audit/NSWSpheres.lean), [encoding](Audit/ShellableCount.lean)
+  and [bounds](Audit/SphereCounts.lean).
 * [Maximum persistent Betti numbers of Čech complexes](TopComb/PersistentCech/Bound.lean)
   (H. Edelsbrunner, M. Kahle and S. Kanazawa, [arXiv:2409.05241](https://arxiv.org/abs/2409.05241v2)).
   The rank from radius `s` to radius `t` is at most a constant times the number of sites
   for `0 ≤ s < t`. A [snap map](TopComb/PersistentCech/Snap.lean) and a
   [packing bound](TopComb/PersistentCech/Packing.lean) give a constant uniform in the field
-  and homological degree, also for Vietoris–Rips complexes. See [the audit](Audit/PersistentCech.lean).
+  and homological degree, also for Vietoris–Rips complexes. The
+  [Alpha bound](TopComb/AlphaPersistence/Bound.lean) uses the same constant, via the
+  inclusion into the Čech filtration. The [ranks agree](TopComb/AlphaExtrema/Equality.lean)
+  even in degree zero and at equal scales, giving [common maximizers](TopComb/AlphaExtrema/Maximum.lean).
+  See the [packing](Audit/PersistentCech.lean), [Alpha](Audit/AlphaPersistence.lean)
+  and [extrema](Audit/AlphaExtrema.lean) audits.
 * [Persistent volumes and cycle representatives](TopComb/PersistentVolume/Volume.lean)
   (I. Obayashi, [arXiv:1712.05103](https://arxiv.org/abs/1712.05103)).
   Every finite bar of a simplexwise filtration has a persistent volume. Its boundary can
@@ -23776,3 +24214,140 @@ unless another name is given.
   query of size `2n + 1` with quadratic overhead in a unit-cost model. The cost of the
   query is the number that the solver reports; no machine model is used.
   See the [algebra](Audit/BigradedReduction.lean) and [cost](Audit/PresentationTime.lean) audits.
+* [Path resolutions of bifiltered chains](TopComb/PathResolution/Resolution.lean)
+  (U. Bauer, T. K. Dey, M. Kerber, F. Russold and M. Söls,
+  [arXiv:2512.08652](https://arxiv.org/abs/2512.08652v2), Theorem 2).
+  For every grade-respecting choice of lifts, the path construction gives free chain
+  modules and an augmentation inducing a natural isomorphism on homology over `ZMod 2`.
+  The algorithms are not included.
+  See the [path lemma](TopComb/PathResolution/Path.lean) and [audit](Audit/PathResolution.lean).
+* [Minimal initial functors to well-founded posets](TopComb/InitialScaffold/Minimal.lean)
+  (T. K. Dey and M. Lesnick, [arXiv:2601.00209](https://arxiv.org/abs/2601.00209v3),
+  Theorem 3.5). Initial scaffolds exist and their inclusions are minimal initial functors.
+  If there is a finite scaffold, every minimal initial functor is, up to isomorphism, the inclusion
+  of an initial scaffold. The size bounds and the algorithms are not included.
+  See the [construction](TopComb/InitialScaffold/Basic.lean) and [audit](Audit/InitialScaffold.lean).
+* [Closure homology of hypergraphs](TopComb/HypergraphClosure/Homology.lean)
+  (E. Gasparovic et al., [arXiv:2409.18310](https://arxiv.org/abs/2409.18310v2),
+  Propositions 7–10). [Upper closure](TopComb/HypergraphClosure/Upper.lean) is functorial
+  on finite multihypergraphs. Its homology is constant on hyperblocks and isomorphic to
+  both the closure homology of the dual and the homology of the nerve. This covers Section 3.1.
+  See the [audit](Audit/HypergraphClosure.lean).
+* [Effective resistance on weighted simplicial chains](TopComb/SimplicialResistance/Simplices.lean)
+  (I. García-Redondo et al., [arXiv:2511.10749](https://arxiv.org/abs/2511.10749v2),
+  Theorems 7.2 and 9.2 and Corollary 9.4).
+  Thomson's principle identifies resistance with minimum power for a prescribed boundary.
+  Foster's identities compute the eigenvalue sum and the sum in any orthonormal basis as
+  the rank of the adjoint boundary. The resistance metrics and the spanning tree formulas are
+  not included. See the [operator](TopComb/SimplicialResistance/Operator.lean)
+  and [audit](Audit/SimplicialResistance.lean).
+* [Maximal persistence in random clique complexes](TopComb/CliquePersistence/Main.lean)
+  (A. Ababneh and M. Kahle, [arXiv:2209.05713](https://arxiv.org/abs/2209.05713v1),
+  Theorem 4.1). For each fixed degree `k ≥ 1`, the logarithm of maximal multiplicative
+  persistence over the rationals divided by `log n` converges in probability to
+  `1/(k(k+1))`. The [lower bound](TopComb/CliquePersistence/Lower.lean) holds over any field.
+  The [upper bound](TopComb/CliquePersistence/Upper.lean) uses a finite grid of times with
+  vanishing homology. The [diagram maximum](TopComb/CliquePersistence/Diagram.lean)
+  equals the supremum over nonzero inclusions almost surely.
+  See the [audit](Audit/CliquePersistence.lean).
+* [Cross-product inequalities for linear extensions](TopComb/PosetSorting/CrossProductMain.lean)
+  (S. H. Chan, I. Pak and G. Panova, [arXiv:2306.09240](https://arxiv.org/abs/2306.09240),
+  Theorems 1.2–1.4, 1.6 and 1.7). Write `F(k,l)` for the number of extensions
+  in which the gaps between three marks are `k` and `l`. For positive gaps,
+  `crossProduct_quantitative` gives all four cases of Theorem 1.2.
+  The proof uses [Alexandrov–Fenchel for difference constraints](TopComb/Convex/NetworkAF.lean).
+  Expanding a mixed degree over facets gives the same recurrence as
+  [merging successive ranks](TopComb/PosetSorting/GapWordLink.lean).
+  Thus [six adjacent counts](TopComb/PosetSorting/GapInequalities.lean) satisfy
+  a quadratic inequality. A criterion for [prescribed ranks](TopComb/PosetSorting/CrossProductPositions.lean)
+  gives the [support criterion](TopComb/PosetSorting/CrossProductSupport.lean)
+  for vanishing entries. When both outer entries vanish,
+  [splicing extensions](TopComb/PosetSorting/CrossProductEquality.lean) gives (1.4).
+  [Shortening and lengthening a gap](TopComb/PosetSorting/CrossProductConverse.lean)
+  also give the converse bound of Theorem 1.4.
+  For Theorem 1.3, `crossProduct_thin_flat` counts the mark itself among its
+  comparable elements as in §4.1. [Counting only other elements](TopComb/PosetSorting/CrossProductFlatStrict.lean)
+  as in the incidence examples gives the same bound. Theorem 1.7 gives at
+  least two of the three adjacent inequalities. For signed gaps,
+  [a width-three family](TopComb/PosetSorting/GeneralizedCrossProduct.lean)
+  violates the generalized inequality for every `n ≥ 6` (Theorem 1.6).
+  The witness uses a negative first gap. [Relabeling](TopComb/PosetSorting/CrossProductRelabeling.lean)
+  gives Propositions 7.1 and 7.2. The [adjacent-rank bounds](TopComb/PosetSorting/CrossProductRatios.lean)
+  include Lemma 5.1 and Corollary 5.2.
+
+  The first estimate in [Lemma 5.3](https://arxiv.org/abs/2306.09240)
+  would give `F(2,2) ≤ F(1,3)` for the order generated by `x < y`, `b < y`,
+  `y < v < z < w` and `v < u`, with marks `x,y,z`. The
+  [six extensions](TopComb/PosetSorting/CrossProductTransferExample.lean)
+  give `F(2,2) = 2` and `F(1,3) = 1`. The interval from `x` to `y` has no
+  interior point, yet a slide can cross `x`. The [transfer estimate](TopComb/PosetSorting/CrossProductTransfer.lean)
+  uses `k` in place of `b(x,y)−2` in the second minimum. It gives
+  `F(k+1,l+1) ≤ nk F(k,l+2)` whenever the target count is positive.
+  Together with its dual this yields the coefficient `1/2 + 1/(2n√(kl))`
+  under the hypotheses of (1.1) in `crossProduct_both_strong`.
+  See the [audit](Audit/Pak.lean).
+* [Positive dependence for colored percolation](TopComb/Probability/ColoredPercolation.lean)
+  (N. Gladkov and I. Pak, [Theorem 1](https://www.math.ucla.edu/~pak/papers/ColoredPercolation10-PRE.pdf)).
+  Two independent uniform subsets of a finite edge set encode a four-coloring. Each
+  choice of the third color pair gives pairwise independence. The two triple
+  intersections satisfy opposite inequalities, which reverse for decreasing events.
+  The [parity inequality](TopComb/Probability/ColoredPercolationParity.lean)
+  applies to any finite number of decreasing events. The [product-measure proof](TopComb/Probability/ColoredPercolationInfinite.lean)
+  of the three-event bounds applies to measurable events on countably many
+  coordinates, including [connections and infinite clusters](TopComb/Probability/ColoredPercolationGraphs.lean).
+  In the five-color model on p. 4, two pairs share an edge with probability
+  `α`. Their marginal probabilities multiply to `4α²`, so the assertion of
+  pairwise independence fails for `0 < α < 1/4`. [Conditioning on the active edges](TopComb/Probability/ColoredPercolationCritical.lean)
+  gives the suggested threshold `α_c = p_c/2` for `p_c ≤ 1/2`. If `θ` is the
+  ordinary probability of connection to infinity at rate `2α`, the probability
+  of connection in all three pairs lies between `θ³` and `θ` for
+  [bonds](TopComb/Probability/ColoredPercolationMasked.lean) and between `θ³` and `θ/2`
+  for [sites](TopComb/Probability/ColoredPercolationSites.lean). Both bounds hold
+  at each fixed vertex of a countable simple graph. See the [audit](Audit/Pak.lean).
+* [Correlation inequalities for linear extensions](TopComb/PosetSorting/CorrelationUpper.lean)
+  (S. H. Chan and I. Pak, [Theorems 1.1–1.3, 1.6 and 1.8–1.10](https://www.math.ucla.edu/~pak/papers/Correlation17.pdf)).
+  For distinct minimal elements of an `n`-element poset with `n > 2`, the deletion
+  ratio lies between `n/(n−1)` and `2`. The [lower bound](TopComb/PosetSorting/CorrelationLower.lean)
+  follows from the four functions theorem applied to maps into finite chains.
+  For the upper bound the proof uses [volumes of order polytopes](TopComb/PosetSorting/CorrelationVolume.lean)
+  and [Berwald's moment inequality](TopComb/Convex/ConcaveMoment.lean) in place of the
+  combinatorial atlas. [Inserting two minimal elements](TopComb/PosetSorting/CorrelationInsertion.lean)
+  gives the [rank inequalities](TopComb/PosetSorting/CorrelationPositions.lean) for
+  two points and for the first elements of two subsets. The first position of an
+  empty subset is taken to be `n+1`. The [Kahn–Saks inequality](TopComb/PosetSorting/KahnSaks.lean)
+  follows by inserting an isolated point immediately before the first mark.
+  Adjoining a least point gives Stanley's rank inequality (Theorem 1.3).
+  Adjoining a minimal point below a marked set proves [log-concavity of the
+  avoidance probabilities](TopComb/PosetSorting/StanleyTails.lean), giving
+  (1.7)–(1.9) of Corollary 1.4 for singletons.
+  The [second-moment bound](TopComb/PosetSorting/CorrelationMoments.lean)
+  attains its lower bound precisely when the element is comparable to every other element. The [first two positions](TopComb/PosetSorting/CorrelationAvoidance.lean)
+  give Theorem 1.6 and Corollary 1.7. With separate lower bounds on the coordinates,
+  the [volume estimate](TopComb/PosetSorting/CorrelationWeighted.lean) yields a
+  [hyperbolic pairing](TopComb/PosetSorting/CorrelationSubsets.lean). Its values on
+  indicators give the inequalities for two and three subsets of minimal elements,
+  including [the permutation in (1.19)](TopComb/PosetSorting/CorrelationRatios.lean).
+  [Deleting the first two labels](TopComb/PosetSorting/CorrelationDeletion.lean)
+  gives [Corollaries 3.10 and 3.11](TopComb/PosetSorting/CorrelationCovers.lean).
+  See the [audit](Audit/Pak.lean).
+* [Monochromatic or rainbow triangles](TopComb/Geometry/RamseyTriangles.lean)
+  (I. Pak, [Hexagon 2611.01120v1](https://hexagonmath.org/pdf/2611.01120v1), Theorem 1.1).
+  For every coloring of Euclidean three-space and every triple of positive side
+  lengths satisfying the strict triangle inequalities, there is a triangle of these
+  lengths with one or three colors. To close an [odd walk](TopComb/Geometry/RamseyTriangleAngles.lean)
+  one can choose either sign for its first angle. [Propagation on a sphere](TopComb/Geometry/RamseyTriangleSphere.lean)
+  uses the existence of a common neighbour at the prescribed distance for each
+  sufficiently close pair. The walk lemmas give a common pole distance for all
+  three choices of side and a walk with any fixed chord shorter than the radius
+  between any two points of the sphere. See the [audit](Audit/Pak.lean).
+* [Almost disjoint triangles](TopComb/Geometry/AlmostDisjointTriangles.lean)
+  (I. Pak, [Hexagon 2612.06757v2](https://hexagonmath.org/pdf/2612.06757v2), Theorem 1.1).
+  For every `n ≥ 3` and `ε > 0`, some `n` points in Euclidean three-space span
+  `⌊(n²+3)/12⌋` distinct closed triangles whose angles differ from `π/3` by less
+  than `ε`. Two triangles are disjoint or meet in one common vertex.
+  The proof counts [cells in a square array](TopComb/Geometry/AlmostDisjointTrianglesArray.lean)
+  and checks [separation of the convex hulls](TopComb/Geometry/AlmostDisjointTrianglesGeometry.lean).
+  A [perturbation into general position](TopComb/Geometry/AlmostDisjointTrianglesGeneralPosition.lean)
+  preserves the count, angle bounds and intersection pattern while making every
+  subset of at most four points affinely independent.
+  See the [audit](Audit/Pak.lean).

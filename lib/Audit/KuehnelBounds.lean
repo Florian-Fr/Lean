@@ -310,3 +310,48 @@ depends on axioms:
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopComb.KuehnelBounds.card_le_seven
+
+#check TopComb.KuehnelBounds.isHomologyManifold_of_isClosedManifold
+/--
+info: 'TopComb.KuehnelBounds.isHomologyManifold_of_isClosedManifold'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KuehnelBounds.isHomologyManifold_of_isClosedManifold
+
+#check TopComb.KuehnelBounds.exists_isClosedManifold_of_isPLOn
+/--
+info: 'TopComb.KuehnelBounds.exists_isClosedManifold_of_isPLOn'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KuehnelBounds.exists_isClosedManifold_of_isPLOn
+
+#check TopComb.KuehnelBounds.choose_le_middle_of_isPLOn
+/--
+info: 'TopComb.KuehnelBounds.choose_le_middle_of_isPLOn'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KuehnelBounds.choose_le_middle_of_isPLOn
+
+#check TopComb.KuehnelBounds.choose_le_middle_of_skeleton
+/--
+info: 'TopComb.KuehnelBounds.choose_le_middle_of_skeleton'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KuehnelBounds.choose_le_middle_of_skeleton
+
+#check TopComb.KuehnelBounds.faceCount_le_middle_of_isPLOn
+/--
+info: 'TopComb.KuehnelBounds.faceCount_le_middle_of_isPLOn'
+depends on axioms:
+[propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms TopComb.KuehnelBounds.faceCount_le_middle_of_isPLOn

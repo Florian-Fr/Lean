@@ -1,5 +1,7 @@
 # Torus weights and symmetric restrictions of forms and norms
 
+**Resolves two conjectures of Finashin and Kharlamov on linear subspaces of hypersurfaces.**
+
 This package contains new results. The labels (Theorem A, Lemma 2.1, …) are those of a manuscript with
 the same title that has not been published in a journal or on the arXiv. The package has the definitions and statements (a)–(c) of the
 introduction, Theorems A–F, and the lemmas, propositions and remarks of Sections 2–6. The rest is

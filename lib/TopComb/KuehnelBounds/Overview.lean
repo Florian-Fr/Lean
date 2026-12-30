@@ -1,5 +1,6 @@
 module
 
+public import TopComb.KuehnelBounds.Embeddings
 public import TopComb.KuehnelBounds.Example
 public import TopComb.KuehnelBounds.Subcomplexes
 
@@ -42,6 +43,20 @@ Let `M` have dimension `2 m ≥ 2`, with coefficients of characteristic two.
 * `TopComb.KuehnelBounds.choose_le_middle_of_chartedSpace`: if all sets of `m + 1` elements of a set
   of `r` vertices are faces, then `binom (r - m - 2) (m + 1) ≤ (2m+1 choose m+1) b_m`.
 
+## Embeddings
+
+The same two inequalities hold for piecewise linear embeddings in a closed piecewise linear manifold
+of dimension `2 m ≥ 2`, which need not extend to a triangulation of the manifold.
+
+* `TopComb.KuehnelBounds.choose_le_middle_of_skeleton`: **Kühnel's conjecture for piecewise linear
+  embeddings**. If the `m`-skeleton of the `n`-simplex embeds, then
+  `binom (n - m - 1) (m + 1) ≤ (2m+1 choose m+1) b_m`. The general form is
+  `TopComb.KuehnelBounds.choose_le_middle_of_isPLOn`.
+* `TopComb.KuehnelBounds.faceCount_le_middle_of_isPLOn`: the bound for the face numbers.
+
+The passage from embeddings to subcomplexes of triangulations is due to K. Adiprasito and Z.
+Patáková.
+
 ## Examples
 
 * `TopComb.KuehnelBounds.finrank_homology_manifoldNine`: a manifold of dimension 3 with 9 vertices
@@ -63,10 +78,10 @@ homology manifolds that are homology manifolds over the field with two elements.
 topological manifolds, orientable or not, have this property. The suspension of the real projective
 space of dimension 3 is a rational homology manifold without this property.
 
-In the two theorems on subcomplexes the Betti number has coefficients of characteristic two. The
-second one does not hold with rational coefficients for nonorientable manifolds: the triangulation
-of the projective plane with 6 vertices contains the complete graph with 6 vertices, and the first
-rational Betti number of the projective plane is zero.
+In the theorems on subcomplexes and embeddings the Betti number has coefficients of characteristic
+two. The bounds for complete skeleta do not hold with rational coefficients for nonorientable
+manifolds: the triangulation of the projective plane with 6 vertices contains the complete graph
+with 6 vertices, and the first rational Betti number of the projective plane is zero.
 
 ## References
 
@@ -74,6 +89,8 @@ rational Betti number of the projective plane is zero.
   Springer, 1995.
 * K. Adiprasito, *Combinatorial Lefschetz theorems beyond positivity*, arXiv:1812.10454, Section
   1.6 (1) and Remark 4.9.
+* K. Adiprasito and Z. Patáková, *A higher-dimensional version of Fáry's theorem*,
+  arXiv:2404.12265.
 * I. Novik and E. Swartz, *Socles of Buchsbaum modules, complexes and posets*, arXiv:0711.0783.
 * I. Novik and E. Swartz, *Gorenstein rings through face rings of manifolds*, arXiv:0806.1017.
 * S. Papadakis and V. Petrotou, *The characteristic 2 anisotropicity of simplicial spheres*,

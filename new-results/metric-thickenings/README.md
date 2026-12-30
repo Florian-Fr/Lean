@@ -1,5 +1,7 @@
 # Vietoris complexes and their metric thickenings are homotopy equivalent
 
+**Resolves a conjecture of Adamaszek, Adams and Frick and a question of Adams, Frick and Virk.**
+
 This package contains new results. They have not been published in a journal or on the arXiv.
 
 Let `X` be a metric space and `r > 0`. The Vietoris–Rips complex of `X` at scale `r` is the
