@@ -110,3 +110,17 @@ if (location.protocol === "file:") {
     }
   }
 }
+
+// Aggregate public page counts. No external script, storage, session identifier,
+// referrer, query string, fragment, or credentials. Do not count local previews.
+(() => {
+  if (location.protocol !== "https:" || location.hostname !== "topcomb.org") return;
+  if (navigator.globalPrivacyControl === true ||
+      [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(v => v === "1" || v === "yes")) return;
+  const path = location.pathname.replace(/\/index\.html$/, "/");
+  // The endpoint accepts GET requests without running GoatCounter's standard script.
+  void fetch("https://topcomb.goatcounter.com/count?p=" + encodeURIComponent(path), {
+    mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+    cache: "no-store", keepalive: true
+  }).catch(() => {});
+})();
