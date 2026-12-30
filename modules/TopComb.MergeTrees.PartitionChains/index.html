@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MergeTrees.PartitionChains · TopComb</title>
+<meta name="description" content="Lean module TopComb.MergeTrees.PartitionChains of TopComb. Maximal chains in the lattice of partitions. The lattice of partitions of {0, …, n}, ordered by refinement, is Finpartition (univ : Finset (Fin (n + 1))), and its maximal chains are Flags.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MergeTrees.PartitionChains/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MergeTrees.PartitionChains">
+<meta property="og:description" content="Lean module TopComb.MergeTrees.PartitionChains of TopComb. Maximal chains in the lattice of partitions. The lattice of partitions of {0, …, n}, ordered by refinement, is Finpartition (univ : Finset (Fin (n + 1))), and its maximal chains are Flags.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MergeTrees.PartitionChains/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MergeTrees.PartitionChains">
+<meta name="twitter:description" content="Lean module TopComb.MergeTrees.PartitionChains of TopComb. Maximal chains in the lattice of partitions. The lattice of partitions of {0, …, n}, ordered by refinement, is Finpartition (univ : Finset (Fin (n + 1))), and its maximal chains are Flags.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PartitionChains</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Maximal chains in the lattice of partitions</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The lattice of partitions of <code>{0, …, n}</code>, ordered by refinement, is <code>Finpartition (univ : Finset (Fin (n + 1)))</code>, and its maximal chains are <code>Flag</code>s. This file proves that their number is <code>∏_{k=2}^{n+1} binom(k, 2) = (n + 1)! n! / 2^n</code> (P. Erdős and J. W. Moon; the count used in J. Curry, J. DeSha, A. Garin, K. Hess, L. Kanari, B. Mallery, *From trees to barcodes and back again II*, arXiv:2107.11212, proof of Theorem 3.19).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MergeTrees.PartitionChains</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9514478b3f4fab0e">
+<h3><a href="#d-9514478b3f4fab0e">TopComb.MergeTrees.IsCoverSeq</a></h3>
+<p><code>f</code> is a saturated chain <code>a = f 0 ⋖ f 1 ⋖ ⋯ ⋖ f L = ⊤</code>.</p><pre class="source" tabindex="0"><code>def IsCoverSeq (a : α) {L : ℕ} (f : Fin (L + 1) → α) : Prop :=
+  f 0 = a ∧ f (Fin.last L) = ⊤ ∧ ∀ k : Fin L, f k.castSucc ⋖ f k.succ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4fb30f0a8af9720">
+<h3><a href="#d-f4fb30f0a8af9720">TopComb.MergeTrees.IsCoverSeq.strictMono</a></h3>
+<pre class="source" tabindex="0"><code>lemma IsCoverSeq.strictMono {a : α} {L : ℕ} {f : Fin (L + 1) → α} (hf : IsCoverSeq a f) :
+    StrictMono f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-66e78d76a62b6530">
+<h3><a href="#d-66e78d76a62b6530">TopComb.MergeTrees.IsCoverSeq.isMaxChain</a></h3>
+<pre class="source" tabindex="0"><code>lemma IsCoverSeq.isMaxChain {L : ℕ} {f : Fin (L + 1) → α} (hf : IsCoverSeq ⊥ f) :
+    IsMaxChain (· ≤ ·) (Set.range f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c31659a2b9b5fff">
+<h3><a href="#d-2c31659a2b9b5fff">TopComb.MergeTrees.Flag.exists_isCoverSeq</a></h3>
+<p>Every flag of a finite bounded order is the range of a saturated chain from <code>⊥</code> to <code>⊤</code>.</p><pre class="source" tabindex="0"><code>theorem Flag.exists_isCoverSeq (s : Flag α) :
+    ∃ L, ∃ f : Fin (L + 1) → α, IsCoverSeq ⊥ f ∧ Set.range f = s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L223">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-fe288fcc17a99a64">
+<h3><a href="#d-fe288fcc17a99a64">TopComb.MergeTrees.coverSeqEquivFlag</a></h3>
+<p>In a finite bounded order in which every saturated chain from <code>⊥</code> to <code>⊤</code> has length <code>N</code>, the flags are in bijection with these chains, by taking ranges.</p><pre class="source" tabindex="0"><code>noncomputable def coverSeqEquivFlag (N : ℕ)
+    (hN : ∀ L (f : Fin (L + 1) → α), IsCoverSeq ⊥ f → L = N) :
+    {f : Fin (N + 1) → α // IsCoverSeq ⊥ f} ≃ Flag α :=
+  Equiv.ofBijective (fun f =&gt; Flag.ofIsMaxChain _ f.2.isMaxChain) &lt;| by
+    refine ⟨fun f f&#39; h =&gt; ?_, fun s =&gt; ?_⟩
+    · have h&#39; : Set.range f.1 = Set.range f&#39;.1 := congrArg (fun s : Flag α =&gt; (s : Set α)) h
+      exact Subtype.ext ((f.2.strictMono.range_inj_of_wellFoundedLT f&#39;.2.strictMono).1 h&#39;)
+    · obtain ⟨L, f, hf, hfs⟩ := Flag.exists_isCoverSeq s
+      obtain rfl := hN L f hf
+      exact ⟨⟨f, hf⟩, SetLike.coe_injective hfs⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bb1c07c49ca8c7f">
+<h3><a href="#d-2bb1c07c49ca8c7f">TopComb.MergeTrees.coe_coverSeqEquivFlag</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] lemma coe_coverSeqEquivFlag (N : ℕ)
+    (hN : ∀ L (f : Fin (L + 1) → α), IsCoverSeq ⊥ f → L = N)
+    (f : {f : Fin (N + 1) → α // IsCoverSeq ⊥ f}) :
+    (coverSeqEquivFlag N hN f : Set α) = Set.range f.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e13fb1a46590b78">
+<h3><a href="#d-4e13fb1a46590b78">TopComb.MergeTrees.card_flag_eq_card_coverSeqs</a></h3>
+<p>In a finite bounded order in which every saturated chain from <code>⊥</code> to <code>⊤</code> has length <code>N</code>, the flags are in bijection with these chains.</p><pre class="source" tabindex="0"><code>theorem card_flag_eq_card_coverSeqs (N : ℕ)
+    (hN : ∀ L (f : Fin (L + 1) → α), IsCoverSeq ⊥ f → L = N) :
+    Nat.card (Flag α) = Nat.card {f : Fin (N + 1) → α // IsCoverSeq ⊥ f}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L111">Source · L111 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L230">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b467a5e9a1cb1266">
+<h3><a href="#d-b467a5e9a1cb1266">TopComb.MergeTrees.coverSeqs</a></h3>
+<p>The saturated chains of length <code>L</code> from <code>a</code> to <code>⊤</code>.</p><pre class="source" tabindex="0"><code>noncomputable def coverSeqs (a : α) (L : ℕ) : Finset (Fin (L + 1) → α) :=
+  {f | IsCoverSeq a f}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-679f071785139836">
+<h3><a href="#d-679f071785139836">TopComb.MergeTrees.mem_coverSeqs</a></h3>
+<pre class="source" tabindex="0"><code>lemma mem_coverSeqs {a : α} {L : ℕ} {f : Fin (L + 1) → α} :
+    f ∈ coverSeqs a L ↔ IsCoverSeq a f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5048a947c90c9a4">
+<h3><a href="#d-b5048a947c90c9a4">TopComb.MergeTrees.card_coverSeqs_zero</a></h3>
+<pre class="source" tabindex="0"><code>lemma card_coverSeqs_zero (a : α) : #(coverSeqs a 0) = if a = ⊤ then 1 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5469466d3e1a4e57">
+<h3><a href="#d-5469466d3e1a4e57">TopComb.MergeTrees.card_coverSeqs_succ</a></h3>
+<pre class="source" tabindex="0"><code>lemma card_coverSeqs_succ (a : α) (L : ℕ) :
+    #(coverSeqs a (L + 1)) = ∑ b ∈ {b | a ⋖ b}, #(coverSeqs b L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L149">Source · L149 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L237">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4a11cfc5d3d9b405">
+<h3><a href="#d-4a11cfc5d3d9b405">TopComb.MergeTrees.part_subset_of_le</a></h3>
+<pre class="source" tabindex="0"><code>lemma part_subset_of_le {P Q : Finpartition s} (hPQ : P ≤ Q) {c : Finset α} (hc : c ∈ Q.parts)
+    {x : α} (hx : x ∈ c) : P.part x ⊆ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L195">Source · L195 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-86346e426f004f3c">
+<h3><a href="#d-86346e426f004f3c">TopComb.MergeTrees.eq_of_mem_of_subset_sup</a></h3>
+<pre class="source" tabindex="0"><code>lemma eq_of_mem_of_subset_sup (P : Finpartition s) {t : Finset (Finset α)} (ht : t ⊆ P.parts)
+    {b : Finset α} (hb : b ∈ P.parts) (hbt : b ⊆ t.sup id) : b ∈ t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-346405e63c24350d">
+<h3><a href="#d-346405e63c24350d">TopComb.MergeTrees.merge_aux</a></h3>
+<p>The parts of <code>P</code> with the parts in <code>t</code> merged into one form a partition.</p><pre class="source" tabindex="0"><code>lemma merge_aux (P : Finpartition s) {t : Finset (Finset α)} (h : t ⊆ P.parts ∧ t.Nonempty) :
+    (∀ p ∈ insert (t.sup id) (P.parts \ t), p ⊆ s) ∧
+      (∀ x ∈ s, ∃! u, u ∈ insert (t.sup id) (P.parts \ t) ∧ x ∈ u) ∧
+      ∅ ∉ insert (t.sup id) (P.parts \ t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c34fa318c3d22d97">
+<h3><a href="#d-c34fa318c3d22d97">TopComb.MergeTrees.merge</a></h3>
+<p>The partition obtained from <code>P</code> by merging the parts in <code>t</code> (and <code>P</code> itself unless <code>t</code> is a nonempty set of parts of <code>P</code>).</p><pre class="source" tabindex="0"><code>def merge (P : Finpartition s) (t : Finset (Finset α)) : Finpartition s :=
+  if h : t ⊆ P.parts ∧ t.Nonempty then
+    Finpartition.ofExistsUnique _ (merge_aux P h).1 (merge_aux P h).2.1 (merge_aux P h).2.2
+  else P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b084d6faacd284c">
+<h3><a href="#d-0b084d6faacd284c">TopComb.MergeTrees.merge_parts</a></h3>
+<pre class="source" tabindex="0"><code>lemma merge_parts (P : Finpartition s) {t : Finset (Finset α)} (h : t ⊆ P.parts)
+    (ht : t.Nonempty) : (merge P t).parts = insert (t.sup id) (P.parts \ t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ba7002aa7e45ea1">
+<h3><a href="#d-7ba7002aa7e45ea1">TopComb.MergeTrees.sup_notMem_parts</a></h3>
+<pre class="source" tabindex="0"><code>lemma sup_notMem_parts (P : Finpartition s) {t : Finset (Finset α)} (h : t ⊆ P.parts)
+    (ht : 1 &lt; #t) : t.sup id ∉ P.parts</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef45afa18d476063">
+<h3><a href="#d-ef45afa18d476063">TopComb.MergeTrees.card_merge</a></h3>
+<pre class="source" tabindex="0"><code>lemma card_merge (P : Finpartition s) {t : Finset (Finset α)} (h : t ⊆ P.parts)
+    (ht : 1 &lt; #t) : #(merge P t).parts + #t = #P.parts + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e29e1e97912c3bb1">
+<h3><a href="#d-e29e1e97912c3bb1">TopComb.MergeTrees.le_merge</a></h3>
+<pre class="source" tabindex="0"><code>lemma le_merge (P : Finpartition s) (t : Finset (Finset α)) : P ≤ merge P t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L267">Source · L267 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f6038f6a52ddc1d">
+<h3><a href="#d-0f6038f6a52ddc1d">TopComb.MergeTrees.merge_le</a></h3>
+<pre class="source" tabindex="0"><code>lemma merge_le {P Q : Finpartition s} (hPQ : P ≤ Q) (t : Finset (Finset α)) {c : Finset α}
+    (hc : c ∈ Q.parts) (htc : ∀ b ∈ t, b ⊆ c) : merge P t ≤ Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac58f0ea00f6a901">
+<h3><a href="#d-ac58f0ea00f6a901">TopComb.MergeTrees.exists_pair_of_lt</a></h3>
+<p>If <code>P &lt; Q</code>, two different parts of <code>P</code> lie in the same part of <code>Q</code>.</p><pre class="source" tabindex="0"><code>lemma exists_pair_of_lt {P Q : Finpartition s} (hPQ : P &lt; Q) :
+    ∃ a ∈ P.parts, ∃ b ∈ P.parts, a ≠ b ∧ ∃ c ∈ Q.parts, a ⊆ c ∧ b ⊆ c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-948c2dba8f8e9486">
+<h3><a href="#d-948c2dba8f8e9486">TopComb.MergeTrees.card_parts_lt_of_lt</a></h3>
+<pre class="source" tabindex="0"><code>lemma card_parts_lt_of_lt {P Q : Finpartition s} (hPQ : P &lt; Q) : #Q.parts &lt; #P.parts</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee78a59ef2b6be27">
+<h3><a href="#d-ee78a59ef2b6be27">TopComb.MergeTrees.covBy_iff</a></h3>
+<p><code>P ⋖ Q</code> in the lattice of partitions if and only if <code>P ≤ Q</code> and <code>Q</code> has one part less.</p><pre class="source" tabindex="0"><code>theorem covBy_iff {P Q : Finpartition s} : P ⋖ Q ↔ P ≤ Q ∧ #Q.parts + 1 = #P.parts</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L311">Source · L311 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L244">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-844b19e2aca5ba2f">
+<h3><a href="#d-844b19e2aca5ba2f">TopComb.MergeTrees.merge_pair_covBy</a></h3>
+<pre class="source" tabindex="0"><code>lemma merge_pair_covBy (P : Finpartition s) {t : Finset (Finset α)}
+    (ht : t ∈ P.parts.powersetCard 2) : P ⋖ merge P t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L333">Source · L333 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9e69022e72459a9">
+<h3><a href="#d-b9e69022e72459a9">TopComb.MergeTrees.exists_merge_of_covBy</a></h3>
+<pre class="source" tabindex="0"><code>lemma exists_merge_of_covBy {P Q : Finpartition s} (hcov : P ⋖ Q) :
+    ∃ t ∈ P.parts.powersetCard 2, merge P t = Q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ebaeac67beb75c6d">
+<h3><a href="#d-ebaeac67beb75c6d">TopComb.MergeTrees.merge_injOn</a></h3>
+<pre class="source" tabindex="0"><code>lemma merge_injOn (P : Finpartition s) :
+    Set.InjOn (merge P) (P.parts.powersetCard 2 : Set (Finset (Finset α)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-be93b85aaec52b0c">
+<h3><a href="#d-be93b85aaec52b0c">TopComb.MergeTrees.card_covBy</a></h3>
+<p>A partition with <code>k</code> parts is covered by exactly <code>binom(k, 2)</code> partitions.</p><pre class="source" tabindex="0"><code>theorem card_covBy (P : Finpartition s) : #{Q | P ⋖ Q} = (#P.parts).choose 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L370">Source · L370 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L251">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-53869138007b0558">
+<h3><a href="#d-53869138007b0558">TopComb.MergeTrees.top_parts</a></h3>
+<pre class="source" tabindex="0"><code>lemma top_parts (hs : s.Nonempty) : (⊤ : Finpartition s).parts = {s}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-249cba658b3e26c7">
+<h3><a href="#d-249cba658b3e26c7">TopComb.MergeTrees.eq_top_iff_card_parts</a></h3>
+<pre class="source" tabindex="0"><code>lemma eq_top_iff_card_parts (hs : s.Nonempty) (P : Finpartition s) :
+    P = ⊤ ↔ #P.parts = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L381">Source · L381 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L258">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-68c23e3015df14a9">
+<h3><a href="#d-68c23e3015df14a9">TopComb.MergeTrees.card_coverSeqs_finpartition</a></h3>
+<p>A partition with <code>k</code> parts is the start of <code>∏_{j=2}^{k} binom(j, 2)</code> saturated chains to the top (and of saturated chains of length <code>k - 1</code> only).</p><pre class="source" tabindex="0"><code>theorem card_coverSeqs_finpartition (hs : s.Nonempty) (L : ℕ) (P : Finpartition s) :
+    #(coverSeqs P L) = if #P.parts = L + 1 then ∏ k ∈ range L, (k + 2).choose 2 else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L404">Source · L404 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L265">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-c04134875a1db80b">
+<h3><a href="#d-c04134875a1db80b">TopComb.MergeTrees.two_mul_choose_two</a></h3>
+<pre class="source" tabindex="0"><code>lemma two_mul_choose_two (k : ℕ) : 2 * (k + 2).choose 2 = (k + 2) * (k + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-843a275fcf0b46d6">
+<h3><a href="#d-843a275fcf0b46d6">TopComb.MergeTrees.prod_range_choose_two</a></h3>
+<pre class="source" tabindex="0"><code>lemma prod_range_choose_two (n : ℕ) :
+    ∏ k ∈ range n, (k + 2).choose 2 = ∏ k ∈ Icc 2 (n + 1), k.choose 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L435">Source · L435 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42716e038a0cf7f0">
+<h3><a href="#d-42716e038a0cf7f0">TopComb.MergeTrees.two_pow_mul_prod_range_choose_two</a></h3>
+<pre class="source" tabindex="0"><code>lemma two_pow_mul_prod_range_choose_two (n : ℕ) :
+    2 ^ n * ∏ k ∈ range n, (k + 2).choose 2 = (n + 1)! * n !</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L441">Source · L441 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c0093d1e7d3551d5">
+<h3><a href="#d-c0093d1e7d3551d5">TopComb.MergeTrees.isCoverSeq_length</a></h3>
+<p>Every saturated chain from <code>⊥</code> to <code>⊤</code> in the lattice of partitions of <code>{0, …, n}</code> has length <code>n</code>.</p><pre class="source" tabindex="0"><code>lemma isCoverSeq_length (n : ℕ) (L : ℕ)
+    (f : Fin (L + 1) → Finpartition (univ : Finset (Fin (n + 1)))) (hf : IsCoverSeq ⊥ f) :
+    L = n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L454">Source · L454 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L304">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-eade6c26cbc085d8">
+<h3><a href="#d-eade6c26cbc085d8">TopComb.MergeTrees.card_flag_finpartition</a></h3>
+<p>The number of maximal chains of the lattice of partitions of <code>{0, …, n}</code> is <code>∏_{k=2}^{n+1} binom(k, 2) = (n + 1)! n! / 2^n</code> (Erdős–Moon; [CDGHKM], proof of Theorem 3.19, arXiv:2107.11212).</p><pre class="source" tabindex="0"><code>theorem card_flag_finpartition (n : ℕ) :
+    Nat.card (Flag (Finpartition (univ : Finset (Fin (n + 1))))) =
+        ∏ k ∈ Icc 2 (n + 1), k.choose 2 ∧
+      Nat.card (Flag (Finpartition (univ : Finset (Fin (n + 1))))) = (n + 1)! * n ! / 2 ^ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L468">Source · L468 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L272">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ee77c62666ef5f6">
+<h3><a href="#d-4ee77c62666ef5f6">TopComb.MergeTrees.card_flag_finpartition_four</a></h3>
+<p>[CDGHKM] Example 3.22 (arXiv:2107.11212): for <code>n = 3</code> there are <code>18</code> maximal chains, i.e. combinatorial classes of merge trees with four leaves, while <code>(2n - 1)!! = 15</code>.</p><pre class="source" tabindex="0"><code>theorem card_flag_finpartition_four :
+    Nat.card (Flag (Finpartition (univ : Finset (Fin 4)))) = 18 ∧ (2 * 3 - 1)‼ = 15</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/PartitionChains.lean#L486">Source · L486 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/MergeTreesLaw.lean#L279">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (16)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Fin.FlagRange</span><span class="ref muted">Mathlib.Data.Fin.Tuple.Basic</span><span class="ref muted">Mathlib.Data.Fintype.Pi</span><span class="ref muted">Mathlib.Order.Grade</span><span class="ref muted">Mathlib.SetTheory.Cardinal.Finite</span><span class="ref muted">Mathlib.Data.Finset.Sort</span><span class="ref muted">Mathlib.Order.Partition.Finpartition</span><span class="ref muted">Mathlib.Order.SuccPred.Nat</span><span class="ref muted">Mathlib.Order.WellFounded</span><span class="ref muted">Mathlib.Algebra.BigOperators.Intervals</span><span class="ref muted">Mathlib.Data.Nat.Choose.Basic</span><span class="ref muted">Mathlib.Data.Nat.Factorial.Basic</span><span class="ref muted">Mathlib.Data.Finset.Powerset</span><span class="ref muted">Mathlib.Data.Nat.Factorial.DoubleFactorial</span><span class="ref muted">Mathlib.Tactic.Positivity</span><span class="ref muted">Mathlib.Tactic.Ring</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MergeTrees.LevelPartitions/">TopComb.MergeTrees.LevelPartitions</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerAlgorithm.Eliminate · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerAlgorithm.Eliminate of TopComb. Ordered column elimination and the quotient test. The reducer keeps a list of normalized pivots.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TowerAlgorithm.Eliminate/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerAlgorithm.Eliminate">
+<meta property="og:description" content="Lean module TopComb.TowerAlgorithm.Eliminate of TopComb. Ordered column elimination and the quotient test. The reducer keeps a list of normalized pivots.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TowerAlgorithm.Eliminate/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerAlgorithm.Eliminate">
+<meta name="twitter:description" content="Lean module TopComb.TowerAlgorithm.Eliminate of TopComb. Ordered column elimination and the quotient test. The reducer keeps a list of normalized pivots.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Eliminate</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Ordered column elimination and the quotient test</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The reducer keeps a list of normalized pivots. To test a new column, apply those pivots in order and search the resulting vector. Inherited pivots may be supplied before the scan. They change the kernel against which the current columns are tested.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerAlgorithm.Eliminate</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-20ca13dc28eea472">
+<h3><a href="#d-20ca13dc28eea472">TopComb.TowerAlgorithm.Elimination.action</a></h3>
+<p>A list of pivot operations, newest at the head.</p><pre class="source" tabindex="0"><code>def action : List (ι × W) → W →ₗ[k] W
+  | [] =&gt; LinearMap.id
+  | e :: l =&gt; (clear B e).comp (action l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-58984a92149b0b2e">
+<h3><a href="#d-58984a92149b0b2e">TopComb.TowerAlgorithm.Elimination.State</a></h3>
+<p>A state after processing a suffix of the input in reverse list order.</p><pre class="source" tabindex="0"><code>structure State (ι V W : Type u) where
+   
+  pivots : List (ι × W)
+   
+  kept : Set V
+   
+  work : ℕ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5ef94830378002fa">
+<h3><a href="#d-5ef94830378002fa">TopComb.TowerAlgorithm.Elimination.update</a></h3>
+<p>Expand all previous pivots, then scan for a new one.</p><pre class="source" tabindex="0"><code>def update (r : State ι V W) (f : V →ₗ[k] W) (x : V) : State ι V W :=
+  let y := action B r.pivots (f x)
+  let u := locate B y (rows ι)
+  let t := r.work + 2 * Nat.card ι * r.pivots.length + u.2 + 1
+  match u.1 with
+  | none =&gt; ⟨r.pivots,r.kept,t⟩
+  | some i =&gt; ⟨normalized B i y :: r.pivots,insert x r.kept,t + Nat.card ι + 1⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab71ebd95209ab35">
+<h3><a href="#d-ab71ebd95209ab35">TopComb.TowerAlgorithm.Elimination.run</a></h3>
+<p>Reduce all columns, retaining only the accepted original columns.</p><pre class="source" tabindex="0"><code>def run (l : List (ι × W)) (f : V →ₗ[k] W) : List V → State ι V W
+  | [] =&gt; ⟨l,∅,0⟩
+  | x :: xs =&gt; update B (run l f xs) f x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67fc8a4ba60977dd">
+<h3><a href="#d-67fc8a4ba60977dd">TopComb.TowerAlgorithm.Elimination.invariant</a></h3>
+<p>The kernel consists of the inherited dependencies together with the span of the newly selected columns.</p><pre class="source" tabindex="0"><code>theorem invariant (l : List (ι × W)) (f : V →ₗ[k] W) (L : List V) :
+    let M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean#L64">Source · L64 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerAlgorithm.lean#L183">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-5894c0cae5e6b61e">
+<h3><a href="#d-5894c0cae5e6b61e">TopComb.TowerAlgorithm.Elimination.final_kernel</a></h3>
+<pre class="source" tabindex="0"><code>theorem final_kernel (l : List (ι × W)) (f : V →ₗ[k] W) (L : List V) :
+    LinearMap.ker ((action B (run B l f L).pivots).comp f) =
+      LinearMap.ker ((action B l).comp f) ⊔ Submodule.span k {x | x ∈ L}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerAlgorithm/Eliminate.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerAlgorithm.lean#L189">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerAlgorithm.Pivot/">TopComb.TowerAlgorithm.Pivot</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerAlgorithm.Cubic/">TopComb.TowerAlgorithm.Cubic</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

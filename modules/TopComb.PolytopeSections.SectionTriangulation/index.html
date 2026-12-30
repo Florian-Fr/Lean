@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PolytopeSections.SectionTriangulation · TopComb</title>
+<meta name="description" content="Lean module TopComb.PolytopeSections.SectionTriangulation of TopComb. One triangulation for all hyperplane sections with the same vertex signs. Let P be a polytope.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PolytopeSections.SectionTriangulation/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PolytopeSections.SectionTriangulation">
+<meta property="og:description" content="Lean module TopComb.PolytopeSections.SectionTriangulation of TopComb. One triangulation for all hyperplane sections with the same vertex signs. Let P be a polytope.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PolytopeSections.SectionTriangulation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PolytopeSections.SectionTriangulation">
+<meta name="twitter:description" content="Lean module TopComb.PolytopeSections.SectionTriangulation of TopComb. One triangulation for all hyperplane sections with the same vertex signs. Let P be a polytope.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SectionTriangulation</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>One triangulation for all hyperplane sections with the same vertex signs</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>P</code> be a polytope. The vertices of the section of <code>P</code> by a hyperplane are given by pairs <code>(a, b)</code> of vertices of <code>P</code>: <code>a = b</code> for a vertex of <code>P</code> in the hyperplane, and otherwise <code>a</code> and <code>b</code> are the ends of an edge of <code>P</code> on different sides of the hyperplane. The point of the pair is <code>sectionPoint l c a b = ((l a - c) b + (c - l b) a) / (l a - l b)</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PolytopeSections.SectionTriangulation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8919e7d63dbbb045">
+<h3><a href="#d-8919e7d63dbbb045">TopComb.PolytopeSections.IsSectionTriangulation</a></h3>
+<p>A finite set <code>𝒯</code> of families of <code>n + 1</code> pairs of vertices of <code>P</code> is a triangulation of the section <code>S = {x ∈ P | l x = c}</code>: the points of each family are affinely independent vertices of <code>S</code>, the simplices with these vertices cover <code>S</code>, any two of them intersect in the convex hull of their common vertices, and different families have different sets of points. The dimension of <code>S</code> is <code>n</code>. The empty set is a triangulation of the empty section, with <code>n = 0</code>.</p><pre class="source" tabindex="0"><code>structure IsSectionTriangulation (P : Set E) (l : E →ₗ[ℝ] ℝ) (c : ℝ) (n : ℕ)
+    (𝒯 : Finset (Fin (n + 1) → P.extremePoints ℝ × P.extremePoints ℝ)) : Prop where
+  affineDim_eq : affineDim {x ∈ P | l x = c} = n
+  mem_extremePoints : ∀ τ ∈ 𝒯, ∀ i, sectionPoints l c τ i ∈ {x ∈ P | l x = c}.extremePoints ℝ
+  affineIndependent : ∀ τ ∈ 𝒯, AffineIndependent ℝ (sectionPoints l c τ)
+  iUnion_eq : ⋃ τ ∈ 𝒯, convexHull ℝ (range (sectionPoints l c τ)) = {x ∈ P | l x = c}
+  inter_eq : ∀ τ ∈ 𝒯, ∀ τ&#39; ∈ 𝒯,
+    convexHull ℝ (range (sectionPoints l c τ)) ∩ convexHull ℝ (range (sectionPoints l c τ&#39;)) =
+      convexHull ℝ (range (sectionPoints l c τ) ∩ range (sectionPoints l c τ&#39;))
+  eq_of_range_eq : ∀ τ ∈ 𝒯, ∀ τ&#39; ∈ 𝒯,
+    range (sectionPoints l c τ) = range (sectionPoints l c τ&#39;) → τ = τ&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c21f005bcc1790c0">
+<h3><a href="#d-c21f005bcc1790c0">TopComb.PolytopeSections.IsSectionTriangulation.mem_section</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_section (h : IsSectionTriangulation P l c n 𝒯) (hτ : τ ∈ 𝒯) (i : Fin (n + 1)) :
+    sectionPoints l c τ i ∈ P ∧ l (sectionPoints l c τ i) = c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8df6fb189e892283">
+<h3><a href="#d-8df6fb189e892283">TopComb.PolytopeSections.IsSectionTriangulation.convexHull_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem convexHull_subset (h : IsSectionTriangulation P l c n 𝒯) (hτ : τ ∈ 𝒯) :
+    convexHull ℝ (range (sectionPoints l c τ)) ⊆ {x ∈ P | l x = c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e411125a3c17ff8">
+<h3><a href="#d-8e411125a3c17ff8">TopComb.PolytopeSections.IsSectionTriangulation.exists_notMem_range</a></h3>
+<p>Each simplex has a vertex that is not a vertex of a given different simplex.</p><pre class="source" tabindex="0"><code>theorem exists_notMem_range (h : IsSectionTriangulation P l c n 𝒯) (hτ : τ ∈ 𝒯) (hτ&#39; : τ&#39; ∈ 𝒯)
+    (hne : τ ≠ τ&#39;) : ∃ i, sectionPoints l c τ i ∉ range (sectionPoints l c τ&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de54b7eb6ffb69b2">
+<h3><a href="#d-de54b7eb6ffb69b2">TopComb.PolytopeSections.IsSectionTriangulation.exists_inter_subset</a></h3>
+<p>The intersection of two different simplices lies in a proper face of the first one: in the convex hull of all vertices except one.</p><pre class="source" tabindex="0"><code>theorem exists_inter_subset (h : IsSectionTriangulation P l c n 𝒯) (hτ : τ ∈ 𝒯) (hτ&#39; : τ&#39; ∈ 𝒯)
+    (hne : τ ≠ τ&#39;) : ∃ i, convexHull ℝ (range (sectionPoints l c τ)) ∩
+      convexHull ℝ (range (sectionPoints l c τ&#39;)) ⊆
+        convexHull ℝ (sectionPoints l c τ &#39;&#39; {j | j ≠ i})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L84">Source · L84 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PolytopeSections.lean#L540">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-0ac54002a21ba873">
+<h3><a href="#d-0ac54002a21ba873">TopComb.PolytopeSections.IsSectionTriangulation.affineDim_inter_lt</a></h3>
+<p>The intersection of two different simplices has a smaller dimension than the section.</p><pre class="source" tabindex="0"><code>theorem affineDim_inter_lt (h : IsSectionTriangulation P l c n 𝒯) (hτ : τ ∈ 𝒯) (hτ&#39; : τ&#39; ∈ 𝒯)
+    (hne : τ ≠ τ&#39;) : affineDim (convexHull ℝ (range (sectionPoints l c τ)) ∩
+      convexHull ℝ (range (sectionPoints l c τ&#39;))) &lt; n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PolytopeSections.lean#L548">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a71ad8d87e4cdcfe">
+<h3><a href="#d-a71ad8d87e4cdcfe">TopComb.PolytopeSections.IsSectionTriangulation.neg</a></h3>
+<p>The pairs <code>(l, c)</code> and <code>(-l, -c)</code> give the same section and the same points.</p><pre class="source" tabindex="0"><code>theorem neg (h : IsSectionTriangulation P l c n 𝒯) : IsSectionTriangulation P (-l) (-c) n 𝒯</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L121">Source · L121 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6042cd704e9421f">
+<h3><a href="#d-e6042cd704e9421f">TopComb.PolytopeSections.isSectionTriangulation_sectionSimplices</a></h3>
+<p>The set <code>sectionSimplices s r n</code> is a triangulation of the section of <code>P</code> by each hyperplane with the vertex signs <code>s</code> if one of these sections has dimension <code>n</code>. The function <code>r</code> gives the order of the pairs of vertices.</p><pre class="source" tabindex="0"><code>theorem isSectionTriangulation_sectionSimplices (hP : IsPolytope P)
+    {r : P.extremePoints ℝ × P.extremePoints ℝ → ℕ} (hr : Function.Injective r)
+    (hn : affineDim {x ∈ P | l x = c} = n) (h𝒯 : ↑𝒯 = sectionSimplices (vertexSigns P l c) r n)
+    (h : vertexSigns P l&#39; c&#39; = vertexSigns P l c) : IsSectionTriangulation P l&#39; c&#39; n 𝒯</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-191acec292b4ea59">
+<h3><a href="#d-191acec292b4ea59">TopComb.PolytopeSections.exists_isSectionTriangulation</a></h3>
+<p>One triangulation for all hyperplanes with the same vertex signs (compare Theorem 1.1 (i) of arXiv:2304.14239): let <code>n</code> be the dimension of the section of <code>P</code> by the hyperplane <code>{x | l x = c}</code>. There is a finite set <code>𝒯</code> of families of <code>n + 1</code> pairs of vertices of <code>P</code> such that, for all hyperplanes <code>{x | l' x = c'}</code> that give the vertices of <code>P</code> the same signs as <code>{x | l x = c}</code>, up to a common change of sign, the simplices with the vertices <code>sectionPoint l' c' a b</code> for the pairs <code>(a, b)</code> of a family in <code>𝒯</code> form a triangulation of the section <code>{x ∈ P | l' x = c'}</code>. In particular all these sections have dimension <code>n</code>. Each pair <code>(a, b)</code> in a family in <code>𝒯</code> consists of two equal vertices in the hyperplane <code>{x | l x = c}</code> or of the ends of an edge of <code>P</code>, with <code>a</code> above and <code>b</code> below this hyperplane.</p><pre class="source" tabindex="0"><code>theorem exists_isSectionTriangulation (hP : IsPolytope P) (l : E →ₗ[ℝ] ℝ) (c : ℝ) :
+    ∃ 𝒯 : Finset (Fin (affineDim {x ∈ P | l x = c} + 1) →
+        P.extremePoints ℝ × P.extremePoints ℝ),
+      (∀ τ ∈ 𝒯, ∀ i, (τ i).1 = (τ i).2 ∧ vertexSigns P l c (τ i).1 = 0 ∨
+        (graph P).Adj (τ i).1 (τ i).2 ∧ vertexSigns P l c (τ i).1 = 1 ∧
+          vertexSigns P l c (τ i).2 = -1) ∧
+      ∀ (l&#39; : E →ₗ[ℝ] ℝ) (c&#39; : ℝ), SameVertexSigns P l c l&#39; c&#39; →
+        IsSectionTriangulation P l&#39; c&#39; (affineDim {x ∈ P | l x = c}) 𝒯</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L190">Source · L190 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PolytopeSections.lean#L148">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4b38c072b813c3d7">
+<h3><a href="#d-4b38c072b813c3d7">TopComb.PolytopeSections.SameVertexSigns.affineDim_section_eq</a></h3>
+<p>Hyperplanes that give the vertices of <code>P</code> the same signs, up to a common change of sign, have sections of the same dimension.</p><pre class="source" tabindex="0"><code>theorem SameVertexSigns.affineDim_section_eq (hP : IsPolytope P)
+    (h : SameVertexSigns P l c l&#39; c&#39;) :
+    affineDim {x ∈ P | l&#39; x = c&#39;} = affineDim {x ∈ P | l x = c}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ca931340190848c">
+<h3><a href="#d-1ca931340190848c">TopComb.PolytopeSections.exists_isSectionTriangulation_of_ne</a></h3>
+<p>Sections by hyperplanes without vertices of <code>P</code>: let <code>P</code> have vertices on both sides of the hyperplane <code>{x | l x = c}</code> and none in it, and let <code>d = n + 1</code> be the dimension of <code>P</code>. There is a finite set <code>𝒯</code> of families of <code>n + 1</code> edges of <code>P</code> that cross the hyperplane such that, for all hyperplanes with the same vertex signs, up to a common change of sign, the points of these edges in the hyperplane are the vertices of the simplices of a triangulation of the section. At most <code>f₁(P) - n</code> edges of <code>P</code> cross the hyperplane, see <code>ncard_crossing_add_le</code>.</p><pre class="source" tabindex="0"><code>theorem exists_isSectionTriangulation_of_ne (hP : IsPolytope P) (hn : affineDim P = n + 1)
+    (h0 : ∀ v : P.extremePoints ℝ, vertexSigns P l c v ≠ 0)
+    (h1 : ∃ v : P.extremePoints ℝ, vertexSigns P l c v = 1)
+    (h2 : ∃ v : P.extremePoints ℝ, vertexSigns P l c v = -1) :
+    ∃ 𝒯 : Finset (Fin (n + 1) → P.extremePoints ℝ × P.extremePoints ℝ),
+      (∀ τ ∈ 𝒯, ∀ i, (graph P).Adj (τ i).1 (τ i).2 ∧ vertexSigns P l c (τ i).1 = 1 ∧
+        vertexSigns P l c (τ i).2 = -1) ∧
+      ∀ (l&#39; : E →ₗ[ℝ] ℝ) (c&#39; : ℝ), SameVertexSigns P l c l&#39; c&#39; →
+        IsSectionTriangulation P l&#39; c&#39; n 𝒯</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/SectionTriangulation.lean#L227">Source · L227 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PolytopeSections.SectionDimension/">TopComb.PolytopeSections.SectionDimension</a><a class="ref" href="../../modules/TopComb.PolytopeSections.SectionSimplices/">TopComb.PolytopeSections.SectionSimplices</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PolytopeSections.SectionIntegrals/">TopComb.PolytopeSections.SectionIntegrals</a><a class="ref" href="../../modules/TopComb.PolytopeSections.SlicingChambers/">TopComb.PolytopeSections.SlicingChambers</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

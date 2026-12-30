@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.EquivariantDiagonal.HomologicalEmbedding · TopComb</title>
+<meta name="description" content="Lean module TopComb.EquivariantDiagonal.HomologicalEmbedding of TopComb. Homological ℤ/2-embeddings of simplicial complexes. Let K be a simplicial complex and M a manifold of dimension 2k.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantDiagonal.HomologicalEmbedding/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.EquivariantDiagonal.HomologicalEmbedding">
+<meta property="og:description" content="Lean module TopComb.EquivariantDiagonal.HomologicalEmbedding of TopComb. Homological ℤ/2-embeddings of simplicial complexes. Let K be a simplicial complex and M a manifold of dimension 2k.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.EquivariantDiagonal.HomologicalEmbedding/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.EquivariantDiagonal.HomologicalEmbedding">
+<meta name="twitter:description" content="Lean module TopComb.EquivariantDiagonal.HomologicalEmbedding of TopComb. Homological ℤ/2-embeddings of simplicial complexes. Let K be a simplicial complex and M a manifold of dimension 2k.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">HomologicalEmbedding</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homological ℤ/2-embeddings of simplicial complexes</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Let <code>K</code> be a simplicial complex and <code>M</code> a manifold of dimension <code>2k</code>. A homological <code>ℤ/2</code>-embedding of <code>K</code> in <code>M</code> is a chain map <code>a</code> from the simplicial chains of <code>K</code> to the singular chains of <code>M</code>, with coefficients in <code>ℤ/2</code>, with the following properties (<code>TopComb.EquivariantDiagonal.IsHomologicalEmbedding</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.EquivariantDiagonal.HomologicalEmbedding</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 10 of the 10 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-cea1892482d4d329">
+<h3><a href="#d-cea1892482d4d329">TopComb.EquivariantDiagonal.IsHomologicalEmbedding</a></h3>
+<p>A homological <code>ℤ/2</code>-embedding of a simplicial complex <code>K</code> in a manifold <code>M</code> of dimension <code>2k</code>. The chain map is given by the images <code>a q s</code> of the faces <code>s</code> with <code>q + 1</code> vertices; the values of <code>a</code> on other pairs <code>(q, s)</code> are not used.</p><pre class="source" tabindex="0"><code>structure IsHomologicalEmbedding (K : PreAbstractSimplicialComplex V) (k : ℕ)
+    (a : ∀ q, Finset V → Chain M q) : Prop where
+   
+  bd_eq : ∀ q, ∀ s ∈ K.faces, s.card = q + 2 → bd M q (a (q + 1) s) = ∑ x ∈ s, a q (s.erase x)
+   
+  augm_eq : ∀ v, {v} ∈ K.faces → augm (a 0 {v}) = 1
+   
+  disjoint : ∀ p q, ∀ s ∈ K.faces, ∀ t ∈ K.faces, s.card = p + 1 → t.card = q + 1 → Disjoint s t →
+    p + q &lt; 2 * k → Disjoint (chainSupport (a p s)) (chainSupport (a q t))
+   
+  intersection : ∀ s ∈ K.faces, ∀ t ∈ K.faces, s.card = k + 1 → t.card = k + 1 → Disjoint s t →
+    intersectionNumber (a k s) (a k t) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19a2b74d9e78b80c">
+<h3><a href="#d-19a2b74d9e78b80c">TopComb.EquivariantDiagonal.IsEquivDiagonal</a></h3>
+<p>An equivariant diagonal cocycle of a manifold of dimension <code>m</code>: a relative equivariant cocycle of the pair <code>(M × M, (M × M) ∖ Δ)</code> whose component of degree <code>m</code> is the chosen cocycle of the diagonal, and whose component of degree zero has the value one on every point of the diagonal.</p><pre class="source" tabindex="0"><code>structure IsEquivDiagonal (m : ℕ) (f : ∀ q, Cochain (M × M) q) : Prop where
+  equiv : IsEquivCocycle (swapMap M) (offDiag M) m f
+  top_eq : f m = diagonalCocycle M m
+  vertex : ∀ x : M, f 0 (pt (x, x)) = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce17fb0f1d3c4c4d">
+<h3><a href="#d-ce17fb0f1d3c4c4d">TopComb.EquivariantDiagonal.ev_cross_self</a></h3>
+<p>The value of an equivariant cocycle on the square of a chain of degree zero is the sum of the coefficients of the chain, if it has the value one on every point of the diagonal.</p><pre class="source" tabindex="0"><code>theorem ev_cross_self {m : ℕ} {f : ∀ q, Cochain (M × M) q}
+    (hf : IsEquivCocycle (swapMap M) (offDiag M) m f) (hv : ∀ x : M, f 0 (pt (x, x)) = 1)
+    (c : Chain M 0) : ev (f 0) (cross (rfl : 0 + 0 = 0) c c) = augm c</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L67">Source · L67 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/HeawoodManifolds.lean#L104">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-1078dc8e5b440475">
+<h3><a href="#d-1078dc8e5b440475">TopComb.EquivariantDiagonal.ev_cross_comm</a></h3>
+<p>The component of the highest degree of an equivariant cocycle is symmetric on cycles.</p><pre class="source" tabindex="0"><code>theorem ev_cross_comm {m k : ℕ} {f : ∀ q, Cochain (M × M) q} (hm : k + 1 + (k + 1) = m)
+    (hf : IsEquivCocycle (swapMap M) (offDiag M) m f) {x y : Chain M (k + 1)}
+    (hx : bd M k x = 0) (hy : bd M k y = 0) :
+    ev (f m) (cross hm x y) = ev (f m) (cross hm y x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L95">Source · L95 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-f5ed55ee2f83ddca">
+<h3><a href="#d-f5ed55ee2f83ddca">TopComb.EquivariantDiagonal.pairValue</a></h3>
+<p>The value of an equivariant cochain on the product of the images of two faces, where the degree of the chains is given by the number of vertices. It is zero if one of the faces is empty.</p><pre class="source" tabindex="0"><code>def pairValue (f : ∀ q, Cochain (M × M) q) (a : ∀ q, Finset V → Chain M q) (s t : Finset V) :
+    ZMod 2 :=
+  if s.Nonempty ∧ t.Nonempty then
+    ev (f (s.card - 1 + (t.card - 1))) (cross rfl (a (s.card - 1) s) (a (t.card - 1) t))
+  else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-76ce3b29e692201f">
+<h3><a href="#d-76ce3b29e692201f">TopComb.EquivariantDiagonal.pairValue_empty_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairValue_empty_left : pairValue f a ∅ t = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L118">Source · L118 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-eafaaea9fba5252a">
+<h3><a href="#d-eafaaea9fba5252a">TopComb.EquivariantDiagonal.pairValue_empty_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairValue_empty_right : pairValue f a s ∅ = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L121">Source · L121 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-de3a292a8726b45a">
+<h3><a href="#d-de3a292a8726b45a">TopComb.EquivariantDiagonal.pairValue_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem pairValue_eq (hs : s.card = p + 1) (ht : t.card = q + 1) (h : p + q = n) :
+    pairValue f a s t = ev (f n) (cross h (a p s) (a q t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L124">Source · L124 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-aebeb395525f9c5c">
+<h3><a href="#d-aebeb395525f9c5c">TopComb.EquivariantDiagonal.pairValue_disjoint</a></h3>
+<p>The values of an equivariant diagonal cocycle on pairs of disjoint faces are zero.</p><pre class="source" tabindex="0"><code>theorem pairValue_disjoint (hf : IsEquivDiagonal (k + k) f) (ha : IsHomologicalEmbedding K k a)
+    (hK : ∀ s ∈ K.faces, s.card ≤ k + 1) (hs : s ∈ K.faces) (ht : t ∈ K.faces)
+    (h : Disjoint s t) : pairValue f a s t = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L135">Source · L135 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-59bec8b51b493238">
+<h3><a href="#d-59bec8b51b493238">TopComb.EquivariantDiagonal.sum_pairValue_left</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_pairValue_left (ha : IsHomologicalEmbedding K k a) (hs : s ∈ K.faces)
+    (hc : s.card = p + 1 + 1) (ht : t.card = q + 1) (h : p + q = n) :
+    ∑ x ∈ s, pairValue f a (s.erase x) t = ev (f n) (cross h (bd M p (a (p + 1) s)) (a q t))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L155">Source · L155 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-2b6868efc37fcbb7">
+<h3><a href="#d-2b6868efc37fcbb7">TopComb.EquivariantDiagonal.sum_pairValue_right</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_pairValue_right (ha : IsHomologicalEmbedding K k a) (ht : t ∈ K.faces)
+    (hs : s.card = p + 1) (hc : t.card = q + 1 + 1) (h : p + q = n) :
+    ∑ y ∈ t, pairValue f a s (t.erase y) = ev (f n) (cross h (a p s) (bd M q (a (q + 1) t)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L163">Source · L163 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-a7f00690760e34ef">
+<h3><a href="#d-a7f00690760e34ef">TopComb.EquivariantDiagonal.pairValue_boundary</a></h3>
+<p>The cocycle property: the sum of the values on the cells in the boundary of <code>s × t</code> is the sum of the values on <code>s × t</code> and <code>t × s</code>.</p><pre class="source" tabindex="0"><code>theorem pairValue_boundary {m : ℕ} (hf : IsEquivCocycle (swapMap M) (offDiag M) m f)
+    (ha : IsHomologicalEmbedding K k a) (hs : s ∈ K.faces) (ht : t ∈ K.faces)
+    (h : s.card + t.card ≤ m + 2) :
+    ∑ x ∈ s, pairValue f a (s.erase x) t + ∑ y ∈ t, pairValue f a s (t.erase y) =
+      pairValue f a s t + pairValue f a t s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L173">Source · L173 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/HeawoodManifolds.lean#L122">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<section class="declaration" data-item id="d-047dd38260d57d7f">
+<h3><a href="#d-047dd38260d57d7f">TopComb.EquivariantDiagonal.pairValue_vertex</a></h3>
+<p>The value of an equivariant diagonal cocycle on the square of the image of a vertex is one.</p><pre class="source" tabindex="0"><code>theorem pairValue_vertex {m : ℕ} (hf : IsEquivDiagonal m f) (ha : IsHomologicalEmbedding K k a)
+    {v : V} (hv : {v} ∈ K.faces) : pairValue f a {v} {v} = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/EquivariantDiagonal/HomologicalEmbedding.lean#L214">Source · L214 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/heawood-inequalities/">Higher-dimensional Heawood inequalities and ranks of partial matrices</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.EquivariantDiagonal.IntersectionNumber/">TopComb.EquivariantDiagonal.IntersectionNumber</a><span class="ref muted">Mathlib.AlgebraicTopology.SimplicialComplex.Basic</span><span class="ref muted">Mathlib.Algebra.Module.ZMod</span></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.EquivariantDiagonal.AlmostEmbedding/">TopComb.EquivariantDiagonal.AlmostEmbedding</a><a class="ref" href="../../modules/TopComb.Heawood.RadonChains/">TopComb.Heawood.RadonChains</a><a class="ref" href="../../modules/TopComb.Heawood.SkeletonComplexes/">TopComb.Heawood.SkeletonComplexes</a><a class="ref" href="../../modules/TopComb.Heawood.VanKampen.Join/">TopComb.Heawood.VanKampen.Join</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

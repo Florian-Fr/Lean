@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerScatter.Batch · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerScatter.Batch of TopComb. Sharing the edge dictionary and the image records. Compute the dictionary once per Hasse edge.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TowerScatter.Batch/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerScatter.Batch">
+<meta property="og:description" content="Lean module TopComb.TowerScatter.Batch of TopComb. Sharing the edge dictionary and the image records. Compute the dictionary once per Hasse edge.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TowerScatter.Batch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerScatter.Batch">
+<meta name="twitter:description" content="Lean module TopComb.TowerScatter.Batch of TopComb. Sharing the edge dictionary and the image records. Compute the dictionary once per Hasse edge.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Batch</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Sharing the edge dictionary and the image records</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Compute the dictionary once per Hasse edge. Process all simplex records in one batch, retaining the image lists, survival flags and charges. The union of surviving label sets describes the indexed insertions into the active list.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerScatter.Batch</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-7074f030466af514">
+<h3><a href="#d-7074f030466af514">TopComb.TowerScatter.Events.batch</a></h3>
+<p>A single dictionary supplies every vertex substitution at the edge.</p><pre class="source" tabindex="0"><code>def batch (x y : P) (B : Finset (Finset α)) : List (Result α) × ℕ :=
+  let F := fill x y D.C.toList
+  let R := B.toList.map (fun σ =&gt; replace F.1 σ.toList)
+  (R,1 + F.2 + (R.map fun r =&gt; 2 + r.steps).sum)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f17bc872330626d">
+<h3><a href="#d-1f17bc872330626d">TopComb.TowerScatter.Events.keys</a></h3>
+<p>The set of image keys written by the live records.</p><pre class="source" tabindex="0"><code>def keys (L : List (Result α)) : Finset (Finset α) :=
+  ((L.filter (fun r =&gt; r.live)).map (fun r =&gt; r.labels.toFinset)).toFinset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a92c0a853076ce7f">
+<h3><a href="#d-a92c0a853076ce7f">TopComb.TowerScatter.Events.batch_charge</a></h3>
+<pre class="source" tabindex="0"><code>theorem batch_charge (x y : P) (B : Finset (Finset α)) :
+    (batch D x y B).2 = edgeCharge D x y B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L47">Source · L47 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerScatter.lean#L417">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-722d722667e4eb51">
+<h3><a href="#d-722d722667e4eb51">TopComb.TowerScatter.Events.batch_keys</a></h3>
+<pre class="source" tabindex="0"><code>theorem batch_keys (x y : P) (B : Finset (Finset α)) :
+    keys (batch D x y B).1 =
+      (B.filter fun σ =&gt; (update D x y σ).live).image
+        (fun σ =&gt; (update D x y σ).labels.toFinset)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L53">Source · L53 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerScatter.lean#L423">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-768de46477552394">
+<h3><a href="#d-768de46477552394">TopComb.TowerScatter.Events.collect</a></h3>
+<p>A grade uses the same batch for the image labels and the operation count.</p><pre class="source" tabindex="0"><code>def collect (M : Active P α) (y : P) : Finset (Finset α) × ℕ :=
+  let R := fun x =&gt; batch D x y (M x)
+  (D.atGrade y ∪ (parents y).biUnion fun x =&gt; keys (R x).1,
+    1 + 2 * D.S.card + ∑ x ∈ parents y, (R x).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9cbde0433b88cad">
+<h3><a href="#d-b9cbde0433b88cad">TopComb.TowerScatter.Events.collect_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem collect_eq (M : Active P α) (y : P) :
+    collect D M y = (gather D M y,gradeCharge D M y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L69">Source · L69 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerScatter.lean#L429">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7b693bf37342f5e3">
+<h3><a href="#d-7b693bf37342f5e3">TopComb.TowerScatter.Events.sweep</a></h3>
+<p>Recover the vertex lists of every active simplex and measure the decoding pass.</p><pre class="source" tabindex="0"><code>def sweep : List P → Active P α × ℕ
+  | [] =&gt; (fun _ =&gt; ∅,0)
+  | y :: L =&gt;
+    let r := sweep L
+    let q := collect D r.1 y
+    (Function.update r.1 y q.1,q.2 + r.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c789719f99822916">
+<h3><a href="#d-c789719f99822916">TopComb.TowerScatter.Events.sweep_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem sweep_eq (L : List P) : sweep D L = run D L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerScatter/Batch.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerScatter.lean#L435">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerScatter.Evaluation/">TopComb.TowerScatter.Evaluation</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerScatter.Integrated/">TopComb.TowerScatter.Integrated</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

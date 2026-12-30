@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ShellableCount.Tape · TopComb</title>
+<meta name="description" content="Lean module TopComb.ShellableCount.Tape of TopComb. Reading a rooted tree from a word. A breadth-first list puts children in lexicographic order of parent number and port.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ShellableCount.Tape/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ShellableCount.Tape">
+<meta property="og:description" content="Lean module TopComb.ShellableCount.Tape of TopComb. Reading a rooted tree from a word. A breadth-first list puts children in lexicographic order of parent number and port.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ShellableCount.Tape/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ShellableCount.Tape">
+<meta name="twitter:description" content="Lean module TopComb.ShellableCount.Tape of TopComb. Reading a rooted tree from a word. A breadth-first list puts children in lexicographic order of parent number and port.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Tape</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reading a rooted tree from a word</h1>
+<div class="chips"><a href="../../topics/pl-manifolds/" class="method">PL maps and manifolds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A breadth-first list puts children in lexicographic order of parent number and port. In two identical words these ordered lists agree. This recovers the parent assignment without storing facet numbers in the alphabet.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ShellableCount.Tape</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Tape.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-d2585d83b06a99dc">
+<h3><a href="#d-d2585d83b06a99dc">TopComb.ShellableCount.Tape</a></h3>
+<p>A word of local symbols with empty positions available for padding.</p><pre class="source" tabindex="0"><code>abbrev Tape (d M : ℕ) := Fin M → Option (Symbol d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Tape.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de96f89f9723fa95">
+<h3><a href="#d-de96f89f9723fa95">TopComb.ShellableCount.Net.Reading</a></h3>
+<p>Breadth-first numbering compatible with a given word.</p><pre class="source" tabindex="0"><code>structure Reading (A : Net V d) (f : Tape d M) where
+   
+  num : V → Fin M
+  inj : Function.Injective num
+  here : ∀ v, f (num v) = some (A.symbol v)
+  full : ∀ i, f i ≠ none → ∃ v, num v = i
+  start : (num A.root).val = 0
+  sorted : ∀ u v, u ≠ A.root → v ≠ A.root →
+    (num u &lt; num v ↔ num (A.par u) &lt; num (A.par v) ∨
+      (num (A.par u) = num (A.par v) ∧ A.port u &lt; A.port v))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Tape.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1625e31e7f5f1eea">
+<h3><a href="#d-1625e31e7f5f1eea">TopComb.ShellableCount.Net.exists_reading</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_reading [Finite V] (A : Net V d) (h : Nat.card V ≤ M) :
+    ∃ f : Tape d M, Nonempty (A.Reading f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Tape.lean#L37">Source · L37 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ShellableCount.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-86b489e31fee71b1">
+<h3><a href="#d-86b489e31fee71b1">TopComb.ShellableCount.Net.Reading.match_num</a></h3>
+<p>Matching positions define a bijection of the facets.</p><pre class="source" tabindex="0"><code>theorem match_num (a : A.Reading f) (b : B.Reading f) :
+    ∃ e : V ≃ W, ∀ v, b.num (e v) = a.num v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Tape.lean#L60">Source · L60 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ShellableCount.lean#L69">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-08785b99964036f2">
+<h3><a href="#d-08785b99964036f2">TopComb.ShellableCount.Net.Reading.sync</a></h3>
+<p>Identical words synchronize the facet trees.</p><pre class="source" tabindex="0"><code>theorem sync [Finite V] (a : A.Reading f) (b : B.Reading f) :
+    ∃ e : V ≃ W, A.Sync B e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Tape.lean#L75">Source · L75 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ShellableCount.lean#L75">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ShellableCount.Decode/">TopComb.ShellableCount.Decode</a><a class="ref" href="../../modules/TopComb.ShellableCount.Tree/">TopComb.ShellableCount.Tree</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ShellableCount.Relabel/">TopComb.ShellableCount.Relabel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerBases.Resolving · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerBases.Resolving of TopComb. Minimal resolutions of simplicial chain modules. For a system of partial functions, first take the simplex columns and then the incidence columns.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TowerBases.Resolving/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerBases.Resolving">
+<meta property="og:description" content="Lean module TopComb.TowerBases.Resolving of TopComb. Minimal resolutions of simplicial chain modules. For a system of partial functions, first take the simplex columns and then the incidence columns.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TowerBases.Resolving/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerBases.Resolving">
+<meta name="twitter:description" content="Lean module TopComb.TowerBases.Resolving of TopComb. Minimal resolutions of simplicial chain modules. For a system of partial functions, first take the simplex columns and then the incidence columns.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Resolving</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Minimal resolutions of simplicial chain modules</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>For a system of partial functions, first take the simplex columns and then the incidence columns. For the second syzygies a spanning set of local cycles suffices. Each choice is reduced modulo inherited elements.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerBases.Resolving</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerBases/Resolving.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-c73d7089cd6f4f9a">
+<h3><a href="#d-c73d7089cd6f4f9a">TopComb.TowerBases.reduce_cycles</a></h3>
+<p>Selecting a basis among local cycles after factoring out earlier ones.</p><pre class="source" tabindex="0"><code>theorem reduce_cycles [Finite P] {A : Generators X} {B : Generators (ker A.α)}
+    (h : Cover A.α) (h&#39; : Cover B.α)
+    (S : ∀ s, Set ((ker (B.α ≫ incl A.α)).obj s))
+    (hs : ∀ s, rad (ker (B.α ≫ incl A.α)) s ⊔ Submodule.span k (S s) = ⊤) :
+    ∃ D : Generators (ker (B.α ≫ incl A.α)),
+      Minimal (X := X) ⟨A, B.G, D.G, B.graded, D.graded, B.α ≫ incl A.α,
+        D.α ≫ incl _, Generators.exact_ker A.α B,
+        Generators.exact_ker (B.α ≫ incl A.α) D⟩ ∧
+      ∀ i, (D.α.app (D.graded.birth i)).hom
+        (D.graded.columns.basis (D.graded.birth i) ⟨i,le_rfl⟩) ∈ S (D.graded.birth i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerBases/Resolving.lean#L28">Source · L28 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerBases.lean#L60">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-64406c8c4fe5da51">
+<h3><a href="#d-64406c8c4fe5da51">TopComb.TowerBases.resolve</a></h3>
+<pre class="source" tabindex="0"><code>theorem resolve [Finite P] {A : Generators X} {B : Generators (ker A.α)}
+    (h : Cover A.α) (h&#39; : Cover B.α) :
+    ∃ R : Resolution X, Minimal R ∧ R.toGenerators = A ∧
+      (Incidence A.graded B.graded (B.α ≫ incl A.α) → Incidence R.graded R.rel R.p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerBases/Resolving.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4bcd7a1f00e04cbd">
+<h3><a href="#d-4bcd7a1f00e04cbd">TopComb.TowerBases.Graphic</a></h3>
+<p>Minimality through term two with a graded incidence matrix for the presentation.</p><pre class="source" tabindex="0"><code>def Graphic (D : Coordinate X) (R : Resolution X) :=
+  Minimal R ∧ Simplicial D R.toGenerators ∧ Incidence R.graded R.rel R.p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerBases/Resolving.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ff9ec326595aeb9">
+<h3><a href="#d-8ff9ec326595aeb9">TopComb.TowerBases.graphic</a></h3>
+<pre class="source" tabindex="0"><code>theorem graphic [Finite P] (hf : IsPointwiseFinite X) (D : Coordinate X) :
+    ∃ R : Resolution X, Graphic D R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerBases/Resolving.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerBases.lean#L66">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-565d0b0e80f00339">
+<h3><a href="#d-565d0b0e80f00339">TopComb.TowerBases.minimal_resolution</a></h3>
+<p>Existence of minimal resolutions through the second syzygies without a simplex basis, as in Proposition 17.</p><pre class="source" tabindex="0"><code>theorem minimal_resolution [Finite P] (hf : IsPointwiseFinite X) :
+    ∃ R : Resolution X, Minimal R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerBases/Resolving.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/TowerBases.lean#L72">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerBases.Edges/">TopComb.TowerBases.Edges</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerBases.Simplices/">TopComb.TowerBases.Simplices</a><a class="ref" href="../../modules/TopComb.TowerSize.Sharpness/">TopComb.TowerSize.Sharpness</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

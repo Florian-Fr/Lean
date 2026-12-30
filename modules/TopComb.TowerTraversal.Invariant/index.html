@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerTraversal.Invariant · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerTraversal.Invariant of TopComb. The frontier and forest invariants. Each crossing from a visited to an unvisited vertex is represented on the pending stack.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.TowerTraversal.Invariant/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerTraversal.Invariant">
+<meta property="og:description" content="Lean module TopComb.TowerTraversal.Invariant of TopComb. The frontier and forest invariants. Each crossing from a visited to an unvisited vertex is represented on the pending stack.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.TowerTraversal.Invariant/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerTraversal.Invariant">
+<meta name="twitter:description" content="Lean module TopComb.TowerTraversal.Invariant of TopComb. The frontier and forest invariants. Each crossing from a visited to an unvisited vertex is represented on the pending stack.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Invariant</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The frontier and forest invariants</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Each crossing from a visited to an unvisited vertex is represented on the pending stack. Its visited endpoint lies in the current component. Consequently a new seed starts a different component.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerTraversal.Invariant</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-716ca285ad5b5ae9">
+<h3><a href="#d-716ca285ad5b5ae9">TopComb.TowerTraversal.Grew</a></h3>
+<p>Every new vertex is a seed or a child of an earlier vertex.</p><pre class="source" tabindex="0"><code>inductive Grew : Set V → (V → V) → Set E → Prop
+  | empty : Grew ∅ id ∅
+  | root {S c K} (h : Grew S c K) (x) (hx : x ∉ S) :
+      Grew (insert x S) (Function.update c x x) K
+  | child {S c K} (h : Grew S c K) (x y e) (hx : x ∉ S) (hy : y ∈ S)
+      (he : (e,x) ∈ B y) :
+      Grew (insert x S) (Function.update c x (c y)) (insert e K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6a66c6100fb0bfd8">
+<h3><a href="#d-6a66c6100fb0bfd8">TopComb.TowerTraversal.Paired</a></h3>
+<p>Undirected adjacency with paired records, allowing loops.</p><pre class="source" tabindex="0"><code>def Paired := ∀ ⦃x y e⦄, (e,y) ∈ B x → (e,x) ∈ B y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b0c418148fe4c08">
+<h3><a href="#d-5b0c418148fe4c08">TopComb.TowerTraversal.paired_buckets</a></h3>
+<pre class="source" tabindex="0"><code>theorem paired_buckets (a b : E → V) (l : List E) : Paired (buckets a b l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d06a60e3d4281ac5">
+<h3><a href="#d-d06a60e3d4281ac5">TopComb.TowerTraversal.State.Valid</a></h3>
+<p>Coverage, component identifiers, frontier and selected-edge invariants.</p><pre class="source" tabindex="0"><code>structure Valid : Prop where
+  covered : ∀ x, x ∉ q.seen → x ∈ q.seeds
+  grew : Grew B q.seen q.label q.kept
+  closed : ∀ x ∈ q.seen, ∀ y ∈ q.seen, ∀ e, (e,y) ∈ B x → q.label x = q.label y
+  border : ∀ x ∈ q.seen, ∀ y ∉ q.seen, ∀ e, (e,y) ∈ B x →
+    q.label x = q.root ∧ (e,y) ∈ q.stack
+  source : ∀ e x, (e,x) ∈ q.stack →
+    ∃ y ∈ q.seen, q.label y = q.root ∧ (e,x) ∈ B y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f58c914015de2376">
+<h3><a href="#d-f58c914015de2376">TopComb.TowerTraversal.State.Valid.skip</a></h3>
+<p>Replacing a pair of lists after a pop of a vertex already seen.</p><pre class="source" tabindex="0"><code>theorem Valid.skip (h : Valid B q) {s : List V} {t : List (E × V)}
+    (hs : ∀ y, y ∉ q.seen → y ∈ s)
+    (ht : ∀ e y, y ∉ q.seen → (e,y) ∈ q.stack → (e,y) ∈ t)
+    (hm : ∀ e y, (e,y) ∈ t → (e,y) ∈ q.stack) :
+    Valid B (q.rest s t)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d59f3ea8c8462ad0">
+<h3><a href="#d-d59f3ea8c8462ad0">TopComb.TowerTraversal.State.Valid.visit</a></h3>
+<p>The new vertex receives the unique possible identifier.</p><pre class="source" tabindex="0"><code>theorem Valid.visit (h : Valid B q) (p : Paired B)
+    {s : List V} {t : List (E × V)} {x r : V} {K : Set E} (hx : x ∉ q.seen)
+    (hg : Grew B (insert x q.seen) (Function.update q.label x r) K)
+    (hs : ∀ y, y ∉ q.seen → y ≠ x → y ∈ s)
+    (ht : ∀ e y, y ∉ q.seen → y ≠ x → (e,y) ∈ q.stack → (e,y) ∈ t)
+    (hm : ∀ e y, (e,y) ∈ t → (e,y) ∈ q.stack)
+    (hr : q.root = r ∨ q.stack = []) :
+    Valid B ((q.rest s t).visit B x r K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/TowerTraversal/Invariant.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerTraversal.Stack/">TopComb.TowerTraversal.Stack</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerTraversal.Run/">TopComb.TowerTraversal.Run</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

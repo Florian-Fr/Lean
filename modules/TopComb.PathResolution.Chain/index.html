@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PathResolution.Chain · TopComb</title>
+<meta name="description" content="Lean module TopComb.PathResolution.Chain of TopComb. Homology of bifiltered chain complexes. In the coefficient model of §2 of arXiv:2512.08652, structure maps are inclusions.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PathResolution.Chain/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PathResolution.Chain">
+<meta property="og:description" content="Lean module TopComb.PathResolution.Chain of TopComb. Homology of bifiltered chain complexes. In the coefficient model of §2 of arXiv:2512.08652, structure maps are inclusions.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PathResolution.Chain/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PathResolution.Chain">
+<meta name="twitter:description" content="Lean module TopComb.PathResolution.Chain of TopComb. Homology of bifiltered chain complexes. In the coefficient model of §2 of arXiv:2512.08652, structure maps are inclusions.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Chain</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Homology of bifiltered chain complexes</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>In the coefficient model of §2 of arXiv:2512.08652, structure maps are inclusions. A common ambient space allows the same differential to act in every bidegree. The homology objects are bipersistence modules, with the structure maps induced on quotients. A lifting criterion proves that the augmentation induces an isomorphism of these functors.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PathResolution.Chain</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-02aa91be8177c0bc">
+<h3><a href="#d-02aa91be8177c0bc">TopComb.PathResolution.K</a></h3>
+<p>Coefficients in §2 of arXiv:2512.08652.</p><pre class="source" tabindex="0"><code>abbrev K := ZMod 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4c97f2b48fc52b5">
+<h3><a href="#d-f4c97f2b48fc52b5">TopComb.PathResolution.Chains</a></h3>
+<p>Bifiltered chains in ambient coordinates. The integer index permits extension by zero below degree zero, so the same formulas cover the bottom of a complex.</p><pre class="source" tabindex="0"><code>structure Chains (V : Type) [AddCommGroup V] [Module K V] where
+   
+  space : ℤ → Grade → Submodule K V
+  mono (i : ℤ) : Monotone (space i)
+   
+  d : V →ₗ[K] V
+  lowers {i : ℤ} {s : Grade} {x : V} : x ∈ space i s → d x ∈ space (i - 1) s
+  square (x : V) : d (d x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c26e2be476168c2e">
+<h3><a href="#d-c26e2be476168c2e">TopComb.PathResolution.Chains.group</a></h3>
+<p>Chain groups with inclusions as structure maps.</p><pre class="source" tabindex="0"><code>def group (i : ℤ) : Persistence K where
+  obj s := ModuleCat.of K (C.space i s)
+  map f := ModuleCat.ofHom (Submodule.inclusion (C.mono i (leOfHom f)))
+  map_id _ := rfl
+  map_comp _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff19b7d11528b7c4">
+<h3><a href="#d-ff19b7d11528b7c4">TopComb.PathResolution.Chains.boundary</a></h3>
+<p>Differential as a morphism of bipersistence modules.</p><pre class="source" tabindex="0"><code>def boundary (i : ℤ) : C.group i ⟶ C.group (i - 1) :=
+  homMk _ _ (fun s ↦ (C.d.domRestrict (C.space i s)).codRestrict (C.space (i - 1) s)
+    fun x ↦ C.lowers x.2) fun _ _ ↦ rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5aeb7d2705756839">
+<h3><a href="#d-5aeb7d2705756839">TopComb.PathResolution.Chains.cycles</a></h3>
+<p>The cycles available by grade <code>s</code>.</p><pre class="source" tabindex="0"><code>def cycles (i : ℤ) (s : Grade) : Submodule K V := C.space i s ⊓ LinearMap.ker C.d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f5abc60df08cf9b">
+<h3><a href="#d-8f5abc60df08cf9b">TopComb.PathResolution.Chains.boundaries</a></h3>
+<p>Boundaries as a submodule of the cycles.</p><pre class="source" tabindex="0"><code>def boundaries (i : ℤ) (s : Grade) : Submodule K (C.cycles i s) :=
+  ((C.space (i + 1) s).map C.d).comap (C.cycles i s).subtype</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c42fa54f58171667">
+<h3><a href="#d-c42fa54f58171667">TopComb.PathResolution.Chains.mem_boundaries</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_boundaries {i : ℤ} {s : Grade} (x : C.cycles i s) :
+    x ∈ C.boundaries i s ↔ ∃ y ∈ C.space (i + 1) s, C.d y = x.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-acc675a29894417c">
+<h3><a href="#d-acc675a29894417c">TopComb.PathResolution.Chains.boundary_mem_cycles</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundary_mem_cycles {i : ℤ} {s : Grade} {x : V} (hx : x ∈ C.space (i + 1) s) :
+    C.d x ∈ C.cycles i s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c993cd0dc05cfd33">
+<h3><a href="#d-c993cd0dc05cfd33">TopComb.PathResolution.Chains.transition</a></h3>
+<p>Inclusion on cycle representatives, descended to the quotients by boundaries.</p><pre class="source" tabindex="0"><code>def transition (i : ℤ) {s t : Grade} (h : s ≤ t) :
+    (C.cycles i s ⧸ C.boundaries i s) →ₗ[K] (C.cycles i t ⧸ C.boundaries i t) :=
+  (C.boundaries i s).mapQ (C.boundaries i t)
+    (Submodule.inclusion (cycles_mono h)) (by
+      intro x hx
+      obtain ⟨y, hy, he⟩ := (C.mem_boundaries x).mp hx
+      exact ⟨y, C.mono (i + 1) h hy, he⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2878b386038421db">
+<h3><a href="#d-2878b386038421db">TopComb.PathResolution.Chains.homology</a></h3>
+<p>Persistent homology in degree <code>i</code>.</p><pre class="source" tabindex="0"><code>def homology (i : ℤ) : Persistence K where
+  obj s := ModuleCat.of K (C.cycles i s ⧸ C.boundaries i s)
+  map f := ModuleCat.ofHom (C.transition i (leOfHom f))
+  map_id _ := by
+    ext x
+    rfl
+  map_comp _ _ := by
+    ext x
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2ab7a1d3bd572618">
+<h3><a href="#d-2ab7a1d3bd572618">TopComb.PathResolution.ChainMap</a></h3>
+<p>A chain map in ambient coordinates preserving both indices.</p><pre class="source" tabindex="0"><code>structure ChainMap (F : Chains V) (C : Chains W) where
+   
+  map : V →ₗ[K] W
+  respects {i : ℤ} {s : Grade} {x : V} : x ∈ F.space i s → map x ∈ C.space i s
+  commutes (x : V) : map (F.d x) = C.d (map x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ffa59e16ce1da3f">
+<h3><a href="#d-8ffa59e16ce1da3f">TopComb.PathResolution.ChainMap.component</a></h3>
+<p>The chain map restricted to a single homological degree.</p><pre class="source" tabindex="0"><code>def component (i : ℤ) : F.group i ⟶ C.group i :=
+  homMk _ _ (fun s ↦ (π.map.domRestrict (F.space i s)).codRestrict (C.space i s)
+    fun x ↦ π.respects x.2) fun _ _ ↦ rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a382b0b17ffed0e5">
+<h3><a href="#d-a382b0b17ffed0e5">TopComb.PathResolution.ChainMap.component_boundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem component_boundary (i : ℤ) :
+    π.component i ≫ C.boundary i = F.boundary i ≫ π.component (i - 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L112">Source · L112 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PathResolution.lean#L9">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-052441301ffa6777">
+<h3><a href="#d-052441301ffa6777">TopComb.PathResolution.ChainMap.onCycles</a></h3>
+<p>The restriction to cycles.</p><pre class="source" tabindex="0"><code>def onCycles (i : ℤ) (s : Grade) : F.cycles i s →ₗ[K] C.cycles i s :=
+  (π.map.domRestrict (F.cycles i s)).codRestrict _ fun x ↦
+    ⟨π.respects x.2.1, show C.d (π.map x.val) = 0 by
+      rw [← π.commutes, LinearMap.mem_ker.mp x.2.2, map_zero]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c479eaeb9b689b94">
+<h3><a href="#d-c479eaeb9b689b94">TopComb.PathResolution.ChainMap.induced</a></h3>
+<p>Induced map on homology at a fixed grade.</p><pre class="source" tabindex="0"><code>def induced (i : ℤ) (s : Grade) :
+    (F.cycles i s ⧸ F.boundaries i s) →ₗ[K] (C.cycles i s ⧸ C.boundaries i s) :=
+  (F.boundaries i s).mapQ (C.boundaries i s) (π.onCycles i s) (by
+    intro x hx
+    obtain ⟨y, hy, he⟩ := (F.mem_boundaries x).mp hx
+    exact ⟨π.map y, π.respects hy, (π.commutes y).symm.trans (congrArg π.map he)⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9a9303815040557">
+<h3><a href="#d-b9a9303815040557">TopComb.PathResolution.ChainMap.onHomology</a></h3>
+<p>The family of induced maps as a morphism of bipersistence modules.</p><pre class="source" tabindex="0"><code>def onHomology (i : ℤ) : F.homology i ⟶ C.homology i where
+  app s := ModuleCat.ofHom (π.induced i s)
+  naturality {s t} f := by
+    ext x
+    obtain ⟨z, rfl⟩ := (F.boundaries i s).mkQ_surjective x
+    rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L132">Source · L132 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b28a8896ff985c4c">
+<h3><a href="#d-b28a8896ff985c4c">TopComb.PathResolution.ChainMap.LiftsCycles</a></h3>
+<p>The simultaneous lift in equations (19)–(20) of arXiv:2512.08652.</p><pre class="source" tabindex="0"><code>def LiftsCycles : Prop :=
+  ∀ (i : ℤ) (s : Grade) (x : W) (y : V), x ∈ C.space (i + 1) s → y ∈ F.space i s →
+    C.d x = π.map y → F.d y = 0 →
+      ∃ a ∈ F.space (i + 1) s, π.map a = x ∧ F.d a = y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b278a8f71b50c824">
+<h3><a href="#d-b278a8f71b50c824">TopComb.PathResolution.ChainMap.induced_bijective</a></h3>
+<pre class="source" tabindex="0"><code>theorem induced_bijective (lift : π.LiftsCycles) (i : ℤ) (s : Grade) :
+    Function.Bijective (π.induced i s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ac98159ed70e85c">
+<h3><a href="#d-0ac98159ed70e85c">TopComb.PathResolution.ChainMap.isIso_onHomology</a></h3>
+<p>The lifting calculation of Appendix A.1 of arXiv:2512.08652 implies a quasi-isomorphism, by lifting cycles and testing boundaries on representatives.</p><pre class="source" tabindex="0"><code>theorem isIso_onHomology (lift : π.LiftsCycles) (i : ℤ) : IsIso (π.onHomology i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L168">Source · L168 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PathResolution.lean#L15">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-673c118f214d7ab6">
+<h3><a href="#d-673c118f214d7ab6">TopComb.PathResolution.ChainMap.IsFreeResolution</a></h3>
+<p>A free resolution in the sense of §2 of arXiv:2512.08652. Every summand of each chain group of the domain is supported on a principal upset.</p><pre class="source" tabindex="0"><code>structure IsFreeResolution : Prop where
+  free (i : ℤ) : ∃ (A : Type) (birth : A → Grade),
+    Nonempty (IntervalDecomposition (F.group i) fun a ↦ Set.Ici (birth a))
+  quasiIso (i : ℤ) : IsIso (π.onHomology i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PathResolution/Chain.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BigradedReduction.Presentation/">TopComb.BigradedReduction.Presentation</a><span class="ref muted">Mathlib.Algebra.Field.ZMod</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PathResolution.Coordinates/">TopComb.PathResolution.Coordinates</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

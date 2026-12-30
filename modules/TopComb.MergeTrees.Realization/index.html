@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.MergeTrees.Realization · TopComb</title>
+<meta name="description" content="Lean module TopComb.MergeTrees.Realization of TopComb. Removing and attaching a leaf. The tree operations behind the induction of L. Kanari, A. Garin, K. Hess, *From trees to barcodes and back again*, arXiv:2010.11620 ([KGH]), Lemmas 3.2 and 3.3, which is …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.MergeTrees.Realization/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.MergeTrees.Realization">
+<meta property="og:description" content="Lean module TopComb.MergeTrees.Realization of TopComb. Removing and attaching a leaf. The tree operations behind the induction of L. Kanari, A. Garin, K. Hess, *From trees to barcodes and back again*, arXiv:2010.11620 ([KGH]), Lemmas 3.2 and 3.3, which is …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.MergeTrees.Realization/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.MergeTrees.Realization">
+<meta name="twitter:description" content="Lean module TopComb.MergeTrees.Realization of TopComb. Removing and attaching a leaf. The tree operations behind the induction of L. Kanari, A. Garin, K. Hess, *From trees to barcodes and back again*, arXiv:2010.11620 ([KGH]), Lemmas 3.2 and 3.3, which is …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Realization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Removing and attaching a leaf</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The tree operations behind the induction of L. Kanari, A. Garin, K. Hess, *From trees to barcodes and back again*, arXiv:2010.11620 ([KGH]), Lemmas 3.2 and 3.3, which is also the sketch after Proposition 2.20 of J. Curry, J. DeSha, A. Garin, K. Hess, L. Kanari, B. Mallery, *From trees to barcodes and back again II*, arXiv:2107.11212. The bar with the largest birth <code>b</code> and death <code>d</code> of a canonical tree is the branch of the leaf <code>b</code>, whose parent has height <code>d</code>.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.MergeTrees.Realization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-43872b35cf6abb65">
+<h3><a href="#d-43872b35cf6abb65">TopComb.MergeTrees.HTree.erase</a></h3>
+<p>Removes the leaf of height <code>b</code>, where it is the right child of its parent, together with its parent.</p><pre class="source" tabindex="0"><code>def erase (b : ℝ) : HTree → HTree
+  | leaf x =&gt; leaf x
+  | node h l r =&gt; if r = leaf b then l else node h (erase b l) (erase b r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db55d64e91103594">
+<h3><a href="#d-db55d64e91103594">TopComb.MergeTrees.HTree.elder</a></h3>
+<p>The birth of the bar to whose branch the leaf of height <code>b</code> is attached: the smallest leaf of its sibling.</p><pre class="source" tabindex="0"><code>def elder (b : ℝ) : HTree → ℝ
+  | leaf x =&gt; x
+  | node _ l r =&gt; if r = leaf b then l.minLeaf else if b ∈ l.leaves then elder b l else elder b r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da1da87df997261e">
+<h3><a href="#d-da1da87df997261e">TopComb.MergeTrees.HTree.ins</a></h3>
+<p>Attaches a leaf of height <code>b</code> at height <code>d</code> to the branch of the leaf <code>e</code>: on the way from the root to the leaf <code>e</code>, at the first vertex below height <code>d</code>.</p><pre class="source" tabindex="0"><code>def ins (b d e : ℝ) : HTree → HTree
+  | leaf x =&gt; if x &lt; d then node d (leaf x) (leaf b) else leaf x
+  | node h l r =&gt; if h &lt; d then node d (node h l r) (leaf b)
+      else if e ∈ l.leaves then node h (ins b d e l) r else node h l (ins b d e r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f9c25e9685abdee">
+<h3><a href="#d-9f9c25e9685abdee">TopComb.MergeTrees.HTree.erase_of_notMem</a></h3>
+<pre class="source" tabindex="0"><code>lemma erase_of_notMem : ∀ {t : HTree}, b ∉ t.leaves → t.erase b = t
+  | leaf _, _ =&gt; rfl
+  | node h l r, hb =&gt; by
+    simp only [leaves, Multiset.mem_add, not_or] at hb
+    have hr : r ≠ leaf b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e10601e59abe5047">
+<h3><a href="#d-e10601e59abe5047">TopComb.MergeTrees.HTree.ins_of_height_lt</a></h3>
+<pre class="source" tabindex="0"><code>lemma ins_of_height_lt {t : HTree} (ht : t.height &lt; d) : t.ins b d e = node d t (leaf b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9b727cfb5daef4d">
+<h3><a href="#d-e9b727cfb5daef4d">TopComb.MergeTrees.HTree.ins_node_of_not_lt</a></h3>
+<pre class="source" tabindex="0"><code>lemma ins_node_of_not_lt {h : ℝ} {l r : HTree} (hd : ¬ h &lt; d) :
+    (node h l r).ins b d e = if e ∈ l.leaves then node h (l.ins b d e) r
+      else node h l (r.ins b d e)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-381622034bc2944b">
+<h3><a href="#d-381622034bc2944b">TopComb.MergeTrees.HTree.ins_induction</a></h3>
+<p>The induction scheme for <code>ins</code> when all leaves are below <code>b &lt; d</code>.</p><pre class="source" tabindex="0"><code>lemma ins_induction (hbd : b &lt; d) (P : HTree → Prop)
+    (attach : ∀ t : HTree, (∀ x ∈ t.leaves, x &lt; b) → t.height &lt; d → P t)
+    (left : ∀ h l r, (∀ x ∈ (node h l r).leaves, x &lt; b) → ¬ h &lt; d → e ∈ l.leaves → P l →
+      P (node h l r))
+    (right : ∀ h l r, (∀ x ∈ (node h l r).leaves, x &lt; b) → ¬ h &lt; d → e ∉ l.leaves → P r →
+      P (node h l r)) :
+    ∀ t : HTree, (∀ x ∈ t.leaves, x &lt; b) → P t
+  | leaf x, hx =&gt; attach _ hx ((hx x (by simp [leaves])).trans hbd)
+  | node h l r, hx =&gt; by
+    have hx&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8b335c4c2646ac9">
+<h3><a href="#d-c8b335c4c2646ac9">TopComb.MergeTrees.HTree.minLeaf_lt</a></h3>
+<pre class="source" tabindex="0"><code>lemma minLeaf_lt {t : HTree} (hb : ∀ x ∈ t.leaves, x &lt; b) : t.minLeaf &lt; b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2fe2a782e22d24a5">
+<h3><a href="#d-2fe2a782e22d24a5">TopComb.MergeTrees.HTree.forall_lt_left</a></h3>
+<pre class="source" tabindex="0"><code>lemma forall_lt_left {h : ℝ} {l r : HTree} (hb : ∀ x ∈ (node h l r).leaves, x &lt; b) :
+    ∀ x ∈ l.leaves, x &lt; b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54225528b2ed7e1e">
+<h3><a href="#d-54225528b2ed7e1e">TopComb.MergeTrees.HTree.forall_lt_right</a></h3>
+<pre class="source" tabindex="0"><code>lemma forall_lt_right {h : ℝ} {l r : HTree} (hb : ∀ x ∈ (node h l r).leaves, x &lt; b) :
+    ∀ x ∈ r.leaves, x &lt; b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-543e22b19b7d9f0a">
+<h3><a href="#d-543e22b19b7d9f0a">TopComb.MergeTrees.HTree.leaves_ins</a></h3>
+<pre class="source" tabindex="0"><code>lemma leaves_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) :
+    (t.ins b d e).leaves = b ::ₘ t.leaves</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2354895a4afbeab">
+<h3><a href="#d-f2354895a4afbeab">TopComb.MergeTrees.HTree.minLeaf_ins</a></h3>
+<pre class="source" tabindex="0"><code>lemma minLeaf_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) :
+    (t.ins b d e).minLeaf = t.minLeaf</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ab24dbff2ac41079">
+<h3><a href="#d-ab24dbff2ac41079">TopComb.MergeTrees.HTree.finiteBars_ins</a></h3>
+<p>Attaching the leaf <code>b</code> at height <code>d</code> adds the bar <code>[b, d)</code>.</p><pre class="source" tabindex="0"><code>lemma finiteBars_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) :
+    (t.ins b d e).finiteBars = (b, d) ::ₘ t.finiteBars</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb22ba73dc2b4be4">
+<h3><a href="#d-fb22ba73dc2b4be4">TopComb.MergeTrees.HTree.height_ins</a></h3>
+<pre class="source" tabindex="0"><code>lemma height_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) :
+    (t.ins b d e).height = if t.height &lt; d then d else t.height</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-565387d95249822b">
+<h3><a href="#d-565387d95249822b">TopComb.MergeTrees.HTree.canonical_ins</a></h3>
+<pre class="source" tabindex="0"><code>lemma canonical_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) (ht : t.Canonical) :
+    (t.ins b d e).Canonical</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6f0fa915c7d0fe9d">
+<h3><a href="#d-6f0fa915c7d0fe9d">TopComb.MergeTrees.HTree.increasing_ins</a></h3>
+<pre class="source" tabindex="0"><code>lemma increasing_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b)
+    (ht : t.Increasing) : (t.ins b d e).Increasing</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0f3826cc3d0465d">
+<h3><a href="#d-f0f3826cc3d0465d">TopComb.MergeTrees.HTree.ins_ne_leaf</a></h3>
+<pre class="source" tabindex="0"><code>lemma ins_ne_leaf (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) :
+    t.ins b d e ≠ leaf b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa14647e10ea02df">
+<h3><a href="#d-fa14647e10ea02df">TopComb.MergeTrees.HTree.erase_ins</a></h3>
+<pre class="source" tabindex="0"><code>lemma erase_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) :
+    (t.ins b d e).erase b = t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-022219a9a05ff4f1">
+<h3><a href="#d-022219a9a05ff4f1">TopComb.MergeTrees.HTree.exists_finiteBar_of_ne_minLeaf</a></h3>
+<p>A leaf that is not the smallest one is the birth of a finite bar that dies at or below the top vertex.</p><pre class="source" tabindex="0"><code>lemma exists_finiteBar_of_ne_minLeaf {t : HTree} (ht : t.Increasing) {x : ℝ} (hx : x ∈ t.leaves)
+    (hne : x ≠ t.minLeaf) : ∃ y, (x, y) ∈ t.finiteBars ∧ y ≤ t.height</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09efe6bcb158386b">
+<h3><a href="#d-09efe6bcb158386b">TopComb.MergeTrees.HTree.finiteBars_le_left</a></h3>
+<pre class="source" tabindex="0"><code>lemma finiteBars_le_left {h : ℝ} {l r : HTree} : l.finiteBars ≤ (node h l r).finiteBars</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50445cee8a01e546">
+<h3><a href="#d-50445cee8a01e546">TopComb.MergeTrees.HTree.finiteBars_le_right</a></h3>
+<pre class="source" tabindex="0"><code>lemma finiteBars_le_right {h : ℝ} {l r : HTree} : r.finiteBars ≤ (node h l r).finiteBars</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b952920b6408c054">
+<h3><a href="#d-b952920b6408c054">TopComb.MergeTrees.HTree.elder_ins</a></h3>
+<p>The attached leaf hangs on the branch of <code>e</code>, provided the bar of <code>e</code> is alive at <code>d</code>.</p><pre class="source" tabindex="0"><code>lemma elder_ins (hbd : b &lt; d) (t : HTree) (hb : ∀ x ∈ t.leaves, x &lt; b) (ht : t.Increasing)
+    (he : e ∈ t.leaves) (halive : ∀ y, (e, y) ∈ t.finiteBars → d &lt; y) :
+    (t.ins b d e).elder b = e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d4845b4bf687333d">
+<h3><a href="#d-d4845b4bf687333d">TopComb.MergeTrees.HTree.Erasable</a></h3>
+<p>The hypotheses under which the largest leaf <code>b</code> of a tree can be removed: the tree is canonical and increasing, its leaves and its internal nodes have distinct heights, and <code>b</code> is an upper bound of the leaves.</p><pre class="source" tabindex="0"><code>def Erasable (b : ℝ) (t : HTree) : Prop :=
+  t.Canonical ∧ t.Increasing ∧ t.leaves.Nodup ∧ t.nodes.Nodup ∧ ∀ x ∈ t.leaves, x ≤ b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L249">Source · L249 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-941cb2b4ebc798b2">
+<h3><a href="#d-941cb2b4ebc798b2">TopComb.MergeTrees.HTree.Erasable.left</a></h3>
+<pre class="source" tabindex="0"><code>lemma Erasable.left {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r)) : Erasable b l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L252">Source · L252 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2060a3510328f2c5">
+<h3><a href="#d-2060a3510328f2c5">TopComb.MergeTrees.HTree.Erasable.right</a></h3>
+<pre class="source" tabindex="0"><code>lemma Erasable.right {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r)) : Erasable b r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96c3059ccaa1f491">
+<h3><a href="#d-96c3059ccaa1f491">TopComb.MergeTrees.HTree.Erasable.disjoint</a></h3>
+<pre class="source" tabindex="0"><code>lemma Erasable.disjoint {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r)) {x : ℝ}
+    (hl : x ∈ l.leaves) (hr : x ∈ r.leaves) : False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0383fb8660025bd3">
+<h3><a href="#d-0383fb8660025bd3">TopComb.MergeTrees.HTree.Erasable.lt_of_mem_nodes_left</a></h3>
+<pre class="source" tabindex="0"><code>lemma Erasable.lt_of_mem_nodes_left {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r))
+    {x : ℝ} (hx : x ∈ l.nodes) : x &lt; h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-667704e72b102e31">
+<h3><a href="#d-667704e72b102e31">TopComb.MergeTrees.HTree.Erasable.lt_of_mem_nodes_right</a></h3>
+<pre class="source" tabindex="0"><code>lemma Erasable.lt_of_mem_nodes_right {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r))
+    {x : ℝ} (hx : x ∈ r.nodes) : x &lt; h</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b7627dc7f8d4d84">
+<h3><a href="#d-4b7627dc7f8d4d84">TopComb.MergeTrees.HTree.fst_mem_leaves_of_mem_finiteBars</a></h3>
+<pre class="source" tabindex="0"><code>lemma fst_mem_leaves_of_mem_finiteBars (t : HTree) {p : ℝ × ℝ} (hp : p ∈ t.finiteBars) :
+    p.1 ∈ t.leaves</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ae0ac1182207e867">
+<h3><a href="#d-ae0ac1182207e867">TopComb.MergeTrees.HTree.minLeaf_lt_of_ne_leaf</a></h3>
+<pre class="source" tabindex="0"><code>lemma minLeaf_lt_of_ne_leaf {t : HTree} (hE : Erasable b t) (hb : b ∈ t.leaves)
+    (hne : t ≠ leaf b) : t.minLeaf &lt; b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L280">Source · L280 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78a928454c1d529e">
+<h3><a href="#d-78a928454c1d529e">TopComb.MergeTrees.HTree.Erasable.left_ne</a></h3>
+<p>The left child of an erasable node is not the leaf <code>b</code>.</p><pre class="source" tabindex="0"><code>lemma Erasable.left_ne {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r)) : l ≠ leaf b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb036fb0fe06c001">
+<h3><a href="#d-fb036fb0fe06c001">TopComb.MergeTrees.HTree.leaves_erase</a></h3>
+<pre class="source" tabindex="0"><code>lemma leaves_erase : ∀ {t : HTree}, Erasable b t → b ∈ t.leaves → t ≠ leaf b →
+    (t.erase b).leaves = t.leaves.erase b
+  | leaf x, _, hb, hne =&gt; by simp_all [leaves]
+  | node h l r, hE, hb, _ =&gt; by
+    by_cases hr : r = leaf b
+    · subst hr
+      simp only [erase, ↓reduceIte, leaves]
+      rw [Multiset.erase_add_right_pos _ (Multiset.mem_singleton_self b)]; simp
+    · simp only [erase, hr, ↓reduceIte, leaves]
+      rcases Multiset.mem_add.1 hb with hbl | hbr
+      · have hbr : b ∉ r.leaves</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L299">Source · L299 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ffbaa8bb4ea14a47">
+<h3><a href="#d-ffbaa8bb4ea14a47">TopComb.MergeTrees.HTree.minLeaf_erase</a></h3>
+<pre class="source" tabindex="0"><code>lemma minLeaf_erase : ∀ {t : HTree}, Erasable b t → t ≠ leaf b → (t.erase b).minLeaf = t.minLeaf
+  | leaf _, _, _ =&gt; rfl
+  | node h l r, hE, _ =&gt; by
+    by_cases hr : r = leaf b
+    · subst hr; simp only [erase, ↓reduceIte, minLeaf]; exact (min_eq_left hE.1.1.le).symm
+    · simp only [erase, hr, ↓reduceIte, minLeaf, minLeaf_erase hE.left hE.left_ne,
+        minLeaf_erase hE.right hr]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-662d3cc1fe12377a">
+<h3><a href="#d-662d3cc1fe12377a">TopComb.MergeTrees.HTree.canonical_erase</a></h3>
+<pre class="source" tabindex="0"><code>lemma canonical_erase : ∀ {t : HTree}, Erasable b t → (t.erase b).Canonical
+  | leaf _, _ =&gt; trivial
+  | node h l r, hE =&gt; by
+    by_cases hr : r = leaf b
+    · subst hr; simp only [erase, ↓reduceIte]; exact hE.1.2.1
+    · simp only [erase, hr, ↓reduceIte]
+      exact ⟨by rw [minLeaf_erase hE.left hE.left_ne, minLeaf_erase hE.right hr]; exact hE.1.1,
+        canonical_erase hE.left, canonical_erase hE.right⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83ba55097ecb4e6f">
+<h3><a href="#d-83ba55097ecb4e6f">TopComb.MergeTrees.HTree.height_erase_le</a></h3>
+<pre class="source" tabindex="0"><code>lemma height_erase_le : ∀ {t : HTree}, t.Increasing → (t.erase b).height ≤ t.height
+  | leaf _, _ =&gt; le_rfl
+  | node h l r, ht =&gt; by
+    by_cases hr : r = leaf b
+    · subst hr; simp only [erase, ↓reduceIte]; exact ht.1
+    · simp only [erase, hr, ↓reduceIte, height, le_refl]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d27b9377894e62d">
+<h3><a href="#d-0d27b9377894e62d">TopComb.MergeTrees.HTree.increasing_erase</a></h3>
+<pre class="source" tabindex="0"><code>lemma increasing_erase : ∀ {t : HTree}, t.Increasing → (t.erase b).Increasing
+  | leaf _, _ =&gt; trivial
+  | node h l r, ht =&gt; by
+    by_cases hr : r = leaf b
+    · subst hr; simp only [erase, ↓reduceIte]; exact ht.2.2.1
+    · simp only [erase, hr, ↓reduceIte]
+      exact ⟨(height_erase_le ht.2.2.1).trans ht.1, (height_erase_le ht.2.2.2).trans ht.2.1,
+        increasing_erase ht.2.2.1, increasing_erase ht.2.2.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L339">Source · L339 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-edc5533340f2d594">
+<h3><a href="#d-edc5533340f2d594">TopComb.MergeTrees.HTree.Erasable.mem_finiteBars_cases</a></h3>
+<p>The position of the bar <code>(b, d)</code> in an erasable node.</p><pre class="source" tabindex="0"><code>lemma Erasable.mem_finiteBars_cases {h : ℝ} {l r : HTree} (hE : Erasable b (node h l r))
+    (hbd : (b, d) ∈ (node h l r).finiteBars) :
+    (r = leaf b ∧ d = h) ∨ (r ≠ leaf b ∧ b ∈ l.leaves ∧ (b, d) ∈ l.finiteBars) ∨
+      (r ≠ leaf b ∧ b ∉ l.leaves ∧ b ∈ r.leaves ∧ (b, d) ∈ r.finiteBars)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L349">Source · L349 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7906975648bb501c">
+<h3><a href="#d-7906975648bb501c">TopComb.MergeTrees.HTree.elder_spec</a></h3>
+<p>The bar to which the leaf <code>b</code> is attached: its birth is a leaf other than <code>b</code>, smaller than <code>b</code>, and the bar is alive at the height <code>d</code> of the parent of <code>b</code>.</p><pre class="source" tabindex="0"><code>lemma elder_spec : ∀ {t : HTree}, Erasable b t → (b, d) ∈ t.finiteBars →
+    t.elder b ∈ (t.erase b).leaves ∧ t.elder b &lt; b ∧ ∀ y, (t.elder b, y) ∈ t.finiteBars → d &lt; y
+  | leaf _, _, hbd =&gt; by simp [finiteBars] at hbd
+  | node h l r, hE, hbd =&gt; by
+    rcases hE.mem_finiteBars_cases hbd with ⟨rfl, rfl⟩ | ⟨hr, hbl, hl⟩ | ⟨hr, hbl, hbr, hr&#39;⟩
+    · simp only [elder, erase, ↓reduceIte]
+      refine ⟨l.minLeaf_mem_leaves, hE.1.1, fun y hy =&gt; ?_⟩
+      have hmax : max l.minLeaf b = b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L369">Source · L369 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-625f2b0958535095">
+<h3><a href="#d-625f2b0958535095">TopComb.MergeTrees.HTree.ins_erase</a></h3>
+<p>Attaching the leaf <code>b</code> again, at height <code>d</code>, to the branch of its elder recovers the tree.</p><pre class="source" tabindex="0"><code>lemma ins_erase : ∀ {t : HTree}, Erasable b t → (b, d) ∈ t.finiteBars →
+    (t.erase b).ins b d (t.elder b) = t
+  | leaf _, _, hbd =&gt; by simp [finiteBars] at hbd
+  | node h l r, hE, hbd =&gt; by
+    rcases hE.mem_finiteBars_cases hbd with ⟨rfl, rfl⟩ | ⟨hr, hbl, hl⟩ | ⟨hr, hbl, hbr, hr&#39;⟩
+    · simp only [elder, erase, ↓reduceIte]
+      refine ins_of_height_lt (lt_of_le_of_ne hE.2.1.1 fun he =&gt; ?_)
+      have hbh : b ≤ d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/MergeTrees/Realization.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.MergeTrees.Tree/">TopComb.MergeTrees.Tree</a><span class="ref muted">Mathlib.Tactic.Linarith</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.MergeTrees.RealizationNumber/">TopComb.MergeTrees.RealizationNumber</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

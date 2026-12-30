@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.PolytopeSections.OptimalFaceCounts · TopComb</title>
+<meta name="description" content="Lean module TopComb.PolytopeSections.OptimalFaceCounts of TopComb. Hyperplane sections with the largest number of faces, in polynomial time. Fix a dimension d ≥ 1 and a number k.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.PolytopeSections.OptimalFaceCounts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.PolytopeSections.OptimalFaceCounts">
+<meta property="og:description" content="Lean module TopComb.PolytopeSections.OptimalFaceCounts of TopComb. Hyperplane sections with the largest number of faces, in polynomial time. Fix a dimension d ≥ 1 and a number k.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.PolytopeSections.OptimalFaceCounts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.PolytopeSections.OptimalFaceCounts">
+<meta name="twitter:description" content="Lean module TopComb.PolytopeSections.OptimalFaceCounts of TopComb. Hyperplane sections with the largest number of faces, in polynomial time. Fix a dimension d ≥ 1 and a number k.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">OptimalFaceCounts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Hyperplane sections with the largest number of faces, in polynomial time</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Fix a dimension <code>d ≥ 1</code> and a number <code>k</code>. The input is a list <code>V</code> of rational points in dimension <code>d</code>, and <code>P</code> is the convex hull of its elements.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.PolytopeSections.OptimalFaceCounts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1fb9e54abc043a14">
+<h3><a href="#d-1fb9e54abc043a14">TopComb.PolytopeSections.admissible</a></h3>
+<p>The candidates <code>(β, u)</code> with <code>u ≠ 0</code>, and with <code>β = 0</code> if <code>central</code> is true.</p><pre class="source" tabindex="0"><code>def admissible (central : Bool) (y : Fin (d + 1) → ℤ) : Bool :=
+  decide (normal y ≠ 0) &amp;&amp; (!central || decide (y 0 = 0))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe1d4030fecb27c4">
+<h3><a href="#d-fe1d4030fecb27c4">TopComb.PolytopeSections.bestCandidate</a></h3>
+<p>The candidate with the best value, as a pair <code>((u, β), value)</code>. The relation <code>r</code> compares the values, and <code>b₀</code> is the output if there is no candidate.</p><pre class="source" tabindex="0"><code>def bestCandidate {β : Type} (central : Bool) (r : β → β → Bool) (b₀ : β)
+    (val : (Fin (d + 1) → ℤ) → β) (V : List (Fin d → ℚ)) : ((Fin d → ℤ) × ℤ) × β :=
+  optimum (fun b b&#39; =&gt; r b.2 b&#39;.2) ((0, 0), b₀)
+    (((candidates V).filter (admissible central)).map fun y =&gt; ((normal y, y 0), val y))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42413b9307b2948c">
+<h3><a href="#d-42413b9307b2948c">TopComb.PolytopeSections.bestCandidate_spec</a></h3>
+<p>If the value of a candidate is a function of the hyperplane that has the same value at hyperplanes with the same signs, then <code>bestCandidate</code> finds an optimal hyperplane among all real hyperplanes.</p><pre class="source" tabindex="0"><code>theorem bestCandidate_spec [NeZero d] {β : Type} {ι : Type*} [LinearOrder ι] (central : Bool)
+    {r : β → β → Bool} (b₀ : β) {val : (Fin (d + 1) → ℤ) → β} {V : List (Fin d → ℚ)} {v : β → ι}
+    {F : (Fin d → ℝ) → ℝ → ι} (hr : ∀ b b&#39;, r b b&#39; = true ↔ v b ≤ v b&#39;)
+    (hval : ∀ y u β, SameSigns V y u β → v (val y) = F u β) :
+    let b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-72e833e19b7eba78">
+<h3><a href="#d-72e833e19b7eba78">TopComb.PolytopeSections.encHyperplane</a></h3>
+<p>The encoding of hyperplanes with integer coordinates, in binary.</p><pre class="source" tabindex="0"><code>abbrev encHyperplane (d : ℕ) : (Fin d → ℤ) × ℤ ↪ List Bool := encPair (encVec d encInt) encInt</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6c10ff820ca5f890">
+<h3><a href="#d-6c10ff820ca5f890">TopComb.PolytopeSections.computableInPolyTime_bestCandidate</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_bestCandidate {α β : Type} {enc : α ↪ List Bool}
+    {encB : β ↪ List Bool} (central : Bool) {r : β → β → Bool} (b₀ : β)
+    {val : α → (Fin (d + 1) → ℤ) → β} {f : α → List (Fin d → ℚ)}
+    (hf : ComputableInPolyTime f enc (encList (encPoint d)))
+    (hr : ComputableInPolyTime (fun p : β × β =&gt; r p.1 p.2) (encPair encB encB) encBool)
+    (hval : ComputableInPolyTime (fun p : α × (Fin (d + 1) → ℤ) =&gt; val p.1 p.2)
+      (encPair enc (encCandidate d)) encB) :
+    ComputableInPolyTime (fun a =&gt; bestCandidate central r b₀ (val a) (f a)) enc
+      (encPair (encHyperplane d) encB)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ad89116b41e19f0">
+<h3><a href="#d-6ad89116b41e19f0">TopComb.PolytopeSections.allOn</a></h3>
+<p>The candidate contains all points of <code>S</code>.</p><pre class="source" tabindex="0"><code>def allOn (y : Fin (d + 1) → ℤ) (S : List (Fin d → ℚ)) : Bool :=
+  S.all fun v =&gt; decide (value y v = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L147">Source · L147 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-97023e7ed76eab10">
+<h3><a href="#d-97023e7ed76eab10">TopComb.PolytopeSections.someAbove</a></h3>
+<p>A point of <code>S</code> is strictly above the candidate.</p><pre class="source" tabindex="0"><code>def someAbove (y : Fin (d + 1) → ℤ) (S : List (Fin d → ℚ)) : Bool :=
+  S.any fun v =&gt; decide (0 &lt; value y v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df2305e8753edf34">
+<h3><a href="#d-df2305e8753edf34">TopComb.PolytopeSections.someBelow</a></h3>
+<p>A point of <code>S</code> is strictly below the candidate.</p><pre class="source" tabindex="0"><code>def someBelow (y : Fin (d + 1) → ℤ) (S : List (Fin d → ℚ)) : Bool :=
+  S.any fun v =&gt; decide (value y v &lt; 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-391acdeb7fa155e2">
+<h3><a href="#d-391acdeb7fa155e2">TopComb.PolytopeSections.mem_of_mem_faceLists</a></h3>
+<pre class="source" tabindex="0"><code>theorem mem_of_mem_faceLists (hS : S ∈ faceLists V) {v : Fin d → ℚ} (hv : v ∈ S) : v ∈ V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c4a0ac7dce2e2f5">
+<h3><a href="#d-3c4a0ac7dce2e2f5">TopComb.PolytopeSections.allOn_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem allOn_iff (h : SameSigns V y u β) (hS : S ∈ faceLists V) :
+    allOn y S = true ↔ ∀ x ∈ rationalPolytope S, u ⬝ᵥ x = β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb04181a2a86f3ce">
+<h3><a href="#d-eb04181a2a86f3ce">TopComb.PolytopeSections.someAbove_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem someAbove_iff (h : SameSigns V y u β) (hS : S ∈ faceLists V) :
+    someAbove y S = true ↔ ∃ x ∈ rationalPolytope S, β &lt; u ⬝ᵥ x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b1ea8bb6d578e5d">
+<h3><a href="#d-1b1ea8bb6d578e5d">TopComb.PolytopeSections.someBelow_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem someBelow_iff (h : SameSigns V y u β) (hS : S ∈ faceLists V) :
+    someBelow y S = true ↔ ∃ x ∈ rationalPolytope S, u ⬝ᵥ x &lt; β</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L188">Source · L188 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27dc67bb24d90708">
+<h3><a href="#d-27dc67bb24d90708">TopComb.PolytopeSections.sectionCount</a></h3>
+<p>The number of the <code>k</code>-faces in the candidate and the <code>(k + 1)</code>-faces that cross it.</p><pre class="source" tabindex="0"><code>def sectionCount (k : ℕ) (V : List (Fin d → ℚ)) (y : Fin (d + 1) → ℤ) : ℕ :=
+  (faceLists V).countP fun S =&gt; (hasDim (faceLists V) k S &amp;&amp; allOn y S) ||
+    (hasDim (faceLists V) (k + 1) S &amp;&amp; (someAbove y S &amp;&amp; someBelow y S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L203">Source · L203 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c352e192880e2bb2">
+<h3><a href="#d-c352e192880e2bb2">TopComb.PolytopeSections.halfspaceCount</a></h3>
+<p>The number of the <code>k</code>-faces in the candidate or with a point above it, and the <code>(k + 1)</code>-faces that cross the candidate.</p><pre class="source" tabindex="0"><code>def halfspaceCount (k : ℕ) (V : List (Fin d → ℚ)) (y : Fin (d + 1) → ℤ) : ℕ :=
+  (faceLists V).countP fun S =&gt; (hasDim (faceLists V) k S &amp;&amp; (someAbove y S || allOn y S)) ||
+    (hasDim (faceLists V) (k + 1) S &amp;&amp; (someAbove y S &amp;&amp; someBelow y S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L209">Source · L209 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-95875a10e5c50410">
+<h3><a href="#d-95875a10e5c50410">TopComb.PolytopeSections.sectionCount_eq</a></h3>
+<p>The value <code>sectionCount</code> is the number of the <code>k</code>-faces of the section.</p><pre class="source" tabindex="0"><code>theorem sectionCount_eq {V : List (Fin d → ℚ)} {y : Fin (d + 1) → ℤ} {u : Fin d → ℝ} {β : ℝ}
+    (h : SameSigns V y u β) (k : ℕ) :
+    sectionCount k V y = faceCount (rationalPolytope V ∩ {x | u ⬝ᵥ x = β}) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L214">Source · L214 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-855dcb6358b57300">
+<h3><a href="#d-855dcb6358b57300">TopComb.PolytopeSections.halfspaceCount_eq</a></h3>
+<p>The value <code>halfspaceCount</code> is the number of the <code>k</code>-faces of the halfspace section.</p><pre class="source" tabindex="0"><code>theorem halfspaceCount_eq {V : List (Fin d → ℚ)} {y : Fin (d + 1) → ℤ} {u : Fin d → ℝ} {β : ℝ}
+    (h : SameSigns V y u β) (k : ℕ) :
+    halfspaceCount k V y = faceCount (rationalPolytope V ∩ {x | β ≤ u ⬝ᵥ x}) k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L225">Source · L225 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a007b1b07e4e2e61">
+<h3><a href="#d-a007b1b07e4e2e61">TopComb.PolytopeSections.computableInPolyTime_allOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_allOn (hf : ComputableInPolyTime f enc (encCandidate d))
+    (hg : ComputableInPolyTime g enc (encList (encPoint d))) :
+    ComputableInPolyTime (fun a =&gt; allOn (f a) (g a)) enc encBool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-312b3de1fc5370bb">
+<h3><a href="#d-312b3de1fc5370bb">TopComb.PolytopeSections.computableInPolyTime_someAbove</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_someAbove (hf : ComputableInPolyTime f enc (encCandidate d))
+    (hg : ComputableInPolyTime g enc (encList (encPoint d))) :
+    ComputableInPolyTime (fun a =&gt; someAbove (f a) (g a)) enc encBool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a07680d4343e4d4">
+<h3><a href="#d-8a07680d4343e4d4">TopComb.PolytopeSections.computableInPolyTime_someBelow</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_someBelow (hf : ComputableInPolyTime f enc (encCandidate d))
+    (hg : ComputableInPolyTime g enc (encList (encPoint d))) :
+    ComputableInPolyTime (fun a =&gt; someBelow (f a) (g a)) enc encBool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c8e0baf6ddb443e5">
+<h3><a href="#d-c8e0baf6ddb443e5">TopComb.PolytopeSections.computableInPolyTime_sectionCount</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_sectionCount (k : ℕ) :
+    ComputableInPolyTime (fun p : List (Fin d → ℚ) × (Fin (d + 1) → ℤ) =&gt; sectionCount k p.1 p.2)
+      (encPair (encList (encPoint d)) (encCandidate d)) encNat</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-67dc66b80ae6ee89">
+<h3><a href="#d-67dc66b80ae6ee89">TopComb.PolytopeSections.computableInPolyTime_halfspaceCount</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_halfspaceCount (k : ℕ) :
+    ComputableInPolyTime
+      (fun p : List (Fin d → ℚ) × (Fin (d + 1) → ℤ) =&gt; halfspaceCount k p.1 p.2)
+      (encPair (encList (encPoint d)) (encCandidate d)) encNat</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf09b53571fb4d53">
+<h3><a href="#d-bf09b53571fb4d53">TopComb.PolytopeSections.maxSection</a></h3>
+<p>The algorithm for hyperplane sections. The output is <code>((u, β), N)</code> for the hyperplane <code>{x | ⟨u, x⟩ = β}</code>.</p><pre class="source" tabindex="0"><code>def maxSection (d k : ℕ) (V : List (Fin d → ℚ)) : ((Fin d → ℤ) × ℤ) × ℕ :=
+  bestCandidate false (fun m n =&gt; decide (m ≤ n)) 0 (sectionCount k V) V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L279">Source · L279 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e91cf93255119a88">
+<h3><a href="#d-e91cf93255119a88">TopComb.PolytopeSections.maxHalfspace</a></h3>
+<p>The algorithm for halfspaces with the origin on the boundary. The output is <code>(u, N)</code> for the halfspace <code>{x | 0 ≤ ⟨u, x⟩}</code>.</p><pre class="source" tabindex="0"><code>def maxHalfspace (d k : ℕ) (V : List (Fin d → ℚ)) : (Fin d → ℤ) × ℕ :=
+  let b := bestCandidate true (fun m n =&gt; decide (m ≤ n)) 0 (halfspaceCount k V) V
+  (b.1.1, b.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L284">Source · L284 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a97e814f0b06089f">
+<h3><a href="#d-a97e814f0b06089f">TopComb.PolytopeSections.computableInPolyTime_maxSection</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_maxSection (d k : ℕ) :
+    ComputableInPolyTime (maxSection d k) (encList (encVec d encRat))
+      (encPair (encPair (encVec d encInt) encInt) encNat)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L288">Source · L288 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-feb1e928022e44ac">
+<h3><a href="#d-feb1e928022e44ac">TopComb.PolytopeSections.computableInPolyTime_maxHalfspace</a></h3>
+<pre class="source" tabindex="0"><code>theorem computableInPolyTime_maxHalfspace (d k : ℕ) :
+    ComputableInPolyTime (maxHalfspace d k) (encList (encVec d encRat))
+      (encPair (encVec d encInt) encNat)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L294">Source · L294 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cd44ed9772ab0d2">
+<h3><a href="#d-5cd44ed9772ab0d2">TopComb.PolytopeSections.maxSection_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxSection_spec [NeZero d] (k : ℕ) (V : List (Fin d → ℚ)) :
+    (maxSection d k V).1.1 ≠ 0 ∧
+      faceCount (rationalPolytope V ∩
+        {x | (fun i =&gt; ((maxSection d k V).1.1 i : ℝ)) ⬝ᵥ x = (maxSection d k V).1.2}) k =
+          (maxSection d k V).2 ∧
+      ∀ (u : Fin d → ℝ) (β : ℝ), u ≠ 0 →
+        faceCount (rationalPolytope V ∩ {x | u ⬝ᵥ x = β}) k ≤ (maxSection d k V).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L301">Source · L301 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c61aecd772456802">
+<h3><a href="#d-c61aecd772456802">TopComb.PolytopeSections.maxHalfspace_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem maxHalfspace_spec [NeZero d] (k : ℕ) (V : List (Fin d → ℚ)) :
+    (maxHalfspace d k V).1 ≠ 0 ∧
+      faceCount (rationalPolytope V ∩
+        {x | 0 ≤ (fun i =&gt; ((maxHalfspace d k V).1 i : ℝ)) ⬝ᵥ x}) k = (maxHalfspace d k V).2 ∧
+      ∀ u : Fin d → ℝ, u ≠ 0 →
+        faceCount (rationalPolytope V ∩ {x | 0 ≤ u ⬝ᵥ x}) k ≤ (maxHalfspace d k V).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L314">Source · L314 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b44e4395b65df68">
+<h3><a href="#d-3b44e4395b65df68">TopComb.PolytopeSections.exists_polyTime_max_faceCount_section</a></h3>
+<p>Sections with the largest number of <code>k</code>-faces. Let <code>d ≥ 1</code> and <code>k</code> be fixed. There is a function, computable in polynomial time, with the following property. For every finite list <code>V</code> of rational points in dimension <code>d</code> it returns an integer vector <code>u ≠ 0</code>, an integer <code>β</code> and a number <code>N</code> such that the section of the polytope <code>P = conv V</code> by the hyperplane <code>{x | ⟨u, x⟩ = β}</code> has exactly <code>N</code> faces of dimension <code>k</code>, and the section of <code>P</code> by an arbitrary real hyperplane has at most <code>N</code> faces of dimension <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_polyTime_max_faceCount_section (d k : ℕ) [NeZero d] :
+    ∃ f : List (Fin d → ℚ) → ((Fin d → ℤ) × ℤ) × ℕ,
+      ComputableInPolyTime f (encList (encVec d encRat))
+        (encPair (encPair (encVec d encInt) encInt) encNat) ∧
+      ∀ V : List (Fin d → ℚ), ∃ (u : Fin d → ℤ) (β : ℤ) (N : ℕ), f V = ((u, β), N) ∧ u ≠ 0 ∧
+        faceCount (rationalPolytope V ∩ {x | (fun i =&gt; (u i : ℝ)) ⬝ᵥ x = β}) k = N ∧
+        ∀ (u&#39; : Fin d → ℝ) (β&#39; : ℝ), u&#39; ≠ 0 →
+          faceCount (rationalPolytope V ∩ {x | u&#39; ⬝ᵥ x = β&#39;}) k ≤ N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L333">Source · L333 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PolytopeSectionsAlgorithms.lean#L99">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-d26e1aa076188758">
+<h3><a href="#d-d26e1aa076188758">TopComb.PolytopeSections.exists_polyTime_max_faceCount_halfspace</a></h3>
+<p>Central halfspaces with the largest number of <code>k</code>-faces. Let <code>d ≥ 1</code> and <code>k</code> be fixed. There is a function, computable in polynomial time, with the following property. For every finite list <code>V</code> of rational points in dimension <code>d</code> it returns an integer vector <code>u ≠ 0</code> and a number <code>N</code> such that the intersection of the polytope <code>P = conv V</code> and the halfspace <code>{x | 0 ≤ ⟨u, x⟩}</code> has exactly <code>N</code> faces of dimension <code>k</code>, and the intersection of <code>P</code> with an arbitrary closed halfspace with the origin on its boundary has at most <code>N</code> faces of dimension <code>k</code>.</p><pre class="source" tabindex="0"><code>theorem exists_polyTime_max_faceCount_halfspace (d k : ℕ) [NeZero d] :
+    ∃ f : List (Fin d → ℚ) → (Fin d → ℤ) × ℕ,
+      ComputableInPolyTime f (encList (encVec d encRat)) (encPair (encVec d encInt) encNat) ∧
+      ∀ V : List (Fin d → ℚ), ∃ (u : Fin d → ℤ) (N : ℕ), f V = (u, N) ∧ u ≠ 0 ∧
+        faceCount (rationalPolytope V ∩ {x | 0 ≤ (fun i =&gt; (u i : ℝ)) ⬝ᵥ x}) k = N ∧
+        ∀ u&#39; : Fin d → ℝ, u&#39; ≠ 0 →
+          faceCount (rationalPolytope V ∩ {x | 0 ≤ u&#39; ⬝ᵥ x}) k ≤ N</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/PolytopeSections/OptimalFaceCounts.lean#L350">Source · L350 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/PolytopeSectionsAlgorithms.lean#L107">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (7)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.PolytopeSections.CandidateHyperplanes/">TopComb.PolytopeSections.CandidateHyperplanes</a><span class="ref muted">CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.List</span><span class="ref muted">CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Membership</span><span class="ref muted">CslibFrontier.Computability.Machines.Turing.MultiTape.Complexity.PolyTime.Plain</span><span class="ref muted">CslibFrontier.Computability.Machines.Turing.MultiTape.Internal.EqualityPrimitives</span><span class="ref muted">CslibFrontier.Computability.Machines.Turing.MultiTape.Internal.PolyTimeNatFrontends</span><span class="ref muted">all</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.PolytopeSections.WeightedFaceSums/">TopComb.PolytopeSections.WeightedFaceSums</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ShellableCount.Symbols · TopComb</title>
+<meta name="description" content="Lean module TopComb.ShellableCount.Symbols of TopComb. A finite alphabet for shellable spheres. The data at one facet give the parent port, a list of child ports, and the local identifications across ridges.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ShellableCount.Symbols/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ShellableCount.Symbols">
+<meta property="og:description" content="Lean module TopComb.ShellableCount.Symbols of TopComb. A finite alphabet for shellable spheres. The data at one facet give the parent port, a list of child ports, and the local identifications across ridges.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ShellableCount.Symbols/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ShellableCount.Symbols">
+<meta name="twitter:description" content="Lean module TopComb.ShellableCount.Symbols of TopComb. A finite alphabet for shellable spheres. The data at one facet give the parent port, a list of child ports, and the local identifications across ridges.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Symbols</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A finite alphabet for shellable spheres</h1>
+<div class="chips"><a href="../../topics/pl-manifolds/" class="method">PL maps and manifolds</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The data at one facet give the parent port, a list of child ports, and the local identifications across ridges. Two further tables indicate whether the facet, or one of its neighbors, comes last in each of its face stars.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ShellableCount.Symbols</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-4c7dfe22e497e49d">
+<h3><a href="#d-4c7dfe22e497e49d">TopComb.ShellableCount.Symbol</a></h3>
+<p>Local data using only the common port set.</p><pre class="source" tabindex="0"><code>abbrev Symbol (d : ℕ) := Fin d × (Fin d → Bool) × (Fin d → Fin d → Fin d → Bool) ×
+  (Finset (Fin d) → Bool) × (Fin d → Finset (Fin d) → Bool)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5e970bf18892ecd0">
+<h3><a href="#d-5e970bf18892ecd0">TopComb.ShellableCount.Net.ChildAt</a></h3>
+<p>Port occupied by a child in the chosen tree.</p><pre class="source" tabindex="0"><code>def ChildAt (u : V) (i : Fin d) :=
+  ∃ v, v ≠ A.root ∧ A.par v = u ∧ A.port v = i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ab32acab91097eb">
+<h3><a href="#d-0ab32acab91097eb">TopComb.ShellableCount.Net.symbol</a></h3>
+<p>Symbol attached to one facet.</p><pre class="source" tabindex="0"><code>def symbol (u : V) : Symbol d := by
+  classical
+  exact (A.port u, fun i =&gt; decide (A.ChildAt u i),
+    fun i j k =&gt; decide (A.lab u j = A.lab (A.next u i) k),
+    fun S =&gt; decide (A.High u (S.image (A.lab u))),
+    fun i S =&gt; decide (A.High (A.next u i) (S.image (A.lab u))))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9781a16c8f2950d3">
+<h3><a href="#d-9781a16c8f2950d3">TopComb.ShellableCount.Net.port_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem port_eq (h : A.symbol u = B.symbol (e u)) : A.port u = B.port (e u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0928f06f8a1c0541">
+<h3><a href="#d-0928f06f8a1c0541">TopComb.ShellableCount.Net.childAt_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem childAt_iff (h : A.symbol u = B.symbol (e u)) :
+    A.ChildAt u i ↔ B.ChildAt (e u) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e9fc559c61d3569">
+<h3><a href="#d-9e9fc559c61d3569">TopComb.ShellableCount.Net.Agrees</a></h3>
+<p>A correspondence that preserves the equality of shared vertex labels.</p><pre class="source" tabindex="0"><code>def Agrees (A : Net V d) (B : Net W d) (e : V ≃ W) (u v : V) :=
+  ∀ i j, A.lab u i = A.lab v j → B.lab (e u) i = B.lab (e v) j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81369a06c863172f">
+<h3><a href="#d-81369a06c863172f">TopComb.ShellableCount.Net.Agrees.symm</a></h3>
+<pre class="source" tabindex="0"><code>theorem Agrees.symm (h : A.Agrees B e u v) : A.Agrees B e v u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-59472db2dc7fad68">
+<h3><a href="#d-59472db2dc7fad68">TopComb.ShellableCount.Net.agrees_of_next</a></h3>
+<pre class="source" tabindex="0"><code>theorem agrees_of_next (h : A.symbol u = B.symbol (e u))
+    (ha : A.next u i = v) (hb : B.next (e u) i = e v) : A.Agrees B e u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-15cec9e2833f0d63">
+<h3><a href="#d-15cec9e2833f0d63">TopComb.ShellableCount.Net.high_of_symbol</a></h3>
+<pre class="source" tabindex="0"><code>theorem high_of_symbol (h : A.symbol u = B.symbol (e u)) {S : Finset (Fin d)}
+    (ha : A.High u (S.image (A.lab u))) : B.High (e u) (S.image (B.lab (e u)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7bbd61cc9ff17b56">
+<h3><a href="#d-7bbd61cc9ff17b56">TopComb.ShellableCount.Net.next_high_of_symbol</a></h3>
+<pre class="source" tabindex="0"><code>theorem next_high_of_symbol (h : A.symbol u = B.symbol (e u)) {S : Finset (Fin d)}
+    (ha : A.High (A.next u i) (S.image (A.lab u))) :
+    B.High (B.next (e u) i) (S.image (B.lab (e u)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78d96be1cccea226">
+<h3><a href="#d-78d96be1cccea226">TopComb.ShellableCount.Net.slots</a></h3>
+<p>Slots occupied by a subface.</p><pre class="source" tabindex="0"><code>def slots (A : Net V d) (u : V) (R : Finset ℕ) : Finset (Fin d) :=
+  univ.filter fun i =&gt; A.lab u i ∈ R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L79">Source · L79 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-499042e8b71b3bdb">
+<h3><a href="#d-499042e8b71b3bdb">TopComb.ShellableCount.Net.image_slots</a></h3>
+<pre class="source" tabindex="0"><code>theorem image_slots {R : Finset ℕ} (h : R ⊆ A.face u) :
+    (A.slots u R).image (A.lab u) = R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9eb7e24c9e99160b">
+<h3><a href="#d-9eb7e24c9e99160b">TopComb.ShellableCount.Net.view</a></h3>
+<p>Image of a subface read from the corresponding facet of the second sphere.</p><pre class="source" tabindex="0"><code>def view (A : Net V d) (B : Net W d) (e : V ≃ W) (u : V) (R : Finset ℕ) :=
+  (A.slots u R).image (B.lab (e u))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45de4b36cd16edb0">
+<h3><a href="#d-45de4b36cd16edb0">TopComb.ShellableCount.Net.Agrees.view_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem Agrees.view_subset (h : A.Agrees B e u v) {R : Finset ℕ} (hv : R ⊆ A.face v) :
+    A.view B e u R ⊆ A.view B e v R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4de4dd68de50d87f">
+<h3><a href="#d-4de4dd68de50d87f">TopComb.ShellableCount.Net.Agrees.view_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem Agrees.view_eq (h : A.Agrees B e u v) {R : Finset ℕ}
+    (hu : R ⊆ A.face u) (hv : R ⊆ A.face v) : A.view B e u R = A.view B e v R</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ShellableCount/Symbols.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ShellableCount.lean#L33">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ShellableCount.Polygon/">TopComb.ShellableCount.Polygon</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ShellableCount.Decode/">TopComb.ShellableCount.Decode</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

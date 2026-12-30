@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.BorelDiagonal.Gram.Manifold · TopComb</title>
+<meta name="description" content="Lean module TopComb.BorelDiagonal.Gram.Manifold of TopComb. The Gram pairing of a mod-two homology manifold. * TopComb.BorelDiagonal.Gram.finite_homology_manifold_gram: a finite mod-two homology manifold of dimension 2k (faces closed under subsets, …">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.BorelDiagonal.Gram.Manifold/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.BorelDiagonal.Gram.Manifold">
+<meta property="og:description" content="Lean module TopComb.BorelDiagonal.Gram.Manifold of TopComb. The Gram pairing of a mod-two homology manifold. * TopComb.BorelDiagonal.Gram.finite_homology_manifold_gram: a finite mod-two homology manifold of dimension 2k (faces closed under subsets, …">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.BorelDiagonal.Gram.Manifold/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.BorelDiagonal.Gram.Manifold">
+<meta name="twitter:description" content="Lean module TopComb.BorelDiagonal.Gram.Manifold of TopComb. The Gram pairing of a mod-two homology manifold. * TopComb.BorelDiagonal.Gram.finite_homology_manifold_gram: a finite mod-two homology manifold of dimension 2k (faces closed under subsets, …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Manifold</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The Gram pairing of a mod-two homology manifold</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>* <code>TopComb.BorelDiagonal.Gram.finite_homology_manifold_gram</code>: a finite mod-two homology manifold of dimension <code>2k</code> (faces closed under subsets, links mod-two homology spheres) carries a cochain <code>f</code> whose evaluation on pairs of <code>k</code>-cycles descends to a symmetric bilinear form on the homology in degree <code>k</code>, vanishes on cycles with disjoint supports, gives Gram matrices of rank at most the dimension of the homology, and has anchored parity <code>1</code> for every map of the complete <code>k</code>-skeleton on <code>2k + 3</code>…</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.BorelDiagonal.Gram.Manifold</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/BorelDiagonal/Gram/Manifold.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-5c0091269e09de83">
+<h3><a href="#d-5c0091269e09de83">TopComb.BorelDiagonal.Gram.finite_homology_manifold_gram</a></h3>
+<p>A finite closed mod-two homology manifold, expressed by conventional augmented link homology spheres, carries a single pairing on its actual graded simplicial homology. This pairing simultaneously has the disjoint support vanishing and anchored parity for every graded homological almost embedding of a complete k-skeleton. No assumed intersection form, Poincaré-duality pairing, or topological parity theorem occurs.</p><pre class="source" tabindex="0"><code>theorem finite_homology_manifold_gram (T : Set (Finset W)) (k : ℕ) (hk : 0&lt;k)
+ (hT : ClosedFaces T) (hb : FaceBound T (2*k)) (hL : LinkHomologySphere T (2*k)) :
+ ∃ f : Cochain W, ∃ B : Homology T k→ₗ[F] Homology T k→ₗ[F] F,
+   (∀ x y : cycles T k, B (homClass T k x) (homClass T k y)=linEval f x.val y.val) ∧
+   (∀ x y, B x y=B y x) ∧
+   (∀ x y : cycles T k, (∀ s∈x.val.support, ∀ t∈y.val.support, Disjoint s t) →
+      linEval f x.val y.val=0) ∧
+   (∀ (I : Type i) [Fintype I] (z : I→cycles T k),
+      (Matrix.of (fun i j=&gt;linEval f (z i).val (z j).val) : Matrix I I F).rank ≤
+         Module.finrank F (Homology T k)) ∧
+   (∀ (V : Type v) [LinearOrder V] [Fintype V] (a : Chains V→ₗ[F] Chains W)
+      (anchor : V), Fintype.card V=2*k+3 →
+      ChainMapOn (skeleton k) a → GradedMap (skeleton k) T a →
+      DisjointMapOn (skeleton k) a → AugmentedVertices a →
+      anchoredParity anchor k a f=1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/BorelDiagonal/Gram/Manifold.lean#L33">Source · L33 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/BorelDiagonalGram.lean#L881">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.BorelDiagonal.Gram.Endpoint/">TopComb.BorelDiagonal.Gram.Endpoint</a><a class="ref" href="../../modules/TopComb.BorelDiagonal.GradedDiagonal/">TopComb.BorelDiagonal.GradedDiagonal</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.BorelDiagonal.Gram.Clique/">TopComb.BorelDiagonal.Gram.Clique</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.ForestResolution.Computation · TopComb</title>
+<meta name="description" content="Lean module TopComb.ForestResolution.Computation of TopComb. The five matrices and the projective implicit representation. The active representatives give the lifts on the generators.">
+<link rel="canonical" href="https://florian-fr.github.io/Lean/modules/TopComb.ForestResolution.Computation/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.ForestResolution.Computation">
+<meta property="og:description" content="Lean module TopComb.ForestResolution.Computation of TopComb. The five matrices and the projective implicit representation. The active representatives give the lifts on the generators.">
+<meta property="og:url" content="https://florian-fr.github.io/Lean/modules/TopComb.ForestResolution.Computation/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.ForestResolution.Computation">
+<meta name="twitter:description" content="Lean module TopComb.ForestResolution.Computation of TopComb. The five matrices and the projective implicit representation. The active representatives give the lifts on the generators.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Computation</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The five matrices and the projective implicit representation</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The active representatives give the lifts on the generators. Solving on the forest gives the lift on the relations and the correction term. The unreduced second matrix of the left chain module supplies the last block of equation (16) of arXiv:2505.08755.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.ForestResolution.Computation</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a9aab3e4058c97c1">
+<h3><a href="#d-a9aab3e4058c97c1">TopComb.ForestResolution.Presentation</a></h3>
+<p>Data chosen in one chain degree. The list at a grade tests all incoming collapses and identifications modulo the earlier relations.</p><pre class="source" tabindex="0"><code>structure Presentation (X : Diagram P k) where
+   
+  basis : Coordinate X
+   
+  R : Resolution X
+  graphic : Graphic basis R
+   
+  reps : Representative basis R.toGenerators
+  coherent : reps.Coherent
+   
+  order : ∀ s, List ((ker R.α).obj s)
+  candidates : ∀ s, {x | x ∈ order s} = reps.candidates s
+  scanned : ∀ s, TowerBases.born R s = greedy (rad (ker R.α) s) (order s)
+   
+  F : Forest R.rel R.p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9d2b55486ae08b9a">
+<h3><a href="#d-9d2b55486ae08b9a">TopComb.ForestResolution.presentation_exists</a></h3>
+<pre class="source" tabindex="0"><code>theorem presentation_exists (hf : IsPointwiseFinite X) (D : Coordinate X) :
+    ∃ A : Presentation X, A.basis = D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L51">Source · L51 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ForestResolution.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3b3a35b0d51ccca9">
+<h3><a href="#d-3b3a35b0d51ccca9">TopComb.ForestResolution.Presentation.raw</a></h3>
+<p>The resolution before Reduce. Its graded second matrix is RelRel.</p><pre class="source" tabindex="0"><code>def raw := output A.R A.F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80653390b6cb88e5">
+<h3><a href="#d-80653390b6cb88e5">TopComb.ForestResolution.Presentation.minimal</a></h3>
+<p>The resolution after Reduce.</p><pre class="source" tabindex="0"><code>def minimal := reducedOutput A.R A.F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e31161128c3dafc">
+<h3><a href="#d-8e31161128c3dafc">TopComb.ForestResolution.Presentation.minimal_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem minimal_spec : Minimal A.minimal</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L66">Source · L66 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ForestResolution.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-e62d43545f43ec1f">
+<h3><a href="#d-e62d43545f43ec1f">TopComb.ForestResolution.Presentation.bounds</a></h3>
+<pre class="source" tabindex="0"><code>theorem bounds :
+    Nat.card A.raw.rel.Labels ≤ generators A.basis * Nat.card P ∧
+    Nat.card A.raw.syz.Labels ≤ generators A.basis * TowerSize.edges P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ForestResolution.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-af1ee1b43526ab69">
+<h3><a href="#d-af1ee1b43526ab69">TopComb.ForestResolution.Presentation.first_minimal</a></h3>
+<pre class="source" tabindex="0"><code>theorem first_minimal :
+    Cover A.raw.α ∧ ∀ s, LinearMap.ker (A.raw.p.app s).hom ≤ rad A.raw.R s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cba13fc37a86bc8f">
+<h3><a href="#d-cba13fc37a86bc8f">TopComb.ForestResolution.lifts</a></h3>
+<p>The two generator lifts and the lift on relations.</p><pre class="source" tabindex="0"><code>def lifts : Lifts S :=
+  liftData U.R.toGenerators V.raw W.raw V.reps.sectionMap W.reps.sectionMap
+    V.reps.section_spec W.reps.section_spec W.F.solve W.F.solved</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e96e7be45184e0b">
+<h3><a href="#d-3e96e7be45184e0b">TopComb.ForestResolution.corrected</a></h3>
+<p>Correct for the failure of the generator lifts to be a chain complex.</p><pre class="source" tabindex="0"><code>def corrected : Correction (lifts S U V W) :=
+  liftCorrection (lifts S U V W) W.F.solve W.F.solved</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c85ada5993c307fe">
+<h3><a href="#d-c85ada5993c307fe">TopComb.ForestResolution.piRep</a></h3>
+<p>Theorem 25(4), algebraic correctness for every such choice of representatives, scans and spanning forests.</p><pre class="source" tabindex="0"><code>theorem piRep : IsPiRep S (corrected S U V W).segment</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L94">Source · L94 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ForestResolution.lean#L171">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-3afec7e29d082f92">
+<h3><a href="#d-3afec7e29d082f92">TopComb.ForestResolution.homologyIso</a></h3>
+<p>The induced isomorphism is natural on the whole poset.</p><pre class="source" tabindex="0"><code>def homologyIso : (corrected S U V W).segment.homology ≅ S.homology :=
+  (corrected S U V W).homologyIso</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/TopComb/ForestResolution/Computation.lean#L98">Source · L98 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/lib/Audit/ForestResolution.lean#L177">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.ForestResolution.Reduce/">TopComb.ForestResolution.Reduce</a><a class="ref" href="../../modules/TopComb.TowerBases.Scan/">TopComb.TowerBases.Scan</a><a class="ref" href="../../modules/TopComb.TowerBases.Lift/">TopComb.TowerBases.Lift</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.ForestResolution.Tower/">TopComb.ForestResolution.Tower</a><a class="ref" href="../../modules/TopComb.TowerWork.Components/">TopComb.TowerWork.Components</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf">8c9d7bb</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/8c9d7bbdcd13f5369b41705d40a98f57a6ec5ebf/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
