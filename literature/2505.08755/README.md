@@ -16,8 +16,10 @@ filtered graph, second terms of resolutions from its cycles, and the lifts of th
 systems on spanning forests. Theorems 22, 24, 37, 45, 51, 54 and 57, Propositions 4, 20, 21, 46, 47,
 48 and 50, Remark 19, and the parts of Theorem 25 on the computed matrices, their minimality and the
 numbers of their columns. In place of the running times in Theorem 25 there are bounds for counts of
-specified operations, from the decoding of the lists to the output, including graph searches, sparse
-products and an elementary Reduce. The statements on towers are proved over every field of
+specified operations in a model with unit-cost indexed tables and field operations, from the Hasse
+arcs and the lists to the output, including the linear extension, decoding, graph searches, storage
+of the sparse matrices, and Reduce by square matrix products at every exponent above the arithmetic
+circuit exponent of matrix multiplication. The statements on towers are proved over every field of
 characteristic two, Theorem 22 over every field.
 
 Formalization: TopComb library.
@@ -66,6 +68,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Theorem 25 (3), column elimination | `TopComb.TowerAlgorithm.computed` | proved-weaker | Column elimination at each grade retains exactly the columns of the minimal second matrix, and the count through this reduction is at most 59 N³ t⁴. |
 | Theorem 25 (4), complete count | `TopComb.TowerAlgorithm.assembly` | proved-weaker | For every linear extension of the grades and every order of the incoming records, one computation decodes the lists, finds the spanning forests by graph search, evaluates the sparse systems and gives a projective implicit representation, with at most 146 N² t operations. |
 | Theorem 25 (4), existence of the orders | `TopComb.TowerAlgorithm.tower` | proved-weaker | In every degree there are a linear extension of the grades and orders of the incoming records for which the complete count holds. |
+| Theorem 25, linear extension | `TopComb.TowerOrder.sort_spec` | proved-weaker | From the Hasse arcs, given in any order, the queue algorithm of Kahn computes a linear extension of the grades with 9 t₀ + 12 t₁ table and queue operations, including the construction of the adjacency and indegree tables. |
+| Theorem 25 (1), with ordering and storage | `TopComb.TowerRuntime.presentation` | proved-weaker | For a tower of dimension at most d, the computed first matrix is minimal with at most n t₀ columns, and the count from the Hasse arcs and the lists, including the linear extension and the indexed tables of simplex keys and edge events, is at most (3(d+1)² + 11(d+1) + 80) N t. |
+| Theorem 25 (2), with ordering and storage | `TopComb.TowerRuntime.resolution` | proved-weaker | The two matrices form a projective resolution up to the second term with at most n t₀ and n t₁ columns, and the count through RelRel, including the linear extension and the indexed tables, is at most 109 N² t in every dimension. |
+| Theorem 25 (4), with ordering and storage | `TopComb.TowerRuntime.pirep` | proved-weaker | The lifts read from the sparse arrays agree with the lifts and the correction term of the projective implicit representation, and the complete count, including the linear extension, the indexed tables and the storage of all matrices, is at most 307 N² t. |
+| Theorem 25 (3), reduction by square products | `TopComb.FastReduction.reduction` | proved-weaker | For every ω > 2, the tiled column elimination retains exactly the columns of the minimal second matrix, with at most (53 + c(ω)) N^ω t^(ω+1) operations, c(ω) depending only on ω, when a square product of side b is charged b^ω. |
+| Theorem 25 (3), seven-product program | `TopComb.TowerRuntime.subcubic` | proved-weaker | With the square products evaluated by the recursive seven-product program and all its field operations counted, the minimal second matrix is computed with at most 1595 N^ω₀ t^(ω₀+1) operations, where ω₀ = log₂ 7 < 2.808. |
+| Theorem 25 (3), exponent of matrix multiplication | `TopComb.TowerRuntime.reduction` | proved-weaker | For every a larger than the arithmetic circuit exponent ω of square matrix multiplication over the field, the minimal second matrix is computed with at most c N^a t^(a+1) operations, with c depending only on the field and a, when each square product is charged the least number of gates of a circuit computing it. |
+| Theorem 25 (3), ω plus ε | `TopComb.TowerRuntime.minimal` | proved-weaker | The same bound holds with the exponent ω + ε for every ε > 0, without assuming that the infimum ω is attained. |
+| Section 4.3, the exponent ω | `TopComb.TowerRuntime.bounds` | proved | The arithmetic circuit exponent of square matrix multiplication over any field satisfies 2 ≤ ω < 2.808. |
 
 ## Proof locations and audits
 
@@ -105,6 +116,15 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.TowerAlgorithm.computed` | [Lean file](../../lib/TopComb/TowerAlgorithm/Computed.lean) | [Audit](../../lib/Audit/TowerAlgorithm.lean) |
 | `TopComb.TowerAlgorithm.assembly` | [Lean file](../../lib/TopComb/TowerAlgorithm/Algorithm.lean) | [Audit](../../lib/Audit/TowerAlgorithm.lean) |
 | `TopComb.TowerAlgorithm.tower` | [Lean file](../../lib/TopComb/TowerAlgorithm/Algorithm.lean) | [Audit](../../lib/Audit/TowerAlgorithm.lean) |
+| `TopComb.TowerOrder.sort_spec` | [Lean file](../../lib/TopComb/TowerOrder/Main.lean) | [Audit](../../lib/Audit/TowerOrder.lean) |
+| `TopComb.TowerRuntime.presentation` | [Lean file](../../lib/TopComb/TowerRuntime/Matrices.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
+| `TopComb.TowerRuntime.resolution` | [Lean file](../../lib/TopComb/TowerRuntime/Matrices.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
+| `TopComb.TowerRuntime.pirep` | [Lean file](../../lib/TopComb/TowerRuntime/Assembly.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
+| `TopComb.FastReduction.reduction` | [Lean file](../../lib/TopComb/FastReduction/Tower.lean) | [Audit](../../lib/Audit/FastReduction.lean) |
+| `TopComb.TowerRuntime.subcubic` | [Lean file](../../lib/TopComb/TowerRuntime/Reduction.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
+| `TopComb.TowerRuntime.reduction` | [Lean file](../../lib/TopComb/TowerRuntime/Theorem.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
+| `TopComb.TowerRuntime.minimal` | [Lean file](../../lib/TopComb/TowerRuntime/Theorem.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
+| `TopComb.TowerRuntime.bounds` | [Lean file](../../lib/TopComb/TowerRuntime/Exponent.lean) | [Audit](../../lib/Audit/TowerRuntime.lean) |
 
 ## Differences from the paper
 
@@ -120,15 +140,27 @@ The algorithm is given by its mathematical steps: representatives of the active 
 scan of the candidate relations, spanning forests, the fundamental cycles of the other edges, and a
 leaf order. The theorems hold for every linear extension of the grades, every order of the
 candidates and every choice of forests and representatives. Component labels and spanning forests
-come from depth-first searches in place of union–find structures, and dictionaries are tables with
-one unit per read or update. The construction of a linear extension, the allocation of tables and
-constant-time access to memory are not counted.
+come from depth-first searches in place of union–find structures. The linear extension is computed
+from the Hasse arcs by the queue algorithm of Kahn. Dictionaries are direct-address tables over a
+reserved range of (n+2)^(d+1) uninitialized slots with validated hints, at most five probes per
+lookup, and simplex keys are packed vertex numbers. The vertices are numbered by the encoding, and
+conversion of external identifiers is not counted.
 
-The running times in Theorem 25 are replaced by bounds for counts of specified operations: label
-comparisons and table operations in the decoding, visits of records in the scans and searches,
-operations of the sparse products and of the leaf substitution, and nonzero entries written. For
-Reduce a dense reduction of a matrix of side r is charged r^ω; a column elimination is verified with
-at most 6r³ operations per grade, which gives the printed bound for ω = 3.
+The running times in Theorem 25 are replaced by bounds for counts of specified operations, with unit
+cost for word operations, table reads and writes and field operations: the linear extension, label
+comparisons and table operations in the decoding, visits of records in the scans and searches, the
+initialization and use of the sparse buffers, operations of the sparse products and of the leaf
+substitution, the formation of the principal matrices of Reduce, and nonzero entries written. The
+counts are charges proved for the specified steps; the leaf orders and some witnesses are given by
+existence, with their construction charged, and no implementation on a machine model is analyzed.
+
+For Reduce, the columns of each principal matrix are eliminated in the paper’s order by recursive
+panels of square products. The exponent ω is the infimum of the exponents a for which some C bounds
+the least number of gates of an arithmetic circuit computing the product of two b × b matrices, as
+functions of their entries, by C b^a for all b. The bound holds for every exponent above ω, with
+circuits of least size that are not constructed. An explicit seven-product program gives the
+exponent log₂ 7 with all operations counted. The value ω < 2.373 cited in the paper is not proved;
+the proof gives ω < 2.808.
 
 The count for (1) holds for towers of dimension at most d with a factor depending on d, and has no
 factor α(n). The other counts hold in every dimension, since the 2^w − 1 nonempty faces of a simplex
@@ -150,8 +182,9 @@ Proposition 48 is stated with explicit constants: the second term of a minimal r
 
 ## Not formalized
 
-- The running times of Theorems 25 and 57 in a machine model with constant-time access to memory,
-  the construction of a linear extension, and a matrix reduction in time O(s^ω) for ω below 3.
+- Running times of Theorems 25 and 57 for an implementation on a machine model, with the leaf orders
+  computed and the circuits for the square products constructed, and the bound ω < 2.373 cited for
+  Reduce.
 - Theorem 58 in Appendix D on a presentation of the homology of a projective implicit
   representation.
 - Projective resolutions beyond the second term, the cited Propositions 12 and 17 for complete

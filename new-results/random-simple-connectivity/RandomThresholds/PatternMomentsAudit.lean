@@ -1,0 +1,14 @@
+import RandomThresholds.PatternMoments
+
+#print axioms RandomThresholds.PatternMoments.labelMap
+#print axioms RandomThresholds.PatternMoments.classMap
+#print axioms RandomThresholds.PatternMoments.classEmbedding
+#print axioms RandomThresholds.PatternMoments.labelMap_factor
+#print axioms RandomThresholds.PatternMoments.test_count_factor
+#print axioms RandomThresholds.PatternMoments.patternFiberEquiv
+#print axioms RandomThresholds.PatternMoments.patternFiber_card
+#print axioms RandomThresholds.PatternMoments.labelTestCount
+#print axioms RandomThresholds.PatternMoments.classTestCount
+#print axioms RandomThresholds.PatternMoments.labelTestCount_eq
+#print axioms RandomThresholds.PatternMoments.patternWeight
+#print axioms RandomThresholds.PatternMoments.grouped_test_weight

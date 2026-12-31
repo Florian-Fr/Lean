@@ -1,0 +1,6 @@
+import RandomThresholds.LMLowerExact
+open RandomThresholds
+#print axioms RandomThresholds.lm_sharp_lower
+#print RandomThresholds.LMLowerThreshold
+#print RandomThresholds.lmCritical
+#check RandomThresholds.lm_sharp_lower

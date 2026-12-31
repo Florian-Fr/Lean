@@ -1,0 +1,49 @@
+import RandomThresholds.AugmentedWitness
+
+open RandomThresholds.AugmentedWitness
+
+#print axioms poleAdj
+#print axioms augmented
+#print axioms extended
+#print axioms pole
+#print axioms state
+#print axioms statesInto
+#print axioms pole_ne_state
+#print axioms inr_mem_extended
+#print axioms extended_eq_univ
+#print axioms pole_weight
+#print axioms freeWeight_eq_role
+#print axioms restrictedEdges
+#print axioms liftedEdges
+#print axioms restrictedEdges_map
+#print axioms liftedEdges_count
+#print axioms liftedEdges_subset
+#print axioms liftedEdges_no_pole
+#print axioms exposed_has_pole
+#print axioms exposed_lifted_disjoint
+#print axioms root_cap_adj
+#print axioms liftedEdges_empty_iff
+#print axioms strict_role_overlap
+#print axioms role_union
+#print axioms role_disjoint
+#print axioms roleWeight_sum
+#print axioms weight_full_eq
+#print axioms makeBlock
+#print axioms makeBlock_vertices
+#print axioms makeBalancedTemplate
+#print axioms poleEdge_exposed
+#print axioms actual_edge_partition
+#print axioms full_augmented_edgeCount
+#print axioms test_edge_count_of_Euler
+#print axioms roleStates_card
+#print axioms state_weight
+#print axioms role_weight_pos
+#print axioms weight_pair_states
+#print axioms role_no_state_edge
+#print axioms weight_remove_state
+#print axioms role_root_neighbor
+#print axioms weight_union_interior
+#print axioms roleStates_pair
+#print axioms root_state_weight
+#print axioms role_interior_connected
+#print axioms balancedOfCap

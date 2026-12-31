@@ -1,0 +1,49 @@
+import RandomThresholds.LocalGlobalCollarDegree
+
+open RandomThresholds.LocalGlobal
+
+#print axioms homeoOfSameFibers
+#print axioms homeoOfSameFibers_apply
+#print axioms markedSphereHomeo
+#print axioms reMarkDisk
+#print axioms reMarkDisk_boundary
+#print axioms reMarkDisk_norm
+#print axioms continuous_radialCollar
+#print axioms radialCollar_norm
+#print axioms radialCollar_injective
+#print axioms range_radialCollar
+#print axioms continuous_radialInner
+#print axioms radialInner_injective
+#print axioms range_radialInner
+#print axioms ThreePiece.allMap_sameFibers
+#print axioms ThreePiece.homeo
+#print axioms ThreePiece.homeo_left
+#print axioms RimGluing.actualThreePiece
+#print axioms radialThreePiece
+#print axioms DiskDomain.outsideGenerators_faces
+#print axioms DiskDomain.outsideGenerators_card_three
+#print axioms DiskDomain.genRegionHomeo
+#print axioms DiskDomain.genRegion_triangles
+#print axioms DiskDomain.genRegion_dimension_two
+#print axioms DiskDomain.outside_cover
+#print axioms DiskDomain.outside_inter_hull
+#print axioms DiskDomain.outer_edge_in_exterior
+#print axioms DiskDomain.rim_face
+#print axioms DiskDomain.domainRimHomeo
+#print axioms DiskDomain.domainRimHomeo_val
+#print axioms DiskDomain.ActualSubdisk.outsideRim_label
+#print axioms DiskDomain.ActualSubdisk.outsideRim_face
+#print axioms DiskDomain.ActualSubdisk.exteriorMap_range
+#print axioms DiskDomain.ActualSubdisk.oldSubdiskMap_range
+#print axioms DiskDomain.ActualSubdisk.oldSubdiskMap_onRim
+#print axioms DiskDomain.ActualSubdisk.subDrawing
+#print axioms DiskDomain.ActualSubdisk.replacementGluing
+#print axioms DiskDomain.ActualSubdisk.replacement_left_rim
+#print axioms DiskDomain.ActualSubdisk.replacement_right_rim
+#print axioms DiskDomain.ActualSubdisk.exists_replacementHomeo
+#print axioms DiskDomain.ActualSubdisk.replacement_area_count
+#print axioms same_level_coface_count
+#print axioms vertical_coface_count
+#print axioms diagonal_coface_count
+#print axioms cross_level_coface_count
+#print axioms cylinder_coface_count

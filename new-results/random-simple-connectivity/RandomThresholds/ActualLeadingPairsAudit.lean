@@ -1,0 +1,18 @@
+import RandomThresholds.ActualLeadingPairs
+
+#print axioms RandomThresholds.ActualLeadingPairs.runAdmissible_mono
+#print axioms RandomThresholds.ActualLeadingPairs.runLabels_append
+#print axioms RandomThresholds.ActualLeadingPairs.runTests_append
+#print axioms RandomThresholds.ActualLeadingPairs.runAdmissible_append
+#print axioms RandomThresholds.ActualLeadingPairs.runLabels_members
+#print axioms RandomThresholds.ActualLeadingPairs.runTests_members
+#print axioms RandomThresholds.ActualLeadingPairs.ofFn_admissible
+#print axioms RandomThresholds.ActualLeadingPairs.roots_from_vertices
+#print axioms RandomThresholds.ActualLeadingPairs.interiors_from_vertices
+#print axioms RandomThresholds.ActualLeadingPairs.actualRun
+#print axioms RandomThresholds.ActualLeadingPairs.fixedRoot
+#print axioms RandomThresholds.ActualLeadingPairs.actualRun_admissible
+#print axioms RandomThresholds.ActualLeadingPairs.actualRun_tests
+#print axioms RandomThresholds.ActualLeadingPairs.actualPair_admissible
+#print axioms RandomThresholds.ActualLeadingPairs.actualPath_in_forest
+#print axioms RandomThresholds.ActualLeadingPairs.actual_leading_pair

@@ -1,0 +1,33 @@
+import RandomThresholds.LocalGlobalHullHomology
+import RandomThresholds.LocalGlobalCollarLoss
+
+open RandomThresholds.LocalGlobal
+
+#print axioms TriangleIncidence.component_eq_of_mem
+#print axioms TriangleIncidence.component_dualConnected
+#print axioms TriangleIncidence.components_pairwise_disjoint
+#print axioms TriangleIncidence.components_biUnion
+#print axioms TriangleIncidence.components_card_sum
+#print axioms TriangleIncidence.no_adj_between_components
+#print axioms TriangleIncidence.component_boundary_subset
+#print axioms TriangleIncidence.component_boundaries_disjoint
+#print axioms TriangleIncidence.components_boundary_biUnion
+#print axioms TriangleIncidence.components_perimeter_sum
+#print axioms TriangleIncidence.complementary_component_exit
+#print axioms TriangleIncidence.component_complement_connected
+#print axioms TriangleIncidence.complementary_component_boundary_subset
+#print axioms TriangleIncidence.hullData
+#print axioms DiskDomain.fan_reachable_avoiding
+#print axioms DiskDomain.outsideComponent_fan_mem
+#print axioms DiskDomain.diskHull
+#print axioms DiskDomain.diskHull_old
+#print axioms DiskDomain.diskHull_hole_old_proper
+#print axioms DiskDomain.diskHull_hole_cycle
+#print axioms DiskDomain.diskHull_outer_cycle
+#print axioms DiskDomain.evenEdges_lift
+#print axioms DiskDomain.old_boundary_minimal_even
+#print axioms DiskDomain.even_edges_fill_in_hull
+#print axioms DiskDomain.even_edges_fill_in_old_bond
+
+#print axioms approx_region_bound
+#print axioms local_to_global_with_collar

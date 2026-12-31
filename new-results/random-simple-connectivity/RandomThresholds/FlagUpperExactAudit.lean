@@ -1,0 +1,7 @@
+import RandomThresholds.FlagUpperExact
+#print RandomThresholds.FlagUpperThreshold
+#print RandomThresholds.flagCritical
+#print axioms RandomThresholds.flagCritical_cube
+#print axioms RandomThresholds.actual_root_composition
+#print axioms RandomThresholds.flag_sharp_upper
+#print axioms RandomThresholds.actual_irred_series_values

@@ -112,6 +112,8 @@ they continue, and lists what is not formalized.
 | [`new-results/random-complex-torsion`](new-results/random-complex-torsion/) | Torsion in the homology of random simplicial complexes | `randomComplexTorsion` | `lib/` |
 | [`new-results/heawood-inequalities`](new-results/heawood-inequalities/) | Higher-dimensional Heawood inequalities and ranks of partial matrices | `heawoodInequalities` | `lib/` |
 | [`new-results/topological-hedetniemi`](new-results/topological-hedetniemi/) | Counterexamples to the topological Hedetniemi conjecture | `topologicalHedetniemi` | `lib/` |
+| [`new-results/evasiveness-four-fifths`](new-results/evasiveness-four-fifths/) | A four-fifths lower bound for the query complexity of monotone graph properties | `evasivenessFourFifths` | `lib/` |
+| [`new-results/random-simple-connectivity`](new-results/random-simple-connectivity/) | Sharp thresholds for simple connectivity of random complexes | `randomThresholds` | `lib/` |
 
 ## The library
 
@@ -120,7 +122,7 @@ everything that is not specific to one package, such as equivariant topology and
 theory, PL topology and PL manifolds, obstruction theory, convex geometry, simplicial complexes, the
 Z/2-index, singular and mod-2 cohomology, and Skopenkov's theorem on the removal of `r`-fold
 intersections. This release contains the part of the library that the papers, books and new results
-above and the catalogue use, and further modules: 13,434 modules, about 3,527,000 lines, plus 201
+above and the catalogue use, and further modules: 14,025 modules, about 4,057,000 lines, plus 201
 modules vendored from the PaperLib library of
 [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)
 (`lib/Vendor/PaperLib`), 291 modules vendored from

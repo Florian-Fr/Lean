@@ -1,0 +1,15 @@
+import RandomThresholds.PermutationCover
+
+#print axioms RandomThresholds.PermutationCover.liftTriple_nonneg
+#print axioms RandomThresholds.PermutationCover.transport_reverse
+#print axioms RandomThresholds.PermutationCover.liftTriple_swap
+#print axioms RandomThresholds.PermutationCover.liftTriple_tail_swap
+#print axioms RandomThresholds.PermutationCover.centered_to_full_rayleigh
+#print axioms RandomThresholds.PermutationCover.base_link_rayleigh
+#print axioms RandomThresholds.PermutationCover.liftEdge_eq
+#print axioms RandomThresholds.PermutationCover.lift_vertexWeight
+#print axioms RandomThresholds.PermutationCover.lift_rowMean
+#print axioms RandomThresholds.PermutationCover.lift_link_norm
+#print axioms RandomThresholds.PermutationCover.lift_link_energy
+#print axioms RandomThresholds.PermutationCover.lift_link_rayleigh
+#print axioms RandomThresholds.PermutationCover.finite_transport_section

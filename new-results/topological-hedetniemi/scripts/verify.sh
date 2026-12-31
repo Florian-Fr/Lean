@@ -17,7 +17,10 @@ echo "Replaying the library modules of this package through Lean's kernel"
 # `TopologicalHedetniemi` only re-exports imports and has no declarations of its own, so it is
 # skipped.
 lake env bash -euo pipefail -c '
-  (cd ../../lib && find TopComb/Hedetniemi -type f -name "*.lean") |
+  (cd ../../lib && { find TopComb/Hedetniemi TopComb/LoopHomology TopComb/GraphPowers \
+      TopComb/KTheory/StructuredIndex TopComb/EquivariantHomotopy/DegreeCongruences \
+      -type f -name "*.lean"; ls TopComb/Index/JoinProductIndex.lean TopComb/Index/OpenUnion.lean \
+      TopComb/Index/Products/DiagonalHeight.lean; }) |
     sed -e "s/\.lean$//" -e "s|/|.|g" | LC_ALL=C sort |
     xargs -n 1 -P "${REPLAY_JOBS:-1}" "${LEANCHECKER:-leanchecker}" -v
 '

@@ -1,0 +1,4 @@
+import RandomThresholds.PlanarEnumerationFamilyParentRel
+open RandomThresholds.PlanarEnumeration
+#print axioms valid_family_nodup
+#print axioms family_parent_rel

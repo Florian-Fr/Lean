@@ -1,0 +1,9 @@
+import RandomThresholds.WitnessCounting
+
+#print axioms RandomThresholds.WitnessCounting.test_count
+#print axioms RandomThresholds.WitnessCounting.labellings_card
+#print axioms RandomThresholds.WitnessCounting.leadingWeight_split
+#print axioms RandomThresholds.WitnessCounting.descFactorial_scaled_tendsto
+#print axioms RandomThresholds.WitnessCounting.leadingWeight_tendsto
+#print axioms RandomThresholds.WitnessCounting.leading_type_sum
+#print axioms RandomThresholds.WitnessCounting.total_leading_weight_tendsto

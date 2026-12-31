@@ -1,0 +1,20 @@
+import RandomThresholds.ActualWitnessPaths
+
+#print axioms RandomThresholds.ActualWitnessPaths.SlotsA
+#print axioms RandomThresholds.ActualWitnessPaths.SlotsB
+#print axioms RandomThresholds.ActualWitnessPaths.SlotsD
+#print axioms RandomThresholds.ActualWitnessPaths.slotEquivA
+#print axioms RandomThresholds.ActualWitnessPaths.slotEquivB
+#print axioms RandomThresholds.ActualWitnessPaths.slotEquivD
+#print axioms RandomThresholds.ActualWitnessPaths.stateMap
+#print axioms RandomThresholds.ActualWitnessPaths.stateSlot
+#print axioms RandomThresholds.ActualWitnessPaths.blockMap
+#print axioms RandomThresholds.ActualWitnessPaths.blockMap_interior_disjoint
+#print axioms RandomThresholds.ActualWitnessPaths.blockTests
+#print axioms RandomThresholds.ActualWitnessPaths.blockTests_card
+#print axioms RandomThresholds.ActualWitnessPaths.blockTests_disjoint
+#print axioms RandomThresholds.ActualWitnessPaths.candidateTests
+#print axioms RandomThresholds.ActualWitnessPaths.candidateTests_card
+#print axioms RandomThresholds.ActualWitnessPaths.pathTests
+#print axioms RandomThresholds.ActualWitnessPaths.actual_path_first_moment
+#print axioms RandomThresholds.ActualWitnessPaths.actual_path_first_moment_tendsto

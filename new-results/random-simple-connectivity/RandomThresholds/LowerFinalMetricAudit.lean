@@ -1,0 +1,15 @@
+import RandomThresholds.LowerFinalMetric
+open RandomThresholds
+#print axioms RandomThresholds.LowerMetricParameters
+#print axioms RandomThresholds.LowerMetricParameters.flagC
+#print axioms RandomThresholds.LowerMetricParameters.lmC
+#print axioms RandomThresholds.LowerMetricParameters.flagRootSize
+#print axioms RandomThresholds.LowerMetricParameters.lmRootSize
+#print axioms RandomThresholds.LowerMetricParameters.FlagOK
+#print axioms RandomThresholds.LowerMetricParameters.LMOK
+#print axioms RandomThresholds.flag_good_terminal_root_compress
+#print axioms RandomThresholds.lm_good_terminal_root_compress
+#print axioms RandomThresholds.flagMetricParameters
+#print axioms RandomThresholds.lmMetricParameters
+#print axioms RandomThresholds.flag_metric_schedule
+#print axioms RandomThresholds.lm_metric_schedule

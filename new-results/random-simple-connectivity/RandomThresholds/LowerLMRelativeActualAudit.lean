@@ -1,0 +1,7 @@
+import RandomThresholds.LowerLMRelativeActual
+open RandomThresholds
+#print axioms RandomThresholds.lm_strict_firstRole_mass
+#print axioms RandomThresholds.lm_good_terminal_cover_cutoff
+#print axioms RandomThresholds.lm_good_terminal_edge_nonempty
+#print axioms RandomThresholds.lm_small_actual_bad_vanish
+#print axioms RandomThresholds.lm_near_actual_bad_vanish

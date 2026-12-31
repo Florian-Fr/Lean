@@ -1,0 +1,20 @@
+import RandomThresholds.RootedWitnessBalance
+
+#print axioms RandomThresholds.RootedWitnessBalance.coneGraph_minor
+#print axioms RandomThresholds.RootedWitnessBalance.coneGraph_edge_lower
+#print axioms RandomThresholds.RootedWitnessBalance.external_component_neighbors
+#print axioms RandomThresholds.RootedWitnessBalance.strict_induced_planar
+#print axioms RandomThresholds.RootedWitnessBalance.rooted_balance_from_edge_partition
+#print axioms RandomThresholds.RootedWitnessBalance.card_freeVertices
+#print axioms RandomThresholds.RootedWitnessBalance.card_rootEdges
+#print axioms RandomThresholds.RootedWitnessBalance.card_exposureFrom
+#print axioms RandomThresholds.RootedWitnessBalance.disjoint_root_exposure
+#print axioms RandomThresholds.RootedWitnessBalance.disjoint_exposure
+#print axioms RandomThresholds.RootedWitnessBalance.card_exposedEdges
+#print axioms RandomThresholds.RootedWitnessBalance.freeWeight_eq
+#print axioms RandomThresholds.RootedWitnessBalance.exposed_subset_edges
+#print axioms RandomThresholds.RootedWitnessBalance.rooted_overlap_balance
+#print axioms RandomThresholds.RootedWitnessBalance.four_connected_sphere_of_no_missing_triangles
+#print axioms RandomThresholds.RootedWitnessBalance.capped_mem_iff
+#print axioms RandomThresholds.RootedWitnessBalance.capped_no_missing_triangles
+#print axioms RandomThresholds.RootedWitnessBalance.capped_four_connected

@@ -1,0 +1,3 @@
+import RandomThresholds.LowerLMRootActual
+open RandomThresholds
+#print axioms RandomThresholds.lm_root_population_strict

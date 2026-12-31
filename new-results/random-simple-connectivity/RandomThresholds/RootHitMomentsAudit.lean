@@ -1,0 +1,20 @@
+import RandomThresholds.RootHitMoments
+
+#print axioms RandomThresholds.RootHitMoments.usedStates
+#print axioms RandomThresholds.RootHitMoments.usedStates_card
+#print axioms RandomThresholds.RootHitMoments.hitPathCount
+#print axioms RandomThresholds.RootHitMoments.avoidPathCount
+#print axioms RandomThresholds.RootHitMoments.pathCount_split
+#print axioms RandomThresholds.RootHitMoments.permuteCandidate
+#print axioms RandomThresholds.RootHitMoments.permutePool
+#print axioms RandomThresholds.RootHitMoments.blockMap_permute
+#print axioms RandomThresholds.RootHitMoments.pathTests_permute
+#print axioms RandomThresholds.RootHitMoments.usedStates_permute
+#print axioms RandomThresholds.RootHitMoments.pair_weight_permute
+#print axioms RandomThresholds.RootHitMoments.hitPairWeight
+#print axioms RandomThresholds.RootHitMoments.hitPairWeight_permute
+#print axioms RandomThresholds.RootHitMoments.hitPairWeight_constant
+#print axioms RandomThresholds.RootHitMoments.hitPairWeight_total_le
+#print axioms RandomThresholds.RootHitMoments.hitPairWeight_le
+#print axioms RandomThresholds.RootHitMoments.hit_second_moment
+#print axioms RandomThresholds.RootHitMoments.hit_second_moment_le

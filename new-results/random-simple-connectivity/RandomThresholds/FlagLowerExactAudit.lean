@@ -1,0 +1,6 @@
+import RandomThresholds.FlagLowerExact
+open RandomThresholds
+#print axioms RandomThresholds.flag_sharp_lower
+#print RandomThresholds.FlagLowerThreshold
+#print RandomThresholds.flagCritical
+#check RandomThresholds.flag_sharp_lower

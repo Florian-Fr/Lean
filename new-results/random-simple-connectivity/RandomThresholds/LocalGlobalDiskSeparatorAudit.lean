@@ -1,0 +1,49 @@
+import RandomThresholds.LocalGlobalDiskSeparator
+
+open RandomThresholds.LocalGlobal
+
+#print axioms TriangleIncidence.boundary_iff_incidentPair
+#print axioms TriangleIncidence.boundary_xor
+#print axioms TriangleIncidence.projectedBoundary_injOn
+#print axioms TriangleIncidence.exists_boundary_eq_of_even
+#print axioms TriangleIncidence.even_subset_of_dual_bond
+#print axioms edgeLabel_injective
+#print axioms edgeFamilyGraph_two_le_degree
+#print axioms edgeFamilyGraph_exists_cycle
+#print axioms walkLabels_subset
+#print axioms walkLabels_parity
+#print axioms minimal_even_family_is_cycle
+#print axioms simplex_dual_bond_is_cycle
+#print axioms DiskDomain.fan_injective
+#print axioms DiskDomain.spoke_injective
+#print axioms DiskDomain.capped_triangles
+#print axioms DiskDomain.capped_edges
+#print axioms DiskDomain.capped_triangle_count
+#print axioms DiskDomain.capped_edge_count
+#print axioms DiskDomain.capped_degree_lift
+#print axioms DiskDomain.capped_degree_spoke
+#print axioms DiskDomain.capped_degree_closed
+#print axioms DiskDomain.capped_euler
+#print axioms DiskDomain.realization_contractible
+#print axioms DiskDomain.primal_connected
+#print axioms DiskDomain.disk_hZero
+#print axioms DiskDomain.capped_primal_connected
+#print axioms faceIndicator_of_support
+#print axioms bdFace_mod2
+#print axioms bd_faceIndicator_apply
+#print axioms DiskDomain.two_cycle_zero
+#print axioms DiskDomain.bd_triangles_eq_indicator
+#print axioms DiskDomain.boundary_empty_implies_empty
+#print axioms DiskDomain.boundary_injective
+#print axioms DiskDomain.bd_even_edges_zero
+#print axioms DiskDomain.even_edges_fill
+#print axioms DiskDomain.exists_fundamental_even
+#print axioms DiskDomain.exists_even_projection
+#print axioms DiskDomain.disk_projectedBoundary_injOn
+#print axioms DiskDomain.disk_euler
+#print axioms DiskDomain.capped_degree_lift_subset
+#print axioms DiskDomain.capped_degree_spoke_subset
+#print axioms DiskDomain.capped_boundary_lift
+#print axioms DiskDomain.fan_reachable
+#print axioms DiskDomain.capped_dual_connected
+#print axioms DiskDomain.exists_capped_balanced_tree

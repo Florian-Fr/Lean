@@ -1,0 +1,11 @@
+import RandomThresholds.UpperPathMoments
+
+#print axioms RandomThresholds.UpperPathMoments.pathCount_power
+#print axioms RandomThresholds.UpperPathMoments.pathCount_moment
+#print axioms RandomThresholds.UpperPathMoments.pathCount_variance
+#print axioms RandomThresholds.UpperPathMoments.rootAggregate_moment
+#print axioms RandomThresholds.UpperPathMoments.rootAggregate_memLp
+#print axioms RandomThresholds.UpperPathMoments.rootAggregate_variance
+#print axioms RandomThresholds.UpperPathMoments.many_positive_roots
+#print axioms RandomThresholds.UpperPathMoments.deterministic_many_positive_roots
+#print axioms RandomThresholds.UpperPathMoments.positive_root_lower_tail

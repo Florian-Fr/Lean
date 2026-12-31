@@ -1,0 +1,37 @@
+import RandomThresholds.LocalGlobalBaryRestore
+open RandomThresholds.LocalGlobal
+#print axioms WeakDrawnDisk.protectionGluing
+#print axioms WeakDrawnDisk.protectionHomeo
+#print axioms WeakDrawnDisk.protection_edge_class
+#print axioms WeakDrawnDisk.protection_outer_face
+#print axioms WeakDrawnDisk.protection_boundary_exact
+#print axioms WeakDrawnDisk.protectedDomain
+#print axioms WeakDrawnDisk.protectedDomain_area
+#print axioms WeakDrawnDisk.protectedDomain_inducedRim
+#print axioms WeakDrawnDisk.protectedDrawing
+#print axioms WordDrawing.restore_arc
+#print axioms WordDrawing.restore_closed_arc
+#print axioms edgeWord_reverse_full
+#print axioms capDomain
+#print axioms capDomain_area
+#print axioms capDomain_inducedRim
+#print axioms capDomainLabel_boundary
+#print axioms multiCapComplex
+#print axioms multiCap_base_simplicial
+#print axioms multiCap_map_simplicial
+#print axioms multiCapDrawing
+#print axioms multiCapDrawing_area
+#print axioms multiCap_wordDrawing
+#print axioms fullEdgeWord_adjacent
+#print axioms circleOfLoop
+#print axioms circleOfLoop_word
+#print axioms circleOfLoop_null
+#print axioms shortNull_wordDrawing
+#print axioms baryWord_eq_edgeWord
+#print axioms baryPath_length
+#print axioms baryWord_null
+#print axioms baryWord_reverse
+#print axioms bary_shortDrawing
+#print axioms capBaryWord_first_edge
+#print axioms capBaryWord_reverse
+#print axioms bary_restore

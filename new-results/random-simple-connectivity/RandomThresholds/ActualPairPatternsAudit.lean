@@ -1,0 +1,22 @@
+import RandomThresholds.ActualPairPatterns
+
+#print axioms RandomThresholds.ActualPairPatterns.fieldWeight
+#print axioms RandomThresholds.ActualPairPatterns.poolEquiv
+#print axioms RandomThresholds.ActualPairPatterns.roleLabels
+#print axioms RandomThresholds.ActualPairPatterns.roleLabelsEquiv
+#print axioms RandomThresholds.ActualPairPatterns.pairRaw
+#print axioms RandomThresholds.ActualPairPatterns.pairRaw_admissible
+#print axioms RandomThresholds.ActualPairPatterns.pairRawEquiv
+#print axioms RandomThresholds.ActualPairPatterns.leftStateSlot
+#print axioms RandomThresholds.ActualPairPatterns.rightStateSlot
+#print axioms RandomThresholds.ActualPairPatterns.leftBlockSlot
+#print axioms RandomThresholds.ActualPairPatterns.rightBlockSlot
+#print axioms RandomThresholds.ActualPairPatterns.leftStateSlot_label
+#print axioms RandomThresholds.ActualPairPatterns.rightStateSlot_label
+#print axioms RandomThresholds.ActualPairPatterns.leftBlockSlot_label
+#print axioms RandomThresholds.ActualPairPatterns.rightBlockSlot_label
+#print axioms RandomThresholds.ActualPairPatterns.slotTests
+#print axioms RandomThresholds.ActualPairPatterns.slotTests_image
+#print axioms RandomThresholds.ActualPairPatterns.slotTests_card
+#print axioms RandomThresholds.ActualPairPatterns.actual_pair_grouped
+#print axioms RandomThresholds.ActualPairPatterns.actual_second_moment

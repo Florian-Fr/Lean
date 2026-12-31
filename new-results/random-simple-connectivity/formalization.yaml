@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp thresholds for simple connectivity of random complexes in Lean"
+  description: >-
+    The Linial-Meshulam random two-complex Y_2(n, c/sqrt(n)) is simply connected with high
+    probability for every fixed c > sqrt(27)/16 and not simply connected for every fixed
+    c < sqrt(27)/16, which settles Conjecture 1.3 of Luria and Peled (arXiv:1806.03351). The flag
+    complex of G(n, c n^(-1/3)) is simply connected with high probability for every fixed
+    c > (4/27)^(1/3) and not simply connected for every fixed c < (4/27)^(1/3). Below the thresholds
+    all but o(n^3) boundaries of absent triangles, respectively all but o(n^4 p^4) chordless squares,
+    are not nullhomotopic. The lower bounds count surface pieces in a quotient of the complex and use
+    the local-to-global isoperimetric theorem of Papasoglu; in the flag model only irreducible
+    triangulations count, whose growth constant 27/4 gives the threshold. The flag upper bound uses
+    spectral expansion of the vertex links.
+  authors:
+    - "AI coding agents under the direction of Florian Frick"
+  responsible_maintainers:
+    - "Florian Frick"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Sharp thresholds for simple connectivity of random complexes"
+    authors:
+      - "Florian Frick"
+    id: "unpublished"
+    type: "article"
+    year: 2026
+    location: "The results listed in README.md."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "../../lib"
+    relationship: "builds-on"
+    note: >-
+      The package requires TopComb for the Linial-Meshulam law and complex, induced copies in random
+      graphs, and the vendored PaperLib clique complexes and edge-path groups with the isomorphism to
+      the fundamental group of the geometric realization.
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: "builds-on"
+    note: "Geometric realizations of simplicial complexes and surface groups."
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+
+classification:
+  arxiv: ["math.PR", "math.AT", "math.CO"]
+
+status:
+  scope: >-
+    Theorems 2 and 3: the four threshold assertions for fixed constants on either side of
+    sqrt(27)/16 and (4/27)^(1/3), the subcritical assertions also in the stronger form of a
+    nontrivial fundamental group at some base point, and the assertions on nonnullhomotopic boundaries
+    of absent triangles and chordless squares; the remark after Theorem 3 on the random graph process.
+    Not formalized: the lemmas and propositions of Sections 2 to 6 in the form stated in the
+    manuscript, the cited results of other authors, and the decimal values of the constants.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - {declaration: RandomThresholds.sharp_random_simple_connectivity_thresholds, file: RandomThresholds/SharpSimpleConnectivity.lean, sorry_count: 0}
+    - {declaration: RandomThresholds.flag_sharp_upper, file: RandomThresholds/FlagUpperExact.lean, sorry_count: 0}
+    - {declaration: RandomThresholds.LMUpperExact.lm_sharp_upper, file: RandomThresholds/LMUpperExact.lean, sorry_count: 0}
+    - {declaration: RandomThresholds.flag_sharp_lower, file: RandomThresholds/FlagLowerExact.lean, sorry_count: 0}
+    - {declaration: RandomThresholds.lm_sharp_lower, file: RandomThresholds/LMLowerExact.lean, sorry_count: 0}
+    - {declaration: RandomThresholds.lm_all_but_negligible_triangles_nonnull, file: RandomThresholds/RootNonnullExact.lean, sorry_count: 0}
+    - {declaration: RandomThresholds.flag_all_but_negligible_squares_nonnull, file: RandomThresholds/RootNonnullExact.lean, sorry_count: 0}
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex and Claude Code"
+      tool_setup: >-
+        Lean 4 and Lake with the Mathlib and TauCeti caches; scripts/verify.sh runs the build, an
+        axiom audit and a kernel replay.
+  notes: "The Lean code was written by AI coding agents under the direction of Florian Frick."
+
+review:
+  status: agent-reviewed
+  notes: "The statements of the eleven declarations listed in README.md were compared with Theorems 2 and 3 and the remark after Theorem 3 of the manuscript. Audit.lean restates the statements, checks transitive axioms, and scripts/verify.sh replays the modules of the package through the kernel."
+fidelity:
+  divergences: >-
+    The parameter c n^(-1/2) or c n^(-1/3) is truncated to the interval [0, 1], which makes no
+    difference for n >= c^2 or n >= c^3. The subcritical assertions are also proved in the stronger
+    form that the fundamental group is nontrivial at some base point. "All but o(n^3)" and "all but
+    o(n^4 p^4)" are stated as: for every eta > 0 the probability that at least eta n^3, respectively
+    eta n^4 p^4, boundaries are nullhomotopic tends to 0. The supercritical assertion of Theorem 2,
+    the theorem of Luria and Peled, has an independent formal proof with finite disk witnesses, a
+    branching estimate and sprinkling. The supercritical assertion of Theorem 3 is proved for
+    (4/27)^(1/3) < c <= 1 and extended to c > 1 by the monotonicity in the remark after Theorem 3.
+
+alignment:
+  namespace: "RandomThresholds"
+  statements:
+    - {source: "Theorems 2 and 3, the four threshold assertions", lean: RandomThresholds.sharp_random_simple_connectivity_thresholds, module: RandomThresholds/SharpSimpleConnectivity.lean, status: proved}
+    - {source: "Theorem 3, simple connectivity above (4/27)^(1/3)", lean: RandomThresholds.flag_sharp_upper, module: RandomThresholds/FlagUpperExact.lean, status: proved}
+    - {source: "Theorem 2, simple connectivity above sqrt(27)/16 (Luria and Peled)", lean: RandomThresholds.LMUpperExact.lm_sharp_upper, module: RandomThresholds/LMUpperExact.lean, status: proved}
+    - {source: "Theorem 3, nontrivial fundamental group below (4/27)^(1/3)", lean: RandomThresholds.flag_sharp_lower, module: RandomThresholds/FlagLowerExact.lean, status: proved}
+    - {source: "Theorem 2, nontrivial fundamental group below sqrt(27)/16", lean: RandomThresholds.lm_sharp_lower, module: RandomThresholds/LMLowerExact.lean, status: proved}
+    - {source: "Theorem 2, all but o(n^3) absent triangles not nullhomotopic", lean: RandomThresholds.lm_all_but_negligible_triangles_nonnull, module: RandomThresholds/RootNonnullExact.lean, status: proved}
+    - {source: "Theorem 3, all but o(n^4 p^4) chordless squares not nullhomotopic", lean: RandomThresholds.flag_all_but_negligible_squares_nonnull, module: RandomThresholds/RootNonnullExact.lean, status: proved}
+    - {source: "Remark after Theorem 3: surjection on edge-path classes", lean: RandomThresholds.edgePathClassMono_surjective_commonNeighbor, module: RandomThresholds/FlagUpperAssembly.lean, status: proved}
+    - {source: "Remark after Theorem 3: simple connectivity is preserved", lean: RandomThresholds.simplyConnected_commonNeighbor_mono, module: RandomThresholds/FlagUpperAssembly.lean, status: proved}
+    - {source: "Remark after Theorem 3: common neighbors with high probability", lean: RandomThresholds.commonNeighbor_whp, module: RandomThresholds/FlagUpperAssembly.lean, status: proved}
+    - {source: "Remark after Theorem 3: extension to larger constants", lean: RandomThresholds.flag_upper_monotone_commonNeighbor, module: RandomThresholds/FlagUpperAssembly.lean, status: proved}

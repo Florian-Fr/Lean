@@ -1,0 +1,22 @@
+import RandomThresholds.WitnessTransport
+
+#print axioms RandomThresholds.WitnessTransport.image_induce_connected
+#print axioms RandomThresholds.WitnessTransport.mapBlock
+#print axioms RandomThresholds.WitnessTransport.mapBlock_vertices
+#print axioms RandomThresholds.WitnessTransport.image_mass
+#print axioms RandomThresholds.WitnessTransport.image_weight
+#print axioms RandomThresholds.WitnessTransport.mapBlock_balanced
+#print axioms RandomThresholds.WitnessTransport.mapBlock_strict
+#print axioms RandomThresholds.WitnessTransport.roleWeight
+#print axioms RandomThresholds.WitnessTransport.poolWeight
+#print axioms RandomThresholds.WitnessTransport.roleStates
+#print axioms RandomThresholds.WitnessTransport.poolStates
+#print axioms RandomThresholds.WitnessTransport.blockMap_states
+#print axioms RandomThresholds.WitnessTransport.blockMap_weight
+#print axioms RandomThresholds.WitnessTransport.actualBlock
+#print axioms RandomThresholds.WitnessTransport.actualBlock_strict
+#print axioms RandomThresholds.WitnessTransport.actualBlock_balanced
+#print axioms RandomThresholds.WitnessTransport.actualBlock_edges
+#print axioms RandomThresholds.WitnessTransport.actualState
+#print axioms RandomThresholds.WitnessTransport.actualBlock_roots
+#print axioms RandomThresholds.WitnessTransport.actualStep

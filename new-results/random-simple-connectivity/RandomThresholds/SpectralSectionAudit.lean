@@ -1,0 +1,33 @@
+import RandomThresholds.SpectralSection
+
+-- Exact kernel-axiom audit for every theorem in the spectral section module.
+#print axioms RandomThresholds.SpectralSection.edgeWeight_symm
+#print axioms RandomThresholds.SpectralSection.sum_link_energy
+#print axioms RandomThresholds.SpectralSection.sum_link_norm
+#print axioms RandomThresholds.SpectralSection.weighted_link_rayleigh
+#print axioms RandomThresholds.SpectralSection.energy_rowMean
+#print axioms RandomThresholds.SpectralSection.eigenvalue_gap
+#print axioms RandomThresholds.SpectralSection.weighted_eigenvalue_gap
+#print axioms RandomThresholds.SpectralSection.weightedMean_shift
+#print axioms RandomThresholds.SpectralSection.weightedNormSq_shift
+#print axioms RandomThresholds.SpectralSection.energy_shift
+#print axioms RandomThresholds.SpectralSection.section_mean
+#print axioms RandomThresholds.SpectralSection.section_norm
+#print axioms RandomThresholds.SpectralSection.cover_mass
+#print axioms RandomThresholds.SpectralSection.section_energy
+#print axioms RandomThresholds.SpectralSection.section_bound
+#print axioms RandomThresholds.SpectralSection.symmetric_rayleigh_bound
+#print axioms RandomThresholds.SpectralSection.normalizedMatrix_hermitian
+#print axioms RandomThresholds.SpectralSection.weightedUncoord_coord
+#print axioms RandomThresholds.SpectralSection.weightedCoord_uncoord
+#print axioms RandomThresholds.SpectralSection.weightedCoord_inner
+#print axioms RandomThresholds.SpectralSection.weightedCoord_norm
+#print axioms RandomThresholds.SpectralSection.normalizedMatrix_apply
+#print axioms RandomThresholds.SpectralSection.dirichlet_energy
+#print axioms RandomThresholds.SpectralSection.energy_le_norm
+#print axioms RandomThresholds.SpectralSection.eq_of_energy_eq_norm
+#print axioms RandomThresholds.SpectralSection.weightedNormSq_pos
+#print axioms RandomThresholds.SpectralSection.normalizedMatrix_energy
+#print axioms RandomThresholds.SpectralSection.weighted_eigenpair
+#print axioms RandomThresholds.SpectralSection.centered_spectral_gap
+#print axioms RandomThresholds.SpectralSection.section_bound_from_links

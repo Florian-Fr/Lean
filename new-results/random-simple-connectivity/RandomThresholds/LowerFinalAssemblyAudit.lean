@@ -1,0 +1,9 @@
+import RandomThresholds.LowerFinalAssembly
+open RandomThresholds
+#print axioms RandomThresholds.complement_probability_zero
+#print axioms RandomThresholds.FlagNearBad
+#print axioms RandomThresholds.FlagSmallBad
+#print axioms RandomThresholds.LMNearBad
+#print axioms RandomThresholds.LMSmallBad
+#print axioms RandomThresholds.flag_lower_from_actual_code_events
+#print axioms RandomThresholds.lm_lower_from_actual_code_events

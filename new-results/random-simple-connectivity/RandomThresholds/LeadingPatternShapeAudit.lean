@@ -1,0 +1,13 @@
+import RandomThresholds.LeadingPatternShape
+
+#print axioms RandomThresholds.LeadingPatternShape.slotIndex
+#print axioms RandomThresholds.LeadingPatternShape.slotKey
+#print axioms RandomThresholds.LeadingPatternShape.Shape
+#print axioms RandomThresholds.LeadingPatternShape.interior_label_iff
+#print axioms RandomThresholds.LeadingPatternShape.actual_shape
+#print axioms RandomThresholds.LeadingPatternShape.leading_shape
+#print axioms RandomThresholds.LeadingPatternShape.shape_unique
+#print axioms RandomThresholds.LeadingPatternShape.cast_role
+#print axioms RandomThresholds.LeadingPatternShape.prefix_has_match
+#print axioms RandomThresholds.LeadingPatternShape.classRepEquiv
+#print axioms RandomThresholds.LeadingPatternShape.class_card

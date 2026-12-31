@@ -1,0 +1,19 @@
+import RandomThresholds.LocalGlobalScale
+
+open RandomThresholds.LocalGlobal
+
+#print axioms MinimumWeakDiagram.exists_of_filling
+#print axioms MinimumWeakDiagram.cappedBond_minimum
+#print axioms MinimumWeakDiagram.exists_hole_list
+#print axioms MinimumWeakDiagram.exists_region_certificate
+#print axioms FaceSplitTree.leaf_subset
+#print axioms MinimumWeakDiagram.exists_region_list
+#print axioms MinimumWeakDiagram.exists_component_certificates
+#print axioms MinimumWeakDiagram.exists_leaf_certificates
+#print axioms MinimumWeakDiagram.exists_actual_region_division
+#print axioms minimum_drawn_disk_local_to_global
+#print axioms weak_minimum_local_to_global
+#print axioms localGlobalScale_ge
+#print axioms localGlobalScale_delta
+#print axioms localGlobalScale_le
+#print axioms minimum_drawn_disk_local_to_global_explicit

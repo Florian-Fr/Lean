@@ -1,0 +1,24 @@
+import RandomThresholds.LowerCoveredSparse
+open RandomThresholds
+#print axioms RandomThresholds.augmented_unweighted_mass_le
+#print axioms RandomThresholds.LMStrictIndex
+#print axioms RandomThresholds.lmStrictAugmentedFamily
+#print axioms RandomThresholds.lmStrictAugmentedCandidate
+#print axioms RandomThresholds.lmStrictCodeSmall_properties
+#print axioms RandomThresholds.lm_certified_small_covered
+#print axioms RandomThresholds.lm_strict_partition_covered
+#print axioms RandomThresholds.lm_strict_sparse_bad_vanish
+#print axioms RandomThresholds.FlagStrictIndex
+#print axioms RandomThresholds.flagStrictAugmentedFamily
+#print axioms RandomThresholds.flagStrictAugmentedCandidate
+#print axioms RandomThresholds.flagStrictCodeSmall_properties
+#print axioms RandomThresholds.flag_certified_small_covered
+#print axioms RandomThresholds.flag_strict_partition_covered
+#print axioms RandomThresholds.flag_strict_sparse_bad_vanish
+#print axioms RandomThresholds.LMGoodTerminal
+#print axioms RandomThresholds.FlagGoodTerminal
+#print axioms RandomThresholds.good_of_negligible_bad
+#print axioms RandomThresholds.lm_good_terminal_whp
+#print axioms RandomThresholds.flag_good_terminal_whp
+#print axioms RandomThresholds.flag_strict_augmented_internal
+#print axioms RandomThresholds.lm_strict_augmented_internal

@@ -1,0 +1,3 @@
+import RandomThresholds.InfiniteSpectral
+
+#print axioms RandomThresholds.InfiniteSpectral.no_fixed_spectral_gap

@@ -1,0 +1,28 @@
+import RandomThresholds.PrefixLabellings
+
+#print axioms RandomThresholds.PrefixLabellings.leftSlot
+#print axioms RandomThresholds.PrefixLabellings.rightIndex
+#print axioms RandomThresholds.PrefixLabellings.rightSlot
+#print axioms RandomThresholds.PrefixLabellings.slots_eq
+#print axioms RandomThresholds.PrefixLabellings.PairLabels
+#print axioms RandomThresholds.PrefixLabellings.mergeLabels
+#print axioms RandomThresholds.PrefixLabellings.mergeLabels_left
+#print axioms RandomThresholds.PrefixLabellings.mergeLabels_right
+#print axioms RandomThresholds.PrefixLabellings.splitLabels
+#print axioms RandomThresholds.PrefixLabellings.pairLabelsEquiv
+#print axioms RandomThresholds.PrefixLabellings.pair_labels_card
+#print axioms RandomThresholds.PrefixLabellings.disjointEmbeddingEquiv
+#print axioms RandomThresholds.PrefixLabellings.mergeLabels_range
+#print axioms RandomThresholds.PrefixLabellings.TwoPairLabels
+#print axioms RandomThresholds.PrefixLabellings.twoPairEquiv
+#print axioms RandomThresholds.PrefixLabellings.twoPairLabels_card
+#print axioms RandomThresholds.PrefixLabellings.pairRealizations_card
+#print axioms RandomThresholds.PrefixLabellings.pairExpected
+#print axioms RandomThresholds.PrefixLabellings.pairExpected_eq
+#print axioms RandomThresholds.PrefixLabellings.prefixPairMoment
+#print axioms RandomThresholds.PrefixLabellings.prefixPairMoment_tendsto
+#print axioms RandomThresholds.PrefixLabellings.twoPairRealizations_card
+#print axioms RandomThresholds.PrefixLabellings.twoPairExpected
+#print axioms RandomThresholds.PrefixLabellings.twoPairExpected_eq
+#print axioms RandomThresholds.PrefixLabellings.prefixTwoPairMoment
+#print axioms RandomThresholds.PrefixLabellings.prefixTwoPairMoment_tendsto

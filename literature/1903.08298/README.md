@@ -12,9 +12,9 @@ interval of parameters is at most the bottleneck distance between the full diagr
 concern level set zigzag persistence of real functions, local diagrams of distance functions on
 metric graphs, a local persistence distortion distance, and the matching distance of multiparameter
 persistence modules restricted to a box. Theorem 2, Lemma 3, Corollaries 4 to 7, Definition 1 and
-equations (1) and (2), and, at sampled parameters, the identification of the level set zigzag
+equations (1) and (2), and the identification, at all real parameters, of the level set zigzag
 diagram of a distance function on a metric graph with the extended persistence diagrams in degrees 0
-and 1 stated in Section 4.
+and 1 stated in Section 4, with Corollaries 5 and 6 for the level set zigzag diagrams.
 
 Formalization: TopComb library.
 
@@ -51,6 +51,16 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | Section 3, Mayer–Vietoris pyramid | `TopComb.Pyramid.sampled_pyramid` | proved | For a continuous function, cuts at regular values with empty outer levels, and finite-dimensional homology of the sweep, the extended persistence module sampled at the cuts decomposes in each degree into intervals indexed by the labels of the level set zigzag diagrams, with the degree shift and endpoints of Carlsson, de Silva and Morozov. |
 | Section 3, Mayer–Vietoris diamonds | `TopComb.BandDiamonds.diamond` | proved | For heights a < b ≤ c < d with a local product structure of the function at b and at c, the Mayer–Vietoris sequence of the preimages of [a, c] and [b, d] is exact. |
 | Section 4, thin bands | `TopComb.ThinBands.radial_vanish` | proved | For the distance function from a point of a finite connected metric graph, the preimage of a closed interval containing at most one exceptional value has zero homology in all positive degrees. |
+| Corollary 5, level set diagrams | `TopComb.RealPyramid.Graph.basepoints` | proved | For two points u and v of a finite connected metric graph, any regular sweeps of the two distance functions and every window, the clipped level set zigzag diagrams in degree 0, in the coordinates of the critical heights and matched separately in each of the two colors, are at bottleneck distance at most d(u, v). |
+| Corollary 5, comparison of the two diagrams | `TopComb.RealPyramid.Graph.local_eq` | proved | For any regular sweeps and every window, the bottleneck distance between the clipped level set zigzag diagrams of one color equals the distance between the clipped extended diagrams of the corresponding degree. |
+| Section 4, level set and extended diagrams at real parameters | `TopComb.RealPyramid.Graph.identifies` | proved | For every point of a finite connected metric graph, every regular sweep and every field, the labels of the level set zigzag diagram whose extended interval has degree p correspond, with multiplicity, to the bars of the extended persistence module of degree p at all real parameters; the bar is the interval determined by the decorated endpoints of the label, and folding gives the point with the critical heights of the label as coordinates. |
+| Section 4, the union of the two extended diagrams | `TopComb.RealPyramid.Graph.real_union` | proved | All labels of the degree-0 level set zigzag diagram of a distance function on a metric graph correspond, with multiplicity, to the disjoint union of the bars of the extended diagrams in degrees 0 and 1, with the same coordinates. |
+| Section 4, independence of the sweep | `TopComb.RealPyramid.Graph.independent` | proved | Two regular sweeps of the same distance function give level set zigzag diagrams that correspond with multiplicity, with the same real intervals and the same points. |
+| Section 4, higher degrees | `TopComb.RealPyramid.Graph.higher` | proved | The extended persistence modules of the distance function from a point of a finite connected metric graph have no bars in degrees above 1. |
+| Section 3, real decomposition | `TopComb.RealPyramid.recover_extended` | proved | For a sweep at which the sampled correspondence of the Mayer–Vietoris pyramid holds, and an extended persistence module that is pointwise finite and changes only at the distinguished heights and their reflections, the bars of the extended module at all real parameters correspond, with multiplicity, to the labels of the level set zigzag of the corresponding degree, with the intervals determined by their endpoints. |
+| Section 4, constructibility | `TopComb.GraphConstancy.extended_iso_clipped` | proved | For the distance function from a point of a finite connected metric graph, the extended persistence map from s to t is an isomorphism in every degree whenever the interval (s, t] contains no exceptional value and no reflection of one. |
+| Corollary 6, level set families | `TopComb.RealPyramid.Graph.local_mono` | proved | For two finite connected metric graphs and any choice of regular sweeps at all points, the local persistence distortion distance of the level set zigzag diagrams with the window [0, r] is monotone in r. |
+| Corollary 6, comparison of the two families | `TopComb.RealPyramid.Graph.distortion_eq` | proved | For every interval window the persistence distortion distance of the families of level set zigzag diagrams equals that of the families of extended diagrams. |
 | Corollary 6 | `TopComb.GraphDiagrams.Network.local_mono` | proved | For two finite connected metric graphs, the local persistence distortion distance with the window [0, r] is monotone in r. |
 | Corollary 6, bounded metric spaces | `TopComb.ZigzagDistance.canonical_distortion` | proved | The same for two metric spaces with bounded distances and finite-dimensional extended homology of all distance functions. |
 | Corollary 6, families of diagrams | `TopComb.ZigzagDistance.distortion_mono` | proved | The Hausdorff distance between two families of diagrams, matched in each degree, does not decrease when the window [0, r] grows. |
@@ -85,6 +95,16 @@ standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 | `TopComb.Pyramid.sampled_pyramid` | [Lean file](../../lib/TopComb/Pyramid/Correspondence.lean) | [Audit](../../lib/Audit/Pyramid.lean) |
 | `TopComb.BandDiamonds.diamond` | [Lean file](../../lib/TopComb/BandDiamonds/Sequence.lean) | [Audit](../../lib/Audit/BandDiamonds.lean) |
 | `TopComb.ThinBands.radial_vanish` | [Lean file](../../lib/TopComb/ThinBands/Network.lean) | [Audit](../../lib/Audit/ThinBands.lean) |
+| `TopComb.RealPyramid.Graph.basepoints` | [Lean file](../../lib/TopComb/RealPyramid/Inequalities.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.Graph.local_eq` | [Lean file](../../lib/TopComb/RealPyramid/Inequalities.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.Graph.identifies` | [Lean file](../../lib/TopComb/RealPyramid/Diagram.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.Graph.real_union` | [Lean file](../../lib/TopComb/RealPyramid/Metric.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.Graph.independent` | [Lean file](../../lib/TopComb/RealPyramid/Independence.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.Graph.higher` | [Lean file](../../lib/TopComb/RealPyramid/Independence.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.recover_extended` | [Lean file](../../lib/TopComb/RealPyramid/Recovery.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.GraphConstancy.extended_iso_clipped` | [Lean file](../../lib/TopComb/GraphConstancy/Main.lean) | [Audit](../../lib/Audit/GraphConstancy.lean) |
+| `TopComb.RealPyramid.Graph.local_mono` | [Lean file](../../lib/TopComb/RealPyramid/Inequalities.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
+| `TopComb.RealPyramid.Graph.distortion_eq` | [Lean file](../../lib/TopComb/RealPyramid/Inequalities.lean) | [Audit](../../lib/Audit/RealPyramid.lean) |
 | `TopComb.GraphDiagrams.Network.local_mono` | [Lean file](../../lib/TopComb/GraphDiagrams/Theorems.lean) | [Audit](../../lib/Audit/GraphDiagrams.lean) |
 | `TopComb.ZigzagDistance.canonical_distortion` | [Lean file](../../lib/TopComb/ZigzagDistance/Canonical.lean) | [Audit](../../lib/Audit/ZigzagDistance.lean) |
 | `TopComb.ZigzagDistance.distortion_mono` | [Lean file](../../lib/TopComb/ZigzagDistance/Distortion.lean) | [Audit](../../lib/Audit/ZigzagDistance.lean) |
@@ -111,19 +131,21 @@ Corollary 4 holds for every sweep of level sets and interlevel sets at chosen va
 groups are finite-dimensional, with arbitrary increasing time stamps for the positions of the sweep.
 Morse type is not needed. For metric graphs the finiteness is proved, as well as Morse type.
 
-In Corollaries 5 and 6 the diagram of a distance function f is given by extended persistence in
-degrees 0 and 1: the pairs consisting of the sublevel set {f ≤ t} relative to {2R − f ≤ t} for a
-bound R, with the endpoints folded back to values of f. The paper states that the union of these
-diagrams is equivalent to the level set zigzag diagram. The bottleneck distance is taken in each
-degree separately, and the bound is proved for the extended diagrams at all real parameters, not
-transported to the level set zigzag diagram.
+In Corollaries 5 and 6 the level set zigzag diagram of a distance function in degree 0 is read off
+from the interval decomposition of the zigzag of a regular sweep, with the endpoints at the critical
+heights. Its labels are split into two colors by the degree of the corresponding extended interval,
+and the bottleneck distance matches points of the same color, as the paper states for the
+persistence distortion distance. The bounds are proved for extended persistence in degrees 0 and 1,
+the sublevel sets {f ≤ t} relative to {2R − f ≤ t} for a bound R, and are carried over to the level
+set zigzag diagrams through the identification of Section 4. They hold for every choice of regular
+sweeps.
 
-The Mayer–Vietoris pyramid is proved at sampled parameters: for cuts at regular values, in the sense
-of local product charts, with empty outer levels, the labels of the level set zigzag correspond to
-the intervals of the extended persistence module restricted to the cuts, with the endpoints given by
-indices of the cuts. For distance functions on metric graphs all labels have degree 0 and split into
-the extended diagrams of degrees 0 and 1. The decoration of the endpoints at parameters between the
-cuts is not determined.
+The identification of Section 4, which the paper cites from Carlsson, de Silva and Morozov, is
+proved in two steps. The Mayer–Vietoris pyramid gives it at sampled parameters, for cuts at regular
+values in the sense of local product charts with empty outer levels. For distance functions on
+metric graphs the extended persistence maps are isomorphisms between consecutive critical heights
+and their reflections, and the bars at all real parameters are recovered with their decorated
+endpoints. All labels have degree 0, and the correspondence does not depend on the sweep.
 
 The proof of Corollary 5 uses an interleaving of the pairs and the algebraic stability theorem of
 the library in place of the stability theorem for level set zigzags of Carlsson, de Silva and
@@ -140,9 +162,6 @@ over any set of lines with positive slopes, with the weight min_i m_i.
 
 ## Not formalized
 
-- The identification of the extended persistence diagrams at all real parameters with the level set
-  zigzag diagram in the coordinates of the critical values, which would carry Corollaries 5 and 6
-  over to the level set zigzag diagrams; only the form at sampled parameters is proved.
 - The stability theorem for level set zigzags, which the formal proof of Corollary 5 does not use.
 - The discussion of applications in Section 1 and of generalized persistence in Section 5.
 

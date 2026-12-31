@@ -1,0 +1,40 @@
+import RandomThresholds.LocalGlobalWeakCircleLoop
+open RandomThresholds.LocalGlobal
+
+#print axioms ArcGlue.outB_length
+#print axioms ArcGlue.outerWord_injective
+#print axioms ArcGlue.left_boundary_word_edge
+#print axioms ArcGlue.right_boundary_word_edge
+#print axioms ArcGlue.boundaryFamily_card
+#print axioms ArcGlue.boundaryFamily_outerWord
+#print axioms ArcGlue.diskDomain
+#print axioms ArcGlue.diskDomain_area
+#print axioms ArcGlue.diskDomain_perimeter
+#print axioms DiskDomain.indexedFanDisk_inducedRim
+#print axioms DiskDomain.shared_face_of_inducedRim
+#print axioms DiskDomain.rotate_area
+#print axioms PrivatePatch.rightVertex_injective
+#print axioms PrivatePatch.common_iff
+#print axioms PrivatePatch.gluing
+#print axioms PrivatePatch.map_simplicial
+#print axioms PrivatePatch.gluedDrawing
+#print axioms PrivatePatch.gluedDrawing_area
+#print axioms PrivatePatch.outCircle_word
+#print axioms WeakDrawnCircle.word_get
+#print axioms WeakDrawnCircle.rotate_word
+#print axioms WeakDrawnDisk.rotate_area
+#print axioms WordDrawing.attach_patch
+#print axioms WordDrawing.primitive_expand
+#print axioms WordDrawing.primitive_contract
+#print axioms WordDrawing.primitive_insert_loop
+#print axioms WordDrawing.primitive_delete_loop
+#print axioms WordDrawing.triangle_word
+#print axioms WordDrawing.edgePathStep_drawing
+#print axioms edgePathSteps_of_homotopic
+#print axioms wordDrawing_of_steps
+#print axioms wordDrawing_of_null_edgeLoop
+#print axioms wordDrawing_of_null_pi1
+#print axioms WeakDrawnCircle.edgeLoop_length
+#print axioms WeakDrawnCircle.edgeLoop_word
+#print axioms WeakDrawnCircle.wordDrawing_iff
+#print axioms WeakDrawnCircle.fillable_of_null_pi1

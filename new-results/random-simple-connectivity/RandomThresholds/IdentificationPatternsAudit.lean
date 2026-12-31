@@ -1,0 +1,12 @@
+import RandomThresholds.IdentificationPatterns
+
+#print axioms RandomThresholds.IdentificationPatterns.exactPatternEquiv
+#print axioms RandomThresholds.IdentificationPatterns.pattern_card
+#print axioms RandomThresholds.IdentificationPatterns.tests_card
+#print axioms RandomThresholds.IdentificationPatterns.tests_factor
+#print axioms RandomThresholds.IdentificationPatterns.rootedExtension
+#print axioms RandomThresholds.IdentificationPatterns.rootedExtension_root
+#print axioms RandomThresholds.IdentificationPatterns.rootedExtension_free
+#print axioms RandomThresholds.IdentificationPatterns.rootedRestriction
+#print axioms RandomThresholds.IdentificationPatterns.rootedRestriction_image
+#print axioms RandomThresholds.IdentificationPatterns.rootedEmbeddingEquiv

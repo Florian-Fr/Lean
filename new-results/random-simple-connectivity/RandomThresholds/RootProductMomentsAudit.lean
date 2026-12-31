@@ -1,0 +1,7 @@
+import RandomThresholds.RootProductMoments
+
+#print axioms RandomThresholds.RootProductMoments.product_pathCounts
+#print axioms RandomThresholds.RootProductMoments.cross_moment
+#print axioms RandomThresholds.RootProductMoments.splitPathTests
+#print axioms RandomThresholds.RootProductMoments.split_cross_moment
+#print axioms RandomThresholds.RootProductMoments.split_cross_moment_tendsto

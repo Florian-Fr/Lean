@@ -1,0 +1,37 @@
+import RandomThresholds.SplitRootMoments
+
+#print axioms RandomThresholds.SplitRootMoments.splitLeft
+#print axioms RandomThresholds.SplitRootMoments.splitRight
+#print axioms RandomThresholds.SplitRootMoments.collapse
+#print axioms RandomThresholds.SplitRootMoments.collapse_splitLeft
+#print axioms RandomThresholds.SplitRootMoments.collapse_splitRight
+#print axioms RandomThresholds.SplitRootMoments.splitSlotTests
+#print axioms RandomThresholds.SplitRootMoments.collapse_slotTests
+#print axioms RandomThresholds.SplitRootMoments.classCollapse
+#print axioms RandomThresholds.SplitRootMoments.classCollapse_commutes
+#print axioms RandomThresholds.SplitRootMoments.splitClassTests
+#print axioms RandomThresholds.SplitRootMoments.sameClassTests
+#print axioms RandomThresholds.SplitRootMoments.collapse_classTests
+#print axioms RandomThresholds.SplitRootMoments.splitStats
+#print axioms RandomThresholds.SplitRootMoments.splitStats_mass
+#print axioms RandomThresholds.SplitRootMoments.sameClassTests_card_eq
+#print axioms RandomThresholds.SplitRootMoments.splitStats_edges
+#print axioms RandomThresholds.SplitRootMoments.splitStats_strict_of_collision
+#print axioms RandomThresholds.SplitRootMoments.root_slot_preimage
+#print axioms RandomThresholds.SplitRootMoments.shared_root_test_strict
+#print axioms RandomThresholds.SplitRootMoments.positive_prefix_split_strict
+#print axioms RandomThresholds.SplitRootMoments.split_no_positive
+#print axioms RandomThresholds.SplitRootMoments.split_leading_shape
+#print axioms RandomThresholds.SplitRootMoments.poolSide
+#print axioms RandomThresholds.SplitRootMoments.splitCandidateTests
+#print axioms RandomThresholds.SplitRootMoments.splitLeft_label
+#print axioms RandomThresholds.SplitRootMoments.splitRight_label
+#print axioms RandomThresholds.SplitRootMoments.splitSlotTests_image
+#print axioms RandomThresholds.SplitRootMoments.splitSlotTests_card
+#print axioms RandomThresholds.SplitRootMoments.actual_split_pair_grouped
+#print axioms RandomThresholds.SplitRootMoments.split_weight_eq
+#print axioms RandomThresholds.SplitRootMoments.splitMomentSum
+#print axioms RandomThresholds.SplitRootMoments.splitLeadingLimit
+#print axioms RandomThresholds.SplitRootMoments.splitMoment_tendsto
+#print axioms RandomThresholds.SplitRootMoments.split_class_exponent
+#print axioms RandomThresholds.SplitRootMoments.splitLeadingLimit_le

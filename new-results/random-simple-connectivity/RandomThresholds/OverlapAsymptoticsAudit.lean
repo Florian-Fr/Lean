@@ -1,0 +1,11 @@
+import RandomThresholds.OverlapAsymptotics
+
+#print axioms RandomThresholds.OverlapAsymptotics.Pattern.mass
+#print axioms RandomThresholds.OverlapAsymptotics.Pattern.expected
+#print axioms RandomThresholds.OverlapAsymptotics.Pattern.labels_card
+#print axioms RandomThresholds.OverlapAsymptotics.Pattern.expected_split
+#print axioms RandomThresholds.OverlapAsymptotics.Pattern.expected_tendsto
+#print axioms RandomThresholds.OverlapAsymptotics.Pattern.expected_tendsto_zero
+#print axioms RandomThresholds.OverlapAsymptotics.finite_proper_overlaps_vanish
+#print axioms RandomThresholds.OverlapAsymptotics.momentRatio
+#print axioms RandomThresholds.OverlapAsymptotics.momentRatio_le

@@ -1,0 +1,6 @@
+import RandomThresholds.SharpSimpleConnectivity
+open RandomThresholds
+#print axioms flag_sc_subcritical
+#print axioms lm_sc_subcritical
+#print axioms sharp_random_simple_connectivity_thresholds
+#check sharp_random_simple_connectivity_thresholds

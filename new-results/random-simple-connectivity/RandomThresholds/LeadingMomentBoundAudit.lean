@@ -1,0 +1,20 @@
+import RandomThresholds.LeadingMomentBound
+
+#print axioms RandomThresholds.LeadingMomentBound.indexEquiv
+#print axioms RandomThresholds.LeadingMomentBound.mergeTypes
+#print axioms RandomThresholds.LeadingMomentBound.mergeTypes_left
+#print axioms RandomThresholds.LeadingMomentBound.mergeTypes_right
+#print axioms RandomThresholds.LeadingMomentBound.mergeTypes_inj
+#print axioms RandomThresholds.LeadingMomentBound.roleCount
+#print axioms RandomThresholds.LeadingMomentBound.pathSlots_card
+#print axioms RandomThresholds.LeadingMomentBound.suffixSlots_card
+#print axioms RandomThresholds.LeadingMomentBound.merged_class_card
+#print axioms RandomThresholds.LeadingMomentBound.merged_exponent
+#print axioms RandomThresholds.LeadingMomentBound.prefixIndex
+#print axioms RandomThresholds.LeadingMomentBound.prefixIndex_shape
+#print axioms RandomThresholds.LeadingMomentBound.encodeLeading
+#print axioms RandomThresholds.LeadingMomentBound.encodeLeading_injective
+#print axioms RandomThresholds.LeadingMomentBound.leadWeight
+#print axioms RandomThresholds.LeadingMomentBound.mergedWeight
+#print axioms RandomThresholds.LeadingMomentBound.encodeLeading_weight
+#print axioms RandomThresholds.LeadingMomentBound.leadingPairLimit_le

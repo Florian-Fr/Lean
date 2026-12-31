@@ -1,0 +1,28 @@
+import RandomThresholds.LocalGlobalCotree
+
+open RandomThresholds.LocalGlobal
+
+#print axioms shiftLabel_eq_iff
+#print axioms exists_cheap_shift
+#print axioms quotient_eq_of_adjacent_nonzero_mod
+#print axioms TriangleIncidence.exists_separator_of_labels
+#print axioms TriangleIncidence.other_fiber_small
+#print axioms TriangleIncidence.exists_separator_from_heavy_band
+#print axioms TriangleIncidence.path_edges_in_band
+#print axioms TriangleIncidence.FundamentalCut.touched_edges_le
+#print axioms TriangleIncidence.cutFaces_le_two_touched
+#print axioms TriangleIncidence.FundamentalCut.cutFaces_le
+#print axioms TriangleIncidence.CentroidCutData.exists_band_separator
+#print axioms TriangleIncidence.DepthData.adjacent_face_depth
+#print axioms TriangleIncidence.exists_dualSeparator_of_centroidCuts
+#print axioms TriangleIncidence.exists_balanced_tree_of_centroidCuts
+#print axioms TriangleIncidence.RootedCotreeCuts.exists_centroid
+#print axioms TriangleIncidence.RootedCotreeCuts.exists_centroidCutData
+#print axioms parity_edgeXor
+#print axioms PrimalTree.exists_leaf_of_nonempty_subset
+#print axioms PrimalTree.even_subset_empty
+#print axioms PrimalTree.unique_fundamental_cycle
+#print axioms TriangleIncidence.boundary_even
+#print axioms PrimalTree.RootSystem.exists_rootPath
+#print axioms TriangleIncidence.fundamentalCut_of_treeSupport
+#print axioms TriangleIncidence.complementary_dual_connected

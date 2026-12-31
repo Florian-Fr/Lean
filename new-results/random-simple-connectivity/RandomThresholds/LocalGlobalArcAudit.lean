@@ -1,0 +1,55 @@
+import RandomThresholds.LocalGlobalArcGlueIncidence
+
+open RandomThresholds.LocalGlobal
+
+#print axioms indexCycleCircleHomeo
+#print axioms indexCycleSphereHomeo
+#print axioms fanRadial_fibers
+#print axioms fanRadial_surjective
+#print axioms ballRadial_fibers
+#print axioms ballRadial_surjective
+#print axioms fanDiskHomeo
+#print axioms fan_triangle_count
+#print axioms fan_coface_count
+#print axioms fan_boundary_exact
+#print axioms indexedFanDisk
+#print axioms indexedFanDisk_area
+#print axioms fanDrawing
+#print axioms fanDrawing_area
+#print axioms cycleParam_coord
+#print axioms continuous_cycleParam
+#print axioms surjective_cycleParam
+#print axioms cycleParam_fibers
+#print axioms arcTime_strictMono
+#print axioms arcCycleHomeo
+#print axioms arcCycleHomeo_param
+#print axioms cycleParam_segment
+#print axioms cycleParam_exists_segment
+#print axioms cycleParam_initialArc
+#print axioms arcCycleHomeo_initialArc
+#print axioms triangleDiskChart_marked
+#print axioms diskArcTriangle
+#print axioms diskArcTriangle_rim
+#print axioms diskArcTriangle_seam
+#print axioms triangleUpper_injective
+#print axioms triangleLower_injective
+#print axioms triangleUpper_lower_eq
+#print axioms triangle_cover
+#print axioms DiskDomain.initialArcParam_range
+#print axioms DiskDomain.diskArcTriangle_param
+#print axioms DiskDomain.markedArc_half_eq
+#print axioms glueAlongArcHomeo
+#print axioms DiskDomain.arcVertex_injective
+#print axioms DiskDomain.arcSide_eq
+#print axioms ArcGlue.mem_complex
+#print axioms ArcGlue.common_param
+#print axioms ArcGlue.actual_seam
+#print axioms ArcGlue.diskHomeo
+#print axioms DiskDomain.arcSide_card
+#print axioms DiskDomain.arcSide_boundary
+#print axioms ArcGlue.common_edge_iff
+#print axioms ArcGlue.no_common_triangle
+#print axioms ArcGlue.triangle_count
+#print axioms ArcGlue.degree_bounds
+#print axioms ArcGlue.seam_degree
+#print axioms ArcGlue.boundary_iff

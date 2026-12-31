@@ -1,0 +1,16 @@
+import RandomThresholds.PairPatternStats
+
+#print axioms RandomThresholds.PairPatternStats.stats
+#print axioms RandomThresholds.PairPatternStats.field_univ
+#print axioms RandomThresholds.PairPatternStats.stats_mass
+#print axioms RandomThresholds.PairPatternStats.stats_weight
+#print axioms RandomThresholds.PairPatternStats.pairRun
+#print axioms RandomThresholds.PairPatternStats.pairRun_labels
+#print axioms RandomThresholds.PairPatternStats.pairRun_tests
+#print axioms RandomThresholds.PairPatternStats.classes_surjective
+#print axioms RandomThresholds.PairPatternStats.pairRun_exponent
+#print axioms RandomThresholds.PairPatternStats.realize_pattern
+#print axioms RandomThresholds.PairPatternStats.stats_no_positive
+#print axioms RandomThresholds.PairPatternStats.realized_leading_pair
+#print axioms RandomThresholds.PairPatternStats.leadingPairLimit
+#print axioms RandomThresholds.PairPatternStats.actual_second_moment_tendsto_leading

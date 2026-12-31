@@ -1,0 +1,9 @@
+import RandomThresholds.FusySupercritical
+open RandomThresholds.FusySupercritical
+#print axioms derivSeries
+#print axioms parameterSlope
+#print axioms parameterSlope_derivative
+#print axioms derivativeSeries_differentiable
+#print axioms irred_not_summable_supercritical
+#print axioms finite_primitive_mass_gt_one
+#print axioms finite_typed_lambda_gt_one

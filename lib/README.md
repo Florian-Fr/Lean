@@ -13,7 +13,7 @@ this library.
 * Lake package `topcomb` (this directory), library `TopComb`, namespace `TopComb`;
 * Lean `v4.36.0`, Mathlib `fc4f59e5`, [TauCeti](https://github.com/TauCetiProject/TauCeti)
   `d91980bd` (the revisions used by `google-deepmind/formal-papers`);
-* 13,434 modules, about 3,527,000 lines, plus 201 vendored PaperLib modules;
+* 14,025 modules, about 4,057,000 lines, plus 201 vendored PaperLib modules;
 * one vendored TopCombDG module (from DifferentialGeometry) for equivariant triangulations;
 * 799 vendored DifferentialGeometry modules: the topological Poincaré theorem in dimension at least
   5, Brown's theorem on bicollared spheres and the smooth h-cobordism theorem, with a form for
@@ -606,6 +606,8 @@ For a single sphere, the smaller `BorsukUlam.lean` above suffices.
 | Ramos's mixed lemma (arXiv:2010.11996, Lemma 3.3; arXiv:2107.09816, Lemma 4.2) | `ramos_mixed` | `Index/Products/Hopf.lean` |
 | Hopf for two free `ℤ/2`-spaces of heights at least `p`, `q` with disjoint binary digits (used for arXiv:2010.11996, Lemma 5.2) | `hopf_heightGE`, `Height.binomial_mono_ne_zero` | `Index/Products/HeightGE.lean` |
 
+* `Combinatorics/BinaryBinomial.lean` gives Kummer bounds on binary valuations and an exact
+  formula for the middle entry of each odd row, including its dyadic specializations.
 * `Combinatorics/Binary.lean`: `DisjointBits`, Lucas's theorem `odd_choose_iff_disjointBits` and
   its multinomial form `odd_multinomial_iff`; `DisjointBits.mul_two_pow` shifts both numbers.
 * `Index/Products/Count.lean`: the number `choiceCount h χ` of choice functions, its expansion
@@ -641,12 +643,18 @@ coefficient of `u₀^{2^{t+k}+r}` in `D_{k+1}^{2^t+r}` is `D_k^{2^t+2r}`.
 
 | Result | Lean name | File |
 |---|---|---|
+| Binary runs, integral combinations, Bézout transfer, exponential tails and truncation | `BinaryRuns.runs_int_combination_le`, `BinaryRuns.runs_bezout_transfer`, `BinaryRuns.runs_tail`, `BinaryRuns.tendsto_runs_trunc` | `Combinatorics/BinaryRuns/` |
+| Cartier sections over the binary field and exponent bounds for Moore determinants | `Cartier.frobenius`, `Cartier.degree`, `Cartier.moore_support` | `Combinatorics/BinaryRuns/{Cartier,Moore}.lean` |
+| Morris constant term identity in all variables, scaled limit and homogeneous factorial product | `MorrisIdentity.morris_homogeneous`, `MorrisIdentity.morris_limit`, `MorrisIdentity.homogeneous_identity` | `Combinatorics/MorrisIdentity/{Homogeneous,Central}.lean` |
+| Binary valuation of the homogeneous coefficient, bounded by `2k ⌊log₂(2 + r + l)⌋` | `MorrisIdentity.central_multiplicity`, `MorrisIdentity.multiplicity_eq` | `Combinatorics/MorrisIdentity/{Central,Legendre}.lean` |
 | `D_{k+1} = D_k(u₁, …, u_k) · L_k(u₀)`, `L_m(x) = ∏_{S ⊆ [m]} (x + ∑_{l ∈ S} uₗ)` additive, supported on the powers `x^{2^i}` | `Dickson.finSuccEquiv_nonzeroForms`, `Dickson.linForms_eval_add`, `Dickson.coeff_linForms_eq_zero` | `Combinatorics/Dickson.lean` |
 | The coefficient of `x^{2^{t+m}+r}` in `L_m^{2^t+r}` is `D_m^r` for `r < 2^t` | `Dickson.coeff_linForms_pow` | `Combinatorics/Dickson.lean` |
 | The parity lemma of arXiv:math/0310377 | `Dickson.admissibleOdd_mlvz` | `Combinatorics/MLVZ.lean` |
 | The parity lemma for `k = 2` and for `j = 2^t` | `Dickson.admissibleOdd_two`, `Dickson.admissibleOdd_two_pow` | `Combinatorics/MLVZ.lean` |
 | Ideal form of the parity condition; shift by a monomial | `Products.not_mem_span_iff`, `Products.not_mem_span_mul_iff` | `Index/Products/Ideal.lean` |
 | The Fadell–Husseini criterion for products of spheres, targets indexed by a finite type | `Products.exists_zero_of_not_mem_span` | `Index/Products/Ideal.lean` |
+| Integral odd coefficients and their dyadic powers | `Products.exists_zero_of_odd_coeff`, `Products.coeff_pow_two_of_odd` | `Index/Products/OddCoefficient.lean` |
+| Equatorial restriction and target padding for equivariant zero theorems | `Products.ZeroProperty.mono` | `Index/Products/Monotone.lean` |
 | Walsh transform: translation acts by characters; inversion | `Products.walsh_translate`, `Products.eq_zero_of_walsh` | `Index/Products/Regular.lean` |
 | Maps `∏ S^{nᵢ} → U_k^{⊕j} ⊕ ⨁ₘ ℝ_{ψ m}` have a zero if `D_k^j ∏ₘ ∑_{i ∈ ψ m} uᵢ ∉ ⟨uᵢ^{nᵢ+1}⟩`; maps `(S^d)^k → U_k^{⊕j}` under `AdmissibleOdd k j d` | `Products.exists_zero_regular`, `Products.exists_zero_regular_of_admissibleOdd` | `Index/Products/Regular.lean` |
 | Maps `(S^d)^k → U_k^{⊕j}` for `j = 2^t + r`, `d = 2^{t+k-1} + r` have a zero (the topological part of arXiv:math/0310377) | `Products.exists_zero_regular_mlvz` | `Index/Products/Regular.lean` |
@@ -1299,7 +1307,10 @@ checks their main results, `Audit/PolytopeSphere.lean` those of `Sphere.lean` an
   (`PLTop/Whitney/SheetApprox.lean`; the `C¹` error estimate `norm_kuhnErr_sub_le`,
   `PLTop/Whitney/KuhnLip.lean`); the Whitney moves of a map with Whitney pairs in chart form,
   `exists_injective_of_whitneyChartPairs` (`PLTop/Whitney/GlobalMove.lean`), from the PL move for
-  cells `WhitneyMoveCellsIn` (a statement, `PLTop/Whitney/LocalMoveStatement.lean`). The
+  cells `WhitneyMoveCellsIn` (a statement, `PLTop/Whitney/LocalMoveStatement.lean`); for a
+  self-transverse immersion with a Whitney pairing,
+  `WhitneyInterface.exists_continuous_injective_of_isWhitneyPaired`
+  (`PLTop/Whitney/ImmersionMove.lean`, from the chart form `WhitneyChartFormStmt`, a statement). The
   box of `F` from `WallBox.exists_fbox` comes with frames matching the push-off along `G` at its
   affine ends, `InjMove.exists_fbox_ends` (`PLTop/Whitney/FBoxEnds.lean`, end frames
   `exists_end_frame`, `PLTop/Whitney/EndFrame.lean`), and the slab along `G` with a frame linear in
@@ -23018,7 +23029,6 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   most `⌊N/2⌋`. [Discrete complexes](TopComb/BierIndependence/Sharp.lean) attain the
   bound for every such `N`. The [formula](TopComb/BierIndependence/Formula.lean)
   uses the independence numbers of the two factors and the presence of a matched pair.
-  The bounds for general simplicial spheres are not included.
   See the [audit](Audit/BierIndependence.lean).
 * [A counterexample to the table conjecture](TopComb/SphereTable/Counterexample.lean)
   (P. Soberón, [hexagon:2610.00484v1](https://hexagonmath.org/pdf/2610.00484v1),
@@ -23031,7 +23041,6 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   Theorems 1.2, 2.8 and 3.1). One of the `2d` color classes meets all the quotas
   satisfied by every transversal. The [nerve](TopComb/DiscreteBoxes/Collapse.lean)
   of the boxes restricted to an arbitrary point set is `(2d − 1)`-collapsible.
-  The fractional and `(p,q)` versions are not included.
   See the [audit](Audit/DiscreteBoxes.lean).
 * [Redistricting the square grid](TopComb/Redistricting/LowerBound.lean)
   (C. Donnay and M. Kahle, [arXiv:2311.13550](https://arxiv.org/abs/2311.13550v2),
@@ -23046,7 +23055,6 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   argument gives a transversal of size at most `n + 1 − n m^(−1/d)`. The [paired facet
   families](TopComb/FacetTransversals/Families.lean) have explicit periodic transversals
   and [lower bounds](TopComb/FacetTransversals/Bounds.lean) from consecutive gaps.
-  The results on polytopes and spheres are not included.
   See the [audit](Audit/FacetTransversals.lean).
 * [Ramsey numbers in Kneser graphs](TopComb/KneserRamsey/Basic.lean)
   (E. Heath, G. McCourt, A. Parker, C. Schwieder and S. Zerbib,
@@ -23057,6 +23065,52 @@ After J. Matoušek, *Lectures on Discrete Geometry*; the statements in the form 
   [Bollobás's set-pairs inequality and equality case](TopComb/KneserRamsey/SetPairs.lean)
   gives the [induced-copy results](TopComb/KneserRamsey/Copies.lean).
   See the [audit](Audit/KneserRamsey.lean).
+
+## The topological Hedetniemi conjecture and loop spaces of spheres
+
+Products of finite free `ℤ/2`-complexes whose index is smaller
+than the index of both factors (*Counterexamples to the topological Hedetniemi conjecture*):
+
+* `Hedetniemi/MainTheorem`: finite free simplicial `ℤ/2`-complexes `X`, `Y` with
+  `ind X = ind Y = M` and `ind (X × Y) = n` for `M = n + 1`, `n ≥ 11` (`isIndexPair_add_one`), for
+  `M = n + g`, `n ≥ 3 g + 14` (`isIndexPair_add`), and for `M ≥ 64` with
+  `n ≤ M / 2 + 16 M / (3 log₄ M)` (`isIndexPair_halfIndex`), also with their heights; bounds for the
+  smallest index of a product; the corresponding graphs with sharp topological bounds for the
+  chromatic numbers;
+* `Hedetniemi/Endgame/Framework`, `Hedetniemi/Parameters`: the construction for all parameters that
+  satisfy two inequalities;
+* `Hedetniemi/Height/SignHeight`, `Hedetniemi/Cylinder/Witness`: a complex of large height over the
+  space of nullhomotopies of a map of degree `2^r`, and a complex of large index whose product with
+  that space maps to a small sphere;
+* `Hedetniemi/KU/CharacterDegree`, `Hedetniemi/KU/QuaternionicIndex`: divisibility by powers of two of
+  the fixed point degrees of equivariant maps `S^{1+(q+a)σ} → S^{1+qσ}`, for `a = 4` and for all
+  `a ≥ 2` with `a ≡ 0, 1, 2, 6, 7` modulo `8` (P. S. Landweber, *On equivariant maps between spheres
+  with involutions*, Ann. of Math. 89 (1969));
+* `Hedetniemi/Clifford`: the `2^{b-1}`-fold sum of the sign line bundle over `ℝP^{b-1}` is trivial;
+* `Index/OpenUnion`, `Index/JoinProductIndex`, `Hedetniemi/Join/Defect`: the index of a union of two
+  open sets, `ind (X ∗ Y) ≤ ind X + ind (X × Y) + 1` for `ind X = ind Y`, and complexes for which
+  `ind X + ind Y + 1 - ind (X ∗ Y)` is arbitrarily large;
+* `Index/Products/DiagonalHeight`: `ht (X × Y) = min (ht X, ht Y)`;
+* `GraphPowers/Basic`, `GraphPowers/BoxComplex`, `GraphPowers/Product`, `GraphPowers/Approximation`:
+  the right adjoints `Ω_k` of the walk powers of graphs, `B(Ω_k(G)) ≃ B(G)`,
+  `B(G × H) ≃ B(G) × B(H)`, and the approximation of equivariant maps `B(G) → B(H)` by homomorphisms
+  `Ω_k(G) → H` (M. Wrochna, *On inverse powers of graphs and topological implications of
+  Hedetniemi's conjecture*, arXiv:1712.03196); `Hedetniemi/GraphPairs`: the graphs of two complexes;
+* `Hedetniemi/Endgame/Counterexample`: a proof for `M = 398`, `n = 395` with fewer prerequisites.
+  Audits: `Audit/TopologicalHedetniemi*.lean`.
+
+Homology of loop spaces of spheres:
+
+* `LoopHomology/SphereLoops`: the homology of `Ω S^{k+1}` with the Pontryagin product, for every
+  commutative ring of coefficients: the powers of a generator of degree `k`;
+* `LoopHomology/WordCells`, `LoopHomology/James/LoopSpace`: the James reduced product `J(S^k)` as a
+  topological monoid with one cell in each dimension `k l`, and the weak equivalence
+  `J(S^k) → Ω S^{k+1}` (I. M. James, *Reduced product spaces*, Ann. of Math. 62 (1955));
+* `LoopHomology/WordGeneration`, `LoopHomology/PathFiltration`: the homology of `Ω² S^{k+1}` with
+  coefficients in `𝔽₂` is generated by the products of classes of degree `2^s k - 1`;
+* `LoopHomology/CupSquares`, `Hedetniemi/Squaring/Vanishing`: the cup squares of positive degree of
+  `Ω² S^{k+1}` are zero, and the squaring map `x ↦ x x` is zero in mod-two cohomology of positive
+  degree. Audit: `Audit/LoopHomology.lean`.
 
 ## Theorems from single papers
 
@@ -24094,20 +24148,19 @@ unless another name is given.
   (A. M. Medina-Mardones and L. Zhou, [arXiv:2503.17130](https://arxiv.org/abs/2503.17130v3)).
   Theorem C: image and kernel modules of a linear cohomology operation are stable for the homotopy
   interleaving distance. For open Vietoris–Rips filtrations the interleaving distance is
-  at most twice the Gromov–Hausdorff distance. Theorems A, B and D are not included. See the
-  [extension to spaces](TopComb/OperationStability/Operation.lean) and
+  at most twice the Gromov–Hausdorff distance.
+  See the [extension to spaces](TopComb/OperationStability/Operation.lean) and
   [audit](Audit/OperationStability.lean).
 * [Cup product persistence](TopComb/CupStability/Main.lean)
   (T. K. Dey and A. Rathod, [arXiv:2212.01633](https://arxiv.org/abs/2212.01633v3)).
   Theorem 24 bounds the interleaving distance for partition modules by twice the
   Gromov–Hausdorff distance for closed Vietoris–Rips and by the Hausdorff distance for
-  ambient Čech at radius scale. The algorithms are not included.
+  ambient Čech at radius scale.
   See the [audit](Audit/CupStability.lean).
 * [Dual diameter and flag deficiency](TopComb/FlagDiameter/Main.lean)
   (B. Benedetti and G. Menara, [arXiv:2611.08071](https://arxiv.org/abs/2611.08071v1)).
   Main Theorem B bounds the dual diameter by `2^fd* (n - d)`, with the refined
   exponent, the uniform estimate and the constant two for flag vertex links.
-  The other main theorems are not included.
   See the [walk construction](TopComb/FlagDiameter/Routes.lean) and
   [audit](Audit/FlagDiameter.lean).
 * [Generalized rank via the boundary zigzag](TopComb/BoundaryZigzag/Main.lean)
@@ -24122,16 +24175,6 @@ unless another name is given.
   The two U-match reductions on the total chain space give an interval decomposition
   of the relative quotient with cycle representatives and birth and death formulas.
   See the [audit](Audit/RelativePersistence.lean).
-* [Reconstruction from a facet-ridge graph](TopComb/SphereReconstruction/Main.lean)
-  (Y. Yang, [arXiv:2401.04220](https://arxiv.org/abs/2401.04220v2)).
-  Theorem 1.2 holds in dimensions at most two and for shellings satisfying a deletion
-  criterion. The [codimension-two deletion theorem](TopComb/SphereReconstruction/Costars.lean)
-  supplies a separate sufficient condition in all dimensions.
-  A [nine-vertex 3-sphere](TopComb/SphereReconstruction/Example.lean) has a shelling that does
-  [not satisfy](TopComb/SphereReconstruction/Obstruction.lean) the criterion, and the
-  [reverse order](TopComb/SphereReconstruction/LiftExample.lean) gives reconstruction for it.
-  Theorem 1.2 in dimension three and higher without a further condition is not included.
-  See the [audit](Audit/SphereReconstruction.lean).
 * [Local versus global distances for zigzag persistence modules](TopComb/ZigzagDistance/Window.lean)
   (Gasparovic et al., [arXiv:1903.08298](https://arxiv.org/abs/1903.08298)).
   Restriction to a common interval cannot increase bottleneck distance.
@@ -24143,11 +24186,14 @@ unless another name is given.
   have [Morse type](TopComb/GraphDiagrams/Morse.lean) and the diagrams have
   finite-dimensional homology at every grade, including for interior basepoints.
   The [Mayer–Vietoris pyramid](TopComb/Pyramid/Correspondence.lean)
-  gives a sampled extended decomposition. For a [metric graph](TopComb/Pyramid/Graphs.lean)
-  its two degrees recover the level-set occurrences with multiplicity.
+  gives the finite decomposition. For [metric graphs](TopComb/RealPyramid/Metric.lean)
+  the [regularity theorem](TopComb/GraphConstancy/Main.lean) extends this to the
+  full real barcode. The two colors of level-set labels give Corollaries 5–6
+  [independently of the cuts](TopComb/RealPyramid/Independence.lean).
   See the [zigzag](Audit/ZigzagDistance.lean), [graph](Audit/GraphDiagrams.lean),
-  [Morse](Audit/MetricMorse.lean) and [pyramid](Audit/Pyramid.lean) audits
-  and the statement map.
+  [Morse](Audit/MetricMorse.lean), [pyramid](Audit/Pyramid.lean),
+  [regularity](Audit/GraphConstancy.lean) and [real interval](Audit/RealPyramid.lean)
+  audits and the statement map.
 * [Projective implicit representations from poset towers](TopComb/PosetTowers/Tower.lean)
   (T. K. Dey and F. Russold, [arXiv:2505.08755](https://arxiv.org/abs/2505.08755v3)).
   Propositions 20 and 21 give the cycle and homology comparison maps. Theorem 22
@@ -24160,8 +24206,15 @@ unless another name is given.
   The [combined computation](TopComb/TowerAlgorithm/Algorithm.lean) includes
   [compact decoding](TopComb/TowerScatter/Integrated.lean), [graph searches](TopComb/TowerTraversal/Tower.lean)
   and [elementary reduction](TopComb/TowerAlgorithm/Computed.lean).
-  See the [comparison audit](Audit/PosetTowers.lean), [algorithm audit](Audit/TowerAlgorithm.lean)
-  and operation model.
+  The [indexed version](TopComb/TowerRuntime/Assembly.lean) constructs both
+  orders from Hasse arcs and reads the lifts from arrays. The
+  [minimal second matrix](TopComb/TowerRuntime/Theorem.lean) admits every
+  arithmetic circuit exponent strictly above the infimum for square
+  multiplication. The [explicit algorithm](TopComb/TowerRuntime/Reduction.lean)
+  uses Strassen's exponent. The proof omits the cited bound below 2.373.
+  See the [comparison](Audit/PosetTowers.lean), [algorithm](Audit/TowerAlgorithm.lean)
+  and [runtime](Audit/TowerRuntime.lean) audits, and the
+  operation model.
 * [Many neighborly spheres](TopComb/ManyNeighborly/Counting.lean)
   (Novik and Zheng, [arXiv:2104.04476](https://arxiv.org/abs/2104.04476)).
   A sequence of bistellar moves on cyclic spheres gives the labeled lower
@@ -24219,13 +24272,12 @@ unless another name is given.
   [arXiv:2512.08652](https://arxiv.org/abs/2512.08652v2), Theorem 2).
   For every grade-respecting choice of lifts, the path construction gives free chain
   modules and an augmentation inducing a natural isomorphism on homology over `ZMod 2`.
-  The algorithms are not included.
   See the [path lemma](TopComb/PathResolution/Path.lean) and [audit](Audit/PathResolution.lean).
 * [Minimal initial functors to well-founded posets](TopComb/InitialScaffold/Minimal.lean)
   (T. K. Dey and M. Lesnick, [arXiv:2601.00209](https://arxiv.org/abs/2601.00209v3),
   Theorem 3.5). Initial scaffolds exist and their inclusions are minimal initial functors.
   If there is a finite scaffold, every minimal initial functor is, up to isomorphism, the inclusion
-  of an initial scaffold. The size bounds and the algorithms are not included.
+  of an initial scaffold.
   See the [construction](TopComb/InitialScaffold/Basic.lean) and [audit](Audit/InitialScaffold.lean).
 * [Closure homology of hypergraphs](TopComb/HypergraphClosure/Homology.lean)
   (E. Gasparovic et al., [arXiv:2409.18310](https://arxiv.org/abs/2409.18310v2),
@@ -24238,9 +24290,8 @@ unless another name is given.
   Theorems 7.2 and 9.2 and Corollary 9.4).
   Thomson's principle identifies resistance with minimum power for a prescribed boundary.
   Foster's identities compute the eigenvalue sum and the sum in any orthonormal basis as
-  the rank of the adjoint boundary. The resistance metrics and the spanning tree formulas are
-  not included. See the [operator](TopComb/SimplicialResistance/Operator.lean)
-  and [audit](Audit/SimplicialResistance.lean).
+  the rank of the adjoint boundary. See the [operator](TopComb/SimplicialResistance/Operator.lean),
+  [audit](Audit/SimplicialResistance.lean).
 * [Maximal persistence in random clique complexes](TopComb/CliquePersistence/Main.lean)
   (A. Ababneh and M. Kahle, [arXiv:2209.05713](https://arxiv.org/abs/2209.05713v1),
   Theorem 4.1). For each fixed degree `k ≥ 1`, the logarithm of maximal multiplicative

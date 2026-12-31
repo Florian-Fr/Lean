@@ -1,0 +1,17 @@
+import RandomThresholds.LocalGlobalWitnessMetric
+open RandomThresholds.LocalGlobal
+#print axioms includeCapVertex_simplicial
+#print axioms includeCapVertex_injective
+#print axioms witnessedInclusion
+#print axioms witnessedOldDisk_touched
+#print axioms witnessedDiskChart
+#print axioms witnessBackVertex_simplicial
+#print axioms witnessBack_restricted
+#print axioms witnessBack_boundary
+#print axioms witnessed_chart_coarse
+#print axioms witnessed_coarse_of_small_drawing
+#print axioms witnessed_global_minimum
+#print axioms witnessed_global_disk_of_null
+#print axioms witnessed_null_root_smallFill
+#print axioms witnessed_root_word_nonnull
+#print axioms witnessed_root_word_nonnull_of_metric

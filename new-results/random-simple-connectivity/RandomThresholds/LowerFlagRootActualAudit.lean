@@ -1,0 +1,8 @@
+import RandomThresholds.LowerFlagRootActual
+open RandomThresholds
+#print axioms RandomThresholds.strictCutoff_le_crude
+#print axioms RandomThresholds.chartCutoff_le_crude
+#print axioms RandomThresholds.flag_root_population_strict
+#print axioms RandomThresholds.lower_entropy_slack
+#print axioms RandomThresholds.flag_relative_entropy_parameters
+#print axioms RandomThresholds.lm_relative_entropy_parameters
