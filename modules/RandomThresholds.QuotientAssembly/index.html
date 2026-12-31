@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.QuotientAssembly · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.QuotientAssembly of the formalization of Simple connectivity of random complexes, a package of new results. Finite assembly of actual flag cocycle repair">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.QuotientAssembly/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.QuotientAssembly">
+<meta property="og:description" content="Lean module RandomThresholds.QuotientAssembly of the formalization of Simple connectivity of random complexes, a package of new results. Finite assembly of actual flag cocycle repair">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.QuotientAssembly/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.QuotientAssembly">
+<meta name="twitter:description" content="Lean module RandomThresholds.QuotientAssembly of the formalization of Simple connectivity of random complexes, a package of new results. Finite assembly of actual flag cocycle repair">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">QuotientAssembly</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>Finite assembly of actual flag cocycle repair</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.QuotientAssembly</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-f07f17eb597fc868">
+<h3><a href="#d-f07f17eb597fc868">RandomThresholds.RectangleGood</a></h3>
+<p>Deterministic geometric properties needed for the rectangle argument. Each is a statement about the actual graph.</p><pre class="source" tabindex="0"><code>structure RectangleGood {n : ℕ} (G : SimpleGraph (Fin n)) (R B : Finset (Fin n))
+    (Lr Lc Lb Ur Kc D Uf Df M : ℕ) : Prop where
+  pairLower : ∀ z ∈ R, ∀ w ∈ R, Lr ≤ (commonColumns B G.Adj z w).card
+  pairUpper : ∀ z ∈ R, ∀ w ∈ R, z ≠ w → (commonColumns B G.Adj z w).card ≤ Ur
+  columnLower : ∀ x ∈ B, Lb ≤ (columnRows R G.Adj x).card
+  columnUpper : ∀ x ∈ B, (columnRows R G.Adj x).card ≤ Kc
+  coneLower : ∀ z ∈ R, ∀ w ∈ R, ∀ v ∈ R, z ≠ w → z ≠ v → w ≠ v →
+    Lc ≤ (coneRows R B G.Adj z w v).card
+  commonRow : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → (commonRowsForEdge R G s(x,y)).Nonempty
+  commonRowUpper : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → (commonRowsForEdge R G s(x,y)).card ≤ D
+  fullCodegree : ∀ z ∈ R, ∀ x ∈ B, (commonNeighborLabels G z x).card ≤ Uf
+  fullDegree : ∀ z ∈ R, (neighborLabels G z).card ≤ Df
+  observedUpper : (observedEdges (crossingPairs R B) G).card ≤ M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L13">Source · L13 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-560f0973782c5903">
+<h3><a href="#d-560f0973782c5903">RandomThresholds.badTableEvent</a></h3>
+<p>Actual large inconsistent finite-table prediction with all its predicted bad edges absent. This exceptional event is independent of the group in which the cocycle is being considered.</p><pre class="source" tabindex="0"><code>def badTableEvent {n q : ℕ} (R B : Finset (Fin n)) (zero : Fin q)
+    (M K : ℕ) : Set (SimpleGraph (Fin n)) :=
+  {G | ∃ z ∈ largeInconsistentCandidates R B zero (observedEdges (crossingPairs R B) G) M K,
+        ∀ e ∈ inconsistentEdgeTests R B (observedEdges (crossingPairs R B) G) z.1 z.2,
+          e ∉ G.edgeSet}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L30">Source · L30 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-187f3939ab31182a">
+<h3><a href="#d-187f3939ab31182a">RandomThresholds.finite_rectangle_global_repair</a></h3>
+<p>If the finite-table exceptional event does not occur and the actual rectangle geometry is good, every flat cocycle in any embeddable alphabet has a global gauge with at most E bad ordered edges.</p><pre class="source" tabindex="0"><code>theorem finite_rectangle_global_repair {n q : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (hcover : R ∪ B = univ) (hR : R.Nonempty)
+    (a : Fin n → Fin n → Γ) (enc : Γ ↪ Fin q) (dec : Fin q → Γ)
+    (hdec : ∀ g, dec (enc g) = g) (zero : Fin q)
+    (Lr Lc Lb Ur Kc D Uf Df M K J E : ℕ)
+    (hgood : RectangleGood G R B Lr Lc Lb Ur Kc D Uf Df M)
+    (hbad : G ∉ badTableEvent R B zero M K)
+    (hflat : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z →
+      a x y*a y z = a x z)
+    (hprod : 0 &lt; Lb*Lr*Lc)
+    (hJ : (Lc+9*Kc*Ur)*(2*D^2*K) ≤ Lb*Lr*Lc*J)
+    (hE : 2*Uf*J+2*R.card*Df ≤ E) :
+    ∃ g : Fin n → Γ, (badColumnEdges G univ (gaugeCross a g g)).card ≤ E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7a2757769c8cf11">
+<h3><a href="#d-d7a2757769c8cf11">RandomThresholds.commonColumns_eq_rootNeighborsIn</a></h3>
+<p>Actual common-column and common-row sets are the population-restricted joint-neighbor sets used in the probability estimates.</p><pre class="source" tabindex="0"><code>theorem commonColumns_eq_rootNeighborsIn {n : ℕ} (G : SimpleGraph (Fin n))
+    (B : Finset (Fin n)) (z w : Fin n) :
+    commonColumns B G.Adj z w = rootNeighborsIn B {z,w} G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e48fe91427b6ec6c">
+<h3><a href="#d-e48fe91427b6ec6c">RandomThresholds.columnRows_eq_rootNeighborsIn</a></h3>
+<pre class="source" tabindex="0"><code>theorem columnRows_eq_rootNeighborsIn {n : ℕ} (G : SimpleGraph (Fin n))
+    (R : Finset (Fin n)) (x : Fin n) :
+    columnRows R G.Adj x = rootNeighborsIn R {x} G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-113e99eee85e6640">
+<h3><a href="#d-113e99eee85e6640">RandomThresholds.commonRowsForEdge_eq_rootNeighborsIn</a></h3>
+<pre class="source" tabindex="0"><code>theorem commonRowsForEdge_eq_rootNeighborsIn {n : ℕ} (G : SimpleGraph (Fin n))
+    (R : Finset (Fin n)) (x y : Fin n) :
+    commonRowsForEdge R G s(x,y) = rootNeighborsIn R {x,y} G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad27eef3a9690856">
+<h3><a href="#d-ad27eef3a9690856">RandomThresholds.observedCross_count_bound</a></h3>
+<p>Every observed cross edge is one of the column-row incidences.</p><pre class="source" tabindex="0"><code>theorem observedCross_count_bound {n : ℕ} (G : SimpleGraph (Fin n))
+    (R B : Finset (Fin n)) (K : ℕ)
+    (hK : ∀ x ∈ B, (columnRows R G.Adj x).card ≤ K) :
+    (observedEdges (crossingPairs R B) G).card ≤ B.card*K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50ec08ad4547edd2">
+<h3><a href="#d-50ec08ad4547edd2">RandomThresholds.rectangleGeometryBadEvents</a></h3>
+<p>Predetermined finite bad events covering a failure of actual rectangle geometry. These are all events under the actual graph law.</p><pre class="source" tabindex="0"><code>def rectangleGeometryBadEvents {n : ℕ} (p : unitInterval) (R B : Finset (Fin n))
+    (_Lr Lc _Lb Ur Kc D : ℕ) : Fin 9 → Set (SimpleGraph (Fin n))
+  | 0 =&gt; {G | ∃ U ∈ R.powersetCard 1, ((rootNeighborsIn B U G).card : ℝ) ≤ (p:ℝ)*B.card/4}
+  | 1 =&gt; {G | ∃ U ∈ R.powersetCard 2, ((rootNeighborsIn B U G).card : ℝ) ≤ (p:ℝ)^2*B.card/4}
+  | 2 =&gt; {G | ∃ U ∈ R.powersetCard 2, Ur ≤ (rootNeighborsIn B U G).card}
+  | 3 =&gt; {G | ∃ U ∈ B.powersetCard 1, ((rootNeighborsIn R U G).card : ℝ) ≤ (p:ℝ)*R.card/4}
+  | 4 =&gt; {G | ∃ U ∈ B.powersetCard 1, Kc ≤ (rootNeighborsIn R U G).card}
+  | 5 =&gt; {G | ∃ U ∈ B.powersetCard 2, D ≤ (rootNeighborsIn R U G).card}
+  | 6 =&gt; {G | ∃ U ∈ B.powersetCard 2, (rootNeighborsIn R U G).card = 0}
+  | 7 =&gt; {G | ∃ z ∈ R, ∃ w ∈ R, ∃ v ∈ R,
+      z ≠ w ∧ z ≠ v ∧ w ≠ v ∧ (coneRows R B G.Adj z w v).card &lt; Lc}
+  | 8 =&gt; {G | ¬ degreeCodegreeGood p G}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af63a28a401bd3ce">
+<h3><a href="#d-af63a28a401bd3ce">RandomThresholds.rectangleGeometry_of_noBad</a></h3>
+<p>Avoiding these nine rectangular events implies every actual finite geometric hypothesis of the cocycle repair theorem.</p><pre class="source" tabindex="0"><code>theorem rectangleGeometry_of_noBad {n : ℕ} (p : unitInterval)
+    (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (Lr Lc Lb Ur Kc D Uf Df M : ℕ)
+    (hLr : (Lr:ℝ) ≤ (p:ℝ)^2*B.card/4)
+    (hLb : (Lb:ℝ) ≤ (p:ℝ)*R.card/4)
+    (hUf : ⌈8*(n:ℝ)*(p:ℝ)^2⌉₊ ≤ Uf)
+    (hDf : ⌈8*(n:ℝ)*(p:ℝ)⌉₊ ≤ Df)
+    (hM : B.card*Kc ≤ M)
+    (G : SimpleGraph (Fin n))
+    (h : ∀ j : Fin 9, G ∉ rectangleGeometryBadEvents p R B Lr Lc Lb Ur Kc D j) :
+    RectangleGood G R B Lr Lc Lb Ur Kc D Uf Df M</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L141">Source · L141 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0ad20d3644f03cc">
+<h3><a href="#d-f0ad20d3644f03cc">RandomThresholds.rectangleGeometryBounds</a></h3>
+<p>Explicit finite probability bound for each of the nine geometric events.</p><pre class="source" tabindex="0"><code>def rectangleGeometryBounds {n : ℕ} (p : unitInterval) (R B : Finset (Fin n))
+    (C : Fin 3 → Finset (Fin n)) (m Ur Kc D : ℕ) : Fin 9 → ℝ
+  | 0 =&gt; (R.card.choose 1 : ℝ)*Real.exp (-(p:ℝ)*B.card/4)
+  | 1 =&gt; (R.card.choose 2 : ℝ)*Real.exp (-(p:ℝ)^2*B.card/4)
+  | 2 =&gt; (R.card.choose 2 : ℝ)*Real.exp (2*(B.card:ℝ)*(p:ℝ)^2)/2^Ur
+  | 3 =&gt; (B.card.choose 1 : ℝ)*Real.exp (-(p:ℝ)*R.card/4)
+  | 4 =&gt; (B.card.choose 1 : ℝ)*Real.exp (2*(R.card:ℝ)*(p:ℝ))/2^Kc
+  | 5 =&gt; (B.card.choose 2 : ℝ)*Real.exp (2*(R.card:ℝ)*(p:ℝ)^2)/2^D
+  | 6 =&gt; (B.card.choose 2 : ℝ)*Real.exp (-(p:ℝ)^2*R.card)
+  | 7 =&gt; (∑ j : Fin 3, (R.card.choose 2 : ℝ)*Real.exp (-(p:ℝ)^2*(C j).card/4)) +
+        (R.card:ℝ)^3 * Real.exp (-((1-(1-(p:ℝ))^m)^3)*(R.card-3:ℕ)/4)
+  | 8 =&gt; ((n:ℝ)+(n:ℝ)^2)*Real.exp (-(n:ℝ)*(p:ℝ)^2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-311cebf5359015b3">
+<h3><a href="#d-311cebf5359015b3">RandomThresholds.rectangleGeometry_failure_bound</a></h3>
+<p>Exact finite union bound for the actual geometric good event.</p><pre class="source" tabindex="0"><code>theorem rectangleGeometry_failure_bound {n : ℕ} (p : unitInterval) (hn : 4 ≤ n)
+    (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (C : Fin 3 → Finset (Fin n)) (hC : ∀ j, C j ⊆ B)
+    (hCd : ∀ i j : Fin 3, i ≠ j → Disjoint (C i) (C j))
+    (m Lr Lc Lb Ur Kc D Uf Df M : ℕ)
+    (hLr : (Lr:ℝ) ≤ (p:ℝ)^2*B.card/4)
+    (hLb : (Lb:ℝ) ≤ (p:ℝ)*R.card/4)
+    (hUf : ⌈8*(n:ℝ)*(p:ℝ)^2⌉₊ ≤ Uf)
+    (hDf : ⌈8*(n:ℝ)*(p:ℝ)⌉₊ ≤ Df)
+    (hM : B.card*Kc ≤ M)
+    (hm : ∀ j, (m:ℝ) ≤ (p:ℝ)^2*(C j).card/4)
+    (hLc : (Lc:ℝ) ≤ (1-(1-(p:ℝ))^m)^3*(R.card-3:ℕ)/4) :
+    (flagGraphLaw n p).real {G | ¬ RectangleGood G R B Lr Lc Lb Ur Kc D Uf Df M} ≤
+      ∑ j : Fin 9, rectangleGeometryBounds p R B C m Ur Kc D j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-515d41fbdb896af8">
+<h3><a href="#d-515d41fbdb896af8">RandomThresholds.global_repair_failure_bound</a></h3>
+<p>Uniform finite probability bound for the actual global repair property. The exceptional event is independent of the alphabet/group realization.</p><pre class="source" tabindex="0"><code>theorem global_repair_failure_bound {n q : ℕ} (p : unitInterval) (hn : 4 ≤ n)
+    (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (C : Fin 3 → Finset (Fin n)) (hC : ∀ j, C j ⊆ B)
+    (hCd : ∀ i j : Fin 3, i ≠ j → Disjoint (C i) (C j))
+    (zero : Fin q) (m Lr Lc Lb Ur Kc D Uf Df M K : ℕ)
+    (hLr : (Lr:ℝ) ≤ (p:ℝ)^2*B.card/4)
+    (hLb : (Lb:ℝ) ≤ (p:ℝ)*R.card/4)
+    (hUf : ⌈8*(n:ℝ)*(p:ℝ)^2⌉₊ ≤ Uf)
+    (hDf : ⌈8*(n:ℝ)*(p:ℝ)⌉₊ ≤ Df)
+    (hM : B.card*Kc ≤ M)
+    (hm : ∀ j, (m:ℝ) ≤ (p:ℝ)^2*(C j).card/4)
+    (hLc : (Lc:ℝ) ≤ (1-(1-(p:ℝ))^m)^3*(R.card-3:ℕ)/4) :
+    (flagGraphLaw n p).real {G | ¬ RectangleGood G R B Lr Lc Lb Ur Kc D Uf Df M ∨
+      G ∈ badTableEvent R B zero M K} ≤
+      (∑ j : Fin 9, rectangleGeometryBounds p R B C m Ur Kc D j) +
+        (q:ℝ)^(q*q+M)*Real.exp (-(p:ℝ)*K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAssembly.lean#L253">Source · L253 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.ConeMultiplicity/">RandomThresholds.ConeMultiplicity</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.PowerGrowth/">RandomThresholds.PowerGrowth</a><a class="ref" href="../../modules/RandomThresholds.QuotientAssemblyAudit/">RandomThresholds.QuotientAssemblyAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

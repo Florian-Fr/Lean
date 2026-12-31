@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.StrassenProduct.Batch · TopComb</title>
+<meta name="description" content="Lean module TopComb.StrassenProduct.Batch of TopComb. Block elimination by seven-product multiplication. A tile call gathers coordinates and applies the recursive program.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.StrassenProduct.Batch/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.StrassenProduct.Batch">
+<meta property="og:description" content="Lean module TopComb.StrassenProduct.Batch of TopComb. Block elimination by seven-product multiplication. A tile call gathers coordinates and applies the recursive program.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.StrassenProduct.Batch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.StrassenProduct.Batch">
+<meta name="twitter:description" content="Lean module TopComb.StrassenProduct.Batch of TopComb. Block elimination by seven-product multiplication. A tile call gathers coordinates and applies the recursive program.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Batch</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Block elimination by seven-product multiplication</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A tile call gathers coordinates and applies the recursive program. The q computed blocks supply both the new columns and their charge.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.StrassenProduct.Batch</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/StrassenProduct/Batch.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-98e1aba643f9a642">
+<h3><a href="#d-98e1aba643f9a642">TopComb.StrassenProduct.tileProgram</a></h3>
+<p>Execute the square product on a single row block.</p><pre class="source" tabindex="0"><code>def tileProgram (d : ℕ) (p : Panel ι W) (l : List (V × W)) (z : ℕ) :=
+  program d (left B (2^d) z p) (right B (2^d) p l)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/StrassenProduct/Batch.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c21bdf4fa0db0278">
+<h3><a href="#d-c21bdf4fa0db0278">TopComb.StrassenProduct.tileProgram_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem tileProgram_eq (d : ℕ) (p : Panel ι W) (l : List (V × W)) (z : ℕ) :
+    tileProgram B d p l z = (products B (2^d) p l z, arithmetic d)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/StrassenProduct/Batch.lean#L32">Source · L32 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/StrassenProduct.lean#L111">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-69506e4710435c11">
+<h3><a href="#d-69506e4710435c11">TopComb.StrassenProduct.process</a></h3>
+<p>Execute the q products. Gather, load, read back and subtract at most one scalar per entry for each step.</p><pre class="source" tabindex="0"><code>def process (d q : ℕ) (p : Panel ι W) (l : List (V × W)) : List (V × W) × ℕ :=
+  let D : Fin q → Charged k (2^d) := fun z =&gt; tileProgram B d p l z.val
+  (List.ofFn fun j : Fin l.length =&gt;
+    (l[j.val].1,l[j.val].2 - column B (2^d) q (fun z =&gt; (D z).1) j.val),
+   4*q*(2^d)^2 + ∑ z, (D z).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/StrassenProduct/Batch.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f66acb08a28990c9">
+<h3><a href="#d-f66acb08a28990c9">TopComb.StrassenProduct.process_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem process_eq (d q : ℕ) (p : Panel ι W) (l : List (V × W)) :
+    process B d q p l = (batch B (2^d) q p l, expense (Bill.tile (2^d) q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/StrassenProduct/Batch.lean#L45">Source · L45 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/StrassenProduct.lean#L117">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.StrassenProduct.Accounting/">TopComb.StrassenProduct.Accounting</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.StrassenProduct.Run/">TopComb.StrassenProduct.Run</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

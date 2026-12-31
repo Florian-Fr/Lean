@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.RootedWitnessBalance · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.RootedWitnessBalance of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.RootedWitnessBalance/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.RootedWitnessBalance">
+<meta property="og:description" content="Lean module RandomThresholds.RootedWitnessBalance of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.RootedWitnessBalance/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.RootedWitnessBalance">
+<meta name="twitter:description" content="Lean module RandomThresholds.RootedWitnessBalance of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RootedWitnessBalance</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>RootedWitnessBalance</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.RootedWitnessBalance</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-2e0ac6d6579091fd">
+<h3><a href="#d-2e0ac6d6579091fd">RandomThresholds.RootedWitnessBalance.coneGraph</a></h3>
+<p>Contract a connected external set to an apex adjacent to a specified collection of retained vertices.</p><pre class="source" tabindex="0"><code>def coneGraph (S : Set V) (N : S → Prop) : SimpleGraph (Option S) where
+  Adj a b := match a,b with
+    | none, none =&gt; False
+    | none, some v =&gt; N v
+    | some v, none =&gt; N v
+    | some v, some w =&gt; G.Adj v.1 w.1
+  symm := ⟨by intro a b h; cases a &lt;;&gt; cases b &lt;;&gt; first | exact h | exact h.symm⟩
+  loopless := ⟨by intro a h; cases a &lt;;&gt; first | exact h | exact h.ne rfl⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L15">Source · L15 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b15d86242c85b0b1">
+<h3><a href="#d-b15d86242c85b0b1">RandomThresholds.RootedWitnessBalance.coneGraph_minor</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneGraph_minor (S C : Set V) (N : S → Prop)
+    (hC : (G.induce C).Connected) (hdis : Disjoint S C)
+    (hN : ∀ v : S, N v → ∃ c ∈ C, G.Adj v c) :
+    IsMinorOf (coneGraph G S N) G</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fa29df3a17e09045">
+<h3><a href="#d-fa29df3a17e09045">RandomThresholds.RootedWitnessBalance.coneGraph_edge_lower</a></h3>
+<pre class="source" tabindex="0"><code>theorem coneGraph_edge_lower [Finite V] (S : Set V) (N : S → Prop) :
+    (G.induce S).edgeSet.ncard + ({v : S | N v} : Set S).ncard ≤
+      (coneGraph G S N).edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27717cdfa6488811">
+<h3><a href="#d-27717cdfa6488811">RandomThresholds.RootedWitnessBalance.external_component_neighbors</a></h3>
+<p>A connected subset of the complement has its full external neighborhood inside the retained set, and this neighborhood has at least four vertices under genuine four-vertex connectivity.</p><pre class="source" tabindex="0"><code>theorem external_component_neighbors [Finite V] (hG : G.IsVertexConnected 4)
+    (S : Set V) (hS : 4 ≤ S.ncard) (hne : S ≠ univ) :
+    ∃ C : Set V, (G.induce C).Connected ∧ Disjoint S C ∧
+      4 ≤ ({v : S | ∃ c ∈ C, G.Adj v c} : Set S).ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L97">Source · L97 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cda3ffc9c34c473b">
+<h3><a href="#d-cda3ffc9c34c473b">RandomThresholds.RootedWitnessBalance.strict_induced_planar</a></h3>
+<p>Every proper vertex-induced subgraph on at least four vertices of a four-connected planar graph is strictly below the maximal planar edge count. The proof contracts an outside component with at least four neighbors; the augmented induced graph is a genuine minor.</p><pre class="source" tabindex="0"><code>theorem strict_induced_planar [Finite V] (hplan : IsPlanarGraph G) (hconn : G.IsVertexConnected 4)
+    (S : Set V) (hS : 4 ≤ S.ncard) (hne : S ≠ univ) :
+    (G.induce S).edgeSet.ncard + 7 ≤ 3 * S.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc3e7ed970905ab8">
+<h3><a href="#d-cc3e7ed970905ab8">RandomThresholds.RootedWitnessBalance.rooted_balance_from_edge_partition</a></h3>
+<p>Exact rooted balance with a concrete partition of the chosen graph edges into exposed and unexposed tests. Three fixed vertices are the two poles and starting state; their exposed triangle includes the auxiliary pole diagonal in the augmented planar graph.</p><pre class="source" tabindex="0"><code>theorem rooted_balance_from_edge_partition [Finite V]
+    (hplan : IsPlanarGraph G) (hconn : G.IsVertexConnected 4)
+    (S : Set V) (hS : 3 ≤ S.ncard)
+    (X U : Set (Sym2 S))
+    (hX : X ⊆ (G.induce S).edgeSet) (hU : U ⊆ (G.induce S).edgeSet)
+    (hd : Disjoint X U)
+    (hroot : S.ncard = 3 → 3 ≤ X.ncard) :
+    (U.ncard : ℤ) ≤ 3 * (S.ncard : ℤ) - 6 - (X.ncard : ℤ) ∧
+      ((U.ncard : ℤ) = 3 * (S.ncard : ℤ) - 6 - (X.ncard : ℤ) →
+        (S.ncard = 3 ∧ U = ∅) ∨ (S = univ ∧ X ∪ U = (G.induce S).edgeSet))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L165">Source · L165 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7103a185449ba3cb">
+<h3><a href="#d-7103a185449ba3cb">RandomThresholds.RootedWitnessBalance.freeVertices</a></h3>
+<pre class="source" tabindex="0"><code>def freeVertices : Finset W := Finset.univ.filter fun u =&gt; u ≠ v ∧ u ≠ x ∧ u ≠ z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L208">Source · L208 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-558d294c38913882">
+<h3><a href="#d-558d294c38913882">RandomThresholds.RootedWitnessBalance.rootEdges</a></h3>
+<pre class="source" tabindex="0"><code>def rootEdges : Finset (Sym2 W) := {s(v,x), s(v,z), s(x,z)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-041c38e5da1b9a1f">
+<h3><a href="#d-041c38e5da1b9a1f">RandomThresholds.RootedWitnessBalance.exposureFrom</a></h3>
+<pre class="source" tabindex="0"><code>def exposureFrom (p : W) : Finset (Sym2 W) :=
+  ((freeVertices v x z).filter (H.Adj p)).image fun u =&gt; s(p,u)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5628841680e089c">
+<h3><a href="#d-b5628841680e089c">RandomThresholds.RootedWitnessBalance.exposedEdges</a></h3>
+<pre class="source" tabindex="0"><code>def exposedEdges : Finset (Sym2 W) :=
+  rootEdges v x z ∪ exposureFrom H v x z v ∪ exposureFrom H v x z x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4e9774c1ffc69c3a">
+<h3><a href="#d-4e9774c1ffc69c3a">RandomThresholds.RootedWitnessBalance.freeWeight</a></h3>
+<pre class="source" tabindex="0"><code>def freeWeight : ℤ := ∑ u ∈ freeVertices v x z,
+  (3 - (if H.Adj v u then 1 else 0) - (if H.Adj x u then 1 else 0) : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L218">Source · L218 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e690fa680f81e6ea">
+<h3><a href="#d-e690fa680f81e6ea">RandomThresholds.RootedWitnessBalance.card_freeVertices</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_freeVertices (hvx : v ≠ x) (hvz : v ≠ z) (hxz : x ≠ z) :
+    (freeVertices v x z).card + 3 = Fintype.card W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L221">Source · L221 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9987a56914eeb3fd">
+<h3><a href="#d-9987a56914eeb3fd">RandomThresholds.RootedWitnessBalance.card_exposureFrom</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_exposureFrom (p : W) :
+    (exposureFrom H v x z p).card =
+      ((freeVertices v x z).filter (H.Adj p)).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c6a6c66bde0569db">
+<h3><a href="#d-c6a6c66bde0569db">RandomThresholds.RootedWitnessBalance.disjoint_root_exposure</a></h3>
+<pre class="source" tabindex="0"><code>theorem disjoint_root_exposure (p : W) :
+    Disjoint (rootEdges v x z) (exposureFrom H v x z p)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd9569a92b5877f2">
+<h3><a href="#d-bd9569a92b5877f2">RandomThresholds.RootedWitnessBalance.disjoint_exposure</a></h3>
+<pre class="source" tabindex="0"><code>theorem disjoint_exposure (hvx : v ≠ x) :
+    Disjoint (exposureFrom H v x z v) (exposureFrom H v x z x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e8284b0d002e2a1e">
+<h3><a href="#d-e8284b0d002e2a1e">RandomThresholds.RootedWitnessBalance.card_exposedEdges</a></h3>
+<pre class="source" tabindex="0"><code>theorem card_exposedEdges (hvx : v ≠ x) (hvz : v ≠ z) (hxz : x ≠ z) :
+    (exposedEdges H v x z).card = 3 +
+      ((freeVertices v x z).filter (H.Adj v)).card +
+      ((freeVertices v x z).filter (H.Adj x)).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L282">Source · L282 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7d51c628e77e987">
+<h3><a href="#d-c7d51c628e77e987">RandomThresholds.RootedWitnessBalance.freeWeight_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem freeWeight_eq (hvx : v ≠ x) (hvz : v ≠ z) (hxz : x ≠ z) :
+    freeWeight H v x z = 3 * (Fintype.card W : ℤ) - 6 -
+       ((exposedEdges H v x z).card : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cf3ff497929ff01">
+<h3><a href="#d-5cf3ff497929ff01">RandomThresholds.RootedWitnessBalance.exposed_subset_edges</a></h3>
+<pre class="source" tabindex="0"><code>theorem exposed_subset_edges (hvx : H.Adj v x) (hvz : H.Adj v z) (hxz : H.Adj x z) :
+    (↑(exposedEdges H v x z) : Set (Sym2 W)) ⊆ H.edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L313">Source · L313 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7fab64d0f9b1fe0">
+<h3><a href="#d-e7fab64d0f9b1fe0">RandomThresholds.RootedWitnessBalance.rooted_overlap_balance</a></h3>
+<p>The full rooted strict-balance inequality for vertex-overlaps in the augmented capped graph, with actual exposed-edge set and sum of the vertex weights 3 minus the number of pole adjacencies.</p><pre class="source" tabindex="0"><code>theorem rooted_overlap_balance [Finite V]
+    (hplan : IsPlanarGraph G) (hconn : G.IsVertexConnected 4)
+    (S : Set V) [Fintype S] [DecidableEq S] [DecidableRel (G.induce S).Adj]
+    (v x z : S) (hvx : (G.induce S).Adj v x)
+    (hvz : (G.induce S).Adj v z) (hxz : (G.induce S).Adj x z)
+    (U : Set (Sym2 S)) (hU : U ⊆ (G.induce S).edgeSet)
+    (hd : Disjoint (↑(exposedEdges (G.induce S) v x z) : Set (Sym2 S)) U) :
+    (U.ncard : ℤ) ≤ freeWeight (G.induce S) v x z ∧
+      ((U.ncard : ℤ) = freeWeight (G.induce S) v x z →
+        (S.ncard = 3 ∧ U = ∅) ∨
+        (S = univ ∧ (↑(exposedEdges (G.induce S) v x z) : Set (Sym2 S)) ∪ U =
+          (G.induce S).edgeSet))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L332">Source · L332 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1ea4c8a3f309a9a">
+<h3><a href="#d-f1ea4c8a3f309a9a">RandomThresholds.RootedWitnessBalance.four_connected_sphere_of_no_missing_triangles</a></h3>
+<p>A triangulated two-sphere on at least five vertices, all of whose three-cliques are faces, has a genuinely four-connected graph. We use the verified banner pseudomanifold connectivity theorem; the excluded tetrahedral sphere is the only obstruction to the banner condition after the missing-triangle hypothesis.</p><pre class="source" tabindex="0"><code>theorem four_connected_sphere_of_no_missing_triangles
+    (hK : K.IsCombinatorialSphere 2)
+    (hV : 4 &lt; (Rigidity.vertices K).ncard)
+    (htri : ∀ T : Finset ι, T.card = 3 →
+      (∀ a ∈ T, ∀ b ∈ T, ({a,b} : Finset ι) ∈ K) → T ∈ K) :
+    (K.oneSkeleton.induce (Rigidity.vertices K)).IsVertexConnected 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L367">Source · L367 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d14194a748288b32">
+<h3><a href="#d-d14194a748288b32">RandomThresholds.RootedWitnessBalance.cappedQuadrangle</a></h3>
+<p>Closing the quadrangular boundary by the exterior pole diagonal and its two incident exterior triangles.</p><pre class="source" tabindex="0"><code>def cappedQuadrangle : PreAbstractSimplicialComplex ι :=
+  D ⊔ simplex {v,x,z} ⊔ simplex {v,x,w}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0d7e6379cc7ef9b2">
+<h3><a href="#d-0d7e6379cc7ef9b2">RandomThresholds.RootedWitnessBalance.capped_mem_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem capped_mem_iff (F : Finset ι) :
+    F ∈ cappedQuadrangle D v x z w ↔
+      F ∈ D ∨ (F.Nonempty ∧ F ⊆ {v,x,z}) ∨ (F.Nonempty ∧ F ⊆ {v,x,w})</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L407">Source · L407 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1876194f747e1d94">
+<h3><a href="#d-1876194f747e1d94">RandomThresholds.RootedWitnessBalance.capped_no_missing_triangles</a></h3>
+<p>No missing triangle is created by capping an irreducible undecomposable quadrangle. The only new edge is the pole diagonal, and the only vertices joined to both poles in the old disk are the two other boundary vertices.</p><pre class="source" tabindex="0"><code>theorem capped_no_missing_triangles
+    (hvz : ({v,z} : Finset ι) ∈ D) (hxz : ({x,z} : Finset ι) ∈ D)
+    (hvw : ({v,w} : Finset ι) ∈ D) (hxw : ({x,w} : Finset ι) ∈ D)
+    (hNoBoth : ∀ y, ({v,y} : Finset ι) ∈ D → ({x,y} : Finset ι) ∈ D → y=z ∨ y=w)
+    (htri : ∀ T : Finset ι, T.card = 3 →
+      (∀ a ∈ T, ∀ b ∈ T, ({a,b} : Finset ι) ∈ D) → T ∈ D)
+    (hvx : v ≠ x)
+    (T : Finset ι) (hT : T.card = 3)
+    (hclique : ∀ a ∈ T, ∀ b ∈ T, ({a,b} : Finset ι) ∈ cappedQuadrangle D v x z w) :
+    T ∈ cappedQuadrangle D v x z w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2f33a49f43b3c1ce">
+<h3><a href="#d-2f33a49f43b3c1ce">RandomThresholds.RootedWitnessBalance.capped_four_connected</a></h3>
+<pre class="source" tabindex="0"><code>theorem capped_four_connected
+    (hSphere : (cappedQuadrangle D v x z w).IsCombinatorialSphere 2)
+    (hV : 4 &lt; (Rigidity.vertices (cappedQuadrangle D v x z w)).ncard)
+    (hvz : ({v,z} : Finset ι) ∈ D) (hxz : ({x,z} : Finset ι) ∈ D)
+    (hvw : ({v,w} : Finset ι) ∈ D) (hxw : ({x,w} : Finset ι) ∈ D)
+    (hNoBoth : ∀ y, ({v,y} : Finset ι) ∈ D → ({x,y} : Finset ι) ∈ D → y=z ∨ y=w)
+    (htri : ∀ T : Finset ι, T.card = 3 →
+      (∀ a ∈ T, ∀ b ∈ T, ({a,b} : Finset ι) ∈ D) → T ∈ D)
+    (hvx : v ≠ x) :
+    ((cappedQuadrangle D v x z w).oneSkeleton.induce
+      (Rigidity.vertices (cappedQuadrangle D v x z w))).IsVertexConnected 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RootedWitnessBalance.lean#L507">Source · L507 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (4)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Planar.SimpleDeltaWye/">TopComb.Planar.SimpleDeltaWye</a><a class="ref" href="../../modules/TopComb.BannerComplexes.PseudomanifoldGraphs/">TopComb.BannerComplexes.PseudomanifoldGraphs</a><a class="ref" href="../../modules/TopComb.Combinatorics.Pseudomanifold.Sphere/">TopComb.Combinatorics.Pseudomanifold.Sphere</a><span class="ref muted">Mathlib.Tactic</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.PlanarEnumerationBlockConnectivity/">RandomThresholds.PlanarEnumerationBlockConnectivity</a><a class="ref" href="../../modules/RandomThresholds.RootedWitnessBalanceAudit/">RandomThresholds.RootedWitnessBalanceAudit</a><a class="ref" href="../../modules/RandomThresholds.WitnessForest/">RandomThresholds.WitnessForest</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerStorage.Edge · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerStorage.Edge of TopComb. Array representation of the edge dictionary. Each occurrence of a vertex in the compact input has an integer ID.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TowerStorage.Edge/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerStorage.Edge">
+<meta property="og:description" content="Lean module TopComb.TowerStorage.Edge of TopComb. Array representation of the edge dictionary. Each occurrence of a vertex in the compact input has an integer ID.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TowerStorage.Edge/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerStorage.Edge">
+<meta name="twitter:description" content="Lean module TopComb.TowerStorage.Edge of TopComb. Array representation of the edge dictionary. Each occurrence of a vertex in the compact input has an integer ID.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Edge</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Array representation of the edge dictionary</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Each occurrence of a vertex in the compact input has an integer ID. The number of IDs is bounded by the number of generator and event records. The identity-default dictionary can use arbitrary previous contents of its hint array or an explicitly initialized array.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerStorage.Edge</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b8fcc65e56a58470">
+<h3><a href="#d-b8fcc65e56a58470">TopComb.TowerStorage.Dictionary.writes</a></h3>
+<p>Records written on one edge, in reverse execution order.</p><pre class="source" tabindex="0"><code>def writes : List (Events.Record P α) → List (Fin n × α)
+  | [] =&gt; []
+  | (p,q,i,j) :: L =&gt;
+    if p = x ∧ q = y then (a i,j) :: writes L else writes L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9ff11e3173d0673">
+<h3><a href="#d-b9ff11e3173d0673">TopComb.TowerStorage.Dictionary.writes_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem writes_le (L : List (Events.Record P α)) : (writes x y a L).length ≤ L.length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1bfc9c4780f0422">
+<h3><a href="#d-b1bfc9c4780f0422">TopComb.TowerStorage.Dictionary.build</a></h3>
+<p>All slots are reserved before the first write.</p><pre class="source" tabindex="0"><code>def build (h : Vector ℕ n) (L : List (Events.Record P α)) : Store n α :=
+  Store.fill h L.length (writes x y a L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6425edd34b6c0a90">
+<h3><a href="#d-6425edd34b6c0a90">TopComb.TowerStorage.Dictionary.read</a></h3>
+<pre class="source" tabindex="0"><code>theorem read (h : Vector ℕ n) (L : List (Events.Record P α)) (z : α)
+    (inj : ∀ r ∈ L, a z = a r.2.2.1 → z = r.2.2.1) :
+    ((build x y a h L).get (a z)).getD z = (Events.fill x y L).1 z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3fac109b6a2d45f4">
+<h3><a href="#d-3fac109b6a2d45f4">TopComb.TowerStorage.Dictionary.index</a></h3>
+<p>An ID layout for the active vertex labels, with one sentinel.</p><pre class="source" tabindex="0"><code>def index (z : α) : Fin ((encode T lab).size + 1) :=
+  have := (finite_vertices lab).to_subtype
+  if hz : z ∈ vertices lab then
+    ⟨(Finite.equivFin (vertices lab) ⟨z,hz⟩).val,by
+      have hh := (Finite.equivFin (vertices lab) ⟨z,hz⟩).isLt
+      exact Nat.lt_succ_of_lt (hh.trans_le ((Nat.card_coe_set_eq _).trans_le
+        (vertices_bound T lab)))⟩
+  else Fin.last _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-181331fdda93c11c">
+<h3><a href="#d-181331fdda93c11c">TopComb.TowerStorage.Dictionary.index_inj</a></h3>
+<pre class="source" tabindex="0"><code>theorem index_inj : Set.InjOn (index T lab) (vertices lab)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L91">Source · L91 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L45">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-cfeb1e6c4b126366">
+<h3><a href="#d-cfeb1e6c4b126366">TopComb.TowerStorage.Dictionary.table</a></h3>
+<p>The dictionary used on the compact lists of a tower.</p><pre class="source" tabindex="0"><code>def table (h : Vector ℕ ((encode T lab).size + 1)) :=
+  build x y (index T lab) h (encode T lab).C.toList</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-799f174dd3234f8c">
+<h3><a href="#d-799f174dd3234f8c">TopComb.TowerStorage.Dictionary.lookup</a></h3>
+<pre class="source" tabindex="0"><code>theorem lookup (h : Vector ℕ ((encode T lab).size + 1)) (e : x ⋖ y) (v : V x) :
+    ((table x y T lab h).get (index T lab (lab x v))).getD (lab x v) =
+      lab y (T.transition e.le v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Edge.lean#L104">Source · L104 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L51">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerStorage.Sparse/">TopComb.TowerStorage.Sparse</a><a class="ref" href="../../modules/TopComb.TowerScatter.Integrated/">TopComb.TowerScatter.Integrated</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerStorage.Batch/">TopComb.TowerStorage.Batch</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

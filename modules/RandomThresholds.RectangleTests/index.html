@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.RectangleTests · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.RectangleTests of the formalization of Simple connectivity of random complexes, a package of new results. Actual finite-table tests of cross-label inconsistency">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.RectangleTests/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.RectangleTests">
+<meta property="og:description" content="Lean module RandomThresholds.RectangleTests of the formalization of Simple connectivity of random complexes, a package of new results. Actual finite-table tests of cross-label inconsistency">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.RectangleTests/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.RectangleTests">
+<meta name="twitter:description" content="Lean module RandomThresholds.RectangleTests of the formalization of Simple connectivity of random complexes, a package of new results. Actual finite-table tests of cross-label inconsistency">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">RectangleTests</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>Actual finite-table tests of cross-label inconsistency</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.RectangleTests</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-e6f4c496ce59ac71">
+<h3><a href="#d-e6f4c496ce59ac71">RandomThresholds.supportedTableLabels</a></h3>
+<p>Tables and total cross-edge label maps, with a fixed default label outside the observed edge list. We deliberately count every table, not merely group multiplication tables.</p><pre class="source" tabindex="0"><code>def supportedTableLabels {n q : ℕ} (A : Finset (Sym2 (Fin n))) (zero : Fin q) :
+    Finset ((Fin q → Fin q → Fin q) × (Sym2 (Fin n) → Fin q)) :=
+  univ.filter fun z =&gt; ∀ e ∉ A, z.2 e = zero</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L14">Source · L14 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c11287adde1a185a">
+<h3><a href="#d-c11287adde1a185a">RandomThresholds.supportedTableLabels_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem supportedTableLabels_count {n q : ℕ} (A : Finset (Sym2 (Fin n))) (zero : Fin q) :
+    (supportedTableLabels A zero).card ≤ q^(q*q+A.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L18">Source · L18 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-19935d5cbd6a3a53">
+<h3><a href="#d-19935d5cbd6a3a53">RandomThresholds.inconsistentEdgeTests</a></h3>
+<p>The actual unordered inconsistent column-edge tests. Each witness uses four observed cross edges; we do not require the table to be a group operation.</p><pre class="source" tabindex="0"><code>def inconsistentEdgeTests {n q : ℕ} (R B : Finset (Fin n))
+    (A : Finset (Sym2 (Fin n))) (op : Fin q → Fin q → Fin q)
+    (label : Sym2 (Fin n) → Fin q) : Finset (Sym2 (Fin n)) :=
+  ((B.product B).filter fun xy =&gt; xy.1 ≠ xy.2 ∧
+    ∃ z ∈ R, ∃ w ∈ R,
+      s(z,xy.1) ∈ A ∧ s(z,xy.2) ∈ A ∧ s(w,xy.1) ∈ A ∧ s(w,xy.2) ∈ A ∧
+      op (label s(z,xy.1)) (label s(z,xy.2)) ≠
+      op (label s(w,xy.1)) (label s(w,xy.2))).image (fun xy =&gt; s(xy.1,xy.2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6b7add19e492508">
+<h3><a href="#d-e6b7add19e492508">RandomThresholds.inconsistentEdgeTests_notDiag</a></h3>
+<pre class="source" tabindex="0"><code>theorem inconsistentEdgeTests_notDiag {n q : ℕ} (R B : Finset (Fin n))
+    (A : Finset (Sym2 (Fin n))) (op : Fin q → Fin q → Fin q)
+    (label : Sym2 (Fin n) → Fin q) :
+    ∀ e ∈ inconsistentEdgeTests R B A op label, ¬ e.IsDiag</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5a6bbd1fd6f257f2">
+<h3><a href="#d-5a6bbd1fd6f257f2">RandomThresholds.inconsistentEdgeTests_disjointCross</a></h3>
+<p>Actual inconsistent tests are wholly in the column population, and therefore disjoint from the exposed cross-edge set.</p><pre class="source" tabindex="0"><code>theorem inconsistentEdgeTests_disjointCross {n q : ℕ} (R B : Finset (Fin n))
+    (hd : Disjoint R B) (A : Finset (Sym2 (Fin n))) (op : Fin q → Fin q → Fin q)
+    (label : Sym2 (Fin n) → Fin q) :
+    Disjoint (crossingPairs R B) (inconsistentEdgeTests R B A op label)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cbed6f16866a3b19">
+<h3><a href="#d-cbed6f16866a3b19">RandomThresholds.largeInconsistentCandidates</a></h3>
+<p>Actual candidate family of arbitrary finite tables and labels with at least K inconsistent column edge tests, provided the exposed graph has at most M cross edges.</p><pre class="source" tabindex="0"><code>def largeInconsistentCandidates {n q : ℕ} (R B : Finset (Fin n)) (zero : Fin q)
+    (A : Finset (Sym2 (Fin n))) (M K : ℕ) :
+    Finset ((Fin q → Fin q → Fin q) × (Sym2 (Fin n) → Fin q)) :=
+  if A.card ≤ M then (supportedTableLabels A zero).filter
+    (fun z =&gt; K ≤ (inconsistentEdgeTests R B A z.1 z.2).card) else ∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9aeabb1603b093c7">
+<h3><a href="#d-9aeabb1603b093c7">RandomThresholds.largeInconsistentCandidates_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem largeInconsistentCandidates_count {n q : ℕ} (R B : Finset (Fin n)) (zero : Fin q)
+    (A : Finset (Sym2 (Fin n))) (M K : ℕ) :
+    (largeInconsistentCandidates R B zero A M K).card ≤ q^(q*q+M)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa45d14ee0647e7a">
+<h3><a href="#d-aa45d14ee0647e7a">RandomThresholds.finite_table_consistency_probability</a></h3>
+<p>Simultaneously test all finite relative-operation tables and cross-label assignments. Probabilities are exact conditional on the observed cross set, then union-bounded over the resulting finite family.</p><pre class="source" tabindex="0"><code>theorem finite_table_consistency_probability {n q : ℕ} (p : unitInterval)
+    (R B : Finset (Fin n)) (hd : Disjoint R B) (zero : Fin q) (M K : ℕ) :
+    (flagGraphLaw n p).real {G |
+      ∃ z ∈ largeInconsistentCandidates R B zero (observedEdges (crossingPairs R B) G) M K,
+        ∀ e ∈ inconsistentEdgeTests R B (observedEdges (crossingPairs R B) G) z.1 z.2,
+          e ∉ G.edgeSet} ≤ (q:ℝ)^(q*q+M)*Real.exp (-(p:ℝ)*K)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L94">Source · L94 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ff06c98f00d862c">
+<h3><a href="#d-6ff06c98f00d862c">RandomThresholds.rectangleLabel</a></h3>
+<p>Choose the orientation of observed rectangular labels from the row population to the column population. All other pairs get a default label.</p><pre class="source" tabindex="0"><code>def rectangleLabel {n q : ℕ} (R B : Finset (Fin n)) (A : Finset (Sym2 (Fin n)))
+    (zero : Fin q) (a : Fin n → Fin n → Fin q) : Sym2 (Fin n) → Fin q :=
+  Sym2.lift ⟨fun x y =&gt; if s(x,y) ∈ A then
+    if x ∈ R ∧ y ∈ B ∧ ¬ (y ∈ R ∧ x ∈ B) then a x y else
+    if y ∈ R ∧ x ∈ B ∧ ¬ (x ∈ R ∧ y ∈ B) then a y x else zero
+    else zero, by
+      intro x y
+      dsimp only
+      rw [show s(y,x) = s(x,y) from Sym2.eq_swap]
+      split_ifs &lt;;&gt; tauto⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7fbde3a1e67b668b">
+<h3><a href="#d-7fbde3a1e67b668b">RandomThresholds.rectangleLabel_default</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectangleLabel_default {n q : ℕ} (R B : Finset (Fin n))
+    (A : Finset (Sym2 (Fin n))) (zero : Fin q) (a : Fin n → Fin n → Fin q)
+    (e : Sym2 (Fin n)) (he : e ∉ A) : rectangleLabel R B A zero a e = zero</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7730f5a8f4147a1d">
+<h3><a href="#d-7730f5a8f4147a1d">RandomThresholds.rectangleLabel_cross</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectangleLabel_cross {n q : ℕ} (R B : Finset (Fin n))
+    (A : Finset (Sym2 (Fin n))) (zero : Fin q) (a : Fin n → Fin n → Fin q)
+    (hd : Disjoint R B) (z x : Fin n) (hz : z ∈ R) (hx : x ∈ B) (he : s(z,x) ∈ A) :
+    rectangleLabel R B A zero a s(z,x) = a z x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a6521ce78796b98">
+<h3><a href="#d-2a6521ce78796b98">RandomThresholds.flat_rectangle_avoids_tests</a></h3>
+<p>A flat nonabelian transition function on the actual graph cannot have a present inconsistent edge. Encoded by any finite alphabet and a left-relative operation, this does not require enumerating valid groups.</p><pre class="source" tabindex="0"><code>theorem flat_rectangle_avoids_tests {n q : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (a : Fin n → Fin n → Γ) (enc : Γ ↪ Fin q) (dec : Fin q → Γ)
+    (hdec : ∀ g, dec (enc g) = g) (zero : Fin q)
+    (hflat : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z →
+      a x y*a y z = a x z) :
+    ∀ e ∈ inconsistentEdgeTests R B (observedEdges (crossingPairs R B) G)
+      (fun x y =&gt; enc ((dec x)⁻¹*dec y))
+      (rectangleLabel R B (observedEdges (crossingPairs R B) G) zero (fun z x =&gt; enc (a z x))),
+        e ∉ G.edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b576337bd1c9547">
+<h3><a href="#d-4b576337bd1c9547">RandomThresholds.flat_rectangle_large_mem</a></h3>
+<p>Every finite group cochain with a large inconsistent edge set is among the counted candidates, for any embedding of its alphabet into Fin q.</p><pre class="source" tabindex="0"><code>theorem flat_rectangle_large_mem {n q : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (R B : Finset (Fin n)) (_hd : Disjoint R B)
+    (a : Fin n → Fin n → Γ) (enc : Γ ↪ Fin q) (dec : Fin q → Γ)
+    (_hdec : ∀ g, dec (enc g) = g) (zero : Fin q)
+    (M K : ℕ) (hM : (observedEdges (crossingPairs R B) G).card ≤ M)
+    (hK : K ≤ (inconsistentEdgeTests R B (observedEdges (crossingPairs R B) G)
+      (fun x y =&gt; enc ((dec x)⁻¹*dec y))
+      (rectangleLabel R B (observedEdges (crossingPairs R B) G) zero (fun z x =&gt; enc (a z x)))).card) :
+    ((fun x y =&gt; enc ((dec x)⁻¹*dec y)),
+      rectangleLabel R B (observedEdges (crossingPairs R B) G) zero (fun z x =&gt; enc (a z x))) ∈
+      largeInconsistentCandidates R B zero (observedEdges (crossingPairs R B) G) M K</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbf1ea3e0b8d6f72">
+<h3><a href="#d-fbf1ea3e0b8d6f72">RandomThresholds.mem_observedCross_iff</a></h3>
+<p>Actual adjacency is equivalent to presence in the exposed rectangle for endpoints in the respective parts.</p><pre class="source" tabindex="0"><code>theorem mem_observedCross_iff {n : ℕ} (G : SimpleGraph (Fin n))
+    (R B : Finset (Fin n)) (z x : Fin n) (hz : z ∈ R) (hx : x ∈ B) :
+    s(z,x) ∈ observedEdges (crossingPairs R B) G ↔ G.Adj z x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L192">Source · L192 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a946e50f6eb22ef5">
+<h3><a href="#d-a946e50f6eb22ef5">RandomThresholds.commonRowsForEdge</a></h3>
+<p>Every unordered column edge test has a canonical population of common rows, retaining both actual endpoint labels.</p><pre class="source" tabindex="0"><code>def commonRowsForEdge {n : ℕ} (R : Finset (Fin n)) (G : SimpleGraph (Fin n))
+    (e : Sym2 (Fin n)) : Finset (Fin n) :=
+  R.filter fun z =&gt; ∀ x ∈ e.toFinset, G.Adj z x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L200">Source · L200 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-22e78866018341ab">
+<h3><a href="#d-22e78866018341ab">RandomThresholds.rectangleViolations_inconsistent_bound</a></h3>
+<p>Rectangle violation count is controlled by the number of inconsistent unordered column edges and the uniform common-row cap D. The orientation bit is explicitly retained when injecting each violation.</p><pre class="source" tabindex="0"><code>theorem rectangleViolations_inconsistent_bound {n q : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (a : Fin n → Fin n → Γ) (enc : Γ ↪ Fin q) (dec : Fin q → Γ)
+    (hdec : ∀ g, dec (enc g) = g) (zero : Fin q) (D : ℕ)
+    (hD : ∀ e ∈ inconsistentEdgeTests R B (observedEdges (crossingPairs R B) G)
+      (fun x y =&gt; enc ((dec x)⁻¹*dec y))
+      (rectangleLabel R B (observedEdges (crossingPairs R B) G) zero (fun z x =&gt; enc (a z x))),
+        (commonRowsForEdge R G e).card ≤ D) :
+    rectangleViolations R B G.Adj a ≤ 2*D^2*
+      (inconsistentEdgeTests R B (observedEdges (crossingPairs R B) G)
+        (fun x y =&gt; enc ((dec x)⁻¹*dec y))
+        (rectangleLabel R B (observedEdges (crossingPairs R B) G) zero (fun z x =&gt; enc (a z x)))).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L207">Source · L207 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f8a98c2489ddb0cf">
+<h3><a href="#d-f8a98c2489ddb0cf">RandomThresholds.gauge_preserves_flat</a></h3>
+<p>Gauge change of all vertex-to-vertex labels preserves triangle flatness, in an arbitrary group.</p><pre class="source" tabindex="0"><code>theorem gauge_preserves_flat {V Γ : Type*} [Group Γ] (G : SimpleGraph V)
+    (a : V → V → Γ) (g : V → Γ)
+    (hflat : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z →
+      a x y*a y z = a x z) :
+    ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z →
+      gaugeCross a g g x y * gaugeCross a g g y z = gaugeCross a g g x z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L295">Source · L295 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4dd1ca7f5fc20b14">
+<h3><a href="#d-4dd1ca7f5fc20b14">RandomThresholds.badColumnEdges</a></h3>
+<p>Ordered nonidentity edges wholly within the column population.</p><pre class="source" tabindex="0"><code>def badColumnEdges {n : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (B : Finset (Fin n)) (a : Fin n → Fin n → Γ) :
+    Finset (Fin n×Fin n) := (B.product B).filter fun xy =&gt; G.Adj xy.1 xy.2 ∧ a xy.1 xy.2 ≠ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L308">Source · L308 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b002d70cfee0c624">
+<h3><a href="#d-b002d70cfee0c624">RandomThresholds.badColumnEdges_bound</a></h3>
+<p>A completed rectangle (every column pair has a common row) turns a small bad-cross-edge count into a small bad-column-edge count, uniformly over all actual flat cochains.</p><pre class="source" tabindex="0"><code>theorem badColumnEdges_bound {n : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (R B : Finset (Fin n)) (_hd : Disjoint R B)
+    (a : Fin n → Fin n → Γ) (U : ℕ)
+    (hflat : ∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z →
+      a x y*a y z = a x z)
+    (hcommon : ∀ x ∈ B, ∀ y ∈ B, x ≠ y → (commonRowsForEdge R G s(x,y)).Nonempty)
+    (hU : ∀ z ∈ R, ∀ x ∈ B, (commonNeighborLabels G z x).card ≤ U) :
+    (badColumnEdges G B a).card ≤ 2*U*(badCrossEdges R B G.Adj a).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a49da8994b8ee561">
+<h3><a href="#d-a49da8994b8ee561">RandomThresholds.extendRectangleGauge</a></h3>
+<p>Extend the repaired row and column gauges to the whole vertex set.</p><pre class="source" tabindex="0"><code>def extendRectangleGauge {n : ℕ} {Γ : Type*} [Group Γ]
+    (R : Finset (Fin n)) (r c : Fin n → Γ) (x : Fin n) : Γ :=
+  if x ∈ R then r x else c x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83603109081bc5f8">
+<h3><a href="#d-83603109081bc5f8">RandomThresholds.extended_gauge_cross</a></h3>
+<pre class="source" tabindex="0"><code>theorem extended_gauge_cross {n : ℕ} {Γ : Type*} [Group Γ]
+    (R B : Finset (Fin n)) (hd : Disjoint R B)
+    (a : Fin n → Fin n → Γ) (r c : Fin n → Γ) (cross : Fin n → Fin n → Prop) :
+    badCrossEdges R B cross (gaugeCross a r c) =
+    badCrossEdges R B cross
+      (gaugeCross a (extendRectangleGauge R r c) (extendRectangleGauge R r c))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L381">Source · L381 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1f4643ed97686554">
+<h3><a href="#d-1f4643ed97686554">RandomThresholds.rowTouchingPairs</a></h3>
+<p>The actual row-touching ordered graph pairs consist of two orientation choices, a row, and an actual neighbor.</p><pre class="source" tabindex="0"><code>def rowTouchingPairs {n : ℕ} (G : SimpleGraph (Fin n)) (R : Finset (Fin n)) :
+    Finset (Fin n×Fin n) := (univ : Finset (Fin n×Fin n)).filter fun xy =&gt;
+      G.Adj xy.1 xy.2 ∧ (xy.1 ∈ R ∨ xy.2 ∈ R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L399">Source · L399 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8dc4c0229ad45c8">
+<h3><a href="#d-a8dc4c0229ad45c8">RandomThresholds.rowTouchingPairs_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem rowTouchingPairs_count {n : ℕ} (G : SimpleGraph (Fin n)) (R : Finset (Fin n)) (D : ℕ)
+    (hD : ∀ z ∈ R, (neighborLabels G z).card ≤ D) :
+    (rowTouchingPairs G R).card ≤ 2*R.card*D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L403">Source · L403 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db80754737bd9888">
+<h3><a href="#d-db80754737bd9888">RandomThresholds.all_bad_edges_bound</a></h3>
+<p>If all vertices are rows or columns, bad graph edges are either bad column edges or row-touching edges.</p><pre class="source" tabindex="0"><code>theorem all_bad_edges_bound {n : ℕ} {Γ : Type*} [Group Γ]
+    (G : SimpleGraph (Fin n)) (R B : Finset (Fin n)) (hcover : R ∪ B = univ)
+    (a : Fin n → Fin n → Γ) (D : ℕ)
+    (hD : ∀ z ∈ R, (neighborLabels G z).card ≤ D) :
+    (badColumnEdges G univ a).card ≤
+      (badColumnEdges G B a).card+2*R.card*D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/RectangleTests.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.BlockLowerTail/">RandomThresholds.BlockLowerTail</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ConeMultiplicity/">RandomThresholds.ConeMultiplicity</a><a class="ref" href="../../modules/RandomThresholds.RectangleTestsAudit/">RandomThresholds.RectangleTestsAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

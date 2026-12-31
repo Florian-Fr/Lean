@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.Topology · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.Topology of the formalization of Simple connectivity of random complexes, a package of new results. Deterministic models for the random simple-connectivity thresholds. The model retains edge and triangular-cell …">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.Topology/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.Topology">
+<meta property="og:description" content="Lean module RandomThresholds.Topology of the formalization of Simple connectivity of random complexes, a package of new results. Deterministic models for the random simple-connectivity thresholds. The model retains edge and triangular-cell …">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.Topology/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.Topology">
+<meta name="twitter:description" content="Lean module RandomThresholds.Topology of the formalization of Simple connectivity of random complexes, a package of new results. Deterministic models for the random simple-connectivity thresholds. The model retains edge and triangular-cell …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Topology</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>Deterministic models for the random simple-connectivity thresholds</h1>
+
+<p>The model retains edge and triangular-cell identities, including parallel edges. Vertex-link normalization is constructed as a quotient of incident edge germs. The subsequent lemmas establish incidence and relative-support estimates directly in this finite model. Topological realization and the global asymptotic theorem are separate statements.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.Topology</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-1345500fc0255bb4">
+<h3><a href="#d-1345500fc0255bb4">RandomThresholds.Dart</a></h3>
+<p>A direction on an edge. The Boolean records its initial endpoint.</p><pre class="source" tabindex="0"><code>abbrev Dart (E : Type*) := E × Bool</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e89b21551c33f0f0">
+<h3><a href="#d-e89b21551c33f0f0">RandomThresholds.Dart.rev</a></h3>
+<p>Reverse a directed edge.</p><pre class="source" tabindex="0"><code>def Dart.rev {E : Type*} (d : Dart E) : Dart E := (d.1, !d.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20b49227c363f83b">
+<h3><a href="#d-20b49227c363f83b">RandomThresholds.Dart.rev_rev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem Dart.rev_rev {E : Type*} (d : Dart E) : d.rev.rev = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-38e368eb4a5e524d">
+<h3><a href="#d-38e368eb4a5e524d">RandomThresholds.TriComplex</a></h3>
+<p>A triangular complex with explicit regular edge and face identities. Edges may be parallel but never loops. The cyclic boundary of each triangular cell has distinct corners and edge identities.</p><pre class="source" tabindex="0"><code>structure TriComplex (V E F : Type*) where
+  endpoint : E → Bool → V
+  endpoint_ne : ∀ e, endpoint e false ≠ endpoint e true
+  boundary : F → Fin 3 → Dart E
+  cyclic : ∀ f i, endpoint (boundary f i).1 (!(boundary f i).2) =
+    endpoint (boundary f (i + 1)).1 (boundary f (i + 1)).2
+  edge_inj : ∀ f, Function.Injective (fun i =&gt; (boundary f i).1)
+  corner_inj : ∀ f, Function.Injective
+    (fun i =&gt; endpoint (boundary f i).1 (boundary f i).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2b717203cf75bb5">
+<h3><a href="#d-f2b717203cf75bb5">RandomThresholds.TriComplex.start</a></h3>
+<pre class="source" tabindex="0"><code>def start (d : Dart E) : V := X.endpoint d.1 d.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b753ab384fddd37">
+<h3><a href="#d-3b753ab384fddd37">RandomThresholds.TriComplex.finish</a></h3>
+<pre class="source" tabindex="0"><code>def finish (d : Dart E) : V := X.start d.rev</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4624282fe4b551b">
+<h3><a href="#d-f4624282fe4b551b">RandomThresholds.TriComplex.start_rev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem start_rev (d : Dart E) : X.start d.rev = X.finish d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b9808571097c473">
+<h3><a href="#d-0b9808571097c473">RandomThresholds.TriComplex.finish_rev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem finish_rev (d : Dart E) : X.finish d.rev = X.start d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a8b851def7469702">
+<h3><a href="#d-a8b851def7469702">RandomThresholds.TriComplex.start_ne_finish</a></h3>
+<pre class="source" tabindex="0"><code>theorem start_ne_finish (d : Dart E) : X.start d ≠ X.finish d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a53f6b91348802d">
+<h3><a href="#d-2a53f6b91348802d">RandomThresholds.TriComplex.linkAdj</a></h3>
+<p>The two germs meeting at an oriented triangle corner are adjacent in the vertex link. Edge direction determines the germ, not merely a neighboring vertex label; hence parallel edges are treated separately.</p><pre class="source" tabindex="0"><code>def linkAdj (a b : Dart E) : Prop :=
+  ∃ f i, a = (X.boundary f i).rev ∧ b = X.boundary f (i + 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L74">Source · L74 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ad527ea66b6226d9">
+<h3><a href="#d-ad527ea66b6226d9">RandomThresholds.TriComplex.linkAdj_endpoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem linkAdj_endpoint {a b : Dart E} (h : X.linkAdj a b) :
+    X.start a = X.start b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c387fb78afe2a51b">
+<h3><a href="#d-c387fb78afe2a51b">RandomThresholds.TriComplex.linkSetoid</a></h3>
+<p>The same equivalence relation is used for isolated germs of graph-only edges: in the absence of link adjacency they stay singleton classes.</p><pre class="source" tabindex="0"><code>def linkSetoid : Setoid (Dart E) where
+  r := Relation.EqvGen X.linkAdj
+  iseqv := ⟨Relation.EqvGen.refl, fun h =&gt; Relation.EqvGen.symm _ _ h,
+    fun h₁ h₂ =&gt; Relation.EqvGen.trans _ _ _ h₁ h₂⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-46e4c44539f236c0">
+<h3><a href="#d-46e4c44539f236c0">RandomThresholds.TriComplex.linkEquiv_endpoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem linkEquiv_endpoint {a b : Dart E} (h : X.linkSetoid.r a b) :
+    X.start a = X.start b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8475a658a87ab592">
+<h3><a href="#d-8475a658a87ab592">RandomThresholds.TriComplex.NormalVertex</a></h3>
+<p>The normalized vertices, one per connected component of an edge-germ link.</p><pre class="source" tabindex="0"><code>def NormalVertex := Quotient X.linkSetoid</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f32e32a2b253e025">
+<h3><a href="#d-f32e32a2b253e025">RandomThresholds.TriComplex.normalEndpoint</a></h3>
+<pre class="source" tabindex="0"><code>def normalEndpoint (e : E) (b : Bool) : X.NormalVertex := Quotient.mk _ (e, b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L100">Source · L100 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fd8267c9248ce445">
+<h3><a href="#d-fd8267c9248ce445">RandomThresholds.TriComplex.normalProjection</a></h3>
+<p>Natural projection from the normalized vertex-link complex to the original vertex labels.</p><pre class="source" tabindex="0"><code>def normalProjection : X.NormalVertex → V :=
+  Quotient.lift X.start (fun _ _ h =&gt; X.linkEquiv_endpoint h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f83eb74003c70137">
+<h3><a href="#d-f83eb74003c70137">RandomThresholds.TriComplex.project_normalEndpoint</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem project_normalEndpoint (e : E) (b : Bool) :
+    X.normalProjection (X.normalEndpoint e b) = X.endpoint e b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L107">Source · L107 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c595c4ca426fb63">
+<h3><a href="#d-3c595c4ca426fb63">RandomThresholds.TriComplex.normalize</a></h3>
+<p>Vertex normalization changes only the vertex set. All edge and face identities, including repeated triangular boundaries, are preserved.</p><pre class="source" tabindex="0"><code>def normalize : TriComplex X.NormalVertex E F where
+  endpoint := X.normalEndpoint
+  endpoint_ne e h := X.endpoint_ne e (congrArg X.normalProjection h)
+  boundary := X.boundary
+  cyclic f i := Quotient.sound (Relation.EqvGen.rel _ _ ⟨f, i, rfl, rfl⟩)
+  edge_inj := X.edge_inj
+  corner_inj f _i _j h := X.corner_inj f (congrArg X.normalProjection h)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57d745835b062873">
+<h3><a href="#d-57d745835b062873">RandomThresholds.TriComplex.normalize_boundary</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem normalize_boundary (f : F) (i : Fin 3) :
+    X.normalize.boundary f i = X.boundary f i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26b54fc661eac3db">
+<h3><a href="#d-26b54fc661eac3db">RandomThresholds.TriComplex.normalProjection_surjective</a></h3>
+<p>If every vertex is incident with an edge, normalization projects onto all original vertices.</p><pre class="source" tabindex="0"><code>theorem normalProjection_surjective
+    (h : ∀ v : V, ∃ d : Dart E, X.start d = v) :
+    Function.Surjective X.normalProjection</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-465559f6f4f8e628">
+<h3><a href="#d-465559f6f4f8e628">RandomThresholds.TriComplex.incident</a></h3>
+<p>Incidence of an edge identity in a face.</p><pre class="source" tabindex="0"><code>def incident (e : E) (f : F) : Prop := ∃ i : Fin 3, (X.boundary f i).1 = e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L133">Source · L133 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f42934c47eda5918">
+<h3><a href="#d-f42934c47eda5918">RandomThresholds.TriComplex.incident_iff_existsUnique</a></h3>
+<pre class="source" tabindex="0"><code>theorem incident_iff_existsUnique (e : E) (f : F) :
+    X.incident e f ↔ ∃! i : Fin 3, (X.boundary f i).1 = e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L135">Source · L135 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b03da4fe6717c8c3">
+<h3><a href="#d-b03da4fe6717c8c3">RandomThresholds.TriComplex.normalize_incident</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem normalize_incident (e : E) (f : F) :
+    X.normalize.incident e f ↔ X.incident e f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2666806add4b58d8">
+<h3><a href="#d-2666806add4b58d8">RandomThresholds.TriComplex.degree</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def degree (e : E) : ℕ :=
+  (Finset.univ.filter (fun f =&gt; X.incident e f)).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f425e065d1079bb">
+<h3><a href="#d-7f425e065d1079bb">RandomThresholds.TriComplex.freeEdges</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def freeEdges : Finset E := Finset.univ.filter (fun e =&gt; X.degree e = 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L157">Source · L157 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-413d96c81db1dacc">
+<h3><a href="#d-413d96c81db1dacc">RandomThresholds.TriComplex.zeroEdges</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def zeroEdges : Finset E := Finset.univ.filter (fun e =&gt; X.degree e = 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e30b64caea4c25f9">
+<h3><a href="#d-e30b64caea4c25f9">RandomThresholds.TriComplex.chi</a></h3>
+<p>Euler characteristic for a finite regular triangular complex.</p><pre class="source" tabindex="0"><code>def chi (_Y : TriComplex V E F) : ℤ := (Fintype.card V : ℤ) - Fintype.card E + Fintype.card F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L163">Source · L163 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f6232f6942afb8ec">
+<h3><a href="#d-f6232f6942afb8ec">RandomThresholds.TriComplex.incidentEdges</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def incidentEdges (f : F) : Finset E :=
+  Finset.univ.filter (fun e =&gt; X.incident e f)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dc573ca8dd8b341b">
+<h3><a href="#d-dc573ca8dd8b341b">RandomThresholds.TriComplex.card_incident_edges</a></h3>
+<p>Each regular face has precisely three edge identities.</p><pre class="source" tabindex="0"><code>theorem card_incident_edges (f : F) : (X.incidentEdges f).card = 3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-81f28f39cd9dc6d4">
+<h3><a href="#d-81f28f39cd9dc6d4">RandomThresholds.TriComplex.sum_degree</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_degree :
+    ∑ e : E, X.degree e = 3 * Fintype.card F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L180">Source · L180 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-63bc4873df3bb7d7">
+<h3><a href="#d-63bc4873df3bb7d7">RandomThresholds.TriComplex.normalize_degree</a></h3>
+<p>Link splitting preserves degree; all incidences are unchanged.</p><pre class="source" tabindex="0"><code>@[simp] theorem normalize_degree (e : E) : X.normalize.degree e = X.degree e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0588bd709997af57">
+<h3><a href="#d-0588bd709997af57">RandomThresholds.TriComplex.chi_normalize</a></h3>
+<p>Link splitting preserves degree; all incidences are unchanged.</p><pre class="source" tabindex="0"><code>theorem chi_normalize [Fintype X.NormalVertex] :
+    X.normalize.chi - X.chi = (Fintype.card X.NormalVertex : ℤ) - Fintype.card V</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dbc1d1593e94f67d">
+<h3><a href="#d-dbc1d1593e94f67d">RandomThresholds.TriComplex.chi_le_normalize</a></h3>
+<pre class="source" tabindex="0"><code>theorem chi_le_normalize [Fintype X.NormalVertex]
+    (h : ∀ v : V, ∃ d : Dart E, X.start d = v) :
+    X.chi ≤ X.normalize.chi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L198">Source · L198 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-664aed59bf3c42fb">
+<h3><a href="#d-664aed59bf3c42fb">RandomThresholds.TriComplex.edgeBoundary</a></h3>
+<p>The oriented boundary of an edge (false endpoint is initial).</p><pre class="source" tabindex="0"><code>def edgeBoundary (e : E) : V → K :=
+  Pi.single (X.endpoint e true) 1 - Pi.single (X.endpoint e false) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L215">Source · L215 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e460a7982e73928">
+<h3><a href="#d-8e460a7982e73928">RandomThresholds.TriComplex.dartChain</a></h3>
+<p>The edge vector with the sign prescribed by the dart.</p><pre class="source" tabindex="0"><code>def dartChain (_Y : TriComplex V E F) (d : Dart E) : E → K :=
+  if d.2 then -Pi.single d.1 1 else Pi.single d.1 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L219">Source · L219 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-054ce000dc85f51d">
+<h3><a href="#d-054ce000dc85f51d">RandomThresholds.TriComplex.boundary1</a></h3>
+<p>Oriented edge boundary on the finite chain space.</p><pre class="source" tabindex="0"><code>noncomputable def boundary1 : (E → K) →ₗ[K] (V → K) where
+  toFun x := ∑ e, x e • X.edgeBoundary e
+  map_add&#39; x y := by
+    change (∑ e : E, (x e + y e) • X.edgeBoundary e) =
+      (∑ e : E, x e • X.edgeBoundary e) + ∑ e : E, y e • X.edgeBoundary e
+    simp [add_smul, Finset.sum_add_distrib]
+  map_smul&#39; a x := by
+    change (∑ e : E, (a * x e) • X.edgeBoundary e) =
+      a • ∑ e : E, x e • X.edgeBoundary e
+    simp [smul_smul, Finset.smul_sum]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L223">Source · L223 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ac5132d5e1c201b">
+<h3><a href="#d-8ac5132d5e1c201b">RandomThresholds.TriComplex.boundary1_single</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem boundary1_single (e : E) :
+    X.boundary1 (K := K) (Pi.single e 1) = X.edgeBoundary e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L234">Source · L234 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0898ddfa2cb66a1a">
+<h3><a href="#d-0898ddfa2cb66a1a">RandomThresholds.TriComplex.boundary1_dart</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundary1_dart (d : Dart E) :
+    X.boundary1 (K := K) (X.dartChain d) =
+      Pi.single (X.finish d) 1 - Pi.single (X.start d) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L240">Source · L240 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bf88aa00a6ff5060">
+<h3><a href="#d-bf88aa00a6ff5060">RandomThresholds.TriComplex.faceChain</a></h3>
+<p>The oriented cellular boundary of a triangular face.</p><pre class="source" tabindex="0"><code>noncomputable def faceChain (f : F) : E → K := ∑ i, X.dartChain (X.boundary f i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-43a89bc7891f9017">
+<h3><a href="#d-43a89bc7891f9017">RandomThresholds.TriComplex.boundary2</a></h3>
+<p>Oriented triangular boundary map.</p><pre class="source" tabindex="0"><code>noncomputable def boundary2 : (F → K) →ₗ[K] (E → K) where
+  toFun x := ∑ f, x f • X.faceChain f
+  map_add&#39; x y := by
+    change (∑ f : F, (x f + y f) • X.faceChain f) =
+      (∑ f : F, x f • X.faceChain f) + ∑ f : F, y f • X.faceChain f
+    simp [add_smul, Finset.sum_add_distrib]
+  map_smul&#39; a x := by
+    change (∑ f : F, (a * x f) • X.faceChain f) =
+      a • ∑ f : F, x f • X.faceChain f
+    simp [smul_smul, Finset.smul_sum]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ce3ff789e04c178">
+<h3><a href="#d-8ce3ff789e04c178">RandomThresholds.TriComplex.finish_boundary</a></h3>
+<pre class="source" tabindex="0"><code>theorem finish_boundary (f : F) (i : Fin 3) :
+    X.finish (X.boundary f i) = X.start (X.boundary f (i + 1))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3924007d854ca313">
+<h3><a href="#d-3924007d854ca313">RandomThresholds.TriComplex.boundary1_face</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem boundary1_face (f : F) :
+    X.boundary1 (K := K) (X.faceChain f) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L265">Source · L265 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f986a1f0a397f913">
+<h3><a href="#d-f986a1f0a397f913">RandomThresholds.TriComplex.boundary1_boundary2</a></h3>
+<p>The two cellular boundary operators compose to zero.</p><pre class="source" tabindex="0"><code>theorem boundary1_boundary2 (x : F → K) :
+    X.boundary1 (X.boundary2 x) = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-106107395916004d">
+<h3><a href="#d-106107395916004d">RandomThresholds.TriComplex.normalize_faceChain</a></h3>
+<p>The triangular boundary matrix is independent of vertex splitting.</p><pre class="source" tabindex="0"><code>theorem normalize_faceChain [DecidableEq X.NormalVertex] (f : F) :
+    X.normalize.faceChain (K := K) f = X.faceChain f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef1d27473d59461f">
+<h3><a href="#d-ef1d27473d59461f">RandomThresholds.TriComplex.normalize_boundary2</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalize_boundary2 [DecidableEq X.NormalVertex] :
+    X.normalize.boundary2 (K := K) = X.boundary2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a7b1a6ed2193534">
+<h3><a href="#d-9a7b1a6ed2193534">RandomThresholds.TriComplex.normalize_cycleKernel</a></h3>
+<p>In dimension two, the second homology chain kernel is preserved by vertex-link normalization.</p><pre class="source" tabindex="0"><code>theorem normalize_cycleKernel [DecidableEq X.NormalVertex] :
+    (X.normalize.boundary2 (K := K)).ker = (X.boundary2 (K := K)).ker</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d9e2dd4f61f8c4b4">
+<h3><a href="#d-d9e2dd4f61f8c4b4">RandomThresholds.TriComplex.closed_density</a></h3>
+<p>If every edge lies in at least two faces, incidence gives the closed-core density inequality.</p><pre class="source" tabindex="0"><code>theorem closed_density (h : ∀ e : E, 2 ≤ X.degree e) :
+    2 * Fintype.card E ≤ 3 * Fintype.card F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L302">Source · L302 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-798e4b93140de767">
+<h3><a href="#d-798e4b93140de767">RandomThresholds.TriComplex.euler_incidence_identity</a></h3>
+<p>In the closed case the ordinary Euler identity is <code>3v-e = 3χ + (2e-3f)</code>.</p><pre class="source" tabindex="0"><code>theorem euler_incidence_identity :
+    3 * (Fintype.card V : ℤ) - Fintype.card E =
+      3 * X.chi + (2 * (Fintype.card E : ℤ) - 3 * Fintype.card F)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L312">Source · L312 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8839b78f18a367c0">
+<h3><a href="#d-8839b78f18a367c0">RandomThresholds.TriComplex.closed_equality</a></h3>
+<p>Equality core lemma: a closed complex of Euler characteristic at most one and graph density at most three per non-base vertex must have Euler characteristic one and every edge have degree two. This is the numerical step in the projective-plane core argument.</p><pre class="source" tabindex="0"><code>theorem closed_equality
+    (hdeg : ∀ e : E, 2 ≤ X.degree e)
+    (hchi : X.chi ≤ 1)
+    (hdense : (Fintype.card E : ℤ) ≤ 3 * ((Fintype.card V : ℤ) - 1)) :
+    X.chi = 1 ∧ (Fintype.card E : ℤ) = 3 * ((Fintype.card V : ℤ) - 1) ∧
+      ∀ e : E, X.degree e = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L322">Source · L322 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-698eeff41346e825">
+<h3><a href="#d-698eeff41346e825">RandomThresholds.TriComplex.normalized_card_ge</a></h3>
+<p>A finite normalized model has at least as many vertices when every original vertex is incident to an edge.</p><pre class="source" tabindex="0"><code>theorem normalized_card_ge [Fintype X.NormalVertex]
+    (h : ∀ v : V, ∃ d : Dart E, X.start d = v) :
+    Fintype.card V ≤ Fintype.card X.NormalVertex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L347">Source · L347 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-31cca0719ca7ac19">
+<h3><a href="#d-31cca0719ca7ac19">RandomThresholds.TriComplex.CellMap</a></h3>
+<p>A map preserving oriented edge and face incidences. Inclusions of subcomplexes are a special case.</p><pre class="source" tabindex="0"><code>structure CellMap {V&#39; E&#39; F&#39; : Type*} (Y : TriComplex V&#39; E&#39; F&#39;) where
+  vertex : V → V&#39;
+  edge : E → E&#39;
+  face : F → F&#39;
+  endpoint_comm : ∀ e b, Y.endpoint (edge e) b = vertex (X.endpoint e b)
+  boundary_comm : ∀ f i, Y.boundary (face f) i =
+    (edge (X.boundary f i).1, (X.boundary f i).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L359">Source · L359 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3c7380e18dbd9ca">
+<h3><a href="#d-d3c7380e18dbd9ca">RandomThresholds.TriComplex.CellMap.dart</a></h3>
+<pre class="source" tabindex="0"><code>def dart (d : Dart E) : Dart YE := (g.edge d.1, d.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L373">Source · L373 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-497364d6455ef0a3">
+<h3><a href="#d-497364d6455ef0a3">RandomThresholds.TriComplex.CellMap.dart_rev</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem dart_rev (d : Dart E) : g.dart d.rev = (g.dart d).rev</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L375">Source · L375 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0ef8bfd0e91e0a50">
+<h3><a href="#d-0ef8bfd0e91e0a50">RandomThresholds.TriComplex.CellMap.linkAdj_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem linkAdj_map {a b : Dart E} (h : X.linkAdj a b) :
+    Y.linkAdj (g.dart a) (g.dart b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a16cc819ff4649b3">
+<h3><a href="#d-a16cc819ff4649b3">RandomThresholds.TriComplex.CellMap.linkEquiv_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem linkEquiv_map {a b : Dart E} (h : X.linkSetoid.r a b) :
+    Y.linkSetoid.r (g.dart a) (g.dart b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83263be5741a04f9">
+<h3><a href="#d-83263be5741a04f9">RandomThresholds.TriComplex.CellMap.normalMap</a></h3>
+<p>Including a face family can join old link components, but cannot split one. The map on normalized roles is induced by the actual edge-germ map.</p><pre class="source" tabindex="0"><code>def normalMap : X.NormalVertex → Y.NormalVertex :=
+  Quotient.lift (fun a =&gt; Quotient.mk _ (g.dart a))
+    (fun _ _ h =&gt; Quotient.sound (g.linkEquiv_map h))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L396">Source · L396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90076f580b932484">
+<h3><a href="#d-90076f580b932484">RandomThresholds.TriComplex.CellMap.normalMap_endpoint</a></h3>
+<pre class="source" tabindex="0"><code>@[simp] theorem normalMap_endpoint (e : E) (b : Bool) :
+    g.normalMap (X.normalEndpoint e b) = Y.normalEndpoint (g.edge e) b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L400">Source · L400 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ce2b8f38e85b487d">
+<h3><a href="#d-ce2b8f38e85b487d">RandomThresholds.TriComplex.CellMap.normalMap_projection</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalMap_projection (x : X.NormalVertex) :
+    Y.normalProjection (g.normalMap x) = g.vertex (X.normalProjection x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L403">Source · L403 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4f565ee6b52d5146">
+<h3><a href="#d-4f565ee6b52d5146">RandomThresholds.TriComplex.CellMap.normalImage_card_le</a></h3>
+<p>The old normalized image has no more vertex copies than the old model.</p><pre class="source" tabindex="0"><code>theorem normalImage_card_le [Fintype X.NormalVertex] [DecidableEq Y.NormalVertex] :
+    (Finset.univ.image g.normalMap).card ≤ Fintype.card X.NormalVertex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L411">Source · L411 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f85daf44c959be46">
+<h3><a href="#d-f85daf44c959be46">RandomThresholds.TriComplex.CellMap.incident_map_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem incident_map_iff (he : Function.Injective g.edge) (e : E) (f : F) :
+    Y.incident (g.edge e) (g.face f) ↔ X.incident e f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4d262f425db59dc">
+<h3><a href="#d-e4d262f425db59dc">RandomThresholds.TriComplex.degreeIn</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def degreeIn (P : Finset F) (e : E) : ℕ :=
+  (P.filter fun f =&gt; X.incident e f).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L434">Source · L434 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f131cc520c2814fb">
+<h3><a href="#d-f131cc520c2814fb">RandomThresholds.TriComplex.sum_degreeIn</a></h3>
+<pre class="source" tabindex="0"><code>theorem sum_degreeIn (P : Finset F) :
+    ∑ e : E, X.degreeIn P e = 3 * P.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L437">Source · L437 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90a968eb5a5a5392">
+<h3><a href="#d-90a968eb5a5a5392">RandomThresholds.TriComplex.outsideEdges</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def outsideEdges (old : Finset E) (P : Finset F) : Finset E :=
+  Finset.univ.filter fun e =&gt; e ∉ old ∧ 0 &lt; X.degreeIn P e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L448">Source · L448 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ac92a6f6e3608350">
+<h3><a href="#d-ac92a6f6e3608350">RandomThresholds.TriComplex.relative_incidence_bound</a></h3>
+<p>Relative face incidences: every new edge with at least two incident selected faces consumes two sides, and all incidences on old edges are separately charged.</p><pre class="source" tabindex="0"><code>theorem relative_incidence_bound (old : Finset E) (P : Finset F)
+    (h : ∀ e ∈ X.outsideEdges old P, 2 ≤ X.degreeIn P e) :
+    2 * (X.outsideEdges old P).card + (∑ e ∈ old, X.degreeIn P e) ≤ 3 * P.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L454">Source · L454 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1c11fbd61c6122a6">
+<h3><a href="#d-1c11fbd61c6122a6">RandomThresholds.TriComplex.dartChain_apply_same</a></h3>
+<pre class="source" tabindex="0"><code>theorem dartChain_apply_same (d : Dart E) :
+    (X.dartChain (K := K) d) d.1 = if d.2 then -1 else 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L479">Source · L479 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-428faf27afd1f636">
+<h3><a href="#d-428faf27afd1f636">RandomThresholds.TriComplex.dartChain_apply_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem dartChain_apply_ne (d : Dart E) {e : E} (h : d.1 ≠ e) :
+    (X.dartChain (K := K) d) e = 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L484">Source · L484 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de2e236d6d4802b7">
+<h3><a href="#d-de2e236d6d4802b7">RandomThresholds.TriComplex.faceChain_apply_eq_zero_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem faceChain_apply_eq_zero_iff (f : F) (e : E) :
+    (X.faceChain (K := K) f) e = 0 ↔ ¬ X.incident e f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L489">Source · L489 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20445058bc6cc4db">
+<h3><a href="#d-20445058bc6cc4db">RandomThresholds.TriComplex.degreeIn_ge_two_of_boundary_zero</a></h3>
+<p>An edge with nonzero incidence in a cancelling relative chain cannot have just one incident support face. This uses arbitrary fields, not just mod-two parity.</p><pre class="source" tabindex="0"><code>theorem degreeIn_ge_two_of_boundary_zero (P : Finset F) (x : F → K)
+    (hx : ∀ f, f ∈ P ↔ x f ≠ 0) {e : E}
+    (hp : 0 &lt; X.degreeIn P e) (hz : X.boundary2 x e = 0) :
+    2 ≤ X.degreeIn P e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L515">Source · L515 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0fc3585e0f89900">
+<h3><a href="#d-d0fc3585e0f89900">RandomThresholds.relative_cycle_scalar</a></h3>
+<p>Inclusion-minimal relative cycles with nonzero attaching boundary have one-dimensional supporting cycle space. This formulation works over any field, including both rational and mod-two coefficients, and does not require absolute H₂ to vanish.</p><pre class="source" tabindex="0"><code>theorem relative_cycle_scalar
+    (w : A.ker) (hw : B w ≠ 0) (hfull : ∀ i, (w : F → K) i ≠ 0)
+    (hmin : ∀ z : A.ker, (∃ i, (z : F → K) i = 0) → B z = 0) :
+    ∀ z : A.ker, ∃ c : K, z = c • w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L566">Source · L566 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-68be165536b9b34d">
+<h3><a href="#d-68be165536b9b34d">RandomThresholds.relative_cycle_finrank</a></h3>
+<p>The supporting relative kernel has dimension one.</p><pre class="source" tabindex="0"><code>theorem relative_cycle_finrank
+    (w : A.ker) (hw : B w ≠ 0) (hfull : ∀ i, (w : F → K) i ≠ 0)
+    (hmin : ∀ z : A.ker, (∃ i, (z : F → K) i = 0) → B z = 0) :
+    Module.finrank K A.ker = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L601">Source · L601 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eacfd25a5dacdddc">
+<h3><a href="#d-eacfd25a5dacdddc">RandomThresholds.relative_euler_le_one</a></h3>
+<p>The relative Euler inequality follows from surjectivity of the degree-one boundary, a rank-one relative degree-two kernel, and the chain condition.</p><pre class="source" tabindex="0"><code>theorem relative_euler_le_one
+    (d₂ : (F → K) →ₗ[K] (E → K))
+    (d₁ : (E → K) →ₗ[K] (V → K))
+    (hchain : d₁.comp d₂ = 0) (hzero : Function.Surjective d₁)
+    (htwo : Module.finrank K d₂.ker = 1) :
+    (Fintype.card V : ℤ) - Fintype.card E + Fintype.card F ≤ 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L627">Source · L627 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7640d671efd23a0">
+<h3><a href="#d-d7640d671efd23a0">RandomThresholds.flag_relative_deficit_nonincrease</a></h3>
+<p>Flag relative closure deficit 3(k−1)−e cannot increase when the normalized relative Euler inequality and the outside-edge incidence inequality hold.</p><pre class="source" tabindex="0"><code>theorem flag_relative_deficit_nonincrease
+    (kOld kImage kNew eOut fOut I eOld : ℤ)
+    (hmerge : kImage ≤ kOld)
+    (heuler : kNew - kImage - eOut + fOut ≤ 1)
+    (hinc : 2 * eOut + I ≤ 3 * fOut) (hI : 3 ≤ I) :
+    3 * (kNew - 1) - (eOld + eOut) ≤ 3 * (kOld - 1) - eOld</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L648">Source · L648 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-495a5d13b7a403cb">
+<h3><a href="#d-495a5d13b7a403cb">RandomThresholds.lm_relative_deficit_nonincrease</a></h3>
+<p>The corresponding triangular-face deficit for the faithful LM quotient, where the minimum nonzero boundary may be a parallel-edge digon.</p><pre class="source" tabindex="0"><code>theorem lm_relative_deficit_nonincrease
+    (kOld kImage kNew eOut fOut I fOld : ℤ)
+    (hmerge : kImage ≤ kOld)
+    (heuler : kNew - kImage - eOut + fOut ≤ 1)
+    (hinc : 2 * eOut + I ≤ 3 * fOut) (hI : 2 ≤ I) :
+    2 * (kNew - 1) - (fOld + fOut) ≤ 2 * (kOld - 1) - fOld</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/Topology.lean#L657">Source · L657 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (15)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Data.Finset.Card</span><span class="ref muted">Mathlib.Data.Fintype.Card</span><span class="ref muted">Mathlib.Algebra.BigOperators.Group.Finset.Basic</span><span class="ref muted">Mathlib.Algebra.BigOperators.Group.Finset.Sigma</span><span class="ref muted">Mathlib.Algebra.BigOperators.Group.Finset.Piecewise</span><span class="ref muted">Mathlib.Data.Fin.Basic</span><span class="ref muted">Mathlib.Tactic.Ring</span><span class="ref muted">Mathlib.LinearAlgebra.Dimension.RankNullity</span><span class="ref muted">Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</span><span class="ref muted">Mathlib.Algebra.Module.Torsion.Free</span><span class="ref muted">Mathlib.Tactic.NormNum</span><span class="ref muted">Mathlib.LinearAlgebra.Pi</span><span class="ref muted">Mathlib.Data.Fintype.BigOperators</span><span class="ref muted">Mathlib.Tactic.Abel</span><span class="ref muted">Mathlib.Tactic.FinCases</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.TopologyDigon/">RandomThresholds.TopologyDigon</a><a class="ref" href="../../modules/RandomThresholds.TopologyParity/">RandomThresholds.TopologyParity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

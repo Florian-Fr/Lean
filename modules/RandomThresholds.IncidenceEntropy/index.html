@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.IncidenceEntropy · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.IncidenceEntropy of the formalization of Simple connectivity of random complexes, a package of new results. Polynomial-per-block encoding of incidence-tree preorder words. A preorder word records the two vertex types and …">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.IncidenceEntropy/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.IncidenceEntropy">
+<meta property="og:description" content="Lean module RandomThresholds.IncidenceEntropy of the formalization of Simple connectivity of random complexes, a package of new results. Polynomial-per-block encoding of incidence-tree preorder words. A preorder word records the two vertex types and …">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.IncidenceEntropy/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.IncidenceEntropy">
+<meta name="twitter:description" content="Lean module RandomThresholds.IncidenceEntropy of the formalization of Simple connectivity of random complexes, a package of new results. Polynomial-per-block encoding of incidence-tree preorder words. A preorder word records the two vertex types and …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">IncidenceEntropy</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>Polynomial-per-block encoding of incidence-tree preorder words</h1>
+
+<p>A preorder word records the two vertex types and the number of children at each vertex. If there are J block vertices, and the total child count of the original-label vertices is J, the entire word has polynomial cost per block, not exponential cost per original label. We encode block positions with their degrees, and encode the original-label outdegrees by a multiset of J positions. No independent ordering of all s original labels is introduced.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.IncidenceEntropy</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-04d08837f933e32d">
+<h3><a href="#d-04d08837f933e32d">RandomThresholds.IncidenceWord</a></h3>
+<p>A finite two-colour preorder word of N nodes with J block nodes (true) and total original-label-node outdegree J. All individual outdegrees are ≤N.</p><pre class="source" tabindex="0"><code>def IncidenceWord (N J : ℕ) :=
+  { w : Fin N → Bool × Fin (N+1) //
+    (univ.filter fun i =&gt; (w i).1 = true).card = J ∧
+    (∑ i, if (w i).1 = false then (w i).2.val else 0) = J }</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de5a69f94b85c732">
+<h3><a href="#d-de5a69f94b85c732">RandomThresholds.incidenceBlockData</a></h3>
+<p>Each block position carries its outdegree.</p><pre class="source" tabindex="0"><code>def incidenceBlockData {N J : ℕ} (w : IncidenceWord N J) : Multiset (Fin N × Fin (N+1)) :=
+  ((univ.filter fun i =&gt; (w.1 i).1 = true).val).map (fun i =&gt; (i,(w.1 i).2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61999e19982c37c1">
+<h3><a href="#d-61999e19982c37c1">RandomThresholds.incidenceBlockData_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem incidenceBlockData_card {N J : ℕ} (w : IncidenceWord N J) :
+    (incidenceBlockData w).card = J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e5109ba48578116f">
+<h3><a href="#d-e5109ba48578116f">RandomThresholds.incidenceOriginalSlots</a></h3>
+<p>For an original-label node with outdegree a, record its position a times. There are exactly J slots in total.</p><pre class="source" tabindex="0"><code>def incidenceOriginalSlots {N J : ℕ} (w : IncidenceWord N J) : Multiset (Fin N) :=
+  ∑ i : Fin N, Multiset.replicate (if (w.1 i).1 = false then (w.1 i).2.val else 0) i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee30df66bcbb8a3e">
+<h3><a href="#d-ee30df66bcbb8a3e">RandomThresholds.incidenceOriginalSlots_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem incidenceOriginalSlots_card {N J : ℕ} (w : IncidenceWord N J) :
+    (incidenceOriginalSlots w).card = J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee2973af0d675423">
+<h3><a href="#d-ee2973af0d675423">RandomThresholds.incidenceOriginalSlots_count</a></h3>
+<p>The original-label outdegree is recovered by the multiplicity of its position.</p><pre class="source" tabindex="0"><code>theorem incidenceOriginalSlots_count {N J : ℕ} (w : IncidenceWord N J) (i : Fin N) :
+    (incidenceOriginalSlots w).count i = if (w.1 i).1 = false then (w.1 i).2.val else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9475c8f8c03830a9">
+<h3><a href="#d-9475c8f8c03830a9">RandomThresholds.incidenceBlockData_mem</a></h3>
+<p>Block-data membership recovers both block colour and outdegree.</p><pre class="source" tabindex="0"><code>theorem incidenceBlockData_mem {N J : ℕ} (w : IncidenceWord N J) (i : Fin N) (d : Fin (N+1)) :
+    (i,d) ∈ incidenceBlockData w ↔ (w.1 i).1 = true ∧ (w.1 i).2 = d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L62">Source · L62 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-53bea449b029a3ed">
+<h3><a href="#d-53bea449b029a3ed">RandomThresholds.incidenceWordCode</a></h3>
+<p>A sparse code consisting of two multisets, each of length J.</p><pre class="source" tabindex="0"><code>def incidenceWordCode {N J : ℕ} (w : IncidenceWord N J) :
+    Sym (Fin N × Fin (N+1)) J × Sym (Fin N) J :=
+  (⟨incidenceBlockData w,incidenceBlockData_card w⟩,
+   ⟨incidenceOriginalSlots w,incidenceOriginalSlots_card w⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-195f6af6d6204077">
+<h3><a href="#d-195f6af6d6204077">RandomThresholds.incidenceWordCode_injective</a></h3>
+<p>Exact recovery of the entire preorder word, including colours and degrees.</p><pre class="source" tabindex="0"><code>theorem incidenceWordCode_injective (N J : ℕ) :
+    Function.Injective (incidenceWordCode : IncidenceWord N J →
+      Sym (Fin N × Fin (N+1)) J × Sym (Fin N) J)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18595f984745193c">
+<h3><a href="#d-18595f984745193c">RandomThresholds.incidenceWord_card_bound</a></h3>
+<p>Exact finite upper bound on all valid preorder words. This is the polynomial in N per block J needed in the positive-surplus incidence-tree entropy argument.</p><pre class="source" tabindex="0"><code>theorem incidenceWord_card_bound (N J : ℕ) (hN : 1 ≤ N) (hJ : J ≤ N) :
+    Fintype.card (IncidenceWord N J) ≤ (6*N^3)^J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eeba65f3abeb52fd">
+<h3><a href="#d-eeba65f3abeb52fd">RandomThresholds.incidenceWord_card_bound_labels</a></h3>
+<p>Replacing N=s+J by 2s produces a fixed polynomial cost per internal merger, with no hidden exponential cost per original label.</p><pre class="source" tabindex="0"><code>theorem incidenceWord_card_bound_labels (s J : ℕ) (hs : 1 ≤ s) (hJ : J ≤ s) :
+    Fintype.card (IncidenceWord (s+J) J) ≤ (48*s^3)^J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L134">Source · L134 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd97ee6ae84d10bf">
+<h3><a href="#d-dd97ee6ae84d10bf">RandomThresholds.IncTree</a></h3>
+<pre class="source" tabindex="0"><code>inductive IncTree
+  | node : Bool → IncForest → IncTree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92a864fa6839e9bc">
+<h3><a href="#d-92a864fa6839e9bc">RandomThresholds.IncForest</a></h3>
+<pre class="source" tabindex="0"><code>inductive IncForest
+  | nil : IncForest
+  | cons : IncTree → IncForest → IncForest</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1977de47f25bb06">
+<h3><a href="#d-e1977de47f25bb06">IncTree.color</a></h3>
+<pre class="source" tabindex="0"><code>def IncTree.color : IncTree → Bool
+  | .node b _ =&gt; b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-df5676712d846a57">
+<h3><a href="#d-df5676712d846a57">IncForest.childCount</a></h3>
+<pre class="source" tabindex="0"><code>def IncForest.childCount : IncForest → ℕ
+  | .nil =&gt; 0
+  | .cons _ ch =&gt; ch.childCount+1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d234ee6d4e9749fc">
+<h3><a href="#d-d234ee6d4e9749fc">IncTree.alternating</a></h3>
+<pre class="source" tabindex="0"><code>def IncTree.alternating : IncTree → Prop
+  | .node b ch =&gt; ch.alternatingFrom (!b)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L161">Source · L161 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3f3cb277eebe056">
+<h3><a href="#d-d3f3cb277eebe056">IncForest.alternatingFrom</a></h3>
+<pre class="source" tabindex="0"><code>def IncForest.alternatingFrom : IncForest → Bool → Prop
+  | .nil, _ =&gt; True
+  | .cons t ch, b =&gt; t.color=b ∧ t.alternating ∧ ch.alternatingFrom b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L164">Source · L164 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47c7c57a29f4350e">
+<h3><a href="#d-47c7c57a29f4350e">IncTree.preorder</a></h3>
+<p>Preorder word consisting of colour and true child-count at each node.</p><pre class="source" tabindex="0"><code>def IncTree.preorder : IncTree → List (Bool × ℕ)
+  | .node b ch =&gt; (b,ch.childCount) :: ch.preorder</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L171">Source · L171 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5d4be3a92f3dd7cb">
+<h3><a href="#d-5d4be3a92f3dd7cb">IncForest.preorder</a></h3>
+<pre class="source" tabindex="0"><code>def IncForest.preorder : IncForest → List (Bool × ℕ)
+  | .nil =&gt; []
+  | .cons t ch =&gt; t.preorder ++ ch.preorder</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L174">Source · L174 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba011b7ddfaa7b98">
+<h3><a href="#d-ba011b7ddfaa7b98">IncTree.preorder_length_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncTree.preorder_length_pos (t : IncTree) : 0 &lt; t.preorder.length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2796e1e00025b009">
+<h3><a href="#d-2796e1e00025b009">wordBlocks</a></h3>
+<p>Block count, in a preorder word.</p><pre class="source" tabindex="0"><code>def wordBlocks (l : List (Bool × ℕ)) : ℕ := l.countP Prod.fst</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8597c758d2815e61">
+<h3><a href="#d-8597c758d2815e61">wordOriginalDegree</a></h3>
+<p>Sum of original-label outdegrees in a preorder word.</p><pre class="source" tabindex="0"><code>def wordOriginalDegree (l : List (Bool × ℕ)) : ℕ :=
+  (l.map (fun x =&gt; if x.1 = false then x.2 else 0)).sum</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L187">Source · L187 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eb1ca1ac7fb3487f">
+<h3><a href="#d-eb1ca1ac7fb3487f">wordBlocks_append</a></h3>
+<pre class="source" tabindex="0"><code>theorem wordBlocks_append (a b : List (Bool × ℕ)) : wordBlocks (a++b) = wordBlocks a+wordBlocks b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e6f152aa084bec80">
+<h3><a href="#d-e6f152aa084bec80">wordOriginalDegree_append</a></h3>
+<pre class="source" tabindex="0"><code>theorem wordOriginalDegree_append (a b : List (Bool × ℕ)) :
+    wordOriginalDegree (a++b) = wordOriginalDegree a+wordOriginalDegree b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L193">Source · L193 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bce4cd9056f491c8">
+<h3><a href="#d-bce4cd9056f491c8">IncTree.degree_balance</a></h3>
+<p>In an alternating tree each block, except a block root, has one original label parent. Thus the sum of original-label outdegrees is exactly the block count minus one if the root is a block.</p><pre class="source" tabindex="0"><code>theorem IncTree.degree_balance : ∀ t : IncTree, t.alternating →
+    wordOriginalDegree t.preorder + (if t.color then 1 else 0) = wordBlocks t.preorder
+  | .node false ch, h =&gt; by
+    have hh</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L201">Source · L201 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-369415e526fd7065">
+<h3><a href="#d-369415e526fd7065">IncForest.degree_balance</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncForest.degree_balance : ∀ (ch : IncForest) (b : Bool), ch.alternatingFrom b →
+    wordOriginalDegree ch.preorder + (if b then ch.childCount else 0) = wordBlocks ch.preorder
+  | .nil, b, _ =&gt; by cases b &lt;;&gt; rfl
+  | .cons t ch, b, h =&gt; by
+    have ht</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L212">Source · L212 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c439ac2a4fe3cbb9">
+<h3><a href="#d-c439ac2a4fe3cbb9">IncForest.childCount_le_length</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncForest.childCount_le_length : ∀ ch : IncForest, ch.childCount ≤ ch.preorder.length
+  | .nil =&gt; by rfl
+  | .cons t ch =&gt; by
+    have h1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L222">Source · L222 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3805e25f5b5bae3e">
+<h3><a href="#d-3805e25f5b5bae3e">IncTree.degree_le_length</a></h3>
+<p>All node degrees in the word are at most its total length.</p><pre class="source" tabindex="0"><code>theorem IncTree.degree_le_length : ∀ (t : IncTree) (x : Bool × ℕ), x ∈ t.preorder →
+    x.2 ≤ t.preorder.length
+  | .node b ch, x, h =&gt; by
+    simp only [IncTree.preorder,List.mem_cons] at h
+    rcases h with h | h
+    · subst x
+      simp [IncTree.preorder]
+      exact (IncForest.childCount_le_length ch).trans (by omega)
+    · have hc</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L232">Source · L232 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9ae503222ab73f6">
+<h3><a href="#d-a9ae503222ab73f6">IncForest.degree_le_length</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncForest.degree_le_length : ∀ (ch : IncForest) (x : Bool × ℕ), x ∈ ch.preorder →
+    x.2 ≤ ch.preorder.length
+  | .nil, x, h =&gt; by simp [IncForest.preorder] at h
+  | .cons t ch, x, h =&gt; by
+    simp only [IncForest.preorder,List.mem_append] at h
+    rcases h with h | h
+    · have ht</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a66907e627496972">
+<h3><a href="#d-a66907e627496972">decodeIncTree</a></h3>
+<pre class="source" tabindex="0"><code>def decodeIncTree : ℕ → List (Bool × ℕ) → Option (IncTree × List (Bool × ℕ))
+  | 0, _ =&gt; none
+  | n+1, (b,k)::rest =&gt; (decodeIncForest n k rest).map fun x =&gt; (.node b x.1,x.2)
+  | _+1, [] =&gt; none</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b73630fd728e027a">
+<h3><a href="#d-b73630fd728e027a">decodeIncForest</a></h3>
+<pre class="source" tabindex="0"><code>def decodeIncForest : ℕ → ℕ → List (Bool × ℕ) → Option (IncForest × List (Bool × ℕ))
+  | 0, _, _ =&gt; none
+  | _+1, 0, rest =&gt; some (.nil,rest)
+  | n+1, k+1, rest =&gt; do
+      let (t,r) ← decodeIncTree n rest
+      let (ch,r&#39;) ← decodeIncForest n k r
+      return (.cons t ch,r&#39;)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L264">Source · L264 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-543971c01c6a4277">
+<h3><a href="#d-543971c01c6a4277">IncTree.decode_preorder</a></h3>
+<p>The degree word parser recovers precisely the original tree, leaving an arbitrary suffix unchanged. This proves injectivity of the preorder shape.</p><pre class="source" tabindex="0"><code>theorem IncTree.decode_preorder : ∀ (t : IncTree) (fuel : ℕ) (rest : List (Bool × ℕ)),
+    2*t.preorder.length+1 ≤ fuel →
+      decodeIncTree fuel (t.preorder++rest) = some (t,rest)
+  | .node b ch, fuel, rest, h =&gt; by
+    cases fuel with
+    | zero =&gt; simp [IncTree.preorder] at h
+    | succ f =&gt;
+      have hf : 2*ch.preorder.length+2 ≤ f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d587605244f8c18e">
+<h3><a href="#d-d587605244f8c18e">IncForest.decode_preorder</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncForest.decode_preorder : ∀ (ch : IncForest) (fuel : ℕ) (rest : List (Bool × ℕ)),
+    2*ch.preorder.length+2 ≤ fuel →
+      decodeIncForest fuel ch.childCount (ch.preorder++rest) = some (ch,rest)
+  | .nil, fuel, rest, h =&gt; by
+    cases fuel with
+    | zero =&gt; simp [IncForest.preorder] at h
+    | succ _ =&gt; rfl
+  | .cons t ch, fuel, rest, h =&gt; by
+    cases fuel with
+    | zero =&gt; simp [IncForest.preorder] at h
+    | succ f =&gt;
+      have ht : 2*t.preorder.length+1 ≤ f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L286">Source · L286 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b1d802597573683">
+<h3><a href="#d-3b1d802597573683">IncTree.preorder_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem IncTree.preorder_injective : Function.Injective IncTree.preorder</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L306">Source · L306 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-db487e86e088e00a">
+<h3><a href="#d-db487e86e088e00a">ExactIncTree</a></h3>
+<p>Rooted alternating incidence trees on s original labels and J block nodes, with the root an original-label node.</p><pre class="source" tabindex="0"><code>def ExactIncTree (s J : ℕ) :=
+  {t : IncTree // t.color=false ∧ t.alternating ∧ t.preorder.length=s+J ∧ wordBlocks t.preorder=J}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L315">Source · L315 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4dbe4d7e0a80fa3a">
+<h3><a href="#d-4dbe4d7e0a80fa3a">incidenceWordList</a></h3>
+<p>Recover the original natural-degree list from finite word coordinates.</p><pre class="source" tabindex="0"><code>def incidenceWordList {N J : ℕ} (w : IncidenceWord N J) : List (Bool × ℕ) :=
+  List.ofFn fun i =&gt; ((w.1 i).1,(w.1 i).2.val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L319">Source · L319 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65cb38455f80876f">
+<h3><a href="#d-65cb38455f80876f">incidenceTreeWord</a></h3>
+<p>Finite-coordinate form of the actual incidence preorder word.</p><pre class="source" tabindex="0"><code>def incidenceTreeWord {s J : ℕ} (t : ExactIncTree s J) : IncidenceWord (s+J) J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L323">Source · L323 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-18b61849502e1419">
+<h3><a href="#d-18b61849502e1419">incidenceTreeWord_preorder</a></h3>
+<pre class="source" tabindex="0"><code>theorem incidenceTreeWord_preorder {s J : ℕ} (t : ExactIncTree s J) :
+    incidenceWordList (incidenceTreeWord t) = t.1.preorder</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L354">Source · L354 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-318c9d643f24d1ea">
+<h3><a href="#d-318c9d643f24d1ea">incidenceTreeWord_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem incidenceTreeWord_injective (s J : ℕ) :
+    Function.Injective (incidenceTreeWord : ExactIncTree s J → IncidenceWord (s+J) J)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L363">Source · L363 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eaa2bb7f41bfbb46">
+<h3><a href="#d-eaa2bb7f41bfbb46">exactIncTree_card_bound</a></h3>
+<p>The actual rooted ordered bipartite tree shapes cost polynomially many choices per block, even when the number s of original labels is much larger.</p><pre class="source" tabindex="0"><code>theorem exactIncTree_card_bound (s J : ℕ) (hs : 1 ≤ s) (hJ : J ≤ s) :
+    Fintype.card (ExactIncTree s J) ≤ (48*s^3)^J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L377">Source · L377 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b9f8cf0e983c452">
+<h3><a href="#d-5b9f8cf0e983c452">BoundedRecord</a></h3>
+<p>A variable-length record list with at most H entries.</p><pre class="source" tabindex="0"><code>def BoundedRecord (α : Type*) (H : ℕ) := {l : List α // l.length ≤ H}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L386">Source · L386 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aab58c89d03a8026">
+<h3><a href="#d-aab58c89d03a8026">boundedRecordCode</a></h3>
+<p>Pad to H positions with absent entries.</p><pre class="source" tabindex="0"><code>def boundedRecordCode {α : Type*} {H : ℕ} (r : BoundedRecord α H) : Fin H → Option α :=
+  fun i =&gt; r.1[i.val]?</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L389">Source · L389 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-04681dddb33039f5">
+<h3><a href="#d-04681dddb33039f5">boundedRecordCode_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundedRecordCode_injective (α : Type*) (H : ℕ) :
+    Function.Injective (boundedRecordCode : BoundedRecord α H → Fin H → Option α)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L392">Source · L392 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fbc8d4b7545b17ff">
+<h3><a href="#d-fbc8d4b7545b17ff">boundedRecord_card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem boundedRecord_card_le (α : Type*) [Fintype α] (H : ℕ) :
+    Fintype.card (BoundedRecord α H) ≤ (Fintype.card α+1)^H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L409">Source · L409 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7f06c81295ff890">
+<h3><a href="#d-f7f06c81295ff890">ExtraIncidence</a></h3>
+<p>Endpoints and two local role slots of one excess non-tree incidence.</p><pre class="source" tabindex="0"><code>abbrev ExtraIncidence (s : ℕ) := Fin (2*s) × Fin (2*s) × Fin (3*s+1) × Fin (3*s+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L415">Source · L415 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41081954c072e3ae">
+<h3><a href="#d-41081954c072e3ae">BlockAux</a></h3>
+<p>Per-block arity, excess, and parent-role slot.</p><pre class="source" tabindex="0"><code>abbrev BlockAux (s : ℕ) := Fin (2*s+1) × Fin (s^3+1) × Fin (2*s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L418">Source · L418 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c98daf1e4813b6bb">
+<h3><a href="#d-c98daf1e4813b6bb">extraIncidence_card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem extraIncidence_card_le (s : ℕ) (hs : 1 ≤ s) :
+    Fintype.card (ExtraIncidence s) ≤ 64*s^4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L420">Source · L420 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-41ae6b97d7072c48">
+<h3><a href="#d-41ae6b97d7072c48">blockAux_card_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem blockAux_card_le (s : ℕ) (hs : 1 ≤ s) :
+    Fintype.card (BlockAux s) ≤ 12*s^5</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L427">Source · L427 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b996b7edb084eadc">
+<h3><a href="#d-b996b7edb084eadc">HierarchyAuxCode</a></h3>
+<p>A topology-independent finite code for the incidence-tree shape, at most H non-tree incidences and the local per-block auxiliary positions. The normalized surface type at each block is encoded separately.</p><pre class="source" tabindex="0"><code>abbrev HierarchyAuxCode (s J H : ℕ) :=
+  ExactIncTree s J × BoundedRecord (ExtraIncidence s) H × (Fin J → BlockAux s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L438">Source · L438 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d3553c5f9a47b4af">
+<h3><a href="#d-d3553c5f9a47b4af">hierarchyAuxCode_card_le</a></h3>
+<p>Once J≤H, all structural incidence/position records cost at most (40000 s^12)^H. This explicitly rules out any extraneous factor C^s.</p><pre class="source" tabindex="0"><code>theorem hierarchyAuxCode_card_le (s J H : ℕ) (hs : 1 ≤ s) (hJs : J ≤ s) (hJH : J ≤ H) :
+    Fintype.card (HierarchyAuxCode s J H) ≤ (40000*s^12)^H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L443">Source · L443 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d7e4ec405d069a67">
+<h3><a href="#d-d7e4ec405d069a67">sqrt_planarization_absorption</a></h3>
+<p>Quantitative Young absorption of the planarization overhead.</p><pre class="source" tabindex="0"><code>theorem sqrt_planarization_absorption {q R L ε : ℝ}
+    (hq : 0 ≤ q) (hR : 0 ≤ R) (hL : 1 ≤ L) (hε : 0 &lt; ε) :
+    (R+Real.sqrt (R*(q+R)))*L ≤ ε*q+(2+1/(4*ε))*R*L^2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/IncidenceEntropy.lean#L466">Source · L466 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.RootedCertificates/">RandomThresholds.RootedCertificates</a><span class="ref muted">Mathlib.Data.Sym.Card</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.IncidenceEntropyAudit/">RandomThresholds.IncidenceEntropyAudit</a><a class="ref" href="../../modules/RandomThresholds.QuasiPolylog/">RandomThresholds.QuasiPolylog</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerStorage.Sweep · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerStorage.Sweep of TopComb. An indexed execution of the complete decoding pass. The table at each edge is computed only from its collapse events.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TowerStorage.Sweep/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerStorage.Sweep">
+<meta property="og:description" content="Lean module TopComb.TowerStorage.Sweep of TopComb. An indexed execution of the complete decoding pass. The table at each edge is computed only from its collapse events.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TowerStorage.Sweep/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerStorage.Sweep">
+<meta name="twitter:description" content="Lean module TopComb.TowerStorage.Sweep of TopComb. An indexed execution of the complete decoding pass. The table at each edge is computed only from its collapse events.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Sweep</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>An indexed execution of the complete decoding pass</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The table at each edge is computed only from its collapse events. Its source list is taken from the state already computed on previous grades. Induction on the processing order identifies the entire pass with the abstract sweep.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerStorage.Sweep</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Sweep.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-8f3f43c3ee83594d">
+<h3><a href="#d-8f3f43c3ee83594d">TopComb.TowerStorage.Dictionary.step</a></h3>
+<p>Apply the edge tables to the lists already stored at predecessor grades.</p><pre class="source" tabindex="0"><code>def step (M : Events.Active P α) (y : P) :=
+  let D := encode T lab
+  D.atGrade y ∪ (Events.parents y).biUnion fun x =&gt;
+    let R := table x y T lab (Vector.replicate _ 0)
+    Events.keys ((M x).toList.map fun σ =&gt;
+      Events.replace (fun a =&gt; (R.get (index T lab a)).getD a) σ.toList)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Sweep.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-429d3e9ea86f1e36">
+<h3><a href="#d-429d3e9ea86f1e36">TopComb.TowerStorage.Dictionary.decode</a></h3>
+<p>A reverse topological pass, with the tail evaluated first.</p><pre class="source" tabindex="0"><code>def decode : List P → Events.Active P α
+  | [] =&gt; fun _ =&gt; ∅
+  | y :: L =&gt;
+    let M := decode L
+    Function.update M y (step T lab M y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Sweep.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0f961ea8feef89ce">
+<h3><a href="#d-0f961ea8feef89ce">TopComb.TowerStorage.Dictionary.step_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem step_eq (M : Events.Active P α) (y : P)
+    (hm : ∀ x, x ⋖ y → M x = (encode T lab).atNode x) :
+    step T lab M y = (Events.collect (encode T lab) M y).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Sweep.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3882f623657bddfe">
+<h3><a href="#d-3882f623657bddfe">TopComb.TowerStorage.Dictionary.decode_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem decode_eq {s : Finset P} {L : List P} (h : Events.Order s L) :
+    decode T lab L = (Events.sweep (encode T lab) L).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Sweep.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L63">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f6ebd94cdcadaf70">
+<h3><a href="#d-f6ebd94cdcadaf70">TopComb.TowerStorage.Dictionary.decode_exact</a></h3>
+<pre class="source" tabindex="0"><code>theorem decode_exact {L : List P} (h : Events.Order Finset.univ L) (x : P) :
+    (decode T lab L x : Set (Finset α)) = faces T lab x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Sweep.lean#L73">Source · L73 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L69">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerStorage.Word/">TopComb.TowerStorage.Word</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerRuntime.Reduction/">TopComb.TowerRuntime.Reduction</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

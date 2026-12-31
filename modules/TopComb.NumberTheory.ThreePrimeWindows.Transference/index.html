@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.NumberTheory.ThreePrimeWindows.Transference · TopComb</title>
+<meta name="description" content="Lean module TopComb.NumberTheory.ThreePrimeWindows.Transference of TopComb. The transference principle for three summands. This file proves the analogue of Matomäki–Maynard–Shao, Proposition 3.1, with a general density threshold α in place of 1/3 …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.NumberTheory.ThreePrimeWindows.Transference/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.NumberTheory.ThreePrimeWindows.Transference">
+<meta property="og:description" content="Lean module TopComb.NumberTheory.ThreePrimeWindows.Transference of TopComb. The transference principle for three summands. This file proves the analogue of Matomäki–Maynard–Shao, Proposition 3.1, with a general density threshold α in place of 1/3 …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.NumberTheory.ThreePrimeWindows.Transference/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.NumberTheory.ThreePrimeWindows.Transference">
+<meta name="twitter:description" content="Lean module TopComb.NumberTheory.ThreePrimeWindows.Transference of TopComb. The transference principle for three summands. This file proves the analogue of Matomäki–Maynard–Shao, Proposition 3.1, with a general density threshold α in place of 1/3 …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Transference</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>The transference principle for three summands</h1>
+<div class="chips"><a href="../../topics/convexity/" class="method">Convex geometry and Gale duality</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>This file proves the analogue of Matomäki–Maynard–Shao, Proposition 3.1, with a general density threshold <code>α</code> in place of <code>1/3</code> and the bounded case as an explicit <code>Prop</code>:</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.NumberTheory.ThreePrimeWindows.Transference</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 12 of the 12 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ea79db3b05587bbc">
+<h3><a href="#d-ea79db3b05587bbc">TopComb.NumberTheory.ThreePrimeWindows.DenseThreeSum</a></h3>
+<p>The bounded case at threshold <code>α</code> (MMS, Proposition 3.2, with <code>α</code> in place of <code>1/3</code>), in the form of <code>conv3_ge_dense</code>: for every <code>ε &gt; 0</code> there are <code>η₀, c &gt; 0</code> and <code>M₀</code> such that for <code>M ≥ M₀</code> and <code>f₁, f₂, f₃ : [1, M] → [0, 1]</code> whose sums along the progressions of length at least <code>η₀ M</code> in <code>[1, M]</code> are at least <code>α + ε</code> times their length, <code>conv3 f₁ f₂ f₃ M J ≥ c M²</code> for all <code>J ∈ [M/2, M]</code>.</p><pre class="source" tabindex="0"><code>def DenseThreeSum (α : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 &lt; ε → ∃ η₀ c : ℝ, 0 &lt; η₀ ∧ 0 &lt; c ∧ ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M →
+    ∀ f₁ f₂ f₃ : ℕ → ℝ,
+      (∀ j ∈ Icc 1 M, 0 ≤ f₁ j ∧ f₁ j ≤ 1) → (∀ j ∈ Icc 1 M, 0 ≤ f₂ j ∧ f₂ j ≤ 1) →
+      (∀ j ∈ Icc 1 M, 0 ≤ f₃ j ∧ f₃ j ≤ 1) →
+      APAvgLower f₁ M η₀ (α + ε) → APAvgLower f₂ M η₀ (α + ε) → APAvgLower f₃ M η₀ (α + ε) →
+      ∀ J : ℕ, M ≤ 2 * J → J ≤ M → c * (M : ℝ) ^ 2 ≤ conv3 f₁ f₂ f₃ M J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L58">Source · L58 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a23f5e096cd7adf4">
+<h3><a href="#d-a23f5e096cd7adf4">TopComb.NumberTheory.ThreePrimeWindows.tripleConv_mono</a></h3>
+<p>The triple convolution of nonnegative functions is monotone.</p><pre class="source" tabindex="0"><code>theorem tripleConv_mono {a b c a&#39; b&#39; c&#39; : ZMod p → ℝ} (ha : ∀ x, 0 ≤ a x) (hb : ∀ x, 0 ≤ b x)
+    (hc : ∀ x, 0 ≤ c x) (haa : ∀ x, a x ≤ a&#39; x) (hbb : ∀ x, b x ≤ b&#39; x) (hcc : ∀ x, c x ≤ c&#39; x)
+    (J : ZMod p) : tripleConv a b c J ≤ tripleConv a&#39; b&#39; c&#39; J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L71">Source · L71 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-348c2b4d06a81841">
+<h3><a href="#d-348c2b4d06a81841">TopComb.NumberTheory.ThreePrimeWindows.conv3_mono_of_nonneg</a></h3>
+<p><code>conv3</code> is monotone in nonnegative functions.</p><pre class="source" tabindex="0"><code>theorem conv3_mono_of_nonneg {M J : ℕ} {f₁ f₂ f₃ g₁ g₂ g₃ : ℕ → ℝ}
+    (h₁ : ∀ j ∈ Icc 1 M, 0 ≤ f₁ j ∧ f₁ j ≤ g₁ j) (h₂ : ∀ j ∈ Icc 1 M, 0 ≤ f₂ j ∧ f₂ j ≤ g₂ j)
+    (h₃ : ∀ j ∈ Icc 1 M, 0 ≤ f₃ j ∧ f₃ j ≤ g₃ j) :
+    conv3 f₁ f₂ f₃ M J ≤ conv3 g₁ g₂ g₃ M J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L79">Source · L79 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-9a68ed5cfacecfba">
+<h3><a href="#d-9a68ed5cfacecfba">TopComb.NumberTheory.ThreePrimeWindows.tripleConv_sub_tripleConv</a></h3>
+<p>The difference of two triple convolutions as three terms with one difference each.</p><pre class="source" tabindex="0"><code>theorem tripleConv_sub_tripleConv (a b c a&#39; b&#39; c&#39; : ZMod p → ℝ) (J : ZMod p) :
+    tripleConv a b c J - tripleConv a&#39; b&#39; c&#39; J =
+      tripleConv (fun x =&gt; a x - a&#39; x) b c J + tripleConv a&#39; (fun x =&gt; b x - b&#39; x) c J +
+        tripleConv a&#39; b&#39; (fun x =&gt; c x - c&#39; x) J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L94">Source · L94 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-078d8e58afb22b19">
+<h3><a href="#d-078d8e58afb22b19">TopComb.NumberTheory.ThreePrimeWindows.rdft_sub</a></h3>
+<pre class="source" tabindex="0"><code>theorem rdft_sub (F G : ZMod p → ℝ) (γ : ZMod p) :
+    rdft (fun x =&gt; F x - G x) γ = rdft F γ - rdft G γ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L101">Source · L101 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-7727ab028d4c6a6f">
+<h3><a href="#d-7727ab028d4c6a6f">TopComb.NumberTheory.ThreePrimeWindows.mul_abs_tripleConv_le</a></h3>
+<p>The error terms of the transference: if the product of the Fourier coefficients of <code>a, b, c</code> is <code>X Y Z</code> with <code>‖X‖ ≤ D</code> and <code>q</code>-th power sums of <code>X, Y, Z</code> at most <code>B</code>, then <code>p |tripleConv a b c J| ≤ D^(3-q) B</code>.</p><pre class="source" tabindex="0"><code>theorem mul_abs_tripleConv_le {a b c : ZMod p → ℝ} (J : ZMod p) {q D B : ℝ} (hq : 2 &lt; q)
+    (hq3 : q ≤ 3) (hD : 0 ≤ D) (X Y Z : ZMod p → ℂ)
+    (hprod : ∀ γ, rdft a γ * rdft b γ * rdft c γ = X γ * Y γ * Z γ) (hXD : ∀ γ, ‖X γ‖ ≤ D)
+    (hX : ∑ γ, ‖X γ‖ ^ q ≤ B) (hY : ∑ γ, ‖Y γ‖ ^ q ≤ B) (hZ : ∑ γ, ‖Z γ‖ ^ q ≤ B) :
+    (p : ℝ) * |tripleConv a b c J| ≤ D ^ (3 - q) * B</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L108">Source · L108 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-04d824872d04cc82">
+<h3><a href="#d-04d824872d04cc82">TopComb.NumberTheory.ThreePrimeWindows.bohrConst</a></h3>
+<p>The number of cells of the pigeonhole argument for Bohr sets with at most <code>⌊A K^q / δ^q⌋</code> frequencies and mesh <code>δ / 4</code>.</p><pre class="source" tabindex="0"><code>noncomputable def bohrConst (δ K q A : ℝ) : ℕ :=
+  ((⌊2 / (δ / 4)⌋₊ + 1) * (⌊2 / (δ / 4)⌋₊ + 1)) ^ ⌊A * K ^ q / δ ^ q⌋₊</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e319fb4580e7d316">
+<h3><a href="#d-e319fb4580e7d316">TopComb.NumberTheory.ThreePrimeWindows.one_le_bohrConst</a></h3>
+<pre class="source" tabindex="0"><code>theorem one_le_bohrConst (δ K q A : ℝ) : 1 ≤ bohrConst δ K q A</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L129">Source · L129 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-0ea98955c8f980a0">
+<h3><a href="#d-0ea98955c8f980a0">TopComb.NumberTheory.ThreePrimeWindows.exists_rpow_le</a></h3>
+<p>Small <code>δ</code> make the error terms small: <code>3 δ^(3-q) K^q ≤ c / 2</code> for <code>δ ≤ δ₁</code>.</p><pre class="source" tabindex="0"><code>theorem exists_rpow_le {c K q : ℝ} (hc : 0 &lt; c) (hK : 0 &lt; K) (hq3 : q &lt; 3) :
+    ∃ δ₁ : ℝ, 0 &lt; δ₁ ∧ ∀ δ : ℝ, 0 ≤ δ → δ ≤ δ₁ → 3 * δ ^ (3 - q) * K ^ q ≤ c / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L133">Source · L133 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-f0049d7e1f8dbfcb">
+<h3><a href="#d-f0049d7e1f8dbfcb">TopComb.NumberTheory.ThreePrimeWindows.rpow_error_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem rpow_error_eq {δ M K q P : ℝ} (hδ : 0 ≤ δ) (hM : 0 &lt; M) :
+    (δ * M) ^ (3 - q) * (K ^ q * P * M ^ (q - 1)) = P * (δ ^ (3 - q) * K ^ q * M ^ 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L143">Source · L143 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-b75667b2937cee04">
+<h3><a href="#d-b75667b2937cee04">TopComb.NumberTheory.ThreePrimeWindows.exists_bohrSet_of_sum_rpow_le</a></h3>
+<p>The Bohr set of the large spectrum. If <code>∑_γ |F̂(γ)|^q ≤ K^q p M^(q-1)</code>, <code>p ≤ A M</code> and <code>2 C ≤ δ M</code> with <code>C = bohrConst δ K q A</code>, then some <code>S ⊆ [0, δ M]</code> with <code>|S| ≥ δ M / (2 C)</code> has characters within <code>δ / 2</code> of each other at every <code>γ</code> with <code>|F̂(γ)| ≥ δ M</code>.</p><pre class="source" tabindex="0"><code>theorem exists_bohrSet_of_sum_rpow_le {M : ℕ} (F : ZMod p → ℝ) {δ K q A : ℝ} (hδ : 0 &lt; δ)
+    (hK : 0 &lt; K) (hq : 0 &lt; q) (hM : (0 : ℝ) &lt; M) (hpA : (p : ℝ) ≤ A * M)
+    (hres : ∑ γ, ‖rdft F γ‖ ^ q ≤ K ^ q * p * (M : ℝ) ^ (q - 1))
+    (hC : 2 * (bohrConst δ K q A : ℝ) ≤ δ * M) :
+    ∃ S : Finset ℕ, (∀ s ∈ S, (s : ℝ) ≤ δ * M) ∧ δ * M / (2 * (bohrConst δ K q A : ℝ)) ≤ #S ∧
+      ∀ γ : ZMod p, δ * M ≤ ‖rdft F γ‖ → ∀ s ∈ S, ∀ s&#39; ∈ S,
+        ‖stdAddChar ((s : ZMod p) * γ) - stdAddChar ((s&#39; : ZMod p) * γ)‖ ≤ δ / 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L157">Source · L157 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/ThreePrimeWindowsTransference.lean#L35">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-ad08aec1628ce473">
+<h3><a href="#d-ad08aec1628ce473">TopComb.NumberTheory.ThreePrimeWindows.conv3_ge_of_denseThreeSum_zmod</a></h3>
+<p>The transference principle on <code>ZMod p</code> (Matomäki–Maynard–Shao, Proposition 3.1, with threshold <code>α</code> and the bounded case <code>DenseThreeSum α</code> as hypothesis). For <code>ε, K &gt; 0</code>, <code>2 &lt; q &lt; 3</code> and <code>A</code> there are <code>η, c &gt; 0</code> and <code>M₀</code> such that for <code>M ≥ M₀</code>, <code>3 M &lt; p ≤ A M</code> and <code>0 ≤ f_i ≤ ν_i</code> on <code>[1, M]</code> with <code>‖ν̂_i - 1̂_{[1, M]}‖_∞ ≤ η M</code> on <code>ZMod p</code>, <code>∑_γ |f̂_i(γ)|^q ≤ K^q p M^(q-1)</code> and <code>APAvgLower f_i M η (α + ε)</code>, one has <code>conv3 f₀ f₁ f₂ M J ≥ c M²</code> for every <code>J ∈ [M/2, M]</code>.</p><pre class="source" tabindex="0"><code>theorem conv3_ge_of_denseThreeSum_zmod {α : ℝ} (hα : 0 ≤ α) (hdense : DenseThreeSum α)
+    {ε K q A : ℝ} (hε : 0 &lt; ε) (hK : 0 &lt; K) (hq : 2 &lt; q) (hq3 : q &lt; 3) :
+    ∃ η c : ℝ, 0 &lt; η ∧ 0 &lt; c ∧ ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → ∀ (p : ℕ) [NeZero p], 3 * M &lt; p →
+      (p : ℝ) ≤ A * M → ∀ f ν : Fin 3 → ℕ → ℝ,
+      (∀ i, ∀ j ∈ Icc 1 M, 0 ≤ f i j ∧ f i j ≤ ν i j) →
+      (∀ i (γ : ZMod p),
+        ‖∑ j ∈ Icc 1 M, ((ν i j : ℂ) - 1) * stdAddChar (-((j : ZMod p) * γ))‖ ≤ η * M) →
+      (∀ i, ∑ γ : ZMod p, ‖∑ j ∈ Icc 1 M, (f i j : ℂ) * stdAddChar (-((j : ZMod p) * γ))‖ ^ q ≤
+        K ^ q * p * (M : ℝ) ^ (q - 1)) →
+      (∀ i, APAvgLower (f i) M η (α + ε)) →
+      ∀ J : ℕ, M ≤ 2 * J → J ≤ M → c * (M : ℝ) ^ 2 ≤ conv3 (f 0) (f 1) (f 2) M J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L213">Source · L213 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/ThreePrimeWindowsTransference.lean#L11">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-04064b1235a38169">
+<h3><a href="#d-04064b1235a38169">TopComb.NumberTheory.ThreePrimeWindows.conv3_ge_transference_of_dense</a></h3>
+<p>The transference principle on <code>ℤ/4Mℤ</code> in the notation of <code>Basic.lean</code>: the hypotheses are the Fourier uniformity of <code>ν_i</code> at the frequencies <code>γ / (4M)</code>, the restriction estimate <code>restrNorm f_i M q ≤ K^q M^(q-1)</code> and <code>APAvgLower f_i M η (α + ε)</code>.</p><pre class="source" tabindex="0"><code>theorem conv3_ge_transference_of_dense {α : ℝ} (hα : 0 ≤ α) (hdense : DenseThreeSum α)
+    {q K ε : ℝ} (hq₂ : 2 &lt; q) (hq₃ : q &lt; 3) (hK : 0 &lt; K) (hε : 0 &lt; ε) :
+    ∃ η c : ℝ, 0 &lt; η ∧ 0 &lt; c ∧ ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → ∀ f ν : Fin 3 → ℕ → ℝ,
+      (∀ i, ∀ j ∈ Icc 1 M, 0 ≤ f i j ∧ f i j ≤ ν i j) →
+      (∀ i, APAvgLower (f i) M η (α + ε)) →
+      (∀ i, ∀ γ ∈ range (4 * M), ‖expSum (ν i) M ((γ : ℝ) / (4 * M)) -
+          expSum (fun _ =&gt; 1) M ((γ : ℝ) / (4 * M))‖ ≤ η * M) →
+      (∀ i, restrNorm (f i) M q ≤ K ^ q * (M : ℝ) ^ (q - 1)) →
+      ∀ J : ℕ, M ≤ 2 * J → J ≤ M → c * (M : ℝ) ^ 2 ≤ conv3 (f 0) (f 1) (f 2) M J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L385">Source · L385 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/ThreePrimeWindowsTransference.lean#L19">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<section class="declaration" data-item id="d-acea2e61a1e2d9b6">
+<h3><a href="#d-acea2e61a1e2d9b6">TopComb.NumberTheory.ThreePrimeWindows.conv3_ge_transference_of</a></h3>
+<p>The statement <code>conv3_ge_transference</code> of the NT0 interface (threshold <code>23/50</code>, <code>K ≥ 1</code>), with the bounded case <code>DenseThreeSum (23 / 50)</code> (NT6, <code>conv3_ge_dense</code>) as hypothesis.</p><pre class="source" tabindex="0"><code>theorem conv3_ge_transference_of (hdense : DenseThreeSum (23 / 50)) {q K ε : ℝ} (hq₂ : 2 &lt; q)
+    (hq₃ : q &lt; 3) (hK : 1 ≤ K) (hε : 0 &lt; ε) :
+    ∃ η c : ℝ, 0 &lt; η ∧ 0 &lt; c ∧ ∃ M₀ : ℕ, ∀ M : ℕ, M₀ ≤ M → ∀ f ν : Fin 3 → ℕ → ℝ,
+      (∀ i, ∀ j ∈ Icc 1 M, 0 ≤ f i j ∧ f i j ≤ ν i j) →
+      (∀ i, APAvgLower (f i) M η (23 / 50 + ε)) →
+      (∀ i, ∀ γ ∈ range (4 * M), ‖expSum (ν i) M ((γ : ℝ) / (4 * M)) -
+          expSum (fun _ =&gt; 1) M ((γ : ℝ) / (4 * M))‖ ≤ η * M) →
+      (∀ i, restrNorm (f i) M q ≤ K ^ q * (M : ℝ) ^ (q - 1)) →
+      ∀ J : ℕ, M ≤ 2 * J → J ≤ M → c * (M : ℝ) ^ 2 ≤ conv3 (f 0) (f 1) (f 2) M J</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/NumberTheory/ThreePrimeWindows/Transference.lean#L419">Source · L419 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/ThreePrimeWindowsTransference.lean#L27">Audit ↗</a></div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/evasiveness-four-fifths/">Query complexity of monotone graph properties</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/evasiveness-four-fifths/">A four-fifths lower bound for the query complexity of monotone graph properties</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.NumberTheory.ThreePrimeWindows.TransferenceDenseModel/">TopComb.NumberTheory.ThreePrimeWindows.TransferenceDenseModel</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.NumberTheory.ThreePrimeWindows.TransferenceComplete/">TopComb.NumberTheory.ThreePrimeWindows.TransferenceComplete</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerAncestry.Entries · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerAncestry.Entries of TopComb. Copying the principal matrices from the graded entries. Store the sparse second differential by global row label and fill a zeroed buffer once per column.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TowerAncestry.Entries/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerAncestry.Entries">
+<meta property="og:description" content="Lean module TopComb.TowerAncestry.Entries of TopComb. Copying the principal matrices from the graded entries. Store the sparse second differential by global row label and fill a zeroed buffer once per column.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TowerAncestry.Entries/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerAncestry.Entries">
+<meta name="twitter:description" content="Lean module TopComb.TowerAncestry.Entries of TopComb. Copying the principal matrices from the graded entries. Store the sparse second differential by global row label and fill a zeroed buffer once per column.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Entries</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Copying the principal matrices from the graded entries</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Store the sparse second differential by global row label and fill a zeroed buffer once per column. Restrict the resulting array to the selected indices. Naturality identifies every copied entry with the corresponding coordinate of the column used by the pivot routine.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerAncestry.Entries</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c047995c1d1fdfd0">
+<h3><a href="#d-c047995c1d1fdfd0">TopComb.TowerAncestry.entry</a></h3>
+<p>The coefficient in the graded second differential, at the birth of the column.</p><pre class="source" tabindex="0"><code>def entry (i : A.F.grade.Labels) (j : A.R.rel.Labels) : k :=
+  A.R.rel.columns.coord (A.F.grade.birth i) j
+    (((A.F.relRel ≫ incl A.R.p).app _).hom (initial A.F.grade i))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-641bbba418610e2f">
+<h3><a href="#d-641bbba418610e2f">TopComb.TowerAncestry.sparse</a></h3>
+<p>Sparse records of RelRel. Each record stores a row label and a scalar.</p><pre class="source" tabindex="0"><code>def sparse (i : A.F.grade.Labels) : List (A.R.rel.Labels × k) :=
+  have := A.R.rel.finite
+  ((Elimination.rows A.R.rel.Labels).filter fun j =&gt; entry A i j ≠ 0).map
+    (fun j =&gt; (j, entry A i j))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d16e6e76abab68af">
+<h3><a href="#d-d16e6e76abab68af">TopComb.TowerAncestry.expand</a></h3>
+<p>Write each sparse record into the zeroed buffer, charging a record read and a scalar write. Allocation is counted separately.</p><pre class="source" tabindex="0"><code>def expand {ι : Type u} : List (ι × k) → (ι → k) × ℕ
+  | [] =&gt; (fun _ =&gt; 0, 0)
+  | (j,x) :: L =&gt;
+    let q := expand L
+    (Function.update q.1 j x, q.2 + 2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec76d8b6df0437a3">
+<h3><a href="#d-ec76d8b6df0437a3">TopComb.TowerAncestry.expand_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem expand_count {ι : Type u} (L : List (ι × k)) : (expand L).2 = 2 * L.length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L50">Source · L50 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L135">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a69a0168df98879c">
+<h3><a href="#d-a69a0168df98879c">TopComb.TowerAncestry.expand_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem expand_map {ι : Type u} (f : ι → k) (L : List ι) (j : ι) :
+    (expand (L.map fun i =&gt; (i, f i))).1 j = if j ∈ L then f j else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L55">Source · L55 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L141">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4f79d049ecde07d0">
+<h3><a href="#d-4f79d049ecde07d0">TopComb.TowerAncestry.expand_sparse</a></h3>
+<pre class="source" tabindex="0"><code>theorem expand_sparse (i : A.F.grade.Labels) (j : A.R.rel.Labels) :
+    (expand (sparse A i)).1 j = entry A i j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L65">Source · L65 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L147">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-a946dde88af40b63">
+<h3><a href="#d-a946dde88af40b63">TopComb.TowerAncestry.sparse_length</a></h3>
+<pre class="source" tabindex="0"><code>theorem sparse_length (i : A.F.grade.Labels) : (sparse A i).length ≤ Nat.card A.R.rel.Labels</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L71">Source · L71 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L153">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-6e6db14661c18062">
+<h3><a href="#d-6e6db14661c18062">TopComb.TowerAncestry.copy</a></h3>
+<p>One column of the output, in the selected row order.</p><pre class="source" tabindex="0"><code>def copy (i : A.F.grade.Labels) := (active D A s).map (expand (sparse A i)).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1b66f27438d2df76">
+<h3><a href="#d-1b66f27438d2df76">TopComb.TowerAncestry.coords</a></h3>
+<p>Read the same coordinates from a vector in the kernel.</p><pre class="source" tabindex="0"><code>def coords (v : (ker A.R.p).obj s) :=
+  (rowIds D A s).map fun j =&gt; (A.R.rel.columns.basis s).coord j (((incl A.R.p).app s).hom v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L80">Source · L80 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3e87114c0ee06892">
+<h3><a href="#d-3e87114c0ee06892">TopComb.TowerAncestry.entry_at</a></h3>
+<pre class="source" tabindex="0"><code>theorem entry_at (i : A.F.grade.Labels) (hi : A.F.grade.birth i ≤ s)
+    (j : Elimination.RowIndex A s) :
+    entry A i j.val =
+      (A.R.rel.columns.basis s).coord j (((A.F.relRel ≫ incl A.R.p).app s).hom
+        (A.F.grade.columns.basis s ⟨i,hi⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L83">Source · L83 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L159">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-778ede89c82f606e">
+<h3><a href="#d-778ede89c82f606e">TopComb.TowerAncestry.copy_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem copy_eq (i : A.F.grade.Labels) (hi : A.F.grade.birth i ≤ s) :
+    copy D A s i = coords D A s ((A.F.relRel.app s).hom (A.F.grade.columns.basis s ⟨i,hi⟩))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L165">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-45c6b1b15e78edea">
+<h3><a href="#d-45c6b1b15e78edea">TopComb.TowerAncestry.copy_prior</a></h3>
+<pre class="source" tabindex="0"><code>theorem copy_prior :
+    (prior D A s).map (copy D A s) = (inherited D A s).reverse.map (coords D A s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L106">Source · L106 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L171">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-68194ae8d16ecb71">
+<h3><a href="#d-68194ae8d16ecb71">TopComb.TowerAncestry.copy_block</a></h3>
+<pre class="source" tabindex="0"><code>theorem copy_block :
+    (block A s).map (copy D A s) = (A.F.cycleList s).reverse.map (coords D A s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L115">Source · L115 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L177">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-976f1cc53757a820">
+<h3><a href="#d-976f1cc53757a820">TopComb.TowerAncestry.matrix</a></h3>
+<p>Dense columns of the principal matrix in visit order.</p><pre class="source" tabindex="0"><code>def matrix := (columns D A s).map (copy D A s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd80801e1203542e">
+<h3><a href="#d-bd80801e1203542e">TopComb.TowerAncestry.matrix_eq</a></h3>
+<p>Copying the graded matrix yields the coordinate lists of the two passes, with every inherited column visited before every current column.</p><pre class="source" tabindex="0"><code>theorem matrix_eq :
+    matrix D A s =
+      ((inherited D A s).reverse ++ (A.F.cycleList s).reverse).map (coords D A s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerAncestry/Entries.lean#L128">Source · L128 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerAncestry.lean#L183">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerAncestry.Principal/">TopComb.TowerAncestry.Principal</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerAncestry.Charges/">TopComb.TowerAncestry.Charges</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

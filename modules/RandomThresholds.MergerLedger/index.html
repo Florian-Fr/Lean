@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.MergerLedger · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.MergerLedger of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.MergerLedger/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.MergerLedger">
+<meta property="og:description" content="Lean module RandomThresholds.MergerLedger of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.MergerLedger/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.MergerLedger">
+<meta name="twitter:description" content="Lean module RandomThresholds.MergerLedger of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">MergerLedger</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>MergerLedger</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.MergerLedger</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-de05333b1e17330d">
+<h3><a href="#d-de05333b1e17330d">RandomThresholds.MergerLedger</a></h3>
+<p>Actual hierarchical witnesses retain the exact coefficient-independent test surplus and the finite number of internal merger nodes. Every node has genuine disjoint children and actual top tests.</p><pre class="source" tabindex="0"><code>inductive MergerLedger (eligible : Finset (Finset V) → Finset ι → Prop)
+    (support : ι → Finset V) (d k : ℕ) :
+    Finset V → Finset ι → ℕ → ℕ → Prop
+  | singleton (v : V) : MergerLedger eligible support d k {v} ∅ 0 0
+  | combine (F : Finset (Finset V)) (top : Finset ι)
+      (T : Finset V → Finset ι) (J H : Finset V → ℕ)
+      (hF : 2≤F.card) (hdis : (↑F : Set (Finset V)).PairwiseDisjoint id)
+      (hel : eligible F top)
+      (htop : ∀ t∈top,support t⊆mergeUnion F ∧ ∀ A∈F,¬support t⊆A)
+      (hbudget : d*(F.card-1)+k≤top.card)
+      (hchild : ∀ A∈F,MergerLedger eligible support d k A (T A) (J A) (H A)) :
+      MergerLedger eligible support d k (mergeUnion F) (F.biUnion T ∪ top)
+        ((∑ A∈F,J A)+1) ((∑ A∈F,H A)+(top.card-d*(F.card-1)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L14">Source · L14 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d0a2b7326cdb61bf">
+<h3><a href="#d-d0a2b7326cdb61bf">RandomThresholds.MergerLedger.accounting</a></h3>
+<p>Exact cardinalities, not merely a lower bound on the root surplus.</p><pre class="source" tabindex="0"><code>theorem MergerLedger.accounting
+    {eligible : Finset (Finset V) → Finset ι → Prop}
+    {support : ι → Finset V} {d k : ℕ}
+    (hne : ∀ t,support t ≠ ∅)
+    {A : Finset V} {T : Finset ι} {J H : ℕ}
+    (h : MergerLedger eligible support d k A T J H) :
+    A.Nonempty ∧ (∀ t∈T,support t⊆A) ∧
+      T.card=d*(A.card-1)+H ∧ J≤A.card-1 ∧ k*J≤H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-853024c5f00147ba">
+<h3><a href="#d-853024c5f00147ba">RandomThresholds.MergerCandidate.exists_ledger</a></h3>
+<p>The witness tree required by an exact entropy code exists for every certified merger candidate, retaining each actual local test family.</p><pre class="source" tabindex="0"><code>theorem MergerCandidate.exists_ledger
+    {E : Finset (Finset V) → Prop}
+    {eligible : Finset (Finset V) → Finset ι → Prop}
+    {support : ι → Finset V} {d k : ℕ}
+    (htop : ∀ F, E F → ∃ top : Finset ι, eligible F top ∧
+      (∀ t∈top,support t⊆mergeUnion F ∧ ∀ A∈F,¬support t⊆A) ∧
+      d*(F.card-1)+k≤top.card)
+    {A : Finset V} (h : MergerCandidate E A) :
+    ∃ T J H,MergerLedger eligible support d k A T J H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3dffa4cd62a6dbd6">
+<h3><a href="#d-3dffa4cd62a6dbd6">RandomThresholds.MergerLedger.all_tests</a></h3>
+<p>All tests in a ledger are actual sample tests whenever every selected local test atom is genuine.</p><pre class="source" tabindex="0"><code>theorem MergerLedger.all_tests
+    {eligible : Finset (Finset V) → Finset ι → Prop}
+    {support : ι → Finset V} {d k : ℕ} {actual : ι → Prop}
+    (hactual : ∀ F top,eligible F top → ∀ t∈top,actual t)
+    {A : Finset V} {T : Finset ι} {J H : ℕ}
+    (h : MergerLedger eligible support d k A T J H) : ∀ t∈T,actual t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L108">Source · L108 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-796a8c24dbcccef2">
+<h3><a href="#d-796a8c24dbcccef2">RandomThresholds.flag_candidate_ledger</a></h3>
+<p>Actual graph-edge ancestry, with exact finite recorded test surplus.</p><pre class="source" tabindex="0"><code>theorem flag_candidate_ledger {n : ℕ} (G : SimpleGraph (Fin n)) (M : ℕ)
+    {A : Finset (Fin n)} (hA : MergerCandidate (flagMergerObstruction G M) A) :
+    ∃ T J H,
+      MergerLedger (fun F T =&gt; flagMergerObstruction G M F ∧ ∀ e∈T,e∈G.edgeSet)
+        Sym2.toFinset 3 1 A T J H ∧
+      T.card=3*(A.card-1)+H ∧ J≤A.card-1 ∧ J≤H ∧
+      (∀ e∈T,e∈G.edgeSet)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-82194a63fa8e0d6b">
+<h3><a href="#d-82194a63fa8e0d6b">RandomThresholds.LMTestCoord</a></h3>
+<p>The genuine LM test-coordinate subtype permits an exact ledger budget; every coordinate is a three-element set, so disjoint original supports really imply independent tests at distinct ancestry nodes.</p><pre class="source" tabindex="0"><code>abbrev LMTestCoord (n : ℕ) := {t : Finset (Fin n) // t.card=3}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0b1a549c636dc29">
+<h3><a href="#d-b0b1a549c636dc29">RandomThresholds.lm_candidate_ledger</a></h3>
+<pre class="source" tabindex="0"><code>theorem lm_candidate_ledger {n : ℕ} (Y : Set (Finset (Fin n))) (M : ℕ) (allow : ℕ → ℕ)
+    {A : Finset (Fin n)} (hA : MergerCandidate (lmMergerObstruction Y M allow) A) :
+    ∃ (T : Finset (LMTestCoord n)), ∃ J H,
+      MergerLedger (fun F T =&gt; lmMergerObstruction Y M allow F ∧ ∀ e∈T,e.1∈Y)
+        Subtype.val 2 2 A T J H ∧
+      T.card=2*(A.card-1)+H ∧ J≤A.card-1 ∧ 2*J≤H ∧
+      (∀ e∈T,e.1∈Y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/MergerLedger.lean#L146">Source · L146 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualCandidateAccumulation/">RandomThresholds.ActualCandidateAccumulation</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualLMForest/">RandomThresholds.ActualLMForest</a><a class="ref" href="../../modules/RandomThresholds.MergerLedgerAudit/">RandomThresholds.MergerLedgerAudit</a><a class="ref" href="../../modules/RandomThresholds.MergerNodeLedger/">RandomThresholds.MergerNodeLedger</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

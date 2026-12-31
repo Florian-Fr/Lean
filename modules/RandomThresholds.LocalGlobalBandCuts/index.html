@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.LocalGlobalBandCuts · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.LocalGlobalBandCuts of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.LocalGlobalBandCuts/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.LocalGlobalBandCuts">
+<meta property="og:description" content="Lean module RandomThresholds.LocalGlobalBandCuts of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.LocalGlobalBandCuts/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.LocalGlobalBandCuts">
+<meta name="twitter:description" content="Lean module RandomThresholds.LocalGlobalBandCuts of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalGlobalBandCuts</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>LocalGlobalBandCuts</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.LocalGlobalBandCuts</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-28f93f5fe657e0c8">
+<h3><a href="#d-28f93f5fe657e0c8">RandomThresholds.LocalGlobal.TriangleIncidence.DepthData</a></h3>
+<p>Depth of a face and edge, consistent with a primal breadth-first vertex depth. A face incident with an edge differs from its depth by at most one.</p><pre class="source" tabindex="0"><code>structure DepthData where
+  faceDepth : F → ℕ
+  edgeDepth : E → ℕ
+  incident : ∀ f ∈ D.faces, ∀ e ∈ D.sides f,
+    edgeDepth e ≤ faceDepth f ∧ faceDepth f ≤ edgeDepth e + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ff78fbb96963f0f1">
+<h3><a href="#d-ff78fbb96963f0f1">RandomThresholds.LocalGlobal.TriangleIncidence.FundamentalCut</a></h3>
+<p>The cut boundary lies on two paths which are strictly increasing in edge depth, and possibly one additional edge.</p><pre class="source" tabindex="0"><code>structure FundamentalCut (d : D.DepthData) (S : Finset F) where
+  leftPath : Finset E
+  rightPath : Finset E
+  extra : Finset E
+  left_depth : Set.InjOn d.edgeDepth leftPath
+  right_depth : Set.InjOn d.edgeDepth rightPath
+  extra_card : extra.card ≤ 1
+  boundary_sub : D.boundary S ⊆ leftPath ∪ rightPath ∪ extra</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c97f8b5f6f14c86">
+<h3><a href="#d-9c97f8b5f6f14c86">RandomThresholds.LocalGlobal.TriangleIncidence.path_edges_in_band</a></h3>
+<p>Faces in a short band see at most u+1 depth levels of any BFS root path.</p><pre class="source" tabindex="0"><code>theorem path_edges_in_band (d : D.DepthData) {H : Finset F} (hH : H ⊆ D.faces)
+    {u : ℕ} [NeZero u] (r : Fin u) (j : ℕ)
+    (hband : ∀ f ∈ H, band u d.faceDepth r f = j)
+    (P : Finset E) (hP : Set.InjOn d.edgeDepth P) :
+    (P.filter fun e =&gt; ∃ f ∈ H, e ∈ D.sides f).card ≤ u+1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e4d42784f074f4e8">
+<h3><a href="#d-e4d42784f074f4e8">RandomThresholds.LocalGlobal.TriangleIncidence.FundamentalCut.touched_edges_le</a></h3>
+<p>All branch-interface edges that touch the band, at most 2u+3.</p><pre class="source" tabindex="0"><code>theorem FundamentalCut.touched_edges_le (d : D.DepthData) {S H : Finset F}
+    (cut : D.FundamentalCut d S) (hH : H ⊆ D.faces) {u : ℕ} [NeZero u] (r : Fin u) (j : ℕ)
+    (hband : ∀ f ∈ H, band u d.faceDepth r f = j) :
+    ((D.boundary S).filter fun e =&gt; ∃ f ∈ H, e ∈ D.sides f).card ≤ 2*u+3</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L78">Source · L78 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e656759b82181da4">
+<h3><a href="#d-e656759b82181da4">RandomThresholds.LocalGlobal.TriangleIncidence.cutFaces</a></h3>
+<p>The faces of H incident with the given branch interface.</p><pre class="source" tabindex="0"><code>def cutFaces (D : TriangleIncidence F E) (H S : Finset F) : Finset F :=
+  H.filter fun f =&gt; ∃ e ∈ D.boundary S, e ∈ D.sides f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9cb5d030e2b3863">
+<h3><a href="#d-f9cb5d030e2b3863">RandomThresholds.LocalGlobal.TriangleIncidence.cutFaces_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem cutFaces_subset (H S : Finset F) : D.cutFaces H S ⊆ H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-efb43a2e71f6ae70">
+<h3><a href="#d-efb43a2e71f6ae70">RandomThresholds.LocalGlobal.TriangleIncidence.cutFaces_le_two_touched</a></h3>
+<p>At most two domain triangles touch each interface edge.</p><pre class="source" tabindex="0"><code>theorem cutFaces_le_two_touched (H S : Finset F) (hH : H ⊆ D.faces) :
+    (D.cutFaces H S).card ≤ 2*((D.boundary S).filter fun e =&gt; ∃ f ∈ H, e ∈ D.sides f).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f558f3fc280a6338">
+<h3><a href="#d-f558f3fc280a6338">RandomThresholds.LocalGlobal.TriangleIncidence.FundamentalCut.cutFaces_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem FundamentalCut.cutFaces_le (d : D.DepthData) {S H : Finset F}
+    (cut : D.FundamentalCut d S) (hH : H ⊆ D.faces) {u : ℕ} [NeZero u] (r : Fin u) (j : ℕ)
+    (hband : ∀ f ∈ H, band u d.faceDepth r f = j) : (D.cutFaces H S).card ≤ 4*u+6</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-709894ae18e2090f">
+<h3><a href="#d-709894ae18e2090f">RandomThresholds.LocalGlobal.TriangleIncidence.CentroidCutData</a></h3>
+<p>Branches at a weighted centroid of the complementary dual tree. Each branch interface is supplied with its concrete fundamental cut. The branch size bound is on intersection with H, not on total global branch size.</p><pre class="source" tabindex="0"><code>structure CentroidCutData (D : TriangleIncidence F E) (d : D.DepthData) (H : Finset F) where
+  center : F
+  numBranches : ℕ
+  numBranches_le : numBranches ≤ 3
+  side : Fin numBranches → Finset F
+  side_subset : ∀ i, side i ⊆ D.faces
+  pairwise_disjoint : ∀ i k, i ≠ k → Disjoint (side i) (side k)
+  covers : ∀ f ∈ D.faces, f ≠ center → ∃ i, f ∈ side i
+  balance : ∀ i, 3*(H ∩ side i).card ≤ 2*H.card
+  cuts : ∀ i, D.FundamentalCut d (side i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L131">Source · L131 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f55355e320d009c1">
+<h3><a href="#d-f55355e320d009c1">RandomThresholds.LocalGlobal.TriangleIncidence.CentroidCutData.exists_band_separator</a></h3>
+<p>A centroid and its fundamental cuts yield a genuine separator of the heavy band, with O(u) explicitly bounded removed domain triangles.</p><pre class="source" tabindex="0"><code>theorem CentroidCutData.exists_band_separator (d : D.DepthData) {H : Finset F}
+    (data : D.CentroidCutData d H) (hH : H ⊆ D.faces) {u : ℕ} [NeZero u] (r : Fin u) (j : ℕ)
+    (hband : ∀ f ∈ H, band u d.faceDepth r f = j) :
+    ∃ sep : D.DualSeparator H, sep.removed.card ≤ 12*u+19</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L144">Source · L144 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7766ac3a31cbf0a7">
+<h3><a href="#d-7766ac3a31cbf0a7">RandomThresholds.LocalGlobal.TriangleIncidence.DepthData.adjacent_face_depth</a></h3>
+<p>Adjacent faces have depths that differ by at most one.</p><pre class="source" tabindex="0"><code>theorem DepthData.adjacent_face_depth (d : D.DepthData) {f g : F}
+    (hf : f ∈ D.faces) (hg : g ∈ D.faces) (hn : ¬ Disjoint (D.sides f) (D.sides g)) :
+    d.faceDepth f ≤ d.faceDepth g + 1 ∧ d.faceDepth g ≤ d.faceDepth f + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L217">Source · L217 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c944453d4030e3c1">
+<h3><a href="#d-c944453d4030e3c1">RandomThresholds.LocalGlobal.TriangleIncidence.exists_dualSeparator_of_centroidCuts</a></h3>
+<p>The actual finite dual separator bound from breadth-first fundamental cuts and a weighted dual centroid. No pre-existing planar separator bound is assumed. The geometric input remains existence of these centroid cut certificates on the triangulated sphere.</p><pre class="source" tabindex="0"><code>theorem exists_dualSeparator_of_centroidCuts (d : D.DepthData)
+    (hdata : ∀ H ⊆ D.faces, Nonempty (D.CentroidCutData d H))
+    {S : Finset F} (hS : S ⊆ D.faces) (hlarge : 72900 ≤ S.card) :
+    ∃ sep : D.DualSeparator S, 6*sep.removed.card ≤ S.card ∧
+       (sep.removed.card : ℝ) ≤ 45*Real.sqrt S.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L230">Source · L230 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3016c863bfc3477b">
+<h3><a href="#d-3016c863bfc3477b">RandomThresholds.LocalGlobal.TriangleIncidence.exists_balanced_tree_of_centroidCuts</a></h3>
+<p>Combining the finite separator theorem with the proved recursive potential gives a balanced tree whenever the threshold is at least 72900.</p><pre class="source" tabindex="0"><code>theorem exists_balanced_tree_of_centroidCuts (d : D.DepthData)
+    (hdata : ∀ H ⊆ D.faces, Nonempty (D.CentroidCutData d H)) (m : ℕ) (hm : 72900 ≤ m) :
+    ∀ S ⊆ D.faces, ∃ t : FaceSplitTree D S, FaceSplitTree.Balanced m 135 t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalBandCuts.lean#L270">Source · L270 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.LocalGlobalBands/">RandomThresholds.LocalGlobalBands</a><a class="ref" href="../../modules/RandomThresholds.LocalGlobalDualBond/">RandomThresholds.LocalGlobalDualBond</a><span class="ref muted">Mathlib.Order.Interval.Finset.Nat</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.LocalGlobalCentroid/">RandomThresholds.LocalGlobalCentroid</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

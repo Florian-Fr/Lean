@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerOrder.Main · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerOrder.Main of TopComb. A linear-time order for Dey and Russold&#39;s PiRep. The diagram is supplied as directed arc records and a table of grades.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TowerOrder.Main/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerOrder.Main">
+<meta property="og:description" content="Lean module TopComb.TowerOrder.Main of TopComb. A linear-time order for Dey and Russold&#39;s PiRep. The diagram is supplied as directed arc records and a table of grades.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TowerOrder.Main/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerOrder.Main">
+<meta name="twitter:description" content="Lean module TopComb.TowerOrder.Main of TopComb. A linear-time order for Dey and Russold&#39;s PiRep. The diagram is supplied as directed arc records and a table of grades.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Main</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>A linear-time order for Dey and Russold's PiRep</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The diagram is supplied as directed arc records and a table of grades. Kahn's algorithm returns a reverse linear extension in the exact format of <code>TowerScatter.Events.run</code>. Its operation count includes the arc scan, the vertex initialization and every insertion into the worklist.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerOrder.Main</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8769b975f32987f6">
+<h3><a href="#d-8769b975f32987f6">TopComb.TowerOrder.scan</a></h3>
+<p>Emit up to the given number of grades, from the head of the queue. The empty branch with positive fuel is unreachable on a Hasse diagram.</p><pre class="source" tabindex="0"><code>def scan (adj : P → List P) : ℕ → List P → Frontier P → List P × Frontier P
+  | 0, L, q =&gt; (L, q)
+  | n + 1, L, q =&gt;
+    match q.ready with
+    | [] =&gt; (L, q)
+    | x :: R =&gt; scan adj n (x :: L) (advance adj q x R)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-160a424cabcc68b8">
+<h3><a href="#d-160a424cabcc68b8">TopComb.TowerOrder.scan_valid</a></h3>
+<pre class="source" tabindex="0"><code>theorem scan_valid {D : Hasse P} {s : Finset P} {L : List P} {q : Frontier P}
+    (h : Valid D s L q) (n : ℕ) (hn : s.card + n = Fintype.card P) :
+    Valid D univ (scan D.table.out n L q).1 (scan D.table.out n L q).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L38">Source · L38 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L150">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-b2482751cc7df10f">
+<h3><a href="#d-b2482751cc7df10f">TopComb.TowerOrder.final_work</a></h3>
+<pre class="source" tabindex="0"><code>theorem final_work {D : Hasse P} {L : List P} {q : Frontier P}
+    (h : Valid D univ L q) : q.work = 9 * Nat.card P + 12 * TowerSize.edges P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L54">Source · L54 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L156">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f16d5622daa50e77">
+<h3><a href="#d-f16d5622daa50e77">TopComb.TowerOrder.sort</a></h3>
+<p>Compute the reverse linear extension and its operation count.</p><pre class="source" tabindex="0"><code>def sort (D : Hasse P) : List P × ℕ :=
+  let T := D.table
+  let q := seed T univ.toList
+  let r := scan T.out (Fintype.card P) [] q
+  (r.1, r.2.work)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L65">Source · L65 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-907c4c32e0b99eeb">
+<h3><a href="#d-907c4c32e0b99eeb">TopComb.TowerOrder.sort_spec</a></h3>
+<p>The first line of PiRep. Every grade has been emitted once, after all of its parents, in a pass costing nine operations per grade and twelve per edge in the indexed table model.</p><pre class="source" tabindex="0"><code>theorem sort_spec (D : Hasse P) :
+    Events.Order univ (sort D).1 ∧ (sort D).2 = 9 * Nat.card P + 12 * TowerSize.edges P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L74">Source · L74 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L162">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-045c7d44167321a3">
+<h3><a href="#d-045c7d44167321a3">TopComb.TowerOrder.sort_order</a></h3>
+<pre class="source" tabindex="0"><code>theorem sort_order (D : Hasse P) : Events.Order univ (sort D).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L79">Source · L79 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L168">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-f3c387bc89721cdf">
+<h3><a href="#d-f3c387bc89721cdf">TopComb.TowerOrder.sort_bound</a></h3>
+<pre class="source" tabindex="0"><code>theorem sort_bound (D : Hasse P) : (sort D).2 ≤ 12 * TowerWork.size P</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L81">Source · L81 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L174">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-52c0e746eb71cb50">
+<h3><a href="#d-52c0e746eb71cb50">TopComb.TowerOrder.order_sequence</a></h3>
+<pre class="source" tabindex="0"><code>theorem order_sequence {s : Finset P} {L : List P} (h : Events.Order s L) :
+    (∀ x, x ∈ L ↔ x ∈ s) ∧ (∀ y ∈ s, ∀ x, x ≤ y → x ∈ s) ∧
+      L.Pairwise (fun x y =&gt; ¬x ≤ y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L85">Source · L85 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L180">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-4ec0e68773a289d3">
+<h3><a href="#d-4ec0e68773a289d3">TopComb.TowerOrder.linear_extension</a></h3>
+<p>In visit order every grade occurs, and no later grade is at or below an earlier one. In particular there are no repetitions.</p><pre class="source" tabindex="0"><code>theorem linear_extension (D : Hasse P) :
+    (∀ x, x ∈ (sort D).1.reverse) ∧
+      (sort D).1.reverse.Pairwise (fun x y =&gt; ¬y ≤ x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerOrder/Main.lean#L105">Source · L105 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerOrder.lean#L186">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerOrder.Step/">TopComb.TowerOrder.Step</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerAncestry.Reach/">TopComb.TowerAncestry.Reach</a><a class="ref" href="../../modules/TopComb.TowerRuntime.Schedule/">TopComb.TowerRuntime.Schedule</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

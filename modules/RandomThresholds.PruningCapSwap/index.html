@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.PruningCapSwap · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.PruningCapSwap of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.PruningCapSwap/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.PruningCapSwap">
+<meta property="og:description" content="Lean module RandomThresholds.PruningCapSwap of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.PruningCapSwap/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.PruningCapSwap">
+<meta name="twitter:description" content="Lean module RandomThresholds.PruningCapSwap of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PruningCapSwap</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>PruningCapSwap</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.PruningCapSwap</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-a7bed91ce0755e9b">
+<h3><a href="#d-a7bed91ce0755e9b">RandomThresholds.Pruning.OldFace</a></h3>
+<pre class="source" tabindex="0"><code>abbrev OldFace := {f : F // f ∈ S.faces}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L16">Source · L16 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-27816ccca959255b">
+<h3><a href="#d-27816ccca959255b">RandomThresholds.Pruning.stateBoundaryMap</a></h3>
+<p>The rational two-cycle space of a finite state, with its actual face indices and rational edge-boundary columns.</p><pre class="source" tabindex="0"><code>noncomputable def stateBoundaryMap (B : F → E → ℚ) :
+    (OldFace S →₀ ℚ) →ₗ[ℚ] (E → ℚ) :=
+  faceBoundaryMap (fun f : OldFace S =&gt; B f.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a612e4103f4f3470">
+<h3><a href="#d-a612e4103f4f3470">RandomThresholds.Pruning.CapSwap</a></h3>
+<p>Each retained old disk is an oriented chain whose boundary equals its genuine triangular cap, with private pivot and nonzero coefficients.</p><pre class="source" tabindex="0"><code>structure CapSwap (B : F → E → ℚ) where
+  P : Finset (OldFace S)
+  D : OldFace S → Finset (OldFace S)
+  c : OldFace S → OldFace S → ℚ
+  cap : OldFace S → F
+  disjoint : (P : Set (OldFace S)).PairwiseDisjoint D
+  pivot : ∀ i ∈ P, i ∈ D i
+  nonzero : ∀ i ∈ P, ∀ j ∈ D i, c i j ≠ 0
+  nontrivial : ∀ i ∈ P, 2 ≤ (D i).card
+  capBoundary : ∀ i ∈ P, B (cap i) = patchBoundary (fun f : OldFace S =&gt; B f.1) (D i) (c i)
+  capEdges : ∀ i ∈ P, ∀ e, inc e (cap i) → e ∈ S.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-35846b64867fb390">
+<h3><a href="#d-35846b64867fb390">RandomThresholds.Pruning.CapSwap.cap_injOn</a></h3>
+<pre class="source" tabindex="0"><code>theorem CapSwap.cap_injOn (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1)) :
+    Set.InjOn C.cap (C.P : Set (OldFace S))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-56851b46b0cc1f70">
+<h3><a href="#d-56851b46b0cc1f70">RandomThresholds.Pruning.CapSwap.cap_not_old</a></h3>
+<p>The cap cannot already be an old face: its expression as a nontrivial oriented disk chain would give a nonzero rational 2-cycle.</p><pre class="source" tabindex="0"><code>theorem CapSwap.cap_not_old (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1))
+    (i : OldFace S) (hi : i ∈ C.P) : C.cap i ∉ S.faces</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-09226b527bfe3bde">
+<h3><a href="#d-09226b527bfe3bde">RandomThresholds.Pruning.CapSwap.newIndex</a></h3>
+<p>Reindex the actual old faces, replacing a pivot label by its new cap.</p><pre class="source" tabindex="0"><code>def CapSwap.newIndex (f : OldFace S) : F :=
+  if f ∈ C.P then C.cap f else f.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L81">Source · L81 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1ecb63f5071c24d4">
+<h3><a href="#d-1ecb63f5071c24d4">RandomThresholds.Pruning.CapSwap.newFaces</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def CapSwap.newFaces : Finset F := Finset.univ.image C.newIndex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L84">Source · L84 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e9740af39f278a4e">
+<h3><a href="#d-e9740af39f278a4e">RandomThresholds.Pruning.CapSwap.newState</a></h3>
+<p>The resulting actual finite state retains the entire old graph and precisely the reindexed face labels.</p><pre class="source" tabindex="0"><code>noncomputable def CapSwap.newState : FaceState inc where
+  edges := S.edges
+  faces := C.newFaces
+  closed := by
+    intro f hf e he
+    obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hf
+    by_cases hi : i ∈ C.P
+    · exact C.capEdges i hi e (by simpa [CapSwap.newIndex,hi] using he)
+    · exact S.closed i.1 i.2 e (by simpa [CapSwap.newIndex,hi] using he)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L88">Source · L88 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a20941f44b595339">
+<h3><a href="#d-a20941f44b595339">RandomThresholds.Pruning.CapSwap.newIndex_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem CapSwap.newIndex_injective (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1)) :
+    Function.Injective C.newIndex</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9da8fcc9d0e87599">
+<h3><a href="#d-9da8fcc9d0e87599">RandomThresholds.Pruning.CapSwap.indexEquiv</a></h3>
+<p>Every actual new face has a unique original index.</p><pre class="source" tabindex="0"><code>noncomputable def CapSwap.indexEquiv (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1)) :
+    OldFace S ≃ OldFace C.newState :=
+  Equiv.ofBijective (fun i =&gt; ⟨C.newIndex i,Finset.mem_image.mpr ⟨i,Finset.mem_univ i,rfl⟩⟩)
+    ⟨fun i j h =&gt; C.newIndex_injective hB (congrArg Subtype.val h),
+     fun f =&gt; by
+      obtain ⟨i,_,hi⟩ := Finset.mem_image.mp f.2
+      exact ⟨i,Subtype.ext hi⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b1835b2d95ac8a6e">
+<h3><a href="#d-b1835b2d95ac8a6e">RandomThresholds.Pruning.CapSwap.newState_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem CapSwap.newState_card (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1)) :
+    C.newState.faces.card = S.faces.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L118">Source · L118 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ef46727448d5742a">
+<h3><a href="#d-ef46727448d5742a">RandomThresholds.Pruning.CapSwap.newState_linearIndependent</a></h3>
+<p>The actual reindexed boundary columns of the new finite state are independent. No unused old index is discarded or duplicated.</p><pre class="source" tabindex="0"><code>theorem CapSwap.newState_linearIndependent
+    (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1)) :
+    LinearIndependent ℚ (fun f : OldFace C.newState =&gt; B f.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L127">Source · L127 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-935a22a09b783ca2">
+<h3><a href="#d-935a22a09b783ca2">RandomThresholds.Pruning.CapSwap.newState_ker_bot</a></h3>
+<p>The actual rational second boundary kernel remains zero after the cap exchange. This is the two-dimensional chain-space condition.</p><pre class="source" tabindex="0"><code>theorem CapSwap.newState_ker_bot
+    (hB : LinearMap.ker (stateBoundaryMap S B) = ⊥) :
+    LinearMap.ker (stateBoundaryMap C.newState B) = ⊥</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L145">Source · L145 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-01323798b3e0b24d">
+<h3><a href="#d-01323798b3e0b24d">RandomThresholds.Pruning.CapSwap.pivotLabels</a></h3>
+<p>The actual pivot and cap label sets.</p><pre class="source" tabindex="0"><code>def CapSwap.pivotLabels : Finset F := C.P.image Subtype.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L152">Source · L152 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47ff98ab4c64fc92">
+<h3><a href="#d-47ff98ab4c64fc92">RandomThresholds.Pruning.CapSwap.capLabels</a></h3>
+<pre class="source" tabindex="0"><code>def CapSwap.capLabels : Finset F := C.P.image C.cap</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L154">Source · L154 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-30a9675ffff5fade">
+<h3><a href="#d-30a9675ffff5fade">RandomThresholds.Pruning.CapSwap.newFaces_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem CapSwap.newFaces_eq :
+    C.newFaces = (S.faces \ C.pivotLabels) ∪ C.capLabels</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-270315f991056f0c">
+<h3><a href="#d-270315f991056f0c">RandomThresholds.Pruning.CapSwap.disk_remaining</a></h3>
+<p>Within each old disk, exactly its chosen pivot is missing after the cap exchange: no other pivot can lie in it, and the new cap labels lie outside the entire old face set.</p><pre class="source" tabindex="0"><code>theorem CapSwap.disk_remaining
+    (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1))
+    (i : OldFace S) (hi : i ∈ C.P) :
+    ((C.D i).image Subtype.val) ∩ C.newState.faces =
+      ((C.D i).image Subtype.val).erase i.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a289dfd840507bc0">
+<h3><a href="#d-a289dfd840507bc0">RandomThresholds.Pruning.CapSwap.disk_remaining_card</a></h3>
+<p>If a nontrivial disk has at least three old faces, its remaining disk faces after the cap exchange have cardinality at least two.</p><pre class="source" tabindex="0"><code>theorem CapSwap.disk_remaining_card
+    (hB : LinearIndependent ℚ (fun f : OldFace S =&gt; B f.1))
+    (i : OldFace S) (hi : i ∈ C.P)
+    (hthree : 3 ≤ (C.D i).card) :
+    2 ≤ (((C.D i).image Subtype.val) ∩ C.newState.faces).card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningCapSwap.lean#L220">Source · L220 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (3)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.PruningChains/">RandomThresholds.PruningChains</a><a class="ref" href="../../modules/RandomThresholds.PruningFreeStep/">RandomThresholds.PruningFreeStep</a><a class="ref" href="../../modules/RandomThresholds.PruningBranchRelators/">RandomThresholds.PruningBranchRelators</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.PruningCappedPatch/">RandomThresholds.PruningCappedPatch</a><a class="ref" href="../../modules/RandomThresholds.PruningParallel/">RandomThresholds.PruningParallel</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

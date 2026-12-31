@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerStorage.Buffer · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerStorage.Buffer of TopComb. Array registers for the sparse scatter product. The coefficients are a vector indexed by global row numbers.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TowerStorage.Buffer/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerStorage.Buffer">
+<meta property="og:description" content="Lean module TopComb.TowerStorage.Buffer of TopComb. Array registers for the sparse scatter product. The coefficients are a vector indexed by global row numbers.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TowerStorage.Buffer/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerStorage.Buffer">
+<meta name="twitter:description" content="Lean module TopComb.TowerStorage.Buffer of TopComb. Array registers for the sparse scatter product. The coefficients are a vector indexed by global row numbers.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Buffer</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Array registers for the sparse scatter product</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>The coefficients are a vector indexed by global row numbers. The graveyard entry is held separately. A single counter includes zeroing the vector, initializing the extra entry and reading the source column pointer.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerStorage.Buffer</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-c53b9e4c41752a54">
+<h3><a href="#d-c53b9e4c41752a54">TopComb.TowerStorage.number</a></h3>
+<p>Consecutive row numbers, shared by the tables and the accumulator.</p><pre class="source" tabindex="0"><code>def number (A : Grading X) : A.Labels ≃ Fin (Nat.card A.Labels) :=
+  have := A.finite
+  Finite.equivFin _</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L29">Source · L29 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3df271a8297b454c">
+<h3><a href="#d-3df271a8297b454c">TopComb.TowerStorage.rowIds</a></h3>
+<p>Store the actual row numbers of a birth column.</p><pre class="source" tabindex="0"><code>def rowIds (A : Grading X) {s : P} (L : List (Row A s)) :=
+  L.map (fun j =&gt; number A j.val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-54cc04568ef2099c">
+<h3><a href="#d-54cc04568ef2099c">TopComb.TowerStorage.Buffer</a></h3>
+<p>A vector of ordinary coefficients with a separate graveyard register.</p><pre class="source" tabindex="0"><code>structure Buffer (k : Type) (n : ℕ) where
+   
+  data : Vector k n
+   
+  extra : k
+   
+  ticks : ℕ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee426ac35a04325f">
+<h3><a href="#d-ee426ac35a04325f">TopComb.TowerStorage.Buffer.zero</a></h3>
+<p>Initialize all coordinates and read one column pointer.</p><pre class="source" tabindex="0"><code>def zero (k : Type) [Field k] (n : ℕ) : Buffer k n :=
+  ⟨Vector.replicate n 0,0,n+2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-40aa72addc7efd9f">
+<h3><a href="#d-40aa72addc7efd9f">TopComb.TowerStorage.Buffer.inc</a></h3>
+<p>Read an index and the corresponding field element, add and store the result, then add and store the new value of the extra register.</p><pre class="source" tabindex="0"><code>def inc (u : Buffer k n) (j : Fin n) : Buffer k n :=
+  ⟨u.data.set j.val (u.data[j.val] + 1),u.extra + 1,u.ticks + 6⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fb9c079eac83baf5">
+<h3><a href="#d-fb9c079eac83baf5">TopComb.TowerStorage.Buffer.follow</a></h3>
+<p>Read a row number and follow the indicated column pointer.</p><pre class="source" tabindex="0"><code>def follow (u : Buffer k n) : Buffer k n := {u with ticks := u.ticks + 2}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8c43bb8a4182b7de">
+<h3><a href="#d-8c43bb8a4182b7de">TopComb.TowerStorage.Buffer.run</a></h3>
+<p>Execute a list of field increments.</p><pre class="source" tabindex="0"><code>def run (L : List (Fin n)) (u : Buffer k n) := L.foldl inc u</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c970d6b150a04f11">
+<h3><a href="#d-c970d6b150a04f11">TopComb.TowerStorage.Buffer.Represents</a></h3>
+<p>Register contents and the exact charge, including initialization.</p><pre class="source" tabindex="0"><code>def Represents (u : Buffer k (Nat.card A.Labels)) (r : Register A) :=
+  (∀ j, u.data[(number A j).val] = r.coeff j) ∧ u.extra = r.extra ∧
+    u.ticks = Nat.card A.Labels + 2 + 2*r.steps</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L68">Source · L68 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e1d3da84fa02eeff">
+<h3><a href="#d-e1d3da84fa02eeff">TopComb.TowerStorage.Buffer.zero_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem zero_spec : Represents A (zero k _) (clear A)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L72">Source · L72 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L207">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-1a3310a268fb6cdc">
+<h3><a href="#d-1a3310a268fb6cdc">TopComb.TowerStorage.Buffer.inc_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem inc_spec (hu : Represents A u r) (j : Row A s) :
+    Represents A (u.inc (number A j.val)) (tick A r j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L77">Source · L77 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L213">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-7e0fc2a3849b07f4">
+<h3><a href="#d-7e0fc2a3849b07f4">TopComb.TowerStorage.Buffer.follow_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem follow_spec (hu : Represents A u r) :
+    Represents A u.follow (charge A r 1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-84c2df276616ea65">
+<h3><a href="#d-84c2df276616ea65">TopComb.TowerStorage.Buffer.run_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem run_spec (hu : Represents A u r) (L : List (Row A s)) :
+    Represents A (run (rowIds A L) u) (consume A L r)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Buffer.lean#L93">Source · L93 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L219">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerScatter.Integrated/">TopComb.TowerScatter.Integrated</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerStorage.Columns/">TopComb.TowerStorage.Columns</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

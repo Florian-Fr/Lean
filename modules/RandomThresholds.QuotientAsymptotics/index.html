@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.QuotientAsymptotics · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.QuotientAsymptotics of the formalization of Simple connectivity of random complexes, a package of new results. Polynomial parameter specialization of the actual finite graph quotient bound">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.QuotientAsymptotics/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.QuotientAsymptotics">
+<meta property="og:description" content="Lean module RandomThresholds.QuotientAsymptotics of the formalization of Simple connectivity of random complexes, a package of new results. Polynomial parameter specialization of the actual finite graph quotient bound">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.QuotientAsymptotics/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.QuotientAsymptotics">
+<meta name="twitter:description" content="Lean module RandomThresholds.QuotientAsymptotics of the formalization of Simple connectivity of random complexes, a package of new results. Polynomial parameter specialization of the actual finite graph quotient bound">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">QuotientAsymptotics</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>Polynomial parameter specialization of the actual finite graph quotient bound</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.QuotientAsymptotics</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-543d646e025e9dd3">
+<h3><a href="#d-543d646e025e9dd3">RandomThresholds.rowPopulationSize</a></h3>
+<pre class="source" tabindex="0"><code>def rowPopulationSize (n : ℕ) : ℕ := min n ⌊(n:ℝ)^(3/4:ℝ)⌋₊</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L12">Source · L12 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-80232e49d6ae033f">
+<h3><a href="#d-80232e49d6ae033f">RandomThresholds.RectParts</a></h3>
+<pre class="source" tabindex="0"><code>structure RectParts (n : ℕ) where
+  R : Finset (Fin n)
+  B : Finset (Fin n)
+  C : Fin 3 → Finset (Fin n)
+  rows_card : R.card = rowPopulationSize n
+  cols_card : B.card = n-rowPopulationSize n
+  disjoint : Disjoint R B
+  cover : R ∪ B = univ
+  C_subset : ∀ j, C j ⊆ B
+  C_card : ∀ j, (C j).card = (n-rowPopulationSize n)/3
+  C_disjoint : ∀ i j, i ≠ j → Disjoint (C i) (C j)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L14">Source · L14 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-28f0c181a06af4d4">
+<h3><a href="#d-28f0c181a06af4d4">RandomThresholds.rectParts</a></h3>
+<pre class="source" tabindex="0"><code>def rectParts (n : ℕ) : RectParts n := Classical.choice (by
+  obtain ⟨R,B,C,hR,hB,hd,hcover,hC,hCc,hCd⟩ := exists_rect_parts n (rowPopulationSize n)
+    (min_le_left _ _)
+  exact ⟨⟨R,B,C,hR,hB,hd,hcover,hC,hCc,hCd⟩⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4af84523e3b29986">
+<h3><a href="#d-4af84523e3b29986">RandomThresholds.floorPower</a></h3>
+<pre class="source" tabindex="0"><code>def floorPower (a : ℝ) (n : ℕ) : ℕ := ⌊(n:ℝ)^a⌋₊</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3ccc44d808b84889">
+<h3><a href="#d-3ccc44d808b84889">RandomThresholds.ceilPower</a></h3>
+<pre class="source" tabindex="0"><code>def ceilPower (a : ℝ) (n : ℕ) : ℕ := ⌈(n:ℝ)^a⌉₊</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-83f1284e68b0781d">
+<h3><a href="#d-83f1284e68b0781d">RandomThresholds.slack</a></h3>
+<pre class="source" tabindex="0"><code>def slack : ℝ := 1/1000</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0524cfdf412835b2">
+<h3><a href="#d-0524cfdf412835b2">RandomThresholds.quotientAlphabet</a></h3>
+<pre class="source" tabindex="0"><code>def quotientAlphabet (n : ℕ) : ℕ := ceilPower (1/24) n + 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6450a633845e182c">
+<h3><a href="#d-6450a633845e182c">RandomThresholds.quotientAlphabetZero</a></h3>
+<pre class="source" tabindex="0"><code>def quotientAlphabetZero (n : ℕ) : Fin (quotientAlphabet n) := ⟨0,by simp [quotientAlphabet]⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14bc7fa8621eb2cf">
+<h3><a href="#d-14bc7fa8621eb2cf">RandomThresholds.rectLr</a></h3>
+<pre class="source" tabindex="0"><code>def rectLr := floorPower (1/3-slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5bbb530184b458c1">
+<h3><a href="#d-5bbb530184b458c1">RandomThresholds.rectLb</a></h3>
+<pre class="source" tabindex="0"><code>def rectLb := floorPower (5/12-slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-906b23048af678b7">
+<h3><a href="#d-906b23048af678b7">RandomThresholds.rectLc</a></h3>
+<pre class="source" tabindex="0"><code>def rectLc := floorPower (3/4-slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L40">Source · L40 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3ac37c43583179c">
+<h3><a href="#d-c3ac37c43583179c">RandomThresholds.rectUr</a></h3>
+<pre class="source" tabindex="0"><code>def rectUr := ceilPower (1/3+slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L41">Source · L41 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d385ffb0c9e6f457">
+<h3><a href="#d-d385ffb0c9e6f457">RandomThresholds.rectKc</a></h3>
+<pre class="source" tabindex="0"><code>def rectKc := ceilPower (5/12+slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0a39d1152aa3bfb4">
+<h3><a href="#d-0a39d1152aa3bfb4">RandomThresholds.rectD</a></h3>
+<pre class="source" tabindex="0"><code>def rectD := ceilPower (1/12+slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-69a97dcec0f6a650">
+<h3><a href="#d-69a97dcec0f6a650">RandomThresholds.rectUf</a></h3>
+<pre class="source" tabindex="0"><code>def rectUf := ceilPower (1/3+slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bd51bb8e1bf29954">
+<h3><a href="#d-bd51bb8e1bf29954">RandomThresholds.rectDf</a></h3>
+<pre class="source" tabindex="0"><code>def rectDf := ceilPower (2/3+slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ef6e95c31b5f577">
+<h3><a href="#d-7ef6e95c31b5f577">RandomThresholds.rectM</a></h3>
+<pre class="source" tabindex="0"><code>def rectM := ceilPower (17/12+2*slack)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba3e7eedd4234419">
+<h3><a href="#d-ba3e7eedd4234419">RandomThresholds.rectK</a></h3>
+<pre class="source" tabindex="0"><code>def rectK := floorPower (11/6)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L47">Source · L47 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-20e3a5da2e52b38d">
+<h3><a href="#d-20e3a5da2e52b38d">RandomThresholds.rectJ</a></h3>
+<pre class="source" tabindex="0"><code>def rectJ := ceilPower (13/10)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L48">Source · L48 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-249dfbb3f38071d5">
+<h3><a href="#d-249dfbb3f38071d5">RandomThresholds.rectE</a></h3>
+<pre class="source" tabindex="0"><code>def rectE := ceilPower (33/20)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L49">Source · L49 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3f983a749fe8b655">
+<h3><a href="#d-3f983a749fe8b655">RandomThresholds.rectm</a></h3>
+<pre class="source" tabindex="0"><code>def rectm (c : ℝ) (n : ℕ) : ℕ :=
+  ⌊(scaledParam 3 c n : ℝ)^2*((rectParts n).C 0).card/8⌋₊</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L50">Source · L50 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eaf3725afc0585fb">
+<h3><a href="#d-eaf3725afc0585fb">RandomThresholds.floorPower_growth</a></h3>
+<p>Casts of floor/ceiling power parameters have their precise exponents.</p><pre class="source" tabindex="0"><code>theorem floorPower_growth {a : ℝ} (ha : 0 &lt; a) : PowExact (fun n =&gt; (floorPower a n:ℝ)) a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L54">Source · L54 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8382fd68e103effc">
+<h3><a href="#d-8382fd68e103effc">RandomThresholds.ceilPower_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem ceilPower_growth {a : ℝ} (ha : 0 &lt; a) : PowExact (fun n =&gt; (ceilPower a n:ℝ)) a</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L56">Source · L56 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b872d03172fa1a3">
+<h3><a href="#d-2b872d03172fa1a3">RandomThresholds.rectR_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectR_growth : PowExact (fun n =&gt; ((rectParts n).R.card : ℝ)) (3/4)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L59">Source · L59 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3d1bc7840abde7c">
+<h3><a href="#d-f3d1bc7840abde7c">RandomThresholds.rectB_bounds</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectB_bounds : ∀ᶠ n : ℕ in atTop, (n:ℝ)/2 ≤ ((rectParts n).B.card : ℝ) ∧
+    ((rectParts n).B.card : ℝ) ≤ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L73">Source · L73 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a6f41555c6193d4c">
+<h3><a href="#d-a6f41555c6193d4c">RandomThresholds.rectB_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectB_growth : PowExact (fun n =&gt; ((rectParts n).B.card : ℝ)) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L85">Source · L85 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a0df15361750b86">
+<h3><a href="#d-9a0df15361750b86">RandomThresholds.rectC_bounds</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectC_bounds (j : Fin 3) : ∀ᶠ n : ℕ in atTop, (n:ℝ)/12 ≤ ((rectParts n).C j).card ∧
+    (((rectParts n).C j).card : ℝ) ≤ n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L89">Source · L89 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2c9b3735077ee999">
+<h3><a href="#d-2c9b3735077ee999">RandomThresholds.rectC_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectC_growth (j : Fin 3) : PowExact (fun n =&gt; (((rectParts n).C j).card : ℝ)) 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4a586f8a4f7e8fbb">
+<h3><a href="#d-4a586f8a4f7e8fbb">RandomThresholds.rectm_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectm_growth {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) :
+    PowExact (fun n =&gt; (rectm c n:ℝ)) (1/3)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d592dfee7da2af0a">
+<h3><a href="#d-d592dfee7da2af0a">RandomThresholds.coneSuccess_growth</a></h3>
+<p>The row cone success probability is bounded away from zero at the fixed flag scale; adaptive three-group tests have m~n^(1/3).</p><pre class="source" tabindex="0"><code>theorem coneSuccess_growth {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) :
+    PowExact (fun n =&gt; (1-(1-(scaledParam 3 c n : ℝ))^rectm c n)^3) 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L117">Source · L117 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f53a188bfc01b7c8">
+<h3><a href="#d-f53a188bfc01b7c8">RandomThresholds.rectRminus3_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem rectRminus3_growth : PowExact (fun n =&gt; (((rectParts n).R.card-3:ℕ):ℝ)) (3/4)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3862ea3d63a6dfd2">
+<h3><a href="#d-3862ea3d63a6dfd2">RandomThresholds.quotientAlphabet_growth</a></h3>
+<pre class="source" tabindex="0"><code>theorem quotientAlphabet_growth : PowExact (fun n =&gt; (quotientAlphabet n:ℝ)) (1/24)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L153">Source · L153 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-13dc587291160d6a">
+<h3><a href="#d-13dc587291160d6a">RandomThresholds.rect_parameter_growth</a></h3>
+<p>Exact exponent ledger for every rounded polynomial parameter.</p><pre class="source" tabindex="0"><code>theorem rect_parameter_growth :
+    PowExact (fun n =&gt; (rectLr n:ℝ)) (1/3-slack) ∧
+    PowExact (fun n =&gt; (rectLb n:ℝ)) (5/12-slack) ∧
+    PowExact (fun n =&gt; (rectLc n:ℝ)) (3/4-slack) ∧
+    PowExact (fun n =&gt; (rectUr n:ℝ)) (1/3+slack) ∧
+    PowExact (fun n =&gt; (rectKc n:ℝ)) (5/12+slack) ∧
+    PowExact (fun n =&gt; (rectD n:ℝ)) (1/12+slack) ∧
+    PowExact (fun n =&gt; (rectUf n:ℝ)) (1/3+slack) ∧
+    PowExact (fun n =&gt; (rectDf n:ℝ)) (2/3+slack) ∧
+    PowExact (fun n =&gt; (rectM n:ℝ)) (17/12+2*slack) ∧
+    PowExact (fun n =&gt; (rectK n:ℝ)) (11/6) ∧
+    PowExact (fun n =&gt; (rectJ n:ℝ)) (13/10) ∧
+    PowExact (fun n =&gt; (rectE n:ℝ)) (33/20)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bfd496a70a8d9720">
+<h3><a href="#d-bfd496a70a8d9720">RandomThresholds.rect_eventual_conditions</a></h3>
+<p>All finite numerical inequalities of the actual repair theorem hold eventually for the displayed concrete polynomial parameter choices.</p><pre class="source" tabindex="0"><code>theorem rect_eventual_conditions {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) :
+    ∀ᶠ n : ℕ in atTop,
+      (rectLr n:ℝ) ≤ (scaledParam 3 c n:ℝ)^2*(rectParts n).B.card/4 ∧
+      (rectLb n:ℝ) ≤ (scaledParam 3 c n:ℝ)*(rectParts n).R.card/4 ∧
+      ⌈8*(n:ℝ)*(scaledParam 3 c n:ℝ)^2⌉₊ ≤ rectUf n ∧
+      ⌈8*(n:ℝ)*(scaledParam 3 c n:ℝ)⌉₊ ≤ rectDf n ∧
+      (rectParts n).B.card*rectKc n ≤ rectM n ∧
+      (∀ j, (rectm c n:ℝ) ≤ (scaledParam 3 c n:ℝ)^2*((rectParts n).C j).card/4) ∧
+      (rectLc n:ℝ) ≤ (1-(1-(scaledParam 3 c n:ℝ))^rectm c n)^3*((rectParts n).R.card-3:ℕ)/4 ∧
+      0 &lt; rectLb n*rectLr n*rectLc n ∧
+      (rectLc n+9*rectKc n*rectUr n)*(2*(rectD n)^2*rectK n) ≤ rectLb n*rectLr n*rectLc n*rectJ n ∧
+      2*rectUf n*rectJ n+2*(rectParts n).R.card*rectDf n ≤ rectE n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a54df8778ceb27f6">
+<h3><a href="#d-a54df8778ceb27f6">RandomThresholds.finite_subset_count_growth</a></h3>
+<p>All binomial candidate counts of subsets of vertices have polynomial upper exponent equal to the subset size.</p><pre class="source" tabindex="0"><code>theorem finite_subset_count_growth (F : ∀ n, Finset (Fin n)) (d : ℕ) :
+    PowUpper (fun n =&gt; ((F n).card.choose d : ℝ)) d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L247">Source · L247 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c7a7d560ec9042ca">
+<h3><a href="#d-c7a7d560ec9042ca">RandomThresholds.rectangle_bounds_tendsto_zero</a></h3>
+<p>The nine explicit rectangle probability terms all vanish at the actual p=c n^(-1/3) scale with the concrete rounded parameters.</p><pre class="source" tabindex="0"><code>theorem rectangle_bounds_tendsto_zero {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) (j : Fin 9) :
+    Tendsto (fun n =&gt; rectangleGeometryBounds (scaledParam 3 c n) (rectParts n).R (rectParts n).B
+      (rectParts n).C (rectm c n) (rectUr n) (rectKc n) (rectD n) j) atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-648c59467d20efa7">
+<h3><a href="#d-648c59467d20efa7">RandomThresholds.finite_table_bound_tendsto_zero</a></h3>
+<p>The union over all finite relative tables of size q=ceil(n^(1/24))+1 and all observed labels has vanishing exceptional probability. No CFSG or asymptotic group enumeration is invoked.</p><pre class="source" tabindex="0"><code>theorem finite_table_bound_tendsto_zero {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) :
+    Tendsto (fun n =&gt; (quotientAlphabet n:ℝ)^(quotientAlphabet n*quotientAlphabet n+rectM n) *
+      Real.exp (-(scaledParam 3 c n:ℝ)*rectK n)) atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L348">Source · L348 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9833757542c26b5e">
+<h3><a href="#d-9833757542c26b5e">RandomThresholds.tendsto_finiteSum_zero</a></h3>
+<p>Finite sums of vanishing nonnegative or signed real terms vanish.</p><pre class="source" tabindex="0"><code>theorem tendsto_finiteSum_zero {ι : Type*} (A : Finset ι)
+    (f : ι → ℕ → ℝ) (h : ∀ i ∈ A, Tendsto (f i) atTop (𝓝 0)) :
+    Tendsto (fun n =&gt; ∑ i ∈ A, f i n) atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L376">Source · L376 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b2b07706c0bf720">
+<h3><a href="#d-5b2b07706c0bf720">RandomThresholds.rectGlobalGood</a></h3>
+<p>The graph good event used to repair all small finite alphabet cocycles. This event is independent of every choice of group and labels.</p><pre class="source" tabindex="0"><code>def rectGlobalGood (_c : ℝ) (n : ℕ) (G : SimpleGraph (Fin n)) : Prop :=
+  RectangleGood G (rectParts n).R (rectParts n).B
+    (rectLr n) (rectLc n) (rectLb n) (rectUr n) (rectKc n) (rectD n) (rectUf n) (rectDf n) (rectM n) ∧
+  G ∉ badTableEvent (rectParts n).R (rectParts n).B (quotientAlphabetZero n) (rectM n) (rectK n)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L388">Source · L388 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d084b28bf1ac138a">
+<h3><a href="#d-d084b28bf1ac138a">RandomThresholds.rectGlobalGood_whp</a></h3>
+<p>Actual graph event has probability tending to one, with no hypotheses on concentration, conditional independence, geometric counts, or table enumeration. All have been proved in the preceding modules.</p><pre class="source" tabindex="0"><code>theorem rectGlobalGood_whp {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) :
+    Tendsto (fun n =&gt; (flagGraphLaw n (scaledParam 3 c n)).real {G | ¬ rectGlobalGood c n G})
+      atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L396">Source · L396 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-434955e491111bee">
+<h3><a href="#d-434955e491111bee">RandomThresholds.rectGlobalGood_repair_eventually</a></h3>
+<p>On the actual high-probability graph event, at all sufficiently large n, every flat transition function in any group whose alphabet embeds into Fin q_n admits a gauge with at most ceil(n^(33/20)) bad directed edges. The deterministic good event is common to all groups simultaneously.</p><pre class="source" tabindex="0"><code>theorem rectGlobalGood_repair_eventually {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1)
+    {Γ : Type*} [Group Γ] :
+    ∀ᶠ n : ℕ in atTop, ∀ G : SimpleGraph (Fin n), rectGlobalGood c n G →
+      ∀ (a : Fin n → Fin n → Γ) (_enc : Γ ↪ Fin (quotientAlphabet n)),
+        (∀ x y z, G.Adj x y → G.Adj y z → G.Adj x z → a x y*a y z = a x z) →
+        ∃ g : Fin n → Γ, (badColumnEdges G univ (gaugeCross a g g)).card ≤ rectE n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L424">Source · L424 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-862c6f262c153a83">
+<h3><a href="#d-862c6f262c153a83">RandomThresholds.rectE_density_vanish</a></h3>
+<p>The bad edge bound is negligible relative to the actual graph scale n²p.</p><pre class="source" tabindex="0"><code>theorem rectE_density_vanish {c : ℝ} (hc : 0 &lt; c) (hc1 : c ≤ 1) :
+    Tendsto (fun n : ℕ =&gt; (rectE n:ℝ)/((n:ℝ)^2*(scaledParam 3 c n:ℝ))) atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/QuotientAsymptotics.lean#L447">Source · L447 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.PowerGrowth/">RandomThresholds.PowerGrowth</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.GraphTransport/">RandomThresholds.GraphTransport</a><a class="ref" href="../../modules/RandomThresholds.LMClosureLimit/">RandomThresholds.LMClosureLimit</a><a class="ref" href="../../modules/RandomThresholds.QuotientAsymptoticsAudit/">RandomThresholds.QuotientAsymptoticsAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

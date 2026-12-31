@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.LocalGlobalRootPopulationFraction · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.LocalGlobalRootPopulationFraction of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.LocalGlobalRootPopulationFraction/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.LocalGlobalRootPopulationFraction">
+<meta property="og:description" content="Lean module RandomThresholds.LocalGlobalRootPopulationFraction of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.LocalGlobalRootPopulationFraction/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.LocalGlobalRootPopulationFraction">
+<meta name="twitter:description" content="Lean module RandomThresholds.LocalGlobalRootPopulationFraction of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalGlobalRootPopulationFraction</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>LocalGlobalRootPopulationFraction</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.LocalGlobalRootPopulationFraction</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-6f2abce98cae6179">
+<h3><a href="#d-6f2abce98cae6179">RandomThresholds.flagAllRootEvent</a></h3>
+<pre class="source" tabindex="0"><code>def flagAllRootEvent (E : ∀ n, SimpleGraph (Fin n) → Finset (Finset (Fin n)) → Prop)
+    (L M : ℕ → ℕ) (n : ℕ) (S : Finset (Fin n)) : Set (SimpleGraph (Fin n)) :=
+  {G | S ∈ powersetCard 4 (univ : Finset (Fin n)) ∧
+    ∃ P : MergePartition (Fin n), PartitionCertified (E n G) P ∧ PartitionSmall (L n) P ∧
+      Disjoint S (partitionExceptionalLabels P) ∧
+      ∃ C : FlagSquareData G.cliqueComplex, (∀ i,C.vertices i ∈ S) ∧
+        ∃ hi : Function.Injective (P.classLabel ∘ C.vertices),
+          ((C.project _ P.classLabel hi).cycle _).SmallCertificate
+            (originalTriComplex (actualFlagQuotient G.cliqueComplex P.classLabel)) (M n)}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean#L16">Source · L16 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2679312d9128913">
+<h3><a href="#d-f2679312d9128913">RandomThresholds.flag_all_root_relative_coverage</a></h3>
+<pre class="source" tabindex="0"><code>theorem flag_all_root_relative_coverage {n L N : ℕ} {κ : Type*}
+    (G : SimpleGraph (Fin n)) (E : ∀ m, SimpleGraph (Fin m)→Finset (Finset (Fin m))→Prop)
+    (root : Finset (Fin n))
+    (hroot : G∈flagAllRootEvent E (fun _=&gt;L) (fun _=&gt;N) n root)
+    (F : Finset κ) (C : κ→TestedCandidate (Fin n) (Sym2 (Fin n)))
+    (hInternal : ∀ a∈F,(C a).Internal Sym2.toFinset)
+    (hCover : ∀ P : MergePartition (Fin n),PartitionCertified (E n G) P→PartitionSmall L P→∀ V∈P.blocks,
+      ∃ a∈F,(C a).labels=V ∧ ∀ t∈(C a).tests,t∈G.edgeSet) :
+    ∃ q&lt;6*N+1, ∃ H&lt;3*N+8, ∃ x∈flagRootBin F C L q H,
+      flagRootCodeTag C x=root ∧ ∀ t∈flagRootCodeTests C x,t∈G.edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3cf6fd4a5b7cbae">
+<h3><a href="#d-c3cf6fd4a5b7cbae">RandomThresholds.flag_rooted_weighted_population_vanish_overhead_delta</a></h3>
+<pre class="source" tabindex="0"><code>theorem flag_rooted_weighted_population_vanish_overhead_delta {κ : ℕ→Type*} {ν c C D C0 E0 δ : ℝ}
+    (hν : 0&lt;ν) (hc : 0&lt;c) (hc1 : c≤1) (hρ1 : ν*c^3&lt;1)
+    (hD : 0≤D) (hC0 : 0≤C0) (hδ : 0&lt;δ)
+    (Bad : ∀ n, Finset (Fin n)→Set (SimpleGraph (Fin n)))
+    (Q H : ℕ→ℕ) (F : ∀ n, ℕ→ℕ→Finset (κ n))
+    (T : ∀ n, ℕ→ℕ→κ n→Finset (Sym2 (Fin n)))
+    (tag : ∀ n, ℕ→ℕ→κ n→Finset (Fin n))
+    (hT : ∀ᶠ n in atTop, ∀ q&lt;Q n, ∀ h&lt;H n, ∀ x∈F n q h, ∀ t∈T n q h x, ¬t.IsDiag)
+    (hweight : ∀ᶠ n in atTop, ∀ q&lt;Q n, ∀ h&lt;H n,
+      (∑ x∈F n q h,(scaledParam 3 c n:ℝ)^(T n q h x).card)≤
+        Real.exp (E0*smallBoundaryPenalty C0 n)*rootedWeightedTerm 3 (ν*c^3) c C D 7 (Real.log (n:ℝ)) (smallBoundaryPenalty C0 n) q h)
+    (hcover : ∀ᶠ n in atTop, ∀ G : SimpleGraph (Fin n), ∀ S∈powersetCard 4 (univ : Finset (Fin n)),
+      G∈Bad n S→∃ q&lt;Q n, ∃ h&lt;H n, ∃ x∈F n q h, tag n q h x=S ∧
+        ∀ t∈T n q h x,t∈G.edgeSet) :
+    Tendsto (fun n =&gt; (flagGraphLaw n (scaledParam 3 c n)).real
+      {G | δ*((n:ℝ)^4*(scaledParam 3 c n:ℝ)^4) ≤
+        (realizedRoots (powersetCard 4 (univ : Finset (Fin n))) (Bad n) G).card})
+      atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean#L122">Source · L122 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2a352a591bb3b65e">
+<h3><a href="#d-2a352a591bb3b65e">RandomThresholds.lm_rooted_weighted_population_vanish_overhead_delta</a></h3>
+<pre class="source" tabindex="0"><code>theorem lm_rooted_weighted_population_vanish_overhead_delta {κ : ℕ→Type*} {ν c C D C0 E0 δ : ℝ}
+    (hν : 0&lt;ν) (hc : 0&lt;c) (hρ1 : ν*c^2&lt;1) (hD : 0≤D) (hC0 : 0≤C0) (hδ : 0&lt;δ)
+    (Bad : ∀ n, Finset (Fin n)→Set (Set (Finset (Fin n))))
+    (Q H : ℕ→ℕ) (F : ∀ n, ℕ→ℕ→Finset (κ n))
+    (T : ∀ n, ℕ→ℕ→κ n→Finset (Finset (Fin n)))
+    (tag : ∀ n, ℕ→ℕ→κ n→Finset (Fin n))
+    (hT : ∀ᶠ n in atTop, ∀ q&lt;Q n, ∀ h&lt;H n, ∀ x∈F n q h, ∀ t∈T n q h x,t.card=3)
+    (hweight : ∀ᶠ n in atTop, ∀ q&lt;Q n, ∀ h&lt;H n,
+      (∑ x∈F n q h,(scaledParam 2 c n:ℝ)^(T n q h x).card)≤
+        Real.exp (E0*smallBoundaryPenalty C0 n)*rootedWeightedTerm 2 (ν*c^2) c C D 5 (Real.log (n:ℝ)) (smallBoundaryPenalty C0 n) q h)
+    (hcover : ∀ᶠ n in atTop, ∀ Y : Set (Finset (Fin n)), ∀ S∈triangleRoots n,
+      Y∈Bad n S→∃ q&lt;Q n, ∃ h&lt;H n, ∃ x∈F n q h, tag n q h x=S ∧ Y∈testEvent (T n q h x)) :
+    Tendsto (fun n =&gt; (lmLaw n (scaledParam 2 c n)).real
+      {Y | δ*(n:ℝ)^3 ≤ (realizedRoots (triangleRoots n) (Bad n) Y).card})
+      atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean#L169">Source · L169 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-963e4bb33f31a5bb">
+<h3><a href="#d-963e4bb33f31a5bb">RandomThresholds.flag_all_root_population_relative_delta</a></h3>
+<pre class="source" tabindex="0"><code>theorem flag_all_root_population_relative_delta {κ : ℕ→Type*}
+    {t ν0 ε ν&#39; c C0 δ : ℝ}
+    (ht : 0&lt;t) (ht&#39; : t&lt;1/2) (hν0 : ν0=(fuseZ t)⁻¹) (hν01 : 1≤ν0)
+    (hε : 0&lt;ε) (hν&#39; : ν0*Real.exp ε≤ν&#39;) (hc : 0&lt;c) (hc1 : c≤1)
+    (hρ : ν&#39;*c^3&lt;1) (hC0 : 0≤C0) (hδ : 0&lt;δ)
+    (E : ∀ m, SimpleGraph (Fin m)→Finset (Finset (Fin m))→Prop)
+    (L N : ℕ→ℕ)
+    (F : ∀ n,Finset (κ n)) (C : ∀ n,κ n→TestedCandidate (Fin n) (Sym2 (Fin n)))
+    (hL : ∀ᶠ n in atTop,L n≤crudeRoleCap C0 n)
+    (hN : ∀ᶠ n in atTop,N n≤crudeRoleCap C0 n)
+    (hInternal : ∀ᶠ n in atTop,∀ a∈F n,(C n a).Internal Sym2.toFinset)
+    (hCover : ∀ᶠ n in atTop,∀ G : SimpleGraph (Fin n),∀ P : MergePartition (Fin n),
+      PartitionCertified (E n G) P→PartitionSmall (L n) P→∀ V∈P.blocks,
+      ∃ a∈F n,(C n a).labels=V ∧ ∀ t∈(C n a).tests,t∈G.edgeSet)
+    (hchild : ∀ᶠ n in atTop,
+      (∑ y∈firstRoleCandidates (F n) (C n),(scaledParam 3 c n:ℝ)^(firstRoleCandidate (C n) y).tests.card)≤
+        (ν&#39;/(ν0*Real.exp ε))*n) :
+    Tendsto (fun n =&gt; (flagGraphLaw n (scaledParam 3 c n)).real
+      {G | δ*((n:ℝ)^4*(scaledParam 3 c n:ℝ)^4) ≤
+        (realizedRoots (powersetCard 4 (univ : Finset (Fin n))) (flagAllRootEvent E L N n) G).card})
+      atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean#L199">Source · L199 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9f9548171c50c7cb">
+<h3><a href="#d-9f9548171c50c7cb">RandomThresholds.lm_actual_root_population_relative_delta</a></h3>
+<pre class="source" tabindex="0"><code>theorem lm_actual_root_population_relative_delta {κ : ℕ→Type}
+    {ε ν&#39; c C0 δ : ℝ} (hε : 0&lt;ε) (hν&#39; : (256/27:ℝ)*Real.exp ε≤ν&#39;)
+    (hc : 0&lt;c) (hc1 : c≤1) (hρ : ν&#39;*c^2&lt;1) (hC0 : 0≤C0) (hδ : 0&lt;δ)
+    (E : ∀ m, Set (Finset (Fin m))→Finset (Finset (Fin m))→Prop)
+    (L N : ℕ→ℕ)
+    (F : ∀ n,Finset (κ n)) (C : ∀ n,κ n→TestedCandidate (Fin n) (Finset (Fin n)))
+    (hL : ∀ᶠ n in atTop,L n≤crudeRoleCap C0 n)
+    (hN : ∀ᶠ n in atTop,N n≤crudeRoleCap C0 n)
+    (hCover : ∀ᶠ n in atTop,∀ Y : Set (Finset (Fin n)),∀ P : MergePartition (Fin n),
+      PartitionCertified (E n Y) P→PartitionSmall (L n) P→LMSparseCovered Y P (F n) (C n) (L n))
+    (hchild : ∀ᶠ n in atTop,
+      (∑ y∈firstRoleCandidates (F n) (C n),(scaledParam 2 c n:ℝ)^(firstRoleCandidate (C n) y).tests.card)≤
+        (ν&#39;/((256/27:ℝ)*Real.exp ε))*n) :
+    Tendsto (fun n =&gt; (lmLaw n (scaledParam 2 c n)).real
+      {Y | δ*(n:ℝ)^3 ≤ (realizedRoots (triangleRoots n) (lmActualRootEvent E L N n) Y).card})
+      atTop (𝓝 0)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobalRootPopulationFraction.lean#L244">Source · L244 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.LocalGlobalFlagRootProbability/">RandomThresholds.LocalGlobalFlagRootProbability</a><a class="ref" href="../../modules/RandomThresholds.LocalGlobalLMRootProbability/">RandomThresholds.LocalGlobalLMRootProbability</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.LocalGlobalRootPopulationFractionAudit/">RandomThresholds.LocalGlobalRootPopulationFractionAudit</a><a class="ref" href="../../modules/RandomThresholds.RootNonnullCounts/">RandomThresholds.RootNonnullCounts</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

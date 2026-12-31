@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.TopologySlabBudget · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.TopologySlabBudget of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.TopologySlabBudget/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.TopologySlabBudget">
+<meta property="og:description" content="Lean module RandomThresholds.TopologySlabBudget of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.TopologySlabBudget/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.TopologySlabBudget">
+<meta name="twitter:description" content="Lean module RandomThresholds.TopologySlabBudget of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TopologySlabBudget</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>TopologySlabBudget</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.TopologySlabBudget</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-726b6615eb06f31e">
+<h3><a href="#d-726b6615eb06f31e">RandomThresholds.TriComplex.ascendWord</a></h3>
+<p>Genuine upward word of at most m parent edges, stopping at the root.</p><pre class="source" tabindex="0"><code>noncomputable def ascendWord (X : TriComplex V E F) (hc : X.GraphConnected) (r : V) :
+    (m : ℕ) → (v : V) → Σ w, X.EdgeWord v w
+  | 0,v =&gt; ⟨v,⟨[],.nil _⟩⟩
+  | m+1,v =&gt; by
+    classical
+    by_cases h : v = r
+    · exact ⟨v,⟨[],.nil _⟩⟩
+    · let d := X.treeParent hc r v h
+      let p := ascendWord X hc r m (X.start d)
+      have hp : X.Walk (X.finish d.rev) p.1 p.2.1 := by
+        rw [X.finish_rev]
+        exact p.2.2
+      have hstart : X.start d.rev = v := (X.start_rev d).trans (X.treeParent_finish hc r v h)
+      exact ⟨p.1,⟨d.rev :: p.2.1,hstart ▸ Walk.cons d.rev hp⟩⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L12">Source · L12 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f1d4a50b204b5d14">
+<h3><a href="#d-f1d4a50b204b5d14">RandomThresholds.TriComplex.ascendWord_length</a></h3>
+<pre class="source" tabindex="0"><code>theorem ascendWord_length (m : ℕ) (v : V) :
+    (X.ascendWord hc r m v).2.1.length ≤ m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e2683911250fe79c">
+<h3><a href="#d-e2683911250fe79c">RandomThresholds.TriComplex.ascendWord_depth</a></h3>
+<pre class="source" tabindex="0"><code>theorem ascendWord_depth (m : ℕ) (v : V) :
+    X.walkDistance r (X.ascendWord hc r m v).1 = X.walkDistance r v - m</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-043da44e0aa4e323">
+<h3><a href="#d-043da44e0aa4e323">RandomThresholds.TriComplex.ascendWord_tree</a></h3>
+<pre class="source" tabindex="0"><code>theorem ascendWord_tree (m : ℕ) (v : V) :
+    ∀ d ∈ (X.ascendWord hc r m v).2.1, X.TreeEdge hc r d.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-793481a0a06222de">
+<h3><a href="#d-793481a0a06222de">RandomThresholds.TriComplex.slabSteps</a></h3>
+<p>Number of upward steps to the preceding selected depth, or to the root in the first slab.</p><pre class="source" tabindex="0"><code>noncomputable def slabSteps (k : ℕ) (i : Fin k) (v : V) : ℕ :=
+  if X.walkDistance r v &lt; i.1 then X.walkDistance r v
+    else (X.walkDistance r v - i.1) % k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L71">Source · L71 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c896e1c908a47a0d">
+<h3><a href="#d-c896e1c908a47a0d">RandomThresholds.TriComplex.slabSteps_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem slabSteps_lt (k : ℕ) (i : Fin k) (v : V) :
+    X.slabSteps r k i v &lt; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L75">Source · L75 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ced2b9105c7572ec">
+<h3><a href="#d-ced2b9105c7572ec">RandomThresholds.TriComplex.slab_ascend_to_level</a></h3>
+<pre class="source" tabindex="0"><code>theorem slab_ascend_to_level (k : ℕ) (i : Fin k) (v : V) :
+    (X.ascendWord hc r (X.slabSteps r k i v) v).1 = r ∨
+      X.walkDistance r (X.ascendWord hc r (X.slabSteps r k i v) v).1 % k = i.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-aa5ce8461f6b393d">
+<h3><a href="#d-aa5ce8461f6b393d">RandomThresholds.TriComplex.slabWall</a></h3>
+<p>All actual edge roles incident to vertices of selected residue. No bounded-degree assumption is needed.</p><pre class="source" tabindex="0"><code>noncomputable def slabWall (k : ℕ) (i : Fin k) : Finset E := by
+  classical
+  exact Finset.univ.filter (fun e =&gt;
+    X.walkDistance r (X.endpoint e false) % k = i.1 ∨
+      X.walkDistance r (X.endpoint e true) % k = i.1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L103">Source · L103 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-34c6bcefab1dd508">
+<h3><a href="#d-34c6bcefab1dd508">RandomThresholds.TriComplex.slabWall_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem slabWall_sum (k : ℕ) :
+    (∑ i : Fin k, (X.slabWall r k i).card) ≤ 2 * Fintype.card E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L109">Source · L109 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74deefd28ed366b9">
+<h3><a href="#d-74deefd28ed366b9">RandomThresholds.TriComplex.exists_small_slabWall</a></h3>
+<pre class="source" tabindex="0"><code>theorem exists_small_slabWall (k : ℕ) (hk : 0 &lt; k) :
+    ∃ i : Fin k, k * (X.slabWall r k i).card ≤ 2 * Fintype.card E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc3a93874f66efce">
+<h3><a href="#d-cc3a93874f66efce">RandomThresholds.TriComplex.slabTruncate</a></h3>
+<p>Exact union of actual truncated BFS path edge identities.</p><pre class="source" tabindex="0"><code>noncomputable def slabTruncate (k : ℕ) (i : Fin k) (v : V) : Finset E := by
+  classical
+  exact ((X.ascendWord hc r (X.slabSteps r k i v) v).2.1.map Prod.fst).toFinset</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L166">Source · L166 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b76151321cdc4532">
+<h3><a href="#d-b76151321cdc4532">RandomThresholds.TriComplex.slabTruncate_card_lt</a></h3>
+<pre class="source" tabindex="0"><code>theorem slabTruncate_card_lt (k : ℕ) (i : Fin k) (v : V) :
+    (X.slabTruncate hc r k i v).card &lt; k</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L170">Source · L170 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d76d7466ce3e7e7">
+<h3><a href="#d-2d76d7466ce3e7e7">RandomThresholds.TriComplex.slabCutRoles</a></h3>
+<p>Actual proposed cut role set: walls, leftover tree-cotree edges, and genuine truncated BFS paths from both endpoints of each leftover edge.</p><pre class="source" tabindex="0"><code>noncomputable def slabCutRoles (k : ℕ) (i : Fin k) (S : Finset E) : Finset E :=
+  X.slabWall r k i ∪ S ∪ S.biUnion (fun e =&gt;
+    X.slabTruncate hc r k i (X.endpoint e false) ∪
+      X.slabTruncate hc r k i (X.endpoint e true))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e5f88973b3745c9">
+<h3><a href="#d-6e5f88973b3745c9">RandomThresholds.TriComplex.slabCutRoles_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem slabCutRoles_card (k : ℕ) (i : Fin k) (S : Finset E) :
+    (X.slabCutRoles hc r k i S).card ≤
+      (X.slabWall r k i).card + S.card + 2 * k * S.card</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-991071aa4d2ae926">
+<h3><a href="#d-991071aa4d2ae926">RandomThresholds.TriComplex.exists_slabCutRoles_budget</a></h3>
+<p>Existence of an actual cut-role set of cardinal at most 2e/k + g + 2kg, for any k&gt;0 and actual g leftover edges. This theorem certifies role counting only, not the genus of the resulting sheets.</p><pre class="source" tabindex="0"><code>theorem exists_slabCutRoles_budget (k : ℕ) (hk : 0 &lt; k) (S : Finset E) :
+    ∃ i : Fin k, k * (X.slabCutRoles hc r k i S).card ≤
+      2 * Fintype.card E + k*(S.card + 2*k*S.card)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySlabBudget.lean#L210">Source · L210 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.TopologyTreeCotree/">RandomThresholds.TopologyTreeCotree</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.TopologyGermDual/">RandomThresholds.TopologyGermDual</a><a class="ref" href="../../modules/RandomThresholds.TopologySlabAudit/">RandomThresholds.TopologySlabAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

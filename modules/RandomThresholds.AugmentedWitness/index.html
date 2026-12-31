@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.AugmentedWitness · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.AugmentedWitness of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.AugmentedWitness/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.AugmentedWitness">
+<meta property="og:description" content="Lean module RandomThresholds.AugmentedWitness of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.AugmentedWitness/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.AugmentedWitness">
+<meta name="twitter:description" content="Lean module RandomThresholds.AugmentedWitness of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">AugmentedWitness</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>AugmentedWitness</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.AugmentedWitness</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-d1805440a00c4f53">
+<h3><a href="#d-d1805440a00c4f53">RandomThresholds.AugmentedWitness.poleAdj</a></h3>
+<pre class="source" tabindex="0"><code>def poleAdj (p : Bool) : Role D → Prop
+  | Sum.inl _ =&gt; True
+  | Sum.inr (Sum.inl _) =&gt; p=false
+  | Sum.inr (Sum.inr (Sum.inl _)) =&gt; p=true
+  | Sum.inr (Sum.inr (Sum.inr _)) =&gt; False</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L13">Source · L13 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b90fed7d767d7fcb">
+<h3><a href="#d-b90fed7d767d7fcb">RandomThresholds.AugmentedWitness.augmented</a></h3>
+<pre class="source" tabindex="0"><code>def augmented (J : SimpleGraph (Role D)) : SimpleGraph (Bool ⊕ Role D) where
+  Adj u v := match u,v with
+    | Sum.inl p,Sum.inl q =&gt; p≠q
+    | Sum.inl p,Sum.inr r =&gt; poleAdj p r
+    | Sum.inr r,Sum.inl p =&gt; poleAdj p r
+    | Sum.inr r,Sum.inr s =&gt; J.Adj r s
+  symm := ⟨by intro u v h; cases u &lt;;&gt; cases v &lt;;&gt; first | exact h | exact Ne.symm h | exact h.symm⟩
+  loopless := ⟨by intro u h; cases u &lt;;&gt; first | exact h rfl | exact J.irrefl h⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L19">Source · L19 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b9602aa9bce886c">
+<h3><a href="#d-2b9602aa9bce886c">RandomThresholds.AugmentedWitness.extended</a></h3>
+<pre class="source" tabindex="0"><code>def extended (W : Set (Role D)) : Set (Bool ⊕ Role D) :=
+  {u | match u with | Sum.inl _ =&gt; True | Sum.inr r =&gt; r∈W}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L28">Source · L28 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb644cd26f41eeed">
+<h3><a href="#d-bb644cd26f41eeed">RandomThresholds.AugmentedWitness.pole</a></h3>
+<pre class="source" tabindex="0"><code>def pole (W : Set (Role D)) (b : Bool) : extended W := ⟨Sum.inl b,trivial⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de955c1fbcf44bf1">
+<h3><a href="#d-de955c1fbcf44bf1">RandomThresholds.AugmentedWitness.state</a></h3>
+<pre class="source" tabindex="0"><code>def state (W : Set (Role D)) (r : Role D) (hr : r∈W) : extended W := ⟨Sum.inr r,hr⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-61026b1cf78cc217">
+<h3><a href="#d-61026b1cf78cc217">RandomThresholds.AugmentedWitness.statesInto</a></h3>
+<pre class="source" tabindex="0"><code>def statesInto (W : Set (Role D)) : W ↪ extended W :=
+  ⟨fun r =&gt; state W r r.property,fun _x _y he =&gt; Subtype.ext (Sum.inr.inj (congrArg Subtype.val he))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L35">Source · L35 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-277c84bbd0260528">
+<h3><a href="#d-277c84bbd0260528">RandomThresholds.AugmentedWitness.pole_ne_state</a></h3>
+<pre class="source" tabindex="0"><code>theorem pole_ne_state (W : Set (Role D)) (p : Bool) (r : Role D) (hr : r∈W) :
+    pole W p ≠ state W r hr</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L38">Source · L38 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8b6dc8d7e5bb23e3">
+<h3><a href="#d-8b6dc8d7e5bb23e3">RandomThresholds.AugmentedWitness.inr_mem_extended</a></h3>
+<pre class="source" tabindex="0"><code>theorem inr_mem_extended (W : Set (Role D)) (r : Role D) : Sum.inr r ∈ extended W ↔ r∈W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L44">Source · L44 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3e7cb5ec6eece9a">
+<h3><a href="#d-b3e7cb5ec6eece9a">RandomThresholds.AugmentedWitness.extended_eq_univ</a></h3>
+<pre class="source" tabindex="0"><code>theorem extended_eq_univ (W : Set (Role D)) :
+    extended W = Set.univ ↔ W=Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ee021fdd714b69f5">
+<h3><a href="#d-ee021fdd714b69f5">RandomThresholds.AugmentedWitness.pole_weight</a></h3>
+<pre class="source" tabindex="0"><code>theorem pole_weight (r : Role D) :
+    (3 - (if poleAdj false r then (1:ℤ) else 0) - (if poleAdj true r then 1 else 0)) =
+      roleWeight r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50b0e64521b5ae0c">
+<h3><a href="#d-50b0e64521b5ae0c">RandomThresholds.AugmentedWitness.freeWeight_eq_role</a></h3>
+<p>The role weight is exactly the exposed-edge deficit in the augmented graph, on every retained subset containing the root.</p><pre class="source" tabindex="0"><code>theorem freeWeight_eq_role (J : SimpleGraph (Role D)) (W : Set (Role D))
+    (r : Role D) (hr : r∈W) :
+    freeWeight ((augmented J).induce (extended W)) (pole W false) (pole W true) (state W r hr) =
+      weight roleWeight r W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L67">Source · L67 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-326e4703df5a150b">
+<h3><a href="#d-326e4703df5a150b">RandomThresholds.AugmentedWitness.restrictedEdges</a></h3>
+<pre class="source" tabindex="0"><code>def restrictedEdges (W : Set (Role D)) (E : Set (Sym2 (Role D))) : Set (Sym2 W) :=
+  {e | Sym2.map Subtype.val e ∈ E}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L110">Source · L110 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6ba43fc4e6972e97">
+<h3><a href="#d-6ba43fc4e6972e97">RandomThresholds.AugmentedWitness.liftedEdges</a></h3>
+<pre class="source" tabindex="0"><code>def liftedEdges (W : Set (Role D)) (E : Set (Sym2 (Role D))) : Set (Sym2 (extended W)) :=
+  Sym2.map (statesInto W) &#39;&#39; restrictedEdges W E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fae6601a3071d387">
+<h3><a href="#d-fae6601a3071d387">RandomThresholds.AugmentedWitness.restrictedEdges_map</a></h3>
+<pre class="source" tabindex="0"><code>theorem restrictedEdges_map (W : Set (Role D)) (E : Set (Sym2 (Role D)))
+    (hE : ∀ e∈E,∀ x∈e,x∈W) :
+    Sym2.map (Subtype.val : W → Role D) &#39;&#39; restrictedEdges W E=E</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1245d8421f4a797d">
+<h3><a href="#d-1245d8421f4a797d">RandomThresholds.AugmentedWitness.liftedEdges_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftedEdges_count (W : Set (Role D)) (E : Set (Sym2 (Role D)))
+    (hE : ∀ e∈E,∀ x∈e,x∈W) : (liftedEdges W E).ncard=E.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L129">Source · L129 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-778fa1e3950de3e2">
+<h3><a href="#d-778fa1e3950de3e2">RandomThresholds.AugmentedWitness.liftedEdges_subset</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftedEdges_subset (J : SimpleGraph (Role D)) (W : Set (Role D)) (E : Set (Sym2 (Role D)))
+    (hE : E ⊆ J.edgeSet) : liftedEdges W E ⊆ ((augmented J).induce (extended W)).edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L138">Source · L138 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f7848cb77e0be0d7">
+<h3><a href="#d-f7848cb77e0be0d7">RandomThresholds.AugmentedWitness.liftedEdges_no_pole</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftedEdges_no_pole (W : Set (Role D)) (E : Set (Sym2 (Role D))) (b : Bool) :
+    ∀ e∈liftedEdges W E, pole W b ∉ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec31ccd027352772">
+<h3><a href="#d-ec31ccd027352772">RandomThresholds.AugmentedWitness.exposed_has_pole</a></h3>
+<pre class="source" tabindex="0"><code>theorem exposed_has_pole (J : SimpleGraph (Role D)) (W : Set (Role D)) (r : Role D) (hr : r∈W)
+    (e : Sym2 (extended W))
+    (he : e ∈ exposedEdges ((augmented J).induce (extended W)) (pole W false) (pole W true) (state W r hr)) :
+    pole W false ∈ e ∨ pole W true ∈ e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L150">Source · L150 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-599ee82ad79880da">
+<h3><a href="#d-599ee82ad79880da">RandomThresholds.AugmentedWitness.exposed_lifted_disjoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem exposed_lifted_disjoint (J : SimpleGraph (Role D)) (W : Set (Role D))
+    (E : Set (Sym2 (Role D))) (r : Role D) (hr : r∈W) :
+    Disjoint (↑(exposedEdges ((augmented J).induce (extended W)) (pole W false) (pole W true)
+      (state W r hr)) : Set (Sym2 (extended W))) (liftedEdges W E)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74d93058f38a7672">
+<h3><a href="#d-74d93058f38a7672">RandomThresholds.AugmentedWitness.root_cap_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem root_cap_adj (J : SimpleGraph (Role D)) (W : Set (Role D)) (i : Fin 2)
+    (hi : Sum.inl i ∈ W) :
+    ((augmented J).induce (extended W)).Adj (pole W false) (pole W true) ∧
+    ((augmented J).induce (extended W)).Adj (pole W false) (state W (Sum.inl i) hi) ∧
+    ((augmented J).induce (extended W)).Adj (pole W true) (state W (Sum.inl i) hi)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L177">Source · L177 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec0643dfe8c1219e">
+<h3><a href="#d-ec0643dfe8c1219e">RandomThresholds.AugmentedWitness.liftedEdges_empty_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem liftedEdges_empty_iff (W : Set (Role D)) (E : Set (Sym2 (Role D)))
+    (hE : ∀ e∈E,∀ x∈e,x∈W) : liftedEdges W E=∅ ↔ E=∅</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L184">Source · L184 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e796cb9473cbed1">
+<h3><a href="#d-7e796cb9473cbed1">RandomThresholds.AugmentedWitness.strict_role_overlap</a></h3>
+<p>For any retained rooted role set, all tested edges are strictly balanced unless they form the full witness or the lone root.</p><pre class="source" tabindex="0"><code>theorem strict_role_overlap (J : SimpleGraph (Role D))
+    (hplan : IsPlanarGraph (augmented J)) (hconn : (augmented J).IsVertexConnected 4)
+    (r : Role D) (hr : r∈roleStates D) (W : Set (Role D)) (hrW : r∈W)
+    (E : Set (Sym2 (Role D))) (hE : E⊆J.edgeSet)
+    (hends : ∀ e∈E,∀ x∈e,x∈W) :
+    E.ncard ≤ weight roleWeight r W ∧
+    (E.ncard = weight roleWeight r W → (W=Set.univ ∧ E=J.edgeSet) ∨ (W={r} ∧ E=∅))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L191">Source · L191 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-26836ba2babf9b7d">
+<h3><a href="#d-26836ba2babf9b7d">RandomThresholds.AugmentedWitness.role_union</a></h3>
+<pre class="source" tabindex="0"><code>theorem role_union : roleStates D ∪ Set.range (Sum.inr : _ → Role D) = Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L246">Source · L246 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-666557978fed2ed2">
+<h3><a href="#d-666557978fed2ed2">RandomThresholds.AugmentedWitness.role_disjoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem role_disjoint : Disjoint (Set.range (Sum.inr : _ → Role D)) (roleStates D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L250">Source · L250 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ecb8b3e4f112425d">
+<h3><a href="#d-ecb8b3e4f112425d">RandomThresholds.AugmentedWitness.roleWeight_sum</a></h3>
+<pre class="source" tabindex="0"><code>theorem roleWeight_sum : (∑ x : Role D, roleWeight x) = 2+2*D.a+2*D.b+3*D.d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L255">Source · L255 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-473addf114e4c456">
+<h3><a href="#d-473addf114e4c456">RandomThresholds.AugmentedWitness.weight_full_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_full_eq (r : Role D) (hr : r∈roleStates D) :
+    weight roleWeight r Set.univ = D.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L261">Source · L261 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ccfc6eeed26b5c5c">
+<h3><a href="#d-ccfc6eeed26b5c5c">RandomThresholds.AugmentedWitness.makeBlock</a></h3>
+<p>Concrete test graph of a valid geometric witness, with its two distinguished state roles and all labeled interior vertices.</p><pre class="source" tabindex="0"><code>def makeBlock (J : SimpleGraph (Role D))
+    (hI : (J.induce (Set.range (Sum.inr : _ → Role D))).Connected)
+    (hroot : ∀ r∈roleStates D,∃ i∈Set.range (Sum.inr : _ → Role D),J.Adj r i)
+    (hno : ∀ {u v}, J.Adj u v → u∈Set.range (Sum.inr : _ → Role D) ∨ v∈Set.range (Sum.inr : _ → Role D)) :
+    Block (roleStates D) where
+  roots := roleStates D
+  interior := Set.range Sum.inr
+  graph := J
+  root_card := by unfold roleStates; rw [Set.ncard_range_of_injective Sum.inl_injective,Nat.card_eq_fintype_card,Fintype.card_fin]
+  root_type := Set.Subset.rfl
+  interior_type := role_disjoint
+  interior_connected := hI
+  edge_support := by intro u v _; rw [role_union]; exact ⟨trivial,trivial⟩
+  no_root_edge := hno
+  root_neighbor := hroot</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de9df9fd835d5af0">
+<h3><a href="#d-de9df9fd835d5af0">RandomThresholds.AugmentedWitness.makeBlock_vertices</a></h3>
+<pre class="source" tabindex="0"><code>theorem makeBlock_vertices (J : SimpleGraph (Role D)) (hI) (hroot) (hno) :
+    (makeBlock J hI hroot hno).vertices = Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6b43e14b182e542e">
+<h3><a href="#d-6b43e14b182e542e">RandomThresholds.AugmentedWitness.makeBalancedTemplate</a></h3>
+<p>Once the actual cap graph is a 4-connected planar sphere graph, the actual tested edges give a balanced template directly. The edge count here is the genuine number of unexposed disk edges.</p><pre class="source" tabindex="0"><code>def makeBalancedTemplate (J : SimpleGraph (Role D))
+    (hI : (J.induce (Set.range (Sum.inr : _ → Role D))).Connected)
+    (hroot : ∀ r∈roleStates D,∃ i∈Set.range (Sum.inr : _ → Role D),J.Adj r i)
+    (hno : ∀ {u v}, J.Adj u v → u∈Set.range (Sum.inr : _ → Role D) ∨ v∈Set.range (Sum.inr : _ → Role D))
+    (hplan : IsPlanarGraph (augmented J)) (hconn : (augmented J).IsVertexConnected 4)
+    (hcard : J.edgeSet.ncard=D.edges) : BalancedTemplate D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b4808ae586be2568">
+<h3><a href="#d-b4808ae586be2568">RandomThresholds.AugmentedWitness.poleEdge_exposed</a></h3>
+<pre class="source" tabindex="0"><code>theorem poleEdge_exposed (J : SimpleGraph (Role D)) (W : Set (Role D)) (r : Role D)
+    (hr : r∈W) (b : Bool) (u : extended W)
+    (ha : ((augmented J).induce (extended W)).Adj (pole W b) u) :
+    s(pole W b,u)∈exposedEdges ((augmented J).induce (extended W))
+      (pole W false) (pole W true) (state W r hr)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L325">Source · L325 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d2df40d6a6ae4681">
+<h3><a href="#d-d2df40d6a6ae4681">RandomThresholds.AugmentedWitness.actual_edge_partition</a></h3>
+<pre class="source" tabindex="0"><code>theorem actual_edge_partition (J : SimpleGraph (Role D)) (W : Set (Role D)) (i : Fin 2)
+    (hi : Sum.inl i ∈ W) :
+    (↑(exposedEdges ((augmented J).induce (extended W)) (pole W false) (pole W true)
+      (state W (Sum.inl i) hi)) : Set (Sym2 (extended W))) ∪ liftedEdges W J.edgeSet =
+      ((augmented J).induce (extended W)).edgeSet</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L364">Source · L364 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7e153f811699994a">
+<h3><a href="#d-7e153f811699994a">RandomThresholds.AugmentedWitness.full_augmented_edgeCount</a></h3>
+<pre class="source" tabindex="0"><code>theorem full_augmented_edgeCount (J : SimpleGraph (Role D)) :
+    (((augmented J).induce (extended (Set.univ : Set (Role D)))).edgeSet).ncard =
+      (augmented J).edgeSet.ncard</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L384">Source · L384 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-625a05907e287a1f">
+<h3><a href="#d-625a05907e287a1f">RandomThresholds.AugmentedWitness.test_edge_count_of_Euler</a></h3>
+<p>The full role graph edge count follows from the actual full cap triangulation's Euler edge count, without assuming balance.</p><pre class="source" tabindex="0"><code>theorem test_edge_count_of_Euler (J : SimpleGraph (Role D))
+    (hE : (augmented J).edgeSet.ncard + 6 = 3*Fintype.card (Bool ⊕ Role D)) :
+    J.edgeSet.ncard = D.edges</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L404">Source · L404 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7ce4e554924f1b3a">
+<h3><a href="#d-7ce4e554924f1b3a">RandomThresholds.AugmentedWitness.roleStates_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem roleStates_card : (roleStates D).ncard=2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L425">Source · L425 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-352710de2bb0d0d6">
+<h3><a href="#d-352710de2bb0d0d6">RandomThresholds.AugmentedWitness.state_weight</a></h3>
+<pre class="source" tabindex="0"><code>theorem state_weight (r : Role D) (hr : r∈roleStates D) : roleWeight r=1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L429">Source · L429 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c278fb49811e0e8b">
+<h3><a href="#d-c278fb49811e0e8b">RandomThresholds.AugmentedWitness.role_weight_pos</a></h3>
+<pre class="source" tabindex="0"><code>theorem role_weight_pos (r : Role D) : 0&lt;roleWeight r</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L433">Source · L433 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-bb6231cfe42f6172">
+<h3><a href="#d-bb6231cfe42f6172">RandomThresholds.AugmentedWitness.weight_pair_states</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_pair_states (r q : Role D) (hr : r∈roleStates D) (hq : q∈roleStates D) (hne : r≠q) :
+    weight roleWeight r {r,q}=1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L436">Source · L436 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7240baafc437857f">
+<h3><a href="#d-7240baafc437857f">RandomThresholds.AugmentedWitness.role_no_state_edge</a></h3>
+<pre class="source" tabindex="0"><code>theorem role_no_state_edge (J : SimpleGraph (Role D))
+    (hplan : IsPlanarGraph (augmented J)) (hconn : (augmented J).IsVertexConnected 4)
+    (hne : (Set.range (Sum.inr : _ → Role D)).Nonempty) :
+    ∀ {u v}, J.Adj u v → u∈Set.range (Sum.inr : _ → Role D) ∨ v∈Set.range (Sum.inr : _ → Role D)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L445">Source · L445 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-afcd6060bf2be392">
+<h3><a href="#d-afcd6060bf2be392">RandomThresholds.AugmentedWitness.weight_remove_state</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_remove_state (r q : Role D) (hr : r∈roleStates D) (_hq : q∈roleStates D)
+    (hne : r≠q) :
+    weight roleWeight q (Set.univ \ {r}) + 1 = weight roleWeight q Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L474">Source · L474 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-918c81808f3fa002">
+<h3><a href="#d-918c81808f3fa002">RandomThresholds.AugmentedWitness.role_root_neighbor</a></h3>
+<pre class="source" tabindex="0"><code>theorem role_root_neighbor (J : SimpleGraph (Role D))
+    (hplan : IsPlanarGraph (augmented J)) (hconn : (augmented J).IsVertexConnected 4)
+    (hE : J.edgeSet.ncard = D.edges)
+    (hne : (Set.range (Sum.inr : _ → Role D)).Nonempty) :
+    ∀ r∈roleStates D,∃ i∈Set.range (Sum.inr : _ → Role D),J.Adj r i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L488">Source · L488 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a31be67982392020">
+<h3><a href="#d-a31be67982392020">RandomThresholds.AugmentedWitness.weight_union_interior</a></h3>
+<pre class="source" tabindex="0"><code>theorem weight_union_interior (r : Role D) (hr : r∈roleStates D) (C : Set (Role D))
+    (hC : C⊆Set.range (Sum.inr : _ → Role D)) :
+    weight roleWeight r (roleStates D ∪ C) =
+      weight roleWeight r (roleStates D) + ∑ x∈(toFinite C).toFinset, roleWeight x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L523">Source · L523 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f40f5f9832df57de">
+<h3><a href="#d-f40f5f9832df57de">RandomThresholds.AugmentedWitness.roleStates_pair</a></h3>
+<pre class="source" tabindex="0"><code>theorem roleStates_pair : roleStates D = {Sum.inl 0,Sum.inl 1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L543">Source · L543 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-de2f9a38b8b7c0f6">
+<h3><a href="#d-de2f9a38b8b7c0f6">RandomThresholds.AugmentedWitness.root_state_weight</a></h3>
+<pre class="source" tabindex="0"><code>theorem root_state_weight : weight roleWeight (Sum.inl (0:Fin 2) : Role D) (roleStates D)=1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L549">Source · L549 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7f38968dd05cea07">
+<h3><a href="#d-7f38968dd05cea07">RandomThresholds.AugmentedWitness.role_interior_connected</a></h3>
+<pre class="source" tabindex="0"><code>theorem role_interior_connected (J : SimpleGraph (Role D))
+    (hplan : IsPlanarGraph (augmented J)) (hconn : (augmented J).IsVertexConnected 4)
+    (hE : J.edgeSet.ncard = D.edges)
+    (hne : (Set.range (Sum.inr : _ → Role D)).Nonempty) :
+    (J.induce (Set.range (Sum.inr : _ → Role D))).Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L553">Source · L553 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0b4a39cc63ad513">
+<h3><a href="#d-a0b4a39cc63ad513">RandomThresholds.AugmentedWitness.balancedOfCap</a></h3>
+<p>A nonbare genuine cap graph automatically satisfies all balanced template requirements: interior connectedness, root neighbors, no root edge, edge count and all strict overlap inequalities.</p><pre class="source" tabindex="0"><code>def balancedOfCap (J : SimpleGraph (Role D)) (hplan : IsPlanarGraph (augmented J))
+    (hconn : (augmented J).IsVertexConnected 4)
+    (hEuler : (augmented J).edgeSet.ncard+6=3*Fintype.card (Bool ⊕ Role D))
+    (hne : (Set.range (Sum.inr : _ → Role D)).Nonempty) : BalancedTemplate D :=
+  makeBalancedTemplate J (role_interior_connected J hplan hconn (test_edge_count_of_Euler J hEuler) hne)
+    (role_root_neighbor J hplan hconn (test_edge_count_of_Euler J hEuler) hne)
+    (role_no_state_edge J hplan hconn hne) hplan hconn (test_edge_count_of_Euler J hEuler)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/AugmentedWitness.lean#L691">Source · L691 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.WitnessTransport/">RandomThresholds.WitnessTransport</a><span class="ref muted">Mathlib.Tactic</span></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualCatalogueRoles/">RandomThresholds.ActualCatalogueRoles</a><a class="ref" href="../../modules/RandomThresholds.ActualSphereGraph/">RandomThresholds.ActualSphereGraph</a><a class="ref" href="../../modules/RandomThresholds.AugmentedWitnessAudit/">RandomThresholds.AugmentedWitnessAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

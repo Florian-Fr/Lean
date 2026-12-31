@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.WitnessForest · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.WitnessForest of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.WitnessForest/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.WitnessForest">
+<meta property="og:description" content="Lean module RandomThresholds.WitnessForest of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.WitnessForest/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.WitnessForest">
+<meta name="twitter:description" content="Lean module RandomThresholds.WitnessForest of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">WitnessForest</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>WitnessForest</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.WitnessForest</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-7fbee5bc976d0cc6">
+<h3><a href="#d-7fbee5bc976d0cc6">RandomThresholds.WitnessForest.Block</a></h3>
+<p>A witness block with two state endpoints, interior vertices of nonstate types and no tested edge between state vertices. All tested edges are carried by the block's vertices.</p><pre class="source" tabindex="0"><code>structure Block (S : Set V) where
+  roots : Set V
+  interior : Set V
+  graph : SimpleGraph V
+  root_card : roots.ncard = 2
+  root_type : roots ⊆ S
+  interior_type : Disjoint interior S
+  interior_connected : (graph.induce interior).Connected
+  edge_support : ∀ {u v}, graph.Adj u v → u ∈ roots ∪ interior ∧ v ∈ roots ∪ interior
+  no_root_edge : ∀ {u v}, graph.Adj u v → u ∈ interior ∨ v ∈ interior
+  root_neighbor : ∀ r ∈ roots, ∃ i ∈ interior, graph.Adj r i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L14">Source · L14 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8ebab70097a06c71">
+<h3><a href="#d-8ebab70097a06c71">RandomThresholds.WitnessForest.Block.vertices</a></h3>
+<pre class="source" tabindex="0"><code>def Block.vertices {S : Set V} (B : Block S) : Set V :=
+  B.roots ∪ B.interior</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a481eacbc527b978">
+<h3><a href="#d-a481eacbc527b978">RandomThresholds.WitnessForest.contained_witness_one_block</a></h3>
+<p>A connected interior subgraph of a witness contained in a disjoint interior block union belongs wholly to one old block. Both endpoints and every tested edge lie in that same old block. No independence of the old block graphs is presumed; they may share state endpoints.</p><pre class="source" tabindex="0"><code>theorem contained_witness_one_block {S : Set V} {J : Type*}
+    (B : J → Block S) (W : Block S)
+    (hdis : Pairwise (Function.onFun Disjoint fun j =&gt; (B j).interior))
+    (hinside : ∀ x ∈ W.interior, ∃ j, x ∈ (B j).interior)
+    (hedges : ∀ u v, W.graph.Adj u v → ∃ j, (B j).graph.Adj u v) :
+    ∃ j, W.interior ⊆ (B j).interior ∧ W.roots ⊆ (B j).roots ∧ W.graph ≤ (B j).graph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L34">Source · L34 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f2d5522143e77903">
+<h3><a href="#d-f2d5522143e77903">RandomThresholds.WitnessForest.weight</a></h3>
+<p>A rooted weight is the sum of the vertex weights other than the fixed first endpoint. The weights are those of the ambient exposed types.</p><pre class="source" tabindex="0"><code>def weight (wt : V → ℕ) (r : V) (W : Set V) : ℕ :=
+  ∑ x ∈ (toFinite (W \ {r})).toFinset, wt x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L92">Source · L92 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fe2f4f7d21cbc763">
+<h3><a href="#d-fe2f4f7d21cbc763">RandomThresholds.WitnessForest.StrictBalance</a></h3>
+<p>Strict balance sufficient for overlap counting. Here all graph edges have endpoints in the selected vertex set and the overlap is a subgraph on the actual old labels; an equality case is an entire old witness or a single root with no edge.</p><pre class="source" tabindex="0"><code>def StrictBalance {S : Set V} (wt : V → ℕ) (B : Block S) : Prop :=
+  ∀ r ∈ B.roots, ∀ W : Set V, r ∈ W → W ⊆ B.vertices →
+    ∀ E : Set (Sym2 V), E ⊆ B.graph.edgeSet →
+      (∀ e ∈ E, ∀ v ∈ e, v ∈ W) →
+      E.ncard ≤ weight wt r W ∧
+        (E.ncard = weight wt r W → (W = B.vertices ∧ E = B.graph.edgeSet) ∨ (W = {r} ∧ E=∅))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f0542b55b491089e">
+<h3><a href="#d-f0542b55b491089e">RandomThresholds.WitnessForest.Balanced</a></h3>
+<pre class="source" tabindex="0"><code>def Balanced {S : Set V} (wt : V → ℕ) (B : Block S) : Prop :=
+  ∀ r ∈ B.roots, B.graph.edgeSet.ncard = weight wt r B.vertices</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b8eab4320dc6a2a3">
+<h3><a href="#d-b8eab4320dc6a2a3">RandomThresholds.WitnessForest.repeated_witness</a></h3>
+<p>Entire balanced repetition inside a previously disjoint-block union really is a repeat of one old witness. In particular a new balanced witness cannot traverse several old witness blocks through shared state endpoints.</p><pre class="source" tabindex="0"><code>theorem repeated_witness {S : Set V} {J : Type*} (wt : V → ℕ)
+    (B : J → Block S) (W : Block S)
+    (hdis : Pairwise (Function.onFun Disjoint fun j =&gt; (B j).interior))
+    (hstrict : ∀ j, StrictBalance wt (B j)) (hbalanced : Balanced wt W)
+    (hinside : ∀ x ∈ W.interior, ∃ j, x ∈ (B j).interior)
+    (hedges : ∀ u v, W.graph.Adj u v → ∃ j, (B j).graph.Adj u v) :
+    ∃ j, W.vertices = (B j).vertices ∧ W.graph = (B j).graph</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-89c3629dc2339132">
+<h3><a href="#d-89c3629dc2339132">RandomThresholds.WitnessForest.vertexMass</a></h3>
+<pre class="source" tabindex="0"><code>def vertexMass (wt : V → ℕ) (U : Set V) : ℕ :=
+  ∑ x ∈ (toFinite U).toFinset, wt x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L148">Source · L148 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-71d4a2c18d5ce3ea">
+<h3><a href="#d-71d4a2c18d5ce3ea">RandomThresholds.WitnessForest.vertexMass_disjoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexMass_disjoint (wt : V → ℕ) (U W : Set V) (h : Disjoint U W) :
+    vertexMass wt (U ∪ W) = vertexMass wt U + vertexMass wt W</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8dde28725d7ec034">
+<h3><a href="#d-8dde28725d7ec034">RandomThresholds.WitnessForest.vertexMass_sdiff_add</a></h3>
+<pre class="source" tabindex="0"><code>theorem vertexMass_sdiff_add (wt : V → ℕ) (U W : Set V) :
+    vertexMass wt (U \ W) + vertexMass wt (U ∩ W) = vertexMass wt U</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L160">Source · L160 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-748217149ba8c2ea">
+<h3><a href="#d-748217149ba8c2ea">RandomThresholds.WitnessForest.exponent</a></h3>
+<p>The actual integer power of the scale parameter in the leading factorial moment: one vertex contributes its conditioning-type weight, each distinct unexposed edge test costs one power.</p><pre class="source" tabindex="0"><code>def exponent (wt : V → ℕ) (R L : Set V) (E : Set (Sym2 V)) : ℤ :=
+  (vertexMass wt (L \ R) : ℤ) - (E.ncard : ℤ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L176">Source · L176 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1e35e1fcfa85d0e9">
+<h3><a href="#d-1e35e1fcfa85d0e9">RandomThresholds.WitnessForest.new_vertex_mass</a></h3>
+<pre class="source" tabindex="0"><code>theorem new_vertex_mass (wt : V → ℕ) (R L W : Set V) (hR : R ⊆ L) :
+    vertexMass wt ((L ∪ W) \ R) = vertexMass wt (L \ R) + vertexMass wt (W \ L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d66daa2595016458">
+<h3><a href="#d-d66daa2595016458">RandomThresholds.WitnessForest.overlap_weight_split</a></h3>
+<pre class="source" tabindex="0"><code>theorem overlap_weight_split (wt : V → ℕ) (r : V) (L W : Set V) (hr : r ∈ L) :
+    weight wt r W = vertexMass wt (W \ L) + weight wt r (W ∩ L)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1be3a38a0ad40616">
+<h3><a href="#d-1be3a38a0ad40616">RandomThresholds.WitnessForest.leading_overlap_step</a></h3>
+<p>Each added balanced witness through an already present root cannot increase the scaled moment exponent. Equality means either the entire witness is already present or it meets the old union only at its root. This counts overlaps against the entire old union, not just a single preceding block.</p><pre class="source" tabindex="0"><code>theorem leading_overlap_step {S : Set V} (wt : V → ℕ) (B : Block S)
+    (hstrict : StrictBalance wt B) (hbalanced : Balanced wt B)
+    (r : V) (hr : r ∈ B.roots)
+    (R L : Set V) (E : Set (Sym2 V))
+    (hR : R ⊆ L) (hrL : r ∈ L)
+    (hE : ∀ e ∈ E, ∀ v ∈ e, v ∈ L) :
+    exponent wt R (L ∪ B.vertices) (E ∪ B.graph.edgeSet) ≤ exponent wt R L E ∧
+      (exponent wt R (L ∪ B.vertices) (E ∪ B.graph.edgeSet) = exponent wt R L E →
+        (B.vertices ⊆ L ∧ B.graph.edgeSet ⊆ E) ∨ (B.vertices ∩ L = {r} ∧ B.graph.edgeSet ∩ E = ∅))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0384c5ee8dd3c56e">
+<h3><a href="#d-0384c5ee8dd3c56e">RandomThresholds.WitnessForest.fresh_endpoint_forest</a></h3>
+<p>A fresh state endpoint outside all old labels cannot have any existing incident forest edges. Attaching it at an old root preserves acyclicity.</p><pre class="source" tabindex="0"><code>theorem fresh_endpoint_forest (F : SimpleGraph V) (hF : F.IsAcyclic)
+    (L : Set V) (hL : ∀ u v, F.Adj u v → u ∈ L ∧ v ∈ L)
+    (r w : V) (hr : r ∈ L) (hw : w ∉ L) :
+    (F ⊔ SimpleGraph.edge r w).IsAcyclic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L260">Source · L260 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-764f1de547e1a4ff">
+<h3><a href="#d-764f1de547e1a4ff">RandomThresholds.WitnessForest.common_vertex_same_prefix</a></h3>
+<p>In a forest, the paths from a common root to a vertex they both visit have *exactly the same prefix*, not merely the same endpoint.</p><pre class="source" tabindex="0"><code>theorem common_vertex_same_prefix [DecidableEq V]
+    (F : SimpleGraph V) (hF : F.IsAcyclic) {r u v : V}
+    (p : F.Walk r u) (q : F.Walk r v) (hp : p.IsPath) (hq : q.IsPath)
+    (w : V) (hwp : w ∈ p.support) (hwq : w ∈ q.support) :
+    p.takeUntil w hwp = q.takeUntil w hwq</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L277">Source · L277 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-65e85cc3b3cde5f2">
+<h3><a href="#d-65e85cc3b3cde5f2">RandomThresholds.WitnessForest.root_only_fresh_state</a></h3>
+<p>If a new balanced witness overlaps the old labels only at an initial root, its second root is truly fresh and its root edge can be added to the state forest.</p><pre class="source" tabindex="0"><code>theorem root_only_fresh_state {S : Set V} (B : Block S) (L : Set V)
+    (r : V) (hr : r ∈ B.roots) (hrL : r ∈ L) (h : B.vertices ∩ L = {r}) :
+    ∃ w ∈ B.roots, w ≠ r ∧ w ∉ L ∧ B.roots = {r,w}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/WitnessForest.lean#L290">Source · L290 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.RootedWitnessBalance/">RandomThresholds.RootedWitnessBalance</a><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected</span></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.UpperPathMoments/">RandomThresholds.UpperPathMoments</a><a class="ref" href="../../modules/RandomThresholds.WitnessForestAudit/">RandomThresholds.WitnessForestAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

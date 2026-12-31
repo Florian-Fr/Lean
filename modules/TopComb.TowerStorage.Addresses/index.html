@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.TowerStorage.Addresses · TopComb</title>
+<meta name="description" content="Lean module TopComb.TowerStorage.Addresses of TopComb. Addressing a list of simplex records. Sorting and packing a simplex of width b costs at most b² + 4b operations.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.TowerStorage.Addresses/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.TowerStorage.Addresses">
+<meta property="og:description" content="Lean module TopComb.TowerStorage.Addresses of TopComb. Addressing a list of simplex records. Sorting and packing a simplex of width b costs at most b² + 4b operations.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.TowerStorage.Addresses/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.TowerStorage.Addresses">
+<meta name="twitter:description" content="Lean module TopComb.TowerStorage.Addresses of TopComb. Addressing a list of simplex records. Sorting and packing a simplex of width b costs at most b² + 4b operations.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Addresses</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Addressing a list of simplex records</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>Sorting and packing a simplex of width b costs at most b² + 4b operations. The index has at most b digits. Validation of the address table permits arbitrary initial contents even when very few addresses occur in the batch.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.TowerStorage.Addresses</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-e03c04c67c6b9db7">
+<h3><a href="#d-e03c04c67c6b9db7">TopComb.TowerStorage.Key.address</a></h3>
+<p>Address of an unordered simplex of bounded width.</p><pre class="source" tabindex="0"><code>def address (σ : Finset (Fin m)) (hb : σ.card ≤ b) : Fin ((m+1)^b) :=
+  ⟨pack (σ.sort (· ≤ ·)),(pack_bound _).trans_le
+    (Nat.pow_le_pow_right (Nat.succ_pos _) (by simpa using hb))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-133d5fd229494e38">
+<h3><a href="#d-133d5fd229494e38">TopComb.TowerStorage.Key.address_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem address_eq {σ τ : Finset (Fin m)} (hσ : σ.card ≤ b) (hτ : τ.card ≤ b) :
+    address σ hσ = address τ hτ ↔ σ = τ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L30">Source · L30 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L111">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-9498f7187196be20">
+<h3><a href="#d-9498f7187196be20">TopComb.TowerStorage.Key.encodeList</a></h3>
+<p>Compute a key directly from the list of IDs, with one digit read, one multiplication and two additions per packed vertex.</p><pre class="source" tabindex="0"><code>def encodeList (L : List (Fin m)) : ℕ × ℕ :=
+  let t := order L
+  (pack t.1,t.2 + 4 * L.length)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24124fd6d7c13b46">
+<h3><a href="#d-24124fd6d7c13b46">TopComb.TowerStorage.Key.encodeList_spec</a></h3>
+<pre class="source" tabindex="0"><code>theorem encodeList_spec (L : List (Fin m)) (h : L.Nodup) (hb : L.length ≤ b) :
+    (encodeList L).1 = (address L.toFinset ((List.toFinset_card_le L).trans hb)).val ∧
+    (encodeList L).2 ≤ b^2 + 4*b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L46">Source · L46 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L117">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-698b2ec00e7ab500">
+<h3><a href="#d-698b2ec00e7ab500">TopComb.TowerStorage.Store.load</a></h3>
+<p>Load all records, preserving the first value on a repeated key.</p><pre class="source" tabindex="0"><code>def load (h : Vector ℕ n) (L : List (α × β)) : Store n β :=
+  fill h L.length (L.map fun r =&gt; (addr r.1,r.2))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L60">Source · L60 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a165f8b8d34b9221">
+<h3><a href="#d-a165f8b8d34b9221">TopComb.TowerStorage.Store.load_size</a></h3>
+<pre class="source" tabindex="0"><code>theorem load_size (h : Vector ℕ n) (L : List (α × β)) :
+    (load addr h L).data.size = L.length</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L63">Source · L63 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2bbb70093e67911f">
+<h3><a href="#d-2bbb70093e67911f">TopComb.TowerStorage.Store.load_get</a></h3>
+<p>The stored table agrees with list lookup, including repeated keys.</p><pre class="source" tabindex="0"><code>theorem load_get [BEq α] [LawfulBEq α]
+    (h : Vector ℕ n) (L : List (α × β)) (x : α) :
+    (load addr h L).get (addr x) = L.lookup x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L68">Source · L68 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/TowerStorage.lean#L39">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-02aeb2832e02e9da">
+<h3><a href="#d-02aeb2832e02e9da">TopComb.TowerStorage.Store.load_formula</a></h3>
+<pre class="source" tabindex="0"><code>theorem load_formula (h : Vector ℕ n) (f : α → β) (L : List α)
+    {x : α} (hx : x ∈ L) :
+    (load addr h (L.map fun i =&gt; (i,f i))).get (addr x) = some (f x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/TowerStorage/Addresses.lean#L82">Source · L82 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.TowerStorage.Pack/">TopComb.TowerStorage.Pack</a><a class="ref" href="../../modules/TopComb.TowerStorage.Sparse/">TopComb.TowerStorage.Sparse</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.TowerStorage.Cell/">TopComb.TowerStorage.Cell</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

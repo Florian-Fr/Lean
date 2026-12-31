@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.LeadingPatternShape · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.LeadingPatternShape of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.LeadingPatternShape/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.LeadingPatternShape">
+<meta property="og:description" content="Lean module RandomThresholds.LeadingPatternShape of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.LeadingPatternShape/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.LeadingPatternShape">
+<meta name="twitter:description" content="Lean module RandomThresholds.LeadingPatternShape of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LeadingPatternShape</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>LeadingPatternShape</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.LeadingPatternShape</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-50e1f5198ed2bd72">
+<h3><a href="#d-50e1f5198ed2bd72">RandomThresholds.LeadingPatternShape.slotIndex</a></h3>
+<pre class="source" tabindex="0"><code>def slotIndex (q : Fin k → K) : ∀ i, PathSlots typ q i → Fin k
+  | .state,x =&gt; x
+  | .a,x =&gt; x.1
+  | .b,x =&gt; x.1
+  | .d,x =&gt; x.1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L12">Source · L12 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2feb17f24329594d">
+<h3><a href="#d-2feb17f24329594d">RandomThresholds.LeadingPatternShape.slotKey</a></h3>
+<p>The key of an interior role records its canonical template type and exact local vertex; state roles have no additional label.</p><pre class="source" tabindex="0"><code>def slotKey (q : Fin k → K) : ∀ i, PathSlots typ q i → Unit ⊕ (Σ h, Role (typ h))
+  | .state,_ =&gt; Sum.inl ()
+  | .a,⟨i,j⟩ =&gt; Sum.inr ⟨q i,Sum.inr (Sum.inl j)⟩
+  | .b,⟨i,j⟩ =&gt; Sum.inr ⟨q i,Sum.inr (Sum.inr (Sum.inl j))⟩
+  | .d,⟨i,j⟩ =&gt; Sum.inr ⟨q i,Sum.inr (Sum.inr (Sum.inr j))⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e54d214d562b508f">
+<h3><a href="#d-e54d214d562b508f">RandomThresholds.LeadingPatternShape.Shape</a></h3>
+<pre class="source" tabindex="0"><code>def Shape (q q&#39; : Fin k → K) (s : Patterns (PairSlots typ q q&#39;)) (t : ℕ) : Prop :=
+  ∀ i, ∀ x : PathSlots typ q i, ∀ y : PathSlots typ q&#39; i,
+    (s i).r (Sum.inl x) (Sum.inr y) ↔
+      slotIndex typ q i x = slotIndex typ q&#39; i y ∧
+      (slotIndex typ q i x).val&lt;t ∧
+      slotKey typ q i x = slotKey typ q&#39; i y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L26">Source · L26 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-74ead22a2d36d238">
+<h3><a href="#d-74ead22a2d36d238">RandomThresholds.LeadingPatternShape.interior_label_iff</a></h3>
+<p>Equality of actual interior labels in a zero-deficit pair is precisely equality of their prefix block and their canonical local role. This lifts the geometric block equality to the full slot equality pattern without an automorphism factor.</p><pre class="source" tabindex="0"><code>theorem interior_label_iff (t : ℕ)
+    (hstate : ∀ i j : Fin (k+1), actualState typ q f i = actualState typ q&#39; g j ↔
+      i.val=j.val ∧ i.val≤t)
+    (hmatch : ∀ i j : Fin k,
+      ((actualBlock typ T q f i).vertices = (actualBlock typ T q&#39; g j).vertices ∧
+       (actualBlock typ T q f i).graph = (actualBlock typ T q&#39; g j).graph) ↔ i.val=j.val ∧ i.val&lt;t)
+    (hdis : ∀ i j : Fin k, ¬(i.val=j.val ∧ i.val&lt;t) →
+      Disjoint (actualBlock typ T q f i).interior (actualBlock typ T q&#39; g j).interior)
+    (i j : Fin k)
+    (x : Fin (typ (q i)).a ⊕ (Fin (typ (q i)).b ⊕ Fin (typ (q i)).d))
+    (y : Fin (typ (q&#39; j)).a ⊕ (Fin (typ (q&#39; j)).b ⊕ Fin (typ (q&#39; j)).d)) :
+    (blockMap typ q f i (Sum.inr x) = blockMap typ q&#39; g j (Sum.inr y)) ↔
+       i=j ∧ i.val&lt;t ∧ (⟨q i,Sum.inr x⟩ : Σ h, Role (typ h)) =
+          ⟨q&#39; j,Sum.inr y⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L43">Source · L43 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7eadcacb33ed322">
+<h3><a href="#d-e7eadcacb33ed322">RandomThresholds.LeadingPatternShape.actual_shape</a></h3>
+<p>Every actual zero-deficit equality pattern has the unique canonical prefix identification relation, as a relation on every typed slot.</p><pre class="source" tabindex="0"><code>theorem actual_shape (t : ℕ) (s : Patterns (PairSlots typ q q&#39;))
+    (hs : kernel _ _ (pairRaw typ q q&#39; f g) = s)
+    (hstate : ∀ i j : Fin (k+1), actualState typ q f i = actualState typ q&#39; g j ↔
+      i.val=j.val ∧ i.val≤t)
+    (hmatch : ∀ i j : Fin k,
+      ((actualBlock typ T q f i).vertices = (actualBlock typ T q&#39; g j).vertices ∧
+       (actualBlock typ T q f i).graph = (actualBlock typ T q&#39; g j).graph) ↔ i.val=j.val ∧ i.val&lt;t)
+    (hdis : ∀ i j : Fin k, ¬(i.val=j.val ∧ i.val&lt;t) →
+      Disjoint (actualBlock typ T q f i).interior (actualBlock typ T q&#39; g j).interior) :
+    Shape typ q q&#39; s t ∧ (∀ i : Fin k, i.val&lt;t → q i=q&#39; i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b5acdf81c56925e2">
+<h3><a href="#d-b5acdf81c56925e2">RandomThresholds.LeadingPatternShape.leading_shape</a></h3>
+<p>Every admissible zero-deficit abstract equality pattern has a canonical prefix shape, independent of how large the label pools are.</p><pre class="source" tabindex="0"><code>theorem leading_shape (s : Patterns (PairSlots typ q q&#39;))
+    (hs : admissible typ q q&#39; s)
+    (he : (stats typ q q&#39; (fun h =&gt; (T h).toTemplate) s).mass =
+      (stats typ q q&#39; (fun h =&gt; (T h).toTemplate) s).e) :
+    ∃ t ≤ k, Shape typ q q&#39; s t ∧ ∀ i : Fin k, i.val&lt;t → q i=q&#39; i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d48976f00411952b">
+<h3><a href="#d-d48976f00411952b">RandomThresholds.LeadingPatternShape.shape_unique</a></h3>
+<p>For fixed prefix and type arrays, the admissible shape determines the entire equality pattern, not merely its class count.</p><pre class="source" tabindex="0"><code>theorem shape_unique (s s&#39; : Patterns (PairSlots typ q q&#39;)) (t : ℕ)
+    (hs : admissible typ q q&#39; s) (hs&#39; : admissible typ q q&#39; s&#39;)
+    (h : Shape typ q q&#39; s t) (h&#39; : Shape typ q q&#39; s&#39; t) : s=s&#39;</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L179">Source · L179 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7404893fb0e66d85">
+<h3><a href="#d-7404893fb0e66d85">RandomThresholds.LeadingPatternShape.prefix_has_match</a></h3>
+<p>Every right-prefix slot has a matching left slot, because the two type arrays agree on the shared prefix.</p><pre class="source" tabindex="0"><code>theorem prefix_has_match (s : Patterns (PairSlots typ q q&#39;)) (t : ℕ)
+    (hsh : Shape typ q q&#39; s t) (hp : ∀ i : Fin k, i.val&lt;t → q i=q&#39; i)
+    (field : Field) (y : PathSlots typ q&#39; field) (hy : (slotIndex typ q&#39; field y).val&lt;t) :
+    ∃ x : PathSlots typ q field, (s field).r (Sum.inl x) (Sum.inr y)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L204">Source · L204 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-552bca3254b467b0">
+<h3><a href="#d-552bca3254b467b0">RandomThresholds.LeadingPatternShape.classRepEquiv</a></h3>
+<p>Canonical representatives of pattern classes: every left slot and every right slot after the common prefix, with no repeats.</p><pre class="source" tabindex="0"><code>def classRepEquiv (s : Patterns (PairSlots typ q q&#39;)) (t : ℕ)
+    (hs : admissible typ q q&#39; s) (hsh : Shape typ q q&#39; s t)
+    (hp : ∀ i : Fin k, i.val&lt;t → q i=q&#39; i) (field : Field) :
+    (PathSlots typ q field ⊕ {y : PathSlots typ q&#39; field // t≤(slotIndex typ q&#39; field y).val}) ≃
+      Quotient (s field)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L257">Source · L257 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-62d039163b245cb8">
+<h3><a href="#d-62d039163b245cb8">RandomThresholds.LeadingPatternShape.class_card</a></h3>
+<pre class="source" tabindex="0"><code>theorem class_card (s : Patterns (PairSlots typ q q&#39;)) (t : ℕ)
+    (hs : admissible typ q q&#39; s) (hsh : Shape typ q q&#39; s t)
+    (hp : ∀ i : Fin k, i.val&lt;t → q i=q&#39; i) (field : Field) :
+    Fintype.card (Quotient (s field)) =
+      Fintype.card (PathSlots typ q field) +
+        Fintype.card {y : PathSlots typ q&#39; field // t≤(slotIndex typ q&#39; field y).val}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LeadingPatternShape.lean#L291">Source · L291 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.PairPatternStats/">RandomThresholds.PairPatternStats</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.LeadingMomentBound/">RandomThresholds.LeadingMomentBound</a><a class="ref" href="../../modules/RandomThresholds.LeadingPatternShapeAudit/">RandomThresholds.LeadingPatternShapeAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

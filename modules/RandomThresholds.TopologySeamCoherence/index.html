@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.TopologySeamCoherence · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.TopologySeamCoherence of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.TopologySeamCoherence/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.TopologySeamCoherence">
+<meta property="og:description" content="Lean module RandomThresholds.TopologySeamCoherence of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.TopologySeamCoherence/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.TopologySeamCoherence">
+<meta name="twitter:description" content="Lean module RandomThresholds.TopologySeamCoherence of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TopologySeamCoherence</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>TopologySeamCoherence</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.TopologySeamCoherence</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-649bc3a27640d414">
+<h3><a href="#d-649bc3a27640d414">RandomThresholds.TriComplex.ActualSideLabels</a></h3>
+<p>Every face side has its actual original edge representative, and these representatives meet at the actual original triangle corners. Representatives are oriented by the edge direction in the quotient, not by choices of label order in the normalized sheet.</p><pre class="source" tabindex="0"><code>structure ActualSideLabels (A B : Type) where
+  representative : F → Fin 3 → A
+  endpoint : A → Bool → B
+  coherentCorner : ∀ f i,
+    endpoint (representative f i) (!(X.boundary f i).2) =
+    endpoint (representative f (i+1)) (X.boundary f (i+1)).2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L15">Source · L15 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-00459d618d47f90e">
+<h3><a href="#d-00459d618d47f90e">RandomThresholds.TriComplex.ActualSideLabels.SeamCoherent</a></h3>
+<p>Every genuine uncut edge has one common actual representative for all its face incidences; cuts may carry independent representatives.</p><pre class="source" tabindex="0"><code>def SeamCoherent : Prop :=
+  ∀ (f g : F) (i j : Fin 3), (X.boundary f i).1 = (X.boundary g j).1 →
+    (X.boundary f i).1 ∉ Q → L.representative f i = L.representative g j</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d01d88fb8689118">
+<h3><a href="#d-2d01d88fb8689118">RandomThresholds.TriComplex.ActualSideLabels.seamActualRep</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def seamActualRep
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e) :
+    X.SeamSplitEdge Q → A
+  | .inl e =&gt;
+    let f := Classical.choose (he e.1)
+    let i := Classical.choose (Classical.choose_spec (he e.1))
+    L.representative f i
+  | .inr s =&gt; L.representative s.1.1 s.1.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a377063d3ddb9e39">
+<h3><a href="#d-a377063d3ddb9e39">RandomThresholds.TriComplex.ActualSideLabels.seamActualRep_side</a></h3>
+<p>The actual representative attached to every split side is exactly the one from its originating triangular face.</p><pre class="source" tabindex="0"><code>theorem seamActualRep_side
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e) (hc : L.SeamCoherent Q)
+    (f : F) (i : Fin 3) :
+    L.seamActualRep Q he (X.seamSide Q f i) = L.representative f i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L42">Source · L42 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8f9e47aa916614e3">
+<h3><a href="#d-8f9e47aa916614e3">RandomThresholds.TriComplex.ActualSideLabels.actualGermLabel</a></h3>
+<pre class="source" tabindex="0"><code>noncomputable def actualGermLabel
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e)
+    (d : Dart (X.SeamSplitEdge Q)) : B :=
+  L.endpoint (L.seamActualRep Q he d.1) d.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7414eff829ff4752">
+<h3><a href="#d-7414eff829ff4752">RandomThresholds.TriComplex.ActualSideLabels.actualGermLabel_adj</a></h3>
+<p>Actual endpoint labels agree along every genuine normalized link adjacency after removing all mismatches.</p><pre class="source" tabindex="0"><code>theorem actualGermLabel_adj
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e) (hc : L.SeamCoherent Q)
+    {d e : Dart (X.SeamSplitEdge Q)} (h : (X.seamCut Q).linkAdj d e) :
+    L.actualGermLabel Q he d = L.actualGermLabel Q he e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50f6af67c8b7ea45">
+<h3><a href="#d-50f6af67c8b7ea45">RandomThresholds.TriComplex.ActualSideLabels.normalizedActualLabel</a></h3>
+<p>Actual original endpoint labeling of normalized sheet vertices is well-defined from genuine triangle side representatives.</p><pre class="source" tabindex="0"><code>noncomputable def normalizedActualLabel
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e) (hc : L.SeamCoherent Q) :
+    (X.seamCut Q).NormalVertex → B :=
+  Quotient.lift (L.actualGermLabel Q he) (by
+    intro a b h
+    induction h with
+    | rel a b h =&gt; exact L.actualGermLabel_adj Q he hc h
+    | refl a =&gt; rfl
+    | symm _ _ _ ih =&gt; exact ih.symm
+    | trans _ _ _ _ _ ih₁ ih₂ =&gt; exact ih₁.trans ih₂)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c29c8236f13283ff">
+<h3><a href="#d-c29c8236f13283ff">RandomThresholds.TriComplex.ActualSideLabels.normalizedActualLabel_endpoint</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalizedActualLabel_endpoint
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e) (hc : L.SeamCoherent Q)
+    (e : X.SeamSplitEdge Q) (s : Bool) :
+    L.normalizedActualLabel Q he hc ((X.seamCut Q).normalEndpoint e s) =
+      L.endpoint (L.seamActualRep Q he e) s</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dd25cfe1361ba015">
+<h3><a href="#d-dd25cfe1361ba015">RandomThresholds.TriComplex.ActualSideLabels.parallel_actualRep_same</a></h3>
+<p>If actual original edges are uniquely determined by their unordered endpoints, any parallel normalized sheet edges have the same actual edge representative. This is the key simplicity repair bound.</p><pre class="source" tabindex="0"><code>theorem parallel_actualRep_same
+    (he : ∀ e : E, ∃ f i, (X.boundary f i).1 = e) (hc : L.SeamCoherent Q)
+    (hSimple : ∀ a b : A, (L.endpoint a false = L.endpoint b false ∧ L.endpoint a true = L.endpoint b true) ∨
+      (L.endpoint a false = L.endpoint b true ∧ L.endpoint a true = L.endpoint b false) → a = b)
+    (a b : X.SeamSplitEdge Q)
+    (hpar : (((X.seamCut Q).normalEndpoint a false = (X.seamCut Q).normalEndpoint b false) ∧
+      ((X.seamCut Q).normalEndpoint a true = (X.seamCut Q).normalEndpoint b true)) ∨
+      (((X.seamCut Q).normalEndpoint a false = (X.seamCut Q).normalEndpoint b true) ∧
+      ((X.seamCut Q).normalEndpoint a true = (X.seamCut Q).normalEndpoint b false))) :
+    L.seamActualRep Q he a = L.seamActualRep Q he b</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3c86359c7e2047da">
+<h3><a href="#d-3c86359c7e2047da">RandomThresholds.TriComplex.crossingActualEndpoint</a></h3>
+<p>Orient each original crossing edge by the same ordered class pair as the faithful folded-edge direction, retaining its actual endpoints.</p><pre class="source" tabindex="0"><code>def crossingActualEndpoint (a : X.CrossEdge cls) (s : Bool) : V :=
+  if cls (X.endpoint a.1 false) &lt; cls (X.endpoint a.1 true) then X.endpoint a.1 s
+  else X.endpoint a.1 (!s)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L120">Source · L120 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cdc094aec745fb56">
+<h3><a href="#d-cdc094aec745fb56">RandomThresholds.TriComplex.crossingActualEndpoint_start</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingActualEndpoint_start (d : Dart E)
+    (hd : cls (X.start d) ≠ cls (X.finish d)) :
+    X.crossingActualEndpoint cls (X.crossOfDart cls d hd) (X.foldDart cls d hd).2 = X.start d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L124">Source · L124 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2d6bbc0730dd5692">
+<h3><a href="#d-2d6bbc0730dd5692">RandomThresholds.TriComplex.crossingActualEndpoint_finish</a></h3>
+<pre class="source" tabindex="0"><code>theorem crossingActualEndpoint_finish (d : Dart E)
+    (hd : cls (X.start d) ≠ cls (X.finish d)) :
+    X.crossingActualEndpoint cls (X.crossOfDart cls d hd) (!(X.foldDart cls d hd).2) = X.finish d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L143">Source · L143 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cc4d80be3cb344fe">
+<h3><a href="#d-cc4d80be3cb344fe">RandomThresholds.TriComplex.faithfulActualSideLabels</a></h3>
+<p>Genuine side-label data for every three-class face in the actual digon-folded quotient. It is supplied automatically by the original face labels, not an abstract compatibility assumption.</p><pre class="source" tabindex="0"><code>def faithfulActualSideLabels : (X.digonQuotient cls).ActualSideLabels (X.CrossEdge cls) V where
+  representative f i := X.crossOfDart cls (X.boundary f.1 i) (X.trigon_cross cls f i)
+  endpoint := X.crossingActualEndpoint cls
+  coherentCorner f i := by
+    change X.crossingActualEndpoint cls _ (!(X.trigonBoundary cls f i).2) =
+      X.crossingActualEndpoint cls _ (X.trigonBoundary cls f (i+1)).2
+    unfold trigonBoundary
+    rw [X.crossingActualEndpoint_finish,X.crossingActualEndpoint_start]
+    exact X.cyclic f.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24f5def9832bd812">
+<h3><a href="#d-24f5def9832bd812">RandomThresholds.TriComplex.faithfulActualSideLabels_projection</a></h3>
+<p>The folded original edge associated to each original side representative is literally the edge in its quotient triangular face.</p><pre class="source" tabindex="0"><code>theorem faithfulActualSideLabels_projection (f : X.Trigon cls) (i : Fin 3) :
+    X.foldEdge cls ((X.faithfulActualSideLabels cls).representative f i) =
+      ((X.digonQuotient cls).boundary f i).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L167">Source · L167 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-39630bdb9ca4e134">
+<h3><a href="#d-39630bdb9ca4e134">RandomThresholds.TriComplex.faithfulSupportActualSideLabels</a></h3>
+<p>Restrict genuine actual side labels to any chosen quotient sub-support. Its actual edges and faces are preserved.</p><pre class="source" tabindex="0"><code>def faithfulSupportActualSideLabels (P : Set (X.Trigon cls)) :
+    ((X.digonQuotient cls).supportComplex P).ActualSideLabels (X.CrossEdge cls) V where
+  representative f i := (X.faithfulActualSideLabels cls).representative f.1 i
+  endpoint := X.crossingActualEndpoint cls
+  coherentCorner f i := (X.faithfulActualSideLabels cls).coherentCorner f.1 i</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L173">Source · L173 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b021ac3928de50e2">
+<h3><a href="#d-b021ac3928de50e2">RandomThresholds.TriComplex.faithfulMismatchSeams</a></h3>
+<p>The exact seam set consisting of all original branch/free edges and every mismatch of actual original representatives.</p><pre class="source" tabindex="0"><code>def faithfulMismatchSeams (P : Set (X.Trigon cls)) [Fintype P] :
+    Set ((X.digonQuotient cls).SupportEdge P) :=
+  {e | ((X.digonQuotient cls).supportComplex P).degree e ≠ 2 ∨
+    ∃ (f g : P) (i j : Fin 3),
+      (((X.digonQuotient cls).supportComplex P).boundary f i).1 = e ∧
+      (((X.digonQuotient cls).supportComplex P).boundary g j).1 = e ∧
+      (X.faithfulSupportActualSideLabels cls P).representative f i ≠
+        (X.faithfulSupportActualSideLabels cls P).representative g j}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L181">Source · L181 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2beecc0231889437">
+<h3><a href="#d-2beecc0231889437">RandomThresholds.TriComplex.faithfulMismatchSeams_uncut_degree</a></h3>
+<pre class="source" tabindex="0"><code>theorem faithfulMismatchSeams_uncut_degree (P : Set (X.Trigon cls)) [Fintype P]
+    (e : (X.digonQuotient cls).SupportEdge P) (h : e ∉ X.faithfulMismatchSeams cls P) :
+    ((X.digonQuotient cls).supportComplex P).degree e = 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L190">Source · L190 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-33b2caf98b926680">
+<h3><a href="#d-33b2caf98b926680">RandomThresholds.TriComplex.faithfulMismatchSeams_coherent</a></h3>
+<pre class="source" tabindex="0"><code>theorem faithfulMismatchSeams_coherent (P : Set (X.Trigon cls)) [Fintype P] :
+    (X.faithfulSupportActualSideLabels cls P).SeamCoherent (X.faithfulMismatchSeams cls P)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L196">Source · L196 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b89296838567a6a6">
+<h3><a href="#d-b89296838567a6a6">RandomThresholds.TriComplex.faithful_support_mismatch_charge</a></h3>
+<p>The exact actual degree-two mismatches of the selected quotient support inject into the chosen digon witness tests. Thus the extra seam count really is charged by h original independent test labels.</p><pre class="source" tabindex="0"><code>theorem faithful_support_mismatch_charge [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E] [DecidableEq F]
+    (P : Set (X.Trigon cls)) [Fintype P]
+    (A : Set (X.CrossEdge cls)) (D : Set (X.DigonTest cls))
+    (hA : ∀ f ∈ D, X.digonTestFirst cls f ∈ A ∧ X.digonTestSecond cls f ∈ A)
+    {κ : Type} [Fintype κ] (a : κ → D)
+    (hfaithful : ∀ u v : A, ((X.relevantDigonTestGraph cls A D hA).graphSelect a).graphSetoid.r u v ↔
+      X.foldEdge cls u.1 = X.foldEdge cls v.1)
+    (hrep : ∀ (f : P) i, (X.faithfulSupportActualSideLabels cls P).representative f i ∈ A) :
+    Nat.card (((X.digonQuotient cls).supportComplex P).ExtraSeams (X.faithfulMismatchSeams cls P)) ≤ Nat.card κ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L205">Source · L205 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a88fc2724928aa7">
+<h3><a href="#d-8a88fc2724928aa7">RandomThresholds.TriComplex.faithful_seam_rep_projection</a></h3>
+<p>The actual representative selected for a cut-sheet edge still projects to its literal original folded edge, including extra copies.</p><pre class="source" tabindex="0"><code>theorem faithful_seam_rep_projection (P : Set (X.Trigon cls)) [Fintype P]
+    (Q : Set ((X.digonQuotient cls).SupportEdge P))
+    (e : ((X.digonQuotient cls).supportComplex P).SeamSplitEdge Q) :
+    X.foldEdge cls ((X.faithfulSupportActualSideLabels cls P).seamActualRep Q
+      ((X.digonQuotient cls).support_every_edge P) e) =
+      (((X.digonQuotient cls).supportComplex P).seamProjection Q e).1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L266">Source · L266 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e68002346808920c">
+<h3><a href="#d-e68002346808920c">RandomThresholds.TriComplex.faithful_parallel_edges_are_cut</a></h3>
+<p>Distinct parallel sheet edges can only be among the cut side copies, provided original edge labels are simple. No original unmodified edge needs subdivision.</p><pre class="source" tabindex="0"><code>theorem faithful_parallel_edges_are_cut (P : Set (X.Trigon cls)) [Fintype P]
+    (Q : Set ((X.digonQuotient cls).SupportEdge P))
+    (hc : (X.faithfulSupportActualSideLabels cls P).SeamCoherent Q)
+    (hSimple : ∀ a b : X.CrossEdge cls,
+      (X.crossingActualEndpoint cls a false = X.crossingActualEndpoint cls b false ∧
+       X.crossingActualEndpoint cls a true = X.crossingActualEndpoint cls b true) ∨
+      (X.crossingActualEndpoint cls a false = X.crossingActualEndpoint cls b true ∧
+       X.crossingActualEndpoint cls a true = X.crossingActualEndpoint cls b false) → a = b)
+    (a b : ((X.digonQuotient cls).supportComplex P).SeamSplitEdge Q) (hn : a ≠ b)
+    (hpar : (let N := ((X.digonQuotient cls).supportComplex P).seamCut Q
+      (N.normalEndpoint a false = N.normalEndpoint b false ∧
+        N.normalEndpoint a true = N.normalEndpoint b true) ∨
+      (N.normalEndpoint a false = N.normalEndpoint b true ∧
+        N.normalEndpoint a true = N.normalEndpoint b false))) :
+    ∃ (s t : ((X.digonQuotient cls).supportComplex P).SeamSideCopy Q), a = .inr s ∧ b = .inr t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySeamCoherence.lean#L289">Source · L289 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.TopologyMismatchCount/">RandomThresholds.TopologyMismatchCount</a></details>
+<details><summary>Directly imported by (4)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualLMRoleBudget/">RandomThresholds.ActualLMRoleBudget</a><a class="ref" href="../../modules/RandomThresholds.ActualSeamLabels/">RandomThresholds.ActualSeamLabels</a><a class="ref" href="../../modules/RandomThresholds.TopologyFanSubdivision/">RandomThresholds.TopologyFanSubdivision</a><a class="ref" href="../../modules/RandomThresholds.TopologySeamAudit/">RandomThresholds.TopologySeamAudit</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

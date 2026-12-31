@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.Hedetniemi.Height.SignTrivialization · TopComb</title>
+<meta name="description" content="Lean module TopComb.Hedetniemi.Height.SignTrivialization of TopComb. Untwisting the nullhomotopy family by an odd family of orthogonal matrices. An odd continuous map F : S^d → O(k) trivializes the sum of k copies of the sign line bundle over the …">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.Hedetniemi.Height.SignTrivialization/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.Hedetniemi.Height.SignTrivialization">
+<meta property="og:description" content="Lean module TopComb.Hedetniemi.Height.SignTrivialization of TopComb. Untwisting the nullhomotopy family by an odd family of orthogonal matrices. An odd continuous map F : S^d → O(k) trivializes the sum of k copies of the sign line bundle over the …">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.Hedetniemi.Height.SignTrivialization/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.Hedetniemi.Height.SignTrivialization">
+<meta name="twitter:description" content="Lean module TopComb.Hedetniemi.Height.SignTrivialization of TopComb. Untwisting the nullhomotopy family by an odd family of orthogonal matrices. An odd continuous map F : S^d → O(k) trivializes the sum of k copies of the sign line bundle over the …">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">SignTrivialization</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Untwisting the nullhomotopy family by an odd family of orthogonal matrices</h1>
+<div class="chips"><a href="../../topics/intersection-theorems/" class="method">Tverberg, Kneser and embedding theorems</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>An odd continuous map <code>F : S^d → O(k)</code> trivializes the sum of <code>k</code> copies of the sign line bundle over the projective space <code>ℝP^d</code>. Applied to the sign coordinates of the model sphere it conjugates the diagonal action of the involution on <code>S^d × NullSpace p b k</code> to the antipodal action on the first factor (<code>untwistNull_neg_flip</code>), naturally in the precomposition maps (<code>untwist_precompose</code>).</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.Hedetniemi.Height.SignTrivialization</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<p class="caption">“Used in the proofs of” names the papers and books with an audited theorem whose Lean proof reaches the declaration, directly or through other declarations, possibly of another package. An import alone does not count. Theorems and lemmas are measured, definitions are not: 21 of the 22 measured in this module are used.</p><label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-50f6a924ec7c7083">
+<h3><a href="#d-50f6a924ec7c7083">TopComb.Hedetniemi.Height.SignLines.OrthogonalFamily</a></h3>
+<p>An odd continuous family of orthogonal <code>k × k</code> matrices over the sphere <code>S^d</code>.</p><pre class="source" tabindex="0"><code>structure OrthogonalFamily (k d : ℕ) where
+   
+  mat : C(TopComb.Examples.Sphere d, Matrix (Fin k) (Fin k) ℝ)
+  mat_mem : ∀ z, mat z ∈ Matrix.orthogonalGroup (Fin k) ℝ
+  mat_neg : ∀ z, mat (-z) = -mat z</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9588595c0e018023">
+<h3><a href="#d-9588595c0e018023">TopComb.Hedetniemi.Height.SignLines.applyMatrix</a></h3>
+<p>The linear map of Euclidean space given by a matrix.</p><pre class="source" tabindex="0"><code>def applyMatrix {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (v : W k) : W k :=
+  WithLp.toLp 2 (A *ᵥ v.ofLp)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1cf0584a0865e6c9">
+<h3><a href="#d-1cf0584a0865e6c9">TopComb.Hedetniemi.Height.SignLines.applyMatrix_continuous</a></h3>
+<pre class="source" tabindex="0"><code>lemma applyMatrix_continuous {k : ℕ} {Z : Type} [TopologicalSpace Z]
+    {A : Z → Matrix (Fin k) (Fin k) ℝ} (hA : Continuous A) :
+    Continuous fun q : Z × W k =&gt; applyMatrix (A q.1) q.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L34">Source · L34 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-43b44f387fbf5a0e">
+<h3><a href="#d-43b44f387fbf5a0e">TopComb.Hedetniemi.Height.SignLines.applyMatrix_applyMatrix</a></h3>
+<pre class="source" tabindex="0"><code>lemma applyMatrix_applyMatrix {k : ℕ} (A B : Matrix (Fin k) (Fin k) ℝ) (h : A * B = 1) (v : W k) :
+    applyMatrix A (applyMatrix B v) = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L40">Source · L40 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-1a2470c8d426f1fb">
+<h3><a href="#d-1a2470c8d426f1fb">TopComb.Hedetniemi.Height.SignLines.norm_applyMatrix</a></h3>
+<pre class="source" tabindex="0"><code>lemma norm_applyMatrix {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (h : Aᵀ * A = 1) (v : W k) :
+    ‖applyMatrix A v‖ = ‖v‖</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L47">Source · L47 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-67973eac0be4e3de">
+<h3><a href="#d-67973eac0be4e3de">TopComb.Hedetniemi.Height.SignLines.applyMatrix_neg</a></h3>
+<pre class="source" tabindex="0"><code>lemma applyMatrix_neg {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (v : W k) :
+    applyMatrix (-A) v = -applyMatrix A v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L57">Source · L57 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8e8d4f27094126d0">
+<h3><a href="#d-8e8d4f27094126d0">TopComb.Hedetniemi.Height.SignLines.applyMatrix_neg_neg</a></h3>
+<pre class="source" tabindex="0"><code>lemma applyMatrix_neg_neg {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (v : W k) :
+    applyMatrix (-A) (-v) = applyMatrix A v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L64">Source · L64 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-65d29daaf655b567">
+<h3><a href="#d-65d29daaf655b567">TopComb.Hedetniemi.Height.SignLines.matrixSphere</a></h3>
+<p>The map of the model sphere applying an orthogonal matrix to the sign coordinates.</p><pre class="source" tabindex="0"><code>def matrixSphere {k : ℕ} (A : Matrix (Fin k) (Fin k) ℝ) (h : Aᵀ * A = 1) (x : ModelSphere k) :
+    ModelSphere k :=
+  ⟨(x.1.1, applyMatrix A x.1.2), by
+    rw [mem_sphere_zero_iff_norm, Prod.norm_def, norm_applyMatrix A h]
+    exact mem_sphere_zero_iff_norm.mp x.2⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L72">Source · L72 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e41c104923ef2997">
+<h3><a href="#d-e41c104923ef2997">TopComb.Hedetniemi.Height.SignLines.OrthogonalFamily.transpose_mul</a></h3>
+<pre class="source" tabindex="0"><code>lemma OrthogonalFamily.transpose_mul (z : TopComb.Examples.Sphere d) :
+    (F.mat z)ᵀ * F.mat z = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L80">Source · L80 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-c5715c396ef0c6fb">
+<h3><a href="#d-c5715c396ef0c6fb">TopComb.Hedetniemi.Height.SignLines.OrthogonalFamily.mul_transpose</a></h3>
+<pre class="source" tabindex="0"><code>lemma OrthogonalFamily.mul_transpose (z : TopComb.Examples.Sphere d) :
+    F.mat z * (F.mat z)ᵀ = 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L85">Source · L85 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-4fa298416a804645">
+<h3><a href="#d-4fa298416a804645">TopComb.Hedetniemi.Height.SignLines.twistSphere</a></h3>
+<p>The matrix of <code>z</code> applied to the sign coordinates of the model sphere.</p><pre class="source" tabindex="0"><code>def twistSphere (z : TopComb.Examples.Sphere d) (x : ModelSphere k) : ModelSphere k :=
+  matrixSphere (F.mat z) (F.transpose_mul z) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L91">Source · L91 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8a45a75a2f364747">
+<h3><a href="#d-8a45a75a2f364747">TopComb.Hedetniemi.Height.SignLines.untwistSphere</a></h3>
+<p>The inverse matrix of <code>z</code> applied to the sign coordinates of the model sphere.</p><pre class="source" tabindex="0"><code>def untwistSphere (z : TopComb.Examples.Sphere d) (x : ModelSphere k) : ModelSphere k :=
+  matrixSphere (F.mat z)ᵀ ((congrArg (· * _) (transpose_transpose _)).trans (F.mul_transpose z)) x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L95">Source · L95 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b1d1532fbbdf285">
+<h3><a href="#d-0b1d1532fbbdf285">TopComb.Hedetniemi.Height.SignLines.twistSphere_continuous</a></h3>
+<pre class="source" tabindex="0"><code>theorem twistSphere_continuous :
+    Continuous (fun q : TopComb.Examples.Sphere d × ModelSphere k =&gt; twistSphere F q.1 q.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L98">Source · L98 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-ea61238f1c897a02">
+<h3><a href="#d-ea61238f1c897a02">TopComb.Hedetniemi.Height.SignLines.untwistSphere_continuous</a></h3>
+<pre class="source" tabindex="0"><code>theorem untwistSphere_continuous :
+    Continuous (fun q : TopComb.Examples.Sphere d × ModelSphere k =&gt; untwistSphere F q.1 q.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L104">Source · L104 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-d27642f2c9dc0ef9">
+<h3><a href="#d-d27642f2c9dc0ef9">TopComb.Hedetniemi.Height.SignLines.matrixSphere_inclusion</a></h3>
+<pre class="source" tabindex="0"><code>lemma matrixSphere_inclusion (A : Matrix (Fin k) (Fin k) ℝ) (h : Aᵀ * A = 1) (x : FixedCircle) :
+    matrixSphere A h (inclusion x) = inclusion x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L110">Source · L110 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-204739e077c7494e">
+<h3><a href="#d-204739e077c7494e">TopComb.Hedetniemi.Height.SignLines.twistSphere_inclusion</a></h3>
+<pre class="source" tabindex="0"><code>lemma twistSphere_inclusion (z : TopComb.Examples.Sphere d) (x : FixedCircle) :
+    twistSphere F z (inclusion x) = inclusion x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L116">Source · L116 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-0f71cf362539b476">
+<h3><a href="#d-0f71cf362539b476">TopComb.Hedetniemi.Height.SignLines.untwistSphere_inclusion</a></h3>
+<pre class="source" tabindex="0"><code>lemma untwistSphere_inclusion (z : TopComb.Examples.Sphere d) (x : FixedCircle) :
+    untwistSphere F z (inclusion x) = inclusion x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L120">Source · L120 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-e91efa8704b9b78b">
+<h3><a href="#d-e91efa8704b9b78b">TopComb.Hedetniemi.Height.SignLines.twistMap</a></h3>
+<p>The self-map <code>twistSphere</code> at a fixed parameter.</p><pre class="source" tabindex="0"><code>def twistMap (z : TopComb.Examples.Sphere d) : C(ModelSphere k, ModelSphere k) :=
+  ⟨twistSphere F z, (twistSphere_continuous F).comp (continuous_const.prodMk continuous_id)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L126">Source · L126 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b925d82e60637725">
+<h3><a href="#d-b925d82e60637725">TopComb.Hedetniemi.Height.SignLines.untwistMap</a></h3>
+<p>The self-map <code>untwistSphere</code> at a fixed parameter.</p><pre class="source" tabindex="0"><code>def untwistMap (z : TopComb.Examples.Sphere d) : C(ModelSphere k, ModelSphere k) :=
+  ⟨untwistSphere F z, (untwistSphere_continuous F).comp (continuous_const.prodMk continuous_id)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L130">Source · L130 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-24551185d6d145cc">
+<h3><a href="#d-24551185d6d145cc">TopComb.Hedetniemi.Height.SignLines.untwistSphere_twistSphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem untwistSphere_twistSphere (z : TopComb.Examples.Sphere d) (x : ModelSphere k) :
+    untwistSphere F z (twistSphere F z x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L133">Source · L133 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-ff92f69c3125619c">
+<h3><a href="#d-ff92f69c3125619c">TopComb.Hedetniemi.Height.SignLines.twistSphere_untwistSphere</a></h3>
+<pre class="source" tabindex="0"><code>theorem twistSphere_untwistSphere (z : TopComb.Examples.Sphere d) (x : ModelSphere k) :
+    twistSphere F z (untwistSphere F z x) = x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L137">Source · L137 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-971fb0b4edbd60d8">
+<h3><a href="#d-971fb0b4edbd60d8">TopComb.Hedetniemi.Height.SignLines.untwistSphere_neg_reflect</a></h3>
+<pre class="source" tabindex="0"><code>theorem untwistSphere_neg_reflect (z : TopComb.Examples.Sphere d) (x : ModelSphere k) :
+    untwistSphere F (-z) (reflect x) = untwistSphere F z x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L141">Source · L141 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-8fca58cade5f4526">
+<h3><a href="#d-8fca58cade5f4526">TopComb.Hedetniemi.Height.SignLines.composeNull</a></h3>
+<p>Composition of a nullhomotopy with a self-map of the model sphere that fixes the circle.</p><pre class="source" tabindex="0"><code>def composeNull (g : C(ModelSphere k, ModelSphere k)) (hg : ∀ x, g (inclusion x) = inclusion x)
+    (H : NullSpace p b k) : NullSpace p b k :=
+  ⟨g.comp H.1, fun x =&gt; (congrArg g (H.2.1 x)).trans (hg _),
+    fun x =&gt; (congrArg g (H.2.2.1 x)).trans (hg _),
+    fun t =&gt; (congrArg g (H.2.2.2 t)).trans (hg _)⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L151">Source · L151 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-402b890dadedaf37">
+<h3><a href="#d-402b890dadedaf37">TopComb.Hedetniemi.Height.SignLines.composeNull_continuous</a></h3>
+<pre class="source" tabindex="0"><code>lemma composeNull_continuous {Z : Type} [TopologicalSpace Z]
+    (g : Z → C(ModelSphere k, ModelSphere k)) (hg : ∀ z x, g z (inclusion x) = inclusion x)
+    (h : Continuous fun q : Z × ModelSphere k =&gt; g q.1 q.2) :
+    Continuous fun q : Z × NullSpace p b k =&gt; composeNull (g q.1) (hg q.1) q.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L157">Source · L157 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-acc23bcc102b3934">
+<h3><a href="#d-acc23bcc102b3934">TopComb.Hedetniemi.Height.SignLines.twistNull</a></h3>
+<p>The map of the nullhomotopy family given by the matrix of <code>z</code>.</p><pre class="source" tabindex="0"><code>def twistNull (z : TopComb.Examples.Sphere d) (H : NullSpace p b k) : NullSpace p b k :=
+  composeNull (twistMap F z) (twistSphere_inclusion F z) H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L168">Source · L168 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2dc99a4facaf149a">
+<h3><a href="#d-2dc99a4facaf149a">TopComb.Hedetniemi.Height.SignLines.untwistNull</a></h3>
+<p>The map of the nullhomotopy family given by the inverse matrix of <code>z</code>.</p><pre class="source" tabindex="0"><code>def untwistNull (z : TopComb.Examples.Sphere d) (H : NullSpace p b k) : NullSpace p b k :=
+  composeNull (untwistMap F z) (untwistSphere_inclusion F z) H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L172">Source · L172 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e7adef3b4c3dc4d9">
+<h3><a href="#d-e7adef3b4c3dc4d9">TopComb.Hedetniemi.Height.SignLines.twistNull_continuous</a></h3>
+<pre class="source" tabindex="0"><code>theorem twistNull_continuous : Continuous
+    (fun q : TopComb.Examples.Sphere d × NullSpace p b k =&gt; twistNull F q.1 q.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L175">Source · L175 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-726beffa118c43cf">
+<h3><a href="#d-726beffa118c43cf">TopComb.Hedetniemi.Height.SignLines.untwistNull_continuous</a></h3>
+<pre class="source" tabindex="0"><code>theorem untwistNull_continuous : Continuous
+    (fun q : TopComb.Examples.Sphere d × NullSpace p b k =&gt; untwistNull F q.1 q.2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L179">Source · L179 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-cbc474ce1620e475">
+<h3><a href="#d-cbc474ce1620e475">TopComb.Hedetniemi.Height.SignLines.untwistNull_twistNull</a></h3>
+<pre class="source" tabindex="0"><code>theorem untwistNull_twistNull (z : TopComb.Examples.Sphere d) (H : NullSpace p b k) :
+    untwistNull F z (twistNull F z H) = H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L183">Source · L183 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-27fa7a7cb56127c6">
+<h3><a href="#d-27fa7a7cb56127c6">TopComb.Hedetniemi.Height.SignLines.twistNull_untwistNull</a></h3>
+<pre class="source" tabindex="0"><code>theorem twistNull_untwistNull (z : TopComb.Examples.Sphere d) (H : NullSpace p b k) :
+    twistNull F z (untwistNull F z H) = H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L187">Source · L187 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-29ebb546b4f08d4d">
+<h3><a href="#d-29ebb546b4f08d4d">TopComb.Hedetniemi.Height.SignLines.untwistNull_neg_flip</a></h3>
+<p>The untwisting is invariant under the simultaneous involutions of the sphere and the nullhomotopy family.</p><pre class="source" tabindex="0"><code>theorem untwistNull_neg_flip (z : TopComb.Examples.Sphere d) (H : NullSpace p b k) :
+    untwistNull F (-z) (flip H) = untwistNull F z H</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L193">Source · L193 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<section class="declaration" data-item id="d-c1d25e5911e58223">
+<h3><a href="#d-c1d25e5911e58223">TopComb.Hedetniemi.Height.SignLines.untwist_precompose</a></h3>
+<p>The untwisting commutes with precomposition on the circle.</p><pre class="source" tabindex="0"><code>theorem untwist_precompose (u : C(FixedCircle, FixedCircle)) (hu : u p = p)
+    (z : TopComb.Examples.Sphere d) (H : NullSpace p b k) :
+    untwistNull F z (precomposeNull p u b hu H) = precomposeNull p u b hu (untwistNull F z H)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/Hedetniemi/Height/SignTrivialization.lean#L198">Source · L198 ↗</a>
+</div>
+<details class="users"><summary>Used in the proofs of 1 package of new results</summary>
+<p><a href="../../new-results/topological-hedetniemi/">The topological Hedetniemi conjecture</a></p></details></section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<h3>New results (1)</h3>
+<a href="../../new-results/topological-hedetniemi/">Counterexamples to the topological Hedetniemi conjecture</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.Hedetniemi.Height.Transfer/">TopComb.Hedetniemi.Height.Transfer</a><span class="ref muted">Mathlib.LinearAlgebra.UnitaryGroup</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.Hedetniemi.Height.SignConeTransfer/">TopComb.Hedetniemi.Height.SignConeTransfer</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

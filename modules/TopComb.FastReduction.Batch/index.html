@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopComb.FastReduction.Batch · TopComb</title>
+<meta name="description" content="Lean module TopComb.FastReduction.Batch of TopComb. Reading the tiled product back in the row basis. A batch of targets and a panel of width at most b use q square multiplications when their ambient vectors have at most bq entries.">
+<link rel="canonical" href="https://topcomb.org/modules/TopComb.FastReduction.Batch/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TopComb.FastReduction.Batch">
+<meta property="og:description" content="Lean module TopComb.FastReduction.Batch of TopComb. Reading the tiled product back in the row basis. A batch of targets and a panel of width at most b use q square multiplications when their ambient vectors have at most bq entries.">
+<meta property="og:url" content="https://topcomb.org/modules/TopComb.FastReduction.Batch/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TopComb.FastReduction.Batch">
+<meta name="twitter:description" content="Lean module TopComb.FastReduction.Batch of TopComb. Reading the tiled product back in the row basis. A batch of targets and a panel of width at most b use q square multiplications when their ambient vectors have at most bq entries.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/TopComb/">TopComb</a><span aria-hidden="true">/</span><span class="here" aria-current="page">Batch</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">Library &nbsp; / &nbsp; Module</span>
+<h1>Reading the tiled product back in the row basis</h1>
+<div class="chips"><a href="../../topics/metric-thickenings/" class="method">Metric thickenings and Rips complexes</a></div>
+<p class="jump"><a href="#used-in-proofs">Used in proofs · 0 papers · 0 books ↓</a></p><p>A batch of targets and a panel of width at most b use q square multiplications when their ambient vectors have at most bq entries.</p><div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import TopComb.FastReduction.Batch</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/FastReduction/Batch.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-9896ca057738ef3a">
+<h3><a href="#d-9896ca057738ef3a">TopComb.FastReduction.read</a></h3>
+<p>Read the indicated entry of an array of square tiles.</p><pre class="source" tabindex="0"><code>def read (b q : ℕ) (D : Fin q → Matrix (Fin b) (Fin b) k) (j r : ℕ) : k :=
+  if h : 0 &lt; b ∧ j &lt; b ∧ r/b &lt; q then
+    D ⟨r/b,h.2.2⟩ ⟨r%b,Nat.mod_lt r h.1⟩ ⟨j,h.2.1⟩
+  else 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/FastReduction/Batch.lean#L27">Source · L27 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-57d9625b275a7f4c">
+<h3><a href="#d-57d9625b275a7f4c">TopComb.FastReduction.column</a></h3>
+<p>Read a product column, undoing the partition into tiles.</p><pre class="source" tabindex="0"><code>def column (b q : ℕ) (D : Fin q → Matrix (Fin b) (Fin b) k) (j : ℕ) : W :=
+  B.equivFun.symm fun i =&gt; read b q D j (position ι i).val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/FastReduction/Batch.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-17d5335072d3a47e">
+<h3><a href="#d-17d5335072d3a47e">TopComb.FastReduction.batch</a></h3>
+<p>Subtract from the target list using the array of q products.</p><pre class="source" tabindex="0"><code>def batch (b q : ℕ) (p : Panel ι W) (l : List (V × W)) : List (V × W) :=
+  let D : Fin q → Matrix (Fin b) (Fin b) k := fun z =&gt; products B b p l z.val
+  List.ofFn fun j : Fin l.length =&gt; (l[j.val].1,l[j.val].2 - column B b q D j.val)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/FastReduction/Batch.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6872e9a1ffb28b16">
+<h3><a href="#d-6872e9a1ffb28b16">TopComb.FastReduction.column_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem column_eq (p : Panel ι W) (l : List (V × W)) {b q : ℕ}
+    (hp : p.length ≤ b) (hl : l.length ≤ b) (h : Nat.card ι ≤ q*b) (j : Fin l.length) :
+    column B b q (fun z =&gt; products B b p l z.val) j.val = delta B p l[j.val].2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/FastReduction/Batch.lean#L41">Source · L41 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/FastReduction.lean#L51">Audit ↗</a></div>
+</section>
+<section class="declaration" data-item id="d-8eca45a509651b9e">
+<h3><a href="#d-8eca45a509651b9e">TopComb.FastReduction.batch_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem batch_eq (p : Panel ι W) (l : List (V × W)) {b q : ℕ}
+    (hp : p.length ≤ b) (hl : l.length ≤ b) (h : Nat.card ι ≤ q*b) :
+    batch B b q p l = applyAll (act B p) l</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/TopComb/FastReduction/Batch.lean#L62">Source · L62 ↗</a>
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/lib/Audit/FastReduction.lean#L57">Audit ↗</a></div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2 id="used-in-proofs">Used in proofs</h2>
+<p class="caption">At least one audited proof in each of these packages uses a declaration of the module, possibly through other declarations.</p>
+<p>No use recorded in the audited proofs.</p><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/TopComb.FastReduction.Product/">TopComb.FastReduction.Product</a></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/TopComb.FastReduction.Procedure/">TopComb.FastReduction.Procedure</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

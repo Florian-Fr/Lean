@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.ActualCanonicalRoles · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.ActualCanonicalRoles of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.ActualCanonicalRoles/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.ActualCanonicalRoles">
+<meta property="og:description" content="Lean module RandomThresholds.ActualCanonicalRoles of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.ActualCanonicalRoles/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.ActualCanonicalRoles">
+<meta name="twitter:description" content="Lean module RandomThresholds.ActualCanonicalRoles of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ActualCanonicalRoles</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>ActualCanonicalRoles</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.ActualCanonicalRoles</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-ca93a9de23541391">
+<h3><a href="#d-ca93a9de23541391">RandomThresholds.ActualCanonicalRoles.poleAdj_of_color</a></h3>
+<pre class="source" tabindex="0"><code>theorem poleAdj_of_color {D D&#39; : DiskType} (b : Bool) (u : Role D) (v : Role D&#39;)
+    (h : roleColor u = roleColor v) : poleAdj b u ↔ poleAdj b v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L17">Source · L17 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-50e099abf375c562">
+<h3><a href="#d-50e099abf375c562">RandomThresholds.ActualCanonicalRoles.augmentColorIso</a></h3>
+<pre class="source" tabindex="0"><code>def augmentColorIso {D D&#39; : DiskType} {J : SimpleGraph (Role D)} {J&#39; : SimpleGraph (Role D&#39;)}
+    (e : Role D ≃ Role D&#39;) (h : ∀ x y,J&#39;.Adj (e x) (e y) ↔ J.Adj x y)
+    (hc : ∀ x,roleColor (e x)=roleColor x) : augmented J ≃g augmented J&#39; where
+  toEquiv := Equiv.sumCongr (Equiv.refl Bool) e
+  map_rel_iff&#39; := by
+    intro u v
+    rcases u with u|u &lt;;&gt; rcases v with v|v
+    · rfl
+    · exact poleAdj_of_color _ _ _ (hc v)
+    · exact poleAdj_of_color _ _ _ (hc u)
+    · exact h u v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L22">Source · L22 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b3f2eb5aba6350b9">
+<h3><a href="#d-b3f2eb5aba6350b9">RandomThresholds.ActualCanonicalRoles.graphIso_map_faces</a></h3>
+<p>An isomorphism of sphere graphs transports every face when the target sphere has no missing triangle.</p><pre class="source" tabindex="0"><code>theorem graphIso_map_faces {K : PreAbstractSimplicialComplex U}
+    {L : PreAbstractSimplicialComplex V} (hK : K.IsPure 2)
+    (htri : ∀ T : Finset V,T.card=3 →
+      (∀ a∈T,∀ b∈T,({a,b}:Finset V)∈L) → T∈L)
+    (e : sphereGraph K ≃g sphereGraph L) (F : Finset U) (hF : F∈K) :
+    F.map e.toEquiv.toEmbedding ∈ L</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L39">Source · L39 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ec823378db5d7a24">
+<h3><a href="#d-ec823378db5d7a24">RandomThresholds.ActualCanonicalRoles.FullIrredClass</a></h3>
+<p>Actual irreducible sphere classes, with ordered root triangle and exactly n+4 vertices. Their coefficient index in the irreducible series is n+1.</p><pre class="source" tabindex="0"><code>abbrev FullIrredClass (n : ℕ) :=
+  {q : OrderedShape (Fin (n+4)) // shapeWeight q = n+1}</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L101">Source · L101 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a841e035308b491d">
+<h3><a href="#d-a841e035308b491d">RandomThresholds.ActualCanonicalRoles.chosenBlock</a></h3>
+<pre class="source" tabindex="0"><code>def chosenBlock {n : ℕ} (q : FullIrredClass n) := shapeRepresentative q.val</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L104">Source · L104 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a0cf1b6d2520aa0d">
+<h3><a href="#d-a0cf1b6d2520aa0d">RandomThresholds.ActualCanonicalRoles.chosen_full_vertices</a></h3>
+<pre class="source" tabindex="0"><code>theorem chosen_full_vertices {n : ℕ} (q : FullIrredClass n) :
+    (chosenBlock q).block.sphere.vertices = Set.univ</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L106">Source · L106 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-0b334a6746579032">
+<h3><a href="#d-0b334a6746579032">RandomThresholds.ActualCanonicalRoles.rootOrder</a></h3>
+<pre class="source" tabindex="0"><code>def rootOrder {n : ℕ} (q : FullIrredClass n) (i : Fin 3) : Fin (n+4) :=
+  (chosenBlock q).order.get (Fin.cast (chosenBlock q).order_length.symm i)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c4d78dd3d52bd2a9">
+<h3><a href="#d-c4d78dd3d52bd2a9">RandomThresholds.ActualCanonicalRoles.rootOrder_injective</a></h3>
+<pre class="source" tabindex="0"><code>theorem rootOrder_injective {n : ℕ} (q : FullIrredClass n) : Injective (rootOrder q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L116">Source · L116 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3b028e0b2d9667d0">
+<h3><a href="#d-3b028e0b2d9667d0">RandomThresholds.ActualCanonicalRoles.rootOrder_finset</a></h3>
+<pre class="source" tabindex="0"><code>theorem rootOrder_finset {n : ℕ} (q : FullIrredClass n) :
+    ({rootOrder q 0,rootOrder q 1,rootOrder q 2}:Finset _) = (chosenBlock q).block.root</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L125">Source · L125 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-806ede5c9ed56dc3">
+<h3><a href="#d-806ede5c9ed56dc3">RandomThresholds.ActualCanonicalRoles.noMissing_triangle</a></h3>
+<pre class="source" tabindex="0"><code>theorem noMissing_triangle {V : Type} [LinearOrder V]
+    (K : IrredBlock V) (T : Finset V) (hTc : T.card=3)
+    (hpair : ∀ a∈T,∀ b∈T,({a,b}:Finset V)∈K.sphere) : T∈K.sphere</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L140">Source · L140 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a357807449b7ad91">
+<h3><a href="#d-a357807449b7ad91">RandomThresholds.ActualCanonicalRoles.root_common_count</a></h3>
+<pre class="source" tabindex="0"><code>theorem root_common_count {V : Type} [LinearOrder V] [Finite V]
+    (B : IrredBlock V) {r x z : V} (hrx : r≠x) (hrz : r≠z) (hxz : x≠z)
+    (hroot : ({r,x,z}:Finset V)∈B.sphere) :
+    ∃ w, Distinct4 r x z w ∧ ({r,x,w}:Finset V)∈B.sphere ∧
+      ∀ u, (sphereGraph B.sphere).Adj r u → (sphereGraph B.sphere).Adj x u → u=z ∨ u=w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d46bbc0f0043410f">
+<h3><a href="#d-d46bbc0f0043410f">RandomThresholds.ActualCanonicalRoles.r</a></h3>
+<pre class="source" tabindex="0"><code>abbrev r := rootOrder q 0</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L235">Source · L235 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-eef0b68b6c764864">
+<h3><a href="#d-eef0b68b6c764864">RandomThresholds.ActualCanonicalRoles.x</a></h3>
+<pre class="source" tabindex="0"><code>abbrev x := rootOrder q 1</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L236">Source · L236 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-cb1b07e5148a60a8">
+<h3><a href="#d-cb1b07e5148a60a8">RandomThresholds.ActualCanonicalRoles.z</a></h3>
+<pre class="source" tabindex="0"><code>abbrev z := rootOrder q 2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L237">Source · L237 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a560e9cd77823e94">
+<h3><a href="#d-a560e9cd77823e94">RandomThresholds.ActualCanonicalRoles.K</a></h3>
+<pre class="source" tabindex="0"><code>abbrev K := (chosenBlock q).block.sphere</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L238">Source · L238 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-af32d2e592b9f41f">
+<h3><a href="#d-af32d2e592b9f41f">RandomThresholds.ActualCanonicalRoles.P</a></h3>
+<pre class="source" tabindex="0"><code>abbrev P := sphereGraph (K q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L239">Source · L239 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e0a6c5b4604c98a0">
+<h3><a href="#d-e0a6c5b4604c98a0">RandomThresholds.ActualCanonicalRoles.chosenRootFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem chosenRootFace : ({r q,x q,z q}:Finset _)∈K q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L241">Source · L241 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-45324bcb1964d824">
+<h3><a href="#d-45324bcb1964d824">RandomThresholds.ActualCanonicalRoles.rootCommonExists</a></h3>
+<pre class="source" tabindex="0"><code>theorem rootCommonExists : ∃ w, Distinct4 (r q) (x q) (z q) w ∧
+    ({r q,x q,w}:Finset _)∈K q ∧
+    ∀ u, (P q).Adj (r q) u → (P q).Adj (x q) u → u=z q ∨ u=w</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L245">Source · L245 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ed72e19867834373">
+<h3><a href="#d-ed72e19867834373">RandomThresholds.ActualCanonicalRoles.w</a></h3>
+<pre class="source" tabindex="0"><code>def w := Classical.choose (rootCommonExists q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L254">Source · L254 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-da90a7b722e50882">
+<h3><a href="#d-da90a7b722e50882">RandomThresholds.ActualCanonicalRoles.distinctRoots</a></h3>
+<pre class="source" tabindex="0"><code>theorem distinctRoots : Distinct4 (r q) (x q) (z q) (w q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L256">Source · L256 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-78fe8e9f2b3bef30">
+<h3><a href="#d-78fe8e9f2b3bef30">RandomThresholds.ActualCanonicalRoles.chosenOtherFace</a></h3>
+<pre class="source" tabindex="0"><code>theorem chosenOtherFace : ({r q,x q,w q}:Finset _)∈K q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L259">Source · L259 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-324bfab730eb4fdf">
+<h3><a href="#d-324bfab730eb4fdf">RandomThresholds.ActualCanonicalRoles.actualPoleData</a></h3>
+<pre class="source" tabindex="0"><code>theorem actualPoleData : PoleRoleData (P q) (r q) (x q) (z q) (w q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L262">Source · L262 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b8232f61e5c7ce4b">
+<h3><a href="#d-b8232f61e5c7ce4b">RandomThresholds.ActualCanonicalRoles.actualCap</a></h3>
+<pre class="source" tabindex="0"><code>def actualCap : DiagonalSphere (r q) (x q) (z q) (w q) :=
+  ⟨K q,(chosenBlock q).block.sphere_isSphere,chosenRootFace q,chosenOtherFace q⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L271">Source · L271 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a492154fbf794a7d">
+<h3><a href="#d-a492154fbf794a7d">RandomThresholds.ActualCanonicalRoles.actualType</a></h3>
+<pre class="source" tabindex="0"><code>abbrev actualType := graphDiskType (P q) (r q) (x q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L274">Source · L274 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-93bf25fbc56aaca4">
+<h3><a href="#d-93bf25fbc56aaca4">RandomThresholds.ActualCanonicalRoles.actualType_interior</a></h3>
+<pre class="source" tabindex="0"><code>theorem actualType_interior : (actualType q).interior=n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L276">Source · L276 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8bab6dbb5a0fe08a">
+<h3><a href="#d-8bab6dbb5a0fe08a">RandomThresholds.ActualCanonicalRoles.chosenSingleton</a></h3>
+<pre class="source" tabindex="0"><code>theorem chosenSingleton (v : Fin (n+4)) : ({v}:Finset _)∈K q</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L283">Source · L283 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a4014356eb2e50fb">
+<h3><a href="#d-a4014356eb2e50fb">RandomThresholds.ActualCanonicalRoles.augmented_planar</a></h3>
+<pre class="source" tabindex="0"><code>theorem augmented_planar : IsPlanarGraph (augmented (actualRoleGraph (actualPoleData q)))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L287">Source · L287 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9a5bd9da78548277">
+<h3><a href="#d-9a5bd9da78548277">RandomThresholds.ActualCanonicalRoles.augmented_four_connected</a></h3>
+<pre class="source" tabindex="0"><code>theorem augmented_four_connected (hn : 0&lt;n) :
+    (augmented (actualRoleGraph (actualPoleData q))).IsVertexConnected 4</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L292">Source · L292 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e785d26603407d7">
+<h3><a href="#d-6e785d26603407d7">RandomThresholds.ActualCanonicalRoles.augmented_Euler</a></h3>
+<pre class="source" tabindex="0"><code>theorem augmented_Euler :
+    (augmented (actualRoleGraph (actualPoleData q))).edgeSet.ncard+6 =
+      3*Fintype.card (Bool ⊕ Role (actualType q))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L298">Source · L298 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-92ec5257a091c7f9">
+<h3><a href="#d-92ec5257a091c7f9">RandomThresholds.ActualCanonicalRoles.actualBalanced</a></h3>
+<pre class="source" tabindex="0"><code>def actualBalanced (hn : 0&lt;n) : BalancedTemplate (actualType q) :=
+  balancedOfCap (actualRoleGraph (actualPoleData q)) (augmented_planar q)
+    (augmented_four_connected q hn) (augmented_Euler q) (by
+      have hh := actualType_interior q
+      unfold DiskType.interior at hh
+      have hh&#39; : 0&lt;(actualType q).a ∨ 0&lt;(actualType q).b ∨ 0&lt;(actualType q).d := by omega
+      rcases hh&#39; with h|h|h
+      · exact ⟨Sum.inr (Sum.inl ⟨0,h⟩),⟨Sum.inl ⟨0,h⟩,rfl⟩⟩
+      · exact ⟨Sum.inr (Sum.inr (Sum.inl ⟨0,h⟩)),⟨Sum.inr (Sum.inl ⟨0,h⟩),rfl⟩⟩
+      · exact ⟨Sum.inr (Sum.inr (Sum.inr ⟨0,h⟩)),⟨Sum.inr (Sum.inr ⟨0,h⟩),rfl⟩⟩)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L305">Source · L305 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a1878eedeb2427e9">
+<h3><a href="#d-a1878eedeb2427e9">RandomThresholds.ActualCanonicalRoles.actualBalanced_graph</a></h3>
+<pre class="source" tabindex="0"><code>theorem actualBalanced_graph (hn : 0&lt;n) :
+    (actualBalanced q hn).block.graph = actualRoleGraph (actualPoleData q)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L317">Source · L317 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d8454b00a4f5f529">
+<h3><a href="#d-d8454b00a4f5f529">RandomThresholds.ActualCanonicalRoles.actualBalanced_sound</a></h3>
+<pre class="source" tabindex="0"><code>theorem actualBalanced_sound (hn : 0&lt;n) :
+    DiskTemplateSound (actualBalanced q hn).toTemplate</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L320">Source · L320 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5cd7a3e455942670">
+<h3><a href="#d-5cd7a3e455942670">RandomThresholds.ActualCanonicalRoles.PrefixClasses</a></h3>
+<pre class="source" tabindex="0"><code>abbrev PrefixClasses (N : ℕ) := Σ i : Fin N,FullIrredClass (i.val+1)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L334">Source · L334 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f09cfa5d74d7cb1d">
+<h3><a href="#d-f09cfa5d74d7cb1d">RandomThresholds.ActualCanonicalRoles.prefixType</a></h3>
+<pre class="source" tabindex="0"><code>def prefixType {N : ℕ} (h : PrefixClasses N) : DiskType := actualType h.2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L336">Source · L336 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4b58a5c2a1820305">
+<h3><a href="#d-4b58a5c2a1820305">RandomThresholds.ActualCanonicalRoles.prefixBalanced</a></h3>
+<pre class="source" tabindex="0"><code>def prefixBalanced {N : ℕ} (h : PrefixClasses N) : BalancedTemplate (prefixType h) :=
+  actualBalanced h.2 (by omega)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L338">Source · L338 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-dce92293a182db8a">
+<h3><a href="#d-dce92293a182db8a">RandomThresholds.ActualCanonicalRoles.prefixSound</a></h3>
+<pre class="source" tabindex="0"><code>theorem prefixSound {N : ℕ} (h : PrefixClasses N) :
+    DiskTemplateSound (prefixBalanced h).toTemplate</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L341">Source · L341 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3708e91c8651d746">
+<h3><a href="#d-3708e91c8651d746">RandomThresholds.ActualCanonicalRoles.prefixCanonical</a></h3>
+<pre class="source" tabindex="0"><code>theorem prefixCanonical (N : ℕ) : CanonicalTypes (@prefixType N) (@prefixBalanced N)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L346">Source · L346 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a9b4abc0e1651650">
+<h3><a href="#d-a9b4abc0e1651650">RandomThresholds.ActualCanonicalRoles.catalogue_of_exact_series</a></h3>
+<p>The sharp flag upper bound now requires only the exact generating series identity for the actual finite irreducible rooted sphere classes.</p><pre class="source" tabindex="0"><code>theorem catalogue_of_exact_series
+    (hformula : ∀ t : ℝ,0&lt;t → t&lt;1/2 →
+      Pruning.rootSeries (fun n =&gt; (Nat.card (FullIrredClass n):ℝ)) (Pruning.fuseZ t) =
+        Pruning.fuseC t) : FlagSupercriticalCatalogue</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActualCanonicalRoles.lean#L420">Source · L420 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (6)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.SpherePlanarity/">RandomThresholds.SpherePlanarity</a><a class="ref" href="../../modules/RandomThresholds.CanonicalWitnessTypes/">RandomThresholds.CanonicalWitnessTypes</a><a class="ref" href="../../modules/RandomThresholds.ActualCatalogueRoles/">RandomThresholds.ActualCatalogueRoles</a><a class="ref" href="../../modules/RandomThresholds.PlanarEnumerationRigid/">RandomThresholds.PlanarEnumerationRigid</a><a class="ref" href="../../modules/RandomThresholds.PlanarEnumerationShape/">RandomThresholds.PlanarEnumerationShape</a><a class="ref" href="../../modules/RandomThresholds.FusySupercritical/">RandomThresholds.FusySupercritical</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualCanonicalRolesAudit/">RandomThresholds.ActualCanonicalRolesAudit</a><a class="ref" href="../../modules/RandomThresholds.IrredAmbientStability/">RandomThresholds.IrredAmbientStability</a><a class="ref" href="../../modules/RandomThresholds.IrredFormalSingularity/">RandomThresholds.IrredFormalSingularity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

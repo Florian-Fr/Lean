@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.PruningParentTree · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.PruningParentTree of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.PruningParentTree/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.PruningParentTree">
+<meta property="og:description" content="Lean module RandomThresholds.PruningParentTree of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.PruningParentTree/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.PruningParentTree">
+<meta name="twitter:description" content="Lean module RandomThresholds.PruningParentTree of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">PruningParentTree</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>PruningParentTree</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.PruningParentTree</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-0d23ddbcbbe3b307">
+<h3><a href="#d-0d23ddbcbbe3b307">RandomThresholds.Pruning.RootedParent</a></h3>
+<pre class="source" tabindex="0"><code>structure RootedParent (V : Type*) where
+  root : V
+  parent : V → V
+  depth : V → ℕ
+  root_depth : depth root = 0
+  depth_zero : ∀ x, depth x = 0 → x = root
+  root_parent : parent root = root
+  decreases : ∀ x, 0 &lt; depth x → depth (parent x) &lt; depth x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L13">Source · L13 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c3ed344f78ff000a">
+<h3><a href="#d-c3ed344f78ff000a">RandomThresholds.Pruning.RootedParent.graph</a></h3>
+<pre class="source" tabindex="0"><code>def RootedParent.graph : SimpleGraph V where
+  Adj x y := (R.parent x = y ∧ 0 &lt; R.depth x) ∨ (R.parent y = x ∧ 0 &lt; R.depth y)
+  symm := ⟨fun {_x _y} h =&gt; h.symm⟩
+  loopless := ⟨fun x h =&gt; by
+    have hh : R.parent x = x ∧ 0 &lt; R.depth x := h.elim id id
+    have hd := R.decreases x hh.2
+    rw [hh.1] at hd
+    exact (Nat.lt_irrefl _) hd⟩</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-96885d7bd392c936">
+<h3><a href="#d-96885d7bd392c936">RandomThresholds.Pruning.RootedParent.parent_adj</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.parent_adj {x : V} (h : 0 &lt; R.depth x) :
+    R.graph.Adj x (R.parent x)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L33">Source · L33 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-593a2f6cb3182c95">
+<h3><a href="#d-593a2f6cb3182c95">RandomThresholds.Pruning.RootedParent.reachable_root</a></h3>
+<p>Every vertex reaches the root along parent edges.</p><pre class="source" tabindex="0"><code>theorem RootedParent.reachable_root (x : V) : R.graph.Reachable x R.root</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L37">Source · L37 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c99a79849d18b9a3">
+<h3><a href="#d-c99a79849d18b9a3">RandomThresholds.Pruning.RootedParent.graph_connected</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.graph_connected : R.graph.Connected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L46">Source · L46 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-fed0158c5b993302">
+<h3><a href="#d-fed0158c5b993302">RandomThresholds.Pruning.RootedParent.Desc</a></h3>
+<p>The descendants of v are exactly those whose iterated parent is v.</p><pre class="source" tabindex="0"><code>def RootedParent.Desc (v x : V) : Prop := ∃ n : ℕ, R.parent^[n] x = v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L51">Source · L51 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90350069185dc5a5">
+<h3><a href="#d-90350069185dc5a5">RandomThresholds.Pruning.RootedParent.desc_self</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.desc_self (v : V) : R.Desc v v</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L53">Source · L53 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-90d0302005a22e56">
+<h3><a href="#d-90d0302005a22e56">RandomThresholds.Pruning.RootedParent.depth_parent_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.depth_parent_le (x : V) : R.depth (R.parent x) ≤ R.depth x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L55">Source · L55 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f9845409822c066b">
+<h3><a href="#d-f9845409822c066b">RandomThresholds.Pruning.RootedParent.depth_iterate_le</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.depth_iterate_le (x : V) (n : ℕ) :
+    R.depth (R.parent^[n] x) ≤ R.depth x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b0e93e9a3c64682b">
+<h3><a href="#d-b0e93e9a3c64682b">RandomThresholds.Pruning.RootedParent.parent_not_desc</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.parent_not_desc {v : V} (hv : 0 &lt; R.depth v) :
+    ¬ R.Desc v (R.parent v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L69">Source · L69 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-2b529fe9f00e14f6">
+<h3><a href="#d-2b529fe9f00e14f6">RandomThresholds.Pruning.RootedParent.desc_parent_iff_of_ne</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.desc_parent_iff_of_ne {v x : V} (hx : x ≠ v) :
+    R.Desc v (R.parent x) ↔ R.Desc v x</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L76">Source · L76 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9e5d5639741b9b2d">
+<h3><a href="#d-9e5d5639741b9b2d">RandomThresholds.Pruning.RootedParent.desc_eq_of_deleted_adj</a></h3>
+<p>Every other parent edge stays on one side of the descendant cut of v.</p><pre class="source" tabindex="0"><code>theorem RootedParent.desc_eq_of_deleted_adj (v : V) {x y : V}
+    (h : (R.graph.deleteEdges {s(v,R.parent v)}).Adj x y) :
+    R.Desc v x ↔ R.Desc v y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L87">Source · L87 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f30b35af886614ec">
+<h3><a href="#d-f30b35af886614ec">RandomThresholds.Pruning.RootedParent.desc_eq_of_deleted_walk</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.desc_eq_of_deleted_walk (v : V) {x y : V}
+    (p : (R.graph.deleteEdges {s(v,R.parent v)}).Walk x y) :
+    R.Desc v x ↔ R.Desc v y</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L98">Source · L98 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b9571c0da75b267b">
+<h3><a href="#d-b9571c0da75b267b">RandomThresholds.Pruning.RootedParent.parent_bridge</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.parent_bridge {v : V} (hv : 0 &lt; R.depth v) :
+    R.graph.IsBridge s(v,R.parent v)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L105">Source · L105 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f4f697fb82aaf2da">
+<h3><a href="#d-f4f697fb82aaf2da">RandomThresholds.Pruning.RootedParent.graph_acyclic</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.graph_acyclic : R.graph.IsAcyclic</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L111">Source · L111 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-70804ab86923d4b0">
+<h3><a href="#d-70804ab86923d4b0">RandomThresholds.Pruning.RootedParent.graph_isTree</a></h3>
+<pre class="source" tabindex="0"><code>theorem RootedParent.graph_isTree : R.graph.IsTree</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/PruningParentTree.lean#L119">Source · L119 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><span class="ref muted">Mathlib.Combinatorics.SimpleGraph.Acyclic</span><span class="ref muted">Mathlib.Logic.Function.Iterate</span></details>
+<details><summary>Directly imported by (1)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.PruningCosetTree/">RandomThresholds.PruningCosetTree</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

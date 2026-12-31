@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.LocalGlobal · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.LocalGlobal of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.LocalGlobal/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.LocalGlobal">
+<meta property="og:description" content="Lean module RandomThresholds.LocalGlobal of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.LocalGlobal/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.LocalGlobal">
+<meta name="twitter:description" content="Lean module RandomThresholds.LocalGlobal of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">LocalGlobal</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>LocalGlobal</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.LocalGlobal</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<section class="declaration" data-item id="d-b61a1bfd38ad3d98">
+<h3><a href="#d-b61a1bfd38ad3d98">RandomThresholds.LocalGlobal.RegionHull</a></h3>
+<p>Certifies the area and perimeter of one face region and its planar outer hull, obtained by filling its holes. All hole diagrams must have strictly smaller area than the original. The diagram type is intended to be the type of area-minimal diagrams, so the hull is itself minimal.</p><pre class="source" tabindex="0"><code>structure RegionHull (area perimeter : Diagram → ℕ) (original : Diagram) where
+  regionArea : ℕ
+  regionPerimeter : ℕ
+  holes : List Diagram
+  hull : Diagram
+  properHole : ∀ h ∈ holes, area h &lt; area original
+  holePerimeter : (holes.map perimeter).sum ≤ regionPerimeter
+  hullArea : area hull = regionArea + (holes.map area).sum
+  hullPerimeter : perimeter hull ≤ regionPerimeter</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean#L23">Source · L23 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-5b9d957963ae4f07">
+<h3><a href="#d-5b9d957963ae4f07">RandomThresholds.LocalGlobal.RegionDivision</a></h3>
+<p>Certificates for regions of area at most m; delta measures the separator perimeter overhead per triangle. This is explicit data, not a disk or isoperimetry theorem.</p><pre class="source" tabindex="0"><code>structure RegionDivision (area perimeter : Diagram → ℕ) (original : Diagram)
+    (m : ℕ) (delta : ℝ) where
+  regions : List (RegionHull area perimeter original)
+  smallRegion : ∀ R ∈ regions, R.regionArea ≤ m
+  areaPartition : (regions.map RegionHull.regionArea).sum = area original
+  perimeterBudget : ((regions.map RegionHull.regionPerimeter).sum : ℝ) ≤
+    perimeter original + delta * area original</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean#L36">Source · L36 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-f3ac4277e81c8f3e">
+<h3><a href="#d-f3ac4277e81c8f3e">RandomThresholds.LocalGlobal.list_sum_linear_bound</a></h3>
+<p>A finite sum preserves a common linear bound, with exact multiplicity.</p><pre class="source" tabindex="0"><code>theorem list_sum_linear_bound {A : Type*} (xs : List A) (f g : A → ℕ) (k : ℝ)
+    (h : ∀ x ∈ xs, (f x:ℝ) ≤ k*g x) :
+    ((xs.map f).sum : ℝ) ≤ k*((xs.map g).sum : ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c02e89fc286440c">
+<h3><a href="#d-4c02e89fc286440c">RandomThresholds.LocalGlobal.region_bound</a></h3>
+<p>If the holes already satisfy the (weaker) global linear inequality, then one region of area at most m satisfies the stronger local inequality. The outer hull has area in the required local window whenever the conclusion is not automatic from the region's perimeter.</p><pre class="source" tabindex="0"><code>theorem region_bound (area perimeter : Diagram → ℕ) (original : Diagram)
+    (R : RegionHull area perimeter original) (m : ℕ) (c K : ℝ)
+    (hc : 0 &lt; c) (hK : 0 ≤ K) (hsmall : R.regionArea ≤ m)
+    (hholes : ∀ h ∈ R.holes, (area h : ℝ) ≤ K*perimeter h)
+    (hlocal : ∀ d : Diagram, (area d : ℝ) ≤ m*(1+K/c) → (area d : ℝ) ≤ c*perimeter d) :
+    (R.regionArea : ℝ) ≤ c*R.regionPerimeter</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-663b159d8be460d9">
+<h3><a href="#d-663b159d8be460d9">RandomThresholds.LocalGlobal.local_to_global_of_regionDivision</a></h3>
+<p>Local-to-global given the explicit geometric region-division obligation. The local inequality is only required up to area <code>m*(1+K/c)</code>. In contrast to an assumed Papasoglu conclusion, the region-division input consists of actual parts, smaller hole diagrams, and their area/perimeter identities.</p><pre class="source" tabindex="0"><code>theorem local_to_global_of_regionDivision (area perimeter : Diagram → ℕ)
+    (m : ℕ) (c K delta : ℝ) (hc : 0 &lt; c) (hK : 2*c ≤ K)
+    (hdelta : c*delta ≤ 1/2)
+    (hlocal : ∀ d : Diagram, (area d : ℝ) ≤ m*(1+K/c) → (area d : ℝ) ≤ c*perimeter d)
+    (hdivide : ∀ d : Diagram, m &lt; area d → Nonempty (RegionDivision area perimeter d m delta)) :
+    ∀ d : Diagram, (area d : ℝ) ≤ K*perimeter d</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-14f45d1710e8ad96">
+<h3><a href="#d-14f45d1710e8ad96">RandomThresholds.LocalGlobal.area_window_exclusion</a></h3>
+<p>The local estimate in the manuscript implies the subquadratic area-window test at the precise constants used there. This is the numerical step of Ollivier's criterion, not the Papasoglu geometric proof.</p><pre class="source" tabindex="0"><code>theorem area_window_exclusion (r c K F l : ℝ) (hr : 0 &lt; r) (hc : 0 ≤ c)
+    (hK : 200*c*r^2 &lt; K) (hF : K^2/2 ≤ F)
+    (hcoarse : F ≤ c*r^2*l) (hl : 0 ≤ l) : 20000*F &lt; l^2</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/LocalGlobal.lean#L136">Source · L136 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.LocalGlobalSeparator/">RandomThresholds.LocalGlobalSeparator</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.LocalGlobalCollarLoss/">RandomThresholds.LocalGlobalCollarLoss</a><a class="ref" href="../../modules/RandomThresholds.LocalGlobalDrawnDisk/">RandomThresholds.LocalGlobalDrawnDisk</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

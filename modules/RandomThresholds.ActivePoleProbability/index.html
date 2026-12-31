@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.ActivePoleProbability · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.ActivePoleProbability of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.ActivePoleProbability/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.ActivePoleProbability">
+<meta property="og:description" content="Lean module RandomThresholds.ActivePoleProbability of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.ActivePoleProbability/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.ActivePoleProbability">
+<meta name="twitter:description" content="Lean module RandomThresholds.ActivePoleProbability of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">ActivePoleProbability</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>ActivePoleProbability</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.ActivePoleProbability</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-8161eb859b7ce9d9">
+<h3><a href="#d-8161eb859b7ce9d9">RandomThresholds.goodActivePole</a></h3>
+<pre class="source" tabindex="0"><code>def goodActivePole {K : Type*} [Fintype K] (typ : K → DiskType)
+    (T : ∀ h, BalancedTemplate (typ h)) (k : ℕ) (θ c : ℝ)
+    {n : ℕ} (G : SimpleGraph (Fin n)) (r x : Fin n) : Prop :=
+  let O := observedEdges (twoPoleTests r x) G
+  goodPoleSizes (scaledParam 3 c n) (poolTolerance n) (c^3) r x O ∧
+    ∃ P : PolePool r x O, θ*(P.m+2) ≤
+      ((univ.filter fun u : Fin (P.m+2) =&gt; 0&lt;rootCount typ (Tp typ T) (k:=k) u
+        (G.comap P.embed).edgeSet).card:ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L11">Source · L11 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c5df4e858cedd14e">
+<h3><a href="#d-c5df4e858cedd14e">RandomThresholds.PolePool.sizesGood_of_good</a></h3>
+<pre class="source" tabindex="0"><code>theorem PolePool.sizesGood_of_good {n : ℕ} {r x : Fin n} {O : Finset (Sym2 (Fin n))}
+    (P : PolePool r x O) (p : unitInterval) (e y : ℝ)
+    (h : goodPoleSizes p e y r x O) : sizesGood p e y P.m P.A P.B P.D</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L20">Source · L20 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-3390a2b9cc3af07f">
+<h3><a href="#d-3390a2b9cc3af07f">RandomThresholds.goodActivePole_failure_eventually</a></h3>
+<p>For fixed δ, uniformly over the two enclosing poles, there are many active states with failure probability at most δ plus the vanishing exposed pool size error. The conditioning uses exact original graph laws.</p><pre class="source" tabindex="0"><code>theorem goodActivePole_failure_eventually {K : Type*} [Fintype K] (typ : K → DiskType)
+    (T : ∀ h, BalancedTemplate (typ h)) (hcan : CanonicalTypes typ T)
+    (k : ℕ) {c : ℝ} (hc : 0&lt;c) (hc1 : c≤1)
+    (hSuper : 1&lt;lambda typ (c^3)) (δ : ℝ) (hδ : 0&lt;δ) :
+    ∀ᶠ n : ℕ in atTop, ∀ r x : Fin n, r≠x →
+      (flagGraphLaw n (scaledParam 3 c n)).real {G |
+        ¬ goodActivePole typ T k (δ*(1-(lambda typ (c^3))⁻¹)/16) c G r x} ≤
+        δ+poolFailureUpper c n</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L32">Source · L32 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-42cf07f6eebea6e5">
+<h3><a href="#d-42cf07f6eebea6e5">RandomThresholds.unconditional_comap_graph_law</a></h3>
+<p>The second graph layer restricted to any predetermined state embedding has precisely its own binomial graph law.</p><pre class="source" tabindex="0"><code>theorem unconditional_comap_graph_law {n m : ℕ} (p : unitInterval) (ι : Fin m ↪ Fin n) :
+    (flagGraphLaw n p).map (fun G =&gt; G.comap ι) = flagGraphLaw m p</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c1d96257d7a7f7ac">
+<h3><a href="#d-c1d96257d7a7f7ac">RandomThresholds.giantColumn</a></h3>
+<pre class="source" tabindex="0"><code>def giantColumn {n : ℕ} (G : SimpleGraph (Fin n)) (r x : Fin n) (t : ℕ) : Prop :=
+  ∃ S : Finset (Fin n), t ≤ S.card ∧ GiantPathFamily G r {x} (fun _ =&gt; S)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L83">Source · L83 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-47bf09638faa677e">
+<h3><a href="#d-47bf09638faa677e">RandomThresholds.giantColumn_mono</a></h3>
+<pre class="source" tabindex="0"><code>theorem giantColumn_mono {n : ℕ} {G G&#39; : SimpleGraph (Fin n)} (h : G≤G&#39;)
+    (r x : Fin n) (t : ℕ) (hg : giantColumn G r x t) : giantColumn G&#39; r x t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L86">Source · L86 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c17a67b23545d6d9">
+<h3><a href="#d-c17a67b23545d6d9">RandomThresholds.largeStateClass_to_giantColumn</a></h3>
+<p>A large actual class on the finite state pool gives a large column of original labels, without duplicate image labels.</p><pre class="source" tabindex="0"><code>theorem largeStateClass_to_giantColumn {n m : ℕ} (G : SimpleGraph (Fin n))
+    (ι : Fin m ↪ Fin n) (r x : Fin n)
+    (hr : ∀ u, G.Adj r (ι u)) (hx : ∀ u, G.Adj (ι u) x)
+    (t : ℕ) (v : Fin m)
+    (h : t ≤ (univ.filter fun u =&gt;
+      twoEdgeClass G r (ι u) x (hr u) (hx u) = twoEdgeClass G r (ι v) x (hr v) (hx v)).card) :
+    giantColumn G r x t</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L93">Source · L93 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-1833277d9feccb2d">
+<h3><a href="#d-1833277d9feccb2d">RandomThresholds.polePool_sprinkle_column_failure</a></h3>
+<p>Actual conditional second-layer bound for a single column after the first graph and its witness classes are fixed.</p><pre class="source" tabindex="0"><code>theorem polePool_sprinkle_column_failure {K : Type*} [Fintype K] (typ : K → DiskType)
+    (T : ∀ h, BalancedTemplate (typ h)) (hSound : ∀ h, DiskTemplateSound (Tp typ T h))
+    {n : ℕ} (G : SimpleGraph (Fin n)) (r x : Fin n) (hne : r≠x)
+    (P : PolePool r x (observedEdges (twoPoleTests r x) G))
+    (k t t&#39; : ℕ) (ht&#39; : 0&lt;t&#39;) (ht : t≤t&#39;) (p : unitInterval)
+    (hactive : 3*t&#39; ≤ (univ.filter (fun u =&gt; 0&lt;rootCount typ (Tp typ T) (k:=k) u
+      (G.comap P.embed).edgeSet)).card)
+    {a ρ β : ℝ} (ha : 0≤a) (hρ : 0≤ρ)
+    (hpN : a ≤ (p:ℝ)*(P.m+2)) (htN : ρ*(P.m+2:ℝ) ≤ t&#39;)
+    (hslack : Real.log 2/(k+1:ℝ) ≤ a*ρ^2-β) :
+    (flagGraphLaw n p).real {H | ¬ giantColumn (G⊔H) r x t} ≤
+      Real.exp (-β*(P.m+2:ℝ))</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L113">Source · L113 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-d50abc9e0cd7172b">
+<h3><a href="#d-d50abc9e0cd7172b">RandomThresholds.giantColumnTarget</a></h3>
+<pre class="source" tabindex="0"><code>def giantColumnTarget := floorPower (1/3-slack/2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L155">Source · L155 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-a074e505c1eac3cb">
+<h3><a href="#d-a074e505c1eac3cb">RandomThresholds.poolSizeLower</a></h3>
+<pre class="source" tabindex="0"><code>def poolSizeLower := floorPower (1/3-slack/4)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L156">Source · L156 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6e88c0c834cac3f8">
+<h3><a href="#d-6e88c0c834cac3f8">RandomThresholds.goodPoolSprinkle_eventually</a></h3>
+<p>Numeric conditions for independent sprinkling at any fixed positive reserve density coefficient. The size of a selected column can be smaller than any fixed multiple of the state population, but it is still n^(1/3−slack), enough for the final spectral argument.</p><pre class="source" tabindex="0"><code>theorem goodPoolSprinkle_eventually {c d θ : ℝ} (hc : 0&lt;c) (hc1 : c≤1)
+    (hd : 0&lt;d) (hd1 : d≤1) (hθ : 0&lt;θ) :
+    ∀ᶠ n : ℕ in atTop, ∀ m A B D : ℕ,
+      sizesGood (scaledParam 3 c n) (poolTolerance n) (c^3) m A B D →
+      poolSizeLower n ≤ m+2 ∧
+      0 &lt; ⌈θ/4*(m+2:ℝ)⌉₊ ∧ giantColumnTarget n ≤ ⌈θ/4*(m+2:ℝ)⌉₊ ∧
+      (3*(⌈θ/4*(m+2:ℝ)⌉₊:ℕ):ℝ) ≤ θ*(m+2:ℝ) ∧
+      d*c^2/2 ≤ (scaledParam 3 d n:ℝ)*(m+2:ℝ)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L162">Source · L162 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-738b878d3a732d50">
+<h3><a href="#d-738b878d3a732d50">RandomThresholds.giantColumn_failure_uniform</a></h3>
+<p>For a supercritical finite witness catalogue, every fixed pair of distinct poles has a large actual homotopy column with probability tending uniformly to one after an independent positive sprinkle. Neither column events nor different pole observations are assumed independent.</p><pre class="source" tabindex="0"><code>theorem giantColumn_failure_uniform {K : Type*} [Fintype K] (typ : K → DiskType)
+    (T : ∀ h, BalancedTemplate (typ h)) (hcan : CanonicalTypes typ T)
+    (hSound : ∀ h, DiskTemplateSound (Tp typ T h))
+    {c d : ℝ} (hc : 0&lt;c) (hc1 : c≤1) (hd : 0&lt;d) (hd1 : d≤1)
+    (hSuper : 1&lt;lambda typ (c^3)) (ε : ℝ) (hε : 0&lt;ε) :
+    ∀ᶠ n : ℕ in atTop, ∀ r x : Fin n, r≠x →
+      (flagGraphLaw n (unionParam (scaledParam 3 c n) (scaledParam 3 d n))).real
+        {G | ¬ giantColumn G r x (giantColumnTarget n)} ≤ ε</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/ActivePoleProbability.lean#L216">Source · L216 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (2)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualWitnessSoundness/">RandomThresholds.ActualWitnessSoundness</a><a class="ref" href="../../modules/RandomThresholds.PoolSizeAsymptotics/">RandomThresholds.PoolSizeAsymptotics</a></details>
+<details><summary>Directly imported by (2)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ActivePoleProbabilityAudit/">RandomThresholds.ActivePoleProbabilityAudit</a><a class="ref" href="../../modules/RandomThresholds.GiantColumnAggregate/">RandomThresholds.GiantColumnAggregate</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>

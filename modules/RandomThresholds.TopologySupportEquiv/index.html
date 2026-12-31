@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RandomThresholds.TopologySupportEquiv · TopComb</title>
+<meta name="description" content="Lean module RandomThresholds.TopologySupportEquiv of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="canonical" href="https://topcomb.org/modules/RandomThresholds.TopologySupportEquiv/">
+<meta property="og:site_name" content="TopComb">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RandomThresholds.TopologySupportEquiv">
+<meta property="og:description" content="Lean module RandomThresholds.TopologySupportEquiv of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<meta property="og:url" content="https://topcomb.org/modules/RandomThresholds.TopologySupportEquiv/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="RandomThresholds.TopologySupportEquiv">
+<meta name="twitter:description" content="Lean module RandomThresholds.TopologySupportEquiv of the formalization of Simple connectivity of random complexes, a package of new results: its declarations, imports and the papers that use it.">
+<link rel="icon" href="../../static/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../static/site.css">
+<script defer src="../../static/site.js"></script>
+</head>
+<body data-base="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav">
+<a href="../../" class="brand"><img src="../../static/mark.svg" width="36" height="36" alt="">TopComb</a>
+<nav aria-label="Main">
+<a href="../../search/">Search</a>
+<a href="../../topics/">Topics</a>
+<a href="../../papers/">Papers</a>
+<a href="../../books/">Books</a>
+<a href="../../new-results/">New results</a>
+<a href="../../catalogue/">Catalogue</a>
+<a href="../../get-started/">Get started</a>
+<a class="github" href="https://github.com/Florian-Fr/Lean">GitHub <span aria-hidden="true">↗</span></a>
+</nav>
+</div></header>
+<main id="main"><div class="page wrap">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../../">TopComb</a><span aria-hidden="true">/</span><a href="../../modules/">Modules</a><span aria-hidden="true">/</span><a href="../../modules/by/RandomThresholds/">RandomThresholds</a><span aria-hidden="true">/</span><span class="here" aria-current="page">TopologySupportEquiv</span></nav>
+<div class="columns"><article>
+<span class="eyebrow">New result · Simple connectivity of random complexes &nbsp; / &nbsp; Module</span>
+<h1>TopologySupportEquiv</h1>
+
+<div class="code"><div><span>Lean</span><button class="copy" type="button" hidden>Copy Lean</button></div>
+<pre tabindex="0"><code>import RandomThresholds.TopologySupportEquiv</code></pre></div>
+<p><a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean">View module source ↗</a></p>
+<h2>Declarations</h2>
+<p class="caption">Short definitions appear in full. Theorem headers may depend on section variables. Use <code>#check</code> to inspect the full Lean type.</p>
+<label class="filter">Find in this module<input type="search" data-filter placeholder="Lean name or keyword"></label><section class="declaration" data-item id="d-9fb2332cb940de0c">
+<h3><a href="#d-9fb2332cb940de0c">RandomThresholds.TriComplex.SupportCellEquiv</a></h3>
+<p>Actual bijective cellular relabeling.</p><pre class="source" tabindex="0"><code>structure SupportCellEquiv (X : TriComplex V E F) (Y : TriComplex W D H) where
+  vertex : V ≃ W
+  edge : E ≃ D
+  face : F ≃ H
+  endpoint_comm : ∀ e b, Y.endpoint (edge e) b = vertex (X.endpoint e b)
+  boundary_comm : ∀ f i, Y.boundary (face f) i =
+    (edge (X.boundary f i).1,(X.boundary f i).2)</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L13">Source · L13 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-e79b00cd4cc7167f">
+<h3><a href="#d-e79b00cd4cc7167f">RandomThresholds.TriComplex.SupportCellEquiv.cellMap</a></h3>
+<pre class="source" tabindex="0"><code>def cellMap : X.CellMap Y where
+  vertex := g.vertex
+  edge := g.edge
+  face := g.face
+  endpoint_comm := g.endpoint_comm
+  boundary_comm := g.boundary_comm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L24">Source · L24 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-795fb908fb532fec">
+<h3><a href="#d-795fb908fb532fec">RandomThresholds.TriComplex.SupportCellEquiv.symm</a></h3>
+<pre class="source" tabindex="0"><code>def symm : Y.SupportCellEquiv X where
+  vertex := g.vertex.symm
+  edge := g.edge.symm
+  face := g.face.symm
+  endpoint_comm e b := by
+    apply g.vertex.injective
+    rw [Equiv.apply_symm_apply,← g.endpoint_comm,Equiv.apply_symm_apply]
+  boundary_comm f i := by
+    have H := g.boundary_comm (g.face.symm f) i
+    rw [Equiv.apply_symm_apply] at H
+    apply Prod.ext
+    · exact g.edge.injective (by simpa using (congrArg Prod.fst H).symm)
+    · exact (congrArg Prod.snd H).symm</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L31">Source · L31 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-203bf67bd02fc7af">
+<h3><a href="#d-203bf67bd02fc7af">RandomThresholds.TriComplex.SupportCellEquiv.normalEquiv</a></h3>
+<pre class="source" tabindex="0"><code>def normalEquiv : X.NormalVertex ≃ Y.NormalVertex where
+  toFun := g.cellMap.normalMap
+  invFun := g.symm.cellMap.normalMap
+  left_inv v := by
+    induction v using Quotient.inductionOn with
+    | _ d =&gt;
+      rcases d with ⟨e,b⟩
+      change X.normalEndpoint (g.edge.symm (g.edge e)) b = X.normalEndpoint e b
+      rw [Equiv.symm_apply_apply]
+  right_inv v := by
+    induction v using Quotient.inductionOn with
+    | _ d =&gt;
+      rcases d with ⟨e,b⟩
+      change Y.normalEndpoint (g.edge (g.edge.symm e)) b = Y.normalEndpoint e b
+      rw [Equiv.apply_symm_apply]</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L45">Source · L45 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-7a03f696c91743d3">
+<h3><a href="#d-7a03f696c91743d3">RandomThresholds.TriComplex.SupportCellEquiv.incident_iff</a></h3>
+<pre class="source" tabindex="0"><code>theorem incident_iff (e : E) (f : F) : Y.incident (g.edge e) (g.face f) ↔ X.incident e f</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L61">Source · L61 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-b054795945efe23a">
+<h3><a href="#d-b054795945efe23a">RandomThresholds.TriComplex.SupportCellEquiv.degree_eq</a></h3>
+<pre class="source" tabindex="0"><code>theorem degree_eq [Fintype F] [Fintype H] (e : E) :
+    Y.degree (g.edge e) = X.degree e</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L64">Source · L64 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-6718692da5c43ce7">
+<h3><a href="#d-6718692da5c43ce7">RandomThresholds.TriComplex.SupportCellEquiv.dualConnected</a></h3>
+<pre class="source" tabindex="0"><code>theorem dualConnected (h : X.DualConnected) : Y.DualConnected</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L77">Source · L77 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-9c26b9060719c3e7">
+<h3><a href="#d-9c26b9060719c3e7">RandomThresholds.TriComplex.normalizedChi</a></h3>
+<p>Canonical normalized Euler characteristic, independent of choices of finite instances.</p><pre class="source" tabindex="0"><code>noncomputable def normalizedChi (X : TriComplex V E F) : ℤ :=
+  (Nat.card X.NormalVertex : ℤ) - Nat.card E + Nat.card F</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L96">Source · L96 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-c40342b255f5e519">
+<h3><a href="#d-c40342b255f5e519">RandomThresholds.TriComplex.normalizedChi_equiv</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalizedChi_equiv (g : X.SupportCellEquiv Y) : Y.normalizedChi = X.normalizedChi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L99">Source · L99 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-ba5dffead0a99849">
+<h3><a href="#d-ba5dffead0a99849">RandomThresholds.TriComplex.normalizedChi_eq_chi</a></h3>
+<pre class="source" tabindex="0"><code>theorem normalizedChi_eq_chi [Fintype X.NormalVertex] [Fintype E] [Fintype F] :
+    X.normalizedChi = X.normalize.chi</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L102">Source · L102 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-4c2944fc0b41b9fc">
+<h3><a href="#d-4c2944fc0b41b9fc">RandomThresholds.TriComplex.restrictSupportRelabel</a></h3>
+<p>Restricting a face family and then taking a pure support gives the same genuine cell complex as taking its image face support directly.</p><pre class="source" tabindex="0"><code>def restrictSupportRelabel (P : Set F) (Q : Set P) :
+    ((X.restrictFaces P).supportComplex Q).SupportCellEquiv
+      (X.supportComplex (faceImage P Q)) where
+  vertex := X.supportVertexImageEquiv P Q
+  edge := X.supportEdgeImageEquiv P Q
+  face := faceImageEquiv P Q
+  endpoint_comm _ _ := rfl
+  boundary_comm _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L112">Source · L112 ↗</a>
+</div>
+</section>
+<section class="declaration" data-item id="d-8051032a3f297bb0">
+<h3><a href="#d-8051032a3f297bb0">RandomThresholds.TriComplex.FreePair.collapseSupportRelabel</a></h3>
+<p>Every pure support of an actual free collapse is the corresponding original pure support, with exactly the same actual cell identities.</p><pre class="source" tabindex="0"><code>def FreePair.collapseSupportRelabel (p : X.FreePair) (P : Set p.FKeep) :
+    (p.collapse.supportComplex P).SupportCellEquiv
+      (X.supportComplex (faceImage {f | f ≠ p.face} P)) where
+  vertex := p.collapse_supportVertexEquiv P
+  edge := p.collapse_supportEdgeEquiv P
+  face := faceImageEquiv {f | f ≠ p.face} P
+  endpoint_comm _ _ := rfl
+  boundary_comm _ _ := rfl</code></pre>
+<div class="actions">
+<a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/new-results/random-simple-connectivity/RandomThresholds/TopologySupportEquiv.lean#L123">Source · L123 ↗</a>
+</div>
+</section>
+<p class="empty" hidden>No declarations matched.</p>
+</article><aside>
+
+<h2>Package</h2><a href="../../new-results/random-simple-connectivity/">Sharp thresholds for simple connectivity of random complexes</a><h2>Module links</h2><p>These edges record imports. Individual proofs may use only some of them.</p>
+<details open><summary>Imports (1)</summary><p class="caption">The import lines of this module.</p><a class="ref" href="../../modules/RandomThresholds.TopologyTerminalCollapse/">RandomThresholds.TopologyTerminalCollapse</a></details>
+<details><summary>Directly imported by (3)</summary><p class="caption">Modules whose own import lines name this module.</p><a class="ref" href="../../modules/RandomThresholds.ActualChartDensity/">RandomThresholds.ActualChartDensity</a><a class="ref" href="../../modules/RandomThresholds.PlanarEnumerationClosedLeafNormal/">RandomThresholds.PlanarEnumerationClosedLeafNormal</a><a class="ref" href="../../modules/RandomThresholds.TopologySelectiveDensity/">RandomThresholds.TopologySelectiveDensity</a></details>
+</aside></div></div>
+</main>
+<footer><div class="wrap">
+<div><a href="../../" class="brand"><img src="../../static/mark.svg" width="26" height="26" alt="">TopComb</a>
+<p>Lean 4.36.0 &nbsp; · &nbsp; <a class="mono" href="https://github.com/Florian-Fr/Lean/tree/d9a45739f9df36414a6c2adb02817d98d5768401">d9a4573</a></p>
+<p class="credits">Built on <a href="https://lean-lang.org">Lean</a>, <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a>, <a href="https://github.com/TauCetiProject/TauCeti">TauCeti</a> and <a href="https://github.com/google-deepmind/formal-papers">PaperLib</a> · <a href="https://github.com/Florian-Fr/Lean/blob/d9a45739f9df36414a6c2adb02817d98d5768401/README.md#license">Apache License 2.0 (code) and further credits</a></p></div>
+<nav aria-label="Footer">
+<a href="../../modules/">Modules</a><a href="../../about/">About &amp; contribute</a>
+<a href="../../about/#cite">Cite</a><a href="../../data/catalog-v1.json.gz" download>Catalog ↓</a>
+</nav></div></footer>
+</body></html>
